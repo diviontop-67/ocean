@@ -1,0 +1,76 @@
+{
+  "triangles": 1576,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 2,
+  "animations": [
+    "Fish_OceanSunfish_A_Active",
+    "Fish_OceanSunfish_A_Cruise",
+    "Fish_OceanSunfish_A_Escape",
+    "Fish_OceanSunfish_A_Recovery",
+    "Fish_OceanSunfish_A_Restraint",
+    "Fish_OceanSunfish_A_Stunned",
+    "Fish_OceanSunfish_A_Tell"
+  ],
+  "bytes": 332128,
+  "sha256": "3f2ff1e3300cb252afe8cf67b221662f34578ee8c0aac3a60334d10793fbef04",
+  "variant": "Fish_OceanSunfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -3.424999952316284,
+      -2.1007699966430664,
+      -5.171750068664551
+    ],
+    "max": [
+      3.424999952316284,
+      2.1007699966430664,
+      5.393740653991699
+    ],
+    "dimensions": [
+      6.849999904632568,
+      4.201539993286133,
+      10.56549072265625
+    ]
+  },
+  "periods": {
+    "Fish_OceanSunfish_A_Cruise": 1.8,
+    "Fish_OceanSunfish_A_Tell": 3.0,
+    "Fish_OceanSunfish_A_Active": 1.5666666666666667,
+    "Fish_OceanSunfish_A_Escape": 1.4333333333333333,
+    "Fish_OceanSunfish_A_Recovery": 2.5,
+    "Fish_OceanSunfish_A_Stunned": 3.0,
+    "Fish_OceanSunfish_A_Restraint": 2.2
+  },
+  "sourceMethod": "Monterey Bay Aquarium Ocean sunfish: https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/ocean-sunfish ; truncated scalloped clavus rather than a true caudal, strong lateral compression, exceptionally tall dorsal/anal fins. NOAA observed one at336m: https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20211001/ ; open-water deep visitor, not exclusively deep resident.",
+  "displayName": "Ocean Sunfish",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        2.7823703289031982,
+        1.1579135656356812,
+        0.31572338938713074
+      ],
+      "outwardNormal": [
+        0.5789030194282532,
+        0.8089779019355774,
+        0.10210809111595154
+      ],
+      "sharedBoundaryVertexCount": 12
+    },
+    {
+      "surfacePoint": [
+        2.7823703289031982,
+        -1.1579135656356812,
+        0.31572338938713074
+      ],
+      "outwardNormal": [
+        0.5789030194282532,
+        -0.8089779019355774,
+        0.10210809111595154
+      ],
+      "sharedBoundaryVertexCount": 12
+    }
+  ]
+}

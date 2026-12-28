@@ -1,0 +1,135 @@
+{
+  "file": "Fish_OceanSunfish_A_LOD1.glb",
+  "sha256": "dc61c1c821c4eb8fcdfc901d81193faa2f7e339cc5d09774c86c007f80695945",
+  "triangles": 3000,
+  "largest_mesh": 3000,
+  "mesh_count": 1,
+  "bone_count": 12,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 10,
+  "weights_vertices": 5066,
+  "max_influences": 3,
+  "max_weight_error": 5.98374754190445e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 9000,
+  "rest_dims_Blender_X_Y_Z": [
+    6.850001335144043,
+    4.227309226989746,
+    10.583251476287842
+  ],
+  "rest_min": [
+    -3.4250011444091797,
+    -2.113654613494873,
+    -5.171750545501709
+  ],
+  "rest_max": [
+    3.4250001907348633,
+    2.113654613494873,
+    5.411500930786133
+  ],
+  "actual_runtime_normalize": 0.9999998050884988,
+  "max_animated_radius": 5.446499518857993,
+  "candidate_art_radius_limit": 5.896662191443562,
+  "max_animated_vertical_half": 5.411464113242468,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_OceanSunfish_A_Active_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        38.400001525878906
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.1684218033326441,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.445893344124936,
+      "pose_vertical_half_studs": 5.409724611628392
+    },
+    {
+      "clip": "Fish_OceanSunfish_A_Cruise_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        44.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7657370700837869,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.446217719304668,
+      "pose_vertical_half_studs": 5.410668749017611
+    },
+    {
+      "clip": "Fish_OceanSunfish_A_Escape_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        35.20000076293945
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.2734190303902393,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.445787006075504,
+      "pose_vertical_half_studs": 5.40964831769795
+    },
+    {
+      "clip": "Fish_OceanSunfish_A_Recovery_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        60.79999923706055
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4142869581998599,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.446400283982895,
+      "pose_vertical_half_studs": 5.411208051738423
+    },
+    {
+      "clip": "Fish_OceanSunfish_A_Restraint_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        53.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.9747031123059844,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.4460213888894025,
+      "pose_vertical_half_studs": 5.410155672335389
+    },
+    {
+      "clip": "Fish_OceanSunfish_A_Stunned_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        72.80000305175781
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.10371898625687505,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.446499518857993,
+      "pose_vertical_half_studs": 5.411464113242468
+    },
+    {
+      "clip": "Fish_OceanSunfish_A_Tell_Fish_OceanSunfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        72.80000305175781
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6211812869863456,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 5.446289432918696,
+      "pose_vertical_half_studs": 5.4108900014158925
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

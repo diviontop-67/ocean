@@ -1,0 +1,238 @@
+{
+  "species": "LANTERNFISH",
+  "scientific": "Symbolophorus barnardi",
+  "axis": "GLB +X nose +Y up",
+  "visualOnly": true,
+  "reference": "Australian Museum Barnard lanternfish and Myctophidae: https://australian.museum/learn/animals/fishes/barnards-lanternfish-symbolophorus-barnardi/ ; huge eyes, lower-side photophores, pelagic body.",
+  "displayName": "Lanternfish",
+  "variants": [
+    {
+      "triangles": 7188,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 3,
+      "animations": [
+        "Fish_DeepLanternfish_A_Active",
+        "Fish_DeepLanternfish_A_Cruise",
+        "Fish_DeepLanternfish_A_Escape",
+        "Fish_DeepLanternfish_A_Recovery",
+        "Fish_DeepLanternfish_A_Restraint",
+        "Fish_DeepLanternfish_A_Stunned",
+        "Fish_DeepLanternfish_A_Tell"
+      ],
+      "bytes": 872004,
+      "sha256": "0104b8424d84061432fa407d5bdc8cdde63b9e730595ed17ae13f2baafcdc91b",
+      "variant": "Fish_DeepLanternfish_A",
+      "restBounds": {
+        "min": [
+          -1.725000023841858,
+          -0.7659000158309937,
+          -0.6554999947547913
+        ],
+        "max": [
+          1.725000023841858,
+          0.7659000158309937,
+          0.8970000147819519
+        ],
+        "dimensions": [
+          3.450000047683716,
+          1.5318000316619873,
+          1.5525000095367432
+        ]
+      },
+      "periods": {
+        "Fish_DeepLanternfish_A_Cruise": 0.7333333333333333,
+        "Fish_DeepLanternfish_A_Tell": 1.2666666666666666,
+        "Fish_DeepLanternfish_A_Active": 0.6666666666666666,
+        "Fish_DeepLanternfish_A_Escape": 0.6,
+        "Fish_DeepLanternfish_A_Recovery": 1.0333333333333334,
+        "Fish_DeepLanternfish_A_Stunned": 1.2666666666666666,
+        "Fish_DeepLanternfish_A_Restraint": 0.9
+      },
+      "sourceMethod": "Australian Museum Barnard lanternfish and Myctophidae: https://australian.museum/learn/animals/fishes/barnards-lanternfish-symbolophorus-barnardi/ ; huge eyes, lower-side photophores, pelagic body.",
+      "displayName": "Lanternfish",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.2534282207489014,
+            0.47676852345466614,
+            0.19688203930854797
+          ],
+          "outwardNormal": [
+            0.29832252860069275,
+            0.8401086926460266,
+            0.4530133306980133
+          ],
+          "sharedBoundaryVertexCount": 52
+        },
+        {
+          "surfacePoint": [
+            1.2534282207489014,
+            -0.47676852345466614,
+            0.19688203930854797
+          ],
+          "outwardNormal": [
+            0.29832252860069275,
+            -0.8401086926460266,
+            0.4530133306980133
+          ],
+          "sharedBoundaryVertexCount": 52
+        }
+      ]
+    },
+    {
+      "triangles": 3976,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 3,
+      "animations": [
+        "Fish_DeepLanternfish_A_Active",
+        "Fish_DeepLanternfish_A_Cruise",
+        "Fish_DeepLanternfish_A_Escape",
+        "Fish_DeepLanternfish_A_Recovery",
+        "Fish_DeepLanternfish_A_Restraint",
+        "Fish_DeepLanternfish_A_Stunned",
+        "Fish_DeepLanternfish_A_Tell"
+      ],
+      "bytes": 550560,
+      "sha256": "eb80c4a880a52c40b605a77de6293e1a64e7910aaec05ba687e86328d5929a43",
+      "variant": "Fish_DeepLanternfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.725000023841858,
+          -0.7659000158309937,
+          -0.6554999947547913
+        ],
+        "max": [
+          1.725000023841858,
+          0.7659000158309937,
+          0.8970000147819519
+        ],
+        "dimensions": [
+          3.450000047683716,
+          1.5318000316619873,
+          1.5525000095367432
+        ]
+      },
+      "periods": {
+        "Fish_DeepLanternfish_A_Cruise": 0.7333333333333333,
+        "Fish_DeepLanternfish_A_Tell": 1.2666666666666666,
+        "Fish_DeepLanternfish_A_Active": 0.6666666666666666,
+        "Fish_DeepLanternfish_A_Escape": 0.6,
+        "Fish_DeepLanternfish_A_Recovery": 1.0333333333333334,
+        "Fish_DeepLanternfish_A_Stunned": 1.2666666666666666,
+        "Fish_DeepLanternfish_A_Restraint": 0.9
+      },
+      "sourceMethod": "Australian Museum Barnard lanternfish and Myctophidae: https://australian.museum/learn/animals/fishes/barnards-lanternfish-symbolophorus-barnardi/ ; huge eyes, lower-side photophores, pelagic body.",
+      "displayName": "Lanternfish",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.2534282207489014,
+            0.47676852345466614,
+            0.19688203930854797
+          ],
+          "outwardNormal": [
+            0.29832252860069275,
+            0.8401086926460266,
+            0.4530133306980133
+          ],
+          "sharedBoundaryVertexCount": 40
+        },
+        {
+          "surfacePoint": [
+            1.2534282207489014,
+            -0.47676852345466614,
+            0.19688203930854797
+          ],
+          "outwardNormal": [
+            0.29832252860069275,
+            -0.8401086926460266,
+            0.4530133306980133
+          ],
+          "sharedBoundaryVertexCount": 40
+        }
+      ]
+    },
+    {
+      "triangles": 2156,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 3,
+      "animations": [
+        "Fish_DeepLanternfish_A_Active",
+        "Fish_DeepLanternfish_A_Cruise",
+        "Fish_DeepLanternfish_A_Escape",
+        "Fish_DeepLanternfish_A_Recovery",
+        "Fish_DeepLanternfish_A_Restraint",
+        "Fish_DeepLanternfish_A_Stunned",
+        "Fish_DeepLanternfish_A_Tell"
+      ],
+      "bytes": 376512,
+      "sha256": "2292ab9f4066eca465717ed3cba997075871fd67e3f018def3347950b175e13d",
+      "variant": "Fish_DeepLanternfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.725000023841858,
+          -0.7659000158309937,
+          -0.6554999947547913
+        ],
+        "max": [
+          1.725000023841858,
+          0.7659000158309937,
+          0.896744430065155
+        ],
+        "dimensions": [
+          3.450000047683716,
+          1.5318000316619873,
+          1.5522444248199463
+        ]
+      },
+      "periods": {
+        "Fish_DeepLanternfish_A_Cruise": 0.7333333333333333,
+        "Fish_DeepLanternfish_A_Tell": 1.2666666666666666,
+        "Fish_DeepLanternfish_A_Active": 0.6666666666666666,
+        "Fish_DeepLanternfish_A_Escape": 0.6,
+        "Fish_DeepLanternfish_A_Recovery": 1.0333333333333334,
+        "Fish_DeepLanternfish_A_Stunned": 1.2666666666666666,
+        "Fish_DeepLanternfish_A_Restraint": 0.9
+      },
+      "sourceMethod": "Australian Museum Barnard lanternfish and Myctophidae: https://australian.museum/learn/animals/fishes/barnards-lanternfish-symbolophorus-barnardi/ ; huge eyes, lower-side photophores, pelagic body.",
+      "displayName": "Lanternfish",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.2534282207489014,
+            0.47676852345466614,
+            0.19688203930854797
+          ],
+          "outwardNormal": [
+            0.29832252860069275,
+            0.8401086926460266,
+            0.4530133306980133
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.2534282207489014,
+            -0.47676852345466614,
+            0.19688203930854797
+          ],
+          "outwardNormal": [
+            0.29832252860069275,
+            -0.8401086926460266,
+            0.4530133306980133
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    }
+  ]
+}

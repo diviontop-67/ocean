@@ -1,0 +1,176 @@
+{
+  "ActualFamilies": [
+    {
+      "AssetKey": "Fish_DeepLanternfish_A",
+      "ExactEditableBlendSHA256": "a95c1d73f7b09f8fd159e2111a7fafd927dce4288b6e6d3436c18d272429862c",
+      "ExactEditableBlendBytes": 1842261,
+      "PreMetadataEditableSHA256": "09f744294646e55701e7bc94090ae07b1561d22017bf4e27eba0c61dd1fb7a9c",
+      "PreservedActualGeometryRigActionAndPackedImageFingerprint": "d4d41ab6be14386c5617bd3b4fea330beae8de836f4dc9ac9bb084d0b3abd4ff",
+      "AllThreeRawGLBHashesPreserved": {
+        "Fish_DeepLanternfish_A_LOD2.glb": "2292ab9f4066eca465717ed3cba997075871fd67e3f018def3347950b175e13d",
+        "Fish_DeepLanternfish_A.glb": "0104b8424d84061432fa407d5bdc8cdde63b9e730595ed17ae13f2baafcdc91b",
+        "Fish_DeepLanternfish_A_LOD1.glb": "eb80c4a880a52c40b605a77de6293e1a64e7910aaec05ba687e86328d5929a43"
+      },
+      "PackedImagesPortable": [
+        {
+          "Image": "Fish_DeepLanternfish_A_BaseColor.png",
+          "RelativePath": "//textures/Fish_DeepLanternfish_A_BaseColor.png",
+          "PackedBytesSHA256": "a2592fda6e6abc282fcedd4c5a5d7a6de73efb47397f00343bcd0b31cd827809"
+        },
+        {
+          "Image": "Fish_DeepLanternfish_A_Emission.png",
+          "RelativePath": "//textures/Fish_DeepLanternfish_A_Emission.png",
+          "PackedBytesSHA256": "ed0e4ad85d14d9c4c7bb439d944a77b78e442a8b170bd88dc068f8f2be2c54ea"
+        },
+        {
+          "Image": "Fish_DeepLanternfish_A_ORM.png",
+          "RelativePath": "//textures/Fish_DeepLanternfish_A_ORM.png",
+          "PackedBytesSHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+        }
+      ],
+      "FreshEditableReopenVerified": true,
+      "NativeVerified": false
+    },
+    {
+      "AssetKey": "Fish_DeepHatchetfish_A",
+      "ExactEditableBlendSHA256": "26af1bc08c93ec2b6decb6c3e5a0b4a27e259f80a2e0b5acc2960d03d2bd36b0",
+      "ExactEditableBlendBytes": 1977421,
+      "PreMetadataEditableSHA256": "f0325e375dde92c788e475a826096b648c155267aa72db795999270e15a3754c",
+      "PreservedActualGeometryRigActionAndPackedImageFingerprint": "ccefc6c6ac4331a751d3676d65f695d216226b803dc95b2006535743300efd29",
+      "AllThreeRawGLBHashesPreserved": {
+        "Fish_DeepHatchetfish_A.glb": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+        "Fish_DeepHatchetfish_A_LOD2.glb": "727ed6dbe6db0920fb9e735c7cef6a8a09b35e1a85f58a6fff64b5a0bb4c772c",
+        "Fish_DeepHatchetfish_A_LOD1.glb": "be7a4510547d45b73afff8b9c78b676729dace04fd1d3c6d7cb30f445481b916"
+      },
+      "PackedImagesPortable": [
+        {
+          "Image": "Fish_DeepHatchetfish_A_BaseColor.png",
+          "RelativePath": "//textures/Fish_DeepHatchetfish_A_BaseColor.png",
+          "PackedBytesSHA256": "2512b1036a4f92d4e6d9d29ab1dec58ed44fe41d57977d2f4fefa870dd374f9d"
+        },
+        {
+          "Image": "Fish_DeepHatchetfish_A_Emission.png",
+          "RelativePath": "//textures/Fish_DeepHatchetfish_A_Emission.png",
+          "PackedBytesSHA256": "9b63b3472f1634ad8b51c218c2118a5824573fc32b744eccbc3d549647c3c966"
+        },
+        {
+          "Image": "Fish_DeepHatchetfish_A_ORM.png",
+          "RelativePath": "//textures/Fish_DeepHatchetfish_A_ORM.png",
+          "PackedBytesSHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+        }
+      ],
+      "FreshEditableReopenVerified": true,
+      "NativeVerified": false
+    },
+    {
+      "AssetKey": "Fish_PacificViperfish_A",
+      "ExactEditableBlendSHA256": "dfe6949cd3f071c01fac7047bce01fdedea22de260638d8e3067958fb73c8b1a",
+      "ExactEditableBlendBytes": 2073597,
+      "PreMetadataEditableSHA256": "147246fb9dc17ae35719eda6636ab3c50e10a51eef44c1c5598cb002a8e5fd76",
+      "PreservedActualGeometryRigActionAndPackedImageFingerprint": "e42e002254df805e31b6a25ce91eb4b1e841f2682398779c3d34af2b9e16040c",
+      "AllThreeRawGLBHashesPreserved": {
+        "Fish_PacificViperfish_A.glb": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+        "Fish_PacificViperfish_A_LOD1.glb": "e269134036094c325a80a4840633657d5eec7915fc539b02e268070bb4c75720",
+        "Fish_PacificViperfish_A_LOD2.glb": "3fe6a956d928c5505d1e5a824c3b7440551c973c7fb70c39f0e6cad7d98f5e3b"
+      },
+      "PackedImagesPortable": [
+        {
+          "Image": "Fish_PacificViperfish_A_BaseColor.png",
+          "RelativePath": "//textures/Fish_PacificViperfish_A_BaseColor.png",
+          "PackedBytesSHA256": "f8f844deb04b56c4ae4709dd4436b971891e0a3dca8314162fd95fbb5e641e7a"
+        },
+        {
+          "Image": "Fish_PacificViperfish_A_Emission.png",
+          "RelativePath": "//textures/Fish_PacificViperfish_A_Emission.png",
+          "PackedBytesSHA256": "8d68d9c44c10f0f98a5bf3b38649169303bd9003bcbe5beea3fd5dae2f26ab3f"
+        },
+        {
+          "Image": "Fish_PacificViperfish_A_ORM.png",
+          "RelativePath": "//textures/Fish_PacificViperfish_A_ORM.png",
+          "PackedBytesSHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+        }
+      ],
+      "FreshEditableReopenVerified": true,
+      "NativeVerified": false
+    },
+    {
+      "AssetKey": "Fish_Barreleye_A",
+      "ExactEditableBlendSHA256": "b50765664505ecf815fd9e95a4f68aa0fd9f8395f60f80a89d882da2e2a501e1",
+      "ExactEditableBlendBytes": 2247677,
+      "PreMetadataEditableSHA256": "aa7d8ab7f4ffc18f348445cbbdfc01c3481c38d5def6348ef2908addaff27beb",
+      "PreservedActualGeometryRigActionAndPackedImageFingerprint": "b27e3a11016cee15475a82634f9e8dfd4d5a645033952836a54e2e60f8d87257",
+      "AllThreeRawGLBHashesPreserved": {
+        "Fish_Barreleye_A_LOD1.glb": "0a748a3cd2b9c2d370784471ccc78812c06b920f99d179179ce2419992ce7023",
+        "Fish_Barreleye_A_LOD2.glb": "ea072c07a877e62631bc7cace0a134194875523c09ed899ac26a7b26c7b9ee08",
+        "Fish_Barreleye_A.glb": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8"
+      },
+      "PackedImagesPortable": [
+        {
+          "Image": "Fish_Barreleye_A_BaseColor.png",
+          "RelativePath": "//textures/Fish_Barreleye_A_BaseColor.png",
+          "PackedBytesSHA256": "a1b8595c104f1d6789721eaf9cdde0421e793cf3a999cf539dfa2adb35151981"
+        },
+        {
+          "Image": "Fish_Barreleye_A_ORM.png",
+          "RelativePath": "//textures/Fish_Barreleye_A_ORM.png",
+          "PackedBytesSHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+        }
+      ],
+      "FreshEditableReopenVerified": true,
+      "NativeVerified": false
+    },
+    {
+      "AssetKey": "Fish_ScallopedRibbonfish_A",
+      "ExactEditableBlendSHA256": "21477a00b6929b209cbe613893a54c10e3854399b19114a21d4bc9d9749363a1",
+      "ExactEditableBlendBytes": 2074469,
+      "PreMetadataEditableSHA256": "b9a92c300c900a8847bd17438f5f19b1a7c2b606b32d8794c8831265f0a6c680",
+      "PreservedActualGeometryRigActionAndPackedImageFingerprint": "176b55b0a3a0ebb3da4ab82e80b59532d78013a6a567468f0e779aa3871f0cf7",
+      "AllThreeRawGLBHashesPreserved": {
+        "Fish_ScallopedRibbonfish_A_LOD2.glb": "3643e5c1d3abe1ef335f8641b21c257b78b28dd25bd467da54255b0ec3287be4",
+        "Fish_ScallopedRibbonfish_A.glb": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+        "Fish_ScallopedRibbonfish_A_LOD1.glb": "27289a1282e0b7dc1992d8cfbb93e3314ea0a2344ff1abcd701b9f60247a9dbc"
+      },
+      "PackedImagesPortable": [
+        {
+          "Image": "Fish_ScallopedRibbonfish_A_BaseColor.png",
+          "RelativePath": "//textures/Fish_ScallopedRibbonfish_A_BaseColor.png",
+          "PackedBytesSHA256": "cc6062ca5dccd22ab3135c2eb0c9541dea97ca3aee4b480759a2a9eeb01af0c8"
+        },
+        {
+          "Image": "Fish_ScallopedRibbonfish_A_ORM.png",
+          "RelativePath": "//textures/Fish_ScallopedRibbonfish_A_ORM.png",
+          "PackedBytesSHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+        }
+      ],
+      "FreshEditableReopenVerified": true,
+      "NativeVerified": false
+    },
+    {
+      "AssetKey": "Fish_OceanSunfish_A",
+      "ExactEditableBlendSHA256": "7aae7f886dbdaa7d0bf050e761ea0adcc03ba3f445e49bc2f5f13f8cbe3a50eb",
+      "ExactEditableBlendBytes": 2004937,
+      "PreMetadataEditableSHA256": "a832c6500eb833c5dbe4f6b3aca765c44cf6a93bcc368b6bc0d56ee791d039d5",
+      "PreservedActualGeometryRigActionAndPackedImageFingerprint": "6f39ff360897989c95044746eb95596ee16f52317473c551756d2aa8f0a80ae1",
+      "AllThreeRawGLBHashesPreserved": {
+        "Fish_OceanSunfish_A_LOD2.glb": "3f2ff1e3300cb252afe8cf67b221662f34578ee8c0aac3a60334d10793fbef04",
+        "Fish_OceanSunfish_A.glb": "7e6b71c1bfa5ed016dd9b15218031d425d587cfe45914a9a9be73a3fe8c7c12d",
+        "Fish_OceanSunfish_A_LOD1.glb": "dc61c1c821c4eb8fcdfc901d81193faa2f7e339cc5d09774c86c007f80695945"
+      },
+      "PackedImagesPortable": [
+        {
+          "Image": "Fish_OceanSunfish_A_BaseColor.png",
+          "RelativePath": "//textures/Fish_OceanSunfish_A_BaseColor.png",
+          "PackedBytesSHA256": "8f55a15a4de6f3514ecb2c164de2a33e02d22662340dd3c845dc19a7c7be8c04"
+        },
+        {
+          "Image": "Fish_OceanSunfish_A_ORM.png",
+          "RelativePath": "//textures/Fish_OceanSunfish_A_ORM.png",
+          "PackedBytesSHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+        }
+      ],
+      "FreshEditableReopenVerified": true,
+      "NativeVerified": false
+    }
+  ],
+  "NativeStudioVerified": false
+}

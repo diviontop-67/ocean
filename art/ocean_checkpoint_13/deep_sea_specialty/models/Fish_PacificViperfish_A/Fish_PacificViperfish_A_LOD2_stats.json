@@ -1,0 +1,76 @@
+{
+  "triangles": 2532,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 3,
+  "animations": [
+    "Fish_PacificViperfish_A_Active",
+    "Fish_PacificViperfish_A_Cruise",
+    "Fish_PacificViperfish_A_Escape",
+    "Fish_PacificViperfish_A_Recovery",
+    "Fish_PacificViperfish_A_Restraint",
+    "Fish_PacificViperfish_A_Stunned",
+    "Fish_PacificViperfish_A_Tell"
+  ],
+  "bytes": 464392,
+  "sha256": "3fe6a956d928c5505d1e5a824c3b7440551c973c7fb70c39f0e6cad7d98f5e3b",
+  "variant": "Fish_PacificViperfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -2.8937435150146484,
+      -0.8556073904037476,
+      -0.8235999941825867
+    ],
+    "max": [
+      2.901176691055298,
+      0.8556073904037476,
+      1.0078952312469482
+    ],
+    "dimensions": [
+      5.794920206069946,
+      1.7112147808074951,
+      1.831495225429535
+    ]
+  },
+  "periods": {
+    "Fish_PacificViperfish_A_Cruise": 0.9666666666666667,
+    "Fish_PacificViperfish_A_Tell": 1.6333333333333333,
+    "Fish_PacificViperfish_A_Active": 0.8666666666666667,
+    "Fish_PacificViperfish_A_Escape": 0.8,
+    "Fish_PacificViperfish_A_Recovery": 1.3666666666666667,
+    "Fish_PacificViperfish_A_Stunned": 1.6333333333333333,
+    "Fish_PacificViperfish_A_Restraint": 1.2
+  },
+  "sourceMethod": "Monterey Bay Aquarium Pacific Viperfish: https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/pacific-viperfish ; elongated body and massive mouth with long interlocking pointed teeth.",
+  "displayName": "Viperfish",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        2.2701711654663086,
+        0.5315729379653931,
+        0.28488075733184814
+      ],
+      "outwardNormal": [
+        0.14199358224868774,
+        0.8986772894859314,
+        0.4149903357028961
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        2.2701711654663086,
+        -0.5315729379653931,
+        0.28488075733184814
+      ],
+      "outwardNormal": [
+        0.14199358224868774,
+        -0.8986772894859314,
+        0.4149903357028961
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

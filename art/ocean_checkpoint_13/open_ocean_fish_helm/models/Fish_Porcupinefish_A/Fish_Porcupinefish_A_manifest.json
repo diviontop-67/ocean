@@ -1,0 +1,237 @@
+{
+  "species": "PORCUPINEFISH",
+  "axis": "Blender +X nose,+Z up; GLB +X nose,+Y up",
+  "canonicalLength": 3.2,
+  "canonicalRadius": 1.2,
+  "ProposedVisualOnlyEnvelopeNotCatalogStats": true,
+  "NativeGlassAlphaParityPending": false,
+  "originalReference": "Diodon hystrix; Florida Museum porcupinefish broad head, tan-grey skin with black spots and white belly, short fins and true anchored backward-swept body spines. Relaxed uninflated stylized marine reef fish, not pea puffer. No inflation mechanic.",
+  "variants": [
+    {
+      "triangles": 3954,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 2,
+      "animations": [
+        "Fish_Porcupinefish_A_Active",
+        "Fish_Porcupinefish_A_Cruise",
+        "Fish_Porcupinefish_A_Escape",
+        "Fish_Porcupinefish_A_Recovery",
+        "Fish_Porcupinefish_A_Restraint",
+        "Fish_Porcupinefish_A_Stunned",
+        "Fish_Porcupinefish_A_Tell"
+      ],
+      "bytes": 676144,
+      "sha256": "5951472c5aec52ab3dcbe28c056fc0523a1e8652178376f9b51e5df2d99533bf",
+      "variant": "Fish_Porcupinefish_A",
+      "restBounds": {
+        "min": [
+          -1.600000023841858,
+          -0.8221208453178406,
+          -0.6201097965240479
+        ],
+        "max": [
+          1.600000023841858,
+          0.8221208453178406,
+          0.7266280651092529
+        ],
+        "dimensions": [
+          3.200000047683716,
+          1.6442416906356812,
+          1.3467378616333008
+        ]
+      },
+      "periods": {
+        "Fish_Porcupinefish_A_Cruise": 0.6333333333333333,
+        "Fish_Porcupinefish_A_Tell": 1.0333333333333334,
+        "Fish_Porcupinefish_A_Active": 0.5333333333333333,
+        "Fish_Porcupinefish_A_Escape": 0.5,
+        "Fish_Porcupinefish_A_Recovery": 0.8666666666666667,
+        "Fish_Porcupinefish_A_Stunned": 1.0333333333333334,
+        "Fish_Porcupinefish_A_Restraint": 0.7666666666666667
+      },
+      "sourceMethod": "Diodon hystrix; Florida Museum porcupinefish broad head, tan-grey skin with black spots and white belly, short fins and true anchored backward-swept body spines. Relaxed uninflated stylized marine reef fish, not pea puffer. No inflation mechanic.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.1665008068084717,
+            0.5238288640975952,
+            0.24431198835372925
+          ],
+          "outwardNormal": [
+            0.5056594014167786,
+            0.7657432556152344,
+            0.3974239230155945
+          ],
+          "sharedBoundaryVertexCount": 28
+        },
+        {
+          "surfacePoint": [
+            1.1665008068084717,
+            -0.5238288640975952,
+            0.24431198835372925
+          ],
+          "outwardNormal": [
+            0.5056594014167786,
+            -0.7657432556152344,
+            0.3974239230155945
+          ],
+          "sharedBoundaryVertexCount": 28
+        }
+      ]
+    },
+    {
+      "triangles": 2584,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 2,
+      "animations": [
+        "Fish_Porcupinefish_A_Active",
+        "Fish_Porcupinefish_A_Cruise",
+        "Fish_Porcupinefish_A_Escape",
+        "Fish_Porcupinefish_A_Recovery",
+        "Fish_Porcupinefish_A_Restraint",
+        "Fish_Porcupinefish_A_Stunned",
+        "Fish_Porcupinefish_A_Tell"
+      ],
+      "bytes": 461648,
+      "sha256": "4371218ced7d494efcbe802f538a29be0cbf23aca1c187d12a0b8f69a2cf5590",
+      "variant": "Fish_Porcupinefish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.600000023841858,
+          -0.8221208453178406,
+          -0.6203820705413818
+        ],
+        "max": [
+          1.600000023841858,
+          0.8221208453178406,
+          0.7267621159553528
+        ],
+        "dimensions": [
+          3.200000047683716,
+          1.6442416906356812,
+          1.3471441864967346
+        ]
+      },
+      "periods": {
+        "Fish_Porcupinefish_A_Cruise": 0.6333333333333333,
+        "Fish_Porcupinefish_A_Tell": 1.0333333333333334,
+        "Fish_Porcupinefish_A_Active": 0.5333333333333333,
+        "Fish_Porcupinefish_A_Escape": 0.5,
+        "Fish_Porcupinefish_A_Recovery": 0.8666666666666667,
+        "Fish_Porcupinefish_A_Stunned": 1.0333333333333334,
+        "Fish_Porcupinefish_A_Restraint": 0.7666666666666667
+      },
+      "sourceMethod": "Diodon hystrix; Florida Museum porcupinefish broad head, tan-grey skin with black spots and white belly, short fins and true anchored backward-swept body spines. Relaxed uninflated stylized marine reef fish, not pea puffer. No inflation mechanic.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.1665008068084717,
+            0.5238288640975952,
+            0.24431198835372925
+          ],
+          "outwardNormal": [
+            0.5056594014167786,
+            0.7657432556152344,
+            0.3974239230155945
+          ],
+          "sharedBoundaryVertexCount": 28
+        },
+        {
+          "surfacePoint": [
+            1.1665008068084717,
+            -0.5238288640975952,
+            0.24431198835372925
+          ],
+          "outwardNormal": [
+            0.5056594014167786,
+            -0.7657432556152344,
+            0.3974239230155945
+          ],
+          "sharedBoundaryVertexCount": 28
+        }
+      ]
+    },
+    {
+      "triangles": 1716,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 2,
+      "animations": [
+        "Fish_Porcupinefish_A_Active",
+        "Fish_Porcupinefish_A_Cruise",
+        "Fish_Porcupinefish_A_Escape",
+        "Fish_Porcupinefish_A_Recovery",
+        "Fish_Porcupinefish_A_Restraint",
+        "Fish_Porcupinefish_A_Stunned",
+        "Fish_Porcupinefish_A_Tell"
+      ],
+      "bytes": 366164,
+      "sha256": "1ac9db940f48a0b1894f2111364c6fbe733d824ab9fb82567ef1ad5eafc8759e",
+      "variant": "Fish_Porcupinefish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.600000023841858,
+          -0.8221208453178406,
+          -0.6201097965240479
+        ],
+        "max": [
+          1.600000023841858,
+          0.8221208453178406,
+          0.7137315273284912
+        ],
+        "dimensions": [
+          3.200000047683716,
+          1.6442416906356812,
+          1.333841323852539
+        ]
+      },
+      "periods": {
+        "Fish_Porcupinefish_A_Cruise": 0.6333333333333333,
+        "Fish_Porcupinefish_A_Tell": 1.0333333333333334,
+        "Fish_Porcupinefish_A_Active": 0.5333333333333333,
+        "Fish_Porcupinefish_A_Escape": 0.5,
+        "Fish_Porcupinefish_A_Recovery": 0.8666666666666667,
+        "Fish_Porcupinefish_A_Stunned": 1.0333333333333334,
+        "Fish_Porcupinefish_A_Restraint": 0.7666666666666667
+      },
+      "sourceMethod": "Diodon hystrix; Florida Museum porcupinefish broad head, tan-grey skin with black spots and white belly, short fins and true anchored backward-swept body spines. Relaxed uninflated stylized marine reef fish, not pea puffer. No inflation mechanic.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.1665008068084717,
+            0.5238288640975952,
+            0.24431198835372925
+          ],
+          "outwardNormal": [
+            0.5056594014167786,
+            0.7657432556152344,
+            0.3974239230155945
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            1.1665008068084717,
+            -0.5238288640975952,
+            0.24431198835372925
+          ],
+          "outwardNormal": [
+            0.5056594014167786,
+            -0.7657432556152344,
+            0.3974239230155945
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ]
+    }
+  ],
+  "note": "Local source only; actual Blender reimport/skin/animation test and Studio validation pending."
+}

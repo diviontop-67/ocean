@@ -1,0 +1,31 @@
+{
+  "OriginalFull320BlenderReferenceMaxRadiusDifferenceStuds": null,
+  "species": "MONKFISH",
+  "variant": "Fish_Monkfish_A_LOD2.glb",
+  "sha256": "66f7c7b58c03acbb4f7eb273c328161651ba4542532fca3c8057b0819d7c8d3e",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.2774466654869747,
+  "limitRadius": 2.651490147068248,
+  "maxSampledVertical": 0.7743283185735106,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated marine art candidate; exact existing PEBBLEFIN runtime fallback for geometry benchmark only, no profile or gameplay activation",
+  "ActualFreshBlenderFullEvaluationCrossChecks": 10,
+  "MaxAllVertexSkinMatrixVsActualBlenderDifferenceStuds": 4.97877949587787e-07,
+  "ExactImportedVertexWeights": 3486,
+  "ActualImportedBoneCount": 15,
+  "SkinBenchmarkMethod": "Actual imported rest matrix/weights + exact fallback rotations, 320 independent full skin poses; actual Blender armature modifier full-mesh independently matches every state at one phase."
+}

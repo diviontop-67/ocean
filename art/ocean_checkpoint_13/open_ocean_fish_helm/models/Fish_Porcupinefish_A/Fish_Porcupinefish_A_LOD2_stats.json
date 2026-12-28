@@ -1,0 +1,75 @@
+{
+  "triangles": 1716,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 2,
+  "animations": [
+    "Fish_Porcupinefish_A_Active",
+    "Fish_Porcupinefish_A_Cruise",
+    "Fish_Porcupinefish_A_Escape",
+    "Fish_Porcupinefish_A_Recovery",
+    "Fish_Porcupinefish_A_Restraint",
+    "Fish_Porcupinefish_A_Stunned",
+    "Fish_Porcupinefish_A_Tell"
+  ],
+  "bytes": 366164,
+  "sha256": "1ac9db940f48a0b1894f2111364c6fbe733d824ab9fb82567ef1ad5eafc8759e",
+  "variant": "Fish_Porcupinefish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.600000023841858,
+      -0.8221208453178406,
+      -0.6201097965240479
+    ],
+    "max": [
+      1.600000023841858,
+      0.8221208453178406,
+      0.7137315273284912
+    ],
+    "dimensions": [
+      3.200000047683716,
+      1.6442416906356812,
+      1.333841323852539
+    ]
+  },
+  "periods": {
+    "Fish_Porcupinefish_A_Cruise": 0.6333333333333333,
+    "Fish_Porcupinefish_A_Tell": 1.0333333333333334,
+    "Fish_Porcupinefish_A_Active": 0.5333333333333333,
+    "Fish_Porcupinefish_A_Escape": 0.5,
+    "Fish_Porcupinefish_A_Recovery": 0.8666666666666667,
+    "Fish_Porcupinefish_A_Stunned": 1.0333333333333334,
+    "Fish_Porcupinefish_A_Restraint": 0.7666666666666667
+  },
+  "sourceMethod": "Diodon hystrix; Florida Museum porcupinefish broad head, tan-grey skin with black spots and white belly, short fins and true anchored backward-swept body spines. Relaxed uninflated stylized marine reef fish, not pea puffer. No inflation mechanic.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1665008068084717,
+        0.5238288640975952,
+        0.24431198835372925
+      ],
+      "outwardNormal": [
+        0.5056594014167786,
+        0.7657432556152344,
+        0.3974239230155945
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.1665008068084717,
+        -0.5238288640975952,
+        0.24431198835372925
+      ],
+      "outwardNormal": [
+        0.5056594014167786,
+        -0.7657432556152344,
+        0.3974239230155945
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

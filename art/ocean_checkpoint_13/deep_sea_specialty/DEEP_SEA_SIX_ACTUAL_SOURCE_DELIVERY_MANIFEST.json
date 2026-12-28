@@ -1,0 +1,4200 @@
+{
+  "Schema": "DeepWaterSixOriginalStylizedSourceArtV1",
+  "RootActualGroupedVisualReviewed": true,
+  "ActualModelFamilies": 6,
+  "ActualGLBCount": 18,
+  "ActualAuthoredClipCount": 126,
+  "ActualAuthoredClipPoseChecks": 1638,
+  "ActualWeightedFallbackStressPoseCount": 5760,
+  "ActualConnectedEyeFreshImportedTiers": 18,
+  "ActualMaxMeshTriangles": 8280,
+  "ActualRawGLTFChecks": 5643,
+  "ActualPhysicalTransparentDomeProof": {
+    "RelativePath": "reports/ACTUAL_BARRELEYE_SHIELD_SEATING.json",
+    "SHA256": "3173874b2f32f51ba01c5a92e47728d835220985172d4558e026144c098a9841",
+    "Bytes": 2597
+  },
+  "NativeStudioVerified": false,
+  "NoNativeAssetIDsOrGameAuthorityChange": true,
+  "NoSpawnCaptureStatsOrFishEntitlement": true,
+  "PoseStressUsesExistingFallbackNotNewGameplay": true,
+  "Axis": "Blender +X head, +Z up; GLB +X head +Y up",
+  "InspectionContactNotRelativeSize": true,
+  "ActualGroupedContact": {
+    "RelativePath": "previews/DeepWaterSix_ActualGroupedContact.png",
+    "SHA256": "d3f0895991065116a3e78744cb62540a3c7720e4de55ea8c8865a9d14d79bd97",
+    "Bytes": 539066
+  },
+  "ActualOriginalSanitizedRawContact": {
+    "RelativePath": "previews/DeepWaterSix_ActualRaw.png",
+    "SHA256": "11eb40c83cdf734131635cc8c2b53afef485caef9cca7a1d0b424788c8b651e7",
+    "Bytes": 2170524
+  },
+  "ActualFreshRawContactProof": {
+    "RelativePath": "reports/ACTUAL_DEEP_WATER_SIX_CONTACT_SOURCE_PROOF.json",
+    "SHA256": "d0c6d68946d1ff25e693ce459e9d6c4a3b5848c93db6ea1f9093f85a79f1a5e1",
+    "Bytes": 9995
+  },
+  "ActualContactCompositionProof": {
+    "RelativePath": "reports/ACTUAL_DEEP_WATER_SIX_GROUPED_CONTACT_PROOF.json",
+    "SHA256": "ea337a76d5a5afec2a02a506c86640f4c2cc73439a90c8e7925e7ce48f5d7f5b",
+    "Bytes": 581
+  },
+  "ActualRawGLTFProof": {
+    "RelativePath": "reports/RAW_GLTF_GATE.json",
+    "SHA256": "c0e2d75096a1836f751d1924f31f9f2e43d8e537737b30290694d2c465244ba7",
+    "Bytes": 20501
+  },
+  "ExactPortableEditableProof": {
+    "RelativePath": "reports/ACTUAL_PORTABLE_EDITABLE_SOURCE_PROOF.json",
+    "SHA256": "3a6695a073cb73c82c8165a5bcf7c96b0514655e7b330c51399f3b7841dce948",
+    "Bytes": 9353
+  },
+  "ActualFamilies": [
+    {
+      "InternalArtistSpeciesKey": "LANTERNFISH",
+      "ActualVisualAssetKey": "Fish_DeepLanternfish_A",
+      "DisplayName": "Lanternfish",
+      "ScientificName": "Symbolophorus barnardi",
+      "PrimarySpeciesReference": "Australian Museum Barnard lanternfish and Myctophidae: https://australian.museum/learn/animals/fishes/barnards-lanternfish-symbolophorus-barnardi/ ; huge eyes, lower-side photophores, pelagic body.",
+      "SourceOnlyNoLiveSpeciesStats": true,
+      "ExactEditableMaster": {
+        "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A.blend",
+        "SHA256": "a95c1d73f7b09f8fd159e2111a7fafd927dce4288b6e6d3436c18d272429862c",
+        "Bytes": 1842261
+      },
+      "ActualPackedOriginalAtlasMaps": [
+        {
+          "RelativePath": "models/Fish_DeepLanternfish_A/textures/Fish_DeepLanternfish_A_BaseColor.png",
+          "SHA256": "a2592fda6e6abc282fcedd4c5a5d7a6de73efb47397f00343bcd0b31cd827809",
+          "Bytes": 44732
+        },
+        {
+          "RelativePath": "models/Fish_DeepLanternfish_A/textures/Fish_DeepLanternfish_A_Emission.png",
+          "SHA256": "ed0e4ad85d14d9c4c7bb439d944a77b78e442a8b170bd88dc068f8f2be2c54ea",
+          "Bytes": 6281
+        },
+        {
+          "RelativePath": "models/Fish_DeepLanternfish_A/textures/Fish_DeepLanternfish_A_ORM.png",
+          "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+          "Bytes": 3374
+        }
+      ],
+      "ActualThreeTiers": [
+        {
+          "Tier": "Near",
+          "ActualVisualAssetKey": "Fish_DeepLanternfish_A",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A.glb",
+            "SHA256": "0104b8424d84061432fa407d5bdc8cdde63b9e730595ed17ae13f2baafcdc91b",
+            "Bytes": 872004
+          },
+          "ActualTriangles": 7188,
+          "ActualMaximumSingleMeshTriangles": 7188,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.4500006437301636,
+            1.5318002700805664,
+            1.5524999499320984
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.7250005006790161,
+              -0.7659001350402832,
+              -0.6554999947547913
+            ],
+            [
+              1.7250001430511475,
+              0.7659001350402832,
+              0.8969999551773071
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 12657,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 5.960464477539063e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_DeepLanternfish_A_Active_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                16.799999237060547
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.6689586076263293,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7628238460738253,
+              "pose_vertical_half_studs": 0.8969491238688985
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Cruise_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                18.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.438592781858204,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7689001689694028,
+              "pose_vertical_half_studs": 0.896968137747034
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Escape_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                15.199999809265137
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7233726301481347,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7609827441454342,
+              "pose_vertical_half_studs": 0.8968606705925561
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Recovery_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                25.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.23977278024304166,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7718205188695586,
+              "pose_vertical_half_studs": 0.8969711775833503
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Restraint_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                22.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5605215899586538,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7661567678165764,
+              "pose_vertical_half_studs": 0.8969339246873167
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Stunned_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                31.19999885559082
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.06005222842846946,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.772914313343676,
+              "pose_vertical_half_studs": 0.8970447297012792
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Tell_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                31.19999885559082
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.35839017153362623,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7702459558158983,
+              "pose_vertical_half_studs": 0.896949183473532
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 1.806809340768159,
+          "ActualMaximumFallbackSampleVertical": 0.8970448799065068,
+          "ActualSkullEyeSharedPositions": 104,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_stats.json",
+            "SHA256": "b10c98f1ced6aae976bdf49b28b27c5a9558d817efecb0d418259d7d8bfde90c",
+            "Bytes": 2101
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_Verification.json",
+            "SHA256": "5ebf5850d4d21781392ce065b84041888f79858ed66b4f8f9c625c430e168f9d",
+            "Bytes": 3876
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_EyeTopology_Verified.json",
+            "SHA256": "59e7ed881799ab02473f804b78923dc6701d50b280ebf886d45c72f618057f38",
+            "Bytes": 1356
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "b0b7cd4e56031b5632ec20d301a8f22057d5c15ee12df0823b406cf010f0eae2",
+            "Bytes": 748
+          }
+        },
+        {
+          "Tier": "LOD1",
+          "ActualVisualAssetKey": "Fish_DeepLanternfish_A_LOD1",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1.glb",
+            "SHA256": "eb80c4a880a52c40b605a77de6293e1a64e7910aaec05ba687e86328d5929a43",
+            "Bytes": 550560
+          },
+          "ActualTriangles": 3976,
+          "ActualMaximumSingleMeshTriangles": 3976,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.4500006437301636,
+            1.5318002700805664,
+            1.5524999499320984
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.7250005006790161,
+              -0.7659001350402832,
+              -0.6554999947547913
+            ],
+            [
+              1.7250001430511475,
+              0.7659001350402832,
+              0.8969999551773071
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 6846,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.940696716308594e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_DeepLanternfish_A_Active_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                16.799999237060547
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.6689586076263293,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7585183771332353,
+              "pose_vertical_half_studs": 0.8969496007059676
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Cruise_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                18.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.438592781858204,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.764609525704986,
+              "pose_vertical_half_studs": 0.8969684357702022
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Escape_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                15.199999809265137
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7233726301481347,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7566727628123509,
+              "pose_vertical_half_studs": 0.8968615646620609
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Recovery_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                25.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.23977278024304166,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7675369646816401,
+              "pose_vertical_half_studs": 0.8969714756065186
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Restraint_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                22.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5605215899586538,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7618594435803017,
+              "pose_vertical_half_studs": 0.8969345207336532
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Stunned_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                31.19999885559082
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.06005222842846946,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7686334082810016,
+              "pose_vertical_half_studs": 0.8970440740503091
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Tell_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                31.19999885559082
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.35839017153362623,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.765958582331799,
+              "pose_vertical_half_studs": 0.8969496007059676
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 1.8026089324277,
+          "ActualMaximumFallbackSampleVertical": 0.8970442242555139,
+          "ActualSkullEyeSharedPositions": 80,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_stats.json",
+            "SHA256": "031f7295ec0c1977ef795c01d171054c5fd2bc1afcdd23d88fd237144268e7ba",
+            "Bytes": 2106
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_Verification.json",
+            "SHA256": "ce43945ba813e5035d45ba1ce16a081652e547bed087f831e2145e60e71644d0",
+            "Bytes": 3882
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "57e1f34ee7fe94708d191229b690567f718695ba908f3a7ba37bf6eb4cee6f45",
+            "Bytes": 1360
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "cad9f29cf681fabd8ec3ef69da5be76fb6df8c789a990ab8aa6794dfc0477f83",
+            "Bytes": 751
+          }
+        },
+        {
+          "Tier": "LOD2",
+          "ActualVisualAssetKey": "Fish_DeepLanternfish_A_LOD2",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2.glb",
+            "SHA256": "2292ab9f4066eca465717ed3cba997075871fd67e3f018def3347950b175e13d",
+            "Bytes": 376512
+          },
+          "ActualTriangles": 2156,
+          "ActualMaximumSingleMeshTriangles": 2156,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.4500006437301636,
+            1.5318002700805664,
+            1.5522443652153015
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.7250005006790161,
+              -0.7659001350402832,
+              -0.6554999947547913
+            ],
+            [
+              1.7250001430511475,
+              0.7659001350402832,
+              0.8967443704605103
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 3709,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 7.171183824539185e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_DeepLanternfish_A_Active_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                16.799999237060547
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.6689586076263293,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7656454175495013,
+              "pose_vertical_half_studs": 0.8966957445712359
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Cruise_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                18.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.438592781858204,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.771712063515689,
+              "pose_vertical_half_studs": 0.8967140431937676
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Escape_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                15.199999809265137
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7233726301481347,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7638072608437192,
+              "pose_vertical_half_studs": 0.8966094966663387
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Recovery_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                25.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.23977278024304166,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7746277861326953,
+              "pose_vertical_half_studs": 0.8967170234254503
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Restraint_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                22.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5605215899586538,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.76897302317795,
+              "pose_vertical_half_studs": 0.8966809626220897
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Stunned_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                31.19999885559082
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.06005222842846946,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.7757198514084134,
+              "pose_vertical_half_studs": 0.8967860455912214
+            },
+            {
+              "clip": "Fish_DeepLanternfish_A_Tell_Fish_DeepLanternfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                31.19999885559082
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.35839017153362623,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.773055716075945,
+              "pose_vertical_half_studs": 0.8966957445712359
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 1.8095623290735592,
+          "ActualMaximumFallbackSampleVertical": 0.8967860169736035,
+          "ActualSkullEyeSharedPositions": 48,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_stats.json",
+            "SHA256": "a159aca307df7438e89ba5512d6a7b79380027928c206805b5dabcc3da7e2459",
+            "Bytes": 2105
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_Verification.json",
+            "SHA256": "cc11c3a57c1d1dbf7405278eb0423101fc0a1442020fd0cdeff2dc7784435e37",
+            "Bytes": 3879
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "9ec5cdafbffc2a653a18ce3e89b3afef67c0e6d056bddfb8f986cb2ce70cd43d",
+            "Bytes": 1360
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "128f63b1b482355c8903e03fec7e5739d061e979b108b397eb79a4be5b78e48d",
+            "Bytes": 754
+          }
+        }
+      ],
+      "ActualLODComparisonProof": {
+        "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_AllLODs_Verified.json",
+        "SHA256": "c9982dc6f14518b3960c47d955a61b5628f0e9c28c46672c988c99e937f41463",
+        "Bytes": 13833
+      },
+      "ActualIndividualArtistManifest": {
+        "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_manifest.json",
+        "SHA256": "726e4c8871ae92f60a0d46f9394d13fcb8596cebbda9c808cb4f39190f88e794",
+        "Bytes": 7623
+      },
+      "ActualGroupedRawPreviewAssociation": {
+        "SpeciesVisualKey": "Fish_DeepLanternfish_A",
+        "DisplayName": "Lanternfish",
+        "ScientificName": "Symbolophorus barnardi",
+        "ActualRawRelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A.glb",
+        "ActualRawSHA256": "0104b8424d84061432fa407d5bdc8cdde63b9e730595ed17ae13f2baafcdc91b",
+        "ActualNearTriangles": 7188,
+        "ActualEvaluatedPoseVertices": 12699,
+        "ActualUniformInspectionScale": 1.3136361435993062,
+        "ActualModelTransformMatrixBlender": [
+          1.293679118156433,
+          0.2281104475259781,
+          2.1179185072384143e-09,
+          -5.120980262756348,
+          -0.22686083614826202,
+          1.2865921258926392,
+          -0.13731251657009125,
+          0.0,
+          -0.02384406514465809,
+          0.13522644340991974,
+          1.3064398765563965,
+          2.0799999237060547,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ActualOriginalEvaluatedBounds": [
+          [
+            -1.680470585823059,
+            -0.9999999403953552,
+            -1.0
+          ],
+          [
+            1.7250001430511475,
+            0.9999999403953552,
+            1.0
+          ]
+        ],
+        "ActualWorldInspectionBounds": [
+          [
+            -7.220000267028809,
+            -1.2865920066833496,
+            0.7735600471496582
+          ],
+          [
+            -2.879999876022339,
+            1.2865920066833496,
+            3.386439800262451
+          ]
+        ],
+        "ActualProjectedBoundingBoxPixels": [
+          56,
+          138,
+          518,
+          417
+        ]
+      }
+    },
+    {
+      "InternalArtistSpeciesKey": "DEEPHATCHETFISH",
+      "ActualVisualAssetKey": "Fish_DeepHatchetfish_A",
+      "DisplayName": "Deep Hatchetfish",
+      "ScientificName": "Argyropelecus gigas",
+      "PrimarySpeciesReference": "Australian Museum Giant Hatchetfish: https://australian.museum/learn/animals/fishes/giant-hatchetfish-argyropelecus-gigas/ ; body deep compressed hatchet blade, posterior handle, upward-directed eyes and photophores; brown top, black ventral head. Monterey Bay Aquarium hatchetfish: https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/hatchetfish",
+      "SourceOnlyNoLiveSpeciesStats": true,
+      "ExactEditableMaster": {
+        "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A.blend",
+        "SHA256": "26af1bc08c93ec2b6decb6c3e5a0b4a27e259f80a2e0b5acc2960d03d2bd36b0",
+        "Bytes": 1977421
+      },
+      "ActualPackedOriginalAtlasMaps": [
+        {
+          "RelativePath": "models/Fish_DeepHatchetfish_A/textures/Fish_DeepHatchetfish_A_BaseColor.png",
+          "SHA256": "2512b1036a4f92d4e6d9d29ab1dec58ed44fe41d57977d2f4fefa870dd374f9d",
+          "Bytes": 44761
+        },
+        {
+          "RelativePath": "models/Fish_DeepHatchetfish_A/textures/Fish_DeepHatchetfish_A_Emission.png",
+          "SHA256": "9b63b3472f1634ad8b51c218c2118a5824573fc32b744eccbc3d549647c3c966",
+          "Bytes": 4090
+        },
+        {
+          "RelativePath": "models/Fish_DeepHatchetfish_A/textures/Fish_DeepHatchetfish_A_ORM.png",
+          "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+          "Bytes": 3374
+        }
+      ],
+      "ActualThreeTiers": [
+        {
+          "Tier": "Near",
+          "ActualVisualAssetKey": "Fish_DeepHatchetfish_A",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A.glb",
+            "SHA256": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+            "Bytes": 807080
+          },
+          "ActualTriangles": 6412,
+          "ActualMaximumSingleMeshTriangles": 6412,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.2500003576278687,
+            0.890500009059906,
+            2.374280095100403
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.6250003576278687,
+              -0.4452499747276306,
+              -1.3797801733016968
+            ],
+            [
+              1.625,
+              0.4452500343322754,
+              0.994499921798706
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 11087,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.705522537231445e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_DeepHatchetfish_A_Active_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                26.400001525878906
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5145123609195548,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6435231277499962,
+              "pose_vertical_half_studs": 1.379780021471608
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Cruise_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3396189809044361,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6474055437339112,
+              "pose_vertical_half_studs": 1.379780021471608
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Escape_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5517446718021385,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6424079730769925,
+              "pose_vertical_half_studs": 1.379780021471608
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Recovery_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                41.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.182506013941138,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6494589409021172,
+              "pose_vertical_half_studs": 1.379780021471608
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Restraint_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                36.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.4298142331005688,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6456086157157308,
+              "pose_vertical_half_studs": 1.379780021471608
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Stunned_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                49.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.04569428640844224,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6501846639157827,
+              "pose_vertical_half_studs": 1.379780021471608
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Tell_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                49.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.2731494571429819,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6484202719059464,
+              "pose_vertical_half_studs": 1.379780021471608
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 1.682476905964681,
+          "ActualMaximumFallbackSampleVertical": 1.379780021471608,
+          "ActualSkullEyeSharedPositions": 80,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_stats.json",
+            "SHA256": "10bca82c3565220d730d438e9321eba407cd78de9641d5abc4a845c427f2b95a",
+            "Bytes": 2222
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_Verification.json",
+            "SHA256": "f854ac3d38e69780a3759c5985689666f092faa529fa664dbaf87c37e6a50da4",
+            "Bytes": 3841
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_EyeTopology_Verified.json",
+            "SHA256": "7297763025408eccacd3234a9587560efb196ab33ee8539485e769a827d6641b",
+            "Bytes": 1355
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "dad31e9a0d51bdf136fcc6d92dcb145e07e5cdb46c45fabf415aca64665c13c5",
+            "Bytes": 751
+          }
+        },
+        {
+          "Tier": "LOD1",
+          "ActualVisualAssetKey": "Fish_DeepHatchetfish_A_LOD1",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1.glb",
+            "SHA256": "be7a4510547d45b73afff8b9c78b676729dace04fd1d3c6d7cb30f445481b916",
+            "Bytes": 521740
+          },
+          "ActualTriangles": 3428,
+          "ActualMaximumSingleMeshTriangles": 3428,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.2500003576278687,
+            0.890500009059906,
+            2.3751165866851807
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.6250003576278687,
+              -0.4452499747276306,
+              -1.3806166648864746
+            ],
+            [
+              1.625,
+              0.4452500343322754,
+              0.994499921798706
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 5944,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.426125764846802e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_DeepHatchetfish_A_Active_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                26.400001525878906
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5145123609195548,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6396613269886098,
+              "pose_vertical_half_studs": 1.3806165129643388
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Cruise_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3396189809044361,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6435528653797973,
+              "pose_vertical_half_studs": 1.3806165129643388
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Escape_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5517446718021385,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6385435440658247,
+              "pose_vertical_half_studs": 1.3806165129643388
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Recovery_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                41.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.182506013941138,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6456110699356796,
+              "pose_vertical_half_studs": 1.3806165129643388
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Restraint_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                36.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.4298142331005688,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6417517205383896,
+              "pose_vertical_half_studs": 1.3806165129643388
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Stunned_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                49.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.04569428640844224,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6463384891314916,
+              "pose_vertical_half_studs": 1.3806165129643388
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Tell_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                49.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.2731494571429819,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6445699707228612,
+              "pose_vertical_half_studs": 1.3806165129643388
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 1.678704719382597,
+          "ActualMaximumFallbackSampleVertical": 1.3806165129643388,
+          "ActualSkullEyeSharedPositions": 56,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_stats.json",
+            "SHA256": "d899f5641c7fb657202acdb0a8123344d9d4247a5961e865ed7d9fabd592e7d3",
+            "Bytes": 2227
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_Verification.json",
+            "SHA256": "3b0e5c48c20e0aa89b4f3f795a4480c0cd8ee2fec0927b5ab0895165bc9f7635",
+            "Bytes": 3854
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "27f3adad0dad080f815fabf6340737830c131e5d06aaa3141d08ac9c5eb0694d",
+            "Bytes": 1360
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "e1231458f4a656d4f7310559db6354a69278c7d918e549dd6e7d443e12086e97",
+            "Bytes": 757
+          }
+        },
+        {
+          "Tier": "LOD2",
+          "ActualVisualAssetKey": "Fish_DeepHatchetfish_A_LOD2",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2.glb",
+            "SHA256": "727ed6dbe6db0920fb9e735c7cef6a8a09b35e1a85f58a6fff64b5a0bb4c772c",
+            "Bytes": 374492
+          },
+          "ActualTriangles": 1912,
+          "ActualMaximumSingleMeshTriangles": 1912,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.2464945316314697,
+            0.887370377779007,
+            2.374280095100403
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.6214945316314697,
+              -0.4436851441860199,
+              -1.3797801733016968
+            ],
+            [
+              1.625,
+              0.44368523359298706,
+              0.994499921798706
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 3287,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.195638656616211e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_DeepHatchetfish_A_Active_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                26.400001525878906
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5132731000970615,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6438022841993707,
+              "pose_vertical_half_studs": 1.3812700189508755
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Cruise_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3387970154868902,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.647626605677805,
+              "pose_vertical_half_studs": 1.3812700189508755
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Escape_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5504178379150014,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6427039801435657,
+              "pose_vertical_half_studs": 1.3812700189508755
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Recovery_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                41.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.18206345315314065,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6496484961263822,
+              "pose_vertical_half_studs": 1.3812700189508755
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Restraint_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                36.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.4287738191749851,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.6458566784416295,
+              "pose_vertical_half_studs": 1.3812700189508755
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Stunned_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                49.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.04558347179225559,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.650362281509121,
+              "pose_vertical_half_studs": 1.3812700189508755
+            },
+            {
+              "clip": "Fish_DeepHatchetfish_A_Tell_Fish_DeepHatchetfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                49.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.2724873754214925,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.648625820974779,
+              "pose_vertical_half_studs": 1.3812700189508755
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 1.6827411206960214,
+          "ActualMaximumFallbackSampleVertical": 1.3812700189508755,
+          "ActualSkullEyeSharedPositions": 40,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_stats.json",
+            "SHA256": "2936c88db22dd115e8e13efa57d90f216a8e57c874e6bdc16178f6c2e2d04b0f",
+            "Bytes": 2255
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_Verification.json",
+            "SHA256": "9e3a9ed8b20d1a086e2ef2698793ca70b3f02d6707c32c548ed29857f954b5c5",
+            "Bytes": 3851
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "9d883a12abe1409842608fdbd979a31ac02459e75a80186b015ea3e8a8c890d1",
+            "Bytes": 1360
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "c9f8ccc578ffd4fe487e8a6ff68230463030fa0a3c980daa467ff45bc758e870",
+            "Bytes": 758
+          }
+        }
+      ],
+      "ActualLODComparisonProof": {
+        "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_AllLODs_Verified.json",
+        "SHA256": "0d0f5f4d675e1c1f014ad554451ace21807101f5abc53d16725c8af696fbe8dd",
+        "Bytes": 13748
+      },
+      "ActualIndividualArtistManifest": {
+        "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_manifest.json",
+        "SHA256": "316ea82c201d4271f93e1be55f277391dcfd53dd556de0977eafee9b97afaa31",
+        "Bytes": 8187
+      },
+      "ActualGroupedRawPreviewAssociation": {
+        "SpeciesVisualKey": "Fish_DeepHatchetfish_A",
+        "DisplayName": "Deep Hatchetfish",
+        "ScientificName": "Argyropelecus gigas",
+        "ActualRawRelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A.glb",
+        "ActualRawSHA256": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+        "ActualNearTriangles": 6412,
+        "ActualEvaluatedPoseVertices": 11129,
+        "ActualUniformInspectionScale": 1.3520963585802857,
+        "ActualModelTransformMatrixBlender": [
+          1.322549819946289,
+          -0.2811166048049927,
+          -1.2703215146459002e-09,
+          0.012609544210135937,
+          0.28073135018348694,
+          1.320737361907959,
+          -0.07076316326856613,
+          0.0,
+          0.01471248921006918,
+          0.06921682506799698,
+          1.350243330001831,
+          2.332289218902588,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ActualOriginalEvaluatedBounds": [
+          [
+            -1.598213791847229,
+            -0.9999999403953552,
+            -1.3797801733016968
+          ],
+          [
+            1.625,
+            0.9999999403953552,
+            1.0
+          ]
+        ],
+        "ActualWorldInspectionBounds": [
+          [
+            -2.169999837875366,
+            -1.3207372426986694,
+            0.47746741771698
+          ],
+          [
+            2.1700000762939453,
+            1.3207372426986694,
+            3.682532548904419
+          ]
+        ],
+        "ActualProjectedBoundingBoxPixels": [
+          594,
+          107,
+          1055,
+          448
+        ]
+      }
+    },
+    {
+      "InternalArtistSpeciesKey": "VIPERFISH",
+      "ActualVisualAssetKey": "Fish_PacificViperfish_A",
+      "DisplayName": "Viperfish",
+      "ScientificName": "Chauliodus macouni",
+      "PrimarySpeciesReference": "Monterey Bay Aquarium Pacific Viperfish: https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/pacific-viperfish ; elongated body and massive mouth with long interlocking pointed teeth.",
+      "SourceOnlyNoLiveSpeciesStats": true,
+      "ExactEditableMaster": {
+        "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A.blend",
+        "SHA256": "dfe6949cd3f071c01fac7047bce01fdedea22de260638d8e3067958fb73c8b1a",
+        "Bytes": 2073597
+      },
+      "ActualPackedOriginalAtlasMaps": [
+        {
+          "RelativePath": "models/Fish_PacificViperfish_A/textures/Fish_PacificViperfish_A_BaseColor.png",
+          "SHA256": "f8f844deb04b56c4ae4709dd4436b971891e0a3dca8314162fd95fbb5e641e7a",
+          "Bytes": 32212
+        },
+        {
+          "RelativePath": "models/Fish_PacificViperfish_A/textures/Fish_PacificViperfish_A_Emission.png",
+          "SHA256": "8d68d9c44c10f0f98a5bf3b38649169303bd9003bcbe5beea3fd5dae2f26ab3f",
+          "Bytes": 5345
+        },
+        {
+          "RelativePath": "models/Fish_PacificViperfish_A/textures/Fish_PacificViperfish_A_ORM.png",
+          "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+          "Bytes": 3374
+        }
+      ],
+      "ActualThreeTiers": [
+        {
+          "Tier": "Near",
+          "ActualVisualAssetKey": "Fish_PacificViperfish_A",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A.glb",
+            "SHA256": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+            "Bytes": 1074988
+          },
+          "ActualTriangles": 8280,
+          "ActualMaximumSingleMeshTriangles": 8280,
+          "ActualRestDimensionsBlenderXYZ": [
+            5.8011767864227295,
+            1.7468438148498535,
+            1.8284385204315186
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -2.9000003337860107,
+              -0.873421847820282,
+              -0.8192387819290161
+            ],
+            [
+              2.9011764526367188,
+              0.8734219670295715,
+              1.0091997385025024
+            ]
+          ],
+          "ActualRigBoneCount": 15,
+          "ActualVertexWeightCount": 16292,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.705522537231445e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Jaw"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_PacificViperfish_A_Active_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                21.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.4818890584657172,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9377176740488316,
+              "pose_vertical_half_studs": 1.0088823893276888
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Cruise_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.9838868176904418,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.933847973873799,
+              "pose_vertical_half_studs": 1.0089090867917871
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Escape_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                20.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.6146016647138017,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.933303067767171,
+              "pose_vertical_half_studs": 1.0087596286668787
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Recovery_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5305444919635458,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.933301835155129,
+              "pose_vertical_half_studs": 1.0090597367677714
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Restraint_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.250131903592933,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.937769740488528,
+              "pose_vertical_half_studs": 1.008872377778652
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Stunned_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                40.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.1331419263040328,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9333022646826463,
+              "pose_vertical_half_studs": 1.0090945388191854
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Tell_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                40.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7942556057429279,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.93786126812634,
+              "pose_vertical_half_studs": 1.0089198134514696
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 2.987579368190084,
+          "ActualMaximumFallbackSampleVertical": 1.0090957306702613,
+          "ActualSkullEyeSharedPositions": 80,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_stats.json",
+            "SHA256": "f81cfdd6cc8b3ae1d9d0e85ab4c111c9ae1b83b5b9357706eb4e62f66d32ded1",
+            "Bytes": 2113
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_Verification.json",
+            "SHA256": "7b00e1f9fd7c1d79c40ca649181b490e589c36da5c55c9285dfc8fba06cffba8",
+            "Bytes": 3829
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_EyeTopology_Verified.json",
+            "SHA256": "70a3c30a5afdb14a21c5d4086ae6a828c59d25b4d1001aaac9e2e0fbfea8c793",
+            "Bytes": 1356
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "93d9d3ffae86193e46d38d14970e0447f8d724200b753435520987a3787cc862",
+            "Bytes": 747
+          }
+        },
+        {
+          "Tier": "LOD1",
+          "ActualVisualAssetKey": "Fish_PacificViperfish_A_LOD1",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1.glb",
+            "SHA256": "e269134036094c325a80a4840633657d5eec7915fc539b02e268070bb4c75720",
+            "Bytes": 673248
+          },
+          "ActualTriangles": 4520,
+          "ActualMaximumSingleMeshTriangles": 4520,
+          "ActualRestDimensionsBlenderXYZ": [
+            5.8011767864227295,
+            1.738778293132782,
+            1.8240780234336853
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -2.9000003337860107,
+              -0.8693891167640686,
+              -0.8148782849311829
+            ],
+            [
+              2.9011764526367188,
+              0.8693891763687134,
+              1.0091997385025024
+            ]
+          ],
+          "ActualRigBoneCount": 15,
+          "ActualVertexWeightCount": 9000,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.690403774380684e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Jaw"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_PacificViperfish_A_Active_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                21.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.4818890584657172,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9377176740488316,
+              "pose_vertical_half_studs": 1.008881435846828
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Cruise_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.9838868176904418,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.933847973873799,
+              "pose_vertical_half_studs": 1.0089082524960342
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Escape_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                20.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.6146016647138017,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.933303067767171,
+              "pose_vertical_half_studs": 1.0087579600753727
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Recovery_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5305444919635458,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.933301835155129,
+              "pose_vertical_half_studs": 1.0090597367677714
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Restraint_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.250131903592933,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.937769740488528,
+              "pose_vertical_half_studs": 1.008871185927576
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Stunned_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                40.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.1331419263040328,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9333022646826463,
+              "pose_vertical_half_studs": 1.0090945388191854
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Tell_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                40.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7942556057429279,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.93786126812634,
+              "pose_vertical_half_studs": 1.0089192175259316
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 2.982084676282371,
+          "ActualMaximumFallbackSampleVertical": 1.0090957306702613,
+          "ActualSkullEyeSharedPositions": 56,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_stats.json",
+            "SHA256": "c2db517e06453d17f3a91a97dfe2a8233393c4facc2185dc9699d4d6682f855f",
+            "Bytes": 2121
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_Verification.json",
+            "SHA256": "45ca16ab90cd045d46faf54977e0d13c1081ee6d8c55dd662d835141499cfb46",
+            "Bytes": 3832
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "8eb9ba77bdb34f2621df45b1913c642e036ee394c09b81dc6350d2b9afbf0b4b",
+            "Bytes": 1333
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "be2ee1d4495476526003a0419dcb317a56d42b52fd2ba0aa48a09a9902185d03",
+            "Bytes": 752
+          }
+        },
+        {
+          "Tier": "LOD2",
+          "ActualVisualAssetKey": "Fish_PacificViperfish_A_LOD2",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2.glb",
+            "SHA256": "3fe6a956d928c5505d1e5a824c3b7440551c973c7fb70c39f0e6cad7d98f5e3b",
+            "Bytes": 464392
+          },
+          "ActualTriangles": 2532,
+          "ActualMaximumSingleMeshTriangles": 2532,
+          "ActualRestDimensionsBlenderXYZ": [
+            5.794920206069946,
+            1.71121484041214,
+            1.831494688987732
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -2.8937437534332275,
+              -0.8556073904037476,
+              -0.8235996961593628
+            ],
+            [
+              2.9011764526367188,
+              0.8556074500083923,
+              1.0078949928283691
+            ]
+          ],
+          "ActualRigBoneCount": 15,
+          "ActualVertexWeightCount": 5213,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.940696716308594e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Jaw"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_PacificViperfish_A_Active_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                21.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.4802926905664986,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9408894289700176,
+              "pose_vertical_half_studs": 1.0086663528576907
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Cruise_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.9828423621062871,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9370155508099174,
+              "pose_vertical_half_studs": 1.008692959832355
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Escape_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                20.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.6128553268696448,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.936470056386501,
+              "pose_vertical_half_studs": 1.008543936911477
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Recovery_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5299837330000702,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9364688224436493,
+              "pose_vertical_half_studs": 1.0088400737326295
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Restraint_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.2487933710738954,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9409415516240967,
+              "pose_vertical_half_studs": 1.008656330499521
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Stunned_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                40.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.13300146985595862,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9364692524349127,
+              "pose_vertical_half_studs": 1.0088762258103123
+            },
+            {
+              "clip": "Fish_PacificViperfish_A_Tell_Fish_PacificViperfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                40.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7934130648654735,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.9410331780812187,
+              "pose_vertical_half_studs": 1.0087038173870388
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 2.987796394918007,
+          "ActualMaximumFallbackSampleVertical": 1.0088770610068265,
+          "ActualSkullEyeSharedPositions": 32,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_stats.json",
+            "SHA256": "2c97bb809266a2a98beb245846cc665bc2ea67b04f35ffe476a41220990cb163",
+            "Bytes": 2120
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_Verification.json",
+            "SHA256": "29829f958185f38e8d808ee71a0732991a49ceb61e65b04701ff898d4e043e71",
+            "Bytes": 3835
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "9b0ddba5ef9dcade0af7adfa75f81932b9f24a99fb9bd8b6ee323ffaa4222f8f",
+            "Bytes": 1359
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "e722847707a2dee9a04774d65f37818927a8df4562ba5a57d61d3dd358df1767",
+            "Bytes": 752
+          }
+        }
+      ],
+      "ActualLODComparisonProof": {
+        "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_AllLODs_Verified.json",
+        "SHA256": "04e9490de86b11cc6b127574bcf7cdb94f23573f26b63c3e51a4dd8556f59ca4",
+        "Bytes": 13688
+      },
+      "ActualIndividualArtistManifest": {
+        "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_manifest.json",
+        "SHA256": "639ce34f6a24b42b4d545faf60b3de743f4ea39d1294231566095b3d0212cbc5",
+        "Bytes": 7660
+      },
+      "ActualGroupedRawPreviewAssociation": {
+        "SpeciesVisualKey": "Fish_PacificViperfish_A",
+        "DisplayName": "Viperfish",
+        "ScientificName": "Chauliodus macouni",
+        "ActualRawRelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A.glb",
+        "ActualRawSHA256": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+        "ActualNearTriangles": 8280,
+        "ActualEvaluatedPoseVertices": 16334,
+        "ActualUniformInspectionScale": 0.7808904107502889,
+        "ActualModelTransformMatrixBlender": [
+          0.7732908129692078,
+          0.10867888480424881,
+          1.5560493171751233e-10,
+          4.939272880554199,
+          -0.10826533287763596,
+          0.7703481316566467,
+          -0.06805906444787979,
+          -0.05884808674454689,
+          -0.009471987374126911,
+          0.06739671528339386,
+          0.7779188752174377,
+          2.0799999237060547,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ActualOriginalEvaluatedBounds": [
+          [
+            -2.7679662704467773,
+            -0.9999999403953552,
+            -1.0
+          ],
+          [
+            2.918383836746216,
+            0.9999999403953552,
+            1.0073518753051758
+          ]
+        ],
+        "ActualWorldInspectionBounds": [
+          [
+            2.880000114440918,
+            -0.8482989072799683,
+            1.3020811080932617
+          ],
+          [
+            7.220000267028809,
+            0.8482987880706787,
+            2.8579187393188477
+          ]
+        ],
+        "ActualProjectedBoundingBoxPixels": [
+          1131,
+          195,
+          1593,
+          360
+        ]
+      }
+    },
+    {
+      "InternalArtistSpeciesKey": "BARRELEYE",
+      "ActualVisualAssetKey": "Fish_Barreleye_A",
+      "DisplayName": "Barreleye",
+      "ScientificName": "Macropinna microstoma",
+      "PrimarySpeciesReference": "MBARI primary ROV observations: https://www.mbari.org/animal/barreleye-fish/ ; green rotating tubular eyes within transparent fluid-filled shield, small mouth, broad flat fins.",
+      "SourceOnlyNoLiveSpeciesStats": true,
+      "ExactEditableMaster": {
+        "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A.blend",
+        "SHA256": "b50765664505ecf815fd9e95a4f68aa0fd9f8395f60f80a89d882da2e2a501e1",
+        "Bytes": 2247677
+      },
+      "ActualPackedOriginalAtlasMaps": [
+        {
+          "RelativePath": "models/Fish_Barreleye_A/textures/Fish_Barreleye_A_BaseColor.png",
+          "SHA256": "a1b8595c104f1d6789721eaf9cdde0421e793cf3a999cf539dfa2adb35151981",
+          "Bytes": 28560
+        },
+        {
+          "RelativePath": "models/Fish_Barreleye_A/textures/Fish_Barreleye_A_ORM.png",
+          "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+          "Bytes": 3374
+        }
+      ],
+      "ActualThreeTiers": [
+        {
+          "Tier": "Near",
+          "ActualVisualAssetKey": "Fish_Barreleye_A",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A.glb",
+            "SHA256": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8",
+            "Bytes": 835684
+          },
+          "ActualTriangles": 7408,
+          "ActualMaximumSingleMeshTriangles": 6328,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.950000047683716,
+            2.6860002279281616,
+            1.7004360556602478
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.975000023841858,
+              -1.343000054359436,
+              -0.7149500250816345
+            ],
+            [
+              1.975000023841858,
+              1.3430001735687256,
+              0.9854860305786133
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 11568,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.705522537231445e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_Barreleye_A_Active_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.36492531570601455,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9971331656036853,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Cruise_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                37.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.23726071201398474,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9981874774164443,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Escape_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3911774233097841,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9968390589750378,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Recovery_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                52.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.1270115958032617,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9987216835534298,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Restraint_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                46.39999771118164
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3010317728453555,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9977012931437041,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Stunned_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                63.20000457763672
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.031767223200536675,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9988919418943882,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Tell_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                63.20000457763672
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.19046554738684413,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9984552233215016,
+              "pose_vertical_half_studs": 0.9854860186819967
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 2.038235627009876,
+          "ActualMaximumFallbackSampleVertical": 0.9854860186819967,
+          "ActualSkullEyeSharedPositions": 72,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_stats.json",
+            "SHA256": "ff99dc41ae7b9d8a5903d7fdf04f480e4485b30e8924d3712c400be938358a51",
+            "Bytes": 1936
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_Verification.json",
+            "SHA256": "946bfab59ebcb0989a2a7167aa4daeba37c548e86a4637b689f5bed0f5d5d573",
+            "Bytes": 3785
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_EyeTopology_Verified.json",
+            "SHA256": "2859f16857abf2a234251f91de5c81277b199aff874232b38dedfb0e9a3603fb",
+            "Bytes": 1438
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_RuntimeMotion_Verified.json",
+            "SHA256": "199ef594f2d09fc2efdccd4a88bda1474c655e679eea5a5dc94ba1de4c2a8938",
+            "Bytes": 740
+          }
+        },
+        {
+          "Tier": "LOD1",
+          "ActualVisualAssetKey": "Fish_Barreleye_A_LOD1",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1.glb",
+            "SHA256": "0a748a3cd2b9c2d370784471ccc78812c06b920f99d179179ce2419992ce7023",
+            "Bytes": 531440
+          },
+          "ActualTriangles": 3820,
+          "ActualMaximumSingleMeshTriangles": 3340,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.950000047683716,
+            2.6860002279281616,
+            1.7004360556602478
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.975000023841858,
+              -1.343000054359436,
+              -0.7149500250816345
+            ],
+            [
+              1.975000023841858,
+              1.3430001735687256,
+              0.9854860305786133
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 6131,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 5.960464477539063e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_Barreleye_A_Active_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.36492531570601455,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.001548992484765,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Cruise_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                37.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.23726071201398474,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.002600979493038,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Escape_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3911774233097841,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.001255534810809,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Recovery_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                52.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.1270115958032617,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.0031340086148104,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Restraint_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                46.39999771118164
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3010317728453555,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.0021158669743895,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Stunned_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                63.20000457763672
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.031767223200536675,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.003303891957708,
+              "pose_vertical_half_studs": 0.9854860186819967
+            },
+            {
+              "clip": "Fish_Barreleye_A_Tell_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                63.20000457763672
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.19046554738684413,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.002868135395732,
+              "pose_vertical_half_studs": 0.9854860186819967
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 2.0425625961950162,
+          "ActualMaximumFallbackSampleVertical": 0.9854860186819967,
+          "ActualSkullEyeSharedPositions": 48,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_stats.json",
+            "SHA256": "43e6e5514cadfa9b4e42ae1d979c9320c6e42528fa0ba4c2302a730262a6a3d0",
+            "Bytes": 1941
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_Verification.json",
+            "SHA256": "878efa2329957a2c15f92d9aae33d426cf8dc01f5f6a2fde7a3d275c0b6d74b0",
+            "Bytes": 3783
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "b49a021a2998fedf95cf49a47d65d65fa46c1205d07a53f10281cb0035de9472",
+            "Bytes": 1431
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "a78e085dab74c907f94b278fab38b0a0ed8cec60c1542e2382bfa45b1f2e4cd1",
+            "Bytes": 746
+          }
+        },
+        {
+          "Tier": "LOD2",
+          "ActualVisualAssetKey": "Fish_Barreleye_A_LOD2",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2.glb",
+            "SHA256": "ea072c07a877e62631bc7cace0a134194875523c09ed899ac26a7b26c7b9ee08",
+            "Bytes": 379324
+          },
+          "ActualTriangles": 2136,
+          "ActualMaximumSingleMeshTriangles": 1912,
+          "ActualRestDimensionsBlenderXYZ": [
+            3.9322192668914795,
+            2.6860002279281616,
+            1.7004360556602478
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -1.9572192430496216,
+              -1.343000054359436,
+              -0.7149500250816345
+            ],
+            [
+              1.975000023841858,
+              1.3430001735687256,
+              0.9854860305786133
+            ]
+          ],
+          "ActualRigBoneCount": 14,
+          "ActualVertexWeightCount": 3400,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.940696716308594e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_Barreleye_A_Active_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.3634896180817255,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.999348908345742,
+              "pose_vertical_half_studs": 0.9899422073334121
+            },
+            {
+              "clip": "Fish_Barreleye_A_Cruise_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                37.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.23632899810773958,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.0003270118885035,
+              "pose_vertical_half_studs": 0.9899422073334121
+            },
+            {
+              "clip": "Fish_Barreleye_A_Escape_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.389640499913196,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9990755941202056,
+              "pose_vertical_half_studs": 0.9899422073334121
+            },
+            {
+              "clip": "Fish_Barreleye_A_Recovery_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                52.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.12651346926407006,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.000820465376637,
+              "pose_vertical_half_studs": 0.9899422073334121
+            },
+            {
+              "clip": "Fish_Barreleye_A_Restraint_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                46.39999771118164
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.2998492456775731,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 1.9998761493295172,
+              "pose_vertical_half_studs": 0.9899422073334121
+            },
+            {
+              "clip": "Fish_Barreleye_A_Stunned_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                63.20000457763672
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.03164263826172881,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.000975224037334,
+              "pose_vertical_half_studs": 0.9899422073334121
+            },
+            {
+              "clip": "Fish_Barreleye_A_Tell_Fish_Barreleye_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                63.20000457763672
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.1897179573008773,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 2.000574662203931,
+              "pose_vertical_half_studs": 0.9899422073334121
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 2.040741766816527,
+          "ActualMaximumFallbackSampleVertical": 0.9899422073334121,
+          "ActualSkullEyeSharedPositions": 40,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_stats.json",
+            "SHA256": "6cf920b6625b6a6261fa131aaa43efd6d2b4f295c002dde90bae5dc75b414755",
+            "Bytes": 1943
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_Verification.json",
+            "SHA256": "e29a263a5ffb8b4bd145ff11ddcf3d8945d45e3720d6d1fe1634028457e776f3",
+            "Bytes": 3782
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "6784964c4f6dc3af03a234a7330414b99908a5eac19c4a16d48a8e9777d7167b",
+            "Bytes": 1430
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "ba4922df26281da49ef10431081c73462b2a9952d7222aeceb91decd4c7cc523",
+            "Bytes": 745
+          }
+        }
+      ],
+      "ActualLODComparisonProof": {
+        "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_AllLODs_Verified.json",
+        "SHA256": "5fec7a59c2d2e29664ec72fb7acf3c4a177a09c30fe914b90d8f4d18dee50db9",
+        "Bytes": 13544
+      },
+      "ActualIndividualArtistManifest": {
+        "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_manifest.json",
+        "SHA256": "44160ebc0b379aa88b74258b8f49cdd4e892075c3c9e8b7656886b2c3c119b07",
+        "Bytes": 7105
+      },
+      "ActualGroupedRawPreviewAssociation": {
+        "SpeciesVisualKey": "Fish_Barreleye_A",
+        "DisplayName": "Barreleye",
+        "ScientificName": "Macropinna microstoma",
+        "ActualRawRelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A.glb",
+        "ActualRawSHA256": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8",
+        "ActualNearTriangles": 7408,
+        "ActualEvaluatedPoseVertices": 11610,
+        "ActualUniformInspectionScale": 1.1512031405994114,
+        "ActualModelTransformMatrixBlender": [
+          1.1119768619537354,
+          0.2979532480239868,
+          -4.384348439856467e-09,
+          -5.090177059173584,
+          -0.2721938490867615,
+          1.0158412456512451,
+          -0.4682365357875824,
+          -0.0116063691675663,
+          -0.12118850648403168,
+          0.4522817134857178,
+          1.0516763925552368,
+          -2.259999990463257,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ActualOriginalEvaluatedBounds": [
+          [
+            -1.9639123678207397,
+            -1.342352032661438,
+            -1.0
+          ],
+          [
+            1.975000023841858,
+            1.3517802953720093,
+            1.0
+          ]
+        ],
+        "ActualWorldInspectionBounds": [
+          [
+            -7.220000267028809,
+            -1.3712139129638672,
+            -3.3610641956329346
+          ],
+          [
+            -2.879999876022339,
+            1.371213674545288,
+            -1.1589359045028687
+          ]
+        ],
+        "ActualProjectedBoundingBoxPixels": [
+          56,
+          622,
+          518,
+          857
+        ]
+      }
+    },
+    {
+      "InternalArtistSpeciesKey": "RIBBONFISH",
+      "ActualVisualAssetKey": "Fish_ScallopedRibbonfish_A",
+      "DisplayName": "Ribbonfish",
+      "ScientificName": "Zu cristatus",
+      "PrimarySpeciesReference": "Australian Museum Scalloped Ribbonfish: https://australian.museum/learn/animals/fishes/scalloped-ribbonfish-zu-cristatus-bonelli-1820/ ; long compressed body, reddish dorsal, dark tail, silvery flank; Southern Ribbonfish: https://australian.museum/learn/animals/fishes/southern-ribbonfish-trachipterus-jacksonensis-ramsay-1881/ ; nearly continuous dorsal. Original stylized juvenile-adult form.",
+      "SourceOnlyNoLiveSpeciesStats": true,
+      "ExactEditableMaster": {
+        "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A.blend",
+        "SHA256": "21477a00b6929b209cbe613893a54c10e3854399b19114a21d4bc9d9749363a1",
+        "Bytes": 2074469
+      },
+      "ActualPackedOriginalAtlasMaps": [
+        {
+          "RelativePath": "models/Fish_ScallopedRibbonfish_A/textures/Fish_ScallopedRibbonfish_A_BaseColor.png",
+          "SHA256": "cc6062ca5dccd22ab3135c2eb0c9541dea97ca3aee4b480759a2a9eeb01af0c8",
+          "Bytes": 39944
+        },
+        {
+          "RelativePath": "models/Fish_ScallopedRibbonfish_A/textures/Fish_ScallopedRibbonfish_A_ORM.png",
+          "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+          "Bytes": 3374
+        }
+      ],
+      "ActualThreeTiers": [
+        {
+          "Tier": "Near",
+          "ActualVisualAssetKey": "Fish_ScallopedRibbonfish_A",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A.glb",
+            "SHA256": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+            "Bytes": 986784
+          },
+          "ActualTriangles": 8276,
+          "ActualMaximumSingleMeshTriangles": 8276,
+          "ActualRestDimensionsBlenderXYZ": [
+            6.74957013130188,
+            1.7524092197418213,
+            3.1982500553131104
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -3.37457013130188,
+              -0.8762045502662659,
+              -1.1192502975463867
+            ],
+            [
+              3.375,
+              0.8762046694755554,
+              2.0789997577667236
+            ]
+          ],
+          "ActualRigBoneCount": 13,
+          "ActualVertexWeightCount": 14724,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.705522537231445e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Active_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                25.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.570557292575073,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.409516902940411,
+              "pose_vertical_half_studs": 2.0790749416393624
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Cruise_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.0423044615738684,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.417312558047833,
+              "pose_vertical_half_studs": 2.0791021230884104
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Escape_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.6866892787293921,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4072223192133153,
+              "pose_vertical_half_studs": 2.079070172964091
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Recovery_Fish_ScallopedRibbonfish_A_",
+              "frames": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.556676337681648,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4214100359590662,
+              "pose_vertical_half_studs": 2.0791178597168063
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Restraint_Fish_ScallopedRibbonfish_A",
+              "frames": [
+                0.8000000715255737,
+                36.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.3143058834247696,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.413584029771144,
+              "pose_vertical_half_studs": 2.0790847174236693
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Stunned_Fish_ScallopedRibbonfish_A_R",
+              "frames": [
+                0.8000000715255737,
+                48.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.13999539311302134,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4228624480522134,
+              "pose_vertical_half_studs": 2.079156962854033
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Tell_Fish_ScallopedRibbonfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                48.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.8360861402416843,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4193291103678303,
+              "pose_vertical_half_studs": 2.0791064148961547
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 3.490028682741883,
+          "ActualMaximumFallbackSampleVertical": 2.0791574397215604,
+          "ActualSkullEyeSharedPositions": 72,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_stats.json",
+            "SHA256": "d3e56871fc53a188e1b87f65c2b97ebb3f7416d6a80485621285e8a715517b9c",
+            "Bytes": 2322
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_Verification.json",
+            "SHA256": "21d58184f3adffbd4ad8e2ebd26d01a76a45cb036580950d152eba127ee341b5",
+            "Bytes": 3861
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_EyeTopology_Verified.json",
+            "SHA256": "164a496ead4073c6bd2071e94490dd4a8d1441d6f33451c82532334dc99c4dce",
+            "Bytes": 1359
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "30eabeba5a66f4013f0427b1667d708f7c8411444b03c67a2935f3a6257d971a",
+            "Bytes": 751
+          }
+        },
+        {
+          "Tier": "LOD1",
+          "ActualVisualAssetKey": "Fish_ScallopedRibbonfish_A_LOD1",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1.glb",
+            "SHA256": "27289a1282e0b7dc1992d8cfbb93e3314ea0a2344ff1abcd701b9f60247a9dbc",
+            "Bytes": 610504
+          },
+          "ActualTriangles": 4368,
+          "ActualMaximumSingleMeshTriangles": 4368,
+          "ActualRestDimensionsBlenderXYZ": [
+            6.750000715255737,
+            1.7545716762542725,
+            3.196223258972168
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -3.3750007152557373,
+              -0.8772857785224915,
+              -1.1192502975463867
+            ],
+            [
+              3.375,
+              0.877285897731781,
+              2.0769729614257812
+            ]
+          ],
+          "ActualRigBoneCount": 13,
+          "ActualVertexWeightCount": 7939,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.239861249923706e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Active_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                25.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.5706636950171495,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4094715044994244,
+              "pose_vertical_half_studs": 2.0769162361445708
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Cruise_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.0423743481095487,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.417167153279824,
+              "pose_vertical_half_studs": 2.076943177441154
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Escape_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.6868032946954692,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4072064785200005,
+              "pose_vertical_half_studs": 2.0769119446106017
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Recovery_Fish_ScallopedRibbonfish_A_",
+              "frames": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5567134255664249,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4212113439869745,
+              "pose_vertical_half_studs": 2.0769584362285998
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Restraint_Fish_ScallopedRibbonfish_A",
+              "frames": [
+                0.8000000715255737,
+                36.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.3143943009097252,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.413486777260495,
+              "pose_vertical_half_studs": 2.076926011305278
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Stunned_Fish_ScallopedRibbonfish_A_R",
+              "frames": [
+                0.8000000715255737,
+                48.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.14000471669046835,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4226430150252716,
+              "pose_vertical_half_studs": 2.0769970600343215
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Tell_Fish_ScallopedRibbonfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                48.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.8361420911905695,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.419157550158961,
+              "pose_vertical_half_studs": 2.0769474689751233
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 3.489835505211512,
+          "ActualMaximumFallbackSampleVertical": 2.076997536871429,
+          "ActualSkullEyeSharedPositions": 48,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_stats.json",
+            "SHA256": "7fc74d840689ff0ef8caec2b661403635966423a4ac63eaf7e3e3395ba60c60f",
+            "Bytes": 2304
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_Verification.json",
+            "SHA256": "fc33afac0662ba0e7b1fabfaa0bde3ff639935106f4ab14a66a04dbc861c779b",
+            "Bytes": 3869
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "cee0d0b0efea58a1bbf9cfc1f45755628e7e1d4f14bfcdb83eaecb1a1bd6aff2",
+            "Bytes": 1364
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "534d3a80dac772b5079de45ab171c6e0e5439d1c8bd0546aea69a10f65d1b2d5",
+            "Bytes": 755
+          }
+        },
+        {
+          "Tier": "LOD2",
+          "ActualVisualAssetKey": "Fish_ScallopedRibbonfish_A_LOD2",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2.glb",
+            "SHA256": "3643e5c1d3abe1ef335f8641b21c257b78b28dd25bd467da54255b0ec3287be4",
+            "Bytes": 422936
+          },
+          "ActualTriangles": 2572,
+          "ActualMaximumSingleMeshTriangles": 2572,
+          "ActualRestDimensionsBlenderXYZ": [
+            6.747746229171753,
+            1.7441295385360718,
+            3.148862361907959
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -3.372746229171753,
+              -0.8720647096633911,
+              -1.1201012134552002
+            ],
+            [
+              3.375,
+              0.8720648288726807,
+              2.028761148452759
+            ]
+          ],
+          "ActualRigBoneCount": 13,
+          "ActualVertexWeightCount": 4539,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.940696716308594e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Active_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                25.60000228881836
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.5701064032452796,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4106106413014876,
+              "pose_vertical_half_studs": 2.029387723150852
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Cruise_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.042008313436541,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4183088612712145,
+              "pose_vertical_half_studs": 2.0294127654630847
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Escape_Fish_ScallopedRibbonfish_A_Ri",
+              "frames": [
+                0.8000000715255737,
+                24.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.6862062168545617,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4083448585553784,
+              "pose_vertical_half_studs": 2.0293836686812523
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Recovery_Fish_ScallopedRibbonfish_A_",
+              "frames": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.5565188456281484,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.422354403180879,
+              "pose_vertical_half_studs": 2.0294265983593656
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Restraint_Fish_ScallopedRibbonfish_A",
+              "frames": [
+                0.8000000715255737,
+                36.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.313931094927742,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4146272556033126,
+              "pose_vertical_half_studs": 2.029396786082898
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Stunned_Fish_ScallopedRibbonfish_A_R",
+              "frames": [
+                0.8000000715255737,
+                48.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.139955863306411,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.4237865525540627,
+              "pose_vertical_half_studs": 2.0294607036036445
+            },
+            {
+              "clip": "Fish_ScallopedRibbonfish_A_Tell_Fish_ScallopedRibbonfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                48.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.8358491481741271,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 3.420299923160847,
+              "pose_vertical_half_studs": 2.0294165814344725
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 3.4910014923892576,
+          "ActualMaximumFallbackSampleVertical": 2.0294609421018563,
+          "ActualSkullEyeSharedPositions": 48,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_stats.json",
+            "SHA256": "4bb0400ffebfcd5c33aab66f71352003ffafd813989a83cb0f0dd888557764a6",
+            "Bytes": 2329
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_Verification.json",
+            "SHA256": "4dd8a84da34ce98e18a9ebb24ebdd541cb5d88018a05f70c1b3c7c8f0e1b8804",
+            "Bytes": 3864
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "a69a1fbb62cb2107e600b68aa8b99bcf666d2846c32c609bc3f5fd70133a4c6b",
+            "Bytes": 1364
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "2a63f3829c2a072ab8bf4afda9169596622297d45c47f2ff99d37bca59827a0c",
+            "Bytes": 757
+          }
+        }
+      ],
+      "ActualLODComparisonProof": {
+        "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_AllLODs_Verified.json",
+        "SHA256": "a50a90d22526e2cee68344193a826b5a0e5a20b6e0779ab8afde1c1361d1172f",
+        "Bytes": 13779
+      },
+      "ActualIndividualArtistManifest": {
+        "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_manifest.json",
+        "SHA256": "630e1d69ae20b2de5d762282003c1e6a04ae91605a131f30b0fa55b1140cdddc",
+        "Bytes": 8451
+      },
+      "ActualGroupedRawPreviewAssociation": {
+        "SpeciesVisualKey": "Fish_ScallopedRibbonfish_A",
+        "DisplayName": "Ribbonfish",
+        "ScientificName": "Zu cristatus",
+        "ActualRawRelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A.glb",
+        "ActualRawSHA256": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+        "ActualNearTriangles": 8276,
+        "ActualEvaluatedPoseVertices": 14766,
+        "ActualUniformInspectionScale": 0.6494669571853605,
+        "ActualModelTransformMatrixBlender": [
+          0.6414709091186523,
+          -0.1015990674495697,
+          -3.4238956114762686e-10,
+          -0.0048173824325203896,
+          0.10121244937181473,
+          0.6390299201011658,
+          -0.05660475790500641,
+          -0.06862460821866989,
+          0.008854939602315426,
+          0.05590785667300224,
+          0.6469956040382385,
+          -2.5709798336029053,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ActualOriginalEvaluatedBounds": [
+          [
+            -3.250974655151367,
+            -0.9999999403953552,
+            -1.1196961402893066
+          ],
+          [
+            3.375,
+            0.9999999403953552,
+            2.0778300762176514
+          ]
+        ],
+        "ActualWorldInspectionBounds": [
+          [
+            -2.169999837875366,
+            -0.7076544761657715,
+            -3.313004970550537
+          ],
+          [
+            2.169999837875366,
+            0.7076545357704163,
+            -1.2069951295852661
+          ]
+        ],
+        "ActualProjectedBoundingBoxPixels": [
+          594,
+          627,
+          1055,
+          852
+        ]
+      }
+    },
+    {
+      "InternalArtistSpeciesKey": "SUNFISH",
+      "ActualVisualAssetKey": "Fish_OceanSunfish_A",
+      "DisplayName": "Ocean Sunfish",
+      "ScientificName": "Mola mola",
+      "PrimarySpeciesReference": "Monterey Bay Aquarium Ocean sunfish: https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/ocean-sunfish ; truncated scalloped clavus rather than a true caudal, strong lateral compression, exceptionally tall dorsal/anal fins. NOAA observed one at336m: https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20211001/ ; open-water deep visitor, not exclusively deep resident.",
+      "SourceOnlyNoLiveSpeciesStats": true,
+      "ExactEditableMaster": {
+        "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A.blend",
+        "SHA256": "7aae7f886dbdaa7d0bf050e761ea0adcc03ba3f445e49bc2f5f13f8cbe3a50eb",
+        "Bytes": 2004937
+      },
+      "ActualPackedOriginalAtlasMaps": [
+        {
+          "RelativePath": "models/Fish_OceanSunfish_A/textures/Fish_OceanSunfish_A_BaseColor.png",
+          "SHA256": "8f55a15a4de6f3514ecb2c164de2a33e02d22662340dd3c845dc19a7c7be8c04",
+          "Bytes": 35030
+        },
+        {
+          "RelativePath": "models/Fish_OceanSunfish_A/textures/Fish_OceanSunfish_A_ORM.png",
+          "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+          "Bytes": 3374
+        }
+      ],
+      "ActualThreeTiers": [
+        {
+          "Tier": "Near",
+          "ActualVisualAssetKey": "Fish_OceanSunfish_A",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A.glb",
+            "SHA256": "7e6b71c1bfa5ed016dd9b15218031d425d587cfe45914a9a9be73a3fe8c7c12d",
+            "Bytes": 701260
+          },
+          "ActualTriangles": 5560,
+          "ActualMaximumSingleMeshTriangles": 5560,
+          "ActualRestDimensionsBlenderXYZ": [
+            6.850001335144043,
+            4.244725704193115,
+            10.583251476287842
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -3.4250011444091797,
+              -2.1223628520965576,
+              -5.171750545501709
+            ],
+            [
+              3.4250001907348633,
+              2.1223628520965576,
+              5.411500930786133
+            ]
+          ],
+          "ActualRigBoneCount": 12,
+          "ActualVertexWeightCount": 9346,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 6.705522537231445e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_OceanSunfish_A_Active_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.1684218033326441,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.445893344124936,
+              "pose_vertical_half_studs": 5.409724611628392
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Cruise_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                44.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7657370700837869,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446217719304668,
+              "pose_vertical_half_studs": 5.410668749017611
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Escape_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                35.20000076293945
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.2734190303902393,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.445787006075504,
+              "pose_vertical_half_studs": 5.40964831769795
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Recovery_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                60.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.4142869581998599,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446400283982895,
+              "pose_vertical_half_studs": 5.411208051738423
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Restraint_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                53.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.9747031123059844,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.4460213888894025,
+              "pose_vertical_half_studs": 5.410155672335389
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Stunned_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                72.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.10371898625687505,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446499518857993,
+              "pose_vertical_half_studs": 5.411464113242468
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Tell_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                72.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.6211812869863456,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446289432918696,
+              "pose_vertical_half_studs": 5.4108900014158925
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 5.465132382623756,
+          "ActualMaximumFallbackSampleVertical": 5.411526001926979,
+          "ActualSkullEyeSharedPositions": 48,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_stats.json",
+            "SHA256": "34a3dc9797bd6dd5f3d5c1e98afcff596f4910dff0fff6f8ae031e0ad3276581",
+            "Bytes": 2205
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_Verification.json",
+            "SHA256": "a3804174629c341b79e1783c1165a368ca47df3b2233a81e8b00c5c3b0e1d987",
+            "Bytes": 3766
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_EyeTopology_Verified.json",
+            "SHA256": "652aece0be27c9d9ea3b3677383103e4f6be2598c0a651cac7d02add935c8d7a",
+            "Bytes": 1352
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "e530c16ad3476e9b57c15022de27ff721c64a195788d842d017dfa666a9a945f",
+            "Bytes": 739
+          }
+        },
+        {
+          "Tier": "LOD1",
+          "ActualVisualAssetKey": "Fish_OceanSunfish_A_LOD1",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1.glb",
+            "SHA256": "dc61c1c821c4eb8fcdfc901d81193faa2f7e339cc5d09774c86c007f80695945",
+            "Bytes": 463344
+          },
+          "ActualTriangles": 3000,
+          "ActualMaximumSingleMeshTriangles": 3000,
+          "ActualRestDimensionsBlenderXYZ": [
+            6.850001335144043,
+            4.227309226989746,
+            10.583251476287842
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -3.4250011444091797,
+              -2.113654613494873,
+              -5.171750545501709
+            ],
+            [
+              3.4250001907348633,
+              2.113654613494873,
+              5.411500930786133
+            ]
+          ],
+          "ActualRigBoneCount": 12,
+          "ActualVertexWeightCount": 5066,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 5.98374754190445e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_OceanSunfish_A_Active_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.1684218033326441,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.445893344124936,
+              "pose_vertical_half_studs": 5.409724611628392
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Cruise_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                44.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7657370700837869,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446217719304668,
+              "pose_vertical_half_studs": 5.410668749017611
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Escape_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                35.20000076293945
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.2734190303902393,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.445787006075504,
+              "pose_vertical_half_studs": 5.40964831769795
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Recovery_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                60.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.4142869581998599,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446400283982895,
+              "pose_vertical_half_studs": 5.411208051738423
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Restraint_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                53.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.9747031123059844,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.4460213888894025,
+              "pose_vertical_half_studs": 5.410155672335389
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Stunned_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                72.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.10371898625687505,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446499518857993,
+              "pose_vertical_half_studs": 5.411464113242468
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Tell_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                72.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.6211812869863456,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.446289432918696,
+              "pose_vertical_half_studs": 5.4108900014158925
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 5.465132382623756,
+          "ActualMaximumFallbackSampleVertical": 5.411526001926979,
+          "ActualSkullEyeSharedPositions": 40,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_stats.json",
+            "SHA256": "76055b3eea7a7c7a258a75eb11bdcf2f7e228866cfeef6170b67451b56c0ac4b",
+            "Bytes": 2208
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_Verification.json",
+            "SHA256": "dbcd5b346b4bfe593d56886d41ecf6ff1a61d1087077b4069c84a4f0fbd2811b",
+            "Bytes": 3767
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "1fc80c8d142bfe6760fa5e74589269f7bd21ad16caeb23705c09293c36e58264",
+            "Bytes": 1357
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "3751afd354acc949e548450246a24c685aa99aa2db9410c9acf0337033661e7c",
+            "Bytes": 744
+          }
+        },
+        {
+          "Tier": "LOD2",
+          "ActualVisualAssetKey": "Fish_OceanSunfish_A_LOD2",
+          "ExactRawGLB": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2.glb",
+            "SHA256": "3f2ff1e3300cb252afe8cf67b221662f34578ee8c0aac3a60334d10793fbef04",
+            "Bytes": 332128
+          },
+          "ActualTriangles": 1576,
+          "ActualMaximumSingleMeshTriangles": 1576,
+          "ActualRestDimensionsBlenderXYZ": [
+            6.850001335144043,
+            4.201540470123291,
+            10.565492153167725
+          ],
+          "ActualRestBoundsBlender": [
+            [
+              -3.4250011444091797,
+              -2.1007702350616455,
+              -5.171750545501709
+            ],
+            [
+              3.4250001907348633,
+              2.1007702350616455,
+              5.393741607666016
+            ]
+          ],
+          "ActualRigBoneCount": 12,
+          "ActualVertexWeightCount": 2707,
+          "ActualMaxInfluences": 3,
+          "ActualSkinWeightError": 8.940696716308594e-08,
+          "ActualRigBones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "ActualClips": [
+            {
+              "clip": "Fish_OceanSunfish_A_Active_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.1659586161988877,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.415539645211837,
+              "pose_vertical_half_studs": 5.391979120244664
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Cruise_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                44.0
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.7606871551272933,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.415864350507812,
+              "pose_vertical_half_studs": 5.392916581914969
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Escape_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                35.20000076293945
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 1.2650234401263918,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.415432991342696,
+              "pose_vertical_half_studs": 5.391903779988352
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Recovery_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                60.79999923706055
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.41155769060645303,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.416046752344783,
+              "pose_vertical_half_studs": 5.393451593102193
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Restraint_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                53.599998474121094
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.9682771478370723,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.415667819809745,
+              "pose_vertical_half_studs": 5.392407319929269
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Stunned_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                72.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.10303576803797763,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.416145773855105,
+              "pose_vertical_half_studs": 5.393705270420913
+            },
+            {
+              "clip": "Fish_OceanSunfish_A_Tell_Fish_OceanSunfish_A_Rig",
+              "frames": [
+                0.8000000715255737,
+                72.80000305175781
+              ],
+              "samples": 13,
+              "max_vertex_motion_studs": 0.6170887501943021,
+              "endpoint_delta_studs": 0.0,
+              "pose_radius_studs": 5.415935848761603,
+              "pose_vertical_half_studs": 5.393136403802055
+            }
+          ],
+          "ActualWeightedStressPoseCount": 320,
+          "ActualMaximumFallbackSampleRadius": 5.434068173443352,
+          "ActualMaximumFallbackSampleVertical": 5.393766681032109,
+          "ActualSkullEyeSharedPositions": 24,
+          "RawStatsProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_stats.json",
+            "SHA256": "e5dac15ae9f2d3090c24445b42c8a7d080207709e4b9d01bf8459e64f47362fa",
+            "Bytes": 2209
+          },
+          "FreshReimportProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_Verification.json",
+            "SHA256": "85855a5a746c52fd941d7118d9b9d2fe762490387a836d8e0f2190d384902042",
+            "Bytes": 3770
+          },
+          "ActualEyeProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "3b5f007ee077cf4a45f428a5e786a8738954b8df12f6f8d129c467a00e977f3c",
+            "Bytes": 1341
+          },
+          "ActualWeightedStressProof": {
+            "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "a021b7e9840adffb880979a0f746a04b292f88c5565950781d804e24b0c83d89",
+            "Bytes": 744
+          }
+        }
+      ],
+      "ActualLODComparisonProof": {
+        "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_AllLODs_Verified.json",
+        "SHA256": "11ebce55b5991cd8e70003cf75a8cfa3700ad90591766c7c781a7d6e449dfa60",
+        "Bytes": 13466
+      },
+      "ActualIndividualArtistManifest": {
+        "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_manifest.json",
+        "SHA256": "a892937a770d9466d0d79807fad3bc11279919f9bd3a60e2d7773043ee90a930",
+        "Bytes": 8115
+      },
+      "ActualGroupedRawPreviewAssociation": {
+        "SpeciesVisualKey": "Fish_OceanSunfish_A",
+        "DisplayName": "Ocean Sunfish",
+        "ScientificName": "Mola mola",
+        "ActualRawRelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A.glb",
+        "ActualRawSHA256": "7e6b71c1bfa5ed016dd9b15218031d425d587cfe45914a9a9be73a3fe8c7c12d",
+        "ActualNearTriangles": 5560,
+        "ActualEvaluatedPoseVertices": 9388,
+        "ActualUniformInspectionScale": 0.328858121150237,
+        "ActualModelTransformMatrixBlender": [
+          0.3264068365097046,
+          0.04007772356271744,
+          5.910361089433991e-11,
+          5.045253276824951,
+          -0.040071625262498856,
+          0.3263570964336395,
+          -0.0057393331080675125,
+          0.04181605204939842,
+          -0.0006994488649070263,
+          0.005696551874279976,
+          0.328808069229126,
+          -2.290449619293213,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ActualOriginalEvaluatedBounds": [
+          [
+            -3.4231250286102295,
+            -2.1209001541137695,
+            -5.171321392059326
+          ],
+          [
+            3.4250001907348633,
+            2.126420021057129,
+            5.361947536468506
+          ]
+        ],
+        "ActualWorldInspectionBounds": [
+          [
+            3.9318654537200928,
+            -0.6927682161331177,
+            -3.9900002479553223
+          ],
+          [
+            6.168135166168213,
+            0.6927682757377625,
+            -0.5300000309944153
+          ]
+        ],
+        "ActualProjectedBoundingBoxPixels": [
+          1243,
+          555,
+          1481,
+          924
+        ]
+      }
+    }
+  ],
+  "ActualFileAllowlist": [
+    {
+      "RelativePath": "README.md",
+      "SHA256": "06407eeb3a3ef2d3b584ae1a5a74313d0285986bd810f7340b3d049e75e408b1",
+      "Bytes": 4476
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A.blend",
+      "SHA256": "b50765664505ecf815fd9e95a4f68aa0fd9f8395f60f80a89d882da2e2a501e1",
+      "Bytes": 2247677
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A.glb",
+      "SHA256": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8",
+      "Bytes": 835684
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_AllLODs_Verified.json",
+      "SHA256": "5fec7a59c2d2e29664ec72fb7acf3c4a177a09c30fe914b90d8f4d18dee50db9",
+      "Bytes": 13544
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_EyeTopology_Verified.json",
+      "SHA256": "2859f16857abf2a234251f91de5c81277b199aff874232b38dedfb0e9a3603fb",
+      "Bytes": 1438
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1.glb",
+      "SHA256": "0a748a3cd2b9c2d370784471ccc78812c06b920f99d179179ce2419992ce7023",
+      "Bytes": 531440
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "b49a021a2998fedf95cf49a47d65d65fa46c1205d07a53f10281cb0035de9472",
+      "Bytes": 1431
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_RuntimeMotion_Verified.json",
+      "SHA256": "a78e085dab74c907f94b278fab38b0a0ed8cec60c1542e2382bfa45b1f2e4cd1",
+      "Bytes": 746
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_Verification.json",
+      "SHA256": "878efa2329957a2c15f92d9aae33d426cf8dc01f5f6a2fde7a3d275c0b6d74b0",
+      "Bytes": 3783
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD1_stats.json",
+      "SHA256": "43e6e5514cadfa9b4e42ae1d979c9320c6e42528fa0ba4c2302a730262a6a3d0",
+      "Bytes": 1941
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2.glb",
+      "SHA256": "ea072c07a877e62631bc7cace0a134194875523c09ed899ac26a7b26c7b9ee08",
+      "Bytes": 379324
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "6784964c4f6dc3af03a234a7330414b99908a5eac19c4a16d48a8e9777d7167b",
+      "Bytes": 1430
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_RuntimeMotion_Verified.json",
+      "SHA256": "ba4922df26281da49ef10431081c73462b2a9952d7222aeceb91decd4c7cc523",
+      "Bytes": 745
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_Verification.json",
+      "SHA256": "e29a263a5ffb8b4bd145ff11ddcf3d8945d45e3720d6d1fe1634028457e776f3",
+      "Bytes": 3782
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_LOD2_stats.json",
+      "SHA256": "6cf920b6625b6a6261fa131aaa43efd6d2b4f295c002dde90bae5dc75b414755",
+      "Bytes": 1943
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_RuntimeMotion_Verified.json",
+      "SHA256": "199ef594f2d09fc2efdccd4a88bda1474c655e679eea5a5dc94ba1de4c2a8938",
+      "Bytes": 740
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_Verification.json",
+      "SHA256": "946bfab59ebcb0989a2a7167aa4daeba37c548e86a4637b689f5bed0f5d5d573",
+      "Bytes": 3785
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_manifest.json",
+      "SHA256": "44160ebc0b379aa88b74258b8f49cdd4e892075c3c9e8b7656886b2c3c119b07",
+      "Bytes": 7105
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A_stats.json",
+      "SHA256": "ff99dc41ae7b9d8a5903d7fdf04f480e4485b30e8924d3712c400be938358a51",
+      "Bytes": 1936
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/textures/Fish_Barreleye_A_BaseColor.png",
+      "SHA256": "a1b8595c104f1d6789721eaf9cdde0421e793cf3a999cf539dfa2adb35151981",
+      "Bytes": 28560
+    },
+    {
+      "RelativePath": "models/Fish_Barreleye_A/textures/Fish_Barreleye_A_ORM.png",
+      "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+      "Bytes": 3374
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A.blend",
+      "SHA256": "26af1bc08c93ec2b6decb6c3e5a0b4a27e259f80a2e0b5acc2960d03d2bd36b0",
+      "Bytes": 1977421
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A.glb",
+      "SHA256": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+      "Bytes": 807080
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_AllLODs_Verified.json",
+      "SHA256": "0d0f5f4d675e1c1f014ad554451ace21807101f5abc53d16725c8af696fbe8dd",
+      "Bytes": 13748
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_EyeTopology_Verified.json",
+      "SHA256": "7297763025408eccacd3234a9587560efb196ab33ee8539485e769a827d6641b",
+      "Bytes": 1355
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1.glb",
+      "SHA256": "be7a4510547d45b73afff8b9c78b676729dace04fd1d3c6d7cb30f445481b916",
+      "Bytes": 521740
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "27f3adad0dad080f815fabf6340737830c131e5d06aaa3141d08ac9c5eb0694d",
+      "Bytes": 1360
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_RuntimeMotion_Verified.json",
+      "SHA256": "e1231458f4a656d4f7310559db6354a69278c7d918e549dd6e7d443e12086e97",
+      "Bytes": 757
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_Verification.json",
+      "SHA256": "3b0e5c48c20e0aa89b4f3f795a4480c0cd8ee2fec0927b5ab0895165bc9f7635",
+      "Bytes": 3854
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD1_stats.json",
+      "SHA256": "d899f5641c7fb657202acdb0a8123344d9d4247a5961e865ed7d9fabd592e7d3",
+      "Bytes": 2227
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2.glb",
+      "SHA256": "727ed6dbe6db0920fb9e735c7cef6a8a09b35e1a85f58a6fff64b5a0bb4c772c",
+      "Bytes": 374492
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "9d883a12abe1409842608fdbd979a31ac02459e75a80186b015ea3e8a8c890d1",
+      "Bytes": 1360
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_RuntimeMotion_Verified.json",
+      "SHA256": "c9f8ccc578ffd4fe487e8a6ff68230463030fa0a3c980daa467ff45bc758e870",
+      "Bytes": 758
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_Verification.json",
+      "SHA256": "9e3a9ed8b20d1a086e2ef2698793ca70b3f02d6707c32c548ed29857f954b5c5",
+      "Bytes": 3851
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_LOD2_stats.json",
+      "SHA256": "2936c88db22dd115e8e13efa57d90f216a8e57c874e6bdc16178f6c2e2d04b0f",
+      "Bytes": 2255
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_RuntimeMotion_Verified.json",
+      "SHA256": "dad31e9a0d51bdf136fcc6d92dcb145e07e5cdb46c45fabf415aca64665c13c5",
+      "Bytes": 751
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_Verification.json",
+      "SHA256": "f854ac3d38e69780a3759c5985689666f092faa529fa664dbaf87c37e6a50da4",
+      "Bytes": 3841
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_manifest.json",
+      "SHA256": "316ea82c201d4271f93e1be55f277391dcfd53dd556de0977eafee9b97afaa31",
+      "Bytes": 8187
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A_stats.json",
+      "SHA256": "10bca82c3565220d730d438e9321eba407cd78de9641d5abc4a845c427f2b95a",
+      "Bytes": 2222
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/textures/Fish_DeepHatchetfish_A_BaseColor.png",
+      "SHA256": "2512b1036a4f92d4e6d9d29ab1dec58ed44fe41d57977d2f4fefa870dd374f9d",
+      "Bytes": 44761
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/textures/Fish_DeepHatchetfish_A_Emission.png",
+      "SHA256": "9b63b3472f1634ad8b51c218c2118a5824573fc32b744eccbc3d549647c3c966",
+      "Bytes": 4090
+    },
+    {
+      "RelativePath": "models/Fish_DeepHatchetfish_A/textures/Fish_DeepHatchetfish_A_ORM.png",
+      "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+      "Bytes": 3374
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A.blend",
+      "SHA256": "a95c1d73f7b09f8fd159e2111a7fafd927dce4288b6e6d3436c18d272429862c",
+      "Bytes": 1842261
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A.glb",
+      "SHA256": "0104b8424d84061432fa407d5bdc8cdde63b9e730595ed17ae13f2baafcdc91b",
+      "Bytes": 872004
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_AllLODs_Verified.json",
+      "SHA256": "c9982dc6f14518b3960c47d955a61b5628f0e9c28c46672c988c99e937f41463",
+      "Bytes": 13833
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_EyeTopology_Verified.json",
+      "SHA256": "59e7ed881799ab02473f804b78923dc6701d50b280ebf886d45c72f618057f38",
+      "Bytes": 1356
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1.glb",
+      "SHA256": "eb80c4a880a52c40b605a77de6293e1a64e7910aaec05ba687e86328d5929a43",
+      "Bytes": 550560
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "57e1f34ee7fe94708d191229b690567f718695ba908f3a7ba37bf6eb4cee6f45",
+      "Bytes": 1360
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_RuntimeMotion_Verified.json",
+      "SHA256": "cad9f29cf681fabd8ec3ef69da5be76fb6df8c789a990ab8aa6794dfc0477f83",
+      "Bytes": 751
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_Verification.json",
+      "SHA256": "ce43945ba813e5035d45ba1ce16a081652e547bed087f831e2145e60e71644d0",
+      "Bytes": 3882
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD1_stats.json",
+      "SHA256": "031f7295ec0c1977ef795c01d171054c5fd2bc1afcdd23d88fd237144268e7ba",
+      "Bytes": 2106
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2.glb",
+      "SHA256": "2292ab9f4066eca465717ed3cba997075871fd67e3f018def3347950b175e13d",
+      "Bytes": 376512
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "9ec5cdafbffc2a653a18ce3e89b3afef67c0e6d056bddfb8f986cb2ce70cd43d",
+      "Bytes": 1360
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_RuntimeMotion_Verified.json",
+      "SHA256": "128f63b1b482355c8903e03fec7e5739d061e979b108b397eb79a4be5b78e48d",
+      "Bytes": 754
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_Verification.json",
+      "SHA256": "cc11c3a57c1d1dbf7405278eb0423101fc0a1442020fd0cdeff2dc7784435e37",
+      "Bytes": 3879
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_LOD2_stats.json",
+      "SHA256": "a159aca307df7438e89ba5512d6a7b79380027928c206805b5dabcc3da7e2459",
+      "Bytes": 2105
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_RuntimeMotion_Verified.json",
+      "SHA256": "b0b7cd4e56031b5632ec20d301a8f22057d5c15ee12df0823b406cf010f0eae2",
+      "Bytes": 748
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_Verification.json",
+      "SHA256": "5ebf5850d4d21781392ce065b84041888f79858ed66b4f8f9c625c430e168f9d",
+      "Bytes": 3876
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_manifest.json",
+      "SHA256": "726e4c8871ae92f60a0d46f9394d13fcb8596cebbda9c808cb4f39190f88e794",
+      "Bytes": 7623
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A_stats.json",
+      "SHA256": "b10c98f1ced6aae976bdf49b28b27c5a9558d817efecb0d418259d7d8bfde90c",
+      "Bytes": 2101
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/textures/Fish_DeepLanternfish_A_BaseColor.png",
+      "SHA256": "a2592fda6e6abc282fcedd4c5a5d7a6de73efb47397f00343bcd0b31cd827809",
+      "Bytes": 44732
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/textures/Fish_DeepLanternfish_A_Emission.png",
+      "SHA256": "ed0e4ad85d14d9c4c7bb439d944a77b78e442a8b170bd88dc068f8f2be2c54ea",
+      "Bytes": 6281
+    },
+    {
+      "RelativePath": "models/Fish_DeepLanternfish_A/textures/Fish_DeepLanternfish_A_ORM.png",
+      "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+      "Bytes": 3374
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A.blend",
+      "SHA256": "7aae7f886dbdaa7d0bf050e761ea0adcc03ba3f445e49bc2f5f13f8cbe3a50eb",
+      "Bytes": 2004937
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A.glb",
+      "SHA256": "7e6b71c1bfa5ed016dd9b15218031d425d587cfe45914a9a9be73a3fe8c7c12d",
+      "Bytes": 701260
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_AllLODs_Verified.json",
+      "SHA256": "11ebce55b5991cd8e70003cf75a8cfa3700ad90591766c7c781a7d6e449dfa60",
+      "Bytes": 13466
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_EyeTopology_Verified.json",
+      "SHA256": "652aece0be27c9d9ea3b3677383103e4f6be2598c0a651cac7d02add935c8d7a",
+      "Bytes": 1352
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1.glb",
+      "SHA256": "dc61c1c821c4eb8fcdfc901d81193faa2f7e339cc5d09774c86c007f80695945",
+      "Bytes": 463344
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "1fc80c8d142bfe6760fa5e74589269f7bd21ad16caeb23705c09293c36e58264",
+      "Bytes": 1357
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_RuntimeMotion_Verified.json",
+      "SHA256": "3751afd354acc949e548450246a24c685aa99aa2db9410c9acf0337033661e7c",
+      "Bytes": 744
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_Verification.json",
+      "SHA256": "dbcd5b346b4bfe593d56886d41ecf6ff1a61d1087077b4069c84a4f0fbd2811b",
+      "Bytes": 3767
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD1_stats.json",
+      "SHA256": "76055b3eea7a7c7a258a75eb11bdcf2f7e228866cfeef6170b67451b56c0ac4b",
+      "Bytes": 2208
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2.glb",
+      "SHA256": "3f2ff1e3300cb252afe8cf67b221662f34578ee8c0aac3a60334d10793fbef04",
+      "Bytes": 332128
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "3b5f007ee077cf4a45f428a5e786a8738954b8df12f6f8d129c467a00e977f3c",
+      "Bytes": 1341
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_RuntimeMotion_Verified.json",
+      "SHA256": "a021b7e9840adffb880979a0f746a04b292f88c5565950781d804e24b0c83d89",
+      "Bytes": 744
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_Verification.json",
+      "SHA256": "85855a5a746c52fd941d7118d9b9d2fe762490387a836d8e0f2190d384902042",
+      "Bytes": 3770
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_LOD2_stats.json",
+      "SHA256": "e5dac15ae9f2d3090c24445b42c8a7d080207709e4b9d01bf8459e64f47362fa",
+      "Bytes": 2209
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_RuntimeMotion_Verified.json",
+      "SHA256": "e530c16ad3476e9b57c15022de27ff721c64a195788d842d017dfa666a9a945f",
+      "Bytes": 739
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_Verification.json",
+      "SHA256": "a3804174629c341b79e1783c1165a368ca47df3b2233a81e8b00c5c3b0e1d987",
+      "Bytes": 3766
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_manifest.json",
+      "SHA256": "a892937a770d9466d0d79807fad3bc11279919f9bd3a60e2d7773043ee90a930",
+      "Bytes": 8115
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A_stats.json",
+      "SHA256": "34a3dc9797bd6dd5f3d5c1e98afcff596f4910dff0fff6f8ae031e0ad3276581",
+      "Bytes": 2205
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/textures/Fish_OceanSunfish_A_BaseColor.png",
+      "SHA256": "8f55a15a4de6f3514ecb2c164de2a33e02d22662340dd3c845dc19a7c7be8c04",
+      "Bytes": 35030
+    },
+    {
+      "RelativePath": "models/Fish_OceanSunfish_A/textures/Fish_OceanSunfish_A_ORM.png",
+      "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+      "Bytes": 3374
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A.blend",
+      "SHA256": "dfe6949cd3f071c01fac7047bce01fdedea22de260638d8e3067958fb73c8b1a",
+      "Bytes": 2073597
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A.glb",
+      "SHA256": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+      "Bytes": 1074988
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_AllLODs_Verified.json",
+      "SHA256": "04e9490de86b11cc6b127574bcf7cdb94f23573f26b63c3e51a4dd8556f59ca4",
+      "Bytes": 13688
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_EyeTopology_Verified.json",
+      "SHA256": "70a3c30a5afdb14a21c5d4086ae6a828c59d25b4d1001aaac9e2e0fbfea8c793",
+      "Bytes": 1356
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1.glb",
+      "SHA256": "e269134036094c325a80a4840633657d5eec7915fc539b02e268070bb4c75720",
+      "Bytes": 673248
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "8eb9ba77bdb34f2621df45b1913c642e036ee394c09b81dc6350d2b9afbf0b4b",
+      "Bytes": 1333
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_RuntimeMotion_Verified.json",
+      "SHA256": "be2ee1d4495476526003a0419dcb317a56d42b52fd2ba0aa48a09a9902185d03",
+      "Bytes": 752
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_Verification.json",
+      "SHA256": "45ca16ab90cd045d46faf54977e0d13c1081ee6d8c55dd662d835141499cfb46",
+      "Bytes": 3832
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD1_stats.json",
+      "SHA256": "c2db517e06453d17f3a91a97dfe2a8233393c4facc2185dc9699d4d6682f855f",
+      "Bytes": 2121
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2.glb",
+      "SHA256": "3fe6a956d928c5505d1e5a824c3b7440551c973c7fb70c39f0e6cad7d98f5e3b",
+      "Bytes": 464392
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "9b0ddba5ef9dcade0af7adfa75f81932b9f24a99fb9bd8b6ee323ffaa4222f8f",
+      "Bytes": 1359
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_RuntimeMotion_Verified.json",
+      "SHA256": "e722847707a2dee9a04774d65f37818927a8df4562ba5a57d61d3dd358df1767",
+      "Bytes": 752
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_Verification.json",
+      "SHA256": "29829f958185f38e8d808ee71a0732991a49ceb61e65b04701ff898d4e043e71",
+      "Bytes": 3835
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_LOD2_stats.json",
+      "SHA256": "2c97bb809266a2a98beb245846cc665bc2ea67b04f35ffe476a41220990cb163",
+      "Bytes": 2120
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_RuntimeMotion_Verified.json",
+      "SHA256": "93d9d3ffae86193e46d38d14970e0447f8d724200b753435520987a3787cc862",
+      "Bytes": 747
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_Verification.json",
+      "SHA256": "7b00e1f9fd7c1d79c40ca649181b490e589c36da5c55c9285dfc8fba06cffba8",
+      "Bytes": 3829
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_manifest.json",
+      "SHA256": "639ce34f6a24b42b4d545faf60b3de743f4ea39d1294231566095b3d0212cbc5",
+      "Bytes": 7660
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A_stats.json",
+      "SHA256": "f81cfdd6cc8b3ae1d9d0e85ab4c111c9ae1b83b5b9357706eb4e62f66d32ded1",
+      "Bytes": 2113
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/textures/Fish_PacificViperfish_A_BaseColor.png",
+      "SHA256": "f8f844deb04b56c4ae4709dd4436b971891e0a3dca8314162fd95fbb5e641e7a",
+      "Bytes": 32212
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/textures/Fish_PacificViperfish_A_Emission.png",
+      "SHA256": "8d68d9c44c10f0f98a5bf3b38649169303bd9003bcbe5beea3fd5dae2f26ab3f",
+      "Bytes": 5345
+    },
+    {
+      "RelativePath": "models/Fish_PacificViperfish_A/textures/Fish_PacificViperfish_A_ORM.png",
+      "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+      "Bytes": 3374
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A.blend",
+      "SHA256": "21477a00b6929b209cbe613893a54c10e3854399b19114a21d4bc9d9749363a1",
+      "Bytes": 2074469
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A.glb",
+      "SHA256": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+      "Bytes": 986784
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_AllLODs_Verified.json",
+      "SHA256": "a50a90d22526e2cee68344193a826b5a0e5a20b6e0779ab8afde1c1361d1172f",
+      "Bytes": 13779
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_EyeTopology_Verified.json",
+      "SHA256": "164a496ead4073c6bd2071e94490dd4a8d1441d6f33451c82532334dc99c4dce",
+      "Bytes": 1359
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1.glb",
+      "SHA256": "27289a1282e0b7dc1992d8cfbb93e3314ea0a2344ff1abcd701b9f60247a9dbc",
+      "Bytes": 610504
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "cee0d0b0efea58a1bbf9cfc1f45755628e7e1d4f14bfcdb83eaecb1a1bd6aff2",
+      "Bytes": 1364
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_RuntimeMotion_Verified.json",
+      "SHA256": "534d3a80dac772b5079de45ab171c6e0e5439d1c8bd0546aea69a10f65d1b2d5",
+      "Bytes": 755
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_Verification.json",
+      "SHA256": "fc33afac0662ba0e7b1fabfaa0bde3ff639935106f4ab14a66a04dbc861c779b",
+      "Bytes": 3869
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD1_stats.json",
+      "SHA256": "7fc74d840689ff0ef8caec2b661403635966423a4ac63eaf7e3e3395ba60c60f",
+      "Bytes": 2304
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2.glb",
+      "SHA256": "3643e5c1d3abe1ef335f8641b21c257b78b28dd25bd467da54255b0ec3287be4",
+      "Bytes": 422936
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "a69a1fbb62cb2107e600b68aa8b99bcf666d2846c32c609bc3f5fd70133a4c6b",
+      "Bytes": 1364
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_RuntimeMotion_Verified.json",
+      "SHA256": "2a63f3829c2a072ab8bf4afda9169596622297d45c47f2ff99d37bca59827a0c",
+      "Bytes": 757
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_Verification.json",
+      "SHA256": "4dd8a84da34ce98e18a9ebb24ebdd541cb5d88018a05f70c1b3c7c8f0e1b8804",
+      "Bytes": 3864
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_LOD2_stats.json",
+      "SHA256": "4bb0400ffebfcd5c33aab66f71352003ffafd813989a83cb0f0dd888557764a6",
+      "Bytes": 2329
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_RuntimeMotion_Verified.json",
+      "SHA256": "30eabeba5a66f4013f0427b1667d708f7c8411444b03c67a2935f3a6257d971a",
+      "Bytes": 751
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_Verification.json",
+      "SHA256": "21d58184f3adffbd4ad8e2ebd26d01a76a45cb036580950d152eba127ee341b5",
+      "Bytes": 3861
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_manifest.json",
+      "SHA256": "630e1d69ae20b2de5d762282003c1e6a04ae91605a131f30b0fa55b1140cdddc",
+      "Bytes": 8451
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A_stats.json",
+      "SHA256": "d3e56871fc53a188e1b87f65c2b97ebb3f7416d6a80485621285e8a715517b9c",
+      "Bytes": 2322
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/textures/Fish_ScallopedRibbonfish_A_BaseColor.png",
+      "SHA256": "cc6062ca5dccd22ab3135c2eb0c9541dea97ca3aee4b480759a2a9eeb01af0c8",
+      "Bytes": 39944
+    },
+    {
+      "RelativePath": "models/Fish_ScallopedRibbonfish_A/textures/Fish_ScallopedRibbonfish_A_ORM.png",
+      "SHA256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a",
+      "Bytes": 3374
+    },
+    {
+      "RelativePath": "previews/DeepWaterSix_ActualGroupedContact.png",
+      "SHA256": "d3f0895991065116a3e78744cb62540a3c7720e4de55ea8c8865a9d14d79bd97",
+      "Bytes": 539066
+    },
+    {
+      "RelativePath": "previews/DeepWaterSix_ActualRaw.png",
+      "SHA256": "11eb40c83cdf734131635cc8c2b53afef485caef9cca7a1d0b424788c8b651e7",
+      "Bytes": 2170524
+    },
+    {
+      "RelativePath": "reports/ACTUAL_BARRELEYE_SHIELD_SEATING.json",
+      "SHA256": "3173874b2f32f51ba01c5a92e47728d835220985172d4558e026144c098a9841",
+      "Bytes": 2597
+    },
+    {
+      "RelativePath": "reports/ACTUAL_DEEP_WATER_SIX_CONTACT_SOURCE_PROOF.json",
+      "SHA256": "d0c6d68946d1ff25e693ce459e9d6c4a3b5848c93db6ea1f9093f85a79f1a5e1",
+      "Bytes": 9995
+    },
+    {
+      "RelativePath": "reports/ACTUAL_DEEP_WATER_SIX_GROUPED_CONTACT_PROOF.json",
+      "SHA256": "ea337a76d5a5afec2a02a506c86640f4c2cc73439a90c8e7925e7ce48f5d7f5b",
+      "Bytes": 581
+    },
+    {
+      "RelativePath": "reports/ACTUAL_PORTABLE_EDITABLE_SOURCE_PROOF.json",
+      "SHA256": "3a6695a073cb73c82c8165a5bcf7c96b0514655e7b330c51399f3b7841dce948",
+      "Bytes": 9353
+    },
+    {
+      "RelativePath": "reports/RAW_GLTF_GATE.json",
+      "SHA256": "c0e2d75096a1836f751d1924f31f9f2e43d8e537737b30290694d2c465244ba7",
+      "Bytes": 20501
+    },
+    {
+      "RelativePath": "source/build_creatures.py",
+      "SHA256": "94d49f9c64cdc136fdcb2e8c8f2b92fd84d544c26319c1ebd98e8b0c0a2b97bc",
+      "Bytes": 11536
+    },
+    {
+      "RelativePath": "source/compose_contact.py",
+      "SHA256": "61912bd20535b404886e6a581dc703464d713dd1cbdac9e8fdda5a712e660dac",
+      "Bytes": 3041
+    },
+    {
+      "RelativePath": "source/finalize_delivery.py",
+      "SHA256": "75b9b22703f04e46aec39db19948f8923df1ae6fff0a6024ab68af9289219658",
+      "Bytes": 7277
+    },
+    {
+      "RelativePath": "source/procedural_core.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "RelativePath": "source/raw_gate.py",
+      "SHA256": "e2741bb6f5187d98fc779d6c83cead07901033e504ede732017c8616c432546b",
+      "Bytes": 5443
+    },
+    {
+      "RelativePath": "source/render_actual_deep_fish_contact.py",
+      "SHA256": "7c9a1e9892da6161b2c4c17ce6728bc0d17b347232265499dae7f56281a3efd2",
+      "Bytes": 6530
+    },
+    {
+      "RelativePath": "source/sanitize_editable_source.py",
+      "SHA256": "a03a587d49011f0f017c0d5aa3e88cd1adfefafcf6ceb95c1f034be523121ab1",
+      "Bytes": 4339
+    },
+    {
+      "RelativePath": "source/special_anatomy.py",
+      "SHA256": "8f9d828637fe688e4ac356c446ae834ac5763d69ba4197f4da746e7b6b3f12c1",
+      "Bytes": 4573
+    },
+    {
+      "RelativePath": "source/species.py",
+      "SHA256": "9ee7e37ac2768d6bab3007f0243628929c7bb0d085a65bed0181dc9017773e49",
+      "Bytes": 7971
+    },
+    {
+      "RelativePath": "source/verify_barreleye_shield.py",
+      "SHA256": "c01497d32d673867c302cc5504f470d43cb1870fabe54ce8d91aec77bf37784c",
+      "Bytes": 2879
+    },
+    {
+      "RelativePath": "source/verify_creatures.py",
+      "SHA256": "f40a2d92fb503fea7c9f0007b971d0acd80679007044e084d032d8d2ed4872dc",
+      "Bytes": 8944
+    },
+    {
+      "RelativePath": "source/verify_eye_topology.py",
+      "SHA256": "4969db2790a4452d17210eeda5f4ccb1e3de06c8f35650016f9f0c5543908c0b",
+      "Bytes": 4287
+    },
+    {
+      "RelativePath": "source/verify_native_motion.py",
+      "SHA256": "e219a4b86496382b6f262dd8deb0ceac9779b6350f3a2ab8c85e9486754e65ba",
+      "Bytes": 5267
+    }
+  ]
+}

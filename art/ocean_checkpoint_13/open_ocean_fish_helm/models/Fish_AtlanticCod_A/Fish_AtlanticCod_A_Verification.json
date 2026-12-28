@@ -1,0 +1,321 @@
+{
+  "ContinuousQuaternionChannelGeometryCertificate": true,
+  "MaximumCertifiedContinuousRadiusUpper": 2.5624057067971346,
+  "file": "Fish_AtlanticCod_A.glb",
+  "sha256": "5dc123870042019ddbe129d4cdd8551fc93eba3650e7d5ba905a647bf8d97f79",
+  "triangles": 3132,
+  "largest_mesh": 3132,
+  "mesh_count": 1,
+  "bone_count": 15,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 7356,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 9396,
+  "rest_dims_Blender_X_Y_Z": [
+    4.700000524520874,
+    1.7498506307601929,
+    1.732627034187317
+  ],
+  "rest_min": [
+    -2.3500003814697266,
+    -0.8749253153800964,
+    -0.7221270799636841
+  ],
+  "rest_max": [
+    2.3500001430511475,
+    0.8749253153800964,
+    1.0104999542236328
+  ],
+  "actual_runtime_normalize": 0.9999998883998266,
+  "max_animated_radius": 2.3845953712135612,
+  "canonical_radius_limit": 2.603247971285102,
+  "max_animated_vertical_half": 1.0105491940920288,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_AtlanticCod_A_Active_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 36,
+      "actual_sampling_hz": 61.764703608508015,
+      "max_vertex_motion_studs": 1.258815651992783,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.376189515039959,
+      "pose_vertical_half_studs": 1.0105427567911116,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.885248028134967,
+          "Spine_03": 1.1057197115932644,
+          "Spine_04": 1.76514809308391,
+          "Tail_01": 2.6554547179209536,
+          "Tail_02": 3.762449915821531,
+          "Tail_03": 3.762372684783796,
+          "Anal": 2.8534067949073143,
+          "Dorsal": 2.8533902481441724,
+          "Pelvic_L": 2.8534114105855712,
+          "Pelvic_R": 2.85339838589154,
+          "Pectoral_L": 2.853408891889646,
+          "Pectoral_R": 2.8533980720515766,
+          "Barbel_Chin": 0.6613593545569917
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 19.514442806106175,
+      "HalfSampleMovementUpperStuds": 0.16602406662709285,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.5422135816670517
+    },
+    {
+      "clip": "Fish_AtlanticCod_A_Cruise_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 41,
+      "actual_sampling_hz": 60.000003129244014,
+      "max_vertex_motion_studs": 0.837908854858129,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.381247972158785,
+      "pose_vertical_half_studs": 1.0105419223261778,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.46169296812621635,
+          "Spine_03": 0.5890664183908043,
+          "Spine_04": 0.9567962976666603,
+          "Tail_01": 1.4552091216388638,
+          "Tail_02": 2.039399320084178,
+          "Tail_03": 1.9917420197553135,
+          "Anal": 1.451917866668968,
+          "Dorsal": 1.4519141700075064,
+          "Pelvic_L": 1.4519161569766528,
+          "Pelvic_R": 1.451911541804053,
+          "Pectoral_L": 1.4519147627078246,
+          "Pectoral_R": 1.4519126710593646,
+          "Barbel_Chin": 0.3640903735498357
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 10.482422893388987,
+      "HalfSampleMovementUpperStuds": 0.09540351955573359,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.476651491714519
+    },
+    {
+      "clip": "Fish_AtlanticCod_A_Escape_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        13.600000381469727
+      ],
+      "samples": 34,
+      "actual_sampling_hz": 61.874998501734844,
+      "max_vertex_motion_studs": 1.3517055057583742,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.374539061380552,
+      "pose_vertical_half_studs": 1.0105282132594096,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.99397117047402,
+          "Spine_03": 1.259030097705575,
+          "Spine_04": 2.0263718659374392,
+          "Tail_01": 3.0311436328914385,
+          "Tail_02": 4.306284877291311,
+          "Tail_03": 4.308643025465178,
+          "Anal": 3.2564267142854177,
+          "Dorsal": 3.2564299109819044,
+          "Pelvic_L": 3.2564291306225073,
+          "Pelvic_R": 3.2564276882729706,
+          "Pectoral_L": 3.2564288289739576,
+          "Pectoral_R": 3.2564273839299793,
+          "Barbel_Chin": 0.7461196060927437
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 22.252309331476074,
+      "HalfSampleMovementUpperStuds": 0.18786664541658263,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.5624057067971346
+    },
+    {
+      "clip": "Fish_AtlanticCod_A_Recovery_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 57,
+      "actual_sampling_hz": 60.00000325696826,
+      "max_vertex_motion_studs": 0.45000900710282254,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.3836892409351442,
+      "pose_vertical_half_studs": 1.0105489556734764,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.1817649966346499,
+          "Spine_03": 0.23296132746477033,
+          "Spine_04": 0.36745071373022337,
+          "Tail_01": 0.5457885338927824,
+          "Tail_02": 0.7908104072301058,
+          "Tail_03": 0.7888141665226839,
+          "Anal": 0.5926654411615621,
+          "Dorsal": 0.5926675000371958,
+          "Pelvic_L": 0.5926663875702204,
+          "Pelvic_R": 0.5926671456874554,
+          "Pectoral_L": 0.5926630493385212,
+          "Pectoral_R": 0.5926662148915582,
+          "Barbel_Chin": 0.13982733529073257
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 4.061602983047644,
+      "HalfSampleMovementUpperStuds": 0.0418966896881038,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.425585930623248
+    },
+    {
+      "clip": "Fish_AtlanticCod_A_Restraint_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 49,
+      "actual_sampling_hz": 60.00000022351742,
+      "max_vertex_motion_studs": 1.0551145981543797,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.37908464932184,
+      "pose_vertical_half_studs": 1.0105490748827526,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.4974706948428237,
+          "Spine_03": 0.6414339793526644,
+          "Spine_04": 1.0257985791429154,
+          "Tail_01": 1.5347197376653932,
+          "Tail_02": 2.178088485866655,
+          "Tail_03": 2.1423310475120134,
+          "Anal": 1.6043723020437017,
+          "Dorsal": 1.6043771775737838,
+          "Pelvic_L": 1.6043771786332568,
+          "Pelvic_R": 1.6043732587398962,
+          "Pectoral_L": 1.6043723228826274,
+          "Pectoral_R": 1.6043731902767944,
+          "Barbel_Chin": 0.37354292028805386
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 11.232525037590202,
+      "HalfSampleMovementUpperStuds": 0.10165437496454821,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.4807390242863883
+    },
+    {
+      "clip": "Fish_AtlanticCod_A_Stunned_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 68,
+      "actual_sampling_hz": 60.90908931388675,
+      "max_vertex_motion_studs": 0.11227877754498558,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.3845953712135612,
+      "pose_vertical_half_studs": 1.0105491940920288,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.039643498448046634,
+          "Spine_03": 0.04913943785044675,
+          "Spine_04": 0.07910452151995463,
+          "Tail_01": 0.11775727817377654,
+          "Tail_02": 0.16886053399442563,
+          "Tail_03": 0.16846698329647433,
+          "Anal": 0.1275651807235819,
+          "Dorsal": 0.1285642315380111,
+          "Pelvic_L": 0.12757047257849738,
+          "Pelvic_R": 0.12856100668869333,
+          "Pectoral_L": 0.1275698398021669,
+          "Pectoral_R": 0.12856614072213013,
+          "Barbel_Chin": 0.029690695672433605
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 0.8716468572036952,
+      "HalfSampleMovementUpperStuds": 0.015205310209218375,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.399800681417061
+    },
+    {
+      "clip": "Fish_AtlanticCod_A_Tell_Fish_AtlanticCod_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 68,
+      "actual_sampling_hz": 60.90908931388675,
+      "max_vertex_motion_studs": 0.6697475726771065,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.3824449745958316,
+      "pose_vertical_half_studs": 1.0105490748827526,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.23784686413357262,
+          "Spine_03": 0.2948406995466516,
+          "Spine_04": 0.47461500014764224,
+          "Tail_01": 0.706558411215469,
+          "Tail_02": 1.0132222989095259,
+          "Tail_03": 1.0108352417480089,
+          "Anal": 0.7654050967108605,
+          "Dorsal": 0.7714296025710647,
+          "Pelvic_L": 0.7654084147463802,
+          "Pelvic_R": 0.7714262316354226,
+          "Pectoral_L": 0.7654040012893051,
+          "Pectoral_R": 0.7714276305562696,
+          "Barbel_Chin": 0.17813916456803713
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 5.229916797115981,
+      "HalfSampleMovementUpperStuds": 0.05098215393653574,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.008050000000000002,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.4334271285323674
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

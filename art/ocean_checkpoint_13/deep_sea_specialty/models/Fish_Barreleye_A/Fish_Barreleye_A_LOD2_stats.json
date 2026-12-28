@@ -1,0 +1,76 @@
+{
+  "triangles": 2136,
+  "meshPrimitives": 2,
+  "meshes": 2,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_Barreleye_A_Active",
+    "Fish_Barreleye_A_Cruise",
+    "Fish_Barreleye_A_Escape",
+    "Fish_Barreleye_A_Recovery",
+    "Fish_Barreleye_A_Restraint",
+    "Fish_Barreleye_A_Stunned",
+    "Fish_Barreleye_A_Tell"
+  ],
+  "bytes": 379324,
+  "sha256": "ea072c07a877e62631bc7cace0a134194875523c09ed899ac26a7b26c7b9ee08",
+  "variant": "Fish_Barreleye_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.9572192430496216,
+      -1.343000054359436,
+      -0.7149500250816345
+    ],
+    "max": [
+      1.975000023841858,
+      1.343000054359436,
+      0.9854860305786133
+    ],
+    "dimensions": [
+      3.9322192668914795,
+      2.686000108718872,
+      1.7004360556602478
+    ]
+  },
+  "periods": {
+    "Fish_Barreleye_A_Cruise": 1.5333333333333334,
+    "Fish_Barreleye_A_Tell": 2.6,
+    "Fish_Barreleye_A_Active": 1.3333333333333333,
+    "Fish_Barreleye_A_Escape": 1.2333333333333334,
+    "Fish_Barreleye_A_Recovery": 2.1666666666666665,
+    "Fish_Barreleye_A_Stunned": 2.6,
+    "Fish_Barreleye_A_Restraint": 1.9
+  },
+  "sourceMethod": "MBARI primary ROV observations: https://www.mbari.org/animal/barreleye-fish/ ; green rotating tubular eyes within transparent fluid-filled shield, small mouth, broad flat fins.",
+  "displayName": "Barreleye",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.330383062362671,
+        0.2992102477073669,
+        0.6010398732662201
+      ],
+      "outwardNormal": [
+        0.0479622408747673,
+        0.13790340721607208,
+        0.92
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.330383062362671,
+        -0.2992102477073669,
+        0.6010398732662201
+      ],
+      "outwardNormal": [
+        0.0479622408747673,
+        -0.13790340721607208,
+        0.92
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ]
+}

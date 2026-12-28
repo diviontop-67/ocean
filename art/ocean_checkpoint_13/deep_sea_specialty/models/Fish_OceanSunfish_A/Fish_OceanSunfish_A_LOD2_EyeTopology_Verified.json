@@ -1,0 +1,62 @@
+{
+  "file": "Fish_OceanSunfish_A_LOD2.glb",
+  "sha256": "3f2ff1e3300cb252afe8cf67b221662f34578ee8c0aac3a60334d10793fbef04",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 83,
+          "sampled": 84,
+          "fraction": 0.9880952380952381
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 83,
+          "sampled": 84,
+          "fraction": 0.9880952380952381
+        }
+      }
+    }
+  ]
+}

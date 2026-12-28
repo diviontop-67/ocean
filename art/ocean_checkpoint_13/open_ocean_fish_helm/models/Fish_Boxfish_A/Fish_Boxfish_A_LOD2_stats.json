@@ -1,0 +1,75 @@
+{
+  "triangles": 1748,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 2,
+  "animations": [
+    "Fish_Boxfish_A_Active",
+    "Fish_Boxfish_A_Cruise",
+    "Fish_Boxfish_A_Escape",
+    "Fish_Boxfish_A_Recovery",
+    "Fish_Boxfish_A_Restraint",
+    "Fish_Boxfish_A_Stunned",
+    "Fish_Boxfish_A_Tell"
+  ],
+  "bytes": 344612,
+  "sha256": "045117ea76c4db8dab7f4bbfdd19cd844f4f8d7252bae6c4b8150e35f4ed2d27",
+  "variant": "Fish_Boxfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.350000023841858,
+      -0.6642000079154968,
+      -0.4778999984264374
+    ],
+    "max": [
+      1.350000023841858,
+      0.6642000079154968,
+      0.5102999806404114
+    ],
+    "dimensions": [
+      2.700000047683716,
+      1.3284000158309937,
+      0.9881999790668488
+    ]
+  },
+  "periods": {
+    "Fish_Boxfish_A_Cruise": 0.6333333333333333,
+    "Fish_Boxfish_A_Tell": 1.0666666666666667,
+    "Fish_Boxfish_A_Active": 0.5666666666666667,
+    "Fish_Boxfish_A_Escape": 0.5,
+    "Fish_Boxfish_A_Recovery": 0.9,
+    "Fish_Boxfish_A_Stunned": 1.0666666666666667,
+    "Fish_Boxfish_A_Restraint": 0.8
+  },
+  "sourceMethod": "Ostracion cubicus juvenile yellow boxfish; Australian Museum diagnostic box-shaped bony carapace and bright yellow with distinct black spots. Posterior opposed dorsal/anal, short functional pectoral and caudal, no pelvic. Original warm marine reef fish.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.0146515369415283,
+        0.515362560749054,
+        0.3694245219230652
+      ],
+      "outwardNormal": [
+        0.16425971686840057,
+        0.9527803063392639,
+        0.25539857149124146
+      ],
+      "sharedBoundaryVertexCount": 28
+    },
+    {
+      "surfacePoint": [
+        1.0146515369415283,
+        -0.515362560749054,
+        0.3694245219230652
+      ],
+      "outwardNormal": [
+        0.16425971686840057,
+        -0.9527803063392639,
+        0.25539857149124146
+      ],
+      "sharedBoundaryVertexCount": 28
+    }
+  ]
+}

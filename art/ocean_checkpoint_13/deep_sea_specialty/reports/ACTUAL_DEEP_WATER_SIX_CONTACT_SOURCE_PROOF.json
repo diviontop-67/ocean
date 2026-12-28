@@ -1,0 +1,381 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoCatalogStatsOrSpawnChange": true,
+  "ActualFreshNearRawModels": [
+    {
+      "SpeciesVisualKey": "Fish_DeepLanternfish_A",
+      "DisplayName": "Lanternfish",
+      "ScientificName": "Symbolophorus barnardi",
+      "ActualRawRelativePath": "models/Fish_DeepLanternfish_A/Fish_DeepLanternfish_A.glb",
+      "ActualRawSHA256": "0104b8424d84061432fa407d5bdc8cdde63b9e730595ed17ae13f2baafcdc91b",
+      "ActualNearTriangles": 7188,
+      "ActualEvaluatedPoseVertices": 12699,
+      "ActualUniformInspectionScale": 1.3136361435993062,
+      "ActualModelTransformMatrixBlender": [
+        1.293679118156433,
+        0.2281104475259781,
+        2.1179185072384143e-09,
+        -5.120980262756348,
+        -0.22686083614826202,
+        1.2865921258926392,
+        -0.13731251657009125,
+        0.0,
+        -0.02384406514465809,
+        0.13522644340991974,
+        1.3064398765563965,
+        2.0799999237060547,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualOriginalEvaluatedBounds": [
+        [
+          -1.680470585823059,
+          -0.9999999403953552,
+          -1.0
+        ],
+        [
+          1.7250001430511475,
+          0.9999999403953552,
+          1.0
+        ]
+      ],
+      "ActualWorldInspectionBounds": [
+        [
+          -7.220000267028809,
+          -1.2865920066833496,
+          0.7735600471496582
+        ],
+        [
+          -2.879999876022339,
+          1.2865920066833496,
+          3.386439800262451
+        ]
+      ],
+      "ActualProjectedBoundingBoxPixels": [
+        56,
+        138,
+        518,
+        417
+      ]
+    },
+    {
+      "SpeciesVisualKey": "Fish_DeepHatchetfish_A",
+      "DisplayName": "Deep Hatchetfish",
+      "ScientificName": "Argyropelecus gigas",
+      "ActualRawRelativePath": "models/Fish_DeepHatchetfish_A/Fish_DeepHatchetfish_A.glb",
+      "ActualRawSHA256": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+      "ActualNearTriangles": 6412,
+      "ActualEvaluatedPoseVertices": 11129,
+      "ActualUniformInspectionScale": 1.3520963585802857,
+      "ActualModelTransformMatrixBlender": [
+        1.322549819946289,
+        -0.2811166048049927,
+        -1.2703215146459002e-09,
+        0.012609544210135937,
+        0.28073135018348694,
+        1.320737361907959,
+        -0.07076316326856613,
+        0.0,
+        0.01471248921006918,
+        0.06921682506799698,
+        1.350243330001831,
+        2.332289218902588,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualOriginalEvaluatedBounds": [
+        [
+          -1.598213791847229,
+          -0.9999999403953552,
+          -1.3797801733016968
+        ],
+        [
+          1.625,
+          0.9999999403953552,
+          1.0
+        ]
+      ],
+      "ActualWorldInspectionBounds": [
+        [
+          -2.169999837875366,
+          -1.3207372426986694,
+          0.47746741771698
+        ],
+        [
+          2.1700000762939453,
+          1.3207372426986694,
+          3.682532548904419
+        ]
+      ],
+      "ActualProjectedBoundingBoxPixels": [
+        594,
+        107,
+        1055,
+        448
+      ]
+    },
+    {
+      "SpeciesVisualKey": "Fish_PacificViperfish_A",
+      "DisplayName": "Viperfish",
+      "ScientificName": "Chauliodus macouni",
+      "ActualRawRelativePath": "models/Fish_PacificViperfish_A/Fish_PacificViperfish_A.glb",
+      "ActualRawSHA256": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+      "ActualNearTriangles": 8280,
+      "ActualEvaluatedPoseVertices": 16334,
+      "ActualUniformInspectionScale": 0.7808904107502889,
+      "ActualModelTransformMatrixBlender": [
+        0.7732908129692078,
+        0.10867888480424881,
+        1.5560493171751233e-10,
+        4.939272880554199,
+        -0.10826533287763596,
+        0.7703481316566467,
+        -0.06805906444787979,
+        -0.05884808674454689,
+        -0.009471987374126911,
+        0.06739671528339386,
+        0.7779188752174377,
+        2.0799999237060547,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualOriginalEvaluatedBounds": [
+        [
+          -2.7679662704467773,
+          -0.9999999403953552,
+          -1.0
+        ],
+        [
+          2.918383836746216,
+          0.9999999403953552,
+          1.0073518753051758
+        ]
+      ],
+      "ActualWorldInspectionBounds": [
+        [
+          2.880000114440918,
+          -0.8482989072799683,
+          1.3020811080932617
+        ],
+        [
+          7.220000267028809,
+          0.8482987880706787,
+          2.8579187393188477
+        ]
+      ],
+      "ActualProjectedBoundingBoxPixels": [
+        1131,
+        195,
+        1593,
+        360
+      ]
+    },
+    {
+      "SpeciesVisualKey": "Fish_Barreleye_A",
+      "DisplayName": "Barreleye",
+      "ScientificName": "Macropinna microstoma",
+      "ActualRawRelativePath": "models/Fish_Barreleye_A/Fish_Barreleye_A.glb",
+      "ActualRawSHA256": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8",
+      "ActualNearTriangles": 7408,
+      "ActualEvaluatedPoseVertices": 11610,
+      "ActualUniformInspectionScale": 1.1512031405994114,
+      "ActualModelTransformMatrixBlender": [
+        1.1119768619537354,
+        0.2979532480239868,
+        -4.384348439856467e-09,
+        -5.090177059173584,
+        -0.2721938490867615,
+        1.0158412456512451,
+        -0.4682365357875824,
+        -0.0116063691675663,
+        -0.12118850648403168,
+        0.4522817134857178,
+        1.0516763925552368,
+        -2.259999990463257,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualOriginalEvaluatedBounds": [
+        [
+          -1.9639123678207397,
+          -1.342352032661438,
+          -1.0
+        ],
+        [
+          1.975000023841858,
+          1.3517802953720093,
+          1.0
+        ]
+      ],
+      "ActualWorldInspectionBounds": [
+        [
+          -7.220000267028809,
+          -1.3712139129638672,
+          -3.3610641956329346
+        ],
+        [
+          -2.879999876022339,
+          1.371213674545288,
+          -1.1589359045028687
+        ]
+      ],
+      "ActualProjectedBoundingBoxPixels": [
+        56,
+        622,
+        518,
+        857
+      ]
+    },
+    {
+      "SpeciesVisualKey": "Fish_ScallopedRibbonfish_A",
+      "DisplayName": "Ribbonfish",
+      "ScientificName": "Zu cristatus",
+      "ActualRawRelativePath": "models/Fish_ScallopedRibbonfish_A/Fish_ScallopedRibbonfish_A.glb",
+      "ActualRawSHA256": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+      "ActualNearTriangles": 8276,
+      "ActualEvaluatedPoseVertices": 14766,
+      "ActualUniformInspectionScale": 0.6494669571853605,
+      "ActualModelTransformMatrixBlender": [
+        0.6414709091186523,
+        -0.1015990674495697,
+        -3.4238956114762686e-10,
+        -0.0048173824325203896,
+        0.10121244937181473,
+        0.6390299201011658,
+        -0.05660475790500641,
+        -0.06862460821866989,
+        0.008854939602315426,
+        0.05590785667300224,
+        0.6469956040382385,
+        -2.5709798336029053,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualOriginalEvaluatedBounds": [
+        [
+          -3.250974655151367,
+          -0.9999999403953552,
+          -1.1196961402893066
+        ],
+        [
+          3.375,
+          0.9999999403953552,
+          2.0778300762176514
+        ]
+      ],
+      "ActualWorldInspectionBounds": [
+        [
+          -2.169999837875366,
+          -0.7076544761657715,
+          -3.313004970550537
+        ],
+        [
+          2.169999837875366,
+          0.7076545357704163,
+          -1.2069951295852661
+        ]
+      ],
+      "ActualProjectedBoundingBoxPixels": [
+        594,
+        627,
+        1055,
+        852
+      ]
+    },
+    {
+      "SpeciesVisualKey": "Fish_OceanSunfish_A",
+      "DisplayName": "Ocean Sunfish",
+      "ScientificName": "Mola mola",
+      "ActualRawRelativePath": "models/Fish_OceanSunfish_A/Fish_OceanSunfish_A.glb",
+      "ActualRawSHA256": "7e6b71c1bfa5ed016dd9b15218031d425d587cfe45914a9a9be73a3fe8c7c12d",
+      "ActualNearTriangles": 5560,
+      "ActualEvaluatedPoseVertices": 9388,
+      "ActualUniformInspectionScale": 0.328858121150237,
+      "ActualModelTransformMatrixBlender": [
+        0.3264068365097046,
+        0.04007772356271744,
+        5.910361089433991e-11,
+        5.045253276824951,
+        -0.040071625262498856,
+        0.3263570964336395,
+        -0.0057393331080675125,
+        0.04181605204939842,
+        -0.0006994488649070263,
+        0.005696551874279976,
+        0.328808069229126,
+        -2.290449619293213,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualOriginalEvaluatedBounds": [
+        [
+          -3.4231250286102295,
+          -2.1209001541137695,
+          -5.171321392059326
+        ],
+        [
+          3.4250001907348633,
+          2.126420021057129,
+          5.361947536468506
+        ]
+      ],
+      "ActualWorldInspectionBounds": [
+        [
+          3.9318654537200928,
+          -0.6927682161331177,
+          -3.9900002479553223
+        ],
+        [
+          6.168135166168213,
+          0.6927682757377625,
+          -0.5300000309944153
+        ]
+      ],
+      "ActualProjectedBoundingBoxPixels": [
+        1243,
+        555,
+        1481,
+        924
+      ]
+    }
+  ],
+  "InspectionScaleNotRelativeAnimalSize": true,
+  "RawContactImageRelative": "previews/DeepWaterSix_ActualRaw.png",
+  "RawContactImageSHA256": "11eb40c83cdf734131635cc8c2b53afef485caef9cca7a1d0b424788c8b651e7",
+  "RawPNGMetadata": {
+    "RemovedAncillaryChunks": [
+      "eXIf",
+      "oFFs",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "tEXt"
+    ],
+    "ExactUnchangedIDAT_SHA256": "c196e3bef323511de43151f93ba004baec55683e96e153e9cfefceb98b336b81"
+  },
+  "CameraActualOrthographicScale": 15.5,
+  "ActualResolution": [
+    1650,
+    1020
+  ]
+}

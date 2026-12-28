@@ -1,0 +1,62 @@
+{
+  "file": "Fish_DeepLanternfish_A_LOD1.glb",
+  "sha256": "eb80c4a880a52c40b605a77de6293e1a64e7910aaec05ba687e86328d5929a43",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 560,
+  "sharedSkullEyePositions": 80,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 40,
+      "visibility": {
+        "outward": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 233,
+          "sampled": 280,
+          "fraction": 0.8321428571428572
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 40,
+      "visibility": {
+        "outward": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 234,
+          "sampled": 280,
+          "fraction": 0.8357142857142857
+        }
+      }
+    }
+  ]
+}

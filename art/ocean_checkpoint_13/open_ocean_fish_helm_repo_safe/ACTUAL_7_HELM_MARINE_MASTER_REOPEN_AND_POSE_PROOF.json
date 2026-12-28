@@ -1,0 +1,609 @@
+{
+  "Schema": "ActualSevenHelmMarineRepoSafeBlenderSourceDerivativesReopenProofV1",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ExactSurgicalMapSHA256": "c0331379059b80fbbc5f2b968a42c5a3fc6f548d434b14a2102daee399982cc3",
+  "ActualOriginalAndDerivativeFilesReopened": 14,
+  "ActualMasterCount": 7,
+  "ActualIdenticalClipPosePairs": 637,
+  "ActualIdenticalEvaluatedVertexPairs": 1127126,
+  "NoGeometryRigMaterialAnimationOrImageContentChange": true,
+  "NoPrivateOriginalMetadataPathDisclosed": true,
+  "Rows": [
+    {
+      "ModelKey": "Fish_Swordfish_A",
+      "FrozenOriginalSHA256": "a85ad79695cdebb4eb1c980d28d8df8ed7c80d96e7c70851df0f0651ef45f901",
+      "SafeDerivativeSHA256": "567968ca06fe2b0513b808c9d2a90253e65608c0b3145e82fd8a37eb112787fd",
+      "BinaryNonmetadataFingerprintSHA256": "fff5f34f9ce661fd6d1bc99f36936a310ef84f9142f3f9988d6980bcb36d2388",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "5237479b773bd37ff2f969d9b75ebc073df5416a843e2031c34bb1e9adc81cc7",
+        "ActualMeshVertexCount": 1782,
+        "ActualMeshTriCount": 3508,
+        "ActualBoneRestParentMatrixSHA256": "8435e299dc3f55746d5b843a8abf7cbcd9f7fd036705e2df3245fe3a8ed46388",
+        "ActualBoneCount": 12,
+        "ObjectTransformModifierCustomDataSHA256": "423fa34746d630f3063914bb9b19ed7a215c8da65716af58a936eaf65dd30e14",
+        "AnimationFCurveAndKeyframeSHA256": "fcb3322c9d0033c0f5535e5bd05a95d604397fdf1ecc14f6b8ad5eee13ac3dae",
+        "ActualMaterialNodeSocketLinkSHA256": "b3db55628669269bed8e8a44feb2c2e7e9d63c7a302b25fb93cfeebadde79675",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_Swordfish_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 42601,
+            "PackedSHA256": "a270fbd52e7ba05deaab2abe47ce93c077883315c67e49044ca7a67e0c374ca4",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_Swordfish_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_Swordfish_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "15c7bbfb893ee3e08935142edf3442b74b49953e90e5d890d52b927bf97d3c33"
+          },
+          {
+            "clip": "Fish_Swordfish_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "c4085deae3383166aae1c1141dbbd3ba54694a507de44f14fe57b20ae2d6a129"
+          },
+          {
+            "clip": "Fish_Swordfish_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "b8899ad927028c91b4d266b4f1295110b620394243f2d115ed0b947cf174cd1a"
+          },
+          {
+            "clip": "Fish_Swordfish_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "d5a599f52c253702c4120994f3151c7ffd750136611b51c629b16dbecc036ff5"
+          },
+          {
+            "clip": "Fish_Swordfish_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "cd6fe9d1749bd58d2c0b28d21b7fb9ecf2d5ff723bc6a61c63ccfc85b0710057"
+          },
+          {
+            "clip": "Fish_Swordfish_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "21815cf237f8b572fc6e8fdffdd2d42f24f4ab380abe488667953f3a8fb370a5"
+          },
+          {
+            "clip": "Fish_Swordfish_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 23166,
+            "ExactFloat64WorldEvaluatedSHA256": "8c7def55f5d1ca9524a13758305b8dea90af5d88aeaf89b84b90bf64bdbd9730"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    },
+    {
+      "ModelKey": "Fish_MahiMahi_A",
+      "FrozenOriginalSHA256": "4c1d21d7d0cf0e6ba12b8da71b090ef8e6dc6d5e240288c15f26ee782df90597",
+      "SafeDerivativeSHA256": "f2a198928a7487f1230a5772b4fda42b16c00a4e4e9714eda85b08dce08a516e",
+      "BinaryNonmetadataFingerprintSHA256": "df48a474ae69a777fd537b865da1a778db4daf16fef15210403c110166606e80",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "278cdd72397d48ed33c2011001fd2fe198aaba2c23f2cfed8d5f07adae787a22",
+        "ActualMeshVertexCount": 1220,
+        "ActualMeshTriCount": 2384,
+        "ActualBoneRestParentMatrixSHA256": "b5004994c32693b1d81844e28c0df6d12c78a24f7f0faff3f46aeba44c51a624",
+        "ActualBoneCount": 14,
+        "ObjectTransformModifierCustomDataSHA256": "d7e0fcee1f24fd96091c351a6f515acda544b84ecd9981ea69af0f4309bada7c",
+        "AnimationFCurveAndKeyframeSHA256": "eca53c67c65a7d86082178a886d9e14f5f0c3c2c6d315e6ed8c112c901d7b743",
+        "ActualMaterialNodeSocketLinkSHA256": "d2caaf794d802c3d0c8b4b642746f38979957678b63a2618cb5c98289cdaa6e1",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_MahiMahi_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 50284,
+            "PackedSHA256": "22b47c773768245401004d6972da8bbbe468779aa333e44d24e6d4d737b82037",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_MahiMahi_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_MahiMahi_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "5d3c94ea9fe333fed23e9b4289605ff7dde01632a49d94b48b96dcdee830c5cd"
+          },
+          {
+            "clip": "Fish_MahiMahi_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "4e227a76f1cfeb7ce5a89069a8dabb04b8101e0170cbc7b6f685ba264337b6c4"
+          },
+          {
+            "clip": "Fish_MahiMahi_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "44d42acbd99d3dbcf2652ce3e125e0376dd654d5db6c7cf213913bfd8bdbb4e4"
+          },
+          {
+            "clip": "Fish_MahiMahi_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "bbcc6cc02f2d0b33dcb2c6c9e828b5a5ca6b93abaaadfa70e2017cd47e0d4a38"
+          },
+          {
+            "clip": "Fish_MahiMahi_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "9d903ed03346bab0da2188c3a7b0c4539a39b67b74b5da26e983d36d80a7191b"
+          },
+          {
+            "clip": "Fish_MahiMahi_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "4b16a32aafc31b322bfaaa73d1af52129584bceaaab36550799df53481f5b3df"
+          },
+          {
+            "clip": "Fish_MahiMahi_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 15860,
+            "ExactFloat64WorldEvaluatedSHA256": "8e77f9741de7a31fc72c7da1159d2cee460e05be9e7580c2f802c125a1d7bb2b"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    },
+    {
+      "ModelKey": "Fish_AtlanticCod_A",
+      "FrozenOriginalSHA256": "233a39b308be1ac201ec1e9061da1542da9494c2d8499c6e5bc22b2c0670468c",
+      "SafeDerivativeSHA256": "0bb9c918ec288b0da170489f6232973f4b043a66a130fc132cb36ec14a56c615",
+      "BinaryNonmetadataFingerprintSHA256": "1d2da23f12a1ed6c1909802d056fb1e2f11d156781d59ef5f7a91cad7d8da1ad",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "f904f79448de186577ca2d94bebe05087bc01b1786c480c4524750cf255ab9b8",
+        "ActualMeshVertexCount": 1602,
+        "ActualMeshTriCount": 3132,
+        "ActualBoneRestParentMatrixSHA256": "801548283ca2a3684f305baae054df606fc6ed255c3f8a5b7f1c466b9d368e18",
+        "ActualBoneCount": 15,
+        "ObjectTransformModifierCustomDataSHA256": "d353d2b0b2b704a1f9be44388b93d900dd8c0f6df818bd43280338ad37169aee",
+        "AnimationFCurveAndKeyframeSHA256": "2cecafad9d9760fe0648f6cbcc1b3c4118c6ee0fbd917b7c54c90218031d55e9",
+        "ActualMaterialNodeSocketLinkSHA256": "74a1ddb60e44b2780d4f4e10661c70af964152ed532e5c495e38ab45f3d5c04e",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_AtlanticCod_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 44492,
+            "PackedSHA256": "fc397e8eab33b629f17a0ace21482a2f794859c94f7b578eac2a3a289ecc9419",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_AtlanticCod_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_AtlanticCod_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "7a2d70ca109aa20a1b92550c5922fac4dd8fadd2709ccbe9856e9d499d88b68e"
+          },
+          {
+            "clip": "Fish_AtlanticCod_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "90861af5754e6a0ddc3c224c5b37f431b92b4f40def5467e11b0420bb2ce1c40"
+          },
+          {
+            "clip": "Fish_AtlanticCod_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "0eb9b14a390baa3910c82099f745139e40f667fe98ce8061dad02ce96f10fcff"
+          },
+          {
+            "clip": "Fish_AtlanticCod_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "a07034acf35c28727a89eba3c74e9c5311ec2bb106e9b129921354407a6ab151"
+          },
+          {
+            "clip": "Fish_AtlanticCod_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "c63be740b64698770f28bf833b7815f054af9ac77634c0f0b2b20a2059a9ef91"
+          },
+          {
+            "clip": "Fish_AtlanticCod_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "bd1f804a9aea9ba58c50116fe946710e61041a92f01846e045d2b69b39068b2d"
+          },
+          {
+            "clip": "Fish_AtlanticCod_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 20826,
+            "ExactFloat64WorldEvaluatedSHA256": "cd1dc74cf73da4e9a7a298327cf1c9f2f3036cab49bf1893cb1fde7022d00ae2"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    },
+    {
+      "ModelKey": "Fish_Halibut_A",
+      "FrozenOriginalSHA256": "fdd47b0d3bc14faef2fd55a6bef1faef7f2ff17007ae1d27ca70b5ad6c052a31",
+      "SafeDerivativeSHA256": "eb455cc6e4e54039339e267cb263c8afbf9c7c7972f7c7a412595771792243af",
+      "BinaryNonmetadataFingerprintSHA256": "2790911f80b1f754b6639281a50c2625de0c68c39ee9bdc87255cfe75c4353f0",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "3003bb6a616618d77ee30a2ee52c5ef2784f553f9c8b1b5858d4fc903c761d4a",
+        "ActualMeshVertexCount": 2225,
+        "ActualMeshTriCount": 4394,
+        "ActualBoneRestParentMatrixSHA256": "a9fff9896b2b9d8cacd95306362671c46f457c1171a31a753dd51ebe4461df46",
+        "ActualBoneCount": 14,
+        "ObjectTransformModifierCustomDataSHA256": "2bf681cdec293aee19911194537490f90721e33bf9916706e322f87ac9839def",
+        "AnimationFCurveAndKeyframeSHA256": "df6bd2c95c60a7ea4de51662306eac5fbc3e8ce0dccfd8705950da0cca2109a4",
+        "ActualMaterialNodeSocketLinkSHA256": "24731913de5e2c822ba6debf30ceba131ab76de1cbd39c3cce542cd969274e96",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_Halibut_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 93965,
+            "PackedSHA256": "da816ec044056709737a7d2ab6bc272d13d496cb1dd4e62e2fc9a6e47e008f5b",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_Halibut_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_Halibut_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "eeaaba3870ad3a0dc94070b5d949a523acb0175592ef2c9c6ca47ca33943ef48"
+          },
+          {
+            "clip": "Fish_Halibut_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "8cbb0df3a05560c8b84f485d73e0a0ee16f9e7abd74c4172841a64b4239a3940"
+          },
+          {
+            "clip": "Fish_Halibut_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "997d9d6f245756b5e8090ac8b36cfe8ceb17c7cbdba376e05482f55b9df78c0e"
+          },
+          {
+            "clip": "Fish_Halibut_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "bda8042a40908c5610755fcc41d9039a7cddd407d64c19f323c62765c21f1dd7"
+          },
+          {
+            "clip": "Fish_Halibut_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "08f77794b323f92d1275b17ace0a5c3c32d73a326fdf87607177fef136892dae"
+          },
+          {
+            "clip": "Fish_Halibut_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "dc3ec44b4db0fb847001941a272bd0f51a50bea35871d0d7b9aa2b7a87ad1e10"
+          },
+          {
+            "clip": "Fish_Halibut_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 28925,
+            "ExactFloat64WorldEvaluatedSHA256": "7f91a027bd3ebdd4e4f5852cc332153a1b92fab0d75f54fd63cd8db7045d2e6e"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    },
+    {
+      "ModelKey": "Fish_Monkfish_A",
+      "FrozenOriginalSHA256": "9fda5519683282cd09ab7d2f126bfefb014614ac4b314d34d88406c3dcdfe474",
+      "SafeDerivativeSHA256": "1a348bb823a2971f0a292f30fd355988572e6903d44086cf026e985af3794cd1",
+      "BinaryNonmetadataFingerprintSHA256": "49b4658410d62591f8208ec944935dfd279695cc5a11de39045d3b96a0b2ef53",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "51a437948ee1e90920a2120f7632c6fed75c7eb7e9a414ebde61e781a9a4ccc1",
+        "ActualMeshVertexCount": 1810,
+        "ActualMeshTriCount": 3552,
+        "ActualBoneRestParentMatrixSHA256": "088bc9574d9c55146e384c7bf1ba11d8c98e786c5f39f385eaa5191bb85469fc",
+        "ActualBoneCount": 15,
+        "ObjectTransformModifierCustomDataSHA256": "b06e47add25217e9616b0de6119e4d9f774b670a46aa17d445379fb6fe968bee",
+        "AnimationFCurveAndKeyframeSHA256": "ed33aaac1bedd46db1717dda9499360c1cff698fc76f0db8ae850259b27f2bad",
+        "ActualMaterialNodeSocketLinkSHA256": "6b855d57a80d5bbd54d630105f0fe8f3a77407202f7f894be5cbbd2b4f71dd19",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_Monkfish_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 79692,
+            "PackedSHA256": "41a083501ea59e1ace305e98e09791cf0bb3565980ee18122ae3d8bd562fb66d",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_Monkfish_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_Monkfish_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "b64d10e5a38db9a629f6323e7822ef1428e3a91e51fd74a115ab0a638c4b24f2"
+          },
+          {
+            "clip": "Fish_Monkfish_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "572ffaee25282c10ad4356e786b43437056a37bd9735c2863bf97d658498de3e"
+          },
+          {
+            "clip": "Fish_Monkfish_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "dbd9ab919ae93b8677e0024da482c291a875f7d478ffd07766387fabc9a8a949"
+          },
+          {
+            "clip": "Fish_Monkfish_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "6a8894a62196907491d8c749c6ebd1f6a029c574d6e12503d59d0245a851c531"
+          },
+          {
+            "clip": "Fish_Monkfish_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "7b181dee49626c6beeaa396ad6a286f24673dc4add113e11baa67b93c34a71e7"
+          },
+          {
+            "clip": "Fish_Monkfish_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "29819f525f2b417f2132360200f3d0fae8edec45b9077e3bc1afc395e51e28c9"
+          },
+          {
+            "clip": "Fish_Monkfish_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 23530,
+            "ExactFloat64WorldEvaluatedSHA256": "75555a17467361e71719569619decc741411689ba988f9fb625e5be1f2e3e340"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    },
+    {
+      "ModelKey": "Fish_Porcupinefish_A",
+      "FrozenOriginalSHA256": "4d87705a90d08b9c0b1ab1183f502752636866639ff24417b1dc8a6b2961d26e",
+      "SafeDerivativeSHA256": "a0b19e5fbf8be8738ca98f2f011adc5bc788087539903aa9658df34a476d52b5",
+      "BinaryNonmetadataFingerprintSHA256": "bc615fc0396467fdcd1d5d3639dba71b31def02a61e1753695d6d026a1019d56",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "da323b5f47862972057410e2e639f6135758a408bfa013a9937358fe4c625171",
+        "ActualMeshVertexCount": 2055,
+        "ActualMeshTriCount": 3954,
+        "ActualBoneRestParentMatrixSHA256": "186e801366bde52ffbe52289f11a4df97eeb4ef7ec2785203145e320db8e1f13",
+        "ActualBoneCount": 12,
+        "ObjectTransformModifierCustomDataSHA256": "76afe4b45bc26b25d33f7652efcfebadc2d10d81b122ed50d47bd007bc0f3d4e",
+        "AnimationFCurveAndKeyframeSHA256": "710cd750589656e8c56b4523c6e92324405de5a3e59a0259114980e525695eab",
+        "ActualMaterialNodeSocketLinkSHA256": "f1081bf4f70a24d38897c7d5d9582dd61fa7b5290dd1819727390056303a9202",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_Porcupinefish_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 45580,
+            "PackedSHA256": "1e791d82e3b1f1c659e1fc1b9cc74c36948266f5afa9c7e5eecdfced3302471b",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_Porcupinefish_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_Porcupinefish_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "bdc7e4bfbf59c8990a862474780a0b1aa15f4f0c93764fca369dc757f8755236"
+          },
+          {
+            "clip": "Fish_Porcupinefish_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "52c30b09d6c6d4ffd21f77279da6007ade3ffd859749c3013773e41e7675cfdb"
+          },
+          {
+            "clip": "Fish_Porcupinefish_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "167783c2276566bafb856d8d8af63ac0f354045c0b8ffe2d8f8134c194422b67"
+          },
+          {
+            "clip": "Fish_Porcupinefish_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "274e39b471a552b09b63ca755c13cb6b73310f616b3a8993af1d7ec19d808291"
+          },
+          {
+            "clip": "Fish_Porcupinefish_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "252546c1aea6899aa76759a16521351df2436781ed1a87df19e403b967039a50"
+          },
+          {
+            "clip": "Fish_Porcupinefish_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "e412848b23eda4294cb80cfd74a51631dfdb056701181f3d7559f4a5bbdfe9c0"
+          },
+          {
+            "clip": "Fish_Porcupinefish_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 26715,
+            "ExactFloat64WorldEvaluatedSHA256": "5acd1b7f24adbfcedbb04670aa5960cd7fc72d02cb4ba020cef988aaee75a393"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    },
+    {
+      "ModelKey": "Fish_Boxfish_A",
+      "FrozenOriginalSHA256": "2fd937da2ef6f9036c95c1f107ee7a351baecf03a0f5fcf4cd2391c93a0252b4",
+      "SafeDerivativeSHA256": "bd0b40f331296502a39058f7ce6be50895d4662c6fcc22d69546222ebb0931be",
+      "BinaryNonmetadataFingerprintSHA256": "bd2ff0f52f00fcdbddb01d4882e3f49eebee8785b4c532c148da880046cdae17",
+      "ActualOriginalAndDerivativeReopened": true,
+      "AllActualSourceSemanticsAndEvaluatedPosesIdentical": true,
+      "ActualIdenticalFingerprints": {
+        "MeshPositionPolygonUVWeightMaterialBindingSHA256": "479cd16351def0400a204d269116ed73c10b1e4b60a15a4ccd72fcd2666884fe",
+        "ActualMeshVertexCount": 1692,
+        "ActualMeshTriCount": 3336,
+        "ActualBoneRestParentMatrixSHA256": "3b0387b714d2ab7850afd46ae85b30eb6222a6a89fa67069c1d9ab6a766a2f2e",
+        "ActualBoneCount": 12,
+        "ObjectTransformModifierCustomDataSHA256": "d7739e876cdfe3aebd1aa44da95834cd2822b1eab501e55fcb4810f0a873891a",
+        "AnimationFCurveAndKeyframeSHA256": "cce80aafb4b88db99ee4607a16962280ad00eb9366cc6d2f60f1c75d05882091",
+        "ActualMaterialNodeSocketLinkSHA256": "7d3965962fe36e1ead944586e123610f9cce1d201a8085d61dddf8cab2ac454e",
+        "ActualBothPackedImageExactData": [
+          {
+            "Name": "Fish_Boxfish_A_BaseColor.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 56331,
+            "PackedSHA256": "90d4eb4cf7c7d51158e8f427e0cb8b0251c0b1a6b5ea6d31dc333fe4ab57f6c8",
+            "ColorSpace": "sRGB"
+          },
+          {
+            "Name": "Fish_Boxfish_A_ORM.png",
+            "Dimensions": [
+              512,
+              512
+            ],
+            "PackedBytes": 14725,
+            "PackedSHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+            "ColorSpace": "Non-Color"
+          }
+        ],
+        "ActualSkinPoseFingerprints": [
+          {
+            "clip": "Fish_Boxfish_A_Active",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "576b30b9f05723a1d13186f6eb2d19e0955f800adb56d328150e531044ed95b9"
+          },
+          {
+            "clip": "Fish_Boxfish_A_Cruise",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "652717a93531194f434a598feddcdd94779870935d7f821166d4ec1c8ca61992"
+          },
+          {
+            "clip": "Fish_Boxfish_A_Escape",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "a9051a068c7be5dc3cbe143e91f2d0d2bc5afd1351f7b66a5f0aeae09027f625"
+          },
+          {
+            "clip": "Fish_Boxfish_A_Recovery",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "b16ffe34430931d63b382be7b06ddde2c79b7188ff5fec922e985a413ed99be7"
+          },
+          {
+            "clip": "Fish_Boxfish_A_Restraint",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "2d7cd35cda872fde5bd8b907209e22e644050694ceddf37bd30fad8a50c3c7be"
+          },
+          {
+            "clip": "Fish_Boxfish_A_Stunned",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "d5150366fa14b36715f66f320a340f5f39c1edf77913967acb458e8de27f856a"
+          },
+          {
+            "clip": "Fish_Boxfish_A_Tell",
+            "samples": 13,
+            "evaluatedVertices": 21996,
+            "ExactFloat64WorldEvaluatedSHA256": "81bdff094706eb92b41d9083c8bc1c1abf3ac7ed174118758b11442d47367ad0"
+          }
+        ],
+        "ImageMetadataRelativeAndPacked": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "file": "Fish_Barreleye_A_LOD1.glb",
+  "sha256": "0a748a3cd2b9c2d370784471ccc78812c06b920f99d179179ce2419992ce7023",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 336,
+  "sharedSkullEyePositions": 48,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 24,
+      "visibility": {
+        "outward": {
+          "visible": 147,
+          "sampled": 168,
+          "fraction": 0.875
+        },
+        "threeQuarter": {
+          "visible": 139,
+          "sampled": 168,
+          "fraction": 0.8273809523809523
+        },
+        "side": {
+          "visible": 136,
+          "sampled": 168,
+          "fraction": 0.8095238095238095
+        },
+        "front": {
+          "visible": 131,
+          "sampled": 168,
+          "fraction": 0.7797619047619048
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 24,
+      "visibility": {
+        "outward": {
+          "visible": 148,
+          "sampled": 168,
+          "fraction": 0.8809523809523809
+        },
+        "threeQuarter": {
+          "visible": 138,
+          "sampled": 168,
+          "fraction": 0.8214285714285714
+        },
+        "side": {
+          "visible": 135,
+          "sampled": 168,
+          "fraction": 0.8035714285714286
+        },
+        "front": {
+          "visible": 131,
+          "sampled": 168,
+          "fraction": 0.7797619047619048
+        }
+      }
+    }
+  ]
+}

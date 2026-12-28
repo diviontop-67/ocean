@@ -1,0 +1,137 @@
+{
+  "file": "Fish_Barreleye_A.glb",
+  "sha256": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8",
+  "triangles": 7408,
+  "largest_mesh": 6328,
+  "mesh_count": 2,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 24,
+  "weights_vertices": 11568,
+  "max_influences": 3,
+  "max_weight_error": 6.705522537231445e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 22224,
+  "rest_dims_Blender_X_Y_Z": [
+    3.950000047683716,
+    2.6860002279281616,
+    1.7004360556602478
+  ],
+  "rest_min": [
+    -1.975000023841858,
+    -1.343000054359436,
+    -0.7149500250816345
+  ],
+  "rest_max": [
+    1.975000023841858,
+    1.3430001735687256,
+    0.9854860305786133
+  ],
+  "actual_runtime_normalize": 0.9999999879281734,
+  "max_animated_radius": 1.9988919418943882,
+  "candidate_art_radius_limit": 2.810805044822568,
+  "max_animated_vertical_half": 0.9854860186819967,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_Barreleye_A_Active_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        32.79999923706055
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.36492531570601455,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9971331656036853,
+      "pose_vertical_half_studs": 0.9854860186819967
+    },
+    {
+      "clip": "Fish_Barreleye_A_Cruise_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        37.60000228881836
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.23726071201398474,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9981874774164443,
+      "pose_vertical_half_studs": 0.9854860186819967
+    },
+    {
+      "clip": "Fish_Barreleye_A_Escape_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3911774233097841,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9968390589750378,
+      "pose_vertical_half_studs": 0.9854860186819967
+    },
+    {
+      "clip": "Fish_Barreleye_A_Recovery_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        52.80000305175781
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.1270115958032617,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9987216835534298,
+      "pose_vertical_half_studs": 0.9854860186819967
+    },
+    {
+      "clip": "Fish_Barreleye_A_Restraint_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        46.39999771118164
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3010317728453555,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9977012931437041,
+      "pose_vertical_half_studs": 0.9854860186819967
+    },
+    {
+      "clip": "Fish_Barreleye_A_Stunned_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        63.20000457763672
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.031767223200536675,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9988919418943882,
+      "pose_vertical_half_studs": 0.9854860186819967
+    },
+    {
+      "clip": "Fish_Barreleye_A_Tell_Fish_Barreleye_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        63.20000457763672
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.19046554738684413,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.9984552233215016,
+      "pose_vertical_half_studs": 0.9854860186819967
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

@@ -1,0 +1,16 @@
+{
+  "SourceOnly": true,
+  "NoGameplaySourceChange": true,
+  "ExactSurgicalMapSHA256": "c0331379059b80fbbc5f2b968a42c5a3fc6f548d434b14a2102daee399982cc3",
+  "FrozenOriginalSHA256": "f59d3b1461bf2956f2166beee24d21b8679060df383a1d521e7da71749dc27cf",
+  "RepoSafeDerivativeSHA256": "56b0281f468f0de8b44bbcdf82e5d0d9738e336f887996e22417abc056327b57",
+  "ExactRuntimeSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "ActualImportedOriginalAndPortableModules": true,
+  "AllMotionProfileAndStateTablesIdentical": true,
+  "ExactNumericRotationChecks": 11200,
+  "ActualNearestRepoLookupWithoutOverridePass": true,
+  "WrongExplicitSourceHashDenied": true,
+  "MissingExplicitSourceDenied": true,
+  "ASTAllOriginalMotionAndValidationUnchanged": true,
+  "NoPrivatePathValuesRecorded": true
+}

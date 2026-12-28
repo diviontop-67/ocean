@@ -1,0 +1,75 @@
+{
+  "file": "Fish_AtlanticCod_A_LOD2.glb",
+  "sha256": "c2ba1b46e6bc534b1e08bd56281671516547dc9abff0e4d6c32b7c4754411386",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "ActualRightEyedUpperSideFlatfish": false,
+  "eyes": [
+    {
+      "ActualEyeIndex": 0,
+      "ActualSurfacePoint": [
+        1.8171594142913818,
+        0.4549267888069153,
+        0.2476034164428711
+      ],
+      "actualPhysicalSharedSkullVertices": 12,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 73,
+          "sampled": 84,
+          "fraction": 0.8690476190476191
+        }
+      }
+    },
+    {
+      "ActualEyeIndex": 1,
+      "ActualSurfacePoint": [
+        1.8171594142913818,
+        -0.4549267888069153,
+        0.2476034164428711
+      ],
+      "actualPhysicalSharedSkullVertices": 12,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 73,
+          "sampled": 84,
+          "fraction": 0.8690476190476191
+        }
+      }
+    }
+  ]
+}

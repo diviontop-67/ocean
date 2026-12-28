@@ -1,0 +1,76 @@
+{
+  "triangles": 6412,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 3,
+  "animations": [
+    "Fish_DeepHatchetfish_A_Active",
+    "Fish_DeepHatchetfish_A_Cruise",
+    "Fish_DeepHatchetfish_A_Escape",
+    "Fish_DeepHatchetfish_A_Recovery",
+    "Fish_DeepHatchetfish_A_Restraint",
+    "Fish_DeepHatchetfish_A_Stunned",
+    "Fish_DeepHatchetfish_A_Tell"
+  ],
+  "bytes": 807080,
+  "sha256": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+  "variant": "Fish_DeepHatchetfish_A",
+  "restBounds": {
+    "min": [
+      -1.625,
+      -0.445250004529953,
+      -1.3797801733016968
+    ],
+    "max": [
+      1.625,
+      0.445250004529953,
+      0.9944999814033508
+    ],
+    "dimensions": [
+      3.25,
+      0.890500009059906,
+      2.3742801547050476
+    ]
+  },
+  "periods": {
+    "Fish_DeepHatchetfish_A_Cruise": 1.2333333333333334,
+    "Fish_DeepHatchetfish_A_Tell": 2.033333333333333,
+    "Fish_DeepHatchetfish_A_Active": 1.0666666666666667,
+    "Fish_DeepHatchetfish_A_Escape": 0.9666666666666667,
+    "Fish_DeepHatchetfish_A_Recovery": 1.7,
+    "Fish_DeepHatchetfish_A_Stunned": 2.033333333333333,
+    "Fish_DeepHatchetfish_A_Restraint": 1.5
+  },
+  "sourceMethod": "Australian Museum Giant Hatchetfish: https://australian.museum/learn/animals/fishes/giant-hatchetfish-argyropelecus-gigas/ ; body deep compressed hatchet blade, posterior handle, upward-directed eyes and photophores; brown top, black ventral head. Monterey Bay Aquarium hatchetfish: https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/hatchetfish",
+  "displayName": "Deep Hatchetfish",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.296136498451233,
+        0.19926717877388,
+        0.32894688844680786
+      ],
+      "outwardNormal": [
+        0.26752060651779175,
+        0.9367623329162598,
+        0.2256302535533905
+      ],
+      "sharedBoundaryVertexCount": 40
+    },
+    {
+      "surfacePoint": [
+        1.296136498451233,
+        -0.19926717877388,
+        0.32894688844680786
+      ],
+      "outwardNormal": [
+        0.26752060651779175,
+        -0.9367623329162598,
+        0.2256302535533905
+      ],
+      "sharedBoundaryVertexCount": 40
+    }
+  ]
+}

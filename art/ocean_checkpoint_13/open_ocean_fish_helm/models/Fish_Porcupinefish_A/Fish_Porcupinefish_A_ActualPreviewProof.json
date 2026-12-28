@@ -1,0 +1,10 @@
+{
+  "Family": "PORCUPINEFISH",
+  "ActualNearGLB": "models/Fish_Porcupinefish_A/Fish_Porcupinefish_A.glb",
+  "ExactNearGLBSHA256": "5951472c5aec52ab3dcbe28c056fc0523a1e8652178376f9b51e5df2d99533bf",
+  "ImagePath": "models/Fish_Porcupinefish_A/Fish_Porcupinefish_A_Beauty.png",
+  "ImageSHA256": "f65d7709cd6a2ef6d7feac522c58df93f7ea785f29ad54dcaed9e1aa63a67fe3",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

@@ -1,0 +1,83 @@
+{
+  "Rows": [
+    {
+      "ExactRawSHA256": "3316b5cb6e0a4161b7aa6fa4a8440dfe09f639cf2acf7b40135f9f03f6d057c8",
+      "ActualShieldBoundaryPositions": 96,
+      "MaximumActualSkullRimNearestGapStuds": 0.007165552582591772,
+      "ActualShieldTriangleCount": 1080,
+      "ObservedActualTwoLensShieldDistances": [
+        {
+          "ActualUpwardEyeToTransparentShieldDistance": 0.25938382744789124,
+          "ActualEyeCenter": [
+            1.330383062362671,
+            0.29921025037765503,
+            0.6010398864746094
+          ]
+        },
+        {
+          "ActualUpwardEyeToTransparentShieldDistance": 0.25928783416748047,
+          "ActualEyeCenter": [
+            1.330383062362671,
+            -0.29921025037765503,
+            0.6010398864746094
+          ]
+        }
+      ],
+      "SourceOnly": true,
+      "NativeTransparencyPending": true
+    },
+    {
+      "ExactRawSHA256": "0a748a3cd2b9c2d370784471ccc78812c06b920f99d179179ce2419992ce7023",
+      "ActualShieldBoundaryPositions": 64,
+      "MaximumActualSkullRimNearestGapStuds": 0.007456589490175247,
+      "ActualShieldTriangleCount": 480,
+      "ObservedActualTwoLensShieldDistances": [
+        {
+          "ActualUpwardEyeToTransparentShieldDistance": 0.258536159992218,
+          "ActualEyeCenter": [
+            1.330383062362671,
+            0.29921025037765503,
+            0.6010398864746094
+          ]
+        },
+        {
+          "ActualUpwardEyeToTransparentShieldDistance": 0.2584775686264038,
+          "ActualEyeCenter": [
+            1.330383062362671,
+            -0.29921025037765503,
+            0.6010398864746094
+          ]
+        }
+      ],
+      "SourceOnly": true,
+      "NativeTransparencyPending": true
+    },
+    {
+      "ExactRawSHA256": "ea072c07a877e62631bc7cace0a134194875523c09ed899ac26a7b26c7b9ee08",
+      "ActualShieldBoundaryPositions": 44,
+      "MaximumActualSkullRimNearestGapStuds": 0.016497908160090446,
+      "ActualShieldTriangleCount": 224,
+      "ObservedActualTwoLensShieldDistances": [
+        {
+          "ActualUpwardEyeToTransparentShieldDistance": 0.25757932662963867,
+          "ActualEyeCenter": [
+            1.330383062362671,
+            0.29921025037765503,
+            0.6010398864746094
+          ]
+        },
+        {
+          "ActualUpwardEyeToTransparentShieldDistance": 0.25750425457954407,
+          "ActualEyeCenter": [
+            1.330383062362671,
+            -0.29921025037765503,
+            0.6010398864746094
+          ]
+        }
+      ],
+      "SourceOnly": true,
+      "NativeTransparencyPending": true
+    }
+  ],
+  "NativeVerified": false
+}

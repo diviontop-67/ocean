@@ -1,0 +1,433 @@
+{
+  "species": "VIPERFISH",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_PacificViperfish_A.glb",
+      "sha256": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+      "triangles": 8280,
+      "largest_mesh": 8280,
+      "mesh_count": 1,
+      "bone_count": 15,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 16292,
+      "max_influences": 3,
+      "max_weight_error": 6.705522537231445e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 24840,
+      "rest_dims_Blender_X_Y_Z": [
+        5.8011767864227295,
+        1.7468438148498535,
+        1.8284385204315186
+      ],
+      "rest_min": [
+        -2.9000003337860107,
+        -0.873421847820282,
+        -0.8192387819290161
+      ],
+      "rest_max": [
+        2.9011764526367188,
+        0.8734219670295715,
+        1.0091997385025024
+      ],
+      "actual_runtime_normalize": 0.9997971469468947,
+      "max_animated_radius": 2.93786126812634,
+      "candidate_art_radius_limit": 3.7013511046643495,
+      "max_animated_vertical_half": 1.0090945388191854,
+      "embedded_images": 3,
+      "animations": [
+        {
+          "clip": "Fish_PacificViperfish_A_Active_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4818890584657172,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9377176740488316,
+          "pose_vertical_half_studs": 1.0088823893276888
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Cruise_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9838868176904418,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.933847973873799,
+          "pose_vertical_half_studs": 1.0089090867917871
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Escape_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6146016647138017,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.933303067767171,
+          "pose_vertical_half_studs": 1.0087596286668787
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Recovery_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            33.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5305444919635458,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.933301835155129,
+          "pose_vertical_half_studs": 1.0090597367677714
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Restraint_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.250131903592933,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.937769740488528,
+          "pose_vertical_half_studs": 1.008872377778652
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Stunned_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            40.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1331419263040328,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9333022646826463,
+          "pose_vertical_half_studs": 1.0090945388191854
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Tell_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            40.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7942556057429279,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.93786126812634,
+          "pose_vertical_half_studs": 1.0089198134514696
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_PacificViperfish_A_LOD1.glb",
+      "sha256": "e269134036094c325a80a4840633657d5eec7915fc539b02e268070bb4c75720",
+      "triangles": 4520,
+      "largest_mesh": 4520,
+      "mesh_count": 1,
+      "bone_count": 15,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 9000,
+      "max_influences": 3,
+      "max_weight_error": 8.690403774380684e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 13560,
+      "rest_dims_Blender_X_Y_Z": [
+        5.8011767864227295,
+        1.738778293132782,
+        1.8240780234336853
+      ],
+      "rest_min": [
+        -2.9000003337860107,
+        -0.8693891167640686,
+        -0.8148782849311829
+      ],
+      "rest_max": [
+        2.9011764526367188,
+        0.8693891763687134,
+        1.0091997385025024
+      ],
+      "actual_runtime_normalize": 0.9997971469468947,
+      "max_animated_radius": 2.93786126812634,
+      "candidate_art_radius_limit": 3.7013511046643495,
+      "max_animated_vertical_half": 1.0090945388191854,
+      "embedded_images": 3,
+      "animations": [
+        {
+          "clip": "Fish_PacificViperfish_A_Active_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4818890584657172,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9377176740488316,
+          "pose_vertical_half_studs": 1.008881435846828
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Cruise_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9838868176904418,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.933847973873799,
+          "pose_vertical_half_studs": 1.0089082524960342
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Escape_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6146016647138017,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.933303067767171,
+          "pose_vertical_half_studs": 1.0087579600753727
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Recovery_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            33.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5305444919635458,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.933301835155129,
+          "pose_vertical_half_studs": 1.0090597367677714
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Restraint_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.250131903592933,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.937769740488528,
+          "pose_vertical_half_studs": 1.008871185927576
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Stunned_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            40.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1331419263040328,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9333022646826463,
+          "pose_vertical_half_studs": 1.0090945388191854
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Tell_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            40.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7942556057429279,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.93786126812634,
+          "pose_vertical_half_studs": 1.0089192175259316
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_PacificViperfish_A_LOD2.glb",
+      "sha256": "3fe6a956d928c5505d1e5a824c3b7440551c973c7fb70c39f0e6cad7d98f5e3b",
+      "triangles": 2532,
+      "largest_mesh": 2532,
+      "mesh_count": 1,
+      "bone_count": 15,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5213,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7596,
+      "rest_dims_Blender_X_Y_Z": [
+        5.794920206069946,
+        1.71121484041214,
+        1.831494688987732
+      ],
+      "rest_min": [
+        -2.8937437534332275,
+        -0.8556073904037476,
+        -0.8235996961593628
+      ],
+      "rest_max": [
+        2.9011764526367188,
+        0.8556074500083923,
+        1.0078949928283691
+      ],
+      "actual_runtime_normalize": 1.000876594284203,
+      "max_animated_radius": 2.9410331780812187,
+      "candidate_art_radius_limit": 3.7013511046643495,
+      "max_animated_vertical_half": 1.0088762258103123,
+      "embedded_images": 3,
+      "animations": [
+        {
+          "clip": "Fish_PacificViperfish_A_Active_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4802926905664986,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9408894289700176,
+          "pose_vertical_half_studs": 1.0086663528576907
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Cruise_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9828423621062871,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9370155508099174,
+          "pose_vertical_half_studs": 1.008692959832355
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Escape_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6128553268696448,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.936470056386501,
+          "pose_vertical_half_studs": 1.008543936911477
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Recovery_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            33.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5299837330000702,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9364688224436493,
+          "pose_vertical_half_studs": 1.0088400737326295
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Restraint_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.2487933710738954,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9409415516240967,
+          "pose_vertical_half_studs": 1.008656330499521
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Stunned_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            40.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.13300146985595862,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9364692524349127,
+          "pose_vertical_half_studs": 1.0088762258103123
+        },
+        {
+          "clip": "Fish_PacificViperfish_A_Tell_Fish_PacificViperfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            40.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7934130648654735,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9410331780812187,
+          "pose_vertical_half_studs": 1.0087038173870388
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.006101513281464577,
+      "lod_to_near_p95": 0.0030343440943397426,
+      "max_error": 0.02322813682258129,
+      "p95_fraction_length": 0.0010519850485283754
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.035418834537267685,
+      "lod_to_near_p95": 0.04795506224036217,
+      "max_error": 0.12290419638156891,
+      "p95_fraction_length": 0.008268114179372787
+    }
+  ]
+}

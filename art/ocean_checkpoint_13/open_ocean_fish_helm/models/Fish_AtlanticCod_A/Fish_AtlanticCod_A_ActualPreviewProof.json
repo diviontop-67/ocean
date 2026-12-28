@@ -1,0 +1,10 @@
+{
+  "Family": "ATLANTIC_COD",
+  "ActualNearGLB": "models/Fish_AtlanticCod_A/Fish_AtlanticCod_A.glb",
+  "ExactNearGLBSHA256": "5dc123870042019ddbe129d4cdd8551fc93eba3650e7d5ba905a647bf8d97f79",
+  "ImagePath": "models/Fish_AtlanticCod_A/Fish_AtlanticCod_A_Beauty.png",
+  "ImageSHA256": "90ea57098e28d96e6f7784bb8f147324294c41f50b2be89f7f998cb77202f4f4",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

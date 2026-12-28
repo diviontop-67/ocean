@@ -1,0 +1,75 @@
+{
+  "file": "Fish_Monkfish_A_LOD1.glb",
+  "sha256": "de01862d40f170218282a2d2f233150d4b4285f5d2777250a7bb7b09a29ce321",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 224,
+  "sharedSkullEyePositions": 32,
+  "nativeStudioVerified": false,
+  "ActualRightEyedUpperSideFlatfish": false,
+  "eyes": [
+    {
+      "ActualEyeIndex": 0,
+      "ActualSurfacePoint": [
+        1.6200772523880005,
+        0.6590650081634521,
+        0.27988961338996887
+      ],
+      "actualPhysicalSharedSkullVertices": 16,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 99,
+          "sampled": 112,
+          "fraction": 0.8839285714285714
+        }
+      }
+    },
+    {
+      "ActualEyeIndex": 1,
+      "ActualSurfacePoint": [
+        1.6200772523880005,
+        -0.6590650081634521,
+        0.27988961338996887
+      ],
+      "actualPhysicalSharedSkullVertices": 16,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 102,
+          "sampled": 112,
+          "fraction": 0.9107142857142857
+        }
+      }
+    }
+  ]
+}

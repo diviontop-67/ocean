@@ -1,0 +1,136 @@
+{
+  "file": "Fish_ScallopedRibbonfish_A_LOD1.glb",
+  "sha256": "27289a1282e0b7dc1992d8cfbb93e3314ea0a2344ff1abcd701b9f60247a9dbc",
+  "triangles": 4368,
+  "largest_mesh": 4368,
+  "mesh_count": 1,
+  "bone_count": 13,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Dorsal",
+    "Pectoral_L",
+    "Pelvic_L",
+    "Pectoral_R",
+    "Pelvic_R"
+  ],
+  "max_duplicate_motion_entries": 11,
+  "weights_vertices": 7939,
+  "max_influences": 3,
+  "max_weight_error": 6.239861249923706e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 13104,
+  "rest_dims_Blender_X_Y_Z": [
+    6.750000715255737,
+    1.7545716762542725,
+    3.196223258972168
+  ],
+  "rest_min": [
+    -3.3750007152557373,
+    -0.8772857785224915,
+    -1.1192502975463867
+  ],
+  "rest_max": [
+    3.375,
+    0.877285897731781,
+    2.0769729614257812
+  ],
+  "actual_runtime_normalize": 0.9999998940361983,
+  "max_animated_radius": 3.4226430150252716,
+  "candidate_art_radius_limit": 4.3852736516664494,
+  "max_animated_vertical_half": 2.0769970600343215,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Active_Fish_ScallopedRibbonfish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        25.60000228881836
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.5706636950171495,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4094715044994244,
+      "pose_vertical_half_studs": 2.0769162361445708
+    },
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Cruise_Fish_ScallopedRibbonfish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        29.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.0423743481095487,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.417167153279824,
+      "pose_vertical_half_studs": 2.076943177441154
+    },
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Escape_Fish_ScallopedRibbonfish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        24.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.6868032946954692,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4072064785200005,
+      "pose_vertical_half_studs": 2.0769119446106017
+    },
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Recovery_Fish_ScallopedRibbonfish_A_",
+      "frames": [
+        0.8000000715255737,
+        40.80000305175781
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5567134255664249,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4212113439869745,
+      "pose_vertical_half_studs": 2.0769584362285998
+    },
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Restraint_Fish_ScallopedRibbonfish_A",
+      "frames": [
+        0.8000000715255737,
+        36.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.3143943009097252,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.413486777260495,
+      "pose_vertical_half_studs": 2.076926011305278
+    },
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Stunned_Fish_ScallopedRibbonfish_A_R",
+      "frames": [
+        0.8000000715255737,
+        48.79999923706055
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.14000471669046835,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4226430150252716,
+      "pose_vertical_half_studs": 2.0769970600343215
+    },
+    {
+      "clip": "Fish_ScallopedRibbonfish_A_Tell_Fish_ScallopedRibbonfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        48.79999923706055
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.8361420911905695,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.419157550158961,
+      "pose_vertical_half_studs": 2.0769474689751233
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

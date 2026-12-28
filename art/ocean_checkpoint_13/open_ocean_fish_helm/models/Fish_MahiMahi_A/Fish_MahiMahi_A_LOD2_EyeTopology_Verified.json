@@ -1,0 +1,75 @@
+{
+  "file": "Fish_MahiMahi_A_LOD2.glb",
+  "sha256": "793f499d311227d64f68e60f667adcf18755ac30067791c7ceb23a93ca7eef86",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "ActualRightEyedUpperSideFlatfish": false,
+  "eyes": [
+    {
+      "ActualEyeIndex": 0,
+      "ActualSurfacePoint": [
+        2.126465082168579,
+        0.4969058036804199,
+        0.37056398391723633
+      ],
+      "actualPhysicalSharedSkullVertices": 12,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 71,
+          "sampled": 84,
+          "fraction": 0.8452380952380952
+        }
+      }
+    },
+    {
+      "ActualEyeIndex": 1,
+      "ActualSurfacePoint": [
+        2.126465082168579,
+        -0.4969058036804199,
+        0.37056398391723633
+      ],
+      "actualPhysicalSharedSkullVertices": 12,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 71,
+          "sampled": 84,
+          "fraction": 0.8452380952380952
+        }
+      }
+    }
+  ]
+}

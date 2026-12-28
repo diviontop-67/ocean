@@ -1,0 +1,10 @@
+{
+  "Family": "SWORDFISH",
+  "ActualNearGLB": "models/Fish_Swordfish_A/Fish_Swordfish_A.glb",
+  "ExactNearGLBSHA256": "af0045274c3f4b2426aef5da65deb14359d97921ca8e40e2a2f54dd8251a738c",
+  "ImagePath": "models/Fish_Swordfish_A/Fish_Swordfish_A_Beauty.png",
+  "ImageSHA256": "df05cf34f54bd2b66abde30762627aeb50aa66d548c0718f179b9d5d8d8b5925",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

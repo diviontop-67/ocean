@@ -1,0 +1,314 @@
+{
+  "ContinuousQuaternionChannelGeometryCertificate": true,
+  "MaximumCertifiedContinuousRadiusUpper": 3.0303238277651765,
+  "file": "Fish_MahiMahi_A.glb",
+  "sha256": "913bb67bbb63f58af31a21d24432e6f2b41210341624ada8483e29f5287802c0",
+  "triangles": 2384,
+  "largest_mesh": 2384,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 5767,
+  "max_influences": 3,
+  "max_weight_error": 8.707866072654724e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 7152,
+  "rest_dims_Blender_X_Y_Z": [
+    5.387200355529785,
+    1.8213525414466858,
+    2.1059999465942383
+  ],
+  "rest_min": [
+    -2.6872000694274902,
+    -0.9106763005256653,
+    -0.8640000820159912
+  ],
+  "rest_max": [
+    2.700000286102295,
+    0.9106762409210205,
+    1.241999864578247
+  ],
+  "actual_runtime_normalize": 1.0023759362239195,
+  "max_animated_radius": 2.814312310605499,
+  "canonical_radius_limit": 3.064718584144391,
+  "max_animated_vertical_half": 1.2449863858185213,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_MahiMahi_A_Active_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        11.199999809265137
+      ],
+      "samples": 38,
+      "actual_sampling_hz": 85.38461753778914,
+      "max_vertex_motion_studs": 1.5772350780769762,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.800588020817475,
+      "pose_vertical_half_studs": 1.2449854298783354,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 1.1529565350816677,
+          "Spine_03": 1.5848714376982211,
+          "Spine_04": 2.4472458918013995,
+          "Tail_01": 4.028210791058082,
+          "Tail_02": 5.7505486807739015,
+          "Tail_03": 5.742960829939523,
+          "Anal": 4.569665209536153,
+          "Dorsal": 4.569666770838796,
+          "Pelvic_L": 4.569666699820193,
+          "Pelvic_R": 4.569665454207214,
+          "Pectoral_L": 4.569665375278302,
+          "Pectoral_R": 4.569664937127434
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 37.610737496087935,
+      "HalfSampleMovementUpperStuds": 0.22934305185557777,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.029931072673053
+    },
+    {
+      "clip": "Fish_MahiMahi_A_Cruise_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 32,
+      "actual_sampling_hz": 61.99999445676853,
+      "max_vertex_motion_studs": 1.050520242039893,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.808394671569856,
+      "pose_vertical_half_studs": 1.2449769459091868,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.6532435168748212,
+          "Spine_03": 0.8959142686489581,
+          "Spine_04": 1.3851640083691992,
+          "Tail_01": 2.2819625895988924,
+          "Tail_02": 3.263258247844254,
+          "Tail_03": 3.2629313035603595,
+          "Anal": 2.612018912688186,
+          "Dorsal": 2.612022881587625,
+          "Pelvic_L": 2.6120128591254965,
+          "Pelvic_R": 2.6120193487853456,
+          "Pectoral_L": 2.612014037279565,
+          "Pectoral_R": 2.612018035995392
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 21.31345211914578,
+      "HalfSampleMovementUpperStuds": 0.1809826937477169,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.989377365228815
+    },
+    {
+      "clip": "Fish_MahiMahi_A_Escape_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        10.399999618530273
+      ],
+      "samples": 40,
+      "actual_sampling_hz": 97.50000460073373,
+      "max_vertex_motion_studs": 1.698978991547093,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.7983180967122014,
+      "pose_vertical_half_studs": 1.244975392506385,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 1.2987058498496171,
+          "Spine_03": 1.842048231399439,
+          "Spine_04": 2.845697072810959,
+          "Tail_01": 4.676270464229192,
+          "Tail_02": 6.695539690225637,
+          "Tail_03": 6.58542935842858,
+          "Anal": 5.238319386566051,
+          "Dorsal": 5.23832080486266,
+          "Pelvic_L": 5.238318863109657,
+          "Pelvic_R": 5.2383190599666785,
+          "Pectoral_L": 5.238321838786505,
+          "Pectoral_R": 5.2383203027444125
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 43.46661960638995,
+      "HalfSampleMovementUpperStuds": 0.23200573105297495,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.0303238277651765
+    },
+    {
+      "clip": "Fish_MahiMahi_A_Recovery_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        17.600000381469727
+      ],
+      "samples": 44,
+      "actual_sampling_hz": 61.42857029527225,
+      "max_vertex_motion_studs": 0.5615461155301313,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.812881542197154,
+      "pose_vertical_half_studs": 1.2449855493708586,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.246959724076856,
+          "Spine_03": 0.33917695090828526,
+          "Spine_04": 0.524034817697074,
+          "Tail_01": 0.8552207923997783,
+          "Tail_02": 1.2486908036864173,
+          "Tail_03": 1.2171179668192766,
+          "Anal": 0.9667659430594594,
+          "Dorsal": 1.0117130097353308,
+          "Pelvic_L": 0.9667643135043551,
+          "Pelvic_R": 1.0117080250083281,
+          "Pectoral_L": 0.966763565854195,
+          "Pectoral_R": 1.0117107371443486
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 8.05181370059038,
+      "HalfSampleMovementUpperStuds": 0.07463801970229211,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.887519561899446
+    },
+    {
+      "clip": "Fish_MahiMahi_A_Restraint_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 37,
+      "actual_sampling_hz": 60.00000109275184,
+      "max_vertex_motion_studs": 1.3308310250257005,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.8044649475806627,
+      "pose_vertical_half_studs": 1.2449025020672209,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.6805847231996085,
+          "Spine_03": 0.9361247494534164,
+          "Spine_04": 1.4472429567673815,
+          "Tail_01": 2.418079303766656,
+          "Tail_02": 3.4560552129859765,
+          "Tail_03": 3.4511409457651676,
+          "Anal": 2.79075872901279,
+          "Dorsal": 2.790763013850268,
+          "Pelvic_L": 2.7907589608619925,
+          "Pelvic_R": 2.7907624178352695,
+          "Pectoral_L": 2.790764050227841,
+          "Pectoral_R": 2.790763204284096
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 22.42791736441561,
+      "HalfSampleMovementUpperStuds": 0.1959993079662207,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.0004642555468832
+    },
+    {
+      "clip": "Fish_MahiMahi_A_Stunned_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.799999237060547
+      ],
+      "samples": 51,
+      "actual_sampling_hz": 60.00000250339519,
+      "max_vertex_motion_studs": 0.14156687745482105,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.814312310605499,
+      "pose_vertical_half_studs": 1.2449863858185213,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.05209009314420978,
+          "Spine_03": 0.0715184571520434,
+          "Spine_04": 0.10955597156464408,
+          "Tail_01": 0.18227640653477054,
+          "Tail_02": 0.26235359344599546,
+          "Tail_03": 0.26012946046260904,
+          "Anal": 0.20671973124368198,
+          "Dorsal": 0.21273352303352894,
+          "Pelvic_L": 0.20672153426433582,
+          "Pelvic_R": 0.21272838640426875,
+          "Pectoral_L": 0.2067197968800375,
+          "Pectoral_R": 0.2127316327002975
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 1.700957173035672,
+      "HalfSampleMovementUpperStuds": 0.023274642517218405,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.8375869531153914
+    },
+    {
+      "clip": "Fish_MahiMahi_A_Tell_Fish_MahiMahi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.799999237060547
+      ],
+      "samples": 51,
+      "actual_sampling_hz": 60.00000250339519,
+      "max_vertex_motion_studs": 0.843424375362945,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.8108301515479326,
+      "pose_vertical_half_studs": 1.2449823230727317,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.3125413133647582,
+          "Spine_03": 0.42912694924254063,
+          "Spine_04": 0.6573501179280267,
+          "Tail_01": 1.093668870041455,
+          "Tail_02": 1.5742172213397054,
+          "Tail_03": 1.560866771949501,
+          "Anal": 1.2403708840788308,
+          "Dorsal": 1.2764382008327804,
+          "Pelvic_L": 1.2403697446980122,
+          "Pelvic_R": 1.2764398382117508,
+          "Pectoral_L": 1.2403731526401014,
+          "Pectoral_R": 1.2764410840878508
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 10.206072102679233,
+      "HalfSampleMovementUpperStuds": 0.09415059730707268,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0091,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 2.9049807488550052
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

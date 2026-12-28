@@ -1,0 +1,62 @@
+{
+  "file": "Fish_ScallopedRibbonfish_A.glb",
+  "sha256": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 504,
+  "sharedSkullEyePositions": 72,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 36,
+      "visibility": {
+        "outward": {
+          "visible": 252,
+          "sampled": 252,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 252,
+          "sampled": 252,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 252,
+          "sampled": 252,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 217,
+          "sampled": 252,
+          "fraction": 0.8611111111111112
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 36,
+      "visibility": {
+        "outward": {
+          "visible": 252,
+          "sampled": 252,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 252,
+          "sampled": 252,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 252,
+          "sampled": 252,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 217,
+          "sampled": 252,
+          "fraction": 0.8611111111111112
+        }
+      }
+    }
+  ]
+}

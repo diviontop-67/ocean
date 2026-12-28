@@ -1,0 +1,54 @@
+{
+  "SourceOnly": true,
+  "NoNativeOrGameplayChanges": true,
+  "ExactOriginalArtworkManifestSHA256": "4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e",
+  "ExactSurgicalDerivativeMapSHA256": "c0331379059b80fbbc5f2b968a42c5a3fc6f548d434b14a2102daee399982cc3",
+  "ActualReopenedMasterProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62",
+  "ActualPortableHelperProofSHA256": "186af4651ff6185485d68968cdcc896997fbfef11e5c195c8cf7d38602f1a913",
+  "SelectedExactFilesScanned": 189,
+  "SelectedFileExtensions": {
+    ".glb": 21,
+    ".json": 107,
+    ".png": 43,
+    ".blend": 7,
+    ".md": 1,
+    ".py": 10
+  },
+  "SelectedSevenMastersDecoded": {
+    "uncompressed": 7
+  },
+  "ActualPackedAndStandalonePNGMetadataScanned": {
+    "GLBEmbeddedPNG": 42,
+    "StandalonePNG": 43,
+    "PackedMasterPNG": 14
+  },
+  "AllPNGTextMetadataKeys": {
+    "File": 7,
+    "Date": 7,
+    "Time": 7,
+    "Frame": 7,
+    "Camera": 7,
+    "Scene": 7,
+    "RenderTime": 7,
+    "cycles.ViewLayer.samples": 7,
+    "cycles.ViewLayer.total_time": 7,
+    "cycles.ViewLayer.render_time": 7,
+    "cycles.ViewLayer.synchronization_time": 7
+  },
+  "AllPNGExifTagNames": {
+    "XResolution": 7,
+    "YResolution": 7
+  },
+  "NoAuthorOwnerGPSOrSerialExif": true,
+  "AllRendererFileMetadataUntitled": true,
+  "ActualRawGLBVariantsUnchanged": 21,
+  "ActualGLBEmbeddedImageTypes": {
+    "image/png": 42
+  },
+  "NoAbsolutePrivateMetadataPathOrWorkspaceIdentifiersOrCredentialLikeMaterialInSelectedTransfer": true,
+  "EmailLikeFalsePositivesOnlyKnownPythonMatrixMultiplicationTokens": 3,
+  "NoPersonalEmailFound": true,
+  "FrozenOriginalFilesByteHashesAllStillExact": true,
+  "AllSelectedReplacementFilesPassed": true,
+  "NoPrivatePathsOrValuesRecorded": true
+}

@@ -1,0 +1,75 @@
+{
+  "triangles": 1920,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 2,
+  "animations": [
+    "Fish_AtlanticCod_A_Active",
+    "Fish_AtlanticCod_A_Cruise",
+    "Fish_AtlanticCod_A_Escape",
+    "Fish_AtlanticCod_A_Recovery",
+    "Fish_AtlanticCod_A_Restraint",
+    "Fish_AtlanticCod_A_Stunned",
+    "Fish_AtlanticCod_A_Tell"
+  ],
+  "bytes": 416432,
+  "sha256": "1f93e124cce1a6f6556bf8cff490dbdfd14e428ab67c9a5bc39e1c60c28bded3",
+  "variant": "Fish_AtlanticCod_A_LOD1",
+  "restBounds": {
+    "min": [
+      -2.3499999046325684,
+      -0.8749252557754517,
+      -0.7221270203590393
+    ],
+    "max": [
+      2.3499999046325684,
+      0.8749252557754517,
+      1.0104999542236328
+    ],
+    "dimensions": [
+      4.699999809265137,
+      1.7498505115509033,
+      1.7326269745826721
+    ]
+  },
+  "periods": {
+    "Fish_AtlanticCod_A_Cruise": 0.6666666666666666,
+    "Fish_AtlanticCod_A_Tell": 1.1,
+    "Fish_AtlanticCod_A_Active": 0.5666666666666667,
+    "Fish_AtlanticCod_A_Escape": 0.5333333333333333,
+    "Fish_AtlanticCod_A_Recovery": 0.9333333333333333,
+    "Fish_AtlanticCod_A_Stunned": 1.1,
+    "Fish_AtlanticCod_A_Restraint": 0.8
+  },
+  "sourceMethod": "Gadus morhua; NOAA Atlantic cod heavy head/large blunt snout, chin barbel, mottled olive dorsal, pale lateral line and three dorsal/two anal fins. Cold marine demersal. Original low-poly anatomy.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.8171594142913818,
+        0.4549267888069153,
+        0.2476034164428711
+      ],
+      "outwardNormal": [
+        0.20018644630908966,
+        0.869141161441803,
+        0.4522378444671631
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.8171594142913818,
+        -0.4549267888069153,
+        0.2476034164428711
+      ],
+      "outwardNormal": [
+        0.20018644630908966,
+        -0.869141161441803,
+        0.4522378444671631
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

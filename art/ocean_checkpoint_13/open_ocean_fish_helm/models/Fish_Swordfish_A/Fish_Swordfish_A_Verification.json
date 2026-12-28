@@ -1,0 +1,298 @@
+{
+  "ContinuousQuaternionChannelGeometryCertificate": true,
+  "MaximumCertifiedContinuousRadiusUpper": 3.6628497079219424,
+  "file": "Fish_Swordfish_A.glb",
+  "sha256": "af0045274c3f4b2426aef5da65deb14359d97921ca8e40e2a2f54dd8251a738c",
+  "triangles": 3508,
+  "largest_mesh": 3508,
+  "mesh_count": 1,
+  "bone_count": 12,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 10,
+  "weights_vertices": 8554,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 10524,
+  "rest_dims_Blender_X_Y_Z": [
+    6.697270393371582,
+    2.201315760612488,
+    2.806174397468567
+  ],
+  "rest_min": [
+    -3.3472704887390137,
+    -1.1006579399108887,
+    -1.1926000118255615
+  ],
+  "rest_max": [
+    3.3499999046325684,
+    1.1006578207015991,
+    1.6135743856430054
+  ],
+  "actual_runtime_normalize": 1.0004075700200368,
+  "max_animated_radius": 3.5063075034734577,
+  "canonical_radius_limit": 3.670490430446591,
+  "max_animated_vertical_half": 1.6142824762691068,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_Swordfish_A_Active_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        13.600000381469727
+      ],
+      "samples": 58,
+      "actual_sampling_hz": 106.87499741208745,
+      "max_vertex_motion_studs": 1.642156181528077,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4888925733598732,
+      "pose_vertical_half_studs": 1.6142747245071873,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.6452677642571398,
+          "Spine_03": 0.9341076839190836,
+          "Spine_04": 1.4094035625739163,
+          "Tail_01": 2.576726705646347,
+          "Tail_02": 3.9934971802229757,
+          "Tail_03": 3.9956794901139587,
+          "Anal": 3.0199610459949904,
+          "Dorsal": 3.019962889063821,
+          "Pectoral_L": 3.0199658625110883,
+          "Pectoral_R": 3.019966941127504
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 31.51424003438222,
+      "HalfSampleMovementUpperStuds": 0.15848504466657415,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.6473776180264474
+    },
+    {
+      "clip": "Fish_Swordfish_A_Cruise_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 37,
+      "actual_sampling_hz": 60.00000109275184,
+      "max_vertex_motion_studs": 1.0859152179680585,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4986340086081866,
+      "pose_vertical_half_studs": 1.6142515884793047,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.3761137487654281,
+          "Spine_03": 0.5374724275397762,
+          "Spine_04": 0.8064866255724737,
+          "Tail_01": 1.4998137139039507,
+          "Tail_02": 2.318837597689632,
+          "Tail_03": 2.3155525120972,
+          "Anal": 1.7623900545986848,
+          "Dorsal": 1.762386193644341,
+          "Pectoral_L": 1.7623914874697484,
+          "Pectoral_R": 1.7623868347014127
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 18.248840085236594,
+      "HalfSampleMovementUpperStuds": 0.16312366460732533,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.661757673215512
+    },
+    {
+      "clip": "Fish_Swordfish_A_Escape_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 61,
+      "actual_sampling_hz": 119.99998927116489,
+      "max_vertex_motion_studs": 1.758429253352304,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4859042766337587,
+      "pose_vertical_half_studs": 1.6142794948222148,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.7560253782862676,
+          "Spine_03": 1.0772764295251829,
+          "Spine_04": 1.6165944159549692,
+          "Tail_01": 2.9646191559795088,
+          "Tail_02": 4.587070483240611,
+          "Tail_03": 4.586605471790677,
+          "Anal": 3.455237372121235,
+          "Dorsal": 3.4552316095347484,
+          "Pectoral_L": 3.4552416353164004,
+          "Pectoral_R": 3.455236598129374
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 36.28737915440889,
+      "HalfSampleMovementUpperStuds": 0.16224742666147254,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.6481517032952313
+    },
+    {
+      "clip": "Fish_Swordfish_A_Recovery_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.799999237060547
+      ],
+      "samples": 51,
+      "actual_sampling_hz": 60.00000250339519,
+      "max_vertex_motion_studs": 0.5831128227857182,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.5044001923897485,
+      "pose_vertical_half_studs": 1.6142822377533554,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.1458552426088689,
+          "Spine_03": 0.20806031659800697,
+          "Spine_04": 0.3093405583398082,
+          "Tail_01": 0.5728638491167226,
+          "Tail_02": 0.8920220331864611,
+          "Tail_03": 0.8844544737796806,
+          "Anal": 0.661506556607509,
+          "Dorsal": 0.6807554538947362,
+          "Pectoral_L": 0.6615080182930142,
+          "Pectoral_R": 0.6807563816833486
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 7.008431021002613,
+      "HalfSampleMovementUpperStuds": 0.0694535894049007,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.573853781794649
+    },
+    {
+      "clip": "Fish_Swordfish_A_Restraint_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        18.399999618530273
+      ],
+      "samples": 45,
+      "actual_sampling_hz": 60.0000015443022,
+      "max_vertex_motion_studs": 1.3660658619722672,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.4951100239988633,
+      "pose_vertical_half_studs": 1.6142565973100835,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.3924299668305216,
+          "Spine_03": 0.5559709945925687,
+          "Spine_04": 0.8406024648710326,
+          "Tail_01": 1.540225138856718,
+          "Tail_02": 2.3646147810433167,
+          "Tail_03": 2.382855451612308,
+          "Anal": 1.7618416751400297,
+          "Dorsal": 1.7618374344742,
+          "Pectoral_L": 1.7618417694605877,
+          "Pectoral_R": 1.761839040838178
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 18.802762562990015,
+      "HalfSampleMovementUpperStuds": 0.16773968399197972,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.6628497079219424
+    },
+    {
+      "clip": "Fish_Swordfish_A_Stunned_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 61,
+      "actual_sampling_hz": 60.00000208616264,
+      "max_vertex_motion_studs": 0.1451520611974108,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.5063075034734577,
+      "pose_vertical_half_studs": 1.6142824762691068,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.03048728567328738,
+          "Spine_03": 0.0434382595743362,
+          "Spine_04": 0.06518065011028698,
+          "Tail_01": 0.11951331547210169,
+          "Tail_02": 0.18487313071177877,
+          "Tail_03": 0.18485516206165045,
+          "Anal": 0.13929014282442445,
+          "Dorsal": 0.13928288643796344,
+          "Pectoral_L": 0.13928493214771095,
+          "Pectoral_R": 0.13928422362058013
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 1.4628356117258148,
+      "HalfSampleMovementUpperStuds": 0.023240296340532776,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.52954779980863
+    },
+    {
+      "clip": "Fish_Swordfish_A_Tell_Fish_Swordfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 61,
+      "actual_sampling_hz": 60.00000208616264,
+      "max_vertex_motion_studs": 0.8662922684546194,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.501737872682452,
+      "pose_vertical_half_studs": 1.6142824762691068,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.1829095016337789,
+          "Spine_03": 0.2606228298083432,
+          "Spine_04": 0.39108870635586707,
+          "Tail_01": 0.7171105948862312,
+          "Tail_02": 1.109266618019504,
+          "Tail_03": 1.1091569617483081,
+          "Anal": 0.8357261863611759,
+          "Dorsal": 0.835727021364613,
+          "Pectoral_L": 0.8357299832972812,
+          "Pectoral_R": 0.8357296147465234
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 8.777107902494386,
+      "HalfSampleMovementUpperStuds": 0.0841925633109985,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.01105,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 3.5859304359934505
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

@@ -1,0 +1,985 @@
+{
+  "species": "MONKFISH",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "ContinuousQuaternionChannelGeometryCertificate": true,
+      "MaximumCertifiedContinuousRadiusUpper": 2.289207937423981,
+      "file": "Fish_Monkfish_A.glb",
+      "sha256": "ebb15345b54de602235c9813203c8f4689062d0214207a9dc0f3f2991e7274f7",
+      "triangles": 3552,
+      "largest_mesh": 3552,
+      "mesh_count": 1,
+      "bone_count": 15,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 8653,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 10656,
+      "rest_dims_Blender_X_Y_Z": [
+        4.415400266647339,
+        2.433622360229492,
+        1.224277526140213
+      ],
+      "rest_min": [
+        -2.200000286102295,
+        -1.216811180114746,
+        -0.444572776556015
+      ],
+      "rest_max": [
+        2.215399980545044,
+        1.216811180114746,
+        0.779704749584198
+      ],
+      "actual_runtime_normalize": 0.9965121470948698,
+      "max_animated_radius": 2.27899955194827,
+      "canonical_radius_limit": 2.651490147068248,
+      "max_animated_vertical_half": 0.7769856104887322,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Monkfish_A_Active_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 45,
+          "actual_sampling_hz": 60.0000015443022,
+          "max_vertex_motion_studs": 0.9384575407653134,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278882454593819,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.42414805854571136,
+              "Spine_03": 0.6730230085831399,
+              "Spine_04": 1.0175775538580416,
+              "Tail_01": 1.695003919895694,
+              "Tail_02": 2.5257171548002924,
+              "Tail_03": 2.545202966116281,
+              "Anal": 3.1996651871756865,
+              "Dorsal": 3.1996604398881234,
+              "Pelvic_L": 3.1996618085167157,
+              "Pelvic_R": 3.1996615278164335,
+              "Pectoral_L": 3.199663099969089,
+              "Pectoral_R": 3.1996591511711734,
+              "Lure": 0.42137735960594863
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 9.59503301729273,
+          "HalfSampleMovementUpperStuds": 0.0875586064194352,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.28868161101169
+        },
+        {
+          "clip": "Fish_Monkfish_A_Cruise_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 51,
+          "actual_sampling_hz": 60.00000250339519,
+          "max_vertex_motion_studs": 0.613023640771376,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278457816562905,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.24417718285562592,
+              "Spine_03": 0.39011234990747773,
+              "Spine_04": 0.5800135683244739,
+              "Tail_01": 0.9764872976906238,
+              "Tail_02": 1.475814425623932,
+              "Tail_03": 1.4633012992493888,
+              "Anal": 1.8606354750254954,
+              "Dorsal": 1.9147536506391085,
+              "Pelvic_L": 1.8606359744272583,
+              "Pelvic_R": 1.9147545674116975,
+              "Pectoral_L": 1.860638295258853,
+              "Pectoral_R": 1.9147551401085365,
+              "Lure": 0.24410993079157606
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 5.5365337922807925,
+          "HalfSampleMovementUpperStuds": 0.053737779677321684,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2873318193068757
+        },
+        {
+          "clip": "Fish_Monkfish_A_Escape_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 41,
+          "actual_sampling_hz": 60.000003129244014,
+          "max_vertex_motion_studs": 1.0108022715508864,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.27899955194827,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.4770833221086527,
+              "Spine_03": 0.7791459722583374,
+              "Spine_04": 1.1864421681950157,
+              "Tail_01": 2.0050440514146217,
+              "Tail_02": 2.9754513032540877,
+              "Tail_03": 2.9058950659343505,
+              "Anal": 3.6016513715051275,
+              "Dorsal": 3.6016499350937594,
+              "Pelvic_L": 3.6016519177385615,
+              "Pelvic_R": 3.6016530412875487,
+              "Pectoral_L": 3.6016507610369315,
+              "Pectoral_R": 3.601651297889479,
+              "Lure": 0.4997891940252938
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 11.15558201845877,
+          "HalfSampleMovementUpperStuds": 0.10056317863874857,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.289207937423981
+        },
+        {
+          "clip": "Fish_Monkfish_A_Recovery_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.80000114440918
+          ],
+          "samples": 72,
+          "actual_sampling_hz": 60.857140525263276,
+          "max_vertex_motion_studs": 0.33187439104582855,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2780007750658138,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.09350020808160531,
+              "Spine_03": 0.14921746670346955,
+              "Spine_04": 0.2240804052820934,
+              "Tail_01": 0.3723650774864265,
+              "Tail_02": 0.5618282498978743,
+              "Tail_03": 0.5605675361934022,
+              "Anal": 0.7240922473444251,
+              "Dorsal": 0.7265900586160877,
+              "Pelvic_L": 0.7240938291681248,
+              "Pelvic_R": 0.7265930603674032,
+              "Pectoral_L": 0.7240915496040932,
+              "Pectoral_R": 0.7265927509747926,
+              "Lure": 0.09342718934501153
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 2.1188905761395076,
+          "HalfSampleMovementUpperStuds": 0.02500872605787241,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2860815014135043
+        },
+        {
+          "clip": "Fish_Monkfish_A_Restraint_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 61,
+          "actual_sampling_hz": 60.00000208616264,
+          "max_vertex_motion_studs": 0.7828816189362974,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2787046600608503,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.25857713920673564,
+              "Spine_03": 0.4126561140170655,
+              "Spine_04": 0.6192287376905777,
+              "Tail_01": 1.0322145890968724,
+              "Tail_02": 1.5497562591275549,
+              "Tail_03": 1.5495976782525793,
+              "Anal": 1.985003117734923,
+              "Dorsal": 1.9850042588847452,
+              "Pelvic_L": 1.985009360195434,
+              "Pelvic_R": 1.9850069411509055,
+              "Pectoral_L": 1.9850052711464843,
+              "Pectoral_R": 1.9850050882615156,
+              "Lure": 0.2585323616809941
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 5.85862818151785,
+          "HalfSampleMovementUpperStuds": 0.056421899815141695,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.28765393306834
+        },
+        {
+          "clip": "Fish_Monkfish_A_Stunned_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            34.39999771118164
+          ],
+          "samples": 85,
+          "actual_sampling_hz": 60.00000421490018,
+          "max_vertex_motion_studs": 0.0834103174074306,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2775286153511374,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.019514148729946,
+              "Spine_03": 0.031181119979342763,
+              "Spine_04": 0.04676096466847305,
+              "Tail_01": 0.07804583458908212,
+              "Tail_02": 0.11705995805741466,
+              "Tail_03": 0.11704557678653947,
+              "Anal": 0.15175699348854427,
+              "Dorsal": 0.15175567883414848,
+              "Pelvic_L": 0.15175613529990645,
+              "Pelvic_R": 0.15175309726381728,
+              "Pectoral_L": 0.1517562520852207,
+              "Pectoral_R": 0.15175250070569976,
+              "Lure": 0.01948804203022543
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 0.44257311139615735,
+          "HalfSampleMovementUpperStuds": 0.011288109002551124,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2852303228819717
+        },
+        {
+          "clip": "Fish_Monkfish_A_Tell_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            34.39999771118164
+          ],
+          "samples": 85,
+          "actual_sampling_hz": 60.00000421490018,
+          "max_vertex_motion_studs": 0.4983332356864623,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2782790795213006,
+          "pose_vertical_half_studs": 0.7769856104887322,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.11707062749824912,
+              "Spine_03": 0.18709765931960654,
+              "Spine_04": 0.2805627629673795,
+              "Tail_01": 0.46827761041580984,
+              "Tail_02": 0.7023748798302478,
+              "Tail_03": 0.7022810232575151,
+              "Anal": 0.9105382161340119,
+              "Dorsal": 0.9105360441759861,
+              "Pelvic_L": 0.9105377617980198,
+              "Pelvic_R": 0.9105373880134703,
+              "Pectoral_L": 0.9105358430406926,
+              "Pectoral_R": 0.9105375604582221,
+              "Lure": 0.11693377645248618
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 2.6554326919920332,
+          "HalfSampleMovementUpperStuds": 0.029728604212102647,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2864893535373176
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "ContinuousQuaternionChannelGeometryCertificate": true,
+      "MaximumCertifiedContinuousRadiusUpper": 2.2891539469796403,
+      "file": "Fish_Monkfish_A_LOD1.glb",
+      "sha256": "de01862d40f170218282a2d2f233150d4b4285f5d2777250a7bb7b09a29ce321",
+      "triangles": 2146,
+      "largest_mesh": 2146,
+      "mesh_count": 1,
+      "bone_count": 15,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5056,
+      "max_influences": 3,
+      "max_weight_error": 4.3655745685100555e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 6438,
+      "rest_dims_Blender_X_Y_Z": [
+        4.415400266647339,
+        2.433622360229492,
+        1.2216112911701202
+      ],
+      "rest_min": [
+        -2.200000286102295,
+        -1.216811180114746,
+        -0.444572776556015
+      ],
+      "rest_max": [
+        2.215399980545044,
+        1.216811180114746,
+        0.7770385146141052
+      ],
+      "actual_runtime_normalize": 0.9965121470948698,
+      "max_animated_radius": 2.2789468576520013,
+      "canonical_radius_limit": 2.651490147068248,
+      "max_animated_vertical_half": 0.7743286749540256,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Monkfish_A_Active_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 45,
+          "actual_sampling_hz": 60.0000015443022,
+          "max_vertex_motion_studs": 0.9384575407653134,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278843791619475,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.42414805854571136,
+              "Spine_03": 0.6730230085831399,
+              "Spine_04": 1.0175775538580416,
+              "Tail_01": 1.695003919895694,
+              "Tail_02": 2.5257171548002924,
+              "Tail_03": 2.545202966116281,
+              "Anal": 3.1996651871756865,
+              "Dorsal": 3.1996604398881234,
+              "Pelvic_L": 3.1996618085167157,
+              "Pelvic_R": 3.1996615278164335,
+              "Pectoral_L": 3.199663099969089,
+              "Pectoral_R": 3.1996591511711734,
+              "Lure": 0.42137735960594863
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 9.594510588096286,
+          "HalfSampleMovementUpperStuds": 0.08755425284291023,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2886418552416776
+        },
+        {
+          "clip": "Fish_Monkfish_A_Cruise_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 51,
+          "actual_sampling_hz": 60.00000250339519,
+          "max_vertex_motion_studs": 0.613023640771376,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2784625446872306,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.24417718285562592,
+              "Spine_03": 0.39011234990747773,
+              "Spine_04": 0.5800135683244739,
+              "Tail_01": 0.9764872976906238,
+              "Tail_02": 1.475814425623932,
+              "Tail_03": 1.4633012992493888,
+              "Anal": 1.8606354750254954,
+              "Dorsal": 1.9147536506391085,
+              "Pelvic_L": 1.8606359744272583,
+              "Pelvic_R": 1.9147545674116975,
+              "Pectoral_L": 1.860638295258853,
+              "Pectoral_R": 1.9147551401085365,
+              "Lure": 0.24410993079157606
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 5.5362083079959445,
+          "HalfSampleMovementUpperStuds": 0.05373506730839445,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2873359143590517
+        },
+        {
+          "clip": "Fish_Monkfish_A_Escape_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 41,
+          "actual_sampling_hz": 60.000003129244014,
+          "max_vertex_motion_studs": 1.0108022715508864,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2789468576520013,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.4770833221086527,
+              "Spine_03": 0.7791459722583374,
+              "Spine_04": 1.1864421681950157,
+              "Tail_01": 2.0050440514146217,
+              "Tail_02": 2.9754513032540877,
+              "Tail_03": 2.9058950659343505,
+              "Anal": 3.6016513715051275,
+              "Dorsal": 3.6016499350937594,
+              "Pelvic_L": 3.6016519177385615,
+              "Pelvic_R": 3.6016530412875487,
+              "Pectoral_L": 3.6016507610369315,
+              "Pectoral_R": 3.601651297889479,
+              "Lure": 0.4997891940252938
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 11.154788282406834,
+          "HalfSampleMovementUpperStuds": 0.10055656417199407,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2891539469796403
+        },
+        {
+          "clip": "Fish_Monkfish_A_Recovery_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.80000114440918
+          ],
+          "samples": 72,
+          "actual_sampling_hz": 60.857140525263276,
+          "max_vertex_motion_studs": 0.33187439104582855,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2780437962120965,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.09350020808160531,
+              "Spine_03": 0.14921746670346955,
+              "Spine_04": 0.2240804052820934,
+              "Tail_01": 0.3723650774864265,
+              "Tail_02": 0.5618282498978743,
+              "Tail_03": 0.5605675361934022,
+              "Anal": 0.7240922473444251,
+              "Dorsal": 0.7265900586160877,
+              "Pelvic_L": 0.7240938291681248,
+              "Pelvic_R": 0.7265930603674032,
+              "Pectoral_L": 0.7240915496040932,
+              "Pectoral_R": 0.7265927509747926,
+              "Lure": 0.09342718934501153
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 2.1187696564797007,
+          "HalfSampleMovementUpperStuds": 0.025007732586450955,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.286124283679248
+        },
+        {
+          "clip": "Fish_Monkfish_A_Restraint_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 61,
+          "actual_sampling_hz": 60.00000208616264,
+          "max_vertex_motion_studs": 0.7828816189362974,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278685521346663,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.25857713920673564,
+              "Spine_03": 0.4126561140170655,
+              "Spine_04": 0.6192287376905777,
+              "Tail_01": 1.0322145890968724,
+              "Tail_02": 1.5497562591275549,
+              "Tail_03": 1.5495976782525793,
+              "Anal": 1.985003117734923,
+              "Dorsal": 1.9850042588847452,
+              "Pelvic_L": 1.985009360195434,
+              "Pelvic_R": 1.9850069411509055,
+              "Pectoral_L": 1.9850052711464843,
+              "Pectoral_R": 1.9850050882615156,
+              "Lure": 0.2585323616809941
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 5.858294313436556,
+          "HalfSampleMovementUpperStuds": 0.05641911758122764,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2876341238790165
+        },
+        {
+          "clip": "Fish_Monkfish_A_Stunned_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            34.39999771118164
+          ],
+          "samples": 85,
+          "actual_sampling_hz": 60.00000421490018,
+          "max_vertex_motion_studs": 0.0834103174074306,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2776057210552683,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.019514148729946,
+              "Spine_03": 0.031181119979342763,
+              "Spine_04": 0.04676096466847305,
+              "Tail_01": 0.07804583458908212,
+              "Tail_02": 0.11705995805741466,
+              "Tail_03": 0.11704557678653947,
+              "Anal": 0.15175699348854427,
+              "Dorsal": 0.15175567883414848,
+              "Pelvic_L": 0.15175613529990645,
+              "Pelvic_R": 0.15175309726381728,
+              "Pectoral_L": 0.1517562520852207,
+              "Pectoral_R": 0.15175250070569976,
+              "Lure": 0.01948804203022543
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 0.44254782478642185,
+          "HalfSampleMovementUpperStuds": 0.01128789828081813,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.285307378046019
+        },
+        {
+          "clip": "Fish_Monkfish_A_Tell_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            34.39999771118164
+          ],
+          "samples": 85,
+          "actual_sampling_hz": 60.00000421490018,
+          "max_vertex_motion_studs": 0.4983332356864623,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278299631044707,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.11707062749824912,
+              "Spine_03": 0.18709765931960654,
+              "Spine_04": 0.2805627629673795,
+              "Tail_01": 0.46827761041580984,
+              "Tail_02": 0.7023748798302478,
+              "Tail_03": 0.7022810232575151,
+              "Anal": 0.9105382161340119,
+              "Dorsal": 0.9105360441759861,
+              "Pelvic_L": 0.9105377617980198,
+              "Pelvic_R": 0.9105373880134703,
+              "Pectoral_L": 0.9105358430406926,
+              "Pectoral_R": 0.9105375604582221,
+              "Lure": 0.11693377645248618
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 2.6552809785114584,
+          "HalfSampleMovementUpperStuds": 0.029727339933186672,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.286509601805896
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "ContinuousQuaternionChannelGeometryCertificate": true,
+      "MaximumCertifiedContinuousRadiusUpper": 2.2891539469796403,
+      "file": "Fish_Monkfish_A_LOD2.glb",
+      "sha256": "66f7c7b58c03acbb4f7eb273c328161651ba4542532fca3c8057b0819d7c8d3e",
+      "triangles": 1590,
+      "largest_mesh": 1590,
+      "mesh_count": 1,
+      "bone_count": 15,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3486,
+      "max_influences": 3,
+      "max_weight_error": 4.3655745685100555e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4770,
+      "rest_dims_Blender_X_Y_Z": [
+        4.415400266647339,
+        2.433622360229492,
+        1.2216112911701202
+      ],
+      "rest_min": [
+        -2.200000286102295,
+        -1.216811180114746,
+        -0.444572776556015
+      ],
+      "rest_max": [
+        2.215399980545044,
+        1.216811180114746,
+        0.7770385146141052
+      ],
+      "actual_runtime_normalize": 0.9965121470948698,
+      "max_animated_radius": 2.2789468576520013,
+      "canonical_radius_limit": 2.651490147068248,
+      "max_animated_vertical_half": 0.7743286749540256,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Monkfish_A_Active_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 45,
+          "actual_sampling_hz": 60.0000015443022,
+          "max_vertex_motion_studs": 0.9384575407653134,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278843791619475,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.42414805854571136,
+              "Spine_03": 0.6730230085831399,
+              "Spine_04": 1.0175775538580416,
+              "Tail_01": 1.695003919895694,
+              "Tail_02": 2.5257171548002924,
+              "Tail_03": 2.545202966116281,
+              "Anal": 3.1996651871756865,
+              "Dorsal": 3.1996604398881234,
+              "Pelvic_L": 3.1996618085167157,
+              "Pelvic_R": 3.1996615278164335,
+              "Pectoral_L": 3.199663099969089,
+              "Pectoral_R": 3.1996591511711734,
+              "Lure": 0.42137735960594863
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 9.605708166787998,
+          "HalfSampleMovementUpperStuds": 0.08764756599627277,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2886418552416776
+        },
+        {
+          "clip": "Fish_Monkfish_A_Cruise_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 51,
+          "actual_sampling_hz": 60.00000250339519,
+          "max_vertex_motion_studs": 0.613023640771376,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2784625446872306,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.24417718285562592,
+              "Spine_03": 0.39011234990747773,
+              "Spine_04": 0.5800135683244739,
+              "Tail_01": 0.9764872976906238,
+              "Tail_02": 1.475814425623932,
+              "Tail_03": 1.4633012992493888,
+              "Anal": 1.8606354750254954,
+              "Dorsal": 1.9147536506391085,
+              "Pelvic_L": 1.8606359744272583,
+              "Pelvic_R": 1.9147545674116975,
+              "Pectoral_L": 1.860638295258853,
+              "Pectoral_R": 1.9147551401085365,
+              "Lure": 0.24410993079157606
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 5.542676571120625,
+          "HalfSampleMovementUpperStuds": 0.05378896949885114,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2873359143590517
+        },
+        {
+          "clip": "Fish_Monkfish_A_Escape_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 41,
+          "actual_sampling_hz": 60.000003129244014,
+          "max_vertex_motion_studs": 1.0108022715508864,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2789468576520013,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.4770833221086527,
+              "Spine_03": 0.7791459722583374,
+              "Spine_04": 1.1864421681950157,
+              "Tail_01": 2.0050440514146217,
+              "Tail_02": 2.9754513032540877,
+              "Tail_03": 2.9058950659343505,
+              "Anal": 3.6016513715051275,
+              "Dorsal": 3.6016499350937594,
+              "Pelvic_L": 3.6016519177385615,
+              "Pelvic_R": 3.6016530412875487,
+              "Pectoral_L": 3.6016507610369315,
+              "Pectoral_R": 3.601651297889479,
+              "Lure": 0.4997891940252938
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 11.167812125042742,
+          "HalfSampleMovementUpperStuds": 0.1006650961882996,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2891539469796403
+        },
+        {
+          "clip": "Fish_Monkfish_A_Recovery_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.80000114440918
+          ],
+          "samples": 72,
+          "actual_sampling_hz": 60.857140525263276,
+          "max_vertex_motion_studs": 0.33187439104582855,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2780437962120965,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.09350020808160531,
+              "Spine_03": 0.14921746670346955,
+              "Spine_04": 0.2240804052820934,
+              "Tail_01": 0.3723650774864265,
+              "Tail_02": 0.5618282498978743,
+              "Tail_03": 0.5605675361934022,
+              "Anal": 0.7240922473444251,
+              "Dorsal": 0.7265900586160877,
+              "Pelvic_L": 0.7240938291681248,
+              "Pelvic_R": 0.7265930603674032,
+              "Pectoral_L": 0.7240915496040932,
+              "Pectoral_R": 0.7265927509747926,
+              "Lure": 0.09342718934501153
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 2.1212429725748176,
+          "HalfSampleMovementUpperStuds": 0.025028053259372567,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.286124283679248
+        },
+        {
+          "clip": "Fish_Monkfish_A_Restraint_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 61,
+          "actual_sampling_hz": 60.00000208616264,
+          "max_vertex_motion_studs": 0.7828816189362974,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278685521346663,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.25857713920673564,
+              "Spine_03": 0.4126561140170655,
+              "Spine_04": 0.6192287376905777,
+              "Tail_01": 1.0322145890968724,
+              "Tail_02": 1.5497562591275549,
+              "Tail_03": 1.5495976782525793,
+              "Anal": 1.985003117734923,
+              "Dorsal": 1.9850042588847452,
+              "Pelvic_L": 1.985009360195434,
+              "Pelvic_R": 1.9850069411509055,
+              "Pectoral_L": 1.9850052711464843,
+              "Pectoral_R": 1.9850050882615156,
+              "Lure": 0.2585323616809941
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 5.865130914187365,
+          "HalfSampleMovementUpperStuds": 0.05647608925217018,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.2876341238790165
+        },
+        {
+          "clip": "Fish_Monkfish_A_Stunned_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            34.39999771118164
+          ],
+          "samples": 85,
+          "actual_sampling_hz": 60.00000421490018,
+          "max_vertex_motion_studs": 0.0834103174074306,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.2776057210552683,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.019514148729946,
+              "Spine_03": 0.031181119979342763,
+              "Spine_04": 0.04676096466847305,
+              "Tail_01": 0.07804583458908212,
+              "Tail_02": 0.11705995805741466,
+              "Tail_03": 0.11704557678653947,
+              "Anal": 0.15175699348854427,
+              "Dorsal": 0.15175567883414848,
+              "Pelvic_L": 0.15175613529990645,
+              "Pelvic_R": 0.15175309726381728,
+              "Pectoral_L": 0.1517562520852207,
+              "Pectoral_R": 0.15175250070569976,
+              "Lure": 0.01948804203022543
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 0.44306429617770804,
+          "HalfSampleMovementUpperStuds": 0.011292202208776506,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.285307378046019
+        },
+        {
+          "clip": "Fish_Monkfish_A_Tell_Fish_Monkfish_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            34.39999771118164
+          ],
+          "samples": 85,
+          "actual_sampling_hz": 60.00000421490018,
+          "max_vertex_motion_studs": 0.4983332356864623,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.278299631044707,
+          "pose_vertical_half_studs": 0.7743286749540256,
+          "ActualRawRotationRates": {
+            "BoneRadiansPerSecondUpper": {
+              "Head": 0.0,
+              "Spine_01": 0.0,
+              "Spine_02": 0.11707062749824912,
+              "Spine_03": 0.18709765931960654,
+              "Spine_04": 0.2805627629673795,
+              "Tail_01": 0.46827761041580984,
+              "Tail_02": 0.7023748798302478,
+              "Tail_03": 0.7022810232575151,
+              "Anal": 0.9105382161340119,
+              "Dorsal": 0.9105360441759861,
+              "Pelvic_L": 0.9105377617980198,
+              "Pelvic_R": 0.9105373880134703,
+              "Pectoral_L": 0.9105358430406926,
+              "Pectoral_R": 0.9105375604582221,
+              "Lure": 0.11693377645248618
+            },
+            "MaximumStaticChannelDelta": 0.0
+          },
+          "ActualRestWeightedSpeedUpperStudsPerSecond": 2.6583798307485904,
+          "HalfSampleMovementUpperStuds": 0.029753163700015364,
+          "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+          "ConservativeFloatAndStaticChannelSafetyReserve": 0.007600000000000001,
+          "CertifiedContinuousFullBodyRadiusUpperStuds": 2.286509601805896
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.01038037333637476,
+      "lod_to_near_p95": 0.007122385781258345,
+      "max_error": 0.03141248598694801,
+      "p95_fraction_length": 0.0023591757582669907
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.019633708521723747,
+      "lod_to_near_p95": 0.011348787695169449,
+      "max_error": 0.03681648522615433,
+      "p95_fraction_length": 0.004462206482209942
+    }
+  ]
+}

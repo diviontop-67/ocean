@@ -1,0 +1,31 @@
+{
+  "OriginalFull320BlenderReferenceMaxRadiusDifferenceStuds": null,
+  "species": "HALIBUT",
+  "variant": "Fish_Halibut_A_LOD2.glb",
+  "sha256": "464ae9c74ed0c8a6135e2964438fdf51925ff953266f9c3204668d4b2bebf033",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 3.0694082734924977,
+  "limitRadius": 3.121698255757593,
+  "maxSampledVertical": 0.44265295215143075,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated marine art candidate; exact existing PEBBLEFIN runtime fallback for geometry benchmark only, no profile or gameplay activation",
+  "ActualFreshBlenderFullEvaluationCrossChecks": 10,
+  "MaxAllVertexSkinMatrixVsActualBlenderDifferenceStuds": 8.446317231701428e-07,
+  "ExactImportedVertexWeights": 4566,
+  "ActualImportedBoneCount": 14,
+  "SkinBenchmarkMethod": "Actual imported rest matrix/weights + exact fallback rotations, 320 independent full skin poses; actual Blender armature modifier full-mesh independently matches every state at one phase."
+}

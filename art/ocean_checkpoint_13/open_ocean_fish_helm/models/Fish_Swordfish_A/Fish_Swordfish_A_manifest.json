@@ -1,0 +1,237 @@
+{
+  "species": "SWORDFISH",
+  "axis": "Blender +X nose,+Z up; GLB +X nose,+Y up",
+  "canonicalLength": 6.7,
+  "canonicalRadius": 1.5,
+  "ProposedVisualOnlyEnvelopeNotCatalogStats": true,
+  "NativeGlassAlphaParityPending": false,
+  "originalReference": "Xiphias gladius; NOAA Fisheries swordfish morphology: long flattened bony bill, dark back / silvery pale belly, tall sickle anterior dorsal, reduced posterior dorsal, broad crescent tail. Open marine pelagic. Original stylized anatomy, no gameplay.",
+  "variants": [
+    {
+      "triangles": 3508,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 2,
+      "animations": [
+        "Fish_Swordfish_A_Active",
+        "Fish_Swordfish_A_Cruise",
+        "Fish_Swordfish_A_Escape",
+        "Fish_Swordfish_A_Recovery",
+        "Fish_Swordfish_A_Restraint",
+        "Fish_Swordfish_A_Stunned",
+        "Fish_Swordfish_A_Tell"
+      ],
+      "bytes": 615856,
+      "sha256": "af0045274c3f4b2426aef5da65deb14359d97921ca8e40e2a2f54dd8251a738c",
+      "variant": "Fish_Swordfish_A",
+      "restBounds": {
+        "min": [
+          -3.3472704887390137,
+          -1.1006578207015991,
+          -1.1926000118255615
+        ],
+        "max": [
+          3.3499999046325684,
+          1.1006578207015991,
+          1.6135743856430054
+        ],
+        "dimensions": [
+          6.697270393371582,
+          2.2013156414031982,
+          2.806174397468567
+        ]
+      },
+      "periods": {
+        "Fish_Swordfish_A_Cruise": 0.6,
+        "Fish_Swordfish_A_Tell": 1.0,
+        "Fish_Swordfish_A_Active": 0.5333333333333333,
+        "Fish_Swordfish_A_Escape": 0.5,
+        "Fish_Swordfish_A_Recovery": 0.8333333333333334,
+        "Fish_Swordfish_A_Stunned": 1.0,
+        "Fish_Swordfish_A_Restraint": 0.7333333333333333
+      },
+      "sourceMethod": "Xiphias gladius; NOAA Fisheries swordfish morphology: long flattened bony bill, dark back / silvery pale belly, tall sickle anterior dorsal, reduced posterior dorsal, broad crescent tail. Open marine pelagic. Original stylized anatomy, no gameplay.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.3281431198120117,
+            0.4411372244358063,
+            0.3065323233604431
+          ],
+          "outwardNormal": [
+            0.4883783459663391,
+            0.767133355140686,
+            0.4159243702888489
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.3281431198120117,
+            -0.4411372244358063,
+            0.3065323233604431
+          ],
+          "outwardNormal": [
+            0.4883783459663391,
+            -0.767133355140686,
+            0.4159243702888489
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 2264,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 2,
+      "animations": [
+        "Fish_Swordfish_A_Active",
+        "Fish_Swordfish_A_Cruise",
+        "Fish_Swordfish_A_Escape",
+        "Fish_Swordfish_A_Recovery",
+        "Fish_Swordfish_A_Restraint",
+        "Fish_Swordfish_A_Stunned",
+        "Fish_Swordfish_A_Tell"
+      ],
+      "bytes": 421508,
+      "sha256": "c34987cae743025ce868f2fda5faf1ad9473fbd708496ded21307077097f0a9e",
+      "variant": "Fish_Swordfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -3.3499999046325684,
+          -1.1006578207015991,
+          -1.1926000118255615
+        ],
+        "max": [
+          3.3499999046325684,
+          1.1006578207015991,
+          1.6301937103271484
+        ],
+        "dimensions": [
+          6.699999809265137,
+          2.2013156414031982,
+          2.82279372215271
+        ]
+      },
+      "periods": {
+        "Fish_Swordfish_A_Cruise": 0.6,
+        "Fish_Swordfish_A_Tell": 1.0,
+        "Fish_Swordfish_A_Active": 0.5333333333333333,
+        "Fish_Swordfish_A_Escape": 0.5,
+        "Fish_Swordfish_A_Recovery": 0.8333333333333334,
+        "Fish_Swordfish_A_Stunned": 1.0,
+        "Fish_Swordfish_A_Restraint": 0.7333333333333333
+      },
+      "sourceMethod": "Xiphias gladius; NOAA Fisheries swordfish morphology: long flattened bony bill, dark back / silvery pale belly, tall sickle anterior dorsal, reduced posterior dorsal, broad crescent tail. Open marine pelagic. Original stylized anatomy, no gameplay.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.3281431198120117,
+            0.4411372244358063,
+            0.3065323233604431
+          ],
+          "outwardNormal": [
+            0.4883783459663391,
+            0.767133355140686,
+            0.4159243702888489
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.3281431198120117,
+            -0.4411372244358063,
+            0.3065323233604431
+          ],
+          "outwardNormal": [
+            0.4883783459663391,
+            -0.767133355140686,
+            0.4159243702888489
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 1472,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 2,
+      "animations": [
+        "Fish_Swordfish_A_Active",
+        "Fish_Swordfish_A_Cruise",
+        "Fish_Swordfish_A_Escape",
+        "Fish_Swordfish_A_Recovery",
+        "Fish_Swordfish_A_Restraint",
+        "Fish_Swordfish_A_Stunned",
+        "Fish_Swordfish_A_Tell"
+      ],
+      "bytes": 323260,
+      "sha256": "80758302492d5e8512aa29471e0d6e7b997e9bfacff9c6609cfc3dadb4f8e2b3",
+      "variant": "Fish_Swordfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -3.3238067626953125,
+          -1.1006578207015991,
+          -1.1399788856506348
+        ],
+        "max": [
+          3.3499999046325684,
+          1.1006578207015991,
+          1.6025863885879517
+        ],
+        "dimensions": [
+          6.673806667327881,
+          2.2013156414031982,
+          2.7425652742385864
+        ]
+      },
+      "periods": {
+        "Fish_Swordfish_A_Cruise": 0.6,
+        "Fish_Swordfish_A_Tell": 1.0,
+        "Fish_Swordfish_A_Active": 0.5333333333333333,
+        "Fish_Swordfish_A_Escape": 0.5,
+        "Fish_Swordfish_A_Recovery": 0.8333333333333334,
+        "Fish_Swordfish_A_Stunned": 1.0,
+        "Fish_Swordfish_A_Restraint": 0.7333333333333333
+      },
+      "sourceMethod": "Xiphias gladius; NOAA Fisheries swordfish morphology: long flattened bony bill, dark back / silvery pale belly, tall sickle anterior dorsal, reduced posterior dorsal, broad crescent tail. Open marine pelagic. Original stylized anatomy, no gameplay.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.3281431198120117,
+            0.4411372244358063,
+            0.3065323233604431
+          ],
+          "outwardNormal": [
+            0.4883783459663391,
+            0.767133355140686,
+            0.4159243702888489
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            1.3281431198120117,
+            -0.4411372244358063,
+            0.3065323233604431
+          ],
+          "outwardNormal": [
+            0.4883783459663391,
+            -0.767133355140686,
+            0.4159243702888489
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ]
+    }
+  ],
+  "note": "Local source only; actual Blender reimport/skin/animation test and Studio validation pending."
+}

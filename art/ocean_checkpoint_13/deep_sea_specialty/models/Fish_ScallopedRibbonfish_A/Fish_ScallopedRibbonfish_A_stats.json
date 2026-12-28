@@ -1,0 +1,76 @@
+{
+  "triangles": 8276,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 13,
+  "images": 2,
+  "animations": [
+    "Fish_ScallopedRibbonfish_A_Active",
+    "Fish_ScallopedRibbonfish_A_Cruise",
+    "Fish_ScallopedRibbonfish_A_Escape",
+    "Fish_ScallopedRibbonfish_A_Recovery",
+    "Fish_ScallopedRibbonfish_A_Restraint",
+    "Fish_ScallopedRibbonfish_A_Stunned",
+    "Fish_ScallopedRibbonfish_A_Tell"
+  ],
+  "bytes": 986784,
+  "sha256": "33c9dedd98041f9b572da94a40a3d5c8cb67f66e1f59bbf400b7cfffe754c9aa",
+  "variant": "Fish_ScallopedRibbonfish_A",
+  "restBounds": {
+    "min": [
+      -3.3745694160461426,
+      -0.8762046098709106,
+      -1.1192501783370972
+    ],
+    "max": [
+      3.375,
+      0.8762046098709106,
+      2.0789999961853027
+    ],
+    "dimensions": [
+      6.749569416046143,
+      1.7524092197418213,
+      3.1982501745224
+    ]
+  },
+  "periods": {
+    "Fish_ScallopedRibbonfish_A_Cruise": 1.2,
+    "Fish_ScallopedRibbonfish_A_Tell": 2.0,
+    "Fish_ScallopedRibbonfish_A_Active": 1.0333333333333334,
+    "Fish_ScallopedRibbonfish_A_Escape": 0.9666666666666667,
+    "Fish_ScallopedRibbonfish_A_Recovery": 1.6666666666666667,
+    "Fish_ScallopedRibbonfish_A_Stunned": 2.0,
+    "Fish_ScallopedRibbonfish_A_Restraint": 1.4666666666666666
+  },
+  "sourceMethod": "Australian Museum Scalloped Ribbonfish: https://australian.museum/learn/animals/fishes/scalloped-ribbonfish-zu-cristatus-bonelli-1820/ ; long compressed body, reddish dorsal, dark tail, silvery flank; Southern Ribbonfish: https://australian.museum/learn/animals/fishes/southern-ribbonfish-trachipterus-jacksonensis-ramsay-1881/ ; nearly continuous dorsal. Original stylized juvenile-adult form.",
+  "displayName": "Ribbonfish",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        2.926334857940674,
+        0.3655824065208435,
+        0.21628312766551971
+      ],
+      "outwardNormal": [
+        0.3209437429904938,
+        0.911018967628479,
+        0.25891977548599243
+      ],
+      "sharedBoundaryVertexCount": 36
+    },
+    {
+      "surfacePoint": [
+        2.926334857940674,
+        -0.3655824065208435,
+        0.21628312766551971
+      ],
+      "outwardNormal": [
+        0.3209437429904938,
+        -0.911018967628479,
+        0.25891977548599243
+      ],
+      "sharedBoundaryVertexCount": 36
+    }
+  ]
+}

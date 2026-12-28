@@ -1,0 +1,75 @@
+{
+  "ActualIndividualFreshGLBPreviews": [
+    {
+      "Family": "Fish_Swordfish_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_Swordfish_A/Fish_Swordfish_A_Beauty.png",
+        "SHA256": "df05cf34f54bd2b66abde30762627aeb50aa66d548c0718f179b9d5d8d8b5925",
+        "Bytes": 537186
+      },
+      "ActualRawGLBSHA256": "af0045274c3f4b2426aef5da65deb14359d97921ca8e40e2a2f54dd8251a738c"
+    },
+    {
+      "Family": "Fish_MahiMahi_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_MahiMahi_A/Fish_MahiMahi_A_Beauty.png",
+        "SHA256": "aa58c418defc4b19bb257fc045c250966f9a0cec17e0cfd63d5f55a6c71576ca",
+        "Bytes": 600209
+      },
+      "ActualRawGLBSHA256": "913bb67bbb63f58af31a21d24432e6f2b41210341624ada8483e29f5287802c0"
+    },
+    {
+      "Family": "Fish_AtlanticCod_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_AtlanticCod_A/Fish_AtlanticCod_A_Beauty.png",
+        "SHA256": "90ea57098e28d96e6f7784bb8f147324294c41f50b2be89f7f998cb77202f4f4",
+        "Bytes": 574304
+      },
+      "ActualRawGLBSHA256": "5dc123870042019ddbe129d4cdd8551fc93eba3650e7d5ba905a647bf8d97f79"
+    },
+    {
+      "Family": "Fish_Halibut_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_Halibut_A/Fish_Halibut_A_Beauty.png",
+        "SHA256": "e3c9ca6db262d3b3c0f5746d83dc4df27c4ba957cac019013be7e96b489a6a81",
+        "Bytes": 612284
+      },
+      "ActualRawGLBSHA256": "478835f7673a4d4a44716c474f9b76965398ba9be433394738ad4c0f006334ba"
+    },
+    {
+      "Family": "Fish_Monkfish_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_Monkfish_A/Fish_Monkfish_A_Beauty.png",
+        "SHA256": "6be680b59516c606557e6fb27e8d85e91f1b9d09f5fed57524ce0529ad8ee2e8",
+        "Bytes": 566111
+      },
+      "ActualRawGLBSHA256": "ebb15345b54de602235c9813203c8f4689062d0214207a9dc0f3f2991e7274f7"
+    },
+    {
+      "Family": "Fish_Porcupinefish_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_Porcupinefish_A/Fish_Porcupinefish_A_Beauty.png",
+        "SHA256": "f65d7709cd6a2ef6d7feac522c58df93f7ea785f29ad54dcaed9e1aa63a67fe3",
+        "Bytes": 608743
+      },
+      "ActualRawGLBSHA256": "5951472c5aec52ab3dcbe28c056fc0523a1e8652178376f9b51e5df2d99533bf"
+    },
+    {
+      "Family": "Fish_Boxfish_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "open_ocean_fish_helm/models/Fish_Boxfish_A/Fish_Boxfish_A_Beauty.png",
+        "SHA256": "d827849f060b7fea120bf3227a83c7aed8e51b617594fdf4e3415d3c644debba",
+        "Bytes": 638416
+      },
+      "ActualRawGLBSHA256": "e7501f2d729da0cce02fb487f3f56fdb80152529a0f563a0a6b434b67f8265c2"
+    }
+  ],
+  "ActualContactImage": {
+    "PathRelativeOceanArtWork": "open_ocean_fish_helm/reports/Marine_Fish_Seven_Actual_Contact.png",
+    "SHA256": "ac0582f5f9680b1a9119340e418089d20c3493577407aec2dc3ed7f314ce5946",
+    "Bytes": 488975
+  },
+  "ActualSourceOnlyContact": true,
+  "EqualPresentationFramingNotWorldScale": true,
+  "NativeVerified": false
+}

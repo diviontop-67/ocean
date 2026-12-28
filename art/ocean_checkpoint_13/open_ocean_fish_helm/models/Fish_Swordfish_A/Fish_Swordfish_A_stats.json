@@ -1,0 +1,75 @@
+{
+  "triangles": 3508,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 2,
+  "animations": [
+    "Fish_Swordfish_A_Active",
+    "Fish_Swordfish_A_Cruise",
+    "Fish_Swordfish_A_Escape",
+    "Fish_Swordfish_A_Recovery",
+    "Fish_Swordfish_A_Restraint",
+    "Fish_Swordfish_A_Stunned",
+    "Fish_Swordfish_A_Tell"
+  ],
+  "bytes": 615856,
+  "sha256": "af0045274c3f4b2426aef5da65deb14359d97921ca8e40e2a2f54dd8251a738c",
+  "variant": "Fish_Swordfish_A",
+  "restBounds": {
+    "min": [
+      -3.3472704887390137,
+      -1.1006578207015991,
+      -1.1926000118255615
+    ],
+    "max": [
+      3.3499999046325684,
+      1.1006578207015991,
+      1.6135743856430054
+    ],
+    "dimensions": [
+      6.697270393371582,
+      2.2013156414031982,
+      2.806174397468567
+    ]
+  },
+  "periods": {
+    "Fish_Swordfish_A_Cruise": 0.6,
+    "Fish_Swordfish_A_Tell": 1.0,
+    "Fish_Swordfish_A_Active": 0.5333333333333333,
+    "Fish_Swordfish_A_Escape": 0.5,
+    "Fish_Swordfish_A_Recovery": 0.8333333333333334,
+    "Fish_Swordfish_A_Stunned": 1.0,
+    "Fish_Swordfish_A_Restraint": 0.7333333333333333
+  },
+  "sourceMethod": "Xiphias gladius; NOAA Fisheries swordfish morphology: long flattened bony bill, dark back / silvery pale belly, tall sickle anterior dorsal, reduced posterior dorsal, broad crescent tail. Open marine pelagic. Original stylized anatomy, no gameplay.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.3281431198120117,
+        0.4411372244358063,
+        0.3065323233604431
+      ],
+      "outwardNormal": [
+        0.4883783459663391,
+        0.767133355140686,
+        0.4159243702888489
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.3281431198120117,
+        -0.4411372244358063,
+        0.3065323233604431
+      ],
+      "outwardNormal": [
+        0.4883783459663391,
+        -0.767133355140686,
+        0.4159243702888489
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Family": "BOXFISH",
+  "ActualNearGLB": "models/Fish_Boxfish_A/Fish_Boxfish_A.glb",
+  "ExactNearGLBSHA256": "e7501f2d729da0cce02fb487f3f56fdb80152529a0f563a0a6b434b67f8265c2",
+  "ImagePath": "models/Fish_Boxfish_A/Fish_Boxfish_A_Beauty.png",
+  "ImageSHA256": "d827849f060b7fea120bf3227a83c7aed8e51b617594fdf4e3415d3c644debba",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

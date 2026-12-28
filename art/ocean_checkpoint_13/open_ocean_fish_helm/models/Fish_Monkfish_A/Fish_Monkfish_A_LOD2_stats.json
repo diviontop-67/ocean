@@ -1,0 +1,75 @@
+{
+  "triangles": 1590,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 2,
+  "animations": [
+    "Fish_Monkfish_A_Active",
+    "Fish_Monkfish_A_Cruise",
+    "Fish_Monkfish_A_Escape",
+    "Fish_Monkfish_A_Recovery",
+    "Fish_Monkfish_A_Restraint",
+    "Fish_Monkfish_A_Stunned",
+    "Fish_Monkfish_A_Tell"
+  ],
+  "bytes": 414100,
+  "sha256": "66f7c7b58c03acbb4f7eb273c328161651ba4542532fca3c8057b0819d7c8d3e",
+  "variant": "Fish_Monkfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -2.200000047683716,
+      -1.216811180114746,
+      -0.4445728063583374
+    ],
+    "max": [
+      2.215399980545044,
+      1.216811180114746,
+      0.77703857421875
+    ],
+    "dimensions": [
+      4.41540002822876,
+      2.433622360229492,
+      1.2216113805770874
+    ]
+  },
+  "periods": {
+    "Fish_Monkfish_A_Cruise": 0.8333333333333334,
+    "Fish_Monkfish_A_Tell": 1.4,
+    "Fish_Monkfish_A_Active": 0.7333333333333333,
+    "Fish_Monkfish_A_Escape": 0.6666666666666666,
+    "Fish_Monkfish_A_Recovery": 1.1666666666666667,
+    "Fish_Monkfish_A_Stunned": 1.4,
+    "Fish_Monkfish_A_Restraint": 1.0
+  },
+  "sourceMethod": "Lophius americanus; NOAA monkfish tadpole-like broad flattened head, large mouth, tapering posterior, normal short flesh lure (not a glowing boss), strong pectoral lobes. Cold marine demersal. Original distinct nonboss.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.6200772523880005,
+        0.6590650081634521,
+        0.27988961338996887
+      ],
+      "outwardNormal": [
+        0.1683775931596756,
+        0.28232714533805847,
+        0.9444258809089661
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.6200772523880005,
+        -0.6590650081634521,
+        0.27988961338996887
+      ],
+      "outwardNormal": [
+        0.1683775931596756,
+        -0.28232714533805847,
+        0.9444258809089661
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

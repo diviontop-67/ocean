@@ -1,0 +1,75 @@
+{
+  "triangles": 1140,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_MahiMahi_A_Active",
+    "Fish_MahiMahi_A_Cruise",
+    "Fish_MahiMahi_A_Escape",
+    "Fish_MahiMahi_A_Recovery",
+    "Fish_MahiMahi_A_Restraint",
+    "Fish_MahiMahi_A_Stunned",
+    "Fish_MahiMahi_A_Tell"
+  ],
+  "bytes": 303428,
+  "sha256": "793f499d311227d64f68e60f667adcf18755ac30067791c7ceb23a93ca7eef86",
+  "variant": "Fish_MahiMahi_A_LOD2",
+  "restBounds": {
+    "min": [
+      -2.700000047683716,
+      -0.9106761813163757,
+      -0.8640000224113464
+    ],
+    "max": [
+      2.700000047683716,
+      0.9106761813163757,
+      1.2419999837875366
+    ],
+    "dimensions": [
+      5.400000095367432,
+      1.8213523626327515,
+      2.106000006198883
+    ]
+  },
+  "periods": {
+    "Fish_MahiMahi_A_Cruise": 0.5,
+    "Fish_MahiMahi_A_Tell": 0.8333333333333334,
+    "Fish_MahiMahi_A_Active": 0.43333333333333335,
+    "Fish_MahiMahi_A_Escape": 0.4,
+    "Fish_MahiMahi_A_Recovery": 0.7,
+    "Fish_MahiMahi_A_Stunned": 0.8333333333333334,
+    "Fish_MahiMahi_A_Restraint": 0.6
+  },
+  "sourceMethod": "Coryphaena hippurus; NOAA fisheries brightly colored dorado, adult male square forehead, continuous high dorsal ridge tapering toward deeply forked tail, blue-green back and gold flank with blue spots. Warm open ocean. Original stylized source.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        2.126465082168579,
+        0.4969058036804199,
+        0.37056398391723633
+      ],
+      "outwardNormal": [
+        0.10348831117153168,
+        0.971632182598114,
+        0.21265266835689545
+      ],
+      "sharedBoundaryVertexCount": 12
+    },
+    {
+      "surfacePoint": [
+        2.126465082168579,
+        -0.4969058036804199,
+        0.37056398391723633
+      ],
+      "outwardNormal": [
+        0.10348831117153168,
+        -0.971632182598114,
+        0.21265266835689545
+      ],
+      "sharedBoundaryVertexCount": 12
+    }
+  ]
+}

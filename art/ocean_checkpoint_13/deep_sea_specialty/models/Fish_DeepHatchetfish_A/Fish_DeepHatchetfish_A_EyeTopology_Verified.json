@@ -1,0 +1,62 @@
+{
+  "file": "Fish_DeepHatchetfish_A.glb",
+  "sha256": "55a720d55333cbcef7d3c884889a75da29b1e9cd9e4dcb58459cd3a76b64dbc9",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 560,
+  "sharedSkullEyePositions": 80,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 40,
+      "visibility": {
+        "outward": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 242,
+          "sampled": 280,
+          "fraction": 0.8642857142857143
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 40,
+      "visibility": {
+        "outward": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 241,
+          "sampled": 280,
+          "fraction": 0.8607142857142858
+        }
+      }
+    }
+  ]
+}

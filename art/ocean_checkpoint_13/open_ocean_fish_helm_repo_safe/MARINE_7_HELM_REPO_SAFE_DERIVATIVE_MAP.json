@@ -1,0 +1,262 @@
+{
+  "Schema": "ExactMarineHelmRepoSafeMetadataDerivativeMap",
+  "SourceOnly": true,
+  "FrozenOriginalsPreserved": true,
+  "MetadataOnly": true,
+  "NoGeometryOrGameplayMutation": true,
+  "ExactFrozenArtistManifestSHA256": "4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e",
+  "ActualEditableMasterCount": 7,
+  "Rows": [
+    {
+      "ModelKey": "Fish_Swordfish_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_Swordfish_A/Fish_Swordfish_A.blend",
+      "FrozenOriginalSHA256": "a85ad79695cdebb4eb1c980d28d8df8ed7c80d96e7c70851df0f0651ef45f901",
+      "FrozenOriginalBytes": 1356949,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Swordfish_A/Fish_Swordfish_A.blend",
+      "RepoSafeDerivativeSHA256": "567968ca06fe2b0513b808c9d2a90253e65608c0b3145e82fd8a37eb112787fd",
+      "DerivativeBytes": 1356949,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 689485,
+          "ByteLength": 131,
+          "RepoRelativeImagePath": "//textures/Fish_Swordfish_A_BaseColor.png",
+          "OriginalPathDigestOnly": "633328f3292b3988407552fe753bf1a46cff1366ae83d866d9190aea99da0fa3"
+        },
+        {
+          "Offset": 735057,
+          "ByteLength": 125,
+          "RepoRelativeImagePath": "//textures/Fish_Swordfish_A_ORM.png",
+          "OriginalPathDigestOnly": "dd1addc7f42df4179813c5393a027ccb6af3fa1f209bacba7254679d6b186375"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "fff5f34f9ce661fd6d1bc99f36936a310ef84f9142f3f9988d6980bcb36d2388",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    },
+    {
+      "ModelKey": "Fish_MahiMahi_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_MahiMahi_A/Fish_MahiMahi_A.blend",
+      "FrozenOriginalSHA256": "4c1d21d7d0cf0e6ba12b8da71b090ef8e6dc6d5e240288c15f26ee782df90597",
+      "FrozenOriginalBytes": 1301989,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_MahiMahi_A/Fish_MahiMahi_A.blend",
+      "RepoSafeDerivativeSHA256": "f2a198928a7487f1230a5772b4fda42b16c00a4e4e9714eda85b08dce08a516e",
+      "DerivativeBytes": 1301989,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 580285,
+          "ByteLength": 129,
+          "RepoRelativeImagePath": "//textures/Fish_MahiMahi_A_BaseColor.png",
+          "OriginalPathDigestOnly": "3b8164f75884974cfe5871662f7e6db2f8209198a1b4e5d5fc27bcadefb989c1"
+        },
+        {
+          "Offset": 633537,
+          "ByteLength": 123,
+          "RepoRelativeImagePath": "//textures/Fish_MahiMahi_A_ORM.png",
+          "OriginalPathDigestOnly": "ab6aa8ae115d998c0fc912eabcfba94cc8188d0fdaf60d451b76cc396e0866f9"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "df48a474ae69a777fd537b865da1a778db4daf16fef15210403c110166606e80",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    },
+    {
+      "ModelKey": "Fish_AtlanticCod_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_AtlanticCod_A/Fish_AtlanticCod_A.blend",
+      "FrozenOriginalSHA256": "233a39b308be1ac201ec1e9061da1542da9494c2d8499c6e5bc22b2c0670468c",
+      "FrozenOriginalBytes": 1448189,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_AtlanticCod_A/Fish_AtlanticCod_A.blend",
+      "RepoSafeDerivativeSHA256": "0bb9c918ec288b0da170489f6232973f4b043a66a130fc132cb36ec14a56c615",
+      "DerivativeBytes": 1448189,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 660501,
+          "ByteLength": 135,
+          "RepoRelativeImagePath": "//textures/Fish_AtlanticCod_A_BaseColor.png",
+          "OriginalPathDigestOnly": "274ffb5766c105c560ce9006f947b9477564658552de54ac8bd2282cc757d868"
+        },
+        {
+          "Offset": 707961,
+          "ByteLength": 129,
+          "RepoRelativeImagePath": "//textures/Fish_AtlanticCod_A_ORM.png",
+          "OriginalPathDigestOnly": "488380b4acb393ba7e0862da02e6a46eacbebfb2a84c92d8eeb4199f8bdfac3b"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "1d2da23f12a1ed6c1909802d056fb1e2f11d156781d59ef5f7a91cad7d8da1ad",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    },
+    {
+      "ModelKey": "Fish_Halibut_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_Halibut_A/Fish_Halibut_A.blend",
+      "FrozenOriginalSHA256": "fdd47b0d3bc14faef2fd55a6bef1faef7f2ff17007ae1d27ca70b5ad6c052a31",
+      "FrozenOriginalBytes": 1603293,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Halibut_A/Fish_Halibut_A.blend",
+      "RepoSafeDerivativeSHA256": "eb455cc6e4e54039339e267cb263c8afbf9c7c7972f7c7a412595771792243af",
+      "DerivativeBytes": 1603293,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 785489,
+          "ByteLength": 127,
+          "RepoRelativeImagePath": "//textures/Fish_Halibut_A_BaseColor.png",
+          "OriginalPathDigestOnly": "31eeff4ac209d3e0ddda7c913c5e7c47207f54c00c525e7ff81c331413eb64c6"
+        },
+        {
+          "Offset": 882425,
+          "ByteLength": 121,
+          "RepoRelativeImagePath": "//textures/Fish_Halibut_A_ORM.png",
+          "OriginalPathDigestOnly": "4697be1e823770c3222cc01e23046a3e4015758164314f8f71697ca1e8da306c"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "2790911f80b1f754b6639281a50c2625de0c68c39ee9bdc87255cfe75c4353f0",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    },
+    {
+      "ModelKey": "Fish_Monkfish_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_Monkfish_A/Fish_Monkfish_A.blend",
+      "FrozenOriginalSHA256": "9fda5519683282cd09ab7d2f126bfefb014614ac4b314d34d88406c3dcdfe474",
+      "FrozenOriginalBytes": 1549381,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Monkfish_A/Fish_Monkfish_A.blend",
+      "RepoSafeDerivativeSHA256": "1a348bb823a2971f0a292f30fd355988572e6903d44086cf026e985af3794cd1",
+      "DerivativeBytes": 1549381,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 700797,
+          "ByteLength": 129,
+          "RepoRelativeImagePath": "//textures/Fish_Monkfish_A_BaseColor.png",
+          "OriginalPathDigestOnly": "9434e15df09caf5ecf56d31a5416e10b5a434004ba1ad71696151a97cbad8254"
+        },
+        {
+          "Offset": 783457,
+          "ByteLength": 123,
+          "RepoRelativeImagePath": "//textures/Fish_Monkfish_A_ORM.png",
+          "OriginalPathDigestOnly": "2b493b7ce7b8d644f15cda3154cb2943e61387f93f765376642b392510d8e84f"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "49b4658410d62591f8208ec944935dfd279695cc5a11de39045d3b96a0b2ef53",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    },
+    {
+      "ModelKey": "Fish_Porcupinefish_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_Porcupinefish_A/Fish_Porcupinefish_A.blend",
+      "FrozenOriginalSHA256": "4d87705a90d08b9c0b1ab1183f502752636866639ff24417b1dc8a6b2961d26e",
+      "FrozenOriginalBytes": 1415457,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Porcupinefish_A/Fish_Porcupinefish_A.blend",
+      "RepoSafeDerivativeSHA256": "a0b19e5fbf8be8738ca98f2f011adc5bc788087539903aa9658df34a476d52b5",
+      "DerivativeBytes": 1415457,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 731193,
+          "ByteLength": 139,
+          "RepoRelativeImagePath": "//textures/Fish_Porcupinefish_A_BaseColor.png",
+          "OriginalPathDigestOnly": "514ee8726037f47ba6d19bb0909b0fe19c63f2e5ced0883896a71c7781885582"
+        },
+        {
+          "Offset": 779741,
+          "ByteLength": 133,
+          "RepoRelativeImagePath": "//textures/Fish_Porcupinefish_A_ORM.png",
+          "OriginalPathDigestOnly": "f73f387bfd5635a37a014af9ef7c93a4f9a8f18e91cb9bbf79e81a2f9aeb66a7"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "bc615fc0396467fdcd1d5d3639dba71b31def02a61e1753695d6d026a1019d56",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    },
+    {
+      "ModelKey": "Fish_Boxfish_A",
+      "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/models/Fish_Boxfish_A/Fish_Boxfish_A.blend",
+      "FrozenOriginalSHA256": "2fd937da2ef6f9036c95c1f107ee7a351baecf03a0f5fcf4cd2391c93a0252b4",
+      "FrozenOriginalBytes": 1367937,
+      "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Boxfish_A/Fish_Boxfish_A.blend",
+      "RepoSafeDerivativeSHA256": "bd0b40f331296502a39058f7ce6be50895d4662c6fcc22d69546222ebb0931be",
+      "DerivativeBytes": 1367937,
+      "ExactlyTwoMetadataRanges": [
+        {
+          "Offset": 666009,
+          "ByteLength": 127,
+          "RepoRelativeImagePath": "//textures/Fish_Boxfish_A_BaseColor.png",
+          "OriginalPathDigestOnly": "1838f09fdaff274b0465748052c5bc6280c17a07a6eac7ca464c447131d2434b"
+        },
+        {
+          "Offset": 725309,
+          "ByteLength": 121,
+          "RepoRelativeImagePath": "//textures/Fish_Boxfish_A_ORM.png",
+          "OriginalPathDigestOnly": "b4e1ef155841ee780d9bace658c6ca8f3b52762a18858a0961e881a26599d624"
+        }
+      ],
+      "NonMetadataByteFingerprintSHA256": "bd2ff0f52f00fcdbddb01d4882e3f49eebee8785b4c532c148da880046cdae17",
+      "ActualByteLengthPreserved": true,
+      "AllNonMetadataBytesExactlyIdentical": true
+    }
+  ],
+  "PortableVerifierHelper": {
+    "FrozenOriginalArtRootRelativePath": "open_ocean_fish_helm/source/verify_native_motion.py",
+    "FrozenOriginalSHA256": "f59d3b1461bf2956f2166beee24d21b8679060df383a1d521e7da71749dc27cf",
+    "RepoSafeDerivativeArtRootRelativePath": "open_ocean_fish_helm_repo_safe/repo_safe_helpers/source/verify_native_motion.py",
+    "RepoSafeDerivativeSHA256": "56b0281f468f0de8b44bbcdf82e5d0d9738e336f887996e22417abc056327b57",
+    "DerivativeBytes": 6069,
+    "AllMotionCalculationAndValidationASTExactlyIdentical": true,
+    "ExactCurrentRuntimeSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+    "PortableNearestRepositoryLookupOrExplicitHashCheckedOverride": true,
+    "WrongHashFailsClosed": true
+  },
+  "ReplacementMapping": {
+    "open_ocean_fish_helm/models/Fish_Swordfish_A/Fish_Swordfish_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Swordfish_A/Fish_Swordfish_A.blend",
+      "OriginalSHA256": "a85ad79695cdebb4eb1c980d28d8df8ed7c80d96e7c70851df0f0651ef45f901",
+      "ReplacementSHA256": "567968ca06fe2b0513b808c9d2a90253e65608c0b3145e82fd8a37eb112787fd",
+      "ReplacementBytes": 1356949,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/models/Fish_MahiMahi_A/Fish_MahiMahi_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_MahiMahi_A/Fish_MahiMahi_A.blend",
+      "OriginalSHA256": "4c1d21d7d0cf0e6ba12b8da71b090ef8e6dc6d5e240288c15f26ee782df90597",
+      "ReplacementSHA256": "f2a198928a7487f1230a5772b4fda42b16c00a4e4e9714eda85b08dce08a516e",
+      "ReplacementBytes": 1301989,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/models/Fish_AtlanticCod_A/Fish_AtlanticCod_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_AtlanticCod_A/Fish_AtlanticCod_A.blend",
+      "OriginalSHA256": "233a39b308be1ac201ec1e9061da1542da9494c2d8499c6e5bc22b2c0670468c",
+      "ReplacementSHA256": "0bb9c918ec288b0da170489f6232973f4b043a66a130fc132cb36ec14a56c615",
+      "ReplacementBytes": 1448189,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/models/Fish_Halibut_A/Fish_Halibut_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Halibut_A/Fish_Halibut_A.blend",
+      "OriginalSHA256": "fdd47b0d3bc14faef2fd55a6bef1faef7f2ff17007ae1d27ca70b5ad6c052a31",
+      "ReplacementSHA256": "eb455cc6e4e54039339e267cb263c8afbf9c7c7972f7c7a412595771792243af",
+      "ReplacementBytes": 1603293,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/models/Fish_Monkfish_A/Fish_Monkfish_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Monkfish_A/Fish_Monkfish_A.blend",
+      "OriginalSHA256": "9fda5519683282cd09ab7d2f126bfefb014614ac4b314d34d88406c3dcdfe474",
+      "ReplacementSHA256": "1a348bb823a2971f0a292f30fd355988572e6903d44086cf026e985af3794cd1",
+      "ReplacementBytes": 1549381,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/models/Fish_Porcupinefish_A/Fish_Porcupinefish_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Porcupinefish_A/Fish_Porcupinefish_A.blend",
+      "OriginalSHA256": "4d87705a90d08b9c0b1ab1183f502752636866639ff24417b1dc8a6b2961d26e",
+      "ReplacementSHA256": "a0b19e5fbf8be8738ca98f2f011adc5bc788087539903aa9658df34a476d52b5",
+      "ReplacementBytes": 1415457,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/models/Fish_Boxfish_A/Fish_Boxfish_A.blend": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_masters/models/Fish_Boxfish_A/Fish_Boxfish_A.blend",
+      "OriginalSHA256": "2fd937da2ef6f9036c95c1f107ee7a351baecf03a0f5fcf4cd2391c93a0252b4",
+      "ReplacementSHA256": "bd0b40f331296502a39058f7ce6be50895d4662c6fcc22d69546222ebb0931be",
+      "ReplacementBytes": 1367937,
+      "Scope": "Two packed image path metadata strings only"
+    },
+    "open_ocean_fish_helm/source/verify_native_motion.py": {
+      "SourcePathRelativeOceanArtWork": "open_ocean_fish_helm_repo_safe/repo_safe_helpers/source/verify_native_motion.py",
+      "OriginalSHA256": "f59d3b1461bf2956f2166beee24d21b8679060df383a1d521e7da71749dc27cf",
+      "ReplacementSHA256": "56b0281f468f0de8b44bbcdf82e5d0d9738e336f887996e22417abc056327b57",
+      "ReplacementBytes": 6069,
+      "Scope": "Portable runtime source lookup only; all motion/validation AST exact; current source hash pinned"
+    }
+  }
+}

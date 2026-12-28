@@ -1,0 +1,137 @@
+{
+  "file": "Fish_DeepHatchetfish_A_LOD2.glb",
+  "sha256": "727ed6dbe6db0920fb9e735c7cef6a8a09b35e1a85f58a6fff64b5a0bb4c772c",
+  "triangles": 1912,
+  "largest_mesh": 1912,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 3287,
+  "max_influences": 3,
+  "max_weight_error": 8.195638656616211e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 5736,
+  "rest_dims_Blender_X_Y_Z": [
+    3.2464945316314697,
+    0.887370377779007,
+    2.374280095100403
+  ],
+  "rest_min": [
+    -1.6214945316314697,
+    -0.4436851441860199,
+    -1.3797801733016968
+  ],
+  "rest_max": [
+    1.625,
+    0.44368523359298706,
+    0.994499921798706
+  ],
+  "actual_runtime_normalize": 1.0010797702982017,
+  "max_animated_radius": 1.650362281509121,
+  "candidate_art_radius_limit": 2.615936734709003,
+  "max_animated_vertical_half": 1.3812700189508755,
+  "embedded_images": 3,
+  "animations": [
+    {
+      "clip": "Fish_DeepHatchetfish_A_Active_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        26.400001525878906
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5132731000970615,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6438022841993707,
+      "pose_vertical_half_studs": 1.3812700189508755
+    },
+    {
+      "clip": "Fish_DeepHatchetfish_A_Cruise_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3387970154868902,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.647626605677805,
+      "pose_vertical_half_studs": 1.3812700189508755
+    },
+    {
+      "clip": "Fish_DeepHatchetfish_A_Escape_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5504178379150014,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6427039801435657,
+      "pose_vertical_half_studs": 1.3812700189508755
+    },
+    {
+      "clip": "Fish_DeepHatchetfish_A_Recovery_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        41.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.18206345315314065,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6496484961263822,
+      "pose_vertical_half_studs": 1.3812700189508755
+    },
+    {
+      "clip": "Fish_DeepHatchetfish_A_Restraint_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        36.79999923706055
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4287738191749851,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6458566784416295,
+      "pose_vertical_half_studs": 1.3812700189508755
+    },
+    {
+      "clip": "Fish_DeepHatchetfish_A_Stunned_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        49.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.04558347179225559,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.650362281509121,
+      "pose_vertical_half_studs": 1.3812700189508755
+    },
+    {
+      "clip": "Fish_DeepHatchetfish_A_Tell_Fish_DeepHatchetfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        49.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.2724873754214925,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.648625820974779,
+      "pose_vertical_half_studs": 1.3812700189508755
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

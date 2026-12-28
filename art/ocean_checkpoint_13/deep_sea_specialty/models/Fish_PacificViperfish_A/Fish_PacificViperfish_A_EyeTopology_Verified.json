@@ -1,0 +1,62 @@
+{
+  "file": "Fish_PacificViperfish_A.glb",
+  "sha256": "63eab169be210191e4599c23d32e4ae17346be20678a4b2e84091a2c9d3c1bc7",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 560,
+  "sharedSkullEyePositions": 80,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 40,
+      "visibility": {
+        "outward": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 223,
+          "sampled": 280,
+          "fraction": 0.7964285714285714
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 40,
+      "visibility": {
+        "outward": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 280,
+          "sampled": 280,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 223,
+          "sampled": 280,
+          "fraction": 0.7964285714285714
+        }
+      }
+    }
+  ]
+}

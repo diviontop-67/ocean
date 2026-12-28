@@ -1,0 +1,31 @@
+{
+  "OriginalFull320BlenderReferenceMaxRadiusDifferenceStuds": null,
+  "species": "MAHI_MAHI",
+  "variant": "Fish_MahiMahi_A_LOD2.glb",
+  "sha256": "793f499d311227d64f68e60f667adcf18755ac30067791c7ceb23a93ca7eef86",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.863526638608938,
+  "limitRadius": 3.064718584144391,
+  "maxSampledVertical": 1.2420355475871596,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated marine art candidate; exact existing PEBBLEFIN runtime fallback for geometry benchmark only, no profile or gameplay activation",
+  "ActualFreshBlenderFullEvaluationCrossChecks": 10,
+  "MaxAllVertexSkinMatrixVsActualBlenderDifferenceStuds": 8.108068893524929e-07,
+  "ExactImportedVertexWeights": 2466,
+  "ActualImportedBoneCount": 14,
+  "SkinBenchmarkMethod": "Actual imported rest matrix/weights + exact fallback rotations, 320 independent full skin poses; actual Blender armature modifier full-mesh independently matches every state at one phase."
+}

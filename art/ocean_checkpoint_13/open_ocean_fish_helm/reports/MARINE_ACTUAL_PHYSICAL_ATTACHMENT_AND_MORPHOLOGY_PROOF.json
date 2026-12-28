@@ -1,0 +1,2349 @@
+{
+  "SourceOnly": true,
+  "NoCatalogOrNativeActivation": true,
+  "ActualRawVariantCount": 21,
+  "AllVisibleComponentsActualSurfaceConnected": true,
+  "AllPositionWeldedComponentsClosedManifold": true,
+  "Rows": [
+    {
+      "ModelKey": "Fish_Swordfish_A",
+      "RawSHA256": "af0045274c3f4b2426aef5da65deb14359d97921ca8e40e2a2f54dd8251a738c",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          77
+        ],
+        [
+          0,
+          2,
+          96
+        ],
+        [
+          0,
+          3,
+          70
+        ],
+        [
+          0,
+          4,
+          80
+        ],
+        [
+          0,
+          5,
+          68
+        ],
+        [
+          0,
+          6,
+          56
+        ],
+        [
+          0,
+          7,
+          56
+        ],
+        [
+          0,
+          8,
+          58
+        ],
+        [
+          0,
+          9,
+          63
+        ],
+        [
+          0,
+          10,
+          94
+        ],
+        [
+          0,
+          11,
+          84
+        ],
+        [
+          0,
+          12,
+          30
+        ],
+        [
+          0,
+          13,
+          30
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualLongNarrowBillRadiusFractionLength": 0.01181246629401819
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Swordfish_A_LOD1",
+      "RawSHA256": "c34987cae743025ce868f2fda5faf1ad9473fbd708496ded21307077097f0a9e",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          61
+        ],
+        [
+          0,
+          2,
+          70
+        ],
+        [
+          0,
+          3,
+          52
+        ],
+        [
+          0,
+          4,
+          60
+        ],
+        [
+          0,
+          5,
+          54
+        ],
+        [
+          0,
+          6,
+          44
+        ],
+        [
+          0,
+          7,
+          46
+        ],
+        [
+          0,
+          8,
+          70
+        ],
+        [
+          0,
+          9,
+          42
+        ],
+        [
+          0,
+          10,
+          70
+        ],
+        [
+          0,
+          11,
+          40
+        ],
+        [
+          0,
+          12,
+          22
+        ],
+        [
+          0,
+          13,
+          22
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualLongNarrowBillRadiusFractionLength": 0.011775686395165859
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Swordfish_A_LOD2",
+      "RawSHA256": "80758302492d5e8512aa29471e0d6e7b997e9bfacff9c6609cfc3dadb4f8e2b3",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 10,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 10,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          53
+        ],
+        [
+          0,
+          2,
+          42
+        ],
+        [
+          0,
+          3,
+          44
+        ],
+        [
+          0,
+          4,
+          50
+        ],
+        [
+          0,
+          5,
+          38
+        ],
+        [
+          0,
+          6,
+          44
+        ],
+        [
+          0,
+          7,
+          38
+        ],
+        [
+          0,
+          8,
+          40
+        ],
+        [
+          0,
+          9,
+          38
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualLongNarrowBillRadiusFractionLength": 0.009983713502314553
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_MahiMahi_A",
+      "RawSHA256": "913bb67bbb63f58af31a21d24432e6f2b41210341624ada8483e29f5287802c0",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          74
+        ],
+        [
+          0,
+          2,
+          147
+        ],
+        [
+          0,
+          3,
+          110
+        ],
+        [
+          0,
+          4,
+          54
+        ],
+        [
+          0,
+          5,
+          56
+        ],
+        [
+          0,
+          6,
+          52
+        ],
+        [
+          0,
+          7,
+          47
+        ],
+        [
+          0,
+          8,
+          37
+        ],
+        [
+          0,
+          9,
+          39
+        ],
+        [
+          0,
+          10,
+          68
+        ],
+        [
+          0,
+          11,
+          72
+        ],
+        [
+          0,
+          12,
+          32
+        ],
+        [
+          0,
+          13,
+          29
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualBluntHighForeheadYFractionLength": 0.1857296625773112
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_MahiMahi_A_LOD1",
+      "RawSHA256": "8f022c413dc86d31b6cc6f6d2df1af9e98fcde258ceeab4dfc3c584daffd0ba0",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          56
+        ],
+        [
+          0,
+          2,
+          110
+        ],
+        [
+          0,
+          3,
+          76
+        ],
+        [
+          0,
+          4,
+          44
+        ],
+        [
+          0,
+          5,
+          44
+        ],
+        [
+          0,
+          6,
+          34
+        ],
+        [
+          0,
+          7,
+          36
+        ],
+        [
+          0,
+          8,
+          52
+        ],
+        [
+          0,
+          9,
+          44
+        ],
+        [
+          0,
+          10,
+          48
+        ],
+        [
+          0,
+          11,
+          46
+        ],
+        [
+          0,
+          12,
+          32
+        ],
+        [
+          0,
+          13,
+          32
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualBluntHighForeheadYFractionLength": 0.1846160049791689
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_MahiMahi_A_LOD2",
+      "RawSHA256": "793f499d311227d64f68e60f667adcf18755ac30067791c7ceb23a93ca7eef86",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 10,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 10,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          50
+        ],
+        [
+          0,
+          2,
+          48
+        ],
+        [
+          0,
+          3,
+          44
+        ],
+        [
+          0,
+          4,
+          77
+        ],
+        [
+          0,
+          5,
+          52
+        ],
+        [
+          0,
+          6,
+          32
+        ],
+        [
+          0,
+          7,
+          30
+        ],
+        [
+          0,
+          8,
+          32
+        ],
+        [
+          0,
+          9,
+          32
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualBluntHighForeheadYFractionLength": 0.1852967341740926
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_AtlanticCod_A",
+      "RawSHA256": "5dc123870042019ddbe129d4cdd8551fc93eba3650e7d5ba905a647bf8d97f79",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 18,
+      "ActualFinAtlasComponents": 10,
+      "ActualPhysicallyConnectedToBodyComponentCount": 18,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          74
+        ],
+        [
+          0,
+          2,
+          78
+        ],
+        [
+          0,
+          3,
+          84
+        ],
+        [
+          0,
+          4,
+          71
+        ],
+        [
+          0,
+          5,
+          76
+        ],
+        [
+          0,
+          6,
+          74
+        ],
+        [
+          0,
+          7,
+          52
+        ],
+        [
+          0,
+          8,
+          52
+        ],
+        [
+          0,
+          9,
+          58
+        ],
+        [
+          0,
+          10,
+          49
+        ],
+        [
+          0,
+          11,
+          34
+        ],
+        [
+          0,
+          12,
+          34
+        ],
+        [
+          0,
+          13,
+          66
+        ],
+        [
+          0,
+          14,
+          70
+        ],
+        [
+          0,
+          15,
+          17
+        ],
+        [
+          0,
+          16,
+          32
+        ],
+        [
+          0,
+          17,
+          29
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualFiveDorsalAnalAndPairedFins": true,
+        "ActualChinBarbelBone": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_AtlanticCod_A_LOD1",
+      "RawSHA256": "1f93e124cce1a6f6556bf8cff490dbdfd14e428ab67c9a5bc39e1c60c28bded3",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 18,
+      "ActualFinAtlasComponents": 10,
+      "ActualPhysicallyConnectedToBodyComponentCount": 18,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          56
+        ],
+        [
+          0,
+          2,
+          52
+        ],
+        [
+          0,
+          3,
+          58
+        ],
+        [
+          0,
+          4,
+          51
+        ],
+        [
+          0,
+          5,
+          48
+        ],
+        [
+          0,
+          6,
+          50
+        ],
+        [
+          0,
+          7,
+          44
+        ],
+        [
+          0,
+          8,
+          44
+        ],
+        [
+          0,
+          9,
+          35
+        ],
+        [
+          0,
+          10,
+          37
+        ],
+        [
+          0,
+          11,
+          52
+        ],
+        [
+          0,
+          12,
+          54
+        ],
+        [
+          0,
+          13,
+          54
+        ],
+        [
+          0,
+          14,
+          52
+        ],
+        [
+          0,
+          15,
+          10
+        ],
+        [
+          0,
+          16,
+          28
+        ],
+        [
+          0,
+          17,
+          22
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualFiveDorsalAnalAndPairedFins": true,
+        "ActualChinBarbelBone": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_AtlanticCod_A_LOD2",
+      "RawSHA256": "c2ba1b46e6bc534b1e08bd56281671516547dc9abff0e4d6c32b7c4754411386",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 10,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          50
+        ],
+        [
+          0,
+          2,
+          42
+        ],
+        [
+          0,
+          3,
+          44
+        ],
+        [
+          0,
+          4,
+          38
+        ],
+        [
+          0,
+          5,
+          46
+        ],
+        [
+          0,
+          6,
+          39
+        ],
+        [
+          0,
+          7,
+          42
+        ],
+        [
+          0,
+          8,
+          38
+        ],
+        [
+          0,
+          9,
+          31
+        ],
+        [
+          0,
+          10,
+          33
+        ],
+        [
+          0,
+          11,
+          32
+        ],
+        [
+          0,
+          12,
+          30
+        ],
+        [
+          0,
+          13,
+          8
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualFiveDorsalAnalAndPairedFins": true,
+        "ActualChinBarbelBone": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Halibut_A",
+      "RawSHA256": "478835f7673a4d4a44716c474f9b76965398ba9be433394738ad4c0f006334ba",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          86
+        ],
+        [
+          0,
+          2,
+          224
+        ],
+        [
+          0,
+          3,
+          182
+        ],
+        [
+          0,
+          4,
+          54
+        ],
+        [
+          0,
+          5,
+          56
+        ],
+        [
+          0,
+          6,
+          42
+        ],
+        [
+          0,
+          7,
+          42
+        ],
+        [
+          0,
+          8,
+          66
+        ],
+        [
+          0,
+          9,
+          59
+        ],
+        [
+          0,
+          10,
+          92
+        ],
+        [
+          0,
+          11,
+          94
+        ],
+        [
+          0,
+          12,
+          38
+        ],
+        [
+          0,
+          13,
+          31
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualFlattenedWideBodyRatio": 3.4642118965922704,
+        "BothAdultEyeAperturesUpper": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Halibut_A_LOD1",
+      "RawSHA256": "5cc39f3aa60f2c07bce7ebcbd96d9d81eed742d7a633c0e7c052a1f41d1ec057",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 14,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 14,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          68
+        ],
+        [
+          0,
+          2,
+          162
+        ],
+        [
+          0,
+          3,
+          132
+        ],
+        [
+          0,
+          4,
+          42
+        ],
+        [
+          0,
+          5,
+          42
+        ],
+        [
+          0,
+          6,
+          36
+        ],
+        [
+          0,
+          7,
+          36
+        ],
+        [
+          0,
+          8,
+          66
+        ],
+        [
+          0,
+          9,
+          51
+        ],
+        [
+          0,
+          10,
+          74
+        ],
+        [
+          0,
+          11,
+          43
+        ],
+        [
+          0,
+          12,
+          32
+        ],
+        [
+          0,
+          13,
+          28
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualFlattenedWideBodyRatio": 3.463955575227541,
+        "BothAdultEyeAperturesUpper": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Halibut_A_LOD2",
+      "RawSHA256": "464ae9c74ed0c8a6135e2964438fdf51925ff953266f9c3204668d4b2bebf033",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 10,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 10,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          58
+        ],
+        [
+          0,
+          2,
+          40
+        ],
+        [
+          0,
+          3,
+          42
+        ],
+        [
+          0,
+          4,
+          122
+        ],
+        [
+          0,
+          5,
+          100
+        ],
+        [
+          0,
+          6,
+          34
+        ],
+        [
+          0,
+          7,
+          34
+        ],
+        [
+          0,
+          8,
+          42
+        ],
+        [
+          0,
+          9,
+          44
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualFlattenedWideBodyRatio": 3.4661112792929396,
+        "BothAdultEyeAperturesUpper": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Monkfish_A",
+      "RawSHA256": "ebb15345b54de602235c9813203c8f4689062d0214207a9dc0f3f2991e7274f7",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 17,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 17,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          77
+        ],
+        [
+          0,
+          2,
+          97
+        ],
+        [
+          0,
+          3,
+          88
+        ],
+        [
+          0,
+          4,
+          71
+        ],
+        [
+          0,
+          5,
+          53
+        ],
+        [
+          0,
+          6,
+          53
+        ],
+        [
+          0,
+          7,
+          67
+        ],
+        [
+          0,
+          8,
+          60
+        ],
+        [
+          0,
+          9,
+          38
+        ],
+        [
+          0,
+          10,
+          36
+        ],
+        [
+          0,
+          11,
+          98
+        ],
+        [
+          0,
+          12,
+          101
+        ],
+        [
+          0,
+          13,
+          18
+        ],
+        [
+          0,
+          15,
+          28
+        ],
+        [
+          0,
+          16,
+          33
+        ],
+        [
+          13,
+          14,
+          16
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualBroadHeadToTaperRatio": 6.534638945237394,
+        "ActualNonEmissiveBiologicalLureBone": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Monkfish_A_LOD1",
+      "RawSHA256": "de01862d40f170218282a2d2f233150d4b4285f5d2777250a7bb7b09a29ce321",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 17,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 17,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          60
+        ],
+        [
+          0,
+          2,
+          73
+        ],
+        [
+          0,
+          3,
+          64
+        ],
+        [
+          0,
+          4,
+          39
+        ],
+        [
+          0,
+          5,
+          43
+        ],
+        [
+          0,
+          6,
+          40
+        ],
+        [
+          0,
+          7,
+          38
+        ],
+        [
+          0,
+          8,
+          45
+        ],
+        [
+          0,
+          9,
+          69
+        ],
+        [
+          0,
+          10,
+          40
+        ],
+        [
+          0,
+          11,
+          69
+        ],
+        [
+          0,
+          12,
+          42
+        ],
+        [
+          0,
+          13,
+          18
+        ],
+        [
+          0,
+          14,
+          20
+        ],
+        [
+          0,
+          15,
+          22
+        ],
+        [
+          13,
+          16,
+          10
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualBroadHeadToTaperRatio": 6.849246834409586,
+        "ActualNonEmissiveBiologicalLureBone": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Monkfish_A_LOD2",
+      "RawSHA256": "66f7c7b58c03acbb4f7eb273c328161651ba4542532fca3c8057b0819d7c8d3e",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 13,
+      "ActualFinAtlasComponents": 7,
+      "ActualPhysicallyConnectedToBodyComponentCount": 13,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          52
+        ],
+        [
+          0,
+          2,
+          39
+        ],
+        [
+          0,
+          3,
+          41
+        ],
+        [
+          0,
+          4,
+          51
+        ],
+        [
+          0,
+          5,
+          48
+        ],
+        [
+          0,
+          6,
+          36
+        ],
+        [
+          0,
+          7,
+          38
+        ],
+        [
+          0,
+          8,
+          36
+        ],
+        [
+          0,
+          9,
+          42
+        ],
+        [
+          0,
+          10,
+          38
+        ],
+        [
+          0,
+          11,
+          12
+        ],
+        [
+          11,
+          12,
+          10
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualBroadHeadToTaperRatio": 6.534638945237394,
+        "ActualNonEmissiveBiologicalLureBone": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Porcupinefish_A",
+      "RawSHA256": "5951472c5aec52ab3dcbe28c056fc0523a1e8652178376f9b51e5df2d99533bf",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 39,
+      "ActualFinAtlasComponents": 5,
+      "ActualPhysicallyConnectedToBodyComponentCount": 39,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          77
+        ],
+        [
+          0,
+          2,
+          83
+        ],
+        [
+          0,
+          3,
+          81
+        ],
+        [
+          0,
+          4,
+          60
+        ],
+        [
+          0,
+          5,
+          60
+        ],
+        [
+          0,
+          6,
+          51
+        ],
+        [
+          0,
+          7,
+          49
+        ],
+        [
+          0,
+          8,
+          88
+        ],
+        [
+          0,
+          9,
+          88
+        ],
+        [
+          0,
+          10,
+          23
+        ],
+        [
+          0,
+          11,
+          21
+        ],
+        [
+          0,
+          12,
+          15
+        ],
+        [
+          0,
+          13,
+          12
+        ],
+        [
+          0,
+          14,
+          18
+        ],
+        [
+          0,
+          15,
+          12
+        ],
+        [
+          0,
+          16,
+          15
+        ],
+        [
+          0,
+          17,
+          12
+        ],
+        [
+          0,
+          18,
+          14
+        ],
+        [
+          0,
+          19,
+          12
+        ],
+        [
+          0,
+          20,
+          14
+        ],
+        [
+          0,
+          21,
+          14
+        ],
+        [
+          0,
+          22,
+          14
+        ],
+        [
+          0,
+          23,
+          15
+        ],
+        [
+          0,
+          24,
+          12
+        ],
+        [
+          0,
+          25,
+          16
+        ],
+        [
+          0,
+          26,
+          12
+        ],
+        [
+          0,
+          27,
+          15
+        ],
+        [
+          0,
+          28,
+          12
+        ],
+        [
+          0,
+          29,
+          12
+        ],
+        [
+          0,
+          30,
+          12
+        ],
+        [
+          0,
+          31,
+          10
+        ],
+        [
+          0,
+          32,
+          12
+        ],
+        [
+          0,
+          33,
+          10
+        ],
+        [
+          0,
+          34,
+          13
+        ],
+        [
+          0,
+          35,
+          12
+        ],
+        [
+          0,
+          36,
+          16
+        ],
+        [
+          0,
+          37,
+          10
+        ],
+        [
+          0,
+          38,
+          15
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualMultipleSeatedBodySpinesAndFins": 38
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Porcupinefish_A_LOD1",
+      "RawSHA256": "4371218ced7d494efcbe802f538a29be0cbf23aca1c187d12a0b8f69a2cf5590",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 34,
+      "ActualFinAtlasComponents": 5,
+      "ActualPhysicallyConnectedToBodyComponentCount": 34,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          61
+        ],
+        [
+          0,
+          2,
+          65
+        ],
+        [
+          0,
+          3,
+          61
+        ],
+        [
+          0,
+          4,
+          48
+        ],
+        [
+          0,
+          5,
+          44
+        ],
+        [
+          0,
+          6,
+          62
+        ],
+        [
+          0,
+          7,
+          53
+        ],
+        [
+          0,
+          8,
+          58
+        ],
+        [
+          0,
+          9,
+          49
+        ],
+        [
+          0,
+          10,
+          27
+        ],
+        [
+          0,
+          11,
+          27
+        ],
+        [
+          0,
+          12,
+          10
+        ],
+        [
+          0,
+          13,
+          14
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          0,
+          15,
+          10
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          17,
+          10
+        ],
+        [
+          0,
+          18,
+          10
+        ],
+        [
+          0,
+          19,
+          8
+        ],
+        [
+          0,
+          20,
+          10
+        ],
+        [
+          0,
+          21,
+          10
+        ],
+        [
+          0,
+          22,
+          8
+        ],
+        [
+          0,
+          23,
+          8
+        ],
+        [
+          0,
+          24,
+          10
+        ],
+        [
+          0,
+          25,
+          8
+        ],
+        [
+          0,
+          26,
+          10
+        ],
+        [
+          0,
+          27,
+          8
+        ],
+        [
+          0,
+          28,
+          8
+        ],
+        [
+          0,
+          29,
+          10
+        ],
+        [
+          0,
+          30,
+          8
+        ],
+        [
+          0,
+          31,
+          10
+        ],
+        [
+          0,
+          32,
+          8
+        ],
+        [
+          0,
+          33,
+          8
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualMultipleSeatedBodySpinesAndFins": 33
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Porcupinefish_A_LOD2",
+      "RawSHA256": "1ac9db940f48a0b1894f2111364c6fbe733d824ab9fb82567ef1ad5eafc8759e",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 27,
+      "ActualFinAtlasComponents": 5,
+      "ActualPhysicallyConnectedToBodyComponentCount": 27,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          53
+        ],
+        [
+          0,
+          2,
+          46
+        ],
+        [
+          0,
+          3,
+          44
+        ],
+        [
+          0,
+          4,
+          45
+        ],
+        [
+          0,
+          5,
+          45
+        ],
+        [
+          0,
+          6,
+          32
+        ],
+        [
+          0,
+          7,
+          34
+        ],
+        [
+          0,
+          8,
+          12
+        ],
+        [
+          0,
+          9,
+          14
+        ],
+        [
+          0,
+          10,
+          12
+        ],
+        [
+          0,
+          11,
+          12
+        ],
+        [
+          0,
+          12,
+          8
+        ],
+        [
+          0,
+          13,
+          12
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          0,
+          15,
+          8
+        ],
+        [
+          0,
+          16,
+          12
+        ],
+        [
+          0,
+          17,
+          13
+        ],
+        [
+          0,
+          18,
+          12
+        ],
+        [
+          0,
+          19,
+          8
+        ],
+        [
+          0,
+          20,
+          10
+        ],
+        [
+          0,
+          21,
+          8
+        ],
+        [
+          0,
+          22,
+          10
+        ],
+        [
+          0,
+          23,
+          10
+        ],
+        [
+          0,
+          24,
+          12
+        ],
+        [
+          0,
+          25,
+          13
+        ],
+        [
+          0,
+          26,
+          12
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualMultipleSeatedBodySpinesAndFins": 26
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Boxfish_A",
+      "RawSHA256": "e7501f2d729da0cce02fb487f3f56fdb80152529a0f563a0a6b434b67f8265c2",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 12,
+      "ActualFinAtlasComponents": 5,
+      "ActualPhysicallyConnectedToBodyComponentCount": 12,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          75
+        ],
+        [
+          0,
+          2,
+          81
+        ],
+        [
+          0,
+          3,
+          81
+        ],
+        [
+          0,
+          4,
+          56
+        ],
+        [
+          0,
+          5,
+          52
+        ],
+        [
+          0,
+          6,
+          49
+        ],
+        [
+          0,
+          7,
+          45
+        ],
+        [
+          0,
+          8,
+          90
+        ],
+        [
+          0,
+          9,
+          88
+        ],
+        [
+          0,
+          10,
+          21
+        ],
+        [
+          0,
+          11,
+          19
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualNonEllipticBoxCarapaceCornerFraction": 0.8391549969613661
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Boxfish_A_LOD1",
+      "RawSHA256": "132d9dc1156828ff9c26d2b0eafd1fa8b9508593a4ed282ee8a3d07d60e0a20b",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 12,
+      "ActualFinAtlasComponents": 5,
+      "ActualPhysicallyConnectedToBodyComponentCount": 12,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          59
+        ],
+        [
+          0,
+          2,
+          63
+        ],
+        [
+          0,
+          3,
+          62
+        ],
+        [
+          0,
+          4,
+          44
+        ],
+        [
+          0,
+          5,
+          40
+        ],
+        [
+          0,
+          6,
+          70
+        ],
+        [
+          0,
+          7,
+          35
+        ],
+        [
+          0,
+          8,
+          68
+        ],
+        [
+          0,
+          9,
+          33
+        ],
+        [
+          0,
+          10,
+          20
+        ],
+        [
+          0,
+          11,
+          20
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualNonEllipticBoxCarapaceCornerFraction": 0.8556451487622428
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Fish_Boxfish_A_LOD2",
+      "RawSHA256": "045117ea76c4db8dab7f4bbfdd19cd844f4f8d7252bae6c4b8150e35f4ed2d27",
+      "ActualFreshSkinnedMeshCount": 1,
+      "ExactWeldedRawComponents": 8,
+      "ActualFinAtlasComponents": 5,
+      "ActualPhysicallyConnectedToBodyComponentCount": 8,
+      "DisconnectedComponentCount": 0,
+      "ActualTriangleOverlapTree": [
+        [
+          0,
+          1,
+          55
+        ],
+        [
+          0,
+          2,
+          40
+        ],
+        [
+          0,
+          3,
+          38
+        ],
+        [
+          0,
+          4,
+          43
+        ],
+        [
+          0,
+          5,
+          43
+        ],
+        [
+          0,
+          6,
+          39
+        ],
+        [
+          0,
+          7,
+          33
+        ]
+      ],
+      "ActualOpenOrNonmanifoldPositionEdgeCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MorphologyWitness": {
+        "ActualNonEllipticBoxCarapaceCornerFraction": 0.8918625934031672
+      },
+      "SourceOnly": true,
+      "NativeVerified": false
+    }
+  ]
+}

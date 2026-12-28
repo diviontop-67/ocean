@@ -1,0 +1,153 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoCanonicalOrGameplayMutation": true,
+  "OriginalRaw39AllUnchanged": true,
+  "SevenOriginalEditableMastersFrozen": true,
+  "ActualOriginalAndDerivativeFilesReopened": 14,
+  "ActualIdenticalClipPosePairs": 637,
+  "ActualIdenticalEvaluatedVertexPairs": 1127126,
+  "ExactOriginalMapSHA256": "c0331379059b80fbbc5f2b968a42c5a3fc6f548d434b14a2102daee399982cc3",
+  "ExactSemanticReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62",
+  "ExactPortableHelperProofSHA256": "186af4651ff6185485d68968cdcc896997fbfef11e5c195c8cf7d38602f1a913",
+  "Exact7EditableMasterMetadataOnlyRows": [
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_Swordfish_A/Fish_Swordfish_A.blend",
+      "ModelKey": "Fish_Swordfish_A",
+      "OriginalSHA256": "a85ad79695cdebb4eb1c980d28d8df8ed7c80d96e7c70851df0f0651ef45f901",
+      "OriginalBytes": 1356949,
+      "DerivativeSHA256": "567968ca06fe2b0513b808c9d2a90253e65608c0b3145e82fd8a37eb112787fd",
+      "DerivativeBytes": 1356949,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 251,
+      "IndependentMaskedFullDataSHA256": "fff5f34f9ce661fd6d1bc99f36936a310ef84f9142f3f9988d6980bcb36d2388",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_MahiMahi_A/Fish_MahiMahi_A.blend",
+      "ModelKey": "Fish_MahiMahi_A",
+      "OriginalSHA256": "4c1d21d7d0cf0e6ba12b8da71b090ef8e6dc6d5e240288c15f26ee782df90597",
+      "OriginalBytes": 1301989,
+      "DerivativeSHA256": "f2a198928a7487f1230a5772b4fda42b16c00a4e4e9714eda85b08dce08a516e",
+      "DerivativeBytes": 1301989,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 247,
+      "IndependentMaskedFullDataSHA256": "df48a474ae69a777fd537b865da1a778db4daf16fef15210403c110166606e80",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_AtlanticCod_A/Fish_AtlanticCod_A.blend",
+      "ModelKey": "Fish_AtlanticCod_A",
+      "OriginalSHA256": "233a39b308be1ac201ec1e9061da1542da9494c2d8499c6e5bc22b2c0670468c",
+      "OriginalBytes": 1448189,
+      "DerivativeSHA256": "0bb9c918ec288b0da170489f6232973f4b043a66a130fc132cb36ec14a56c615",
+      "DerivativeBytes": 1448189,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 258,
+      "IndependentMaskedFullDataSHA256": "1d2da23f12a1ed6c1909802d056fb1e2f11d156781d59ef5f7a91cad7d8da1ad",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_Halibut_A/Fish_Halibut_A.blend",
+      "ModelKey": "Fish_Halibut_A",
+      "OriginalSHA256": "fdd47b0d3bc14faef2fd55a6bef1faef7f2ff17007ae1d27ca70b5ad6c052a31",
+      "OriginalBytes": 1603293,
+      "DerivativeSHA256": "eb455cc6e4e54039339e267cb263c8afbf9c7c7972f7c7a412595771792243af",
+      "DerivativeBytes": 1603293,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 244,
+      "IndependentMaskedFullDataSHA256": "2790911f80b1f754b6639281a50c2625de0c68c39ee9bdc87255cfe75c4353f0",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_Monkfish_A/Fish_Monkfish_A.blend",
+      "ModelKey": "Fish_Monkfish_A",
+      "OriginalSHA256": "9fda5519683282cd09ab7d2f126bfefb014614ac4b314d34d88406c3dcdfe474",
+      "OriginalBytes": 1549381,
+      "DerivativeSHA256": "1a348bb823a2971f0a292f30fd355988572e6903d44086cf026e985af3794cd1",
+      "DerivativeBytes": 1549381,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 247,
+      "IndependentMaskedFullDataSHA256": "49b4658410d62591f8208ec944935dfd279695cc5a11de39045d3b96a0b2ef53",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_Porcupinefish_A/Fish_Porcupinefish_A.blend",
+      "ModelKey": "Fish_Porcupinefish_A",
+      "OriginalSHA256": "4d87705a90d08b9c0b1ab1183f502752636866639ff24417b1dc8a6b2961d26e",
+      "OriginalBytes": 1415457,
+      "DerivativeSHA256": "a0b19e5fbf8be8738ca98f2f011adc5bc788087539903aa9658df34a476d52b5",
+      "DerivativeBytes": 1415457,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 268,
+      "IndependentMaskedFullDataSHA256": "bc615fc0396467fdcd1d5d3639dba71b31def02a61e1753695d6d026a1019d56",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/models/Fish_Boxfish_A/Fish_Boxfish_A.blend",
+      "ModelKey": "Fish_Boxfish_A",
+      "OriginalSHA256": "2fd937da2ef6f9036c95c1f107ee7a351baecf03a0f5fcf4cd2391c93a0252b4",
+      "OriginalBytes": 1367937,
+      "DerivativeSHA256": "bd0b40f331296502a39058f7ce6be50895d4662c6fcc22d69546222ebb0931be",
+      "DerivativeBytes": 1367937,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 244,
+      "IndependentMaskedFullDataSHA256": "bd2ff0f52f00fcdbddb01d4882e3f49eebee8785b4c532c148da880046cdae17",
+      "ActualReopenProofSHA256": "f3b5d1b41b1cd3c689afd1a47da0204b5acec7c76fdee90bca45f4ae6973dd62"
+    }
+  ],
+  "ExactPortableHelperOnlyLookupChanged": {
+    "IntendedDestination": "art/ocean_checkpoint_13/open_ocean_fish_helm/source/verify_native_motion.py",
+    "OriginalSHA256": "f59d3b1461bf2956f2166beee24d21b8679060df383a1d521e7da71749dc27cf",
+    "OriginalBytes": 5257,
+    "DerivativeSHA256": "56b0281f468f0de8b44bbcdf82e5d0d9738e336f887996e22417abc056327b57",
+    "DerivativeBytes": 6069,
+    "OnlyLocalSourceLookupChanged": true,
+    "AllMotionAndValidationASTExactlyIdentical": true,
+    "ExactNumericRotationChecks": 11200,
+    "WrongOrMissingSourceFailsClosed": true,
+    "PinnedRuntimeSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+    "ExactIndependentPortableHelperProofSHA256": "186af4651ff6185485d68968cdcc896997fbfef11e5c195c8cf7d38602f1a913"
+  },
+  "Exact2ApprovedWhitespaceOnlyRows": [
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/deep_sea_specialty/source/raw_gate.py",
+      "OriginalSHA256": "e2741bb6f5187d98fc779d6c83cead07901033e504ede732017c8616c432546b",
+      "OriginalBytes": 5443,
+      "DerivativeSHA256": "b78624956a4b49d0c44d6ad78b89f69a6fce53cda6ed61024f905244beb74dad",
+      "DerivativeBytes": 5442,
+      "WhitespaceOnlyChangedLines": [
+        {
+          "Line": 50,
+          "RemovedTrailingCharacters": 1
+        }
+      ],
+      "IdenticalASTAndCompiledSemantics": true,
+      "OriginalFrozenUnchanged": true
+    },
+    {
+      "IntendedDestination": "art/ocean_checkpoint_13/deep_sea_specialty/source/verify_eye_topology.py",
+      "OriginalSHA256": "4969db2790a4452d17210eeda5f4ccb1e3de06c8f35650016f9f0c5543908c0b",
+      "OriginalBytes": 4287,
+      "DerivativeSHA256": "e16bf1fe975f999f4e75ebbfb74f4ae4db6a96dba1e5c17279f0aa734c9d2310",
+      "DerivativeBytes": 4285,
+      "WhitespaceOnlyChangedLines": [
+        {
+          "Line": 40,
+          "RemovedTrailingCharacters": 2
+        }
+      ],
+      "IdenticalASTAndCompiledSemantics": true,
+      "OriginalFrozenUnchanged": true
+    }
+  ],
+  "OriginalAllFrozenScriptsUnchanged": true,
+  "AllSourceLookupsRemainInactiveArtProofOnly": true
+}

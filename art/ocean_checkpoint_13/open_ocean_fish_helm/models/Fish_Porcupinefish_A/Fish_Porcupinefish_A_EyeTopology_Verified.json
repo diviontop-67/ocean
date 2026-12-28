@@ -1,0 +1,75 @@
+{
+  "file": "Fish_Porcupinefish_A.glb",
+  "sha256": "5951472c5aec52ab3dcbe28c056fc0523a1e8652178376f9b51e5df2d99533bf",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 392,
+  "sharedSkullEyePositions": 56,
+  "nativeStudioVerified": false,
+  "ActualRightEyedUpperSideFlatfish": false,
+  "eyes": [
+    {
+      "ActualEyeIndex": 0,
+      "ActualSurfacePoint": [
+        1.1665008068084717,
+        0.5238288640975952,
+        0.24431198835372925
+      ],
+      "actualPhysicalSharedSkullVertices": 28,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 195,
+          "sampled": 196,
+          "fraction": 0.9948979591836735
+        }
+      }
+    },
+    {
+      "ActualEyeIndex": 1,
+      "ActualSurfacePoint": [
+        1.1665008068084717,
+        -0.5238288640975952,
+        0.24431198835372925
+      ],
+      "actualPhysicalSharedSkullVertices": 28,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "sideOrEyedTop": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 195,
+          "sampled": 196,
+          "fraction": 0.9948979591836735
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Family": "MAHI_MAHI",
+  "ActualNearGLB": "models/Fish_MahiMahi_A/Fish_MahiMahi_A.glb",
+  "ExactNearGLBSHA256": "913bb67bbb63f58af31a21d24432e6f2b41210341624ada8483e29f5287802c0",
+  "ImagePath": "models/Fish_MahiMahi_A/Fish_MahiMahi_A_Beauty.png",
+  "ImageSHA256": "aa58c418defc4b19bb257fc045c250966f9a0cec17e0cfd63d5f55a6c71576ca",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

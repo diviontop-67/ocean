@@ -1,0 +1,298 @@
+{
+  "ContinuousQuaternionChannelGeometryCertificate": true,
+  "MaximumCertifiedContinuousRadiusUpper": 1.6726423085662507,
+  "file": "Fish_Porcupinefish_A_LOD2.glb",
+  "sha256": "1ac9db940f48a0b1894f2111364c6fbe733d824ab9fb82567ef1ad5eafc8759e",
+  "triangles": 1716,
+  "largest_mesh": 1716,
+  "mesh_count": 1,
+  "bone_count": 12,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 10,
+  "weights_vertices": 3886,
+  "max_influences": 3,
+  "max_weight_error": 4.0978193283081055e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 5148,
+  "rest_dims_Blender_X_Y_Z": [
+    3.2000001668930054,
+    1.6442416906356812,
+    1.333841323852539
+  ],
+  "rest_min": [
+    -1.6000001430511475,
+    -0.8221209645271301,
+    -0.6201097965240479
+  ],
+  "rest_max": [
+    1.600000023841858,
+    0.822120726108551,
+    0.7137315273284912
+  ],
+  "actual_runtime_normalize": 0.9999999478459386,
+  "max_animated_radius": 1.6147780755151195,
+  "canonical_radius_limit": 2.0,
+  "max_animated_vertical_half": 0.7137314901044933,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_Porcupinefish_A_Active_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        13.600000381469727
+      ],
+      "samples": 34,
+      "actual_sampling_hz": 61.874998501734844,
+      "max_vertex_motion_studs": 0.3420273860735173,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.60865761302455,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.46090254330706937,
+          "Spine_03": 0.7005784786044429,
+          "Spine_04": 1.1275034231947993,
+          "Tail_01": 1.7567196321674963,
+          "Tail_02": 3.053379605841491,
+          "Tail_03": 3.0550528814158806,
+          "Anal": 5.665439317062854,
+          "Dorsal": 5.665443378653914,
+          "Pectoral_L": 5.66544124295445,
+          "Pectoral_R": 5.665445788284169
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 6.3780569272761705,
+      "HalfSampleMovementUpperStuds": 0.0573398552057932,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.6659974682303431
+    },
+    {
+      "clip": "Fish_Porcupinefish_A_Cruise_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.0
+      ],
+      "samples": 39,
+      "actual_sampling_hz": 60.000000282337794,
+      "max_vertex_motion_studs": 0.22659847438650116,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6122204057921234,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.25857691988177695,
+          "Spine_03": 0.3875729304989732,
+          "Spine_04": 0.6187210491105433,
+          "Tail_01": 0.9669425415279866,
+          "Tail_02": 1.680798693499122,
+          "Tail_03": 1.6751187439864215,
+          "Anal": 3.1376207605642565,
+          "Dorsal": 3.137610460715459,
+          "Pectoral_L": 3.137617784982057,
+          "Pectoral_R": 3.137615576464123
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 3.515322749032307,
+      "HalfSampleMovementUpperStuds": 0.0350943561040875,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.6473147618565323
+    },
+    {
+      "clip": "Fish_Porcupinefish_A_Escape_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 32,
+      "actual_sampling_hz": 61.99999445676853,
+      "max_vertex_motion_studs": 0.3673846036526081,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6076228820536813,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.5400185171710018,
+          "Spine_03": 0.8079531570526444,
+          "Spine_04": 1.2932475190219006,
+          "Tail_01": 2.0211053604850044,
+          "Tail_02": 3.507043541557842,
+          "Tail_03": 3.506702505871809,
+          "Anal": 6.4830795408656465,
+          "Dorsal": 6.483072645764175,
+          "Pectoral_L": 6.483083885482338,
+          "Pectoral_R": 6.483080189756111
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 7.34320823102464,
+      "HalfSampleMovementUpperStuds": 0.06501942651256949,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.6726423085662507
+    },
+    {
+      "clip": "Fish_Porcupinefish_A_Recovery_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        21.599998474121094
+      ],
+      "samples": 53,
+      "actual_sampling_hz": 60.00000460789789,
+      "max_vertex_motion_studs": 0.12082806423756516,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6141294920739475,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.10025318236363547,
+          "Spine_03": 0.1503369162961759,
+          "Spine_04": 0.2403112685770023,
+          "Tail_01": 0.3751621585468226,
+          "Tail_02": 0.6495745182288357,
+          "Tail_03": 0.6487169440565059,
+          "Anal": 1.191550031006651,
+          "Dorsal": 1.1915512171139289,
+          "Pectoral_L": 1.1915494793928838,
+          "Pectoral_R": 1.19155398195614
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 1.362118867117413,
+      "HalfSampleMovementUpperStuds": 0.017150989687575086,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.6312804817615225
+    },
+    {
+      "clip": "Fish_Porcupinefish_A_Restraint_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 48,
+      "actual_sampling_hz": 61.304345522463294,
+      "max_vertex_motion_studs": 0.28338584549153545,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6107570593783007,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.2684339355418534,
+          "Spine_03": 0.3997764765107674,
+          "Spine_04": 0.6438691206997368,
+          "Tail_01": 0.988308358653779,
+          "Tail_02": 1.7607819786250978,
+          "Tail_03": 1.7201688054080064,
+          "Anal": 3.112502818331181,
+          "Dorsal": 3.2951589802709402,
+          "Pectoral_L": 3.112505602113467,
+          "Pectoral_R": 3.2951568502273405
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 3.639239492317769,
+      "HalfSampleMovementUpperStuds": 0.035481741655526436,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.646238800993647
+    },
+    {
+      "clip": "Fish_Porcupinefish_A_Stunned_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        25.60000228881836
+      ],
+      "samples": 64,
+      "actual_sampling_hz": 60.96773648454346,
+      "max_vertex_motion_studs": 0.030313209479110436,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6147780755151195,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.021080639760517644,
+          "Spine_03": 0.0316246657296833,
+          "Spine_04": 0.050587974970606034,
+          "Tail_01": 0.07905442776636018,
+          "Tail_02": 0.137485641014888,
+          "Tail_03": 0.13697097802473748,
+          "Anal": 0.2534588050659218,
+          "Dorsal": 0.25686727677061655,
+          "Pectoral_L": 0.25345894756983134,
+          "Pectoral_R": 0.25686655503682815
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 0.2873068977273704,
+      "HalfSampleMovementUpperStuds": 0.008156220800490178,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.6229342963156097
+    },
+    {
+      "clip": "Fish_Porcupinefish_A_Tell_Fish_Porcupinefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        25.60000228881836
+      ],
+      "samples": 64,
+      "actual_sampling_hz": 60.96773648454346,
+      "max_vertex_motion_studs": 0.18118710024253376,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.613205997156441,
+      "pose_vertical_half_studs": 0.7137314901044933,
+      "ActualRawRotationRates": {
+        "BoneRadiansPerSecondUpper": {
+          "Head": 0.0,
+          "Spine_01": 0.0,
+          "Spine_02": 0.1264910567429887,
+          "Spine_03": 0.18973027738524356,
+          "Spine_04": 0.30352870885023076,
+          "Tail_01": 0.47432541755119784,
+          "Tail_02": 0.8249479255051196,
+          "Tail_03": 0.8218526601423178,
+          "Anal": 1.520835349472491,
+          "Dorsal": 1.5412829620931736,
+          "Pectoral_L": 1.5208352462774128,
+          "Pectoral_R": 1.541289690207507
+        },
+        "MaximumStaticChannelDelta": 0.0
+      },
+      "ActualRestWeightedSpeedUpperStudsPerSecond": 1.7238607344055379,
+      "HalfSampleMovementUpperStuds": 0.019937483477368158,
+      "ActualPointwiseSpeedBoundInsteadOfMismatchedVertexExtrema": true,
+      "ConservativeFloatAndStaticChannelSafetyReserve": 0.0058000000000000005,
+      "CertifiedContinuousFullBodyRadiusUpperStuds": 1.6331434806338092
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

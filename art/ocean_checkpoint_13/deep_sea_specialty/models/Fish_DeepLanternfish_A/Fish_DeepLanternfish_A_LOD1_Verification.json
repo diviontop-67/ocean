@@ -1,0 +1,137 @@
+{
+  "file": "Fish_DeepLanternfish_A_LOD1.glb",
+  "sha256": "eb80c4a880a52c40b605a77de6293e1a64e7910aaec05ba687e86328d5929a43",
+  "triangles": 3976,
+  "largest_mesh": 3976,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 6846,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 11928,
+  "rest_dims_Blender_X_Y_Z": [
+    3.4500006437301636,
+    1.5318002700805664,
+    1.5524999499320984
+  ],
+  "rest_min": [
+    -1.7250005006790161,
+    -0.7659001350402832,
+    -0.6554999947547913
+  ],
+  "rest_max": [
+    1.7250001430511475,
+    0.7659001350402832,
+    0.8969999551773071
+  ],
+  "actual_runtime_normalize": 0.9999998134115816,
+  "max_animated_radius": 1.7686334082810016,
+  "candidate_art_radius_limit": 2.3527908959361437,
+  "max_animated_vertical_half": 0.8970440740503091,
+  "embedded_images": 3,
+  "animations": [
+    {
+      "clip": "Fish_DeepLanternfish_A_Active_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6689586076263293,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.7585183771332353,
+      "pose_vertical_half_studs": 0.8969496007059676
+    },
+    {
+      "clip": "Fish_DeepLanternfish_A_Cruise_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        18.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.438592781858204,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.764609525704986,
+      "pose_vertical_half_studs": 0.8969684357702022
+    },
+    {
+      "clip": "Fish_DeepLanternfish_A_Escape_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7233726301481347,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.7566727628123509,
+      "pose_vertical_half_studs": 0.8968615646620609
+    },
+    {
+      "clip": "Fish_DeepLanternfish_A_Recovery_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        25.60000228881836
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.23977278024304166,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.7675369646816401,
+      "pose_vertical_half_studs": 0.8969714756065186
+    },
+    {
+      "clip": "Fish_DeepLanternfish_A_Restraint_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        22.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5605215899586538,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.7618594435803017,
+      "pose_vertical_half_studs": 0.8969345207336532
+    },
+    {
+      "clip": "Fish_DeepLanternfish_A_Stunned_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        31.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.06005222842846946,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.7686334082810016,
+      "pose_vertical_half_studs": 0.8970440740503091
+    },
+    {
+      "clip": "Fish_DeepLanternfish_A_Tell_Fish_DeepLanternfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        31.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.35839017153362623,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.765958582331799,
+      "pose_vertical_half_studs": 0.8969496007059676
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

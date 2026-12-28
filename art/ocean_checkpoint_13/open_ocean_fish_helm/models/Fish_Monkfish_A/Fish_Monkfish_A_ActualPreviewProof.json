@@ -1,0 +1,10 @@
+{
+  "Family": "MONKFISH",
+  "ActualNearGLB": "models/Fish_Monkfish_A/Fish_Monkfish_A.glb",
+  "ExactNearGLBSHA256": "ebb15345b54de602235c9813203c8f4689062d0214207a9dc0f3f2991e7274f7",
+  "ImagePath": "models/Fish_Monkfish_A/Fish_Monkfish_A_Beauty.png",
+  "ImageSHA256": "6be680b59516c606557e6fb27e8d85e91f1b9d09f5fed57524ce0529ad8ee2e8",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

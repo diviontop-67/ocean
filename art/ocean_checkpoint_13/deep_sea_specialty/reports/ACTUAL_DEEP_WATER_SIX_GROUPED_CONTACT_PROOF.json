@@ -1,0 +1,15 @@
+{
+  "SourceRawActualRenderSHA256": "11eb40c83cdf734131635cc8c2b53afef485caef9cca7a1d0b424788c8b651e7",
+  "ActualSourceContactProofSHA256": "d0c6d68946d1ff25e693ce459e9d6c4a3b5848c93db6ea1f9093f85a79f1a5e1",
+  "GroupedContactSHA256": "d3f0895991065116a3e78744cb62540a3c7720e4de55ea8c8865a9d14d79bd97",
+  "OriginalSixActualSpecies": [
+    "Lanternfish",
+    "Deep Hatchetfish",
+    "Viperfish",
+    "Barreleye",
+    "Ribbonfish",
+    "Ocean Sunfish"
+  ],
+  "NonGenerativeNoiseFilter": "format=gbrp,nlmeans=s=4:p=5:r=11,format=rgb24",
+  "NoNativeScreenshotOrSizeOrSpawnClaim": true
+}

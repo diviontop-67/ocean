@@ -1,0 +1,237 @@
+{
+  "species": "HALIBUT",
+  "axis": "Blender +X nose,+Z up; GLB +X nose,+Y up",
+  "canonicalLength": 5.3,
+  "canonicalRadius": 1.65,
+  "ProposedVisualOnlyEnvelopeNotCatalogStats": true,
+  "NativeGlassAlphaParityPending": false,
+  "originalReference": "Hippoglossus hippoglossus; NOAA Atlantic halibut right-eyed adult flatfish, large mouth, concave caudal, pale underside and olive-brown eyed side. Genuine horizontal asymmetric eye geometry and long lateral membrane fins. Cold bottom. Original source.",
+  "variants": [
+    {
+      "triangles": 4394,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_Halibut_A_Active",
+        "Fish_Halibut_A_Cruise",
+        "Fish_Halibut_A_Escape",
+        "Fish_Halibut_A_Recovery",
+        "Fish_Halibut_A_Restraint",
+        "Fish_Halibut_A_Stunned",
+        "Fish_Halibut_A_Tell"
+      ],
+      "bytes": 837448,
+      "sha256": "478835f7673a4d4a44716c474f9b76965398ba9be433394738ad4c0f006334ba",
+      "variant": "Fish_Halibut_A",
+      "restBounds": {
+        "min": [
+          -2.6500000953674316,
+          -1.3567999601364136,
+          -0.3707546889781952
+        ],
+        "max": [
+          2.6500000953674316,
+          1.2920536994934082,
+          0.3707546889781952
+        ],
+        "dimensions": [
+          5.300000190734863,
+          2.6488536596298218,
+          0.7415093779563904
+        ]
+      },
+      "periods": {
+        "Fish_Halibut_A_Cruise": 0.7666666666666667,
+        "Fish_Halibut_A_Tell": 1.2666666666666666,
+        "Fish_Halibut_A_Active": 0.6666666666666666,
+        "Fish_Halibut_A_Escape": 0.6,
+        "Fish_Halibut_A_Recovery": 1.0666666666666667,
+        "Fish_Halibut_A_Stunned": 1.2666666666666666,
+        "Fish_Halibut_A_Restraint": 0.9333333333333333
+      },
+      "sourceMethod": "Hippoglossus hippoglossus; NOAA Atlantic halibut right-eyed adult flatfish, large mouth, concave caudal, pale underside and olive-brown eyed side. Genuine horizontal asymmetric eye geometry and long lateral membrane fins. Cold bottom. Original source.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.050534248352051,
+            -0.3385370671749115,
+            0.25276923179626465
+          ],
+          "outwardNormal": [
+            0.28623533248901367,
+            -0.25391915440559387,
+            0.9239017367362976
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.4578328132629395,
+            -0.28645646572113037,
+            0.3256063759326935
+          ],
+          "outwardNormal": [
+            0.010075154714286327,
+            -0.12035428732633591,
+            0.9926798939704895
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 2894,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_Halibut_A_Active",
+        "Fish_Halibut_A_Cruise",
+        "Fish_Halibut_A_Escape",
+        "Fish_Halibut_A_Recovery",
+        "Fish_Halibut_A_Restraint",
+        "Fish_Halibut_A_Stunned",
+        "Fish_Halibut_A_Tell"
+      ],
+      "bytes": 599492,
+      "sha256": "5cc39f3aa60f2c07bce7ebcbd96d9d81eed742d7a633c0e7c052a1f41d1ec057",
+      "variant": "Fish_Halibut_A_LOD1",
+      "restBounds": {
+        "min": [
+          -2.6474368572235107,
+          -1.3567999601364136,
+          -0.3707546889781952
+        ],
+        "max": [
+          2.6500000953674316,
+          1.2920536994934082,
+          0.3707546889781952
+        ],
+        "dimensions": [
+          5.297436952590942,
+          2.6488536596298218,
+          0.7415093779563904
+        ]
+      },
+      "periods": {
+        "Fish_Halibut_A_Cruise": 0.7666666666666667,
+        "Fish_Halibut_A_Tell": 1.2666666666666666,
+        "Fish_Halibut_A_Active": 0.6666666666666666,
+        "Fish_Halibut_A_Escape": 0.6,
+        "Fish_Halibut_A_Recovery": 1.0666666666666667,
+        "Fish_Halibut_A_Stunned": 1.2666666666666666,
+        "Fish_Halibut_A_Restraint": 0.9333333333333333
+      },
+      "sourceMethod": "Hippoglossus hippoglossus; NOAA Atlantic halibut right-eyed adult flatfish, large mouth, concave caudal, pale underside and olive-brown eyed side. Genuine horizontal asymmetric eye geometry and long lateral membrane fins. Cold bottom. Original source.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.050534248352051,
+            -0.3385370671749115,
+            0.25276923179626465
+          ],
+          "outwardNormal": [
+            0.28623533248901367,
+            -0.25391915440559387,
+            0.9239017367362976
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.4578328132629395,
+            -0.28645646572113037,
+            0.3256063759326935
+          ],
+          "outwardNormal": [
+            0.010075154714286327,
+            -0.12035428732633591,
+            0.9926798939704895
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 2026,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_Halibut_A_Active",
+        "Fish_Halibut_A_Cruise",
+        "Fish_Halibut_A_Escape",
+        "Fish_Halibut_A_Recovery",
+        "Fish_Halibut_A_Restraint",
+        "Fish_Halibut_A_Stunned",
+        "Fish_Halibut_A_Tell"
+      ],
+      "bytes": 474476,
+      "sha256": "464ae9c74ed0c8a6135e2964438fdf51925ff953266f9c3204668d4b2bebf033",
+      "variant": "Fish_Halibut_A_LOD2",
+      "restBounds": {
+        "min": [
+          -2.644962787628174,
+          -1.3356000185012817,
+          -0.3707546889781952
+        ],
+        "max": [
+          2.6500000953674316,
+          1.2920536994934082,
+          0.3707546889781952
+        ],
+        "dimensions": [
+          5.2949628829956055,
+          2.62765371799469,
+          0.7415093779563904
+        ]
+      },
+      "periods": {
+        "Fish_Halibut_A_Cruise": 0.7666666666666667,
+        "Fish_Halibut_A_Tell": 1.2666666666666666,
+        "Fish_Halibut_A_Active": 0.6666666666666666,
+        "Fish_Halibut_A_Escape": 0.6,
+        "Fish_Halibut_A_Recovery": 1.0666666666666667,
+        "Fish_Halibut_A_Stunned": 1.2666666666666666,
+        "Fish_Halibut_A_Restraint": 0.9333333333333333
+      },
+      "sourceMethod": "Hippoglossus hippoglossus; NOAA Atlantic halibut right-eyed adult flatfish, large mouth, concave caudal, pale underside and olive-brown eyed side. Genuine horizontal asymmetric eye geometry and long lateral membrane fins. Cold bottom. Original source.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.050534248352051,
+            -0.3385370671749115,
+            0.25276923179626465
+          ],
+          "outwardNormal": [
+            0.28623533248901367,
+            -0.25391915440559387,
+            0.9239017367362976
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.4578328132629395,
+            -0.28645646572113037,
+            0.3256063759326935
+          ],
+          "outwardNormal": [
+            0.010075154714286327,
+            -0.12035428732633591,
+            0.9926798939704895
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ]
+    }
+  ],
+  "note": "Local source only; actual Blender reimport/skin/animation test and Studio validation pending."
+}

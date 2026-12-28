@@ -1,0 +1,10 @@
+{
+  "Family": "HALIBUT",
+  "ActualNearGLB": "models/Fish_Halibut_A/Fish_Halibut_A.glb",
+  "ExactNearGLBSHA256": "478835f7673a4d4a44716c474f9b76965398ba9be433394738ad4c0f006334ba",
+  "ImagePath": "models/Fish_Halibut_A/Fish_Halibut_A_Beauty.png",
+  "ImageSHA256": "e3c9ca6db262d3b3c0f5746d83dc4df27c4ba957cac019013be7e96b489a6a81",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}
