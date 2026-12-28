@@ -1,0 +1,53 @@
+{
+  "Key": "AquariumLocked_ReefWing",
+  "AuthorOriginBlender": [
+    0,
+    0,
+    0
+  ],
+  "CoordinateBasis": "Blender X,-Roblox Z,Roblox Y",
+  "BoundsBlender": [
+    [
+      -8.975000381469727,
+      -13.975000381469727,
+      -0.1599999964237213
+    ],
+    [
+      8.975000381469727,
+      13.975000381469727,
+      0.6334999799728394
+    ]
+  ],
+  "BoundsRobloxYUp": [
+    [
+      -8.975000381469727,
+      -0.1599999964237213,
+      -13.975000381469727
+    ],
+    [
+      8.975000381469727,
+      0.6334999799728394,
+      13.975000381469727
+    ]
+  ],
+  "Triangles": 860,
+  "MeshTriangles": {
+    "Foundation": 100,
+    "FoundationTrim": 760
+  },
+  "MaxIndividualMeshTriangles": 760,
+  "SHA256": "1388d22f7377970a022177058afebefda07df67b70d8147bd2f8a22c2e7609aa",
+  "Bytes": 63968,
+  "Materials": [
+    "FloorBorder",
+    "FloorPale",
+    "FloorSand",
+    "LockStone",
+    "ReefAccent",
+    "ReefAccentDark",
+    "StoneShade",
+    "TimberHoney",
+    "TimberLight"
+  ],
+  "Intent": "Visual-only true modular room shell or locked foundation; native floor/door/tank/path/owner/price authority unchanged."
+}

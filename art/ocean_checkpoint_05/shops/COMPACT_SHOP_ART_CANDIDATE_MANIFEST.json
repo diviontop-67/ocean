@@ -1,0 +1,147 @@
+{
+  "Schema": "TempestTideCompactShopsArtCandidateV1",
+  "Assets": [
+    {
+      "CanonicalKey": "IslandResearchKiosk",
+      "Variant": "Near",
+      "GLB": "assets/IslandResearchKiosk.glb",
+      "GLBSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "BlendSHA256": "4ac464d8e2d32c077dc2e15d18722ad42ebf6c01ec2a1e4ef69b45fc74b26063",
+      "ApprovedPreviousGLBSHA256": "7ad02564bcbe41316e956847c6ae4551f48bf2f85cc4bc4aa046ca8ad998bf35",
+      "FootprintReductionPercent": 49.59999893677119,
+      "Triangles": 20826,
+      "MaxMeshTriangles": 2448,
+      "AddedIdentityTriangles": 772,
+      "BoundsBlender": [
+        [
+          -6.199199676513672,
+          -3.8470001220703125,
+          -0.2800000011920929
+        ],
+        [
+          6.199199676513672,
+          4.718200206756592,
+          7.7708001136779785
+        ]
+      ],
+      "PoseUnchanged": true
+    },
+    {
+      "CanonicalKey": "IslandResearchKiosk",
+      "Variant": "LOD1",
+      "GLB": "assets/IslandResearchKiosk_LOD1.glb",
+      "GLBSHA256": "9aed29626b128867a8babb949ea7f88e75c753a131fa2c3cc9b8395722a04a72",
+      "BlendSHA256": "9063b6572a4fe5fd0ba690b495aa271c9ecf6b9342e03f970411fa4a695c4fac",
+      "ApprovedPreviousGLBSHA256": "3c14fc39a2df0be08f244229e4bd67d148283685fcee094763fbba31292bdd78",
+      "FootprintReductionPercent": 49.59999893677119,
+      "Triangles": 10826,
+      "MaxMeshTriangles": 1800,
+      "AddedIdentityTriangles": 644,
+      "BoundsBlender": [
+        [
+          -6.199199676513672,
+          -3.8470001220703125,
+          -0.2800000011920929
+        ],
+        [
+          6.199199676513672,
+          4.718200206756592,
+          7.7708001136779785
+        ]
+      ],
+      "PoseUnchanged": true
+    },
+    {
+      "CanonicalKey": "IslandServiceKiosk",
+      "Variant": "Near",
+      "GLB": "assets/IslandServiceKiosk.glb",
+      "GLBSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "BlendSHA256": "f15a7c48b73737b447d1fea9e9e3d1fd7e01a31ae663717b43cafd2b63d8fc98",
+      "ApprovedPreviousGLBSHA256": "3a7807413cb1fd58be5abc34ddb9728d6d88901233b030647e887dc152e407f4",
+      "FootprintReductionPercent": 49.60000211524819,
+      "Triangles": 19504,
+      "MaxMeshTriangles": 3152,
+      "AddedIdentityTriangles": 440,
+      "BoundsBlender": [
+        [
+          -6.137999534606934,
+          -3.8575000762939453,
+          -0.2800000011920929
+        ],
+        [
+          6.137999534606934,
+          4.895999908447266,
+          7.162200450897217
+        ]
+      ],
+      "PoseUnchanged": true
+    },
+    {
+      "CanonicalKey": "IslandServiceKiosk",
+      "Variant": "LOD1",
+      "GLB": "assets/IslandServiceKiosk_LOD1.glb",
+      "GLBSHA256": "0cfed7415efc4790d7b9464232af3b0e9843a3770262cb39bc429e26c58fffef",
+      "BlendSHA256": "4dfe6d5d1121ccaeb34d95f21ded75c401d18ebc5643e02b8a2f1f1ffd63ca4c",
+      "ApprovedPreviousGLBSHA256": "1b95b5c85abe094a8cf7afb57cc0094d24d9ca455f7f7e4ca9576e3c9d40ba0e",
+      "FootprintReductionPercent": 49.60000211524819,
+      "Triangles": 10464,
+      "MaxMeshTriangles": 1856,
+      "AddedIdentityTriangles": 440,
+      "BoundsBlender": [
+        [
+          -6.137999534606934,
+          -3.8575000762939453,
+          -0.2800000011920929
+        ],
+        [
+          6.137999534606934,
+          4.895999908447266,
+          7.162200450897217
+        ]
+      ],
+      "PoseUnchanged": true
+    }
+  ],
+  "NoActualNativeIDs": true,
+  "NotSelectedOrPublished": true,
+  "ArtOnly": true,
+  "NativeSourceChangeRequiredBeforeSelection": true,
+  "RequiredReview": "Match counter collider to verified true new art geometry, keep original fallback on historical native revision. Root owns authentic NPC and UI integration.",
+  "ProposedVerifiedEditionOnlyCounterLocalCenter": [
+    0,
+    1.1,
+    -2.726
+  ],
+  "ProposedVerifiedEditionOnlyCounterSize": [
+    9.72,
+    2.2,
+    1.19
+  ],
+  "CanonicalWorldCenters": [
+    [
+      -120,
+      3,
+      -9
+    ],
+    [
+      -120,
+      3,
+      9
+    ]
+  ],
+  "CurrentWorldInteractPoints": [
+    [
+      -119,
+      6.5,
+      -9
+    ],
+    [
+      -119,
+      6.5,
+      9
+    ]
+  ],
+  "NativeYawDegrees": -90,
+  "ActualFreshGeometryProofSHA256": "eee1df70de92ae21be415b0bb9a9832ac1930f7d6f9b5145788727b510b42a8b",
+  "SourceBuildSHA256": "4255a7f06a1968fca77d34a9abf18dd98c9d95eb26251ec1c3135230ecbc9329"
+}

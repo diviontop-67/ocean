@@ -1,0 +1,84 @@
+{
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "Rows": [
+    {
+      "SourceGLB": "AquariumRoom_RiverGallery.glb",
+      "SHA256": "be2904eda2ddbd47136c15e6153341afd5c908c8fc1991cfc6ed092a91d566cc",
+      "ActualSourceTriangles": 7910,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "AquariumRoom_RiverGallery_Exterior_Actual.png",
+      "ImageSHA256": "7f68395c6fd1dccf80ba9c50e3842fab90da1344ec776c74285a675735b19599",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "AquariumRoom_RiverGallery.glb",
+      "SHA256": "be2904eda2ddbd47136c15e6153341afd5c908c8fc1991cfc6ed092a91d566cc",
+      "ActualSourceTriangles": 7910,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Interior",
+      "Image": "AquariumRoom_RiverGallery_Interior_Actual.png",
+      "ImageSHA256": "b0633a4a870307bb097b9123e9bd8014eeff949eb0641193011de517cd4cf3ec",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "AquariumRoom_DeepDome.glb",
+      "SHA256": "124d9a6946a4f2860e75a178246e272819e8422d17ba1cb8857c9b0c84cad384",
+      "ActualSourceTriangles": 10248,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "AquariumRoom_DeepDome_Exterior_Actual.png",
+      "ImageSHA256": "bc8dfbffa5e6284c97491fc2ec63aecdd6d1b0a79e696e3ee31b8d8e6f441188",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "AquariumRoom_DeepDome.glb",
+      "SHA256": "124d9a6946a4f2860e75a178246e272819e8422d17ba1cb8857c9b0c84cad384",
+      "ActualSourceTriangles": 10248,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Interior",
+      "Image": "AquariumRoom_DeepDome_Interior_Actual.png",
+      "ImageSHA256": "32b0db8c98df5628135e69e402fa4b0d45a6f11a5af114f664c70acb985ead6f",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "AquariumLocked_RiverGallery.glb",
+      "SHA256": "87d57e564bf1d3e491b9401d5b5d56b2e3fb1b437d974a5682ba36434148f016",
+      "ActualSourceTriangles": 1752,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "AquariumLocked_RiverGallery_Exterior_Actual.png",
+      "ImageSHA256": "fe886f41acd39703c15bec3fe44354a91aff981c39d3ab0aab5cec5fd063e92f",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "AquariumLocked_DeepDome.glb",
+      "SHA256": "a1dd9b2f17878b4bfe2b3480c101d20aba763ca36c23a95f44e47559e1138da7",
+      "ActualSourceTriangles": 1664,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "AquariumLocked_DeepDome_Exterior_Actual.png",
+      "ImageSHA256": "6ca5f4c0e0629a81de9aaf7c2157b5d6e75bf98faef99483b8617ca07fb352c9",
+      "Resolution": [
+        1100,
+        760
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "Key": "AquariumRoom_BrineGallery",
+  "AuthorOriginBlender": [
+    0,
+    0,
+    0
+  ],
+  "CoordinateBasis": "Blender X,-Roblox Z,Roblox Y",
+  "BoundsBlender": [
+    [
+      -8.975000381469727,
+      -13.975000381469727,
+      -0.18000000715255737
+    ],
+    [
+      9.904999732971191,
+      15.095000267028809,
+      11.835000038146973
+    ]
+  ],
+  "BoundsRobloxYUp": [
+    [
+      -8.975000381469727,
+      -0.18000000715255737,
+      -15.095000267028809
+    ],
+    [
+      9.904999732971191,
+      11.835000038146973,
+      13.975000381469727
+    ]
+  ],
+  "Triangles": 8494,
+  "MeshTriangles": {
+    "Foundation": 100,
+    "Walls": 1236,
+    "TimberFrame": 1124,
+    "FacadeDetails": 1488,
+    "Glazing": 10,
+    "RoofShell": 112,
+    "RoofBoards": 832,
+    "RoofFascia": 800,
+    "InteriorStructure": 532,
+    "RoomIdentifier": 2260
+  },
+  "MaxIndividualMeshTriangles": 2260,
+  "SHA256": "58f492f551a3bf406051b3cad2f1330c1a1ebca4df7cf9cf55b79662740ab561",
+  "Bytes": 526776,
+  "Materials": [
+    "BrineAccent",
+    "BrineAccentDark",
+    "BrineRoofA",
+    "BrineRoofB",
+    "BrineRoofC",
+    "CreamStone",
+    "CreamWall",
+    "FloorBorder",
+    "FloorPale",
+    "FloorSand",
+    "GlassBrine",
+    "GlassFrame",
+    "LightWarm",
+    "OceanNavy",
+    "TimberDark",
+    "TimberGrainA",
+    "TimberGrainB",
+    "TimberHoney",
+    "TimberLight"
+  ],
+  "Intent": "Visual-only true modular room shell or locked foundation; native floor/door/tank/path/owner/price authority unchanged."
+}

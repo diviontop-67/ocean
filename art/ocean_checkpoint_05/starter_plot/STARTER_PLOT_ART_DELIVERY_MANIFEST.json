@@ -1,0 +1,201 @@
+{
+  "Schema": "TempestTideStarterPlotArtDeliveryV1",
+  "Status": "Parent accepted visual model families; native import/activation pending",
+  "NoNativeAssetIDs": true,
+  "NoNativeActivation": true,
+  "CoordinateSystem": "Blender X,-Z,Y / Roblox XYZ local; origin canonical",
+  "Families": 2,
+  "ActualGeometryChecks": 5539,
+  "Models": {
+    "AquariumPlotPad": {
+      "Bytes": 234008,
+      "SHA256": "befa3e0cf558cc1d60d8bcb62766d1bfcaefa79be63eb0c23e7decbece248d1c",
+      "Meshes": 17,
+      "Triangles": 3635,
+      "MaxIndividualMeshTriangles": 484,
+      "GlassAlphaMode": null,
+      "GlassAlpha": null,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -36.0,
+          -0.3100000023841858,
+          -41.0
+        ],
+        [
+          36.0,
+          8.170000076293945,
+          41.0
+        ]
+      ],
+      "FreshReimportTris": 3635,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 1423
+    },
+    "AquariumPlotPad_LOD1": {
+      "Bytes": 101360,
+      "SHA256": "cb96ecde9ade8f2c8075f5f2fda659ea1f86d04bdcc7f6dff098a5c19ad6bbe9",
+      "Meshes": 15,
+      "Triangles": 1471,
+      "MaxIndividualMeshTriangles": 175,
+      "GlassAlphaMode": null,
+      "GlassAlpha": null,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -36.0,
+          -0.3100000023841858,
+          -41.0
+        ],
+        [
+          36.0,
+          8.170000076293945,
+          41.0
+        ]
+      ],
+      "FreshReimportTris": 1471,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 1423
+    },
+    "AquariumRoom_StarterHall": {
+      "Bytes": 964120,
+      "SHA256": "02698977611e869130a41535a07e0f60497f705c2ffc5b056612953d861e0f33",
+      "Meshes": 33,
+      "Triangles": 16939,
+      "MaxIndividualMeshTriangles": 2288,
+      "GlassAlphaMode": "BLEND",
+      "GlassAlpha": 0.23000000417232513,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -14.975000381469727,
+          -0.3400000035762787,
+          -14.955000877380371
+        ],
+        [
+          14.975000381469727,
+          12.36365032196045,
+          13.975000381469727
+        ]
+      ],
+      "FreshReimportTris": 16939,
+      "ExactDoorPrismsClear": 4,
+      "ExactTankProxyVolumesClear": 3,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 777,
+      "RoofClearanceRays": 402,
+      "MinTankRoofUnderside": 8.178500175476074
+    },
+    "AquariumRoom_StarterHall_LOD1": {
+      "Bytes": 367600,
+      "SHA256": "6f497f7341bfe291086d8b7a9522d278ec42ca6fa9bae51783b34a6f3a3b587c",
+      "Meshes": 32,
+      "Triangles": 6415,
+      "MaxIndividualMeshTriangles": 768,
+      "GlassAlphaMode": "BLEND",
+      "GlassAlpha": 0.23000000417232513,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -14.975000381469727,
+          -0.3400000035762787,
+          -14.955000877380371
+        ],
+        [
+          14.975000381469727,
+          12.363649368286133,
+          13.975000381469727
+        ]
+      ],
+      "FreshReimportTris": 6415,
+      "ExactDoorPrismsClear": 4,
+      "ExactTankProxyVolumesClear": 3,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 777,
+      "RoofClearanceRays": 402,
+      "MinTankRoofUnderside": 8.178500175476074
+    }
+  },
+  "Files": [
+    {
+      "Path": "models/AquariumPlotPad.glb",
+      "Bytes": 234008,
+      "SHA256": "befa3e0cf558cc1d60d8bcb62766d1bfcaefa79be63eb0c23e7decbece248d1c"
+    },
+    {
+      "Path": "models/AquariumPlotPad_LOD1.glb",
+      "Bytes": 101360,
+      "SHA256": "cb96ecde9ade8f2c8075f5f2fda659ea1f86d04bdcc7f6dff098a5c19ad6bbe9"
+    },
+    {
+      "Path": "models/AquariumRoom_StarterHall.glb",
+      "Bytes": 964120,
+      "SHA256": "02698977611e869130a41535a07e0f60497f705c2ffc5b056612953d861e0f33"
+    },
+    {
+      "Path": "models/AquariumRoom_StarterHall_LOD1.glb",
+      "Bytes": 367600,
+      "SHA256": "6f497f7341bfe291086d8b7a9522d278ec42ca6fa9bae51783b34a6f3a3b587c"
+    },
+    {
+      "Path": "models/AquariumPlotPad.blend",
+      "Bytes": 137909,
+      "SHA256": "49c4e8613c93d1c309544f3346c464e2774fd7f2bddfac6c0d77608c8057f6de"
+    },
+    {
+      "Path": "models/AquariumPlotPad_LOD1.blend",
+      "Bytes": 120246,
+      "SHA256": "01228b89f99427e50f49e381af6132c558df9f75a409a8e72fe61effc35e13b7"
+    },
+    {
+      "Path": "models/AquariumRoom_StarterHall.blend",
+      "Bytes": 233059,
+      "SHA256": "955b6681bd337de1016aa23e899e9cf2d7b1348a0da1e172af084743d9501491"
+    },
+    {
+      "Path": "models/AquariumRoom_StarterHall_LOD1.blend",
+      "Bytes": 155281,
+      "SHA256": "82ccee0750b0726d18fbc5b9a8ae8ab0e6ee3d79547f8508c4cd6a9c2c555c05"
+    },
+    {
+      "Path": "source/build_starter_plot.py",
+      "Bytes": 32623,
+      "SHA256": "b1f99ca4203ba7875f2214c75919d89bbb71d57a3ca84ebe511cf098b9d5aaba"
+    },
+    {
+      "Path": "source/verify_starter_plot.py",
+      "Bytes": 8951,
+      "SHA256": "d664e78ad8a5e727015c1727308d729150fe8ec7e9eff9ffbef42f6a90a6ba4b"
+    },
+    {
+      "Path": "source/render_actual_bvh_preview.py",
+      "Bytes": 4429,
+      "SHA256": "3b0702494d81e421ce2c0af8c77cb377fbbaec07c6ca705f986c872cf5aefe1e"
+    },
+    {
+      "Path": "reports/ActualGLBReimportAndGeometryProof.json",
+      "Bytes": 3254,
+      "SHA256": "62ec884e15203faa8b8d04bd43fa217cde69c521bf80260545053d5ad00e350f"
+    },
+    {
+      "Path": "README_DELIVERY.md",
+      "Bytes": 2278,
+      "SHA256": "2a3dc4e41ab3af7084f6f61c8c6f92243f6fba24c2671b9c447b42ecfbe5a2c5"
+    },
+    {
+      "Path": "previews/StarterPlot_FINAL_ActualGLB_Exterior.png",
+      "Bytes": 38780,
+      "SHA256": "53e8e06f46cd1c813c19ebe3b403a994fbbfbda3062da01bed6e0ddefed78181"
+    },
+    {
+      "Path": "previews/StarterHall_FINAL_ActualGLB_Interior.png",
+      "Bytes": 24657,
+      "SHA256": "27672cf9a7363602153b86b465fc1e800a08d6aeb3045aaf37f5144e688c4555"
+    }
+  ],
+  "RequiredFutureNativeVisualIntegration": "Retain existing authority/colliders/markers; exact native independently verified import and separate proposed PlotBadge Y7.0 location. Tank/expansion models separate."
+}

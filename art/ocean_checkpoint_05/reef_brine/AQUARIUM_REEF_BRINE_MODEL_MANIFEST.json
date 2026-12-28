@@ -1,0 +1,431 @@
+{
+  "Schema": "TT_AQUARIUM_REEF_BRINE_FOUR_FAMILY_V1",
+  "Status": "Verified original actual art, author origin exact, native integration/publishing not performed.",
+  "SourceCommitObserved": "211d353bbc2725c42e3ab65dc7594fbd5b9d1d81",
+  "ExactActualFitProof": {
+    "Path": "reports/Aquarium_Wing_Actual_Fit_Proof.json",
+    "SHA256": "0af2243ab1da8b79cca912247515402bca229249148ea7096337667d874d2bc8",
+    "Bytes": 18691
+  },
+  "AuthoredSource": {
+    "Path": "source/build_aquarium_wings.py",
+    "SHA256": "eb57db210e48aab3e425914b22637617d83ee8a446f6b6f39df46df5aa04cd8c",
+    "Bytes": 23141
+  },
+  "IndependentVerifier": {
+    "Path": "source/verify_wings.py",
+    "SHA256": "c45bf812a196c20585adbe486aa9dba3efe583db1527c369c8b6c25d5c743f0c",
+    "Bytes": 10076
+  },
+  "Renderer": {
+    "Path": "source/render_wings.py",
+    "SHA256": "1d4df8b72d0d7c598bdf7743b92648c394698626a2d3f3d50a622ed855c564b1",
+    "Bytes": 4871
+  },
+  "Families": {
+    "AquariumRoom_ReefWing": {
+      "NativeTemplateKey": "AquariumRoom_ReefWing",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumRoom_ReefWing",
+      "PublishedAssetId": null,
+      "AuthorOriginBlender": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateBasis": "X,-RobloxZ,RobloxY",
+      "PlotLocalCenter": [
+        -24,
+        0,
+        -19
+      ],
+      "RoomFootprintXZ": [
+        -33,
+        -15,
+        -33,
+        -5
+      ],
+      "Variants": {
+        "AquariumRoom_ReefWing": {
+          "GLB": {
+            "Path": "assets/AquariumRoom_ReefWing.glb",
+            "SHA256": "d7022a245a65925b49b933357b705ace7f750a3403e823dba1940ad7c59db70e",
+            "Bytes": 444604
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumRoom_ReefWing.blend",
+            "SHA256": "1c53789daa1172ad49bf18a0bc5169477c504b396de5f14ea027f8c1ed7d6854",
+            "Bytes": 1311540
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumRoom_ReefWing.json",
+            "SHA256": "172d5fb7c833b40e71516883c1899e70bd58bc41ea62a9c52290f1cf5ee3573e",
+            "Bytes": 1477
+          },
+          "BoundsRobloxYUp": [
+            [
+              -9.904999732971191,
+              -0.18000000715255737,
+              -15.095000267028809
+            ],
+            [
+              8.975000381469727,
+              10.695000648498535,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 6728,
+          "MaxIndividualMeshTriangles": 1356,
+          "MaxPrimitiveTriangles": 1308,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": 8.400774002075195,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumRoom_ReefWing",
+          "PublishedAssetId": null
+        },
+        "AquariumRoom_ReefWing_LOD1": {
+          "GLB": {
+            "Path": "assets/AquariumRoom_ReefWing_LOD1.glb",
+            "SHA256": "64caebf8ae2b6439c4a4056158a3bb9ae48e1587ba183f3ddfdb394f21699444",
+            "Bytes": 314256
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumRoom_ReefWing_LOD1.blend",
+            "SHA256": "906841733615455201097cff52491160232f4d1969690b283084ede654e40955",
+            "Bytes": 1172600
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumRoom_ReefWing_LOD1.json",
+            "SHA256": "1f1a8e70c9f8400c4f514589fa50d951a03f0f40db5903ae59a79970205403f6",
+            "Bytes": 1461
+          },
+          "BoundsRobloxYUp": [
+            [
+              -9.904999732971191,
+              -0.18000000715255737,
+              -15.095000267028809
+            ],
+            [
+              8.975000381469727,
+              10.695000648498535,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 4139,
+          "MaxIndividualMeshTriangles": 1356,
+          "MaxPrimitiveTriangles": 876,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": 8.5196533203125,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumRoom_ReefWing_LOD1",
+          "PublishedAssetId": null
+        }
+      },
+      "ActualHero": {
+        "Path": "previews/AquariumRoom_ReefWing_IdentityFinal_Hero.png",
+        "SHA256": "44c98ca6448c0785f8991ec61cae84d1661035b8c78c1172d77d023b7519a2b6",
+        "Bytes": 1078588
+      }
+    },
+    "AquariumRoom_BrineGallery": {
+      "NativeTemplateKey": "AquariumRoom_BrineGallery",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumRoom_BrineGallery",
+      "PublishedAssetId": null,
+      "AuthorOriginBlender": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateBasis": "X,-RobloxZ,RobloxY",
+      "PlotLocalCenter": [
+        24,
+        0,
+        -19
+      ],
+      "RoomFootprintXZ": [
+        15,
+        33,
+        -33,
+        -5
+      ],
+      "Variants": {
+        "AquariumRoom_BrineGallery": {
+          "GLB": {
+            "Path": "assets/AquariumRoom_BrineGallery.glb",
+            "SHA256": "58f492f551a3bf406051b3cad2f1330c1a1ebca4df7cf9cf55b79662740ab561",
+            "Bytes": 526776
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumRoom_BrineGallery.blend",
+            "SHA256": "1eb90e0bd4be62dd3f8d8775c22b21a2f7686cfe0bc7db1d1630dd41366778c9",
+            "Bytes": 1546632
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumRoom_BrineGallery.json",
+            "SHA256": "21bcc1867dbb589843bf5540c46e68fbe86afa8f6ff9927eb27f5f9017feac45",
+            "Bytes": 1488
+          },
+          "BoundsRobloxYUp": [
+            [
+              -8.975000381469727,
+              -0.18000000715255737,
+              -15.095000267028809
+            ],
+            [
+              9.904999732971191,
+              11.835000038146973,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 8494,
+          "MaxIndividualMeshTriangles": 2260,
+          "MaxPrimitiveTriangles": 2260,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": 8.614646911621094,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumRoom_BrineGallery",
+          "PublishedAssetId": null
+        },
+        "AquariumRoom_BrineGallery_LOD1": {
+          "GLB": {
+            "Path": "assets/AquariumRoom_BrineGallery_LOD1.glb",
+            "SHA256": "e1abd0f90b8c5216b65922e5c70ad798960247affc564180322816ca00ed6032",
+            "Bytes": 322640
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumRoom_BrineGallery_LOD1.blend",
+            "SHA256": "3f60bed59f49e23911c5d34086d17ccd03573bc902dade792f075ead43e1b4e2",
+            "Bytes": 1321328
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumRoom_BrineGallery_LOD1.json",
+            "SHA256": "8dc22fd6771db7078d9a898d7bb0164f7fd44931ecf0ca72eaa53d61b04d63ca",
+            "Bytes": 1472
+          },
+          "BoundsRobloxYUp": [
+            [
+              -8.975000381469727,
+              -0.18000000715255737,
+              -15.095000267028809
+            ],
+            [
+              9.904999732971191,
+              11.835000038146973,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 4294,
+          "MaxIndividualMeshTriangles": 1236,
+          "MaxPrimitiveTriangles": 660,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": 8.552663803100586,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumRoom_BrineGallery_LOD1",
+          "PublishedAssetId": null
+        }
+      },
+      "ActualHero": {
+        "Path": "previews/AquariumRoom_BrineGallery_IdentityFinal_Hero.png",
+        "SHA256": "fb2b5b6fe8ca067fbe9f9a7937a81df5d0dcd829bbc417836d95e9548e2b4955",
+        "Bytes": 1083307
+      }
+    },
+    "AquariumLocked_ReefWing": {
+      "NativeTemplateKey": "AquariumLocked_ReefWing",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumLocked_ReefWing",
+      "PublishedAssetId": null,
+      "AuthorOriginBlender": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateBasis": "X,-RobloxZ,RobloxY",
+      "PlotLocalCenter": [
+        -24,
+        0,
+        -19
+      ],
+      "RoomFootprintXZ": [
+        -33,
+        -15,
+        -33,
+        -5
+      ],
+      "Variants": {
+        "AquariumLocked_ReefWing": {
+          "GLB": {
+            "Path": "assets/AquariumLocked_ReefWing.glb",
+            "SHA256": "1388d22f7377970a022177058afebefda07df67b70d8147bd2f8a22c2e7609aa",
+            "Bytes": 63968
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumLocked_ReefWing.blend",
+            "SHA256": "a575d12b66d336e950b1097d41eb265d7357db911cac9751078e2a14046ccfb9",
+            "Bytes": 1128624
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumLocked_ReefWing.json",
+            "SHA256": "84ff820667eadf9ddd9381cb43ad6dc2ddcfd659d81a404e5177392f1df6f702",
+            "Bytes": 1108
+          },
+          "BoundsRobloxYUp": [
+            [
+              -8.975000381469727,
+              -0.1599999964237213,
+              -13.975000381469727
+            ],
+            [
+              8.975000381469727,
+              0.6334999799728394,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 860,
+          "MaxIndividualMeshTriangles": 760,
+          "MaxPrimitiveTriangles": 280,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": null,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumLocked_ReefWing",
+          "PublishedAssetId": null
+        },
+        "AquariumLocked_ReefWing_LOD1": {
+          "GLB": {
+            "Path": "assets/AquariumLocked_ReefWing_LOD1.glb",
+            "SHA256": "88ccb48d8bbb0dd2818bbe5fcb2bda54ef3418f34ef9b3da1a320eb4dfa43dae",
+            "Bytes": 44964
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumLocked_ReefWing_LOD1.blend",
+            "SHA256": "32f1b9d50d022b8c0ac76db24ee17b50e257676fc58462ea1df0aabe3c0fe071",
+            "Bytes": 1114648
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumLocked_ReefWing_LOD1.json",
+            "SHA256": "e6f16cd084aa4e6bb7f4d77889ba0a7eacf8869ded8f5520d487a8797b1df2e0",
+            "Bytes": 1113
+          },
+          "BoundsRobloxYUp": [
+            [
+              -8.975000381469727,
+              -0.1599999964237213,
+              -13.975000381469727
+            ],
+            [
+              8.975000381469727,
+              0.6334999799728394,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 508,
+          "MaxIndividualMeshTriangles": 408,
+          "MaxPrimitiveTriangles": 120,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": null,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumLocked_ReefWing_LOD1",
+          "PublishedAssetId": null
+        }
+      },
+      "ActualHero": {
+        "Path": "previews/AquariumLocked_ReefWing_IdentityFinal_Hero.png",
+        "SHA256": "721bbe90b8c333e56d69bbb27a47174718888183d3b360c70025ec94f03a15ec",
+        "Bytes": 1020588
+      }
+    },
+    "AquariumLocked_BrineGallery": {
+      "NativeTemplateKey": "AquariumLocked_BrineGallery",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumLocked_BrineGallery",
+      "PublishedAssetId": null,
+      "AuthorOriginBlender": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateBasis": "X,-RobloxZ,RobloxY",
+      "PlotLocalCenter": [
+        24,
+        0,
+        -19
+      ],
+      "RoomFootprintXZ": [
+        15,
+        33,
+        -33,
+        -5
+      ],
+      "Variants": {
+        "AquariumLocked_BrineGallery": {
+          "GLB": {
+            "Path": "assets/AquariumLocked_BrineGallery.glb",
+            "SHA256": "a375d9ae3dd0b0322640bf05872c7a0bbaca5e41a02c352cd6daeea96993696a",
+            "Bytes": 72636
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumLocked_BrineGallery.blend",
+            "SHA256": "b0c9f8ef034e907b9fafc78dd4213eb94da57f3673c2c74720881ecf11601075",
+            "Bytes": 1136344
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumLocked_BrineGallery.json",
+            "SHA256": "e492328e5490b2d29cc2ebc50bd1f65c71fe2c3f58e6ecd6ff3d0849c51a6268",
+            "Bytes": 1132
+          },
+          "BoundsRobloxYUp": [
+            [
+              -8.975000381469727,
+              -0.1599999964237213,
+              -13.975000381469727
+            ],
+            [
+              8.975000381469727,
+              0.7699999809265137,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 1036,
+          "MaxIndividualMeshTriangles": 936,
+          "MaxPrimitiveTriangles": 280,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": null,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumLocked_BrineGallery",
+          "PublishedAssetId": null
+        },
+        "AquariumLocked_BrineGallery_LOD1": {
+          "GLB": {
+            "Path": "assets/AquariumLocked_BrineGallery_LOD1.glb",
+            "SHA256": "dc0aa874e0803c20f1e90621c35f25d0152772921c3aab1efa79bca93c55294d",
+            "Bytes": 46968
+          },
+          "EditableBlend": {
+            "Path": "assets/AquariumLocked_BrineGallery_LOD1.blend",
+            "SHA256": "c73388adea1b417781d210c84416b2eb7c0ce9504aa9295d0902a0f96f35d8a7",
+            "Bytes": 1117280
+          },
+          "AuthorManifest": {
+            "Path": "reports/AquariumLocked_BrineGallery_LOD1.json",
+            "SHA256": "96609d6f9eb40bc96f7acaad0942ef26f9821c9ee0630d057d938cb0e977227c",
+            "Bytes": 1136
+          },
+          "BoundsRobloxYUp": [
+            [
+              -8.975000381469727,
+              -0.1599999964237213,
+              -13.975000381469727
+            ],
+            [
+              8.975000381469727,
+              0.7699999809265137,
+              13.975000381469727
+            ]
+          ],
+          "Triangles": 556,
+          "MaxIndividualMeshTriangles": 456,
+          "MaxPrimitiveTriangles": 120,
+          "ZeroDegenerateTriangles": true,
+          "ActualRoofMinimum": null,
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.AquariumLocked_BrineGallery_LOD1",
+          "PublishedAssetId": null
+        }
+      },
+      "ActualHero": {
+        "Path": "previews/AquariumLocked_BrineGallery_IdentityFinal_Hero.png",
+        "SHA256": "acbf36bede3c9c10ef8ec701a888af7675d5c0ec624276e475f8775d91879f80",
+        "Bytes": 991452
+      }
+    }
+  }
+}

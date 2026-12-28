@@ -1,0 +1,120 @@
+{
+  "Schema": "OriginalAquariumStarterPlotActualGLBProofV1",
+  "Checks": 5539,
+  "ActualNativeStudioTested": false,
+  "SourceProofSHA256": "6ee579150af9ff9632b5850b781079def268c45889359da479d19c0f9cebb61d",
+  "Models": {
+    "AquariumPlotPad": {
+      "Bytes": 234008,
+      "SHA256": "befa3e0cf558cc1d60d8bcb62766d1bfcaefa79be63eb0c23e7decbece248d1c",
+      "Meshes": 17,
+      "Triangles": 3635,
+      "MaxIndividualMeshTriangles": 484,
+      "GlassAlphaMode": null,
+      "GlassAlpha": null,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -36.0,
+          -0.3100000023841858,
+          -41.0
+        ],
+        [
+          36.0,
+          8.170000076293945,
+          41.0
+        ]
+      ],
+      "FreshReimportTris": 3635,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 1423
+    },
+    "AquariumPlotPad_LOD1": {
+      "Bytes": 101360,
+      "SHA256": "cb96ecde9ade8f2c8075f5f2fda659ea1f86d04bdcc7f6dff098a5c19ad6bbe9",
+      "Meshes": 15,
+      "Triangles": 1471,
+      "MaxIndividualMeshTriangles": 175,
+      "GlassAlphaMode": null,
+      "GlassAlpha": null,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -36.0,
+          -0.3100000023841858,
+          -41.0
+        ],
+        [
+          36.0,
+          8.170000076293945,
+          41.0
+        ]
+      ],
+      "FreshReimportTris": 1471,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 1423
+    },
+    "AquariumRoom_StarterHall": {
+      "Bytes": 964120,
+      "SHA256": "02698977611e869130a41535a07e0f60497f705c2ffc5b056612953d861e0f33",
+      "Meshes": 33,
+      "Triangles": 16939,
+      "MaxIndividualMeshTriangles": 2288,
+      "GlassAlphaMode": "BLEND",
+      "GlassAlpha": 0.23000000417232513,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -14.975000381469727,
+          -0.3400000035762787,
+          -14.955000877380371
+        ],
+        [
+          14.975000381469727,
+          12.36365032196045,
+          13.975000381469727
+        ]
+      ],
+      "FreshReimportTris": 16939,
+      "ExactDoorPrismsClear": 4,
+      "ExactTankProxyVolumesClear": 3,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 777,
+      "RoofClearanceRays": 402,
+      "MinTankRoofUnderside": 8.178500175476074
+    },
+    "AquariumRoom_StarterHall_LOD1": {
+      "Bytes": 367600,
+      "SHA256": "6f497f7341bfe291086d8b7a9522d278ec42ca6fa9bae51783b34a6f3a3b587c",
+      "Meshes": 32,
+      "Triangles": 6415,
+      "MaxIndividualMeshTriangles": 768,
+      "GlassAlphaMode": "BLEND",
+      "GlassAlpha": 0.23000000417232513,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -14.975000381469727,
+          -0.3400000035762787,
+          -14.955000877380371
+        ],
+        [
+          14.975000381469727,
+          12.363649368286133,
+          13.975000381469727
+        ]
+      ],
+      "FreshReimportTris": 6415,
+      "ExactDoorPrismsClear": 4,
+      "ExactTankProxyVolumesClear": 3,
+      "PathsSwept": 13,
+      "SweptSegments": 139,
+      "RouteProblems": [],
+      "ActualFloorSupportRays": 777,
+      "RoofClearanceRays": 402,
+      "MinTankRoofUnderside": 8.178500175476074
+    }
+  }
+}

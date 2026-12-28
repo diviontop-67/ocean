@@ -1,0 +1,505 @@
+{
+  "FreshActualGLBImports": {
+    "IslandResearchKiosk": {
+      "Bounds": [
+        [
+          -6.199199676513672,
+          -3.8470001220703125,
+          -0.2800000011920929
+        ],
+        [
+          6.199199676513672,
+          4.718199729919434,
+          7.7708001136779785
+        ]
+      ],
+      "WorldBounds": [
+        [
+          -123.84700012207031,
+          2.719999998807907,
+          -15.199199676513672
+        ],
+        [
+          -115.28180027008057,
+          10.770800113677979,
+          -2.800800323486328
+        ]
+      ],
+      "ActualTriangleCount": 20826,
+      "MaxIndividualTriangles": 2448,
+      "ExactRootMarker": {
+        "IslandResearchKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearAvatarAndInteractionVolumes": {
+        "StaffStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -1.25,
+              1.25
+            ],
+            [
+              -0.67,
+              1.33
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "CurrentInteractMarkerClearance": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -0.88,
+              0.88
+            ],
+            [
+              0.12,
+              1.88
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "FrontVisitorStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -2.7,
+              2.7
+            ],
+            [
+              4.55,
+              5.2
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        }
+      },
+      "RoofCoverageSamples": 121,
+      "LowestMeasuredRoofOverStaff": 7.069377899169922,
+      "ProposedCounterCollision": {
+        "Center": [
+          0.0,
+          1.100000023841858,
+          -2.7260000705718994
+        ],
+        "Size": [
+          9.720000267028809,
+          2.200000047683716,
+          1.190000057220459
+        ],
+        "RequiresExactVerifiedArtEdition": true
+      },
+      "ExistingMarkerWorld": [
+        -119,
+        6.5,
+        -9
+      ],
+      "ProposedStaffFeetWorld": [
+        -119.67,
+        3.15,
+        -9
+      ],
+      "ExternalVisitorCenterWorld": [
+        -115.35,
+        6.5,
+        -9
+      ],
+      "OriginalActiveColliderRequiresReviewedUpdate": true
+    },
+    "IslandResearchKiosk_LOD1": {
+      "Bounds": [
+        [
+          -6.199199676513672,
+          -3.8470001220703125,
+          -0.2800000011920929
+        ],
+        [
+          6.199199676513672,
+          4.718199729919434,
+          7.7708001136779785
+        ]
+      ],
+      "WorldBounds": [
+        [
+          -123.84700012207031,
+          2.719999998807907,
+          -15.199199676513672
+        ],
+        [
+          -115.28180027008057,
+          10.770800113677979,
+          -2.800800323486328
+        ]
+      ],
+      "ActualTriangleCount": 10826,
+      "MaxIndividualTriangles": 1800,
+      "ExactRootMarker": {
+        "IslandResearchKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearAvatarAndInteractionVolumes": {
+        "StaffStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -1.25,
+              1.25
+            ],
+            [
+              -0.67,
+              1.33
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "CurrentInteractMarkerClearance": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -0.88,
+              0.88
+            ],
+            [
+              0.12,
+              1.88
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "FrontVisitorStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -2.7,
+              2.7
+            ],
+            [
+              4.55,
+              5.2
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        }
+      },
+      "RoofCoverageSamples": 121,
+      "LowestMeasuredRoofOverStaff": 7.098127841949463,
+      "ProposedCounterCollision": {
+        "Center": [
+          0.0,
+          1.100000023841858,
+          -2.7260000705718994
+        ],
+        "Size": [
+          9.720000267028809,
+          2.200000047683716,
+          1.190000057220459
+        ],
+        "RequiresExactVerifiedArtEdition": true
+      },
+      "ExistingMarkerWorld": [
+        -119,
+        6.5,
+        -9
+      ],
+      "ProposedStaffFeetWorld": [
+        -119.67,
+        3.15,
+        -9
+      ],
+      "ExternalVisitorCenterWorld": [
+        -115.35,
+        6.5,
+        -9
+      ],
+      "OriginalActiveColliderRequiresReviewedUpdate": true
+    },
+    "IslandServiceKiosk": {
+      "Bounds": [
+        [
+          -6.137999534606934,
+          -3.8575003147125244,
+          -0.2800000011920929
+        ],
+        [
+          6.137999534606934,
+          4.895999908447266,
+          7.162200450897217
+        ]
+      ],
+      "WorldBounds": [
+        [
+          -123.85750031471252,
+          2.719999998807907,
+          2.8620004653930664
+        ],
+        [
+          -115.10400009155273,
+          10.162200450897217,
+          15.137999534606934
+        ]
+      ],
+      "ActualTriangleCount": 19504,
+      "MaxIndividualTriangles": 3152,
+      "ExactRootMarker": {
+        "IslandServiceKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearAvatarAndInteractionVolumes": {
+        "StaffStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -1.25,
+              1.25
+            ],
+            [
+              -0.67,
+              1.33
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "CurrentInteractMarkerClearance": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -0.88,
+              0.88
+            ],
+            [
+              0.12,
+              1.88
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "FrontVisitorStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -2.7,
+              2.7
+            ],
+            [
+              4.55,
+              5.2
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        }
+      },
+      "RoofCoverageSamples": 121,
+      "LowestMeasuredRoofOverStaff": 6.674871921539307,
+      "ProposedCounterCollision": {
+        "Center": [
+          0.0,
+          1.100000023841858,
+          -2.7260000705718994
+        ],
+        "Size": [
+          9.720000267028809,
+          2.200000047683716,
+          1.190000057220459
+        ],
+        "RequiresExactVerifiedArtEdition": true
+      },
+      "ExistingMarkerWorld": [
+        -119,
+        6.5,
+        9
+      ],
+      "ProposedStaffFeetWorld": [
+        -119.67,
+        3.15,
+        9
+      ],
+      "ExternalVisitorCenterWorld": [
+        -115.35,
+        6.5,
+        9
+      ],
+      "OriginalActiveColliderRequiresReviewedUpdate": true
+    },
+    "IslandServiceKiosk_LOD1": {
+      "Bounds": [
+        [
+          -6.137999534606934,
+          -3.8575003147125244,
+          -0.2800000011920929
+        ],
+        [
+          6.137999534606934,
+          4.895999908447266,
+          7.162200450897217
+        ]
+      ],
+      "WorldBounds": [
+        [
+          -123.85750031471252,
+          2.719999998807907,
+          2.8620004653930664
+        ],
+        [
+          -115.10400009155273,
+          10.162200450897217,
+          15.137999534606934
+        ]
+      ],
+      "ActualTriangleCount": 10464,
+      "MaxIndividualTriangles": 1856,
+      "ExactRootMarker": {
+        "IslandServiceKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearAvatarAndInteractionVolumes": {
+        "StaffStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -1.25,
+              1.25
+            ],
+            [
+              -0.67,
+              1.33
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "CurrentInteractMarkerClearance": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -0.88,
+              0.88
+            ],
+            [
+              0.12,
+              1.88
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        },
+        "FrontVisitorStanding": {
+          "Samples": 361,
+          "Bounds": [
+            [
+              -2.7,
+              2.7
+            ],
+            [
+              4.55,
+              5.2
+            ],
+            [
+              0.18,
+              5.53
+            ]
+          ]
+        }
+      },
+      "RoofCoverageSamples": 121,
+      "LowestMeasuredRoofOverStaff": 6.674871921539307,
+      "ProposedCounterCollision": {
+        "Center": [
+          0.0,
+          1.100000023841858,
+          -2.7260000705718994
+        ],
+        "Size": [
+          9.720000267028809,
+          2.200000047683716,
+          1.190000057220459
+        ],
+        "RequiresExactVerifiedArtEdition": true
+      },
+      "ExistingMarkerWorld": [
+        -119,
+        6.5,
+        9
+      ],
+      "ProposedStaffFeetWorld": [
+        -119.67,
+        3.15,
+        9
+      ],
+      "ExternalVisitorCenterWorld": [
+        -115.35,
+        6.5,
+        9
+      ],
+      "OriginalActiveColliderRequiresReviewedUpdate": true
+    }
+  },
+  "TotalChecks": 4836,
+  "PairHorizontalGap": 5.6628007888793945,
+  "NativeStudioVerified": false,
+  "NoRuntimeSourceChanged": true,
+  "Important": "New art must not activate with old 13.5x2.2x1.7 proxy; match proposed exact bounds under signed edition and update fallback only with review. R6 native rig fit separate."
+}

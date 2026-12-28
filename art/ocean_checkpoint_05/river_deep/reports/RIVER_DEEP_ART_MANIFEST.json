@@ -1,0 +1,351 @@
+{
+  "SchemaVersion": 1,
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "FamilyCount": 4,
+  "VariantCount": 8,
+  "Rows": [
+    {
+      "Triangles": 7910,
+      "Meshes": {
+        "AquariumRoom_RiverGallery_Floor": 636,
+        "AquariumRoom_RiverGallery_Glass": 288,
+        "AquariumRoom_RiverGallery_HighMotif": 30,
+        "AquariumRoom_RiverGallery_Lettering": 1016,
+        "AquariumRoom_RiverGallery_Lights": 600,
+        "AquariumRoom_RiverGallery_Roof": 360,
+        "AquariumRoom_RiverGallery_RoofTrim": 1196,
+        "AquariumRoom_RiverGallery_Trim": 3360,
+        "AquariumRoom_RiverGallery_Wall": 424
+      },
+      "LargestMeshTriangles": 3360,
+      "BoundsNativeYUp": [
+        [
+          -11.46500015258789,
+          -0.25,
+          -20.0
+        ],
+        [
+          10.5,
+          11.684999465942383,
+          20.93000030517578
+        ]
+      ],
+      "TargetTriangles": 12000,
+      "TargetMet": true,
+      "Key": "AquariumRoom_RiverGallery",
+      "Tier": "Near",
+      "NativeName": "AquariumRoom_RiverGallery",
+      "File": "AquariumRoom_RiverGallery.glb",
+      "Bytes": 457984,
+      "SHA256": "be2904eda2ddbd47136c15e6153341afd5c908c8fc1991cfc6ed092a91d566cc",
+      "EditableBlend": "AquariumRoom_RiverGallery.blend",
+      "EditableBlendSHA256": "4b7725ad5556571d2b9348f215f8f35f65615eb2786d046d895cce2ab28a0158",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 2978,
+      "Meshes": {
+        "AquariumRoom_RiverGallery_LOD1_Floor": 216,
+        "AquariumRoom_RiverGallery_LOD1_Glass": 288,
+        "AquariumRoom_RiverGallery_LOD1_Lettering": 142,
+        "AquariumRoom_RiverGallery_LOD1_Lights": 108,
+        "AquariumRoom_RiverGallery_LOD1_Roof": 360,
+        "AquariumRoom_RiverGallery_LOD1_RoofTrim": 696,
+        "AquariumRoom_RiverGallery_LOD1_Trim": 840,
+        "AquariumRoom_RiverGallery_LOD1_Wall": 328
+      },
+      "LargestMeshTriangles": 840,
+      "BoundsNativeYUp": [
+        [
+          -11.46500015258789,
+          -0.25,
+          -20.0
+        ],
+        [
+          10.5,
+          11.684999465942383,
+          20.93000030517578
+        ]
+      ],
+      "TargetTriangles": 4000,
+      "TargetMet": true,
+      "Key": "AquariumRoom_RiverGallery",
+      "Tier": "LOD1",
+      "NativeName": "AquariumRoom_RiverGallery_LOD1",
+      "File": "AquariumRoom_RiverGallery_LOD1.glb",
+      "Bytes": 173204,
+      "SHA256": "befded0e70e02005c76231b9bc3e20baa25dd2b87580a259602bd43bf7a46b20",
+      "EditableBlend": "AquariumRoom_RiverGallery_LOD1.blend",
+      "EditableBlendSHA256": "1670d3554096e36f156a589e93628dea793181169868d73c59e8865e669b65ec",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 1752,
+      "Meshes": {
+        "AquariumLocked_RiverGallery_Floor": 612,
+        "AquariumLocked_RiverGallery_LockedStructure": 452,
+        "AquariumLocked_RiverGallery_LockedTrim": 688
+      },
+      "LargestMeshTriangles": 688,
+      "BoundsNativeYUp": [
+        [
+          -10.289999961853027,
+          -0.25,
+          -19.790000915527344
+        ],
+        [
+          10.289999961853027,
+          1.8300000429153442,
+          19.790000915527344
+        ]
+      ],
+      "TargetTriangles": 2000,
+      "TargetMet": true,
+      "Key": "AquariumLocked_RiverGallery",
+      "Tier": "Near",
+      "NativeName": "AquariumLocked_RiverGallery",
+      "File": "AquariumLocked_RiverGallery.glb",
+      "Bytes": 106040,
+      "SHA256": "87d57e564bf1d3e491b9401d5b5d56b2e3fb1b437d974a5682ba36434148f016",
+      "EditableBlend": "AquariumLocked_RiverGallery.blend",
+      "EditableBlendSHA256": "e0974db8c7c650d591ae6e815e67d9bce241863efa726d6de8958ef4aeae535a",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 492,
+      "Meshes": {
+        "AquariumLocked_RiverGallery_LOD1_Floor": 192,
+        "AquariumLocked_RiverGallery_LOD1_LockedStructure": 132,
+        "AquariumLocked_RiverGallery_LOD1_LockedTrim": 168
+      },
+      "LargestMeshTriangles": 192,
+      "BoundsNativeYUp": [
+        [
+          -10.289999961853027,
+          -0.25,
+          -19.790000915527344
+        ],
+        [
+          10.289999961853027,
+          1.8300000429153442,
+          19.790000915527344
+        ]
+      ],
+      "TargetTriangles": 900,
+      "TargetMet": true,
+      "Key": "AquariumLocked_RiverGallery",
+      "Tier": "LOD1",
+      "NativeName": "AquariumLocked_RiverGallery_LOD1",
+      "File": "AquariumLocked_RiverGallery_LOD1.glb",
+      "Bytes": 31828,
+      "SHA256": "a29b7aad6ef82e438b9c05ce83503cde3d980ab1cda5b308aa36abb1c0093c0c",
+      "EditableBlend": "AquariumLocked_RiverGallery_LOD1.blend",
+      "EditableBlendSHA256": "2e9bb3b00a0d563af5c256de01c373aeca3fe55562e77e2d287d76a0baca959c",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 10248,
+      "Meshes": {
+        "AquariumRoom_DeepDome_Floor": 636,
+        "AquariumRoom_DeepDome_Glass": 144,
+        "AquariumRoom_DeepDome_HighMotif": 864,
+        "AquariumRoom_DeepDome_Lettering": 836,
+        "AquariumRoom_DeepDome_Lights": 600,
+        "AquariumRoom_DeepDome_Roof": 1008,
+        "AquariumRoom_DeepDome_RoofTrim": 2328,
+        "AquariumRoom_DeepDome_Trim": 3360,
+        "AquariumRoom_DeepDome_Wall": 472
+      },
+      "LargestMeshTriangles": 3360,
+      "BoundsNativeYUp": [
+        [
+          -10.5,
+          -0.25,
+          -20.0
+        ],
+        [
+          10.885000228881836,
+          12.289999961853027,
+          21.164064407348633
+        ]
+      ],
+      "TargetTriangles": 12000,
+      "TargetMet": true,
+      "Key": "AquariumRoom_DeepDome",
+      "Tier": "Near",
+      "NativeName": "AquariumRoom_DeepDome",
+      "File": "AquariumRoom_DeepDome.glb",
+      "Bytes": 582604,
+      "SHA256": "124d9a6946a4f2860e75a178246e272819e8422d17ba1cb8857c9b0c84cad384",
+      "EditableBlend": "AquariumRoom_DeepDome.blend",
+      "EditableBlendSHA256": "35c7963329052e3760e6c4e07055f372d51dc8c2d4efa5dc3eedd88d449113af",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 3809,
+      "Meshes": {
+        "AquariumRoom_DeepDome_LOD1_Floor": 216,
+        "AquariumRoom_DeepDome_LOD1_Glass": 144,
+        "AquariumRoom_DeepDome_LOD1_Lettering": 109,
+        "AquariumRoom_DeepDome_LOD1_Lights": 108,
+        "AquariumRoom_DeepDome_LOD1_Roof": 1008,
+        "AquariumRoom_DeepDome_LOD1_RoofTrim": 1008,
+        "AquariumRoom_DeepDome_LOD1_Trim": 840,
+        "AquariumRoom_DeepDome_LOD1_Wall": 376
+      },
+      "LargestMeshTriangles": 1008,
+      "BoundsNativeYUp": [
+        [
+          -10.5,
+          -0.25,
+          -20.0
+        ],
+        [
+          10.885000228881836,
+          12.289999961853027,
+          21.164064407348633
+        ]
+      ],
+      "TargetTriangles": 4000,
+      "TargetMet": true,
+      "Key": "AquariumRoom_DeepDome",
+      "Tier": "LOD1",
+      "NativeName": "AquariumRoom_DeepDome_LOD1",
+      "File": "AquariumRoom_DeepDome_LOD1.glb",
+      "Bytes": 219384,
+      "SHA256": "190c53399df4f0764dcbc78ea603cd06f0b638fd1b6b3ffed96679820a3dfd51",
+      "EditableBlend": "AquariumRoom_DeepDome_LOD1.blend",
+      "EditableBlendSHA256": "362025e0370b6020e6f660509a56252962d7face7b92f656e05cd53c29218ebf",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 1664,
+      "Meshes": {
+        "AquariumLocked_DeepDome_Floor": 612,
+        "AquariumLocked_DeepDome_LockedStructure": 716,
+        "AquariumLocked_DeepDome_LockedTrim": 336
+      },
+      "LargestMeshTriangles": 716,
+      "BoundsNativeYUp": [
+        [
+          -10.289999961853027,
+          -0.25,
+          -19.790000915527344
+        ],
+        [
+          10.289999961853027,
+          1.3899999856948853,
+          19.790000915527344
+        ]
+      ],
+      "TargetTriangles": 2000,
+      "TargetMet": true,
+      "Key": "AquariumLocked_DeepDome",
+      "Tier": "Near",
+      "NativeName": "AquariumLocked_DeepDome",
+      "File": "AquariumLocked_DeepDome.glb",
+      "Bytes": 100668,
+      "SHA256": "a1dd9b2f17878b4bfe2b3480c101d20aba763ca36c23a95f44e47559e1138da7",
+      "EditableBlend": "AquariumLocked_DeepDome.blend",
+      "EditableBlendSHA256": "2e829745f38c8f5586a991c43189cd056f87e5397d8b1604285bebaa580fd39a",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    },
+    {
+      "Triangles": 516,
+      "Meshes": {
+        "AquariumLocked_DeepDome_LOD1_Floor": 192,
+        "AquariumLocked_DeepDome_LOD1_LockedStructure": 204,
+        "AquariumLocked_DeepDome_LOD1_LockedTrim": 120
+      },
+      "LargestMeshTriangles": 204,
+      "BoundsNativeYUp": [
+        [
+          -10.289999961853027,
+          -0.25,
+          -19.790000915527344
+        ],
+        [
+          10.289999961853027,
+          1.3899999856948853,
+          19.790000915527344
+        ]
+      ],
+      "TargetTriangles": 900,
+      "TargetMet": true,
+      "Key": "AquariumLocked_DeepDome",
+      "Tier": "LOD1",
+      "NativeName": "AquariumLocked_DeepDome_LOD1",
+      "File": "AquariumLocked_DeepDome_LOD1.glb",
+      "Bytes": 33672,
+      "SHA256": "a3973825c44142cd2eefd5080e3c0d56d2188f5ffb2f97e6639b4a18bbb048a2",
+      "EditableBlend": "AquariumLocked_DeepDome_LOD1.blend",
+      "EditableBlendSHA256": "2e638597ea7144939623ba9a8893a5d4e9c3c35222fba1780e4a65fe6410efbf",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "Axis": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Activation": false
+    }
+  ]
+}

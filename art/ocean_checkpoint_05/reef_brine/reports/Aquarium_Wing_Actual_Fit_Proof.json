@@ -1,0 +1,697 @@
+{
+  "Status": "PASS actual raw GLB headers/materials/triangle cap and independent fresh Blender reimport, exact source art fit. No Studio/live/native collision or publication claimed.",
+  "SourceCommitObserved": "211d353bbc2725c42e3ab65dc7594fbd5b9d1d81",
+  "SourceContractSHA256": "15eade34b2a3ca0fad64d171b537dc05ef611fab19a5cfc2473c4ff65ac1c020",
+  "SourceRouteProofSHA256": "6ee579150af9ff9632b5850b781079def268c45889359da479d19c0f9cebb61d",
+  "Checks": 2292,
+  "Assets": {
+    "AquariumLocked_BrineGallery": {
+      "Bytes": 72636,
+      "SHA256": "a375d9ae3dd0b0322640bf05872c7a0bbaca5e41a02c352cd6daeea96993696a",
+      "BinarySHA256": "c7374d14e1e2a3600a0fefff03db8af34c5db2107219fa3b0c0dbf807b67d84d",
+      "Meshes": [
+        [
+          "Foundation_Geometry.006",
+          100
+        ],
+        [
+          "FoundationTrim_Geometry.002",
+          936
+        ]
+      ],
+      "Primitives": 10,
+      "MaxPrimitiveTriangles": 280,
+      "Triangles": 1036,
+      "MaxMeshTriangles": 936,
+      "GlazingMaterials": [],
+      "ReimportTriangles": 1036,
+      "ReimportMeshes": 2,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -8.975000381469727,
+          -0.1599999964237213,
+          -13.975000381469727
+        ],
+        [
+          8.975000381469727,
+          0.7699999809265137,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Left": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.07999998331069946,
+        0.08900000154972076
+      ],
+      "ActualRoofMinimum": null,
+      "TankGeometryProof": {},
+      "CanonicalRouteSegments": 0,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim.",
+      "LOD1BoundsDifference": 0.0,
+      "LOD1TriangleReductionPercent": 46.33204633204633
+    },
+    "AquariumLocked_BrineGallery_LOD1": {
+      "Bytes": 46968,
+      "SHA256": "dc0aa874e0803c20f1e90621c35f25d0152772921c3aab1efa79bca93c55294d",
+      "BinarySHA256": "5b3a71b3a60022e25ef1c94ab8a1c6f3696e96bf99ccf590ca73c0e8c9486bde",
+      "Meshes": [
+        [
+          "Foundation_Geometry.007",
+          100
+        ],
+        [
+          "FoundationTrim_Geometry.003",
+          456
+        ]
+      ],
+      "Primitives": 10,
+      "MaxPrimitiveTriangles": 120,
+      "Triangles": 556,
+      "MaxMeshTriangles": 456,
+      "GlazingMaterials": [],
+      "ReimportTriangles": 556,
+      "ReimportMeshes": 2,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -8.975000381469727,
+          -0.1599999964237213,
+          -13.975000381469727
+        ],
+        [
+          8.975000381469727,
+          0.7699999809265137,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Left": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.07999998331069946,
+        0.08900000154972076
+      ],
+      "ActualRoofMinimum": null,
+      "TankGeometryProof": {},
+      "CanonicalRouteSegments": 0,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim."
+    },
+    "AquariumLocked_ReefWing": {
+      "Bytes": 63968,
+      "SHA256": "1388d22f7377970a022177058afebefda07df67b70d8147bd2f8a22c2e7609aa",
+      "BinarySHA256": "b50efd3f7bf3ff094441a21c46a824eea2bf6ee70db9ccbbdc04c1302b1f6d78",
+      "Meshes": [
+        [
+          "Foundation_Geometry.004",
+          100
+        ],
+        [
+          "FoundationTrim_Geometry",
+          760
+        ]
+      ],
+      "Primitives": 10,
+      "MaxPrimitiveTriangles": 280,
+      "Triangles": 860,
+      "MaxMeshTriangles": 760,
+      "GlazingMaterials": [],
+      "ReimportTriangles": 860,
+      "ReimportMeshes": 2,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -8.975000381469727,
+          -0.1599999964237213,
+          -13.975000381469727
+        ],
+        [
+          8.975000381469727,
+          0.6334999799728394,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Right": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.07999998331069946,
+        0.08900000154972076
+      ],
+      "ActualRoofMinimum": null,
+      "TankGeometryProof": {},
+      "CanonicalRouteSegments": 0,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim.",
+      "LOD1BoundsDifference": 0.0,
+      "LOD1TriangleReductionPercent": 40.93023255813954
+    },
+    "AquariumLocked_ReefWing_LOD1": {
+      "Bytes": 44964,
+      "SHA256": "88ccb48d8bbb0dd2818bbe5fcb2bda54ef3418f34ef9b3da1a320eb4dfa43dae",
+      "BinarySHA256": "03867251389a1c8cb54da31439e44a1203ed150825f60e1392ac2eaaf53643ba",
+      "Meshes": [
+        [
+          "Foundation_Geometry.005",
+          100
+        ],
+        [
+          "FoundationTrim_Geometry.001",
+          408
+        ]
+      ],
+      "Primitives": 10,
+      "MaxPrimitiveTriangles": 120,
+      "Triangles": 508,
+      "MaxMeshTriangles": 408,
+      "GlazingMaterials": [],
+      "ReimportTriangles": 508,
+      "ReimportMeshes": 2,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -8.975000381469727,
+          -0.1599999964237213,
+          -13.975000381469727
+        ],
+        [
+          8.975000381469727,
+          0.6334999799728394,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Right": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.07999998331069946,
+        0.08900000154972076
+      ],
+      "ActualRoofMinimum": null,
+      "TankGeometryProof": {},
+      "CanonicalRouteSegments": 0,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim."
+    },
+    "AquariumRoom_BrineGallery": {
+      "Bytes": 526776,
+      "SHA256": "58f492f551a3bf406051b3cad2f1330c1a1ebca4df7cf9cf55b79662740ab561",
+      "BinarySHA256": "f5f0d5d56cebdfe7abe5b22da6a724022d5f69a795c9e5fde24a76aed34a4366",
+      "Meshes": [
+        [
+          "FacadeDetails_Geometry.002",
+          1488
+        ],
+        [
+          "Foundation_Geometry.002",
+          100
+        ],
+        [
+          "Glazing_Geometry.002",
+          10
+        ],
+        [
+          "InteriorStructure_Geometry.002",
+          532
+        ],
+        [
+          "RoofBoards_Geometry.002",
+          832
+        ],
+        [
+          "RoofFascia_Geometry.002",
+          800
+        ],
+        [
+          "RoofShell_Geometry.002",
+          112
+        ],
+        [
+          "AquariumRoom_BrineGallery_RoomName",
+          2260
+        ],
+        [
+          "TimberFrame_Geometry.002",
+          1124
+        ],
+        [
+          "Walls_Geometry.002",
+          1236
+        ]
+      ],
+      "Primitives": 36,
+      "MaxPrimitiveTriangles": 2260,
+      "Triangles": 8494,
+      "MaxMeshTriangles": 2260,
+      "GlazingMaterials": [
+        [
+          "GlassBrine",
+          "BLEND",
+          0.1599999964237213
+        ],
+        [
+          "GlassFrame",
+          "OPAQUE",
+          1
+        ]
+      ],
+      "ReimportTriangles": 8494,
+      "ReimportMeshes": 10,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -8.975000381469727,
+          -0.18000000715255737,
+          -15.095000267028809
+        ],
+        [
+          9.904999732971191,
+          11.835000038146973,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Left": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.09999997913837433,
+        0.10000000894069672
+      ],
+      "ActualRoofMinimum": 8.614646911621094,
+      "TankGeometryProof": {
+        "TankBrineA": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            4.35
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            10.65
+          ],
+          "RoofGridSamples": 99
+        },
+        "TankBrineB": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            -10.65
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            -4.35
+          ],
+          "RoofGridSamples": 99
+        }
+      },
+      "CanonicalRouteSegments": 136,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim.",
+      "LOD1BoundsDifference": 0.0,
+      "LOD1TriangleReductionPercent": 49.44666823640217
+    },
+    "AquariumRoom_BrineGallery_LOD1": {
+      "Bytes": 322640,
+      "SHA256": "e1abd0f90b8c5216b65922e5c70ad798960247affc564180322816ca00ed6032",
+      "BinarySHA256": "1ddc4acc7dd65615218855bb5c6eccc5c8b80a19a5152389dbcb24177679b5fb",
+      "Meshes": [
+        [
+          "FacadeDetails_Geometry.003",
+          904
+        ],
+        [
+          "Foundation_Geometry.003",
+          100
+        ],
+        [
+          "Glazing_Geometry.003",
+          10
+        ],
+        [
+          "InteriorStructure_Geometry.003",
+          72
+        ],
+        [
+          "RoofBoards_Geometry.003",
+          424
+        ],
+        [
+          "RoofFascia_Geometry.003",
+          384
+        ],
+        [
+          "RoofShell_Geometry.003",
+          112
+        ],
+        [
+          "AquariumRoom_BrineGallery_LOD1_RoomName",
+          152
+        ],
+        [
+          "TimberFrame_Geometry.003",
+          900
+        ],
+        [
+          "Walls_Geometry.003",
+          1236
+        ]
+      ],
+      "Primitives": 34,
+      "MaxPrimitiveTriangles": 660,
+      "Triangles": 4294,
+      "MaxMeshTriangles": 1236,
+      "GlazingMaterials": [
+        [
+          "GlassBrine",
+          "BLEND",
+          0.1599999964237213
+        ],
+        [
+          "GlassFrame",
+          "OPAQUE",
+          1
+        ]
+      ],
+      "ReimportTriangles": 4294,
+      "ReimportMeshes": 10,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -8.975000381469727,
+          -0.18000000715255737,
+          -15.095000267028809
+        ],
+        [
+          9.904999732971191,
+          11.835000038146973,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Left": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.09999997913837433,
+        0.10000000894069672
+      ],
+      "ActualRoofMinimum": 8.552663803100586,
+      "TankGeometryProof": {
+        "TankBrineA": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            4.35
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            10.65
+          ],
+          "RoofGridSamples": 99
+        },
+        "TankBrineB": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            -10.65
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            -4.35
+          ],
+          "RoofGridSamples": 99
+        }
+      },
+      "CanonicalRouteSegments": 136,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim."
+    },
+    "AquariumRoom_ReefWing": {
+      "Bytes": 444604,
+      "SHA256": "d7022a245a65925b49b933357b705ace7f750a3403e823dba1940ad7c59db70e",
+      "BinarySHA256": "c606ae1bf37e70946ea2e268d3df00873aabcf5b881da15c8f2890fddc1acf38",
+      "Meshes": [
+        [
+          "FacadeDetails_Geometry",
+          1256
+        ],
+        [
+          "Foundation_Geometry",
+          100
+        ],
+        [
+          "Glazing_Geometry",
+          28
+        ],
+        [
+          "InteriorStructure_Geometry",
+          448
+        ],
+        [
+          "RoofBoards_Geometry",
+          432
+        ],
+        [
+          "RoofFascia_Geometry",
+          376
+        ],
+        [
+          "RoofShell_Geometry",
+          72
+        ],
+        [
+          "AquariumRoom_ReefWing_RoomName",
+          1308
+        ],
+        [
+          "TimberFrame_Geometry",
+          1352
+        ],
+        [
+          "Walls_Geometry",
+          1356
+        ]
+      ],
+      "Primitives": 35,
+      "MaxPrimitiveTriangles": 1308,
+      "Triangles": 6728,
+      "MaxMeshTriangles": 1356,
+      "GlazingMaterials": [
+        [
+          "GlassReef",
+          "BLEND",
+          0.1599999964237213
+        ],
+        [
+          "GlassFrame",
+          "OPAQUE",
+          1
+        ]
+      ],
+      "ReimportTriangles": 6728,
+      "ReimportMeshes": 10,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -9.904999732971191,
+          -0.18000000715255737,
+          -15.095000267028809
+        ],
+        [
+          8.975000381469727,
+          10.695000648498535,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Right": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.09999997913837433,
+        0.10000000894069672
+      ],
+      "ActualRoofMinimum": 8.400774002075195,
+      "TankGeometryProof": {
+        "TankReefA": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            4.35
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            10.65
+          ],
+          "RoofGridSamples": 99
+        },
+        "TankReefB": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            -10.65
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            -4.35
+          ],
+          "RoofGridSamples": 99
+        }
+      },
+      "CanonicalRouteSegments": 136,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim.",
+      "LOD1BoundsDifference": 0.0,
+      "LOD1TriangleReductionPercent": 38.480975029726515
+    },
+    "AquariumRoom_ReefWing_LOD1": {
+      "Bytes": 314256,
+      "SHA256": "64caebf8ae2b6439c4a4056158a3bb9ae48e1587ba183f3ddfdb394f21699444",
+      "BinarySHA256": "78b265eb0ef06b73cfe93f5205efc249d25ae1ec3dbe09e908447da3af6ee14e",
+      "Meshes": [
+        [
+          "FacadeDetails_Geometry.001",
+          864
+        ],
+        [
+          "Foundation_Geometry.001",
+          100
+        ],
+        [
+          "Glazing_Geometry.001",
+          22
+        ],
+        [
+          "InteriorStructure_Geometry.001",
+          96
+        ],
+        [
+          "RoofBoards_Geometry.001",
+          192
+        ],
+        [
+          "RoofFascia_Geometry.001",
+          180
+        ],
+        [
+          "RoofShell_Geometry.001",
+          72
+        ],
+        [
+          "AquariumRoom_ReefWing_LOD1_RoomName",
+          93
+        ],
+        [
+          "TimberFrame_Geometry.001",
+          1164
+        ],
+        [
+          "Walls_Geometry.001",
+          1356
+        ]
+      ],
+      "Primitives": 33,
+      "MaxPrimitiveTriangles": 876,
+      "Triangles": 4139,
+      "MaxMeshTriangles": 1356,
+      "GlazingMaterials": [
+        [
+          "GlassReef",
+          "BLEND",
+          0.1599999964237213
+        ],
+        [
+          "GlassFrame",
+          "OPAQUE",
+          1
+        ]
+      ],
+      "ReimportTriangles": 4139,
+      "ReimportMeshes": 10,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -9.904999732971191,
+          -0.18000000715255737,
+          -15.095000267028809
+        ],
+        [
+          8.975000381469727,
+          10.695000648498535,
+          13.975000381469727
+        ]
+      ],
+      "DoorTriangleCandidates": {
+        "Back": 0,
+        "Right": 0
+      },
+      "FloorActualSupportSamples": 117,
+      "FloorTopMinMax": [
+        0.09999997913837433,
+        0.10000000894069672
+      ],
+      "ActualRoofMinimum": 8.5196533203125,
+      "TankGeometryProof": {
+        "TankReefA": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            4.35
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            10.65
+          ],
+          "RoofGridSamples": 99
+        },
+        "TankReefB": {
+          "ArtAABBPrecheckedTriangles": 0,
+          "CanonicalCollisionMin": [
+            -5.425,
+            0.12099999731779099,
+            -10.65
+          ],
+          "CanonicalCollisionMax": [
+            5.425,
+            6.920000188052654,
+            -4.35
+          ],
+          "RoofGridSamples": 99
+        }
+      },
+      "CanonicalRouteSegments": 136,
+      "RouteTriangleCandidates": 0,
+      "RouteCoverage": "The source fixture enumerates 36 legal states across six plots; all canonical tank routes reused here in local coordinates. Rigid translation/rotation preserves these exact sweep distances; no native Roblox claim."
+    }
+  }
+}

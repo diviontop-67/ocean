@@ -1,0 +1,471 @@
+{
+  "ApprovedSourceBlendSHA256": "aabeb68d6796b288294c3cef917f84127375c65ab0ee059c2918b447b8e3e993",
+  "ApprovedSourceGLBSHA256": "7ad02564bcbe41316e956847c6ae4551f48bf2f85cc4bc4aa046ca8ad998bf35",
+  "Before": {
+    "Triangles": 20054,
+    "MeshCount": 252,
+    "BoundsMin": [
+      -8.609999656677246,
+      -6.010000228881836,
+      -0.2800000011920929
+    ],
+    "BoundsMax": [
+      8.609999656677246,
+      6.22599983215332,
+      8.90999984741211
+    ]
+  },
+  "After": {
+    "Triangles": 20826,
+    "MeshCount": 271,
+    "BoundsMin": [
+      -6.199199676513672,
+      -3.8470001220703125,
+      -0.2800000011920929
+    ],
+    "BoundsMax": [
+      6.199199676513672,
+      4.718200206756592,
+      7.7708001136779785
+    ]
+  },
+  "FootprintRatio": 0.504000010632288,
+  "AreaReductionPercent": 49.59999893677119,
+  "Triangles": 20826,
+  "AddedIdentityObjects": [
+    "Research_UniqueVerticalSampleNicheBack",
+    "Research_UniqueNicheFrame",
+    "Research_UniqueNicheFrame.001",
+    "Research_UniqueActualSampleShelf",
+    "Research_UniqueActualSampleShelf.001",
+    "Research_UniqueActualSampleShelf.002",
+    "Research_UniqueActualSampleShelf.003",
+    "Research_UniqueNicheCrown",
+    "Research_ExteriorSampleAmber_Body",
+    "Research_ExteriorSampleAmber_CorkCap",
+    "Research_ExteriorSampleTide_Body",
+    "Research_ExteriorSampleTide_CorkCap",
+    "Research_ExteriorSampleDeep_Body",
+    "Research_ExteriorSampleDeep_CorkCap",
+    "Research_ExteriorSamplePale_Body",
+    "Research_ExteriorSamplePale_CorkCap",
+    "Research_ExteriorSampleChart",
+    "Research_SampleChartInkMark",
+    "Research_SampleChartInkMark.001"
+  ],
+  "AddedIdentityTriangles": 772,
+  "MaximumIndividualMesh": 2448,
+  "MeshTrianglesAfterBatch": [
+    [
+      "Static_Friendly_WarmCream",
+      2448
+    ],
+    [
+      "Static_Friendly_WoodShade",
+      1544
+    ],
+    [
+      "Static_Friendly_SeaPaint",
+      2052
+    ],
+    [
+      "Static_Friendly_WoodLight",
+      1424
+    ],
+    [
+      "Static_Friendly_SeaDark",
+      1744
+    ],
+    [
+      "Static_Friendly_WoodMid",
+      2160
+    ],
+    [
+      "Static_Friendly_MistBlue",
+      396
+    ],
+    [
+      "Static_Friendly_WaveGold",
+      632
+    ],
+    [
+      "Static_Lettering",
+      1800
+    ],
+    [
+      "Static_Navigation_Amber",
+      72
+    ],
+    [
+      "Static_Revised_ResRoofBase",
+      24
+    ],
+    [
+      "Static_Revised_ResRoofHoney",
+      216
+    ],
+    [
+      "Static_Revised_ResRoofAmber",
+      96
+    ],
+    [
+      "Static_Revised_ResRoofPale",
+      168
+    ],
+    [
+      "Static_Revised_ResTrim",
+      2204
+    ],
+    [
+      "Static_Revised_ResGableWood",
+      1120
+    ],
+    [
+      "Static_Revised_ResBrace",
+      280
+    ],
+    [
+      "Static_Revised_ResWindowBlue",
+      108
+    ],
+    [
+      "Static_Revised_ResCreamWood",
+      1566
+    ],
+    [
+      "Static_CompactIdentityDarkOak",
+      176
+    ],
+    [
+      "Static_CompactIdentityOakEdge",
+      308
+    ],
+    [
+      "Static_CompactIdentityWarmCream",
+      156
+    ],
+    [
+      "Static_CompactIdentitySpecimenBlue",
+      132
+    ]
+  ],
+  "GeometryContract": {
+    "KioskPaleBase": {
+      "OldBounds": [
+        [
+          -8.5,
+          -6.0,
+          -0.2800000011920929
+        ],
+        [
+          8.5,
+          6.0,
+          0.0
+        ]
+      ],
+      "NewBounds": [
+        [
+          -6.119999885559082,
+          -3.8399999141693115,
+          -0.2800000011920929
+        ],
+        [
+          6.119999885559082,
+          4.559999942779541,
+          0.0
+        ]
+      ]
+    },
+    "ShopCounterCore": {
+      "OldBounds": [
+        [
+          -6.75,
+          2.5300002098083496,
+          0.0
+        ],
+        [
+          6.75,
+          4.230000019073486,
+          2.200000047683716
+        ]
+      ],
+      "NewBounds": [
+        [
+          -4.860000133514404,
+          2.13100004196167,
+          0.0
+        ],
+        [
+          4.860000133514404,
+          3.321000099182129,
+          2.200000047683716
+        ]
+      ]
+    },
+    "WarmCountertop": {
+      "OldBounds": [
+        [
+          -7.0,
+          2.4050002098083496,
+          2.1399998664855957
+        ],
+        [
+          7.0,
+          4.355000019073486,
+          2.4000000953674316
+        ]
+      ],
+      "NewBounds": [
+        [
+          -5.039999961853027,
+          2.0435001850128174,
+          2.1399998664855957
+        ],
+        [
+          5.039999961853027,
+          3.4084999561309814,
+          2.4000000953674316
+        ]
+      ]
+    },
+    "ResearchFrontSign": {
+      "OldBounds": [
+        [
+          -6.0,
+          5.860000133514404,
+          5.740000247955322
+        ],
+        [
+          6.0,
+          6.179999828338623,
+          6.860000133514404
+        ]
+      ],
+      "NewBounds": [
+        [
+          -4.320000171661377,
+          4.461999893188477,
+          5.615200042724609
+        ],
+        [
+          4.320000171661377,
+          4.685999870300293,
+          6.376800060272217
+        ]
+      ]
+    }
+  },
+  "EngravedText": [
+    {
+      "Name": "Engraved_RESEARCH",
+      "Before": [
+        [
+          -1.985740303993225,
+          6.2139997482299805,
+          6.034260272979736
+        ],
+        [
+          1.9848803281784058,
+          6.22599983215332,
+          6.636260032653809
+        ]
+      ],
+      "After": [
+        [
+          -1.8267951011657715,
+          4.709799766540527,
+          5.764126777648926
+        ],
+        [
+          1.8261759281158447,
+          4.718200206756592,
+          6.275826930999756
+        ]
+      ]
+    }
+  ],
+  "RetainedMarkers": [
+    {
+      "Name": "KioskInteract",
+      "XYZ": [
+        0.0,
+        5.800000190734863,
+        0.0
+      ]
+    }
+  ],
+  "DarkOakMaterialChanges": {
+    "Friendly_WoodLight": {
+      "Old": [
+        0.6100000143051147,
+        0.38999998569488525,
+        0.20999999344348907,
+        1.0
+      ],
+      "New": [
+        0.16799999999999998,
+        0.08399999999999999,
+        0.03168,
+        1
+      ]
+    },
+    "Friendly_WoodMid": {
+      "Old": [
+        0.550000011920929,
+        0.3400000035762787,
+        0.18000000715255737,
+        1.0
+      ],
+      "New": [
+        0.1176,
+        0.05424,
+        0.01968,
+        1
+      ]
+    },
+    "Friendly_WoodShade": {
+      "Old": [
+        0.3799999952316284,
+        0.23000000417232513,
+        0.11999999731779099,
+        1.0
+      ],
+      "New": [
+        0.06,
+        0.02448,
+        0.008639999999999998,
+        1
+      ]
+    },
+    "Revised_ResBrace": {
+      "Old": [
+        0.36000001430511475,
+        0.1899999976158142,
+        0.07500000298023224,
+        1.0
+      ],
+      "New": [
+        0.05039999999999999,
+        0.0192,
+        0.00672,
+        1
+      ]
+    },
+    "Revised_ResCreamWood": {
+      "Old": [
+        0.7900000214576721,
+        0.6499999761581421,
+        0.4300000071525574,
+        1.0
+      ],
+      "New": [
+        0.17279999999999998,
+        0.08879999999999999,
+        0.03696,
+        1
+      ]
+    },
+    "Revised_ResGableWood": {
+      "Old": [
+        0.6399999856948853,
+        0.4050000011920929,
+        0.18000000715255737,
+        1.0
+      ],
+      "New": [
+        0.1104,
+        0.04944,
+        0.017759999999999998,
+        1
+      ]
+    },
+    "Revised_ResRoofAmber": {
+      "Old": [
+        0.5600000023841858,
+        0.33500000834465027,
+        0.14499999582767487,
+        1.0
+      ],
+      "New": [
+        0.108,
+        0.04512,
+        0.01296,
+        1
+      ]
+    },
+    "Revised_ResRoofBase": {
+      "Old": [
+        0.4699999988079071,
+        0.25,
+        0.10499999672174454,
+        1.0
+      ],
+      "New": [
+        0.0768,
+        0.0312,
+        0.0096,
+        1
+      ]
+    },
+    "Revised_ResRoofHoney": {
+      "Old": [
+        0.6200000047683716,
+        0.38499999046325684,
+        0.17499999701976776,
+        1.0
+      ],
+      "New": [
+        0.13440000000000002,
+        0.0624,
+        0.02064,
+        1
+      ]
+    },
+    "Revised_ResRoofPale": {
+      "Old": [
+        0.6700000166893005,
+        0.4350000023841858,
+        0.20999999344348907,
+        1.0
+      ],
+      "New": [
+        0.1536,
+        0.0744,
+        0.02592,
+        1
+      ]
+    },
+    "Revised_ResTrim": {
+      "Old": [
+        0.4300000071525574,
+        0.23499999940395355,
+        0.09000000357627869,
+        1.0
+      ],
+      "New": [
+        0.0648,
+        0.025439999999999997,
+        0.00912,
+        1
+      ]
+    },
+    "Shop_WarmExteriorPlanks": {
+      "Old": [
+        0.6499999761581421,
+        0.4699999988079071,
+        0.30000001192092896,
+        1.0
+      ],
+      "New": [
+        0.12,
+        0.0576,
+        0.021599999999999998,
+        1
+      ]
+    }
+  },
+  "SHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+  "BlendSHA256": "4ac464d8e2d32c077dc2e15d18722ad42ebf6c01ec2a1e4ef69b45fc74b26063",
+  "Bytes": 1644616,
+  "NativeSelected": false
+}

@@ -1,0 +1,54 @@
+{
+  "Key": "AquariumLocked_BrineGallery",
+  "AuthorOriginBlender": [
+    0,
+    0,
+    0
+  ],
+  "CoordinateBasis": "Blender X,-Roblox Z,Roblox Y",
+  "BoundsBlender": [
+    [
+      -8.975000381469727,
+      -13.975000381469727,
+      -0.1599999964237213
+    ],
+    [
+      8.975000381469727,
+      13.975000381469727,
+      0.7699999809265137
+    ]
+  ],
+  "BoundsRobloxYUp": [
+    [
+      -8.975000381469727,
+      -0.1599999964237213,
+      -13.975000381469727
+    ],
+    [
+      8.975000381469727,
+      0.7699999809265137,
+      13.975000381469727
+    ]
+  ],
+  "Triangles": 1036,
+  "MeshTriangles": {
+    "Foundation": 100,
+    "FoundationTrim": 936
+  },
+  "MaxIndividualMeshTriangles": 936,
+  "SHA256": "a375d9ae3dd0b0322640bf05872c7a0bbaca5e41a02c352cd6daeea96993696a",
+  "Bytes": 72636,
+  "Materials": [
+    "BrineAccent",
+    "BrineAccentDark",
+    "CreamStone",
+    "FloorBorder",
+    "FloorPale",
+    "FloorSand",
+    "LockStone",
+    "StoneShade",
+    "TimberDark",
+    "TimberLight"
+  ],
+  "Intent": "Visual-only true modular room shell or locked foundation; native floor/door/tank/path/owner/price authority unchanged."
+}

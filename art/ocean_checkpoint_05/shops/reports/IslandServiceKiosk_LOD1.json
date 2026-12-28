@@ -1,0 +1,486 @@
+{
+  "ApprovedSourceBlendSHA256": "e996a204615ba7fc43d8f425b82e0f558a49620be8f9884136aab4f4ad056f41",
+  "ApprovedSourceGLBSHA256": "1b95b5c85abe094a8cf7afb57cc0094d24d9ca455f7f7e4ca9576e3c9d40ba0e",
+  "Before": {
+    "Triangles": 10024,
+    "MeshCount": 216,
+    "BoundsMin": [
+      -8.524999618530273,
+      -6.025000095367432,
+      -0.2800000011920929
+    ],
+    "BoundsMax": [
+      8.524999618530273,
+      6.480000019073486,
+      8.015000343322754
+    ]
+  },
+  "After": {
+    "Triangles": 10464,
+    "MeshCount": 226,
+    "BoundsMin": [
+      -6.137999534606934,
+      -3.8575000762939453,
+      -0.2800000011920929
+    ],
+    "BoundsMax": [
+      6.137999534606934,
+      4.895999908447266,
+      7.162200450897217
+    ]
+  },
+  "FootprintRatio": 0.5039999788475181,
+  "AreaReductionPercent": 49.60000211524819,
+  "Triangles": 10464,
+  "AddedIdentityObjects": [
+    "Services_UniqueHangingSignSupport",
+    "Services_UniqueHangingSignSupport.001",
+    "Services_UniqueWoodServicePlaque",
+    "Services_UniquePlaqueDarkInset",
+    "Services_ReliefServiceMarkStem",
+    "Services_ReliefServiceMarkCap",
+    "Services_ReliefServiceMarkEnd",
+    "Services_ReliefServiceMarkEnd.001",
+    "Services_UniqueWideCounterApron",
+    "Services_UniqueCounterHorizontalInlay"
+  ],
+  "AddedIdentityTriangles": 440,
+  "MaximumIndividualMesh": 1856,
+  "MeshTrianglesAfterBatch": [
+    [
+      "Static_Friendly_WarmCream",
+      440
+    ],
+    [
+      "Static_Friendly_WoodShade",
+      1276
+    ],
+    [
+      "Static_Friendly_SeaPaint",
+      220
+    ],
+    [
+      "Static_Friendly_WoodLight",
+      756
+    ],
+    [
+      "Static_Friendly_SeaDark",
+      704
+    ],
+    [
+      "Static_Friendly_WoodMid",
+      704
+    ],
+    [
+      "Static_Friendly_WaveGold",
+      176
+    ],
+    [
+      "Static_Lettering",
+      1856
+    ],
+    [
+      "Static_Navigation_Amber",
+      88
+    ],
+    [
+      "Static_Revised_ServRoofBase",
+      52
+    ],
+    [
+      "Static_Revised_ServRoofChestnut",
+      624
+    ],
+    [
+      "Static_Revised_ServRoofCedar",
+      272
+    ],
+    [
+      "Static_Revised_ServRoofHoney",
+      160
+    ],
+    [
+      "Static_Revised_ServTrim",
+      1512
+    ],
+    [
+      "Static_Revised_ServGable",
+      72
+    ],
+    [
+      "Static_Revised_ServAwningLight",
+      80
+    ],
+    [
+      "Static_Revised_ServAwningWood",
+      60
+    ],
+    [
+      "Static_Revised_ServCopperWood",
+      400
+    ],
+    [
+      "Static_Revised_ResCreamWood",
+      572
+    ],
+    [
+      "Static_CompactIdentityDarkOak",
+      176
+    ],
+    [
+      "Static_CompactIdentityOakEdge",
+      88
+    ],
+    [
+      "Static_CompactIdentityWarmCream",
+      176
+    ]
+  ],
+  "GeometryContract": {
+    "KioskPaleBase": {
+      "OldBounds": [
+        [
+          -8.5,
+          -6.0,
+          -0.2800000011920929
+        ],
+        [
+          8.5,
+          6.0,
+          0.0
+        ]
+      ],
+      "NewBounds": [
+        [
+          -6.119999885559082,
+          -3.8399999141693115,
+          -0.2800000011920929
+        ],
+        [
+          6.119999885559082,
+          4.559999942779541,
+          0.0
+        ]
+      ]
+    },
+    "ShopCounterCore": {
+      "OldBounds": [
+        [
+          -6.75,
+          2.5300002098083496,
+          0.0
+        ],
+        [
+          6.75,
+          4.230000019073486,
+          2.200000047683716
+        ]
+      ],
+      "NewBounds": [
+        [
+          -4.860000133514404,
+          2.13100004196167,
+          0.0
+        ],
+        [
+          4.860000133514404,
+          3.321000099182129,
+          2.200000047683716
+        ]
+      ]
+    },
+    "WarmCountertop": {
+      "OldBounds": [
+        [
+          -7.0,
+          2.4050002098083496,
+          2.1399998664855957
+        ],
+        [
+          7.0,
+          4.355000019073486,
+          2.4000000953674316
+        ]
+      ],
+      "NewBounds": [
+        [
+          -5.039999961853027,
+          2.0435001850128174,
+          2.1399998664855957
+        ],
+        [
+          5.039999961853027,
+          3.4084999561309814,
+          2.4000000953674316
+        ]
+      ]
+    },
+    "ServicesFrontSign": {
+      "OldBounds": [
+        [
+          -6.050000190734863,
+          5.670000076293945,
+          6.220000267028809
+        ],
+        [
+          6.050000190734863,
+          5.989999771118164,
+          7.340000152587891
+        ]
+      ],
+      "NewBounds": [
+        [
+          -4.355999946594238,
+          4.328999996185303,
+          5.941600322723389
+        ],
+        [
+          4.355999946594238,
+          4.552999973297119,
+          6.703200340270996
+        ]
+      ]
+    }
+  },
+  "EngravedText": [
+    {
+      "Name": "Engraved_SERVICES",
+      "Before": [
+        [
+          -1.707650065422058,
+          6.02400016784668,
+          6.517350196838379
+        ],
+        [
+          1.700850248336792,
+          6.0360002517700195,
+          7.1123504638671875
+        ]
+      ],
+      "After": [
+        [
+          -1.5703580379486084,
+          4.576800346374512,
+          6.0932230949401855
+        ],
+        [
+          1.5654622316360474,
+          4.585200786590576,
+          6.598973274230957
+        ]
+      ]
+    }
+  ],
+  "RetainedMarkers": [
+    {
+      "Name": "KioskInteract",
+      "XYZ": [
+        0.0,
+        5.800000190734863,
+        0.0
+      ]
+    }
+  ],
+  "DarkOakMaterialChanges": {
+    "Friendly_WoodLight": {
+      "Old": [
+        0.6100000143051147,
+        0.38999998569488525,
+        0.20999999344348907,
+        1.0
+      ],
+      "New": [
+        0.16799999999999998,
+        0.08399999999999999,
+        0.03168,
+        1
+      ]
+    },
+    "Friendly_WoodMid": {
+      "Old": [
+        0.550000011920929,
+        0.3400000035762787,
+        0.18000000715255737,
+        1.0
+      ],
+      "New": [
+        0.1176,
+        0.05424,
+        0.01968,
+        1
+      ]
+    },
+    "Friendly_WoodShade": {
+      "Old": [
+        0.3799999952316284,
+        0.23000000417232513,
+        0.11999999731779099,
+        1.0
+      ],
+      "New": [
+        0.06,
+        0.02448,
+        0.008639999999999998,
+        1
+      ]
+    },
+    "Revised_ResCreamWood": {
+      "Old": [
+        0.7900000214576721,
+        0.6499999761581421,
+        0.4300000071525574,
+        1.0
+      ],
+      "New": [
+        0.17279999999999998,
+        0.08879999999999999,
+        0.03696,
+        1
+      ]
+    },
+    "Revised_ServAwningLight": {
+      "Old": [
+        0.6200000047683716,
+        0.4000000059604645,
+        0.18000000715255737,
+        1.0
+      ],
+      "New": [
+        0.1272,
+        0.05712,
+        0.021119999999999996,
+        1
+      ]
+    },
+    "Revised_ServAwningWood": {
+      "Old": [
+        0.550000011920929,
+        0.33500000834465027,
+        0.14000000059604645,
+        1.0
+      ],
+      "New": [
+        0.1056,
+        0.04368,
+        0.01536,
+        1
+      ]
+    },
+    "Revised_ServCopperWood": {
+      "Old": [
+        0.4000000059604645,
+        0.20000000298023224,
+        0.08299999684095383,
+        1.0
+      ],
+      "New": [
+        0.0696,
+        0.02784,
+        0.00912,
+        1
+      ]
+    },
+    "Revised_ServGable": {
+      "Old": [
+        0.5600000023841858,
+        0.3499999940395355,
+        0.17000000178813934,
+        1.0
+      ],
+      "New": [
+        0.10079999999999999,
+        0.04128,
+        0.01392,
+        1
+      ]
+    },
+    "Revised_ServRoofBase": {
+      "Old": [
+        0.30000001192092896,
+        0.14499999582767487,
+        0.06499999761581421,
+        1.0
+      ],
+      "New": [
+        0.048,
+        0.01824,
+        0.00624,
+        1
+      ]
+    },
+    "Revised_ServRoofCedar": {
+      "Old": [
+        0.5099999904632568,
+        0.28999999165534973,
+        0.12800000607967377,
+        1.0
+      ],
+      "New": [
+        0.1056,
+        0.043199999999999995,
+        0.0144,
+        1
+      ]
+    },
+    "Revised_ServRoofChestnut": {
+      "Old": [
+        0.4699999988079071,
+        0.24500000476837158,
+        0.0989999994635582,
+        1.0
+      ],
+      "New": [
+        0.08639999999999999,
+        0.03264,
+        0.01104,
+        1
+      ]
+    },
+    "Revised_ServRoofHoney": {
+      "Old": [
+        0.550000011920929,
+        0.3149999976158142,
+        0.13500000536441803,
+        1.0
+      ],
+      "New": [
+        0.1224,
+        0.05376,
+        0.01872,
+        1
+      ]
+    },
+    "Revised_ServTrim": {
+      "Old": [
+        0.3199999928474426,
+        0.1599999964237213,
+        0.07100000232458115,
+        1.0
+      ],
+      "New": [
+        0.0552,
+        0.02016,
+        0.00672,
+        1
+      ]
+    },
+    "Shop_WarmExteriorPlanks": {
+      "Old": [
+        0.6499999761581421,
+        0.4699999988079071,
+        0.30000001192092896,
+        1.0
+      ],
+      "New": [
+        0.12,
+        0.0576,
+        0.021599999999999998,
+        1
+      ]
+    }
+  },
+  "SHA256": "0cfed7415efc4790d7b9464232af3b0e9843a3770262cb39bc429e26c58fffef",
+  "BlendSHA256": "4dfe6d5d1121ccaeb34d95f21ded75c401d18ebc5643e02b8a2f1f1ffd63ca4c",
+  "Bytes": 995884,
+  "NativeSelected": false
+}

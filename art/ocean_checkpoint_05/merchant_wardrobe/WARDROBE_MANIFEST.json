@@ -1,0 +1,38 @@
+{
+  "status": "Original classic UV texture candidates, no live native IDs, native R6 avatar fitting pending",
+  "official_reference": "https://create.roblox.com/docs/avatar/classic-clothing",
+  "files": [
+    {
+      "path": "textures/ResearchKeeper_Shirt.png",
+      "role": "ResearchKeeper",
+      "kind": "Shirt",
+      "sha256": "38012ee6da06bf0c55b899e331055b116bb88906228a7e39105bbcf69cd93829",
+      "bytes": 2903,
+      "NativeVerified": false
+    },
+    {
+      "path": "textures/ResearchKeeper_Pants.png",
+      "role": "ResearchKeeper",
+      "kind": "Pants",
+      "sha256": "cbf8ccf30c6895300c014799a12fc2c3dde644499acfeb35a2ef6e6502d033d2",
+      "bytes": 2189,
+      "NativeVerified": false
+    },
+    {
+      "path": "textures/ServiceKeeper_Shirt.png",
+      "role": "ServiceKeeper",
+      "kind": "Shirt",
+      "sha256": "1db01f712e0a0b875f2279650ed59ca42706c6e5980a4dbadf4c8d3d35217cd0",
+      "bytes": 3031,
+      "NativeVerified": false
+    },
+    {
+      "path": "textures/ServiceKeeper_Pants.png",
+      "role": "ServiceKeeper",
+      "kind": "Pants",
+      "sha256": "b7e48d27874a5986c91c619d492eded1b48fd544791c44388cc944f17698dd84",
+      "bytes": 2232,
+      "NativeVerified": false
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "baseCheckpoint": "ac8b5a852b784825d91a80dd55668cbd53cf921c",
+  "scope": "Additive original source-only model families; no native activation",
+  "completedModelFamilies": [
+    "IslandResearchKiosk",
+    "IslandServiceKiosk",
+    "AquariumPlotPad",
+    "AquariumRoom_StarterHall",
+    "AquariumRoom_ReefWing",
+    "AquariumLocked_ReefWing",
+    "AquariumRoom_BrineGallery",
+    "AquariumLocked_BrineGallery",
+    "AquariumRoom_RiverGallery",
+    "AquariumLocked_RiverGallery",
+    "AquariumRoom_DeepDome",
+    "AquariumLocked_DeepDome"
+  ],
+  "glbCount": 24,
+  "maxIndividualMeshTriangles": 3360,
+  "models": [
+    {
+      "path": "reef_brine/assets/AquariumLocked_BrineGallery.glb",
+      "sha256": "a375d9ae3dd0b0322640bf05872c7a0bbaca5e41a02c352cd6daeea96993696a",
+      "meshCount": 2,
+      "triangles": 1036,
+      "maxMeshTriangles": 936
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_BrineGallery_LOD1.glb",
+      "sha256": "dc0aa874e0803c20f1e90621c35f25d0152772921c3aab1efa79bca93c55294d",
+      "meshCount": 2,
+      "triangles": 556,
+      "maxMeshTriangles": 456
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_ReefWing.glb",
+      "sha256": "1388d22f7377970a022177058afebefda07df67b70d8147bd2f8a22c2e7609aa",
+      "meshCount": 2,
+      "triangles": 860,
+      "maxMeshTriangles": 760
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_ReefWing_LOD1.glb",
+      "sha256": "88ccb48d8bbb0dd2818bbe5fcb2bda54ef3418f34ef9b3da1a320eb4dfa43dae",
+      "meshCount": 2,
+      "triangles": 508,
+      "maxMeshTriangles": 408
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_BrineGallery.glb",
+      "sha256": "58f492f551a3bf406051b3cad2f1330c1a1ebca4df7cf9cf55b79662740ab561",
+      "meshCount": 10,
+      "triangles": 8494,
+      "maxMeshTriangles": 2260
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_BrineGallery_LOD1.glb",
+      "sha256": "e1abd0f90b8c5216b65922e5c70ad798960247affc564180322816ca00ed6032",
+      "meshCount": 10,
+      "triangles": 4294,
+      "maxMeshTriangles": 1236
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_ReefWing.glb",
+      "sha256": "d7022a245a65925b49b933357b705ace7f750a3403e823dba1940ad7c59db70e",
+      "meshCount": 10,
+      "triangles": 6728,
+      "maxMeshTriangles": 1356
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_ReefWing_LOD1.glb",
+      "sha256": "64caebf8ae2b6439c4a4056158a3bb9ae48e1587ba183f3ddfdb394f21699444",
+      "meshCount": 10,
+      "triangles": 4139,
+      "maxMeshTriangles": 1356
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_DeepDome.glb",
+      "sha256": "a1dd9b2f17878b4bfe2b3480c101d20aba763ca36c23a95f44e47559e1138da7",
+      "meshCount": 3,
+      "triangles": 1664,
+      "maxMeshTriangles": 716
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_DeepDome_LOD1.glb",
+      "sha256": "a3973825c44142cd2eefd5080e3c0d56d2188f5ffb2f97e6639b4a18bbb048a2",
+      "meshCount": 3,
+      "triangles": 516,
+      "maxMeshTriangles": 204
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_RiverGallery.glb",
+      "sha256": "87d57e564bf1d3e491b9401d5b5d56b2e3fb1b437d974a5682ba36434148f016",
+      "meshCount": 3,
+      "triangles": 1752,
+      "maxMeshTriangles": 688
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_RiverGallery_LOD1.glb",
+      "sha256": "a29b7aad6ef82e438b9c05ce83503cde3d980ab1cda5b308aa36abb1c0093c0c",
+      "meshCount": 3,
+      "triangles": 492,
+      "maxMeshTriangles": 192
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_DeepDome.glb",
+      "sha256": "124d9a6946a4f2860e75a178246e272819e8422d17ba1cb8857c9b0c84cad384",
+      "meshCount": 9,
+      "triangles": 10248,
+      "maxMeshTriangles": 3360
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_DeepDome_LOD1.glb",
+      "sha256": "190c53399df4f0764dcbc78ea603cd06f0b638fd1b6b3ffed96679820a3dfd51",
+      "meshCount": 8,
+      "triangles": 3809,
+      "maxMeshTriangles": 1008
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_RiverGallery.glb",
+      "sha256": "be2904eda2ddbd47136c15e6153341afd5c908c8fc1991cfc6ed092a91d566cc",
+      "meshCount": 9,
+      "triangles": 7910,
+      "maxMeshTriangles": 3360
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_RiverGallery_LOD1.glb",
+      "sha256": "befded0e70e02005c76231b9bc3e20baa25dd2b87580a259602bd43bf7a46b20",
+      "meshCount": 8,
+      "triangles": 2978,
+      "maxMeshTriangles": 840
+    },
+    {
+      "path": "shops/assets/IslandResearchKiosk.glb",
+      "sha256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "meshCount": 23,
+      "triangles": 20826,
+      "maxMeshTriangles": 2448
+    },
+    {
+      "path": "shops/assets/IslandResearchKiosk_LOD1.glb",
+      "sha256": "9aed29626b128867a8babb949ea7f88e75c753a131fa2c3cc9b8395722a04a72",
+      "meshCount": 23,
+      "triangles": 10826,
+      "maxMeshTriangles": 1800
+    },
+    {
+      "path": "shops/assets/IslandServiceKiosk.glb",
+      "sha256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "meshCount": 22,
+      "triangles": 19504,
+      "maxMeshTriangles": 3152
+    },
+    {
+      "path": "shops/assets/IslandServiceKiosk_LOD1.glb",
+      "sha256": "0cfed7415efc4790d7b9464232af3b0e9843a3770262cb39bc429e26c58fffef",
+      "meshCount": 22,
+      "triangles": 10464,
+      "maxMeshTriangles": 1856
+    },
+    {
+      "path": "starter_plot/models/AquariumPlotPad.glb",
+      "sha256": "befa3e0cf558cc1d60d8bcb62766d1bfcaefa79be63eb0c23e7decbece248d1c",
+      "meshCount": 17,
+      "triangles": 3635,
+      "maxMeshTriangles": 484
+    },
+    {
+      "path": "starter_plot/models/AquariumPlotPad_LOD1.glb",
+      "sha256": "cb96ecde9ade8f2c8075f5f2fda659ea1f86d04bdcc7f6dff098a5c19ad6bbe9",
+      "meshCount": 15,
+      "triangles": 1471,
+      "maxMeshTriangles": 175
+    },
+    {
+      "path": "starter_plot/models/AquariumRoom_StarterHall.glb",
+      "sha256": "02698977611e869130a41535a07e0f60497f705c2ffc5b056612953d861e0f33",
+      "meshCount": 33,
+      "triangles": 16939,
+      "maxMeshTriangles": 2288
+    },
+    {
+      "path": "starter_plot/models/AquariumRoom_StarterHall_LOD1.glb",
+      "sha256": "6f497f7341bfe291086d8b7a9522d278ec42ca6fa9bae51783b34a6f3a3b587c",
+      "meshCount": 32,
+      "triangles": 6415,
+      "maxMeshTriangles": 768
+    }
+  ],
+  "files": [
+    {
+      "path": "OCEAN_DEPTH_AND_DISCOVERY_ART_PLAN.md",
+      "bytes": 7319,
+      "sha256": "0c31e997c6f47eb7a876a922adbfa8dac5b969919ab6be261f0c255964071c4d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1271,
+      "sha256": "4eeb500bf81ec59635cd3c30781b3927fab074ccfd624f2ecd1d2415c5b5677a"
+    },
+    {
+      "path": "merchant_wardrobe/WARDROBE_MANIFEST.json",
+      "bytes": 1222,
+      "sha256": "10f4cbc6ccef48ee6f475648f3ab64c740ac147f75d48c2c378c7b039bda1f12"
+    },
+    {
+      "path": "merchant_wardrobe/source/build_original_classic_wardrobe.py",
+      "bytes": 6193,
+      "sha256": "3cfc903be91abc5c2f32a848db2e28545792d2a9a483797b0ad6506910ccb45a"
+    },
+    {
+      "path": "merchant_wardrobe/textures/ResearchKeeper_Pants.png",
+      "bytes": 2189,
+      "sha256": "cbf8ccf30c6895300c014799a12fc2c3dde644499acfeb35a2ef6e6502d033d2"
+    },
+    {
+      "path": "merchant_wardrobe/textures/ResearchKeeper_Shirt.png",
+      "bytes": 2903,
+      "sha256": "38012ee6da06bf0c55b899e331055b116bb88906228a7e39105bbcf69cd93829"
+    },
+    {
+      "path": "merchant_wardrobe/textures/ServiceKeeper_Pants.png",
+      "bytes": 2232,
+      "sha256": "b7e48d27874a5986c91c619d492eded1b48fd544791c44388cc944f17698dd84"
+    },
+    {
+      "path": "merchant_wardrobe/textures/ServiceKeeper_Shirt.png",
+      "bytes": 3031,
+      "sha256": "1db01f712e0a0b875f2279650ed59ca42706c6e5980a4dbadf4c8d3d35217cd0"
+    },
+    {
+      "path": "reef_brine/AQUARIUM_REEF_BRINE_MODEL_MANIFEST.json",
+      "bytes": 14783,
+      "sha256": "1d06966a9ff15d3b2d3a42383b3864507248226c04141ac17ab8bdc3c548bfa0"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_BrineGallery.blend",
+      "bytes": 1136344,
+      "sha256": "b0c9f8ef034e907b9fafc78dd4213eb94da57f3673c2c74720881ecf11601075"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_BrineGallery.glb",
+      "bytes": 72636,
+      "sha256": "a375d9ae3dd0b0322640bf05872c7a0bbaca5e41a02c352cd6daeea96993696a"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_BrineGallery_LOD1.blend",
+      "bytes": 1117280,
+      "sha256": "c73388adea1b417781d210c84416b2eb7c0ce9504aa9295d0902a0f96f35d8a7"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_BrineGallery_LOD1.glb",
+      "bytes": 46968,
+      "sha256": "dc0aa874e0803c20f1e90621c35f25d0152772921c3aab1efa79bca93c55294d"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_ReefWing.blend",
+      "bytes": 1128624,
+      "sha256": "a575d12b66d336e950b1097d41eb265d7357db911cac9751078e2a14046ccfb9"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_ReefWing.glb",
+      "bytes": 63968,
+      "sha256": "1388d22f7377970a022177058afebefda07df67b70d8147bd2f8a22c2e7609aa"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_ReefWing_LOD1.blend",
+      "bytes": 1114648,
+      "sha256": "32f1b9d50d022b8c0ac76db24ee17b50e257676fc58462ea1df0aabe3c0fe071"
+    },
+    {
+      "path": "reef_brine/assets/AquariumLocked_ReefWing_LOD1.glb",
+      "bytes": 44964,
+      "sha256": "88ccb48d8bbb0dd2818bbe5fcb2bda54ef3418f34ef9b3da1a320eb4dfa43dae"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_BrineGallery.blend",
+      "bytes": 1546632,
+      "sha256": "1eb90e0bd4be62dd3f8d8775c22b21a2f7686cfe0bc7db1d1630dd41366778c9"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_BrineGallery.glb",
+      "bytes": 526776,
+      "sha256": "58f492f551a3bf406051b3cad2f1330c1a1ebca4df7cf9cf55b79662740ab561"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_BrineGallery_LOD1.blend",
+      "bytes": 1321328,
+      "sha256": "3f60bed59f49e23911c5d34086d17ccd03573bc902dade792f075ead43e1b4e2"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_BrineGallery_LOD1.glb",
+      "bytes": 322640,
+      "sha256": "e1abd0f90b8c5216b65922e5c70ad798960247affc564180322816ca00ed6032"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_ReefWing.blend",
+      "bytes": 1311540,
+      "sha256": "1c53789daa1172ad49bf18a0bc5169477c504b396de5f14ea027f8c1ed7d6854"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_ReefWing.glb",
+      "bytes": 444604,
+      "sha256": "d7022a245a65925b49b933357b705ace7f750a3403e823dba1940ad7c59db70e"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_ReefWing_LOD1.blend",
+      "bytes": 1172600,
+      "sha256": "906841733615455201097cff52491160232f4d1969690b283084ede654e40955"
+    },
+    {
+      "path": "reef_brine/assets/AquariumRoom_ReefWing_LOD1.glb",
+      "bytes": 314256,
+      "sha256": "64caebf8ae2b6439c4a4056158a3bb9ae48e1587ba183f3ddfdb394f21699444"
+    },
+    {
+      "path": "reef_brine/previews/AquariumLocked_BrineGallery_IdentityFinal_Hero.png",
+      "bytes": 991452,
+      "sha256": "acbf36bede3c9c10ef8ec701a888af7675d5c0ec624276e475f8775d91879f80"
+    },
+    {
+      "path": "reef_brine/previews/AquariumLocked_ReefWing_IdentityFinal_Hero.png",
+      "bytes": 1020588,
+      "sha256": "721bbe90b8c333e56d69bbb27a47174718888183d3b360c70025ec94f03a15ec"
+    },
+    {
+      "path": "reef_brine/previews/AquariumRoom_BrineGallery_IdentityFinal_Hero.png",
+      "bytes": 1083307,
+      "sha256": "fb2b5b6fe8ca067fbe9f9a7937a81df5d0dcd829bbc417836d95e9548e2b4955"
+    },
+    {
+      "path": "reef_brine/previews/AquariumRoom_ReefWing_IdentityFinal_Hero.png",
+      "bytes": 1078588,
+      "sha256": "44c98ca6448c0785f8991ec61cae84d1661035b8c78c1172d77d023b7519a2b6"
+    },
+    {
+      "path": "reef_brine/reports/AquariumLocked_BrineGallery.json",
+      "bytes": 1132,
+      "sha256": "e492328e5490b2d29cc2ebc50bd1f65c71fe2c3f58e6ecd6ff3d0849c51a6268"
+    },
+    {
+      "path": "reef_brine/reports/AquariumLocked_BrineGallery_LOD1.json",
+      "bytes": 1136,
+      "sha256": "96609d6f9eb40bc96f7acaad0942ef26f9821c9ee0630d057d938cb0e977227c"
+    },
+    {
+      "path": "reef_brine/reports/AquariumLocked_ReefWing.json",
+      "bytes": 1108,
+      "sha256": "84ff820667eadf9ddd9381cb43ad6dc2ddcfd659d81a404e5177392f1df6f702"
+    },
+    {
+      "path": "reef_brine/reports/AquariumLocked_ReefWing_LOD1.json",
+      "bytes": 1113,
+      "sha256": "e6f16cd084aa4e6bb7f4d77889ba0a7eacf8869ded8f5520d487a8797b1df2e0"
+    },
+    {
+      "path": "reef_brine/reports/AquariumRoom_BrineGallery.json",
+      "bytes": 1488,
+      "sha256": "21bcc1867dbb589843bf5540c46e68fbe86afa8f6ff9927eb27f5f9017feac45"
+    },
+    {
+      "path": "reef_brine/reports/AquariumRoom_BrineGallery_LOD1.json",
+      "bytes": 1472,
+      "sha256": "8dc22fd6771db7078d9a898d7bb0164f7fd44931ecf0ca72eaa53d61b04d63ca"
+    },
+    {
+      "path": "reef_brine/reports/AquariumRoom_ReefWing.json",
+      "bytes": 1477,
+      "sha256": "172d5fb7c833b40e71516883c1899e70bd58bc41ea62a9c52290f1cf5ee3573e"
+    },
+    {
+      "path": "reef_brine/reports/AquariumRoom_ReefWing_LOD1.json",
+      "bytes": 1461,
+      "sha256": "1f1a8e70c9f8400c4f514589fa50d951a03f0f40db5903ae59a79970205403f6"
+    },
+    {
+      "path": "reef_brine/reports/Aquarium_Wing_Actual_Fit_Proof.json",
+      "bytes": 18691,
+      "sha256": "0af2243ab1da8b79cca912247515402bca229249148ea7096337667d874d2bc8"
+    },
+    {
+      "path": "reef_brine/source/build_aquarium_wings.py",
+      "bytes": 23141,
+      "sha256": "eb57db210e48aab3e425914b22637617d83ee8a446f6b6f39df46df5aa04cd8c"
+    },
+    {
+      "path": "reef_brine/source/render_wings.py",
+      "bytes": 4871,
+      "sha256": "1d4df8b72d0d7c598bdf7743b92648c394698626a2d3f3d50a622ed855c564b1"
+    },
+    {
+      "path": "reef_brine/source/verify_wings.py",
+      "bytes": 10076,
+      "sha256": "c45bf812a196c20585adbe486aa9dba3efe583db1527c369c8b6c25d5c743f0c"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_DeepDome.blend",
+      "bytes": 641464,
+      "sha256": "2e829745f38c8f5586a991c43189cd056f87e5397d8b1604285bebaa580fd39a"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_DeepDome.glb",
+      "bytes": 100668,
+      "sha256": "a1dd9b2f17878b4bfe2b3480c101d20aba763ca36c23a95f44e47559e1138da7"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_DeepDome_LOD1.blend",
+      "bytes": 572332,
+      "sha256": "2e638597ea7144939623ba9a8893a5d4e9c3c35222fba1780e4a65fe6410efbf"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_DeepDome_LOD1.glb",
+      "bytes": 33672,
+      "sha256": "a3973825c44142cd2eefd5080e3c0d56d2188f5ffb2f97e6639b4a18bbb048a2"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_RiverGallery.blend",
+      "bytes": 666968,
+      "sha256": "e0974db8c7c650d591ae6e815e67d9bce241863efa726d6de8958ef4aeae535a"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_RiverGallery.glb",
+      "bytes": 106040,
+      "sha256": "87d57e564bf1d3e491b9401d5b5d56b2e3fb1b437d974a5682ba36434148f016"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_RiverGallery_LOD1.blend",
+      "bytes": 570980,
+      "sha256": "2e9bb3b00a0d563af5c256de01c373aeca3fe55562e77e2d287d76a0baca959c"
+    },
+    {
+      "path": "river_deep/models/AquariumLocked_RiverGallery_LOD1.glb",
+      "bytes": 31828,
+      "sha256": "a29b7aad6ef82e438b9c05ce83503cde3d980ab1cda5b308aa36abb1c0093c0c"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_DeepDome.blend",
+      "bytes": 1260680,
+      "sha256": "35c7963329052e3760e6c4e07055f372d51dc8c2d4efa5dc3eedd88d449113af"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_DeepDome.glb",
+      "bytes": 582604,
+      "sha256": "124d9a6946a4f2860e75a178246e272819e8422d17ba1cb8857c9b0c84cad384"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_DeepDome_LOD1.blend",
+      "bytes": 935852,
+      "sha256": "362025e0370b6020e6f660509a56252962d7face7b92f656e05cd53c29218ebf"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_DeepDome_LOD1.glb",
+      "bytes": 219384,
+      "sha256": "190c53399df4f0764dcbc78ea603cd06f0b638fd1b6b3ffed96679820a3dfd51"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_RiverGallery.blend",
+      "bytes": 1201480,
+      "sha256": "4b7725ad5556571d2b9348f215f8f35f65615eb2786d046d895cce2ab28a0158"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_RiverGallery.glb",
+      "bytes": 457984,
+      "sha256": "be2904eda2ddbd47136c15e6153341afd5c908c8fc1991cfc6ed092a91d566cc"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_RiverGallery_LOD1.blend",
+      "bytes": 928616,
+      "sha256": "1670d3554096e36f156a589e93628dea793181169868d73c59e8865e669b65ec"
+    },
+    {
+      "path": "river_deep/models/AquariumRoom_RiverGallery_LOD1.glb",
+      "bytes": 173204,
+      "sha256": "befded0e70e02005c76231b9bc3e20baa25dd2b87580a259602bd43bf7a46b20"
+    },
+    {
+      "path": "river_deep/previews/AquariumLocked_DeepDome_Exterior_Actual.png",
+      "bytes": 74526,
+      "sha256": "6ca5f4c0e0629a81de9aaf7c2157b5d6e75bf98faef99483b8617ca07fb352c9"
+    },
+    {
+      "path": "river_deep/previews/AquariumLocked_RiverGallery_Exterior_Actual.png",
+      "bytes": 82828,
+      "sha256": "fe886f41acd39703c15bec3fe44354a91aff981c39d3ab0aab5cec5fd063e92f"
+    },
+    {
+      "path": "river_deep/previews/AquariumRoom_DeepDome_Exterior_Actual.png",
+      "bytes": 300000,
+      "sha256": "bc8dfbffa5e6284c97491fc2ec63aecdd6d1b0a79e696e3ee31b8d8e6f441188"
+    },
+    {
+      "path": "river_deep/previews/AquariumRoom_DeepDome_Interior_Actual.png",
+      "bytes": 173374,
+      "sha256": "32b0db8c98df5628135e69e402fa4b0d45a6f11a5af114f664c70acb985ead6f"
+    },
+    {
+      "path": "river_deep/previews/AquariumRoom_RiverGallery_Exterior_Actual.png",
+      "bytes": 271502,
+      "sha256": "7f68395c6fd1dccf80ba9c50e3842fab90da1344ec776c74285a675735b19599"
+    },
+    {
+      "path": "river_deep/previews/AquariumRoom_RiverGallery_Interior_Actual.png",
+      "bytes": 138861,
+      "sha256": "b0633a4a870307bb097b9123e9bd8014eeff949eb0641193011de517cd4cf3ec"
+    },
+    {
+      "path": "river_deep/previews/Tempest_Tide_River_Deep_Actual_Aquarium_Rooms.jpg",
+      "bytes": 799234,
+      "sha256": "6f6db3c8059b61dd4862ea83e839e07b250eaf708a0786ccb3961732394efdc5"
+    },
+    {
+      "path": "river_deep/reports/RIVER_DEEP_ACTUAL_RENDER_MANIFEST.json",
+      "bytes": 3558,
+      "sha256": "abc725886522769a596bb3e891e9d9bb9c322236b7a2a0064f3db52108fa35e0"
+    },
+    {
+      "path": "river_deep/reports/RIVER_DEEP_ART_MANIFEST.json",
+      "bytes": 10468,
+      "sha256": "f53b788eb6e34298ee8fe8c37d5c9f1ec6a77bda4d666ceef0dfcca309e764b8"
+    },
+    {
+      "path": "river_deep/reports/RIVER_DEEP_REIMPORT_FIT_PROOF.json",
+      "bytes": 6466,
+      "sha256": "ba4277f3c1d5df7b4f2f50ed7a81c701fbc2898caa2dddf739891ce74a3ff5b7"
+    },
+    {
+      "path": "river_deep/source/build_river_deep.py",
+      "bytes": 25539,
+      "sha256": "e9053ea0c4af07661fb5def9b8d4487acf77b450e9135fdd77e0e1a89f6dcd96"
+    },
+    {
+      "path": "river_deep/source/fast_render_actual.py",
+      "bytes": 2127,
+      "sha256": "f9bfcc6827e37e3512d5da72af79d58cef3002bba2ffa74c37061eed200ddd29"
+    },
+    {
+      "path": "river_deep/source/raster_actual_rooms.py",
+      "bytes": 9203,
+      "sha256": "0734257914718903042bbc55d32291f244c298232cdaf3de20ad9a13ae83e5f8"
+    },
+    {
+      "path": "river_deep/source/raster_mesh_cpu.cpp",
+      "bytes": 5882,
+      "sha256": "e7402fbcbc69462d7fe1287d352a0e343d93be639383fc4a814531c919b77ce2"
+    },
+    {
+      "path": "river_deep/source/render_river_deep.py",
+      "bytes": 4023,
+      "sha256": "4f12e72070d1e0202a4ea3ab8ee836763404b1e270a358f9088e5f0690a05502"
+    },
+    {
+      "path": "river_deep/source/verify_room_models.py",
+      "bytes": 9197,
+      "sha256": "dd9bee24e82811aab3a38c4a00b94bce024e8b0309bd54aea624001e17e137ff"
+    },
+    {
+      "path": "shops/COMPACT_SHOP_ART_CANDIDATE_MANIFEST.json",
+      "bytes": 4379,
+      "sha256": "78879044794bc0d6ecfc0ac2f73465e88ca4469f7898ebe7a86e93f39266c134"
+    },
+    {
+      "path": "shops/assets/IslandResearchKiosk.blend",
+      "bytes": 622440,
+      "sha256": "4ac464d8e2d32c077dc2e15d18722ad42ebf6c01ec2a1e4ef69b45fc74b26063"
+    },
+    {
+      "path": "shops/assets/IslandResearchKiosk.glb",
+      "bytes": 1644616,
+      "sha256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af"
+    },
+    {
+      "path": "shops/assets/IslandResearchKiosk_LOD1.blend",
+      "bytes": 577682,
+      "sha256": "9063b6572a4fe5fd0ba690b495aa271c9ecf6b9342e03f970411fa4a695c4fac"
+    },
+    {
+      "path": "shops/assets/IslandResearchKiosk_LOD1.glb",
+      "bytes": 1003396,
+      "sha256": "9aed29626b128867a8babb949ea7f88e75c753a131fa2c3cc9b8395722a04a72"
+    },
+    {
+      "path": "shops/assets/IslandServiceKiosk.blend",
+      "bytes": 611655,
+      "sha256": "f15a7c48b73737b447d1fea9e9e3d1fd7e01a31ae663717b43cafd2b63d8fc98"
+    },
+    {
+      "path": "shops/assets/IslandServiceKiosk.glb",
+      "bytes": 1591816,
+      "sha256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48"
+    },
+    {
+      "path": "shops/assets/IslandServiceKiosk_LOD1.blend",
+      "bytes": 572058,
+      "sha256": "4dfe6d5d1121ccaeb34d95f21ded75c401d18ebc5643e02b8a2f1f1ffd63ca4c"
+    },
+    {
+      "path": "shops/assets/IslandServiceKiosk_LOD1.glb",
+      "bytes": 995884,
+      "sha256": "0cfed7415efc4790d7b9464232af3b0e9843a3770262cb39bc429e26c58fffef"
+    },
+    {
+      "path": "shops/previews/Compact_DarkOak_Pair_CanonicalPlacement.png",
+      "bytes": 1202736,
+      "sha256": "a5484a0e84b2f095597621b253c6ee82c990417ed9f74aaa55666ffc6d0f6705"
+    },
+    {
+      "path": "shops/previews/Compact_DarkOak_Shops_Final_Actual.png",
+      "bytes": 433136,
+      "sha256": "ac535c995778f1beb9f3dc378618e20e28d5372f649b9cd01bd3d5a6d90b7f66"
+    },
+    {
+      "path": "shops/reports/COMPACT_SHOP_ACTUAL_GEOMETRY_PROOF.json",
+      "bytes": 10437,
+      "sha256": "eee1df70de92ae21be415b0bb9a9832ac1930f7d6f9b5145788727b510b42a8b"
+    },
+    {
+      "path": "shops/reports/COMPACT_SHOP_EXPANDED_R6_ENVELOPE_PROOF.json",
+      "bytes": 10429,
+      "sha256": "f9120ef3636c875327693d8787b081442c5aa2d3a34e34a0ae2c096a32a813d6"
+    },
+    {
+      "path": "shops/reports/IslandResearchKiosk.json",
+      "bytes": 8945,
+      "sha256": "7507ba45b1f040aeacc9957161e07da392d20465d15efb28440511a311ae9793"
+    },
+    {
+      "path": "shops/reports/IslandResearchKiosk_LOD1.json",
+      "bytes": 8936,
+      "sha256": "86d5d32e5e1a8b74a90f05e1188a8cc307e502fb1b3d46df8e9e6197e3987a3d"
+    },
+    {
+      "path": "shops/reports/IslandServiceKiosk.json",
+      "bytes": 9077,
+      "sha256": "6a03462cf4d8a4eaea10934025d59978be2939eb0c24d3ff98772c6ee5270a5a"
+    },
+    {
+      "path": "shops/reports/IslandServiceKiosk_LOD1.json",
+      "bytes": 9069,
+      "sha256": "a783d837410f1d574696af2977ddb119e43f432d77f67052696ceae751af6cac"
+    },
+    {
+      "path": "shops/reports/shop_binary_validation.json",
+      "bytes": 7534,
+      "sha256": "e3ebed979f481038222e3d3b030524de77b69992caea71ff1b0909d1d0610c59"
+    },
+    {
+      "path": "shops/source/build_compact.py",
+      "bytes": 9611,
+      "sha256": "4255a7f06a1968fca77d34a9abf18dd98c9d95eb26251ec1c3135230ecbc9329"
+    },
+    {
+      "path": "shops/source/render_compact.py",
+      "bytes": 3284,
+      "sha256": "bf9e9c37aac36c0425dd9c1bbcd70651cc64c6ed3bbe7806c248f04c2b227342"
+    },
+    {
+      "path": "shops/source/verify_binary.py",
+      "bytes": 3055,
+      "sha256": "2a44346ce3fad0d5d3af05a6a3fcf36395e4813fc6b59a22cf2701ee11ad25dc"
+    },
+    {
+      "path": "shops/source/verify_compact.py",
+      "bytes": 5007,
+      "sha256": "83830ebcc8bd16f772de3bcb6460ceabdd353a2f1ead4bbdb12538505b9390fb"
+    },
+    {
+      "path": "shops/source/verify_compact_expanded_staff.py",
+      "bytes": 5012,
+      "sha256": "07d5bd2763f92725cd09b4d105af7da413f60a4181399dbd00b4b47d69c5f2b2"
+    },
+    {
+      "path": "starter_plot/README_DELIVERY.md",
+      "bytes": 2278,
+      "sha256": "2a3dc4e41ab3af7084f6f61c8c6f92243f6fba24c2671b9c447b42ecfbe5a2c5"
+    },
+    {
+      "path": "starter_plot/STARTER_PLOT_ART_DELIVERY_MANIFEST.json",
+      "bytes": 6171,
+      "sha256": "fdab108079dbe73d25525902887744cc3acbd5e3ff6556e80e1e9cebe83c5185"
+    },
+    {
+      "path": "starter_plot/models/AquariumPlotPad.blend",
+      "bytes": 137909,
+      "sha256": "49c4e8613c93d1c309544f3346c464e2774fd7f2bddfac6c0d77608c8057f6de"
+    },
+    {
+      "path": "starter_plot/models/AquariumPlotPad.glb",
+      "bytes": 234008,
+      "sha256": "befa3e0cf558cc1d60d8bcb62766d1bfcaefa79be63eb0c23e7decbece248d1c"
+    },
+    {
+      "path": "starter_plot/models/AquariumPlotPad_LOD1.blend",
+      "bytes": 120246,
+      "sha256": "01228b89f99427e50f49e381af6132c558df9f75a409a8e72fe61effc35e13b7"
+    },
+    {
+      "path": "starter_plot/models/AquariumPlotPad_LOD1.glb",
+      "bytes": 101360,
+      "sha256": "cb96ecde9ade8f2c8075f5f2fda659ea1f86d04bdcc7f6dff098a5c19ad6bbe9"
+    },
+    {
+      "path": "starter_plot/models/AquariumRoom_StarterHall.blend",
+      "bytes": 233059,
+      "sha256": "955b6681bd337de1016aa23e899e9cf2d7b1348a0da1e172af084743d9501491"
+    },
+    {
+      "path": "starter_plot/models/AquariumRoom_StarterHall.glb",
+      "bytes": 964120,
+      "sha256": "02698977611e869130a41535a07e0f60497f705c2ffc5b056612953d861e0f33"
+    },
+    {
+      "path": "starter_plot/models/AquariumRoom_StarterHall_LOD1.blend",
+      "bytes": 155281,
+      "sha256": "82ccee0750b0726d18fbc5b9a8ae8ab0e6ee3d79547f8508c4cd6a9c2c555c05"
+    },
+    {
+      "path": "starter_plot/models/AquariumRoom_StarterHall_LOD1.glb",
+      "bytes": 367600,
+      "sha256": "6f497f7341bfe291086d8b7a9522d278ec42ca6fa9bae51783b34a6f3a3b587c"
+    },
+    {
+      "path": "starter_plot/previews/StarterHall_FINAL_ActualGLB_Interior.png",
+      "bytes": 24657,
+      "sha256": "27672cf9a7363602153b86b465fc1e800a08d6aeb3045aaf37f5144e688c4555"
+    },
+    {
+      "path": "starter_plot/previews/StarterPlot_FINAL_ActualGLB_Exterior.png",
+      "bytes": 38780,
+      "sha256": "53e8e06f46cd1c813c19ebe3b403a994fbbfbda3062da01bed6e0ddefed78181"
+    },
+    {
+      "path": "starter_plot/reports/ActualGLBReimportAndGeometryProof.json",
+      "bytes": 3254,
+      "sha256": "62ec884e15203faa8b8d04bd43fa217cde69c521bf80260545053d5ad00e350f"
+    },
+    {
+      "path": "starter_plot/source/build_starter_plot.py",
+      "bytes": 32623,
+      "sha256": "b1f99ca4203ba7875f2214c75919d89bbb71d57a3ca84ebe511cf098b9d5aaba"
+    },
+    {
+      "path": "starter_plot/source/render_actual_bvh_preview.py",
+      "bytes": 4429,
+      "sha256": "3b0702494d81e421ce2c0af8c77cb377fbbaec07c6ca705f986c872cf5aefe1e"
+    },
+    {
+      "path": "starter_plot/source/verify_starter_plot.py",
+      "bytes": 8951,
+      "sha256": "d664e78ad8a5e727015c1727308d729150fe8ec7e9eff9ffbef42f6a90a6ba4b"
+    }
+  ]
+}

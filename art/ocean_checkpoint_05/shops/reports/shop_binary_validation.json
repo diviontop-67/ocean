@@ -1,0 +1,442 @@
+{
+  "IslandResearchKiosk": {
+    "SHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+    "Bytes": 1644616,
+    "ActualTriangles": 20826,
+    "MaximumMeshTriangles": 2448,
+    "MaximumPrimitiveTriangles": 2214,
+    "Meshes": [
+      [
+        "Cube",
+        176
+      ],
+      [
+        "Cube.051",
+        308
+      ],
+      [
+        "Cylinder.034",
+        132
+      ],
+      [
+        "Cylinder.032",
+        156
+      ],
+      [
+        "Cylinder",
+        396
+      ],
+      [
+        "Cube.011",
+        1744
+      ],
+      [
+        "Cube.005",
+        2052
+      ],
+      [
+        "Cube.001",
+        2448
+      ],
+      [
+        "Cube.076",
+        632
+      ],
+      [
+        "Cube.010",
+        1424
+      ],
+      [
+        "Cube.021",
+        2160
+      ],
+      [
+        "Cube.003",
+        1544
+      ],
+      [
+        "Text",
+        1800
+      ],
+      [
+        "Cylinder.029",
+        72
+      ],
+      [
+        "Research_NewUnderRoofRafter",
+        280
+      ],
+      [
+        "Research_WindowThinCreamRebate",
+        1566
+      ],
+      [
+        "Cube.103",
+        1120
+      ],
+      [
+        "Research_ActualLongCedarRoofBoard.001",
+        96
+      ],
+      [
+        "Research_CrossDepthGableRoofClosed",
+        24
+      ],
+      [
+        "Research_ActualLongCedarRoofBoard",
+        216
+      ],
+      [
+        "Research_ActualLongCedarRoofBoard.003",
+        168
+      ],
+      [
+        "Cube.102",
+        2204
+      ],
+      [
+        "Cylinder.031",
+        108
+      ]
+    ],
+    "EmbeddedImages": [
+      {
+        "Name": "Shop_ExteriorPlankColor",
+        "Size": [
+          512,
+          512
+        ],
+        "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+      }
+    ],
+    "OriginalBaselineSHA": "7ad02564bcbe41316e956847c6ae4551f48bf2f85cc4bc4aa046ca8ad998bf35"
+  },
+  "IslandResearchKiosk_LOD1": {
+    "SHA256": "9aed29626b128867a8babb949ea7f88e75c753a131fa2c3cc9b8395722a04a72",
+    "Bytes": 1003396,
+    "ActualTriangles": 10826,
+    "MaximumMeshTriangles": 1800,
+    "MaximumPrimitiveTriangles": 1800,
+    "Meshes": [
+      [
+        "Cube",
+        128
+      ],
+      [
+        "Cube.001",
+        308
+      ],
+      [
+        "Cylinder.002",
+        100
+      ],
+      [
+        "Cylinder",
+        108
+      ],
+      [
+        "Cylinder.032",
+        396
+      ],
+      [
+        "Cube.146",
+        800
+      ],
+      [
+        "Cube.140",
+        660
+      ],
+      [
+        "Cube.136",
+        1232
+      ],
+      [
+        "Cube.195",
+        376
+      ],
+      [
+        "Cube.145",
+        664
+      ],
+      [
+        "Cube.156",
+        528
+      ],
+      [
+        "Cube.138",
+        712
+      ],
+      [
+        "Text.001",
+        1800
+      ],
+      [
+        "Cylinder.061",
+        72
+      ],
+      [
+        "Research_NewUnderRoofRafter.010",
+        168
+      ],
+      [
+        "Research_WindowThinCreamRebate.001",
+        782
+      ],
+      [
+        "Cube.222",
+        512
+      ],
+      [
+        "Research_ActualLongCedarRoofBoard.025",
+        72
+      ],
+      [
+        "Research_CrossDepthGableRoofClosed.002",
+        24
+      ],
+      [
+        "Research_ActualLongCedarRoofBoard.024",
+        144
+      ],
+      [
+        "Research_ActualLongCedarRoofBoard.027",
+        72
+      ],
+      [
+        "Cube.221",
+        1100
+      ],
+      [
+        "Cylinder.063",
+        68
+      ]
+    ],
+    "EmbeddedImages": [
+      {
+        "Name": "Shop_ExteriorPlankColor",
+        "Size": [
+          512,
+          512
+        ],
+        "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+      }
+    ],
+    "OriginalBaselineSHA": "3c14fc39a2df0be08f244229e4bd67d148283685fcee094763fbba31292bdd78"
+  },
+  "IslandServiceKiosk": {
+    "SHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+    "Bytes": 1591816,
+    "ActualTriangles": 19504,
+    "MaximumMeshTriangles": 3152,
+    "MaximumPrimitiveTriangles": 3152,
+    "Meshes": [
+      [
+        "Cube",
+        176
+      ],
+      [
+        "Cube.002",
+        88
+      ],
+      [
+        "Cube.004",
+        176
+      ],
+      [
+        "Cube.265",
+        1088
+      ],
+      [
+        "Cube.259",
+        540
+      ],
+      [
+        "Cube.255",
+        1080
+      ],
+      [
+        "Cube.323",
+        432
+      ],
+      [
+        "Cube.264",
+        1652
+      ],
+      [
+        "Cube.275",
+        2528
+      ],
+      [
+        "Cube.257",
+        2236
+      ],
+      [
+        "Text.002",
+        1856
+      ],
+      [
+        "Cylinder.068",
+        88
+      ],
+      [
+        "Services_CarvedMalletHandle",
+        700
+      ],
+      [
+        "Services_WoodVerandahPlanks",
+        168
+      ],
+      [
+        "Services_WoodVerandahPlanks.001",
+        108
+      ],
+      [
+        "Services_ExteriorPorchDiagonalBrace",
+        912
+      ],
+      [
+        "Services_NewRearWallRoofClosure",
+        72
+      ],
+      [
+        "Services_HippedLongSlope",
+        52
+      ],
+      [
+        "Services_TaperedWoodRoofBoard.001",
+        624
+      ],
+      [
+        "Services_TaperedWoodRoofBoard",
+        1440
+      ],
+      [
+        "Services_TaperedWoodRoofBoard.002",
+        336
+      ],
+      [
+        "Cube.348",
+        3152
+      ]
+    ],
+    "EmbeddedImages": [
+      {
+        "Name": "Shop_ExteriorPlankColor",
+        "Size": [
+          512,
+          512
+        ],
+        "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+      }
+    ],
+    "OriginalBaselineSHA": "3a7807413cb1fd58be5abc34ddb9728d6d88901233b030647e887dc152e407f4"
+  },
+  "IslandServiceKiosk_LOD1": {
+    "SHA256": "0cfed7415efc4790d7b9464232af3b0e9843a3770262cb39bc429e26c58fffef",
+    "Bytes": 995884,
+    "ActualTriangles": 10464,
+    "MaximumMeshTriangles": 1856,
+    "MaximumPrimitiveTriangles": 1856,
+    "Meshes": [
+      [
+        "Cube",
+        176
+      ],
+      [
+        "Cube.002",
+        88
+      ],
+      [
+        "Cube.004",
+        176
+      ],
+      [
+        "Cube.410",
+        704
+      ],
+      [
+        "Cube.404",
+        220
+      ],
+      [
+        "Cube.400",
+        440
+      ],
+      [
+        "Cube.456",
+        176
+      ],
+      [
+        "Cube.409",
+        756
+      ],
+      [
+        "Cube.420",
+        704
+      ],
+      [
+        "Cube.402",
+        1276
+      ],
+      [
+        "Text.003",
+        1856
+      ],
+      [
+        "Cylinder.080",
+        88
+      ],
+      [
+        "Services_CarvedMalletHandle.002",
+        572
+      ],
+      [
+        "Services_WoodVerandahPlanks.014",
+        80
+      ],
+      [
+        "Services_WoodVerandahPlanks.015",
+        60
+      ],
+      [
+        "Services_ExteriorPorchDiagonalBrace.002",
+        400
+      ],
+      [
+        "Services_NewRearWallRoofClosure.006",
+        72
+      ],
+      [
+        "Services_HippedLongSlope.002",
+        52
+      ],
+      [
+        "Services_TaperedWoodRoofBoard.025",
+        272
+      ],
+      [
+        "Services_TaperedWoodRoofBoard.024",
+        624
+      ],
+      [
+        "Services_TaperedWoodRoofBoard.026",
+        160
+      ],
+      [
+        "Cube.481",
+        1512
+      ]
+    ],
+    "EmbeddedImages": [
+      {
+        "Name": "Shop_ExteriorPlankColor",
+        "Size": [
+          512,
+          512
+        ],
+        "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+      }
+    ],
+    "OriginalBaselineSHA": "1b95b5c85abe094a8cf7afb57cc0094d24d9ca455f7f7e4ca9576e3c9d40ba0e"
+  }
+}

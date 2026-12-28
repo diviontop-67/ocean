@@ -1,0 +1,71 @@
+{
+  "Key": "AquariumRoom_ReefWing",
+  "AuthorOriginBlender": [
+    0,
+    0,
+    0
+  ],
+  "CoordinateBasis": "Blender X,-Roblox Z,Roblox Y",
+  "BoundsBlender": [
+    [
+      -9.904999732971191,
+      -13.975000381469727,
+      -0.18000000715255737
+    ],
+    [
+      8.975000381469727,
+      15.095000267028809,
+      10.695000648498535
+    ]
+  ],
+  "BoundsRobloxYUp": [
+    [
+      -9.904999732971191,
+      -0.18000000715255737,
+      -15.095000267028809
+    ],
+    [
+      8.975000381469727,
+      10.695000648498535,
+      13.975000381469727
+    ]
+  ],
+  "Triangles": 6728,
+  "MeshTriangles": {
+    "Foundation": 100,
+    "Walls": 1356,
+    "TimberFrame": 1352,
+    "FacadeDetails": 1256,
+    "Glazing": 28,
+    "RoofShell": 72,
+    "RoofBoards": 432,
+    "RoofFascia": 376,
+    "InteriorStructure": 448,
+    "RoomIdentifier": 1308
+  },
+  "MaxIndividualMeshTriangles": 1356,
+  "SHA256": "d7022a245a65925b49b933357b705ace7f750a3403e823dba1940ad7c59db70e",
+  "Bytes": 444604,
+  "Materials": [
+    "CreamStone",
+    "CreamWall",
+    "FloorBorder",
+    "FloorPale",
+    "FloorSand",
+    "GlassFrame",
+    "GlassReef",
+    "LightWarm",
+    "OceanNavy",
+    "ReefAccent",
+    "ReefAccentDark",
+    "ReefRoofA",
+    "ReefRoofB",
+    "ReefRoofC",
+    "TimberDark",
+    "TimberGrainA",
+    "TimberGrainB",
+    "TimberHoney",
+    "TimberLight"
+  ],
+  "Intent": "Visual-only true modular room shell or locked foundation; native floor/door/tank/path/owner/price authority unchanged."
+}
