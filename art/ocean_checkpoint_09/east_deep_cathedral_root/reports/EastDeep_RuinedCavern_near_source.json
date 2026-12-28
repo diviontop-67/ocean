@@ -1,0 +1,76 @@
+{
+  "tier": "near",
+  "source_radius": 14.377720377226956,
+  "source_z_min": -0.04,
+  "source_z_max": 42.0,
+  "triangles": 4996,
+  "max_mesh_triangle": 816,
+  "meshes": {
+    "Bedrock_Pedestal": {
+      "verts": 78,
+      "tris": 148
+    },
+    "Colossal_Cliff_Strata": {
+      "verts": 392,
+      "tris": 752
+    },
+    "Cliff_Buttress_Outcrops": {
+      "verts": 196,
+      "tris": 376
+    },
+    "Sealed_Recessed_Cavern_Face": {
+      "verts": 60,
+      "tris": 116
+    },
+    "Drowned_Approach": {
+      "verts": 64,
+      "tris": 112
+    },
+    "Ruined_Stone_Pier": {
+      "verts": 416,
+      "tris": 728
+    },
+    "Ruin_Side_Buttresses": {
+      "verts": 128,
+      "tris": 224
+    },
+    "Weathered_Arch_Masonry": {
+      "verts": 144,
+      "tris": 240
+    },
+    "Weathered_Gold_Fragment": {
+      "verts": 72,
+      "tris": 108
+    },
+    "Ancient_Collapsed_Stones": {
+      "verts": 96,
+      "tris": 168
+    },
+    "Mineral_Matrix_Sockets": {
+      "verts": 231,
+      "tris": 418
+    },
+    "Luminous_Mineral_Growth": {
+      "verts": 209,
+      "tris": 374
+    },
+    "Luminous_Talus": {
+      "verts": 456,
+      "tris": 816
+    },
+    "Deep_Reef_Encrustation": {
+      "verts": 240,
+      "tris": 416
+    }
+  },
+  "source_only": true,
+  "no_native": true,
+  "no_game_ids": true,
+  "sealed_recess_not_passage": true,
+  "candidate_world": [
+    482,
+    -124.96,
+    288
+  ],
+  "yaw_degrees": 160
+}

@@ -1,0 +1,626 @@
+{
+  "near": {
+    "original": {
+      "triangles": 4996,
+      "max_mesh": 816,
+      "radius": 14.37771820131762,
+      "min_z": -0.04,
+      "max_z": 42.0,
+      "min_triangle_area": 0.013776653446257114,
+      "meshes": [
+        {
+          "name": "Bedrock_Pedestal",
+          "tris": 148,
+          "vertex_count": 78,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Silt"
+          ]
+        },
+        {
+          "name": "Colossal_Cliff_Strata",
+          "tris": 752,
+          "vertex_count": 392,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Cliff_Buttress_Outcrops",
+          "tris": 376,
+          "vertex_count": 196,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Sealed_Recessed_Cavern_Face",
+          "tris": 116,
+          "vertex_count": 60,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Void_rock"
+          ]
+        },
+        {
+          "name": "Drowned_Approach",
+          "tris": 112,
+          "vertex_count": 64,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Ruined_Stone_Pier",
+          "tris": 728,
+          "vertex_count": 416,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Ruin_Side_Buttresses",
+          "tris": 224,
+          "vertex_count": 128,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Weathered_Arch_Masonry",
+          "tris": 240,
+          "vertex_count": 144,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Weathered_Gold_Fragment",
+          "tris": 108,
+          "vertex_count": 72,
+          "materials": [
+            "Oxide_aged"
+          ]
+        },
+        {
+          "name": "Ancient_Collapsed_Stones",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Mineral_Matrix_Sockets",
+          "tris": 418,
+          "vertex_count": 231,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Crystal_deep"
+          ]
+        },
+        {
+          "name": "Luminous_Mineral_Growth",
+          "tris": 374,
+          "vertex_count": 209,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Luminous_Talus",
+          "tris": 816,
+          "vertex_count": 456,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Deep_Reef_Encrustation",
+          "tris": 416,
+          "vertex_count": 240,
+          "materials": [
+            "Anemone_indigo",
+            "Basalt_blue"
+          ]
+        }
+      ]
+    },
+    "reimport": {
+      "triangles": 4996,
+      "max_mesh": 816,
+      "radius": 14.37771820131762,
+      "min_z": -0.04,
+      "max_z": 42.0,
+      "min_triangle_area": 0.013776653446257114,
+      "meshes": [
+        {
+          "name": "Ancient_Collapsed_Stones",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Bedrock_Pedestal",
+          "tris": 148,
+          "vertex_count": 260,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Silt"
+          ]
+        },
+        {
+          "name": "Cliff_Buttress_Outcrops",
+          "tris": 376,
+          "vertex_count": 728,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Colossal_Cliff_Strata",
+          "tris": 752,
+          "vertex_count": 1456,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Deep_Reef_Encrustation",
+          "tris": 416,
+          "vertex_count": 800,
+          "materials": [
+            "Anemone_indigo",
+            "Basalt_blue"
+          ]
+        },
+        {
+          "name": "Drowned_Approach",
+          "tris": 112,
+          "vertex_count": 192,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Luminous_Mineral_Growth",
+          "tris": 374,
+          "vertex_count": 792,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Luminous_Talus",
+          "tris": 816,
+          "vertex_count": 1728,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Mineral_Matrix_Sockets",
+          "tris": 418,
+          "vertex_count": 770,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Crystal_deep"
+          ]
+        },
+        {
+          "name": "Ruin_Side_Buttresses",
+          "tris": 224,
+          "vertex_count": 384,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Ruined_Stone_Pier",
+          "tris": 728,
+          "vertex_count": 1248,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Sealed_Recessed_Cavern_Face",
+          "tris": 116,
+          "vertex_count": 216,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Void_rock"
+          ]
+        },
+        {
+          "name": "Weathered_Arch_Masonry",
+          "tris": 240,
+          "vertex_count": 432,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Weathered_Gold_Fragment",
+          "tris": 108,
+          "vertex_count": 216,
+          "materials": [
+            "Oxide_aged"
+          ]
+        }
+      ]
+    },
+    "max_position_delta": 0.0,
+    "source_unique_positions": 2782,
+    "reimport_unique_positions": 2782,
+    "raw_sha256": "20d22ae88a4055e286422f45d34d661c58be76953c4835bb3b289a3fb99c6da1",
+    "blend_sha256": "94c8030ef254f3029b1ec13edecd8cb1068c63951ad1f4a7c88add7ae9f149e5"
+  },
+  "lod1": {
+    "original": {
+      "triangles": 3080,
+      "max_mesh": 560,
+      "radius": 14.472070001672186,
+      "min_z": -0.04,
+      "max_z": 42.0,
+      "min_triangle_area": 0.013776653446257114,
+      "meshes": [
+        {
+          "name": "Bedrock_Pedestal",
+          "tris": 106,
+          "vertex_count": 57,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Silt"
+          ]
+        },
+        {
+          "name": "Colossal_Cliff_Strata",
+          "tris": 368,
+          "vertex_count": 200,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Cliff_Buttress_Outcrops",
+          "tris": 184,
+          "vertex_count": 100,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Sealed_Recessed_Cavern_Face",
+          "tris": 76,
+          "vertex_count": 40,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Void_rock"
+          ]
+        },
+        {
+          "name": "Drowned_Approach",
+          "tris": 112,
+          "vertex_count": 64,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Ruined_Stone_Pier",
+          "tris": 560,
+          "vertex_count": 320,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Ruin_Side_Buttresses",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Weathered_Arch_Masonry",
+          "tris": 140,
+          "vertex_count": 84,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Weathered_Gold_Fragment",
+          "tris": 60,
+          "vertex_count": 40,
+          "materials": [
+            "Oxide_aged"
+          ]
+        },
+        {
+          "name": "Ancient_Collapsed_Stones",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Mineral_Matrix_Sockets",
+          "tris": 286,
+          "vertex_count": 165,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Crystal_deep"
+          ]
+        },
+        {
+          "name": "Luminous_Mineral_Growth",
+          "tris": 308,
+          "vertex_count": 176,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Luminous_Talus",
+          "tris": 336,
+          "vertex_count": 192,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Deep_Reef_Encrustation",
+          "tris": 208,
+          "vertex_count": 120,
+          "materials": [
+            "Anemone_indigo",
+            "Basalt_blue"
+          ]
+        }
+      ]
+    },
+    "reimport": {
+      "triangles": 3080,
+      "max_mesh": 560,
+      "radius": 14.472070001672186,
+      "min_z": -0.04,
+      "max_z": 42.0,
+      "min_triangle_area": 0.013776653446257114,
+      "meshes": [
+        {
+          "name": "Ancient_Collapsed_Stones",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Bedrock_Pedestal",
+          "tris": 106,
+          "vertex_count": 190,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Silt"
+          ]
+        },
+        {
+          "name": "Cliff_Buttress_Outcrops",
+          "tris": 184,
+          "vertex_count": 360,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Colossal_Cliff_Strata",
+          "tris": 368,
+          "vertex_count": 720,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_cold",
+            "Basalt_ink",
+            "Basalt_slate"
+          ]
+        },
+        {
+          "name": "Deep_Reef_Encrustation",
+          "tris": 208,
+          "vertex_count": 400,
+          "materials": [
+            "Anemone_indigo",
+            "Basalt_blue"
+          ]
+        },
+        {
+          "name": "Drowned_Approach",
+          "tris": 112,
+          "vertex_count": 192,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Luminous_Mineral_Growth",
+          "tris": 308,
+          "vertex_count": 660,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Luminous_Talus",
+          "tris": 336,
+          "vertex_count": 720,
+          "materials": [
+            "Crystal_core",
+            "Crystal_cyan",
+            "Crystal_deep",
+            "Crystal_lavender",
+            "Crystal_violet"
+          ]
+        },
+        {
+          "name": "Mineral_Matrix_Sockets",
+          "tris": 286,
+          "vertex_count": 550,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Basalt_slate",
+            "Crystal_deep"
+          ]
+        },
+        {
+          "name": "Ruin_Side_Buttresses",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Ruined_Stone_Pier",
+          "tris": 560,
+          "vertex_count": 960,
+          "materials": [
+            "Oxide_aged",
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Sealed_Recessed_Cavern_Face",
+          "tris": 76,
+          "vertex_count": 144,
+          "materials": [
+            "Basalt_blue",
+            "Basalt_ink",
+            "Void_rock"
+          ]
+        },
+        {
+          "name": "Weathered_Arch_Masonry",
+          "tris": 140,
+          "vertex_count": 252,
+          "materials": [
+            "Ruined_masonry",
+            "Weathered_mortar"
+          ]
+        },
+        {
+          "name": "Weathered_Gold_Fragment",
+          "tris": 60,
+          "vertex_count": 120,
+          "materials": [
+            "Oxide_aged"
+          ]
+        }
+      ]
+    },
+    "max_position_delta": 0.0,
+    "source_unique_positions": 1750,
+    "reimport_unique_positions": 1750,
+    "raw_sha256": "60208ea3335146f13434950acb257bae76475f3a62a6cc860e6a38be5dd1c045",
+    "blend_sha256": "3d77a3e8bf7910986b5d36ffaae1c08eeba50ace07121114e30a8ffb5a69bc46"
+  },
+  "actual_LOD_triangle_reduction": 0.38350680544435545,
+  "source_only": true
+}

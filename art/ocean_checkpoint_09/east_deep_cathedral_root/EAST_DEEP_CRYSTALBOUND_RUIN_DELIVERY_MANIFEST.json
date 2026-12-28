@@ -1,0 +1,80 @@
+{
+  "family": "East Deep Crystalbound Ruin",
+  "source_only": true,
+  "native_verified": false,
+  "candidate_position": [
+    482,
+    -124.96,
+    288
+  ],
+  "candidate_yaw": 160,
+  "count": 1,
+  "actual_geometry_acceptance": "Root visual inspected final raw hero, actual 142/142 and 105/105 grounded components; exact reimport PASS 4996/3080 triangles, zero position delta",
+  "rows": [
+    {
+      "path": "source/build_east_deep_cathedral.py",
+      "sha256": "279377f57494e2304a90d3a0173476dd87444ee44e10c74b2bcaa4cccedf2192",
+      "bytes": 16002
+    },
+    {
+      "path": "source/check_connected_components.py",
+      "sha256": "a5faa1c1867e96bbc5c8e345ee3ce495cffdc0a8eb985ec04562c42f51c22872",
+      "bytes": 2194
+    },
+    {
+      "path": "source/render_actual_raw.py",
+      "sha256": "e4a7a842f30827de8a0b56efeb746fa1464ef052c239d8b0eb1f212c30d307b0",
+      "bytes": 2707
+    },
+    {
+      "path": "source/verify_actual_roundtrip.py",
+      "sha256": "b29eb27ecfa465d72c4d55aee7cc29d357039c71c6c5932a7163c764578d7ac5",
+      "bytes": 3222
+    },
+    {
+      "path": "models/EastDeep_RuinedCavern_lod1.blend",
+      "sha256": "3d77a3e8bf7910986b5d36ffaae1c08eeba50ace07121114e30a8ffb5a69bc46",
+      "bytes": 135576
+    },
+    {
+      "path": "models/EastDeep_RuinedCavern_near.blend",
+      "sha256": "94c8030ef254f3029b1ec13edecd8cb1068c63951ad1f4a7c88add7ae9f149e5",
+      "bytes": 159227
+    },
+    {
+      "path": "models/EastDeep_RuinedCavern_lod1.glb",
+      "sha256": "60208ea3335146f13434950acb257bae76475f3a62a6cc860e6a38be5dd1c045",
+      "bytes": 188292
+    },
+    {
+      "path": "models/EastDeep_RuinedCavern_near.glb",
+      "sha256": "20d22ae88a4055e286422f45d34d661c58be76953c4835bb3b289a3fb99c6da1",
+      "bytes": 288356
+    },
+    {
+      "path": "reports/EastDeep_RuinedCavern_lod1_source.json",
+      "sha256": "e548bd8206d27b3114a82d14a2e14e0e8a25b4ca24bf45f19df66088cccfd88d",
+      "bytes": 1410
+    },
+    {
+      "path": "reports/EastDeep_RuinedCavern_near_source.json",
+      "sha256": "52a84ee8dec7fb5d67997a3ed2d3e570d19df80bbec5570aa7382cac6922a283",
+      "bytes": 1414
+    },
+    {
+      "path": "reports/ACTUAL_COMPONENT_CONTACT_GRAPH.json",
+      "sha256": "047d536049e997cc563313053838db8b3f68fcd2c58d5ae48f0d7741359a7042",
+      "bytes": 278
+    },
+    {
+      "path": "reports/EXACT_ACTUAL_GLBS_ROUNDTRIP.json",
+      "sha256": "cc8a1eff92b8916b5556a5a341cd67e71ccb811ae9d6bdab3ac6e849d4be0a73",
+      "bytes": 15136
+    },
+    {
+      "path": "previews/EastDeep_Cavern_HERO_ACTUAL.png",
+      "sha256": "9ea4c819ddb0971b250ab10d476e199e6aabc3d51001a06042d49c1585849de9",
+      "bytes": 1683525
+    }
+  ]
+}

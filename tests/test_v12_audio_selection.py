@@ -266,6 +266,23 @@ ART08_BYTES=167826330
 ART08_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': '03622fdbdcdbc6bae9905e52b6033dac6a59cb29795bc3425572a4442a4d0fb3', 'Bytes': 36543}, 'tests/test_v12_ui_selection.py': {'SHA256': 'afe8d3068331b081c06c689500b89bd2f3250e16e35d6791ab2520452b8f68d5', 'Bytes': 106156}}
 ART08_DOCUMENT=ROOT/'docs/overhaul/ART_CHECKPOINT_08_SUCCESSOR_MANIFEST.json'
 ART08_DOC=json.loads(ART08_DOCUMENT.read_text())
+# Exact add-only art checkpoint09; reconstruct entire historical checkpoint08 before its validation.
+ART09_BASE='e4cc6c7d69a7da9aa4df428b7efdd6ccf0db5a05'
+ART09_HISTORICAL_SHA='e616842cce919d99e3d45504f648259be6a191d2fce39692ab27a2eb607b9954'
+ART09_PREFIX='art/ocean_checkpoint_09/'
+ART09_WITNESS='e2f7fee4d9b89de085e174945a6c92d06773927df7ff41daadc8ffee3f25dc56'
+ART09_CHECKPOINT_SHA='35484da9a1684c6e09be7834fca914041c49ef7138588c6d029a00be9bdc4b8e'
+ART09_COUNT=15
+ART09_BYTES=2507718
+ART09_BASE_ART={'Files': 1873, 'Bytes': 888102106, 'SHA256': 'ea40b22feb9ebd1c395658b59f73161a929b6ca47d10595a0ac5b654f26f03d9'}
+ART09_BASE_SOURCE={'Files': 166, 'Bytes': 5901914, 'SHA256': 'd2bc42aa9476c3a34a75525d9fe0796e134b4f989a3d51f5ea1953eb5a06872d'}
+ART09_BASE_ASSET={'Files': 488, 'Bytes': 289012964, 'SHA256': '0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c'}
+ART09_BASE_EXTRA={'Files': 49, 'Bytes': 23928225, 'SHA256': '8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d'}
+ART09_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': '7618831eaf520b441965c2a0cc21ab277d345c2cb07fda1fc0930fd635483d83', 'Bytes': 48451}, 'tests/test_v12_ui_selection.py': {'SHA256': 'e2ae210a1918316784e5aab11727d70c314c6dc521c3effc3c04ab9f41210bcb', 'Bytes': 117973}}
+ART09_OWNER_SHA='33b8a88fb5fc697ba086bb798e561532ab1b146e945d69d53beedb73b9b3b5ae'
+ART09_OWNER_PREFIX='art/ocean_checkpoint_09/east_deep_cathedral_root/'
+ART09_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_09_SUCCESSOR_MANIFEST.json').read_text())
+
 
 def observe_art08():
     # Inspect actual bytes once. No phantom paths, symlinks or generated cache
@@ -274,11 +291,11 @@ def observe_art08():
     private=re.compile(rb'/workspace/|/home/agent/|libfile_[A-Za-z0-9_-]+|[Ss]entinel_[A-Za-z0-9_]+|sandbox:/|ccarenv_|[.]codex/|personal-root:v[0-9]+|file_000[0-9A-Za-z]{8,}|chatgpt[.]com/(?:c|share)/|(?:ghp_|github_pat_)[A-Za-z0-9_]{10,}')
     for f in (ROOT/'art').rglob('*'):
         relative=f.relative_to(ROOT).as_posix()
-        if relative.startswith(ART08_PREFIX):assert not f.is_symlink(),relative
-        if not f.is_file() or ('__pycache__' in f.parts and f.suffix=='.pyc' and not relative.startswith(ART08_PREFIX)):continue
+        if relative.startswith((ART08_PREFIX,ART09_PREFIX)):assert not f.is_symlink(),relative
+        if not f.is_file() or ('__pycache__' in f.parts and f.suffix=='.pyc' and not relative.startswith((ART08_PREFIX,ART09_PREFIX))):continue
         assert not f.is_symlink() and f.resolve().is_relative_to(ROOT),relative
         data=f.read_bytes();observed[relative]=(digest(data),len(data))
-        if relative.startswith(ART08_PREFIX):
+        if relative.startswith((ART08_PREFIX,ART09_PREFIX)):
             assert not private.search(data),relative
             if f.suffix=='.glb':
                 assert data[:4]==b'glTF' and struct.unpack_from('<I',data,4)[0]==2 and struct.unpack_from('<I',data,8)[0]==len(data)
@@ -293,7 +310,87 @@ def observe_art08():
                 assert triangles and max(triangles)<20000,relative
                 models[relative]={'Triangles':sum(triangles),'MaxIndividualMeshTriangles':max(triangles),'MeshCount':len(triangles)}
     return observed,models
-ART08_OBSERVED,ART08_MODELS=observe_art08()
+
+ART09_FULL_OBSERVED,ART_ALL_MODELS=observe_art08()
+ART09_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART09_PREFIX)}
+ART08_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART08_PREFIX)}
+def art09_tree(paths):
+    total=count=0;h=hashlib.sha256()
+    for p in sorted(paths,key=lambda q:q.relative_to(ROOT).as_posix()):
+        assert p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT)
+        data=p.read_bytes();name=p.relative_to(ROOT).as_posix()
+        h.update(name.encode()+b'\0'+digest(data).encode()+b'\n');count+=1;total+=len(data)
+    return {'Files':count,'Bytes':total,'SHA256':h.hexdigest()}
+def art09_visible(directory):
+    return [p for p in (ROOT/directory).rglob('*') if p.is_file() and not ('__pycache__' in p.parts and p.suffix=='.pyc')]
+assert art09_tree(art09_visible('src'))==ART09_BASE_SOURCE
+assert art09_tree(art09_visible('assets'))==ART09_BASE_ASSET
+assert art09_tree(art09_visible('archive')+[ROOT/p for p in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==ART09_BASE_EXTRA
+def exact_art09(doc,observed=ART09_FULL_OBSERVED,verify_override=None):
+    assert set(doc)=={'BaseCommit','HistoricalArt08SuccessorSHA256','Scope','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactAddedArtWitnessSHA256','ExactAddedFileCount','ExactAddedBytes','CheckpointManifestSHA256','AddedArtFiles','VerificationDeltas','NativeStudioVerified','GameplayActivated'}
+    assert doc['BaseCommit']==ART09_BASE and doc['HistoricalArt08SuccessorSHA256']==ART09_HISTORICAL_SHA and doc['Scope']
+    assert digest(ART08_DOCUMENT.read_bytes())==ART09_HISTORICAL_SHA
+    assert doc['BaseSourceTree']==ART09_BASE_SOURCE and doc['BaseAssetTree']==ART09_BASE_ASSET and doc['BaseArtTree']==ART09_BASE_ART and doc['BaseExtraMediaTree']==ART09_BASE_EXTRA
+    assert doc['NativeStudioVerified'] is False and doc['GameplayActivated'] is False
+    assert (doc['ExactAddedArtWitnessSHA256'],doc['ExactAddedFileCount'],doc['ExactAddedBytes'],doc['CheckpointManifestSHA256'])==(ART09_WITNESS,ART09_COUNT,ART09_BYTES,ART09_CHECKPOINT_SHA)
+    assert all(set(r)=={'Path','SHA256','Bytes'} for r in doc['AddedArtFiles'])
+    added={r['Path']:r for r in doc['AddedArtFiles']};assert len(added)==len(doc['AddedArtFiles'])==ART09_COUNT
+    assert set(added)=={p for p in observed if p.startswith(ART09_PREFIX)}
+    witness=hashlib.sha256();size=0
+    for path,row in sorted(added.items()):
+        assert path.startswith(ART09_PREFIX) and Path(path).as_posix()==path and '..' not in Path(path).parts and '\\' not in path
+        assert observed.get(path)==(row['SHA256'],row['Bytes']),path
+        witness.update(path.encode()+b'\0'+row['SHA256'].encode()+b'\0'+str(row['Bytes']).encode()+b'\n');size+=row['Bytes']
+    assert witness.hexdigest()==ART09_WITNESS and size==ART09_BYTES
+    assert added[ART09_PREFIX+'MANIFEST.json']['SHA256']==ART09_CHECKPOINT_SHA
+    old=hashlib.sha256();count=total=0
+    for path,(h,n) in sorted(observed.items()):
+        if path in added:continue
+        old.update(path.encode()+b'\0'+h.encode()+b'\n');count+=1;total+=n
+    assert {'Files':count,'Bytes':total,'SHA256':old.hexdigest()}==ART09_BASE_ART
+    changes=doc['VerificationDeltas'];assert all(set(r)=={'Path','BaseSHA256','BaseBytes','SHA256','Bytes','Reason'} for r in changes)
+    by={r['Path']:r for r in changes};assert len(by)==len(changes)==2 and set(by)==set(ART09_TEST_BASE)
+    for p,row in by.items():
+        assert (row['BaseSHA256'],row['BaseBytes'])==(ART09_TEST_BASE[p]['SHA256'],ART09_TEST_BASE[p]['Bytes']) and row['Reason'] and row['SHA256']!=row['BaseSHA256']
+        data=verify_override[p] if verify_override and p in verify_override else (ROOT/p).read_bytes()
+        assert (digest(data),len(data))==(row['SHA256'],row['Bytes']),p
+    return added,by
+ART09_ADDED,ART09_VERIFIER=exact_art09(ART09_DOC)
+# Only exact successor-verified additions are excluded from the historical
+# checkpoint08 witness; any unknown path fails exact_art09 before this.
+ART08_OBSERVED={p:r for p,r in ART09_FULL_OBSERVED.items() if p not in ART09_ADDED}
+art09_checkpoint=json.loads((ROOT/(ART09_PREFIX+'MANIFEST.json')).read_text())
+assert art09_checkpoint['DistinctModelFamiliesOrSystems']==1 and art09_checkpoint['AcceptedFamily']=='East Deep Crystalbound Ruin' and art09_checkpoint['NativeStudioVerified'] is False and art09_checkpoint['GameplayActivated'] is False
+assert art09_checkpoint['OriginalOwnerDeliveryManifestSHA256']==ART09_OWNER_SHA and len(ART09_MODELS)==art09_checkpoint['ActualNewRawGLBCount']==2
+assert {r['Triangles'] for r in ART09_MODELS.values()}=={4996,3080}
+assert max(r['MaxIndividualMeshTriangles'] for r in ART09_MODELS.values())==art09_checkpoint['MaxIndividualNewMeshTriangles']<20000
+assert {r['Path']:{k:r[k]for k in ('Triangles','MaxIndividualMeshTriangles','MeshCount')}for r in art09_checkpoint['Models']}==ART09_MODELS
+art09_owner_path=ART09_OWNER_PREFIX+'EAST_DEEP_CRYSTALBOUND_RUIN_DELIVERY_MANIFEST.json'
+assert digest((ROOT/art09_owner_path).read_bytes())==ART09_OWNER_SHA
+art09_owner=json.loads((ROOT/art09_owner_path).read_text());assert len(art09_owner['rows'])==13
+art09_files={r['Path']:r for r in art09_checkpoint['Files']}
+assert len(art09_files)==len(art09_checkpoint['Files'])==ART09_COUNT-1 and set(art09_files)==set(ART09_ADDED)-{ART09_PREFIX+'MANIFEST.json'}
+assert set(art09_files)=={ART09_OWNER_PREFIX+r['path'] for r in art09_owner['rows']}|{art09_owner_path}
+for r in art09_owner['rows']:
+    f=art09_files[ART09_OWNER_PREFIX+r['path']]
+    assert (f['OriginalSourceSHA256'],f['OriginalSourceBytes'])==(r['sha256'],r['bytes'])
+for p,r in art09_files.items():
+    assert (r['SHA256'],r['Bytes'])==(ART09_ADDED[p]['SHA256'],ART09_ADDED[p]['Bytes']) and r['NativeVerified'] is False,p
+    if 'SourceWhitespaceOnlyDerivative' not in r:assert (r['OriginalSourceSHA256'],r['OriginalSourceBytes'])==(r['SHA256'],r['Bytes']),p
+# Reconstruct exact original source from two whitespace-only edits and prove AST.
+import ast
+art09_ws={p:r['SourceWhitespaceOnlyDerivative']for p,r in art09_files.items()if 'SourceWhitespaceOnlyDerivative'in r};p=ART09_OWNER_PREFIX+'source/build_east_deep_cathedral.py'
+assert set(art09_ws)=={p} and art09_checkpoint['SourceWhitespaceOnlyDerivatives']==1
+d=art09_ws[p];assert d['Kind']=='ExactTrailingASCIIWhitespaceRemoval' and d['BehaviorASTUnchanged'] is True and d['Edits']==[{'Line':10,'RemovedTrailingWhitespace':' '},{'Line':147,'RemovedTrailingWhitespace':' '}]
+normalized=(ROOT/p).read_bytes();lines=normalized.splitlines(keepends=True)
+for edit in d['Edits']:
+    i=edit['Line']-1;line=lines[i];assert line.endswith(b'\n')and line[:-1]==line[:-1].rstrip(b' \t');lines[i]=line[:-1]+edit['RemovedTrailingWhitespace'].encode()+b'\n'
+original=b''.join(lines);r=art09_files[p];assert (digest(original),len(original))==(r['OriginalSourceSHA256'],r['OriginalSourceBytes'])
+before=ast.dump(ast.parse(original),include_attributes=False);assert before==ast.dump(ast.parse(normalized),include_attributes=False)and digest(before.encode())==d['BehaviorASTSHA256']
+assert len(art09_checkpoint['CompressedEditableMasterDecompressedPrivacyChecks'])==2
+for r in art09_checkpoint['CompressedEditableMasterDecompressedPrivacyChecks']:
+    assert r['PrivatePatternMatches']==0 and art09_files[ART09_OWNER_PREFIX+r['SourceRelative']]['SHA256']==r['OriginalSHA256']
+
 
 def exact_art08(doc,observed=ART08_OBSERVED,verify_override=None):
     assert set(doc)=={'BaseCommit','HistoricalFixedSuccessorSHA256','Scope','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactAddedArtWitnessSHA256','ExactAddedFileCount','ExactAddedBytes','CheckpointManifestSHA256','AddedArtFiles','VerificationDeltas','NativeStudioVerified','GameplayActivated'}
@@ -323,8 +420,9 @@ def exact_art08(doc,observed=ART08_OBSERVED,verify_override=None):
     by={r['Path']:r for r in changes};assert len(by)==len(changes)==2 and set(by)==set(ART08_TEST_BASE)
     for p,row in by.items():
         assert (row['BaseSHA256'],row['BaseBytes'])==(ART08_TEST_BASE[p]['SHA256'],ART08_TEST_BASE[p]['Bytes']) and row['Reason'] and row['SHA256']!=row['BaseSHA256']
+        successor=ART09_VERIFIER[p];assert (successor['BaseSHA256'],successor['BaseBytes'])==(row['SHA256'],row['Bytes']),p
         data=verify_override[p] if verify_override and p in verify_override else (ROOT/p).read_bytes()
-        assert (digest(data),len(data))==(row['SHA256'],row['Bytes']),p
+        assert (digest(data),len(data))==(successor['SHA256'],successor['Bytes']),p
     return added,by
 ART08_ADDED,ART08_VERIFIER=exact_art08(ART08_DOC)
 art08_checkpoint=json.loads((ROOT/(ART08_PREFIX+'MANIFEST.json')).read_text())
@@ -361,7 +459,8 @@ for alias in art08_checkpoint['LogicalSourceAliases']:
 def art08_current(path,old):
     if path not in ART08_VERIFIER:return old
     row=ART08_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
-    return row
+    successor=ART09_VERIFIER[path];assert (successor['BaseSHA256'],successor['BaseBytes'])==(row['SHA256'],row['Bytes']),path
+    return successor
 
 def exact_fixed(doc,override=None):
     assert set(doc)=={'BaseCommit','HistoricalGuardManifestSHA256','Scope','BaseFileWitnessSHA256','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','Files'}
@@ -555,6 +654,8 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in ART08_VERIFIER:
             row=ART08_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
+        if path in ART09_VERIFIER:
+            row=ART09_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
@@ -699,3 +800,22 @@ wrong_art=copy.deepcopy(ART08_DOC);wrong_art['VerificationDeltas'][0]['BaseSHA25
 wrong_art=copy.deepcopy(ART08_DOC);wrong_art['NativeStudioVerified']=True;must_fail(lambda:exact_art08(wrong_art))
 new_verifier=next(iter(ART08_VERIFIER));must_fail(lambda:exact_art08(ART08_DOC,verify_override={new_verifier:(ROOT/new_verifier).read_bytes()+b'\n'}))
 print(f'PASS exact art checkpoint08: {len(ART08_ADDED)} approved add-only files, 172 actual GLBs under 20k, 35 families/systems incl 29 fish; all original 1035 art files preserved, no native activation; exact tamper negatives passed')
+
+# Exact successor negative cases: altered/omitted prior or new rows, unknown
+# additions, path escapes, changed predecessor/verifier and false native claim.
+old09=next(p for p in ART09_FULL_OBSERVED if p not in ART09_ADDED)
+new09=next(iter(ART09_ADDED))
+bad=dict(ART09_FULL_OBSERVED);bad[old09]=('0'*64,bad[old09][1]);must_fail(lambda:exact_art09(ART09_DOC,bad))
+bad=dict(ART09_FULL_OBSERVED);bad.pop(old09);must_fail(lambda:exact_art09(ART09_DOC,bad))
+bad=dict(ART09_FULL_OBSERVED);bad[new09]=('0'*64,bad[new09][1]);must_fail(lambda:exact_art09(ART09_DOC,bad))
+bad=dict(ART09_FULL_OBSERVED);bad.pop(new09);must_fail(lambda:exact_art09(ART09_DOC,bad))
+bad=dict(ART09_FULL_OBSERVED);bad[ART09_PREFIX+'unauthorized.png']=('0'*64,1);must_fail(lambda:exact_art09(ART09_DOC,bad))
+bad=dict(ART09_FULL_OBSERVED);bad['art/unreviewed_extra.png']=('0'*64,1);must_fail(lambda:exact_art09(ART09_DOC,bad))
+wrong=copy.deepcopy(ART09_DOC);wrong['AddedArtFiles'].append(copy.deepcopy(wrong['AddedArtFiles'][0]));must_fail(lambda:exact_art09(wrong))
+wrong=copy.deepcopy(ART09_DOC);wrong['AddedArtFiles'][0]['Path']=old09;must_fail(lambda:exact_art09(wrong))
+wrong=copy.deepcopy(ART09_DOC);wrong['AddedArtFiles'][0]['Path']=ART09_PREFIX+'../forged.glb';must_fail(lambda:exact_art09(wrong))
+wrong=copy.deepcopy(ART09_DOC);wrong['AddedArtFiles'][0]['Path']='assets/unapproved.glb';must_fail(lambda:exact_art09(wrong))
+wrong=copy.deepcopy(ART09_DOC);wrong['VerificationDeltas'][0]['BaseSHA256']='0'*64;must_fail(lambda:exact_art09(wrong))
+wrong=copy.deepcopy(ART09_DOC);wrong['NativeStudioVerified']=True;must_fail(lambda:exact_art09(wrong))
+q=next(iter(ART09_VERIFIER));must_fail(lambda:exact_art09(ART09_DOC,verify_override={q:(ROOT/q).read_bytes()+b'\n'}))
+print('PASS exact art checkpoint09: one genuine selected East Deep landmark, 2 actual GLBs under 20k, all 1873 prior art rows and runtime trees preserved, no native activation; 13 exact tamper negatives')

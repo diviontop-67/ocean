@@ -1,0 +1,171 @@
+{
+  "Schema": "TempestTideArtCheckpoint09EastCrystalboundRuinV1",
+  "BaseCommit": "e4cc6c7d69a7da9aa4df428b7efdd6ccf0db5a05",
+  "DistinctModelFamiliesOrSystems": 1,
+  "AcceptedFamily": "East Deep Crystalbound Ruin",
+  "OriginalOwnerDeliveryManifestSHA256": "33b8a88fb5fc697ba086bb798e561532ab1b146e945d69d53beedb73b9b3b5ae",
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "SourceOnly": true,
+  "ActualNewRawGLBCount": 2,
+  "MaxIndividualNewMeshTriangles": 816,
+  "Models": [
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/models/EastDeep_RuinedCavern_lod1.glb",
+      "Triangles": 3080,
+      "MaxIndividualMeshTriangles": 560,
+      "MeshCount": 14
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/models/EastDeep_RuinedCavern_near.glb",
+      "Triangles": 4996,
+      "MaxIndividualMeshTriangles": 816,
+      "MeshCount": 14
+    }
+  ],
+  "Files": [
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/EAST_DEEP_CRYSTALBOUND_RUIN_DELIVERY_MANIFEST.json",
+      "OriginalSourceSHA256": "33b8a88fb5fc697ba086bb798e561532ab1b146e945d69d53beedb73b9b3b5ae",
+      "OriginalSourceBytes": 2659,
+      "NativeVerified": false,
+      "SHA256": "33b8a88fb5fc697ba086bb798e561532ab1b146e945d69d53beedb73b9b3b5ae",
+      "Bytes": 2659
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/models/EastDeep_RuinedCavern_lod1.blend",
+      "OriginalSourceSHA256": "3d77a3e8bf7910986b5d36ffaae1c08eeba50ace07121114e30a8ffb5a69bc46",
+      "OriginalSourceBytes": 135576,
+      "NativeVerified": false,
+      "SHA256": "3d77a3e8bf7910986b5d36ffaae1c08eeba50ace07121114e30a8ffb5a69bc46",
+      "Bytes": 135576
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/models/EastDeep_RuinedCavern_lod1.glb",
+      "OriginalSourceSHA256": "60208ea3335146f13434950acb257bae76475f3a62a6cc860e6a38be5dd1c045",
+      "OriginalSourceBytes": 188292,
+      "NativeVerified": false,
+      "SHA256": "60208ea3335146f13434950acb257bae76475f3a62a6cc860e6a38be5dd1c045",
+      "Bytes": 188292
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/models/EastDeep_RuinedCavern_near.blend",
+      "OriginalSourceSHA256": "94c8030ef254f3029b1ec13edecd8cb1068c63951ad1f4a7c88add7ae9f149e5",
+      "OriginalSourceBytes": 159227,
+      "NativeVerified": false,
+      "SHA256": "94c8030ef254f3029b1ec13edecd8cb1068c63951ad1f4a7c88add7ae9f149e5",
+      "Bytes": 159227
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/models/EastDeep_RuinedCavern_near.glb",
+      "OriginalSourceSHA256": "20d22ae88a4055e286422f45d34d661c58be76953c4835bb3b289a3fb99c6da1",
+      "OriginalSourceBytes": 288356,
+      "NativeVerified": false,
+      "SHA256": "20d22ae88a4055e286422f45d34d661c58be76953c4835bb3b289a3fb99c6da1",
+      "Bytes": 288356
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/previews/EastDeep_Cavern_HERO_ACTUAL.png",
+      "OriginalSourceSHA256": "9ea4c819ddb0971b250ab10d476e199e6aabc3d51001a06042d49c1585849de9",
+      "OriginalSourceBytes": 1683525,
+      "NativeVerified": false,
+      "SHA256": "9ea4c819ddb0971b250ab10d476e199e6aabc3d51001a06042d49c1585849de9",
+      "Bytes": 1683525
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/reports/ACTUAL_COMPONENT_CONTACT_GRAPH.json",
+      "OriginalSourceSHA256": "047d536049e997cc563313053838db8b3f68fcd2c58d5ae48f0d7741359a7042",
+      "OriginalSourceBytes": 278,
+      "NativeVerified": false,
+      "SHA256": "047d536049e997cc563313053838db8b3f68fcd2c58d5ae48f0d7741359a7042",
+      "Bytes": 278
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/reports/EXACT_ACTUAL_GLBS_ROUNDTRIP.json",
+      "OriginalSourceSHA256": "cc8a1eff92b8916b5556a5a341cd67e71ccb811ae9d6bdab3ac6e849d4be0a73",
+      "OriginalSourceBytes": 15136,
+      "NativeVerified": false,
+      "SHA256": "cc8a1eff92b8916b5556a5a341cd67e71ccb811ae9d6bdab3ac6e849d4be0a73",
+      "Bytes": 15136
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/reports/EastDeep_RuinedCavern_lod1_source.json",
+      "OriginalSourceSHA256": "e548bd8206d27b3114a82d14a2e14e0e8a25b4ca24bf45f19df66088cccfd88d",
+      "OriginalSourceBytes": 1410,
+      "NativeVerified": false,
+      "SHA256": "e548bd8206d27b3114a82d14a2e14e0e8a25b4ca24bf45f19df66088cccfd88d",
+      "Bytes": 1410
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/reports/EastDeep_RuinedCavern_near_source.json",
+      "OriginalSourceSHA256": "52a84ee8dec7fb5d67997a3ed2d3e570d19df80bbec5570aa7382cac6922a283",
+      "OriginalSourceBytes": 1414,
+      "NativeVerified": false,
+      "SHA256": "52a84ee8dec7fb5d67997a3ed2d3e570d19df80bbec5570aa7382cac6922a283",
+      "Bytes": 1414
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/source/build_east_deep_cathedral.py",
+      "OriginalSourceSHA256": "279377f57494e2304a90d3a0173476dd87444ee44e10c74b2bcaa4cccedf2192",
+      "OriginalSourceBytes": 16002,
+      "NativeVerified": false,
+      "SourceWhitespaceOnlyDerivative": {
+        "Kind": "ExactTrailingASCIIWhitespaceRemoval",
+        "Edits": [
+          {
+            "Line": 10,
+            "RemovedTrailingWhitespace": " "
+          },
+          {
+            "Line": 147,
+            "RemovedTrailingWhitespace": " "
+          }
+        ],
+        "BehaviorASTUnchanged": true,
+        "BehaviorASTSHA256": "0cf4e3aadae3f60a5181e61748d3900be6bd125adc44766ca16741e435e6a8c8"
+      },
+      "SHA256": "7086b628d261500710a65dd01010d25592d25af663c6eed10f0cd89c3c13bad2",
+      "Bytes": 16000
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/source/check_connected_components.py",
+      "OriginalSourceSHA256": "a5faa1c1867e96bbc5c8e345ee3ce495cffdc0a8eb985ec04562c42f51c22872",
+      "OriginalSourceBytes": 2194,
+      "NativeVerified": false,
+      "SHA256": "a5faa1c1867e96bbc5c8e345ee3ce495cffdc0a8eb985ec04562c42f51c22872",
+      "Bytes": 2194
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/source/render_actual_raw.py",
+      "OriginalSourceSHA256": "e4a7a842f30827de8a0b56efeb746fa1464ef052c239d8b0eb1f212c30d307b0",
+      "OriginalSourceBytes": 2707,
+      "NativeVerified": false,
+      "SHA256": "e4a7a842f30827de8a0b56efeb746fa1464ef052c239d8b0eb1f212c30d307b0",
+      "Bytes": 2707
+    },
+    {
+      "Path": "art/ocean_checkpoint_09/east_deep_cathedral_root/source/verify_actual_roundtrip.py",
+      "OriginalSourceSHA256": "b29eb27ecfa465d72c4d55aee7cc29d357039c71c6c5932a7163c764578d7ac5",
+      "OriginalSourceBytes": 3222,
+      "NativeVerified": false,
+      "SHA256": "b29eb27ecfa465d72c4d55aee7cc29d357039c71c6c5932a7163c764578d7ac5",
+      "Bytes": 3222
+    }
+  ],
+  "CompressedEditableMasterDecompressedPrivacyChecks": [
+    {
+      "SourceRelative": "models/EastDeep_RuinedCavern_lod1.blend",
+      "OriginalSHA256": "3d77a3e8bf7910986b5d36ffaae1c08eeba50ace07121114e30a8ffb5a69bc46",
+      "DecompressedSHA256": "581e5c5ec4d972178651673acbf943d257588229aab6060aa1e9cd34318cc975",
+      "PrivatePatternMatches": 0
+    },
+    {
+      "SourceRelative": "models/EastDeep_RuinedCavern_near.blend",
+      "OriginalSHA256": "94c8030ef254f3029b1ec13edecd8cb1068c63951ad1f4a7c88add7ae9f149e5",
+      "DecompressedSHA256": "3ef7a3630d06d12b8bba5466b764b181b3d5e21cca258c49efd41b1b39c5efdd",
+      "PrivatePatternMatches": 0
+    }
+  ],
+  "SourceWhitespaceOnlyDerivatives": 1,
+  "Scope": "Only approved East Deep landmark original source art and actual source-level proof; no runtime/native asset deployment or placement authority. Exact previous art bytes retained."
+}
