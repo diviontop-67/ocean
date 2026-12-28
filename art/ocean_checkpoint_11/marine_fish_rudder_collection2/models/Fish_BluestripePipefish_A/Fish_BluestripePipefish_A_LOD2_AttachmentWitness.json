@@ -1,0 +1,17 @@
+{
+  "rawSha256": "bc964a4f04a83558c3b33a9c45b35620cdeb4f1d55bd47464258212fa0c06d63",
+  "file": "Fish_BluestripePipefish_A_LOD2.glb",
+  "trueTriangleIslandsAfterPositionWeld": 7,
+  "islandTriangleCounts": [
+    964,
+    160,
+    140,
+    116,
+    116,
+    86,
+    86
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

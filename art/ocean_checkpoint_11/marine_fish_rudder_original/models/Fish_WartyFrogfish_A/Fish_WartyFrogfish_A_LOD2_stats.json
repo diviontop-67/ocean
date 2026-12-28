@@ -1,0 +1,76 @@
+{
+  "triangles": 1814,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 1,
+  "animations": [
+    "Fish_WartyFrogfish_A_Active",
+    "Fish_WartyFrogfish_A_Cruise",
+    "Fish_WartyFrogfish_A_Escape",
+    "Fish_WartyFrogfish_A_Recovery",
+    "Fish_WartyFrogfish_A_Restraint",
+    "Fish_WartyFrogfish_A_Stunned",
+    "Fish_WartyFrogfish_A_Tell"
+  ],
+  "bytes": 435880,
+  "sha256": "a299b214ea215c0b6412c887012b61c5b899914acd3ce465b4be6751c9d51f03",
+  "variant": "Fish_WartyFrogfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.7999999523162842,
+      -1.4225614070892334,
+      -1.379014015197754
+    ],
+    "max": [
+      1.8081358671188354,
+      1.4225614070892334,
+      1.2404969930648804
+    ],
+    "dimensions": [
+      3.6081358194351196,
+      2.845122814178467,
+      2.6195110082626343
+    ]
+  },
+  "periods": {
+    "Fish_WartyFrogfish_A_Cruise": 0.9666666666666667,
+    "Fish_WartyFrogfish_A_Tell": 1.6,
+    "Fish_WartyFrogfish_A_Active": 0.8333333333333334,
+    "Fish_WartyFrogfish_A_Escape": 0.7666666666666667,
+    "Fish_WartyFrogfish_A_Recovery": 1.3333333333333333,
+    "Fish_WartyFrogfish_A_Stunned": 1.6,
+    "Fish_WartyFrogfish_A_Restraint": 1.1666666666666667
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.3903539180755615,
+        0.7259594202041626,
+        0.2712405323982239
+      ],
+      "outwardNormal": [
+        0.45055755972862244,
+        0.8298549652099609,
+        0.3291482627391815
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.3903539180755615,
+        -0.7259594202041626,
+        0.2712405323982239
+      ],
+      "outwardNormal": [
+        0.45055755972862244,
+        -0.8298549652099609,
+        0.3291482627391815
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/frogfish ; taxon confirmation https://www.aquariumofpacific.org/news/story/animal_updates_fall_2023",
+  "noPBRScaleTexture": true
+}

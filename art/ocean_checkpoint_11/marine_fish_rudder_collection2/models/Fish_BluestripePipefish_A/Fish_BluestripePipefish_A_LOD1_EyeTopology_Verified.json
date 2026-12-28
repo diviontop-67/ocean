@@ -1,0 +1,62 @@
+{
+  "file": "Fish_BluestripePipefish_A_LOD1.glb",
+  "sha256": "9f42409c339d3d85c1de4009b07dd590c3b3fd94e4b7b3f2996a5832a300f118",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 224,
+  "sharedSkullEyePositions": 32,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 107,
+          "sampled": 112,
+          "fraction": 0.9553571428571429
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 109,
+          "sampled": 112,
+          "fraction": 0.9732142857142857
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rawSha256": "d92baaab25a11508805e6173c2dabdc346649826a4aeb2ee59ac8421ee5b50ac",
+  "file": "Fish_WartyFrogfish_A_LOD1.glb",
+  "trueTriangleIslandsAfterPositionWeld": 12,
+  "islandTriangleCounts": [
+    1084,
+    276,
+    252,
+    252,
+    220,
+    220,
+    92,
+    92,
+    76,
+    76,
+    44,
+    38
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

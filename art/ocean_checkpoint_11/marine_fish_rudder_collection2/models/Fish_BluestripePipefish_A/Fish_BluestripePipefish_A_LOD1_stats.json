@@ -1,0 +1,76 @@
+{
+  "triangles": 2460,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 11,
+  "images": 1,
+  "animations": [
+    "Fish_BluestripePipefish_A_Active",
+    "Fish_BluestripePipefish_A_Cruise",
+    "Fish_BluestripePipefish_A_Escape",
+    "Fish_BluestripePipefish_A_Recovery",
+    "Fish_BluestripePipefish_A_Restraint",
+    "Fish_BluestripePipefish_A_Stunned",
+    "Fish_BluestripePipefish_A_Tell"
+  ],
+  "bytes": 494328,
+  "sha256": "9f42409c339d3d85c1de4009b07dd590c3b3fd94e4b7b3f2996a5832a300f118",
+  "variant": "Fish_BluestripePipefish_A_LOD1",
+  "restBounds": {
+    "min": [
+      -2.9000000953674316,
+      -0.3190000057220459,
+      -0.3073999881744385
+    ],
+    "max": [
+      2.9000000953674316,
+      0.3190000057220459,
+      0.37119999527931213
+    ],
+    "dimensions": [
+      5.800000190734863,
+      0.6380000114440918,
+      0.6785999834537506
+    ]
+  },
+  "periods": {
+    "Fish_BluestripePipefish_A_Cruise": 0.8333333333333334,
+    "Fish_BluestripePipefish_A_Tell": 1.4,
+    "Fish_BluestripePipefish_A_Active": 0.7333333333333333,
+    "Fish_BluestripePipefish_A_Escape": 0.6666666666666666,
+    "Fish_BluestripePipefish_A_Recovery": 1.1666666666666667,
+    "Fish_BluestripePipefish_A_Stunned": 1.4,
+    "Fish_BluestripePipefish_A_Restraint": 1.0
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.9604841470718384,
+        0.14495772123336792,
+        0.11118375509977341
+      ],
+      "outwardNormal": [
+        0.3323216438293457,
+        0.8618442416191101,
+        0.38312771916389465
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.9604841470718384,
+        -0.14495772123336792,
+        0.11118375509977341
+      ],
+      "outwardNormal": [
+        0.3323216438293457,
+        -0.8618442416191101,
+        0.38312771916389465
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "FAO Western Indian Ocean identification guide https://www.fao.org/fishery/docs/CDrom/bobp/cd1/Bobp/Publns/MAG/021.pdf ; Fishes of Australia https://fishesofaustralia.net.au/home/species/1525",
+  "noPBRScaleTexture": true
+}

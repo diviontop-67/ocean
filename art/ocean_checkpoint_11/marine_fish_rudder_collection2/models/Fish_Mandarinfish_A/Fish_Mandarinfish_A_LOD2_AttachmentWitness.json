@@ -1,0 +1,21 @@
+{
+  "rawSha256": "43430190d1023585251981f3283eb34c198f413bbb17256fd351e0e0aef440f0",
+  "file": "Fish_Mandarinfish_A_LOD2.glb",
+  "trueTriangleIslandsAfterPositionWeld": 11,
+  "islandTriangleCounts": [
+    816,
+    188,
+    188,
+    160,
+    140,
+    140,
+    140,
+    104,
+    104,
+    86,
+    86
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

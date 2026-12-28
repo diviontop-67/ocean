@@ -1,0 +1,62 @@
+{
+  "file": "Fish_StoplightParrotfish_A_LOD1.glb",
+  "sha256": "73ac64328a261a81aeb1dfbcc142a99fc951c0dba59bd2a81d5362fdf778acaa",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 224,
+  "sharedSkullEyePositions": 32,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 96,
+          "sampled": 112,
+          "fraction": 0.8571428571428571
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 96,
+          "sampled": 112,
+          "fraction": 0.8571428571428571
+        }
+      }
+    }
+  ]
+}

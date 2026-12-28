@@ -1,0 +1,62 @@
+{
+  "file": "Fish_Mandarinfish_A.glb",
+  "sha256": "db96c06058abb3b980238b18545f28fe974134a50baf22265ecfdb3932b46dc4",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 448,
+  "sharedSkullEyePositions": 64,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 32,
+      "visibility": {
+        "outward": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 213,
+          "sampled": 224,
+          "fraction": 0.9508928571428571
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 32,
+      "visibility": {
+        "outward": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 212,
+          "sampled": 224,
+          "fraction": 0.9464285714285714
+        }
+      }
+    }
+  ]
+}

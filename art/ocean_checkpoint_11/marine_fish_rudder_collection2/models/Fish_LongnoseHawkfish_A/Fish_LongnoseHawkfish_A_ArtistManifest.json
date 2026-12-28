@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "LONGNOSE_HAWKFISH",
+  "DisplayName": "Longnose Hawkfish",
+  "ReferenceTaxon": "Oxycirrhites typus",
+  "Reference": "Australian Museum https://australian.museum/learn/animals/fishes/longnose-hawkfish-oxycirrhites-typus/ ; Smithsonian Tropical Research Institute https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1594",
+  "ArtistLengthStuds": 3.95,
+  "CandidateRenderEnvelopeRadiusNotGameplay": 1.1,
+  "OriginalAtlasSHA256": "51264999c742019de42b190fcc0a2a8451c146b3a4e574d4a3201ea32cbf2809",
+  "Variants": [
+    {
+      "triangles": 5292,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_LongnoseHawkfish_A_Active",
+        "Fish_LongnoseHawkfish_A_Cruise",
+        "Fish_LongnoseHawkfish_A_Escape",
+        "Fish_LongnoseHawkfish_A_Recovery",
+        "Fish_LongnoseHawkfish_A_Restraint",
+        "Fish_LongnoseHawkfish_A_Stunned",
+        "Fish_LongnoseHawkfish_A_Tell"
+      ],
+      "bytes": 952360,
+      "sha256": "9c543dea95900fc96049f729b1001c4b0444797f38792f3db7119d07746e32e8",
+      "variant": "Fish_LongnoseHawkfish_A",
+      "restBounds": {
+        "min": [
+          -1.975000023841858,
+          -0.9111493229866028,
+          -0.8798896670341492
+        ],
+        "max": [
+          1.975000023841858,
+          0.9111493229866028,
+          0.8960703015327454
+        ],
+        "dimensions": [
+          3.950000047683716,
+          1.8222986459732056,
+          1.7759599685668945
+        ]
+      },
+      "periods": {
+        "Fish_LongnoseHawkfish_A_Cruise": 0.7333333333333333,
+        "Fish_LongnoseHawkfish_A_Tell": 1.2333333333333334,
+        "Fish_LongnoseHawkfish_A_Active": 0.6333333333333333,
+        "Fish_LongnoseHawkfish_A_Escape": 0.6,
+        "Fish_LongnoseHawkfish_A_Recovery": 1.0333333333333334,
+        "Fish_LongnoseHawkfish_A_Stunned": 1.2333333333333334,
+        "Fish_LongnoseHawkfish_A_Restraint": 0.9
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.101521372795105,
+            0.2988784611225128,
+            0.17198635637760162
+          ],
+          "outwardNormal": [
+            0.35207512974739075,
+            0.8823994398117065,
+            0.3121127188205719
+          ],
+          "sharedBoundaryVertexCount": 28
+        },
+        {
+          "surfacePoint": [
+            1.101521372795105,
+            -0.2988784611225128,
+            0.17198635637760162
+          ],
+          "outwardNormal": [
+            0.35207512974739075,
+            -0.8823994398117065,
+            0.3121127188205719
+          ],
+          "sharedBoundaryVertexCount": 28
+        }
+      ],
+      "originalReference": "Australian Museum https://australian.museum/learn/animals/fishes/longnose-hawkfish-oxycirrhites-typus/ ; Smithsonian Tropical Research Institute https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1594",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 3268,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_LongnoseHawkfish_A_Active",
+        "Fish_LongnoseHawkfish_A_Cruise",
+        "Fish_LongnoseHawkfish_A_Escape",
+        "Fish_LongnoseHawkfish_A_Recovery",
+        "Fish_LongnoseHawkfish_A_Restraint",
+        "Fish_LongnoseHawkfish_A_Stunned",
+        "Fish_LongnoseHawkfish_A_Tell"
+      ],
+      "bytes": 651512,
+      "sha256": "6bd0866c6d5b6686b65d9b129a0142d346ce8674575d6a45980adad25fad4bf7",
+      "variant": "Fish_LongnoseHawkfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.975000023841858,
+          -0.9089385271072388,
+          -0.8733159303665161
+        ],
+        "max": [
+          1.975000023841858,
+          0.9089385271072388,
+          0.8961628079414368
+        ],
+        "dimensions": [
+          3.950000047683716,
+          1.8178770542144775,
+          1.7694787383079529
+        ]
+      },
+      "periods": {
+        "Fish_LongnoseHawkfish_A_Cruise": 0.7333333333333333,
+        "Fish_LongnoseHawkfish_A_Tell": 1.2333333333333334,
+        "Fish_LongnoseHawkfish_A_Active": 0.6333333333333333,
+        "Fish_LongnoseHawkfish_A_Escape": 0.6,
+        "Fish_LongnoseHawkfish_A_Recovery": 1.0333333333333334,
+        "Fish_LongnoseHawkfish_A_Stunned": 1.2333333333333334,
+        "Fish_LongnoseHawkfish_A_Restraint": 0.9
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.101521372795105,
+            0.2988784611225128,
+            0.17198635637760162
+          ],
+          "outwardNormal": [
+            0.35207512974739075,
+            0.8823994398117065,
+            0.3121127188205719
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.101521372795105,
+            -0.2988784611225128,
+            0.17198635637760162
+          ],
+          "outwardNormal": [
+            0.35207512974739075,
+            -0.8823994398117065,
+            0.3121127188205719
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "originalReference": "Australian Museum https://australian.museum/learn/animals/fishes/longnose-hawkfish-oxycirrhites-typus/ ; Smithsonian Tropical Research Institute https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1594",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2148,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_LongnoseHawkfish_A_Active",
+        "Fish_LongnoseHawkfish_A_Cruise",
+        "Fish_LongnoseHawkfish_A_Escape",
+        "Fish_LongnoseHawkfish_A_Recovery",
+        "Fish_LongnoseHawkfish_A_Restraint",
+        "Fish_LongnoseHawkfish_A_Stunned",
+        "Fish_LongnoseHawkfish_A_Tell"
+      ],
+      "bytes": 500956,
+      "sha256": "ff53dc3d627ce85eb7460f4e0c1b4520f8c029a6b5ad24ecc04773d4ffa21b5d",
+      "variant": "Fish_LongnoseHawkfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.975000023841858,
+          -0.9013144373893738,
+          -0.8454264402389526
+        ],
+        "max": [
+          1.975000023841858,
+          0.9013144373893738,
+          0.8961628079414368
+        ],
+        "dimensions": [
+          3.950000047683716,
+          1.8026288747787476,
+          1.7415892481803894
+        ]
+      },
+      "periods": {
+        "Fish_LongnoseHawkfish_A_Cruise": 0.7333333333333333,
+        "Fish_LongnoseHawkfish_A_Tell": 1.2333333333333334,
+        "Fish_LongnoseHawkfish_A_Active": 0.6333333333333333,
+        "Fish_LongnoseHawkfish_A_Escape": 0.6,
+        "Fish_LongnoseHawkfish_A_Recovery": 1.0333333333333334,
+        "Fish_LongnoseHawkfish_A_Stunned": 1.2333333333333334,
+        "Fish_LongnoseHawkfish_A_Restraint": 0.9
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.101521372795105,
+            0.2988784611225128,
+            0.17198635637760162
+          ],
+          "outwardNormal": [
+            0.35207512974739075,
+            0.8823994398117065,
+            0.3121127188205719
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            1.101521372795105,
+            -0.2988784611225128,
+            0.17198635637760162
+          ],
+          "outwardNormal": [
+            0.35207512974739075,
+            -0.8823994398117065,
+            0.3121127188205719
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ],
+      "originalReference": "Australian Museum https://australian.museum/learn/animals/fishes/longnose-hawkfish-oxycirrhites-typus/ ; Smithsonian Tropical Research Institute https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1594",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

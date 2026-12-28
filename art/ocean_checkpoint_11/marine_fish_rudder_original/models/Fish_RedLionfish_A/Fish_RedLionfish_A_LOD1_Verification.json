@@ -1,0 +1,136 @@
+{
+  "file": "Fish_RedLionfish_A_LOD1.glb",
+  "sha256": "667d7190ab489c9ef9d42f8e57003723afad285753b0c43e59a223b404d0e546",
+  "triangles": 3996,
+  "largest_mesh": 3996,
+  "mesh_count": 1,
+  "bone_count": 13,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 11,
+  "weights_vertices": 8779,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 11988,
+  "rest_dims_Blender_X_Y_Z": [
+    4.400000333786011,
+    3.8047138452529907,
+    3.169489622116089
+  ],
+  "rest_min": [
+    -2.200000286102295,
+    -1.9023568630218506,
+    -1.4621291160583496
+  ],
+  "rest_max": [
+    2.200000047683716,
+    1.9023569822311401,
+    1.7073605060577393
+  ],
+  "actual_runtime_normalize": 0.9999999241395489,
+  "max_animated_radius": 2.334920291042575,
+  "canonical_radius_limit": 3.3301651610693423,
+  "max_animated_vertical_half": 1.707360376536601,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_RedLionfish_A_Active_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.0
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.9481842547227715,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.3317676725467877,
+      "pose_vertical_half_studs": 1.707360376536601
+    },
+    {
+      "clip": "Fish_RedLionfish_A_Cruise_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.6270030784864018,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.321413992582232,
+      "pose_vertical_half_studs": 1.707360376536601
+    },
+    {
+      "clip": "Fish_RedLionfish_A_Escape_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        22.399999618530273
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 1.013770319548541,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.334920291042575,
+      "pose_vertical_half_studs": 1.707360376536601
+    },
+    {
+      "clip": "Fish_RedLionfish_A_Recovery_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        37.60000228881836
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.33535323768611797,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.308621481630684,
+      "pose_vertical_half_studs": 1.707360376536601
+    },
+    {
+      "clip": "Fish_RedLionfish_A_Restraint_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        33.599998474121094
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.7905320959579477,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.3276286545956446,
+      "pose_vertical_half_studs": 1.707360376536601
+    },
+    {
+      "clip": "Fish_RedLionfish_A_Stunned_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        45.599998474121094
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.0842521245075925,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.2958349264989404,
+      "pose_vertical_half_studs": 1.707360376536601
+    },
+    {
+      "clip": "Fish_RedLionfish_A_Tell_Fish_RedLionfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        45.599998474121094
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.5031518041663446,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.3160942909756863,
+      "pose_vertical_half_studs": 1.707360376536601
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

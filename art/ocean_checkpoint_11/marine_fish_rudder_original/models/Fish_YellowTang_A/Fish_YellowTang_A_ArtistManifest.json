@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "YELLOW_TANG",
+  "DisplayName": "Yellow Tang",
+  "ReferenceTaxon": "Zebrasoma flavescens",
+  "Reference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/yellow_tang ; Georgia Aquarium https://www.georgiaaquarium.org/animal/yellow-tang/",
+  "ArtistLengthStuds": 3.4,
+  "CandidateRenderEnvelopeRadiusNotGameplay": 1.7,
+  "OriginalAtlasSHA256": "b1e1a525d7c77f49e47d60e3e8270fbfdd7ce33d498f30b70f83ea177a05bc86",
+  "Variants": [
+    {
+      "triangles": 4668,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_YellowTang_A_Active",
+        "Fish_YellowTang_A_Cruise",
+        "Fish_YellowTang_A_Escape",
+        "Fish_YellowTang_A_Recovery",
+        "Fish_YellowTang_A_Restraint",
+        "Fish_YellowTang_A_Stunned",
+        "Fish_YellowTang_A_Tell"
+      ],
+      "bytes": 789816,
+      "sha256": "aaab9a0d7b4a01cc95a0d824e64679428b89976390f68cd8675bd0617a5cd458",
+      "variant": "Fish_YellowTang_A",
+      "restBounds": {
+        "min": [
+          -1.7000000476837158,
+          -0.488951712846756,
+          -1.2070000171661377
+        ],
+        "max": [
+          1.7000000476837158,
+          0.488951712846756,
+          1.2920000553131104
+        ],
+        "dimensions": [
+          3.4000000953674316,
+          0.977903425693512,
+          2.499000072479248
+        ]
+      },
+      "periods": {
+        "Fish_YellowTang_A_Cruise": 0.7,
+        "Fish_YellowTang_A_Tell": 1.1333333333333333,
+        "Fish_YellowTang_A_Active": 0.6,
+        "Fish_YellowTang_A_Escape": 0.5666666666666667,
+        "Fish_YellowTang_A_Recovery": 0.9666666666666667,
+        "Fish_YellowTang_A_Stunned": 1.1333333333333333,
+        "Fish_YellowTang_A_Restraint": 0.8333333333333334
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.1170423030853271,
+            0.1970665007829666,
+            0.21708150207996368
+          ],
+          "outwardNormal": [
+            0.3330545723438263,
+            0.911304235458374,
+            0.24207280576229095
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.1170423030853271,
+            -0.1970665007829666,
+            0.21708150207996368
+          ],
+          "outwardNormal": [
+            0.3330545723438263,
+            -0.911304235458374,
+            0.24207280576229095
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "originalReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/yellow_tang ; Georgia Aquarium https://www.georgiaaquarium.org/animal/yellow-tang/",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2640,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_YellowTang_A_Active",
+        "Fish_YellowTang_A_Cruise",
+        "Fish_YellowTang_A_Escape",
+        "Fish_YellowTang_A_Recovery",
+        "Fish_YellowTang_A_Restraint",
+        "Fish_YellowTang_A_Stunned",
+        "Fish_YellowTang_A_Tell"
+      ],
+      "bytes": 496124,
+      "sha256": "aeaf9e67612aad5228be5483c3ea0e59d4f4afb2b25003a6ee35cbbbe10c5eff",
+      "variant": "Fish_YellowTang_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.7000000476837158,
+          -0.488951712846756,
+          -1.2070000171661377
+        ],
+        "max": [
+          1.7000000476837158,
+          0.488951712846756,
+          1.2920000553131104
+        ],
+        "dimensions": [
+          3.4000000953674316,
+          0.977903425693512,
+          2.499000072479248
+        ]
+      },
+      "periods": {
+        "Fish_YellowTang_A_Cruise": 0.7,
+        "Fish_YellowTang_A_Tell": 1.1333333333333333,
+        "Fish_YellowTang_A_Active": 0.6,
+        "Fish_YellowTang_A_Escape": 0.5666666666666667,
+        "Fish_YellowTang_A_Recovery": 0.9666666666666667,
+        "Fish_YellowTang_A_Stunned": 1.1333333333333333,
+        "Fish_YellowTang_A_Restraint": 0.8333333333333334
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.1170423030853271,
+            0.1970665007829666,
+            0.21708150207996368
+          ],
+          "outwardNormal": [
+            0.3330545723438263,
+            0.911304235458374,
+            0.24207280576229095
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            1.1170423030853271,
+            -0.1970665007829666,
+            0.21708150207996368
+          ],
+          "outwardNormal": [
+            0.3330545723438263,
+            -0.911304235458374,
+            0.24207280576229095
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ],
+      "originalReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/yellow_tang ; Georgia Aquarium https://www.georgiaaquarium.org/animal/yellow-tang/",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 1732,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_YellowTang_A_Active",
+        "Fish_YellowTang_A_Cruise",
+        "Fish_YellowTang_A_Escape",
+        "Fish_YellowTang_A_Recovery",
+        "Fish_YellowTang_A_Restraint",
+        "Fish_YellowTang_A_Stunned",
+        "Fish_YellowTang_A_Tell"
+      ],
+      "bytes": 355992,
+      "sha256": "b3e335769acc227a617ecd4f65b1b20dd421bbd1736d77a485403df681688dac",
+      "variant": "Fish_YellowTang_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.7000000476837158,
+          -0.488951712846756,
+          -1.2070000171661377
+        ],
+        "max": [
+          1.7000000476837158,
+          0.488951712846756,
+          1.2917481660842896
+        ],
+        "dimensions": [
+          3.4000000953674316,
+          0.977903425693512,
+          2.4987481832504272
+        ]
+      },
+      "periods": {
+        "Fish_YellowTang_A_Cruise": 0.7,
+        "Fish_YellowTang_A_Tell": 1.1333333333333333,
+        "Fish_YellowTang_A_Active": 0.6,
+        "Fish_YellowTang_A_Escape": 0.5666666666666667,
+        "Fish_YellowTang_A_Recovery": 0.9666666666666667,
+        "Fish_YellowTang_A_Stunned": 1.1333333333333333,
+        "Fish_YellowTang_A_Restraint": 0.8333333333333334
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.1170423030853271,
+            0.1970665007829666,
+            0.21708150207996368
+          ],
+          "outwardNormal": [
+            0.3330545723438263,
+            0.911304235458374,
+            0.24207280576229095
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            1.1170423030853271,
+            -0.1970665007829666,
+            0.21708150207996368
+          ],
+          "outwardNormal": [
+            0.3330545723438263,
+            -0.911304235458374,
+            0.24207280576229095
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ],
+      "originalReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/yellow_tang ; Georgia Aquarium https://www.georgiaaquarium.org/animal/yellow-tang/",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

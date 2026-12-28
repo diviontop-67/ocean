@@ -1,0 +1,20 @@
+{
+  "rawSha256": "debf0696c8de7cac45ee51d89927de2c1f214900ac30fa36059bc89114e58fab",
+  "file": "Fish_OcellarisClownfish_A.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    2132,
+    448,
+    416,
+    416,
+    376,
+    376,
+    156,
+    156,
+    140,
+    140
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

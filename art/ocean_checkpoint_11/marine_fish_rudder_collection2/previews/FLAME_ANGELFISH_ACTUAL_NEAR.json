@@ -1,0 +1,22 @@
+{
+  "id": "FLAME_ANGELFISH",
+  "label": "Flame Angelfish",
+  "rawFile": "Fish_FlameAngelfish_A.glb",
+  "rawSha256": "7addf98352a11dad37ba3767f97f326ee693b58ae67be68ad12a83ba8a758d13",
+  "renderFile": "FLAME_ANGELFISH_ACTUAL_NEAR.png",
+  "renderSha256": "9382f03d0cf9ea8d2252325da905f2038cd80766b0202e6760c3b461afe3a29a",
+  "actualRestSizeBlenderXYZ": [
+    3.250000476837158,
+    1.1201715469360352,
+    1.9200825691223145
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07078811526298523,
+    0.13167305290699005,
+    0.9307880997657776,
+    0.8546285629272461
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

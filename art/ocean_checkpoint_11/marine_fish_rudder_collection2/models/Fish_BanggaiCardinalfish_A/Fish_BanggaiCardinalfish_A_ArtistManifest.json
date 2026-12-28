@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "BANGGAI_CARDINALFISH",
+  "DisplayName": "Banggai Cardinalfish",
+  "ReferenceTaxon": "Pterapogon kauderni",
+  "Reference": "NOAA Fisheries https://www.fisheries.noaa.gov/species/banggai-cardinalfish ; National Aquarium https://aqua.org/explore/animals/banggai-cardinalfish ; Georgia Aquarium https://www.georgiaaquarium.org/animal/banggai-cardinalfish/",
+  "ArtistLengthStuds": 3.7,
+  "CandidateRenderEnvelopeRadiusNotGameplay": 1.75,
+  "OriginalAtlasSHA256": "6e9afdf6fb16d232ca31856865df2fbfe6b3b8180daef545e37381ee33d0a7be",
+  "Variants": [
+    {
+      "triangles": 5316,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_BanggaiCardinalfish_A_Active",
+        "Fish_BanggaiCardinalfish_A_Cruise",
+        "Fish_BanggaiCardinalfish_A_Escape",
+        "Fish_BanggaiCardinalfish_A_Recovery",
+        "Fish_BanggaiCardinalfish_A_Restraint",
+        "Fish_BanggaiCardinalfish_A_Stunned",
+        "Fish_BanggaiCardinalfish_A_Tell"
+      ],
+      "bytes": 947756,
+      "sha256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+      "variant": "Fish_BanggaiCardinalfish_A",
+      "restBounds": {
+        "min": [
+          -1.850000023841858,
+          -0.5925441384315491,
+          -1.4308699369430542
+        ],
+        "max": [
+          1.850000023841858,
+          0.5925441384315491,
+          1.4800000190734863
+        ],
+        "dimensions": [
+          3.700000047683716,
+          1.1850882768630981,
+          2.9108699560165405
+        ]
+      },
+      "periods": {
+        "Fish_BanggaiCardinalfish_A_Cruise": 0.8333333333333334,
+        "Fish_BanggaiCardinalfish_A_Tell": 1.4,
+        "Fish_BanggaiCardinalfish_A_Active": 0.7333333333333333,
+        "Fish_BanggaiCardinalfish_A_Escape": 0.6666666666666666,
+        "Fish_BanggaiCardinalfish_A_Recovery": 1.1666666666666667,
+        "Fish_BanggaiCardinalfish_A_Stunned": 1.4,
+        "Fish_BanggaiCardinalfish_A_Restraint": 1.0
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.3631032705307007,
+            0.3059846758842468,
+            0.2079545557498932
+          ],
+          "outwardNormal": [
+            0.25563928484916687,
+            0.9379904270172119,
+            0.23414230346679688
+          ],
+          "sharedBoundaryVertexCount": 28
+        },
+        {
+          "surfacePoint": [
+            1.3631032705307007,
+            -0.3059846758842468,
+            0.2079545557498932
+          ],
+          "outwardNormal": [
+            0.25563928484916687,
+            -0.9379904270172119,
+            0.23414230346679688
+          ],
+          "sharedBoundaryVertexCount": 28
+        }
+      ],
+      "originalReference": "NOAA Fisheries https://www.fisheries.noaa.gov/species/banggai-cardinalfish ; National Aquarium https://aqua.org/explore/animals/banggai-cardinalfish ; Georgia Aquarium https://www.georgiaaquarium.org/animal/banggai-cardinalfish/",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 3208,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_BanggaiCardinalfish_A_Active",
+        "Fish_BanggaiCardinalfish_A_Cruise",
+        "Fish_BanggaiCardinalfish_A_Escape",
+        "Fish_BanggaiCardinalfish_A_Recovery",
+        "Fish_BanggaiCardinalfish_A_Restraint",
+        "Fish_BanggaiCardinalfish_A_Stunned",
+        "Fish_BanggaiCardinalfish_A_Tell"
+      ],
+      "bytes": 628516,
+      "sha256": "e2bfe350a7fc03fa2e5002f5f4d0c07c0f4499b2544049b8354ab53ca1f60d1e",
+      "variant": "Fish_BanggaiCardinalfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.850000023841858,
+          -0.5925441384315491,
+          -1.4228452444076538
+        ],
+        "max": [
+          1.850000023841858,
+          0.5925441384315491,
+          1.4800000190734863
+        ],
+        "dimensions": [
+          3.700000047683716,
+          1.1850882768630981,
+          2.90284526348114
+        ]
+      },
+      "periods": {
+        "Fish_BanggaiCardinalfish_A_Cruise": 0.8333333333333334,
+        "Fish_BanggaiCardinalfish_A_Tell": 1.4,
+        "Fish_BanggaiCardinalfish_A_Active": 0.7333333333333333,
+        "Fish_BanggaiCardinalfish_A_Escape": 0.6666666666666666,
+        "Fish_BanggaiCardinalfish_A_Recovery": 1.1666666666666667,
+        "Fish_BanggaiCardinalfish_A_Stunned": 1.4,
+        "Fish_BanggaiCardinalfish_A_Restraint": 1.0
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.3631032705307007,
+            0.3059846758842468,
+            0.2079545557498932
+          ],
+          "outwardNormal": [
+            0.25563928484916687,
+            0.9379904270172119,
+            0.23414230346679688
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.3631032705307007,
+            -0.3059846758842468,
+            0.2079545557498932
+          ],
+          "outwardNormal": [
+            0.25563928484916687,
+            -0.9379904270172119,
+            0.23414230346679688
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "originalReference": "NOAA Fisheries https://www.fisheries.noaa.gov/species/banggai-cardinalfish ; National Aquarium https://aqua.org/explore/animals/banggai-cardinalfish ; Georgia Aquarium https://www.georgiaaquarium.org/animal/banggai-cardinalfish/",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2116,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_BanggaiCardinalfish_A_Active",
+        "Fish_BanggaiCardinalfish_A_Cruise",
+        "Fish_BanggaiCardinalfish_A_Escape",
+        "Fish_BanggaiCardinalfish_A_Recovery",
+        "Fish_BanggaiCardinalfish_A_Restraint",
+        "Fish_BanggaiCardinalfish_A_Stunned",
+        "Fish_BanggaiCardinalfish_A_Tell"
+      ],
+      "bytes": 469236,
+      "sha256": "01895e51e1b392780157b3f47748f76cab65312e4d6903217888a93bf0044531",
+      "variant": "Fish_BanggaiCardinalfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.850000023841858,
+          -0.5925441384315491,
+          -1.444657564163208
+        ],
+        "max": [
+          1.850000023841858,
+          0.5925441384315491,
+          1.4800000190734863
+        ],
+        "dimensions": [
+          3.700000047683716,
+          1.1850882768630981,
+          2.9246575832366943
+        ]
+      },
+      "periods": {
+        "Fish_BanggaiCardinalfish_A_Cruise": 0.8333333333333334,
+        "Fish_BanggaiCardinalfish_A_Tell": 1.4,
+        "Fish_BanggaiCardinalfish_A_Active": 0.7333333333333333,
+        "Fish_BanggaiCardinalfish_A_Escape": 0.6666666666666666,
+        "Fish_BanggaiCardinalfish_A_Recovery": 1.1666666666666667,
+        "Fish_BanggaiCardinalfish_A_Stunned": 1.4,
+        "Fish_BanggaiCardinalfish_A_Restraint": 1.0
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.3631032705307007,
+            0.3059846758842468,
+            0.2079545557498932
+          ],
+          "outwardNormal": [
+            0.25563928484916687,
+            0.9379904270172119,
+            0.23414230346679688
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            1.3631032705307007,
+            -0.3059846758842468,
+            0.2079545557498932
+          ],
+          "outwardNormal": [
+            0.25563928484916687,
+            -0.9379904270172119,
+            0.23414230346679688
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "NOAA Fisheries https://www.fisheries.noaa.gov/species/banggai-cardinalfish ; National Aquarium https://aqua.org/explore/animals/banggai-cardinalfish ; Georgia Aquarium https://www.georgiaaquarium.org/animal/banggai-cardinalfish/",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

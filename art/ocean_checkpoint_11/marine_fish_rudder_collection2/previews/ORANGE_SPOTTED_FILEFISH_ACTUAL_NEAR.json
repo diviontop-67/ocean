@@ -1,0 +1,22 @@
+{
+  "id": "ORANGE_SPOTTED_FILEFISH",
+  "label": "Orange-spotted Filefish",
+  "rawFile": "Fish_OrangeSpottedFilefish_A.glb",
+  "rawSha256": "ec56eb7c8fb73e2b06451c6ba0ea58352222794e9ccb610e6ebfc7905ee803ca",
+  "renderFile": "ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.png",
+  "renderSha256": "d79fab2f86204c5d5e18e1f8f9c545233cf0d708a54d308d58b34651343a3769",
+  "actualRestSizeBlenderXYZ": [
+    4.199999809265137,
+    0.8738896250724792,
+    1.9025999307632446
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07021299749612808,
+    0.22765327990055084,
+    0.9302129745483398,
+    0.7707793712615967
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

@@ -1,0 +1,62 @@
+{
+  "file": "Fish_HoneycombMoray_A.glb",
+  "sha256": "e5e7a8ddf2d61923c974c84851ac250c41b9899d2426c4c5fd34e28e89dcb350",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 280,
+  "sharedSkullEyePositions": 40,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 123,
+          "sampled": 140,
+          "fraction": 0.8785714285714286
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 121,
+          "sampled": 140,
+          "fraction": 0.8642857142857143
+        }
+      }
+    }
+  ]
+}

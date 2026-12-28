@@ -1,0 +1,62 @@
+{
+  "file": "Fish_OrangeSpottedFilefish_A.glb",
+  "sha256": "ec56eb7c8fb73e2b06451c6ba0ea58352222794e9ccb610e6ebfc7905ee803ca",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 392,
+  "sharedSkullEyePositions": 56,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 189,
+          "sampled": 196,
+          "fraction": 0.9642857142857143
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 189,
+          "sampled": 196,
+          "fraction": 0.9642857142857143
+        }
+      }
+    }
+  ]
+}

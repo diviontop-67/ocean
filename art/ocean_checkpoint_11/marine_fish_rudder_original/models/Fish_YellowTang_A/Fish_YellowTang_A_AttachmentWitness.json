@@ -1,0 +1,20 @@
+{
+  "rawSha256": "aaab9a0d7b4a01cc95a0d824e64679428b89976390f68cd8675bd0617a5cd458",
+  "file": "Fish_YellowTang_A.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    2044,
+    448,
+    416,
+    416,
+    376,
+    376,
+    156,
+    156,
+    140,
+    140
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

@@ -1,0 +1,20 @@
+{
+  "rawSha256": "d816a740abc9ee987ee0ccabe30ab068f836f4558700c5e3f2fe4e34aff2230c",
+  "file": "Fish_ReefButterflyfish_A.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    2044,
+    448,
+    416,
+    416,
+    376,
+    376,
+    156,
+    156,
+    140,
+    140
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

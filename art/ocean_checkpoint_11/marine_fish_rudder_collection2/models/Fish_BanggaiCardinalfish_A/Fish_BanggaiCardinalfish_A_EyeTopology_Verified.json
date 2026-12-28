@@ -1,0 +1,62 @@
+{
+  "file": "Fish_BanggaiCardinalfish_A.glb",
+  "sha256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 392,
+  "sharedSkullEyePositions": 56,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 181,
+          "sampled": 196,
+          "fraction": 0.923469387755102
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 181,
+          "sampled": 196,
+          "fraction": 0.923469387755102
+        }
+      }
+    }
+  ]
+}

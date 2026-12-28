@@ -1,0 +1,22 @@
+{
+  "id": "LONGNOSE_HAWKFISH",
+  "label": "Longnose Hawkfish",
+  "rawFile": "Fish_LongnoseHawkfish_A.glb",
+  "rawSha256": "9c543dea95900fc96049f729b1001c4b0444797f38792f3db7119d07746e32e8",
+  "renderFile": "LONGNOSE_HAWKFISH_ACTUAL_NEAR.png",
+  "renderSha256": "257de6194e0177fc0531fc591ef5a924880e4c2f5cfa11ffca45045fd38c0be5",
+  "actualRestSizeBlenderXYZ": [
+    3.950000047683716,
+    1.8222990036010742,
+    1.7759604454040527
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07057260721921921,
+    0.1961677223443985,
+    0.9305725693702698,
+    0.7698556780815125
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

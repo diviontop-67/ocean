@@ -1,0 +1,22 @@
+{
+  "id": "HONEYCOMB_MORAY",
+  "label": "Honeycomb Moray",
+  "rawFile": "Fish_HoneycombMoray_A.glb",
+  "rawSha256": "e5e7a8ddf2d61923c974c84851ac250c41b9899d2426c4c5fd34e28e89dcb350",
+  "renderFile": "HONEYCOMB_MORAY_ACTUAL_NEAR.png",
+  "renderSha256": "845e14532e47b78157f24ff99d0e69c7873c6c0a7c6b780834f584132ad6a50d",
+  "actualRestSizeBlenderXYZ": [
+    7.456409454345703,
+    1.4680311679840088,
+    1.4516000747680664
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07016119360923767,
+    0.3841644823551178,
+    0.9301612377166748,
+    0.6174590587615967
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "Fish_HoneycombMoray_A_Cruise_Fish_HoneycombMoray_A_Rig frame 8.22400049328804"
+}

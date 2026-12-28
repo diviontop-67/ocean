@@ -1,0 +1,76 @@
+{
+  "triangles": 1732,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_RegalBlueTang_A_Active",
+    "Fish_RegalBlueTang_A_Cruise",
+    "Fish_RegalBlueTang_A_Escape",
+    "Fish_RegalBlueTang_A_Recovery",
+    "Fish_RegalBlueTang_A_Restraint",
+    "Fish_RegalBlueTang_A_Stunned",
+    "Fish_RegalBlueTang_A_Tell"
+  ],
+  "bytes": 370448,
+  "sha256": "16084ad55e2f980558c6e9d3d18836ec4d045c73185e71d34eb36595467142e7",
+  "variant": "Fish_RegalBlueTang_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.8250000476837158,
+      -0.585979700088501,
+      -1.0299668312072754
+    ],
+    "max": [
+      1.8250000476837158,
+      0.585979700088501,
+      1.063772201538086
+    ],
+    "dimensions": [
+      3.6500000953674316,
+      1.171959400177002,
+      2.0937390327453613
+    ]
+  },
+  "periods": {
+    "Fish_RegalBlueTang_A_Cruise": 0.4666666666666667,
+    "Fish_RegalBlueTang_A_Tell": 0.8,
+    "Fish_RegalBlueTang_A_Active": 0.4,
+    "Fish_RegalBlueTang_A_Escape": 0.36666666666666664,
+    "Fish_RegalBlueTang_A_Recovery": 0.6666666666666666,
+    "Fish_RegalBlueTang_A_Stunned": 0.8,
+    "Fish_RegalBlueTang_A_Restraint": 0.5666666666666667
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.341103434562683,
+        0.250862181186676,
+        0.24046111106872559
+      ],
+      "outwardNormal": [
+        0.3075685501098633,
+        0.9211888313293457,
+        0.2383539229631424
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.341103434562683,
+        -0.250862181186676,
+        0.24046111106872559
+      ],
+      "outwardNormal": [
+        0.3075685501098633,
+        -0.9211888313293457,
+        0.2383539229631424
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "Monterey Bay Aquarium https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/blue-tang",
+  "noPBRScaleTexture": true
+}

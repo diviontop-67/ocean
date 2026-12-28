@@ -1,0 +1,76 @@
+{
+  "triangles": 1868,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_FlameAngelfish_A_Active",
+    "Fish_FlameAngelfish_A_Cruise",
+    "Fish_FlameAngelfish_A_Escape",
+    "Fish_FlameAngelfish_A_Recovery",
+    "Fish_FlameAngelfish_A_Restraint",
+    "Fish_FlameAngelfish_A_Stunned",
+    "Fish_FlameAngelfish_A_Tell"
+  ],
+  "bytes": 421516,
+  "sha256": "b2ca5e2d16255b97ec53ab9347175a2d5dd6468293b842d44600846945263638",
+  "variant": "Fish_FlameAngelfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.625,
+      -0.5600857734680176,
+      -0.9613323211669922
+    ],
+    "max": [
+      1.625,
+      0.5600857734680176,
+      0.9587500095367432
+    ],
+    "dimensions": [
+      3.25,
+      1.1201715469360352,
+      1.9200823307037354
+    ]
+  },
+  "periods": {
+    "Fish_FlameAngelfish_A_Cruise": 0.6666666666666666,
+    "Fish_FlameAngelfish_A_Tell": 1.1,
+    "Fish_FlameAngelfish_A_Active": 0.5666666666666667,
+    "Fish_FlameAngelfish_A_Escape": 0.5333333333333333,
+    "Fish_FlameAngelfish_A_Recovery": 0.9333333333333333,
+    "Fish_FlameAngelfish_A_Stunned": 1.1,
+    "Fish_FlameAngelfish_A_Restraint": 0.8
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.2020806074142456,
+        0.29072362184524536,
+        0.175943985581398
+      ],
+      "outwardNormal": [
+        0.3224339783191681,
+        0.9156718850135803,
+        0.23996104300022125
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.2020806074142456,
+        -0.29072362184524536,
+        0.175943985581398
+      ],
+      "outwardNormal": [
+        0.3224339783191681,
+        -0.9156718850135803,
+        0.23996104300022125
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "Australian Museum https://australian.museum/learn/animals/fishes/flame-angelfish-centropyge-loriculus/ ; USGS https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=2591",
+  "noPBRScaleTexture": true
+}

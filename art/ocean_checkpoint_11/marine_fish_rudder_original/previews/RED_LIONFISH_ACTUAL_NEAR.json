@@ -1,0 +1,22 @@
+{
+  "id": "RED_LIONFISH",
+  "label": "Red Lionfish",
+  "rawFile": "Fish_RedLionfish_A.glb",
+  "rawSha256": "e1822a7a238e7457f33150e166e63a69ca69fd7077ee4cfccf536a5ae77ad688",
+  "renderFile": "RED_LIONFISH_ACTUAL_NEAR.png",
+  "renderSha256": "5288b94dc679f78f2e6393b3a82510e3a74fe1c89fc9deaa9a251152d18522da",
+  "actualRestSizeBlenderXYZ": [
+    4.40000057220459,
+    3.750723123550415,
+    3.169877052307129
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.14505352079868317,
+    0.031186142936348915,
+    0.8617734909057617,
+    0.8611862063407898
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

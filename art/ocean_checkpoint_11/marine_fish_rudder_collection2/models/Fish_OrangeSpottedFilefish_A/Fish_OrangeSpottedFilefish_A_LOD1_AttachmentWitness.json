@@ -1,0 +1,20 @@
+{
+  "rawSha256": "670448c2f2163076b4f24721ee261542cf93f55f0dbb074525d36b1d12fbb70c",
+  "file": "Fish_OrangeSpottedFilefish_A_LOD1.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    1084,
+    276,
+    236,
+    236,
+    204,
+    204,
+    172,
+    92,
+    86,
+    86
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

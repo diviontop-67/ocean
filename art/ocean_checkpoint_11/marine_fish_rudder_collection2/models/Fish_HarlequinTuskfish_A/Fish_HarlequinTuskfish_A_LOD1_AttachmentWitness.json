@@ -1,0 +1,22 @@
+{
+  "rawSha256": "54985fefd30443a52e03fe1f43e71e4a15cdf3fb535bf77985bf5b4bc4cdf211",
+  "file": "Fish_HarlequinTuskfish_A_LOD1.glb",
+  "trueTriangleIslandsAfterPositionWeld": 12,
+  "islandTriangleCounts": [
+    1176,
+    276,
+    236,
+    236,
+    204,
+    204,
+    116,
+    116,
+    86,
+    86,
+    26,
+    26
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

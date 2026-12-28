@@ -1,0 +1,76 @@
+{
+  "triangles": 3164,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_Mandarinfish_A_Active",
+    "Fish_Mandarinfish_A_Cruise",
+    "Fish_Mandarinfish_A_Escape",
+    "Fish_Mandarinfish_A_Recovery",
+    "Fish_Mandarinfish_A_Restraint",
+    "Fish_Mandarinfish_A_Stunned",
+    "Fish_Mandarinfish_A_Tell"
+  ],
+  "bytes": 804340,
+  "sha256": "831e5f308c1c8831de5c2bba9e0ad7c6fde3922df88cf93ad2e51c44ffdaa732",
+  "variant": "Fish_Mandarinfish_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.774999976158142,
+      -1.2542554140090942,
+      -0.6913816928863525
+    ],
+    "max": [
+      1.774999976158142,
+      1.2542554140090942,
+      1.1772959232330322
+    ],
+    "dimensions": [
+      3.549999952316284,
+      2.5085108280181885,
+      1.8686776161193848
+    ]
+  },
+  "periods": {
+    "Fish_Mandarinfish_A_Cruise": 0.9,
+    "Fish_Mandarinfish_A_Tell": 1.5,
+    "Fish_Mandarinfish_A_Active": 0.8,
+    "Fish_Mandarinfish_A_Escape": 0.7333333333333333,
+    "Fish_Mandarinfish_A_Recovery": 1.2666666666666666,
+    "Fish_Mandarinfish_A_Stunned": 1.5,
+    "Fish_Mandarinfish_A_Restraint": 1.1
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.3551024198532104,
+        0.4553450345993042,
+        0.2627519369125366
+      ],
+      "outwardNormal": [
+        0.37483832240104675,
+        0.5996991395950317,
+        0.7070058584213257
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.3551024198532104,
+        -0.4553450345993042,
+        0.2627519369125366
+      ],
+      "outwardNormal": [
+        0.37483832240104675,
+        -0.5996991395950317,
+        0.7070058584213257
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/mandarin_goby",
+  "noPBRScaleTexture": true
+}

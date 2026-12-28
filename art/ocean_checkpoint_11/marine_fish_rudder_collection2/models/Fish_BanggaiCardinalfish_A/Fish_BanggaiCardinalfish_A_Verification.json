@@ -1,0 +1,137 @@
+{
+  "file": "Fish_BanggaiCardinalfish_A.glb",
+  "sha256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+  "triangles": 5316,
+  "largest_mesh": 5316,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 13440,
+  "max_influences": 3,
+  "max_weight_error": 8.704955689609051e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 15948,
+  "rest_dims_Blender_X_Y_Z": [
+    3.7000001668930054,
+    1.185088336467743,
+    2.9108699560165405
+  ],
+  "rest_min": [
+    -1.8500001430511475,
+    -0.5925441980361938,
+    -1.4308699369430542
+  ],
+  "rest_max": [
+    1.850000023841858,
+    0.5925441384315491,
+    1.4800000190734863
+  ],
+  "actual_runtime_normalize": 0.9999999548937845,
+  "max_animated_radius": 2.0567598519753996,
+  "canonical_radius_limit": 2.5465663156493688,
+  "max_animated_vertical_half": 1.4799999523162866,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Active_Fish_BanggaiCardinalfish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        18.399999618530273
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.6365430920480152,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.053454516214998,
+      "pose_vertical_half_studs": 1.4799999523162866
+    },
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Cruise_Fish_BanggaiCardinalfish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        20.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.4148049733320335,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0553870815323987,
+      "pose_vertical_half_studs": 1.4799999523162866
+    },
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Escape_Fish_BanggaiCardinalfish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.6891681799094107,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.052909111185564,
+      "pose_vertical_half_studs": 1.4799999523162866
+    },
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Recovery_Fish_BanggaiCardinalfish_A_",
+      "frames": [
+        0.8000000715255737,
+        28.80000114440918
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.2231675547383574,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.056401464269338,
+      "pose_vertical_half_studs": 1.4799999523162866
+    },
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Restraint_Fish_BanggaiCardinalfish_A",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.5269462966521539,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0544295327033173,
+      "pose_vertical_half_studs": 1.4799999523162866
+    },
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Stunned_Fish_BanggaiCardinalfish_A_R",
+      "frames": [
+        0.8000000715255737,
+        34.39999771118164
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.05587248980599648,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0567598519753996,
+      "pose_vertical_half_studs": 1.4799999523162866
+    },
+    {
+      "clip": "Fish_BanggaiCardinalfish_A_Tell_Fish_BanggaiCardinalfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        34.39999771118164
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.33440985931824574,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.055868350495177,
+      "pose_vertical_half_studs": 1.4799999523162866
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

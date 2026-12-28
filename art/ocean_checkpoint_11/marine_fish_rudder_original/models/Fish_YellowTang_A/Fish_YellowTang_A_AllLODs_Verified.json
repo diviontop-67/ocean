@@ -1,0 +1,433 @@
+{
+  "species": "YELLOW_TANG",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_YellowTang_A.glb",
+      "sha256": "aaab9a0d7b4a01cc95a0d824e64679428b89976390f68cd8675bd0617a5cd458",
+      "triangles": 4668,
+      "largest_mesh": 4668,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 11830,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 14004,
+      "rest_dims_Blender_X_Y_Z": [
+        3.4000000953674316,
+        0.9779035747051239,
+        2.499000072479248
+      ],
+      "rest_min": [
+        -1.7000000476837158,
+        -0.48895180225372314,
+        -1.2070000171661377
+      ],
+      "rest_max": [
+        1.7000000476837158,
+        0.48895177245140076,
+        1.2920000553131104
+      ],
+      "actual_runtime_normalize": 0.9999999719507562,
+      "max_animated_radius": 1.7761513752657878,
+      "canonical_radius_limit": 2.4041630560342613,
+      "max_animated_vertical_half": 1.2920510406479824,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_YellowTang_A_Active_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.7289931244721373,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7697762056175828,
+          "pose_vertical_half_studs": 1.2920287485114617
+        },
+        {
+          "clip": "Fish_YellowTang_A_Cruise_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.4739075001523793,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7735891081628203,
+          "pose_vertical_half_studs": 1.2920355434407755
+        },
+        {
+          "clip": "Fish_YellowTang_A_Escape_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.783847792418018,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7687561099679734,
+          "pose_vertical_half_studs": 1.292036497115065
+        },
+        {
+          "clip": "Fish_YellowTang_A_Recovery_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.2575551916060385,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7754743661177113,
+          "pose_vertical_half_studs": 1.2920510406479824
+        },
+        {
+          "clip": "Fish_YellowTang_A_Restraint_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.6024095488111297,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7719567670528484,
+          "pose_vertical_half_studs": 1.292037569998641
+        },
+        {
+          "clip": "Fish_YellowTang_A_Stunned_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.06453344990595657,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7761513752657878,
+          "pose_vertical_half_studs": 1.2920509214386962
+        },
+        {
+          "clip": "Fish_YellowTang_A_Tell_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.38538057304471707,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7745060932125005,
+          "pose_vertical_half_studs": 1.2920286293021754
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_YellowTang_A_LOD1.glb",
+      "sha256": "aeaf9e67612aad5228be5483c3ea0e59d4f4afb2b25003a6ee35cbbbe10c5eff",
+      "triangles": 2640,
+      "largest_mesh": 2640,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 6416,
+      "max_influences": 3,
+      "max_weight_error": 7.916241884231567e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7920,
+      "rest_dims_Blender_X_Y_Z": [
+        3.4000000953674316,
+        0.9779035747051239,
+        2.499000072479248
+      ],
+      "rest_min": [
+        -1.7000000476837158,
+        -0.48895180225372314,
+        -1.2070000171661377
+      ],
+      "rest_max": [
+        1.7000000476837158,
+        0.48895177245140076,
+        1.2920000553131104
+      ],
+      "actual_runtime_normalize": 0.9999999719507562,
+      "max_animated_radius": 1.7716564311484682,
+      "canonical_radius_limit": 2.4041630560342613,
+      "max_animated_vertical_half": 1.2920510406479824,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_YellowTang_A_Active_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.7289931244721373,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7652011120337616,
+          "pose_vertical_half_studs": 1.2920287485114617
+        },
+        {
+          "clip": "Fish_YellowTang_A_Cruise_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.4739075001523793,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7690621934912152,
+          "pose_vertical_half_studs": 1.2920355434407755
+        },
+        {
+          "clip": "Fish_YellowTang_A_Escape_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.783847792418018,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.764168351015811,
+          "pose_vertical_half_studs": 1.292036497115065
+        },
+        {
+          "clip": "Fish_YellowTang_A_Recovery_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.2575551916060385,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7709706807932861,
+          "pose_vertical_half_studs": 1.2920510406479824
+        },
+        {
+          "clip": "Fish_YellowTang_A_Restraint_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.6024095488111297,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7674093263167656,
+          "pose_vertical_half_studs": 1.292037569998641
+        },
+        {
+          "clip": "Fish_YellowTang_A_Stunned_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.06453344990595657,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7716564311484682,
+          "pose_vertical_half_studs": 1.2920509214386962
+        },
+        {
+          "clip": "Fish_YellowTang_A_Tell_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.38538057304471707,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7699899629957123,
+          "pose_vertical_half_studs": 1.2920286293021754
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_YellowTang_A_LOD2.glb",
+      "sha256": "b3e335769acc227a617ecd4f65b1b20dd421bbd1736d77a485403df681688dac",
+      "triangles": 1732,
+      "largest_mesh": 1732,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3826,
+      "max_influences": 3,
+      "max_weight_error": 4.842877388000488e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5196,
+      "rest_dims_Blender_X_Y_Z": [
+        3.4000000953674316,
+        0.9779035449028015,
+        2.4987481832504272
+      ],
+      "rest_min": [
+        -1.7000000476837158,
+        -0.48895177245140076,
+        -1.2070000171661377
+      ],
+      "rest_max": [
+        1.7000000476837158,
+        0.48895177245140076,
+        1.2917481660842896
+      ],
+      "actual_runtime_normalize": 0.9999999719507562,
+      "max_animated_radius": 1.7729594701611349,
+      "canonical_radius_limit": 2.4041630560342613,
+      "max_animated_vertical_half": 1.2918007011469477,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_YellowTang_A_Active_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.7289931244721373,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7665089127229314,
+          "pose_vertical_half_studs": 1.291777336126851
+        },
+        {
+          "clip": "Fish_YellowTang_A_Cruise_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.4739075001523793,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7703671419353315,
+          "pose_vertical_half_studs": 1.2917841310561649
+        },
+        {
+          "clip": "Fish_YellowTang_A_Escape_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.783847792418018,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.765476916736713,
+          "pose_vertical_half_studs": 1.2917852039397406
+        },
+        {
+          "clip": "Fish_YellowTang_A_Recovery_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.2575551916060385,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7722742239940634,
+          "pose_vertical_half_studs": 1.2918007011469477
+        },
+        {
+          "clip": "Fish_YellowTang_A_Restraint_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.6024095488111297,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7687154942375012,
+          "pose_vertical_half_studs": 1.2917862768233166
+        },
+        {
+          "clip": "Fish_YellowTang_A_Stunned_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.06453344990595657,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7729594701611349,
+          "pose_vertical_half_studs": 1.2918001051005166
+        },
+        {
+          "clip": "Fish_YellowTang_A_Tell_Fish_YellowTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.38538057304471707,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.7712942279333177,
+          "pose_vertical_half_studs": 1.2917788858475716
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.010026180185377598,
+      "lod_to_near_p95": 0.004549795296043158,
+      "max_error": 0.023545945063233376,
+      "p95_fraction_length": 0.0029488765251110584
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.017137698829174042,
+      "lod_to_near_p95": 0.0020399552304297686,
+      "max_error": 0.042399004101753235,
+      "p95_fraction_length": 0.005040499655639424
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "file": "Fish_FlameAngelfish_A.glb",
+  "sha256": "7addf98352a11dad37ba3767f97f326ee693b58ae67be68ad12a83ba8a758d13",
+  "triangles": 4740,
+  "largest_mesh": 4740,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 11841,
+  "max_influences": 3,
+  "max_weight_error": 5.960464477539063e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 14220,
+  "rest_dims_Blender_X_Y_Z": [
+    3.2500003576278687,
+    1.1201716661453247,
+    1.9200823903083801
+  ],
+  "rest_min": [
+    -1.6250003576278687,
+    -0.5600858330726624,
+    -0.961332380771637
+  ],
+  "rest_max": [
+    1.625,
+    0.5600858330726624,
+    0.9587500095367432
+  ],
+  "actual_runtime_normalize": 0.9999998899606679,
+  "max_animated_radius": 1.659338814836151,
+  "canonical_radius_limit": 2.1449067578801646,
+  "max_animated_vertical_half": 0.9881927475717162,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_FlameAngelfish_A_Active_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.8696598877597147,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6518727947380916,
+      "pose_vertical_half_studs": 0.9870933400198122
+    },
+    {
+      "clip": "Fish_FlameAngelfish_A_Cruise_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.5794048618820306,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6563084608649008,
+      "pose_vertical_half_studs": 0.9770044801413668
+    },
+    {
+      "clip": "Fish_FlameAngelfish_A_Escape_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        13.600000381469727
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.9418753687053842,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6506396974036464,
+      "pose_vertical_half_studs": 0.9881927475717162
+    },
+    {
+      "clip": "Fish_FlameAngelfish_A_Recovery_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.3111763364149388,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6585439526963828,
+      "pose_vertical_half_studs": 0.9703831200911683
+    },
+    {
+      "clip": "Fish_FlameAngelfish_A_Restraint_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.729600449104184,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6542045067486864,
+      "pose_vertical_half_studs": 0.9834668746214418
+    },
+    {
+      "clip": "Fish_FlameAngelfish_A_Stunned_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.07750776303379814,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.659338814836151,
+      "pose_vertical_half_studs": 0.9637256396302106
+    },
+    {
+      "clip": "Fish_FlameAngelfish_A_Tell_Fish_FlameAngelfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.46202738558055384,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6573863163048936,
+      "pose_vertical_half_studs": 0.9751825451650019
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

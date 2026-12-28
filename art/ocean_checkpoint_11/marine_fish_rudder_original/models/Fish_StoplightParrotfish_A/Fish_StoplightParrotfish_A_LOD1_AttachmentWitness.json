@@ -1,0 +1,20 @@
+{
+  "rawSha256": "73ac64328a261a81aeb1dfbcc142a99fc951c0dba59bd2a81d5362fdf778acaa",
+  "file": "Fish_StoplightParrotfish_A_LOD1.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    1084,
+    276,
+    252,
+    252,
+    220,
+    220,
+    92,
+    92,
+    76,
+    76
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

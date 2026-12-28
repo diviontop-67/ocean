@@ -1,0 +1,2065 @@
+{
+  "Schema": "ExactMarineReef15CheckpointSourceTransferWithSafeEditableMasterReplacementsV1",
+  "SourceArtOnly": true,
+  "NoGameSideEffects": true,
+  "ExactArtBridgeSHA256": "6f7ab4a1cc9e7b98e9f154165d2e0389c895a204002c63f333e1e738af4ab86c",
+  "ExactPackTransferFileCount": 333,
+  "ExactPackTransferBytes": 62420111,
+  "OriginalFrozenMasterFilesNotSelected": 15,
+  "RepoSafeMasterDerivativeFilesSelected": 15,
+  "ExactSelectedPackFiles": [
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_ArtistManifest.json",
+      "SHA256": "b21b1f4efd8b410d862419e5a28cb49c6aad5435509afb5810c7acfd896567d5",
+      "Bytes": 8139
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_AllLODs_Verified.json",
+      "SHA256": "883c0b0c9e48df66168acbb40b0a3f5ff680792271238b76bbf8854a5d15aa8f",
+      "Bytes": 13890
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A.blend",
+      "SHA256": "e26580aeedb53816e8f41c5abc92ea2cac6d1412a6ac1430325d39f6a0415f03",
+      "Bytes": 1607440,
+      "ExactFrozenOriginalMasterSHA256": "aa0c7a846591e48aa9a86b373967adba352d5fdb9697aea4bb46fc6dff77c0d0"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/textures/Fish_OcellarisClownfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/textures/Fish_OcellarisClownfish_A_BaseColor.png",
+      "SHA256": "6c9720a3b53341ee0c60c50192d8032c804c11cef7e1c890608411f2f1de2dbf",
+      "Bytes": 139000
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A.glb",
+      "SHA256": "debf0696c8de7cac45ee51d89927de2c1f214900ac30fa36059bc89114e58fab",
+      "Bytes": 890608
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_stats.json",
+      "SHA256": "b36baf16650ace4642fd5ca842cf74411482574860b6b2cefcd47daad5064f27",
+      "Bytes": 2189
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_Verification.json",
+      "SHA256": "196f3b4dbdc7606c92805f0b9feb4a9ca114c4de02c81e2fbeae73a5f4863551",
+      "Bytes": 3892
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_EyeTopology_Verified.json",
+      "SHA256": "cfd215cded85fd5779ebfbee1b31208893673e3c8cf30892970dd5d4b582f2e7",
+      "Bytes": 1358
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_AttachmentWitness.json",
+      "SHA256": "f62246dc81e30691cc7f162cd47d13362e5bfc25fc4710c263d25648f3b071f9",
+      "Bytes": 378
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1.glb",
+      "SHA256": "05812f2ba1418a4d1ed754fecdd7d551ae8071ec8e3783f09b4ea7a6e526ad33",
+      "Bytes": 596576
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_stats.json",
+      "SHA256": "c26c5373a59b71268490bc557556f373b47745aa7ae0884f24c542673508792b",
+      "Bytes": 2194
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_Verification.json",
+      "SHA256": "37a4eb3513674cdbaf455ddf53019f5ca91c748cbe9128b95c300ab621325f5e",
+      "Bytes": 3898
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "9b77ea2b7dc249b9b1a44e8b0ca1b6c48b077627d37ac34af682332a4a4c97c0",
+      "Bytes": 1363
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "d5a35cdc43c2dfba532f0d2efc67c3d7bd1ae83c552eb2485aeba4787d8df1e1",
+      "Bytes": 379
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2.glb",
+      "SHA256": "9c79fab903385884b9be43da520f8e0c2dc1cb4cc5eb0d3d76090aeeba9d903a",
+      "Bytes": 454104
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_stats.json",
+      "SHA256": "63927bd9db033766f7bd75c6c309e080321c986d3cd811f01148d2ffe4aed56d",
+      "Bytes": 2194
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_Verification.json",
+      "SHA256": "5b19f9945057afd9d70bc0d8eaf9308b3618d2dd9ec8b59a4386d61e4f193297",
+      "Bytes": 3898
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "813479fe2cc34c15340da4f82c6389fdcd2fbbe1c1615750c84807bc670b88e0",
+      "Bytes": 1363
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "22a567f30b20e78eb66ebc8ec81e6a7da0cfa6f54ccbc31d23066632b8625c02",
+      "Bytes": 378
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/OCELLARIS_CLOWNFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/OCELLARIS_CLOWNFISH_ACTUAL_NEAR.png",
+      "SHA256": "eb615e66f6ebd317d0d2a8bd4d3fd6e31fb634e42ef6e4996d6db00bca63c559",
+      "Bytes": 272945
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/OCELLARIS_CLOWNFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/OCELLARIS_CLOWNFISH_ACTUAL_NEAR.json",
+      "SHA256": "7b85c217ca58e1b27710b145f0aa084c95da7646462abbb1fdd130b9130ec7c6",
+      "Bytes": 658
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_ArtistManifest.json",
+      "SHA256": "1a20bb72582b563940b7194de841f63e2f78605c27df901421235c1064cefef5",
+      "Bytes": 7330
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_AllLODs_Verified.json",
+      "SHA256": "b8be186c8e5d0dd8ca5d8b04c4d5acd52ccde6f57ac9b8112d918f206127851a",
+      "Bytes": 13605
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A.blend",
+      "SHA256": "44dcd81df891f5e1bbec832e3e029c36132d92c2a19cb1a2102bec3c27ad7222",
+      "Bytes": 1503884,
+      "ExactFrozenOriginalMasterSHA256": "7e4eb6d9d61beb2d5a978c6c8254123009fd09b96bb8def4edc0af8677703e28"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/textures/Fish_RegalBlueTang_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/textures/Fish_RegalBlueTang_A_BaseColor.png",
+      "SHA256": "53f2070e23cc92b5496174d624b00965f00940ae16eca3a5ebb195e1a095e854",
+      "Bytes": 59654
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A.glb",
+      "SHA256": "e8396f7a20284581aa8d91039654b4f31167222ec1cb3213f0e5bc030f1600a2",
+      "Bytes": 807972
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_stats.json",
+      "SHA256": "2b437fd39021a30191a1f66e2de6254ba9a7d8c90ee5c006e5f048f8af30d316",
+      "Bytes": 1953
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_Verification.json",
+      "SHA256": "12d37a7f41fc6f2a13719f1ba6eb78d6ccd1ef3dff5b1952ba06849393a4df05",
+      "Bytes": 3802
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_EyeTopology_Verified.json",
+      "SHA256": "cd9e5f93a92808dd7c4895306d76c8cace610ebcec79f495b98ea82c98c6d57d",
+      "Bytes": 1353
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_AttachmentWitness.json",
+      "SHA256": "5f4e9596b9e9a8defd4b7ae7e153bb5cc607cf06e8167d5a91928a892616ea22",
+      "Bytes": 373
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1.glb",
+      "SHA256": "38d957b92fa0186fdcc2b7c9f9fa65a113e42bbfd14d9983bacbfa745defc403",
+      "Bytes": 513624
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_stats.json",
+      "SHA256": "9b6b2e79d30852880ab233e305a7b461b42a2e6db5ab5bc095c615c1c5736557",
+      "Bytes": 1959
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_Verification.json",
+      "SHA256": "bfe4c2d07a12d20c7155fdcb340a086d66f275ed755e67e98675430ae2373d09",
+      "Bytes": 3803
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "4e6aecbbd19e1017d45bc5791dddabfb9dada6bd47e8a2c84718a91b7b60b8d3",
+      "Bytes": 1344
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD1_AttachmentWitness.json",
+      "SHA256": "39f9bdd8ee5e17c39a8f0d9d29961a2e8b1f812bc20d7a5ef38bf42789fb1683",
+      "Bytes": 374
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2.glb",
+      "SHA256": "16084ad55e2f980558c6e9d3d18836ec4d045c73185e71d34eb36595467142e7",
+      "Bytes": 370448
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_stats.json",
+      "SHA256": "24b8f8575041dfc07a526040b03424c1fc6caf4107442322209331aeaa365fbf",
+      "Bytes": 1959
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_Verification.json",
+      "SHA256": "07505c2f765ccef66237424cc8921f88a66a726d164450b7dac74182211c1e36",
+      "Bytes": 3803
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "48582f35f73933936e0c4460e052bd2d67975d8ed3421a885da75bd530671c02",
+      "Bytes": 1346
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A_LOD2_AttachmentWitness.json",
+      "SHA256": "4390a11a75a272c3c8b0d0b962c1effcdd1134a3657e92e16c5382aba3875257",
+      "Bytes": 373
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/REGAL_BLUE_TANG_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/REGAL_BLUE_TANG_ACTUAL_NEAR.png",
+      "SHA256": "01b605d03b3204eaba5286781cb571d65e488a0780a5626f82b86a5e4b1b2a67",
+      "Bytes": 265914
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/REGAL_BLUE_TANG_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/REGAL_BLUE_TANG_ACTUAL_NEAR.json",
+      "SHA256": "7ef80022992f5c29f452a7ae2c64cc2e4258fc704bcc42f8ff95a271fab5b7d0",
+      "Bytes": 626
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_ArtistManifest.json",
+      "SHA256": "bf90f8e08df8aeade25e157961210263b70bbb15c1789a67e04c3b5e2bf403af",
+      "Bytes": 7516
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_AllLODs_Verified.json",
+      "SHA256": "e804c3b925de31a78899f103ebe79a67ec0fb1999f901c614191acd2ec722065",
+      "Bytes": 13480
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A.blend",
+      "SHA256": "d6861bebf71edecedf719c34fd1eb1f78b7135fa7ea85cf37c5385b255c00e72",
+      "Bytes": 1550228,
+      "ExactFrozenOriginalMasterSHA256": "13c2bb4eaffd0cf25225a7c362473625ed9b6125e75760fab5d1ee5a4932bc96"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/textures/Fish_YellowTang_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/textures/Fish_YellowTang_A_BaseColor.png",
+      "SHA256": "b1e1a525d7c77f49e47d60e3e8270fbfdd7ce33d498f30b70f83ea177a05bc86",
+      "Bytes": 34308
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A.glb",
+      "SHA256": "aaab9a0d7b4a01cc95a0d824e64679428b89976390f68cd8675bd0617a5cd458",
+      "Bytes": 789816
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_stats.json",
+      "SHA256": "27461793bf7dc904bf3a7742fe27d359baa91be72582825fdf999b40e6cef1b0",
+      "Bytes": 1996
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_Verification.json",
+      "SHA256": "3aedba240487c34d590c62e5c93f8596d70edf2848fe2d853fe3ea790a9c29d6",
+      "Bytes": 3759
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_EyeTopology_Verified.json",
+      "SHA256": "6a3cb2c8e8e58fa5c888b75e2e58739b456be749cc3513fb3b8a9006fd298504",
+      "Bytes": 1350
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_AttachmentWitness.json",
+      "SHA256": "170a0318fea55dcf89b87892e62fcf244cf770a0a109b19699371dd8619d7d7a",
+      "Bytes": 370
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1.glb",
+      "SHA256": "aeaf9e67612aad5228be5483c3ea0e59d4f4afb2b25003a6ee35cbbbe10c5eff",
+      "Bytes": 496124
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_stats.json",
+      "SHA256": "2e7fbbcdf3bc7bb44205f659f775443b7535f3b5f4b8cc123b358cf5854af42d",
+      "Bytes": 2001
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_Verification.json",
+      "SHA256": "95048991a85dc07812e32c6a5c5cf1717cbfd5aeb5f78c84752557c43d9ee9eb",
+      "Bytes": 3761
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "bea8e9a06fc4c13b7af4a7f6bf5965d425602b82ad1ba6f0e50e1cd2c6fcb8fa",
+      "Bytes": 1355
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD1_AttachmentWitness.json",
+      "SHA256": "8e8ea1fd345ec050fc9f5be675587638a4e9cdb85b6a82d3b197666a615678ce",
+      "Bytes": 371
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2.glb",
+      "SHA256": "b3e335769acc227a617ecd4f65b1b20dd421bbd1736d77a485403df681688dac",
+      "Bytes": 355992
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_stats.json",
+      "SHA256": "9e0651e01129f60439b2b22af378cfcbd9f9bc6165c553cb15221a4db91b7128",
+      "Bytes": 2002
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_Verification.json",
+      "SHA256": "c0e56028fbb97e3ed0eebd2bcdd5292a50dbc40ff7b492396096d3b165780ab0",
+      "Bytes": 3763
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "3702ce86cf8fa54adf343121153d0cc1ffebea778c9c65b413fc43c4714473b2",
+      "Bytes": 1355
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A_LOD2_AttachmentWitness.json",
+      "SHA256": "4afbfba720dca36589f2370843d469a5dc8b931f884af013ecfefbd94db49dea",
+      "Bytes": 370
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/YELLOW_TANG_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/YELLOW_TANG_ACTUAL_NEAR.png",
+      "SHA256": "48f514832cd47c3551bb62cf089cb8ae802b807adb931543f6f8ab0880e695d8",
+      "Bytes": 256454
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/YELLOW_TANG_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/YELLOW_TANG_ACTUAL_NEAR.json",
+      "SHA256": "2cb0f20ba03b72a3a741ae0e6bae1a662d20ef4c850f4bd44db333be6203cfec",
+      "Bytes": 612
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_ArtistManifest.json",
+      "SHA256": "6a979199fad2315a2e31601720dee03e11ff7807750f6aee06718c596558b474",
+      "Bytes": 7618
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_AllLODs_Verified.json",
+      "SHA256": "827a5a43a5c0fc3d08cfa23cbde23ffa26b3aeb479e5f7bdd51ce856b998d693",
+      "Bytes": 13873
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A.blend",
+      "SHA256": "77194938dedf2cb1df7173049f5d1a6dde5ab211ec72911d322af02be0c0ef37",
+      "Bytes": 1586576,
+      "ExactFrozenOriginalMasterSHA256": "7700ed0cd235ce76c59c7e40e2df686c54aee63f31bb5207b6ea40420cb5e0c4"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/textures/Fish_ReefButterflyfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/textures/Fish_ReefButterflyfish_A_BaseColor.png",
+      "SHA256": "70ee47f63be97c49c525fa3593d8775c98951c845bf7a6e0a948b37b918f77c8",
+      "Bytes": 90919
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A.glb",
+      "SHA256": "d816a740abc9ee987ee0ccabe30ab068f836f4558700c5e3f2fe4e34aff2230c",
+      "Bytes": 846376
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_stats.json",
+      "SHA256": "041fd2ef3e76ed54ffbea2b34736d01e1e2364b7e1c5a104464bee33b1db448e",
+      "Bytes": 2042
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_Verification.json",
+      "SHA256": "c7df8fd927de4768eb8cb9981a27910dc1d1e2ccffe961e2cc0f586e0ce097f5",
+      "Bytes": 3889
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_EyeTopology_Verified.json",
+      "SHA256": "c2b985ab7313c82a4a414cb5347284d3d37601b8dd6c90a7760384e4de9cf862",
+      "Bytes": 1357
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_AttachmentWitness.json",
+      "SHA256": "8d6c931544d0294796951ee51f3cdf89a692c4b0ae5794d7a4cc3d724ee2acfe",
+      "Bytes": 377
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1.glb",
+      "SHA256": "7aae3599b44aeac8e42c444b98178c48d145eaee57bfbd7a717910d9e93bd13e",
+      "Bytes": 554688
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_stats.json",
+      "SHA256": "e803acb48886dd8d48aee8fb2ae4c0c1076bcf98bbd4870bad690291f07d5263",
+      "Bytes": 2047
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_Verification.json",
+      "SHA256": "ed50926ab57a3fceb96ff4b63152a519c7fb47c734a20af67bce83aa46584717",
+      "Bytes": 3891
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "7921b9082c5e294c68a1bb8f46c5d962638bcc6170ce31c9338ae6144298abec",
+      "Bytes": 1348
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "dda7c90800a1132909cf1bb52b0a4f8649b15f29ae4821ffc17479d4471909d5",
+      "Bytes": 378
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2.glb",
+      "SHA256": "3bc123f390f8135683748c989127a55d5c3c1c75329dd9d2fa73f852d12b3866",
+      "Bytes": 411616
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_stats.json",
+      "SHA256": "48200863ae8351c72663aba13043a8c908d8cb7217e0f8df390a80d79f8e860b",
+      "Bytes": 2047
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_Verification.json",
+      "SHA256": "2e2d0c33024bc46651d71d16a121c38b86eefa21f037befc47e65793202c9aef",
+      "Bytes": 3891
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "780b391502f07e898bf2ba6baa243445ee10c6f1cd278b04c75035258046221c",
+      "Bytes": 1350
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "af00f542581cc5becbc64906623c4d01a9c3f8a670a5bf59c7389447d94112ca",
+      "Bytes": 377
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/REEF_BUTTERFLYFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/REEF_BUTTERFLYFISH_ACTUAL_NEAR.png",
+      "SHA256": "540badeddf6b5f47678af62595f6fc0577d094edb785dfeb58c245e57f8ca9bb",
+      "Bytes": 264126
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/REEF_BUTTERFLYFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/REEF_BUTTERFLYFISH_ACTUAL_NEAR.json",
+      "SHA256": "cba71f67563d292e6543b88c3189f6d9397e79309ffa115865a748252954a30f",
+      "Bytes": 641
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_ArtistManifest.json",
+      "SHA256": "c014de57eb6e703d51e6396fee641306989ab36706301da86c6fdf4ac79c77f6",
+      "Bytes": 7312
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_AllLODs_Verified.json",
+      "SHA256": "08bf9a704c2df6476183055d82c2d90a1d95cf081770a44c2d49e33908da135f",
+      "Bytes": 13505
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A.blend",
+      "SHA256": "7f794c10d9ecd7caa499f37cf9f8ee31a29532576ed1ca7ccaa0bd20be28e6b8",
+      "Bytes": 1921232,
+      "ExactFrozenOriginalMasterSHA256": "eac6910a1a594a2a55687e12f93782002022cda7c8b9a9446134ff10511ec997"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/textures/Fish_RedLionfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/textures/Fish_RedLionfish_A_BaseColor.png",
+      "SHA256": "42b4df3ccd45261a63d2b553948871dfaeb8d7f6777da6f7c5b4511b58093781",
+      "Bytes": 125768
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A.glb",
+      "SHA256": "e1822a7a238e7457f33150e166e63a69ca69fd7077ee4cfccf536a5ae77ad688",
+      "Bytes": 1060580
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_stats.json",
+      "SHA256": "0c1a5d89ed46fa37222ef286088977462438af16c6105c0ef90995f4aee8d57b",
+      "Bytes": 1946
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_Verification.json",
+      "SHA256": "af49827c3eaf2143a052f8600e154aa2b5d78e3c6235328d7accb32f21062ff6",
+      "Bytes": 3772
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_EyeTopology_Verified.json",
+      "SHA256": "5ed49bfc687d2a2347c50de171522c6301cb4d50762dfefd42d6db18a97c3cc6",
+      "Bytes": 1351
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_AttachmentWitness.json",
+      "SHA256": "fc82b8977549eeaa01c4279f578cf1c11c1fb1261d1bca119c3e3b793a0a1bf3",
+      "Bytes": 467
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1.glb",
+      "SHA256": "667d7190ab489c9ef9d42f8e57003723afad285753b0c43e59a223b404d0e546",
+      "Bytes": 730180
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_stats.json",
+      "SHA256": "4ca070e494ae6d5edf8bb1b55f26f00311c270a3f42ec6793e61d5b7f7df87d0",
+      "Bytes": 1954
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_Verification.json",
+      "SHA256": "acd3009824bf8a13295f013b0878f1a7defc50a9ada1486bcf2d6850307153fc",
+      "Bytes": 3776
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "bb97d688265a3f7c5e2d583ccaf897bea8a683ee97866a2770c0fcd9e644c589",
+      "Bytes": 1356
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "d4dc952d5f4e25fa86987974b7092250881d93d97232c723d324cb91e91f0224",
+      "Bytes": 468
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2.glb",
+      "SHA256": "8bc5e339453681d1523efb8967d8f9d8c6a9fcec6bb4b8484b7d5441c1668e82",
+      "Bytes": 557688
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_stats.json",
+      "SHA256": "ead1b6b0d20a152efec27fb882ed6785a226e92e21ead1d3e243713c3345de59",
+      "Bytes": 1954
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_Verification.json",
+      "SHA256": "c592346744a74502c8b62bfd767b39a4381d8b9816a77a03c27c1255b8743d1c",
+      "Bytes": 3776
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "774ed92d20b8e2a0050d67afca3e521287c2968e76e226437f8cc2d3bdbc6374",
+      "Bytes": 1356
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "21081d21e10c0af0b8c33bc342cdf63b7911da84c23deeeb1738ce7b9d91c995",
+      "Bytes": 467
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/RED_LIONFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/RED_LIONFISH_ACTUAL_NEAR.png",
+      "SHA256": "5288b94dc679f78f2e6393b3a82510e3a74fe1c89fc9deaa9a251152d18522da",
+      "Bytes": 296947
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/RED_LIONFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/RED_LIONFISH_ACTUAL_NEAR.json",
+      "SHA256": "50dfd0f5a6d03fedbc8f298ec9a29d86a3ba8d6709c40b5b47eedc4b82f7a352",
+      "Bytes": 638
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_ArtistManifest.json",
+      "SHA256": "50cd4ac63b5319c8a7f68d38912377843ed3ad36e93412ae57da33095ddec46e",
+      "Bytes": 7594
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_AllLODs_Verified.json",
+      "SHA256": "85b8de20aebe192f88b97332a016d57295d221b0d57c76e8149da7254134505c",
+      "Bytes": 13706
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A.blend",
+      "SHA256": "cedf49727b06e44cd91fd4802d1c8b9ad7e9ad94ebfce6111891fb6c004ccdb4",
+      "Bytes": 1590068,
+      "ExactFrozenOriginalMasterSHA256": "43e4e130de2efb3df1edfb23c55aeb3c95e1cd9760ec61e636d3ed5c854737e7"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/textures/Fish_StoplightParrotfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/textures/Fish_StoplightParrotfish_A_BaseColor.png",
+      "SHA256": "4541960e8cf8455a5c9daa3f44c991ddc685fb127f9ec3e3b9680b85a847e1e4",
+      "Bytes": 69957
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A.glb",
+      "SHA256": "2017f02831695b4b1ded3950508d0d19c13756f4de38f26a3c6b8406513a850d",
+      "Bytes": 825744
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_stats.json",
+      "SHA256": "e7ddcfc244ca6ffea90542aee33a8f0615e4e26f0508bf2aea82726c5b829ceb",
+      "Bytes": 2027
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_Verification.json",
+      "SHA256": "ee553da350cfffd5eea15a05a160fed8e5841a0e08920d88a787245948963cf2",
+      "Bytes": 3835
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_EyeTopology_Verified.json",
+      "SHA256": "5f4c9d59c6d63c9c9f3eee4f2fa0040c11dc24813a3c31e22e5f05fa4976cce9",
+      "Bytes": 1359
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_AttachmentWitness.json",
+      "SHA256": "242622b62897a45a08abefaed1f47daca20202e81c4c66fe238aa201474b2232",
+      "Bytes": 379
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1.glb",
+      "SHA256": "73ac64328a261a81aeb1dfbcc142a99fc951c0dba59bd2a81d5362fdf778acaa",
+      "Bytes": 529788
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_stats.json",
+      "SHA256": "0c9eed66e5a821090ed178f752b7a091766b9925f9b3fb73d32528ed7d8a4b7d",
+      "Bytes": 2033
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_Verification.json",
+      "SHA256": "13f84dc73f1827de4378e99d8249999fa186bb8397a0ea5c80bf537f1866cda2",
+      "Bytes": 3836
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "acde4c8af6f392e4b6d56eb024e860330ec74b6ca990a98b2229c133964be98b",
+      "Bytes": 1362
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "4ee76a56f3e32b7929c5bd7d84229555e485144deb817b04c0559aec10ef8050",
+      "Bytes": 380
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2.glb",
+      "SHA256": "9e4c77065b291c86c2e53cf2f6a31b40457cc1dd891578f9e813bcb6109ca7a0",
+      "Bytes": 389552
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_stats.json",
+      "SHA256": "321de81479fec85231a8cd61dfe0838280c34d0e66276261c23643e746d54716",
+      "Bytes": 2033
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_Verification.json",
+      "SHA256": "6f269b1f4bc055a66f617962434600c5f244d62bbe5bf6fdbb7c9f4a8906de55",
+      "Bytes": 3831
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "5bae3aa220d99aff7f69ad174b131193520ffdfb52183f3ae2126806362a1351",
+      "Bytes": 1362
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "7261d9c49427188dbcee9a64a9f03fcd843cde346b802d5d6cd6172466120ebf",
+      "Bytes": 379
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/STOPLIGHT_PARROTFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/STOPLIGHT_PARROTFISH_ACTUAL_NEAR.png",
+      "SHA256": "0a0f52325ff0169b8059e856f8875445da6b6b6bb563817d10ceeb4f3e6c5624",
+      "Bytes": 275896
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/STOPLIGHT_PARROTFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/STOPLIGHT_PARROTFISH_ACTUAL_NEAR.json",
+      "SHA256": "1746e1f16c7d44592d28634dbba28f6adf28ed51999b4775a56149987dceeedb",
+      "Bytes": 658
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_ArtistManifest.json",
+      "SHA256": "b1b7a1ce0577bf47e58de11100bf188d78a3f7f609931027682f5d631c334182",
+      "Bytes": 7437
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_AllLODs_Verified.json",
+      "SHA256": "e4ef00dd8f052cdc51eda0a12cd7f42d3b8bdb71ef6edfd2eee8ff4972fc4961",
+      "Bytes": 13306
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A.blend",
+      "SHA256": "ac5b08472dbb5ef4fa901e3a1de34953edcf65c46e528a3984c50d278b03f476",
+      "Bytes": 1480184,
+      "ExactFrozenOriginalMasterSHA256": "308eb916e60762b87317014e52aeb67b4caaec92d2c230625b51ff1eb9359275"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/textures/Fish_HoneycombMoray_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/textures/Fish_HoneycombMoray_A_BaseColor.png",
+      "SHA256": "b4ae777dd6dd0ef883eb88733136464f342eeb8dd4e3ac0b5731b6b292e7f44b",
+      "Bytes": 208441
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A.glb",
+      "SHA256": "e5e7a8ddf2d61923c974c84851ac250c41b9899d2426c4c5fd34e28e89dcb350",
+      "Bytes": 862860
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_stats.json",
+      "SHA256": "b3c00da7e79864510cf37106c35d5f2c98c05d0e954d5b32e1f892be68dcd058",
+      "Bytes": 1989
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_Verification.json",
+      "SHA256": "5dad6caa1c2352842c9c8dfac9933864996142c352e7a929cb007d763d5ff385",
+      "Bytes": 3724
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_EyeTopology_Verified.json",
+      "SHA256": "9538449694163b5a442d160f183c007a6e77be9c764720b4b7bc5dd92d7dd042",
+      "Bytes": 1354
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_AttachmentWitness.json",
+      "SHA256": "d38b7146d8d98faf4531af66a1ff749f048b1f456348bef241836f9d9a0d66a9",
+      "Bytes": 337
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1.glb",
+      "SHA256": "5dc25f30865d0d8299bd2e16523b5161cb727e15379767449f408bc4d3cd949a",
+      "Bytes": 582232
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_stats.json",
+      "SHA256": "136cb1d2856a6240634279a868dcca95a9f944d2bfc0b1b2b06f6405c5462dae",
+      "Bytes": 1994
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_Verification.json",
+      "SHA256": "1f65bffd12b71428ecf6537ebc083444b23029b9ecde716136c13790c97c1856",
+      "Bytes": 3727
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "31407206bb16a12b429cea92b64e6fb082598a7df7bf1d2fa07607827f1d527a",
+      "Bytes": 1357
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD1_AttachmentWitness.json",
+      "SHA256": "c77de11522eafd69de85af248c8d0c7e672a5a2c35ddf9c3d7fa909e2a9af77e",
+      "Bytes": 340
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2.glb",
+      "SHA256": "546088e79a5ff5e413bad2c398590394b1ec8455635da371ee2f39f9b66f9f48",
+      "Bytes": 446260
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_stats.json",
+      "SHA256": "abdff0b98b9f010522b529ce49616a0bc41f9c3134ff201fa0690ee18c66c5d5",
+      "Bytes": 1994
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_Verification.json",
+      "SHA256": "82c08b1dd57519d24915555779f2719a94566ea66036cc72800d77f51d2f6296",
+      "Bytes": 3727
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "059525795612abcfde26b9c7d841d3440e3dcbcbdec3edd4be1a8ffca38e48a0",
+      "Bytes": 1343
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A_LOD2_AttachmentWitness.json",
+      "SHA256": "a094b3a06d8e7b13e97ff81e32354d825adeafd116fcb6f7f925781b77b75e23",
+      "Bytes": 339
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/HONEYCOMB_MORAY_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/HONEYCOMB_MORAY_ACTUAL_NEAR.png",
+      "SHA256": "845e14532e47b78157f24ff99d0e69c7873c6c0a7c6b780834f584132ad6a50d",
+      "Bytes": 245003
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/HONEYCOMB_MORAY_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/HONEYCOMB_MORAY_ACTUAL_NEAR.json",
+      "SHA256": "43037c791eff8e1b5f5ba7272717a68b758b9f5ac3642616de1fcf96892d792e",
+      "Bytes": 724
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_ArtistManifest.json",
+      "SHA256": "8ee67ef46cbe9b3aa23cc27ee82d1a83d7e3d7a3285f762c027c98961b68e25e",
+      "Bytes": 7728
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_AllLODs_Verified.json",
+      "SHA256": "8cf97abc73f5e9456e0b0032cecd30e0a4e241e70108bf3343b6268f5ac0034a",
+      "Bytes": 13672
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A.blend",
+      "SHA256": "4b094da46e697ff8b951b6a677b8dc0a93087e2f7a5c023b24d2b14f02b17c4a",
+      "Bytes": 1726144,
+      "ExactFrozenOriginalMasterSHA256": "d6d9144cecdeb97c158399ba71276cc97ff19e521c839f1bcfc5ff15177756c7"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/textures/Fish_WartyFrogfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/textures/Fish_WartyFrogfish_A_BaseColor.png",
+      "SHA256": "bc242403ce796a8d9474f13f44847b74cafc0691159683f83546fa563557d120",
+      "Bytes": 87364
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A.glb",
+      "SHA256": "3abeeb13626150664f512c81fd3c11d23226235df8d81d57b6fb8db5d43cd673",
+      "Bytes": 869120
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_stats.json",
+      "SHA256": "ad2deb09df49c7882286675130e84dac699f8672d531b296160b4c1a463bb09a",
+      "Bytes": 2058
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_Verification.json",
+      "SHA256": "271fef8f365b86777b79f10ad670c24d0dd9131a8e7ec05d07081b159439c08a",
+      "Bytes": 3826
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_EyeTopology_Verified.json",
+      "SHA256": "18863f6ed8313b23bda5f85ef6448b3326c68fb14f3acbe241d9a0916480f555",
+      "Bytes": 1353
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_AttachmentWitness.json",
+      "SHA256": "ac7ede961a9a5cbf7b248bb7bda253dd9fab22e5937902f5a0dea75522a233f9",
+      "Bytes": 389
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1.glb",
+      "SHA256": "d92baaab25a11508805e6173c2dabdc346649826a4aeb2ee59ac8421ee5b50ac",
+      "Bytes": 576112
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_stats.json",
+      "SHA256": "008c930ad82696e1a177c116d917e1557253d28a7eca028dd2e566c336f83919",
+      "Bytes": 2063
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_Verification.json",
+      "SHA256": "2ed663089dc6c91555fe8b58204188f5f2b2ee79464b9fb476a8cfbc3c8d62d8",
+      "Bytes": 3825
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "74239a8073a22a4762df46b0ff95d2695301e625f5a6c04a983ecb437504ddbc",
+      "Bytes": 1358
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "373d7bfb0c4cdf51ede70652f8ab8724550af6c1ee74a90ab9557a9f27a0db78",
+      "Bytes": 390
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2.glb",
+      "SHA256": "a299b214ea215c0b6412c887012b61c5b899914acd3ce465b4be6751c9d51f03",
+      "Bytes": 435880
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_stats.json",
+      "SHA256": "31fa24776d18113fa0aadbac47bcc4a4ed09c0f41407ffbf0b414d1fdc31a0b1",
+      "Bytes": 2065
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_Verification.json",
+      "SHA256": "ef90882f9af17b7ac2e85cd176f917dd7218070806bd7b218eee926c3545b724",
+      "Bytes": 3826
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "0bf8f4b575fe955c6654aa6921f28a5c0bd5474b07e4abb66b96c9216484b06e",
+      "Bytes": 1358
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "1e2a29ea0441f2db1e5972452f6af190f1befda0eb0b4d35e23b400a4cb99c5d",
+      "Bytes": 389
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/WARTY_FROGFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/WARTY_FROGFISH_ACTUAL_NEAR.png",
+      "SHA256": "6bf7b32e611aed8270c2347e1e788a482768061b548a9b55b4e7fe2050b1d72d",
+      "Bytes": 282149
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/WARTY_FROGFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/WARTY_FROGFISH_ACTUAL_NEAR.json",
+      "SHA256": "1a521e8628cfd3e5b6d84e9b0d6ba5b1dfb8cd5e6c69042183b56478fb34bdef",
+      "Bytes": 646
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/previews/ACTUAL_MARINE_REEF_COLLECTION_8.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/previews/ACTUAL_MARINE_REEF_COLLECTION_8.png",
+      "SHA256": "d382bc258958fa1d01866c7fd0cbde5b9447097b70c5e84a2f61e6363e8d768d",
+      "Bytes": 1010605
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/build_marine_fish.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/build_marine_fish.py",
+      "SHA256": "d666cad9e5419d733f7a2a5d55703cac9c88d1942345c50c43e9944fdb263d7e",
+      "Bytes": 23990
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/shared_authoring_primitives.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/shared_authoring_primitives.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/verify_marine_glb.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/verify_marine_glb.py",
+      "SHA256": "ca1c2bcd835e441c7c0a70b3b415baffeb8417704e7a4f255a78e737ec791634",
+      "Bytes": 8988
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/verify_marine_eyes.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/verify_marine_eyes.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/verify_marine_attachments.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/verify_marine_attachments.py",
+      "SHA256": "4fd4de5f50b491cbc4e37f24dde835999cfa8b29f9c9c53285700e7ee5283035",
+      "Bytes": 4732
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/render_actual_marine.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/render_actual_marine.py",
+      "SHA256": "857f0710de38b3e7dd3cba3b3683eccadd58c1493e31b4b9d35e9867eec45842",
+      "Bytes": 4412
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/source/seal_marine_delivery.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/source/seal_marine_delivery.py",
+      "SHA256": "a5ad4dcc8f814a686146e4476037a907859ce6ec93cfb4a101977827b8d76626",
+      "Bytes": 6171
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_original/MARINE_REEF_8_ART_DELIVERY_MANIFEST.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_original/MARINE_REEF_8_ART_DELIVERY_MANIFEST.json",
+      "SHA256": "97152607eaad7ef0ea446b84e39ae31dea811bf1f979fadf6c6122fc4e38c1eb",
+      "Bytes": 78257,
+      "FrozenArtistManifestProvenanceOnly": true
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_ArtistManifest.json",
+      "SHA256": "fa31bc70dbe12164c5174434dcafad93e5fd6d8dab0bb78a9bd99f43ef06c8ba",
+      "Bytes": 7559
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AllLODs_Verified.json",
+      "SHA256": "3411b9dac691c5dabed56780685ebecded834c2918e0d7a44839ea53438d8451",
+      "Bytes": 13694
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.blend",
+      "SHA256": "36f6b4c5b21f4a983e4d6c4b1538b3fe752dd6ed9a983e01e10226ab5e23fd3d",
+      "Bytes": 1598712,
+      "ExactFrozenOriginalMasterSHA256": "cac77b01ef79ee57963d4a6d9a5d8cfb37c7d71ff96197a3255ef967d55ed562"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/textures/Fish_FlameAngelfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/textures/Fish_FlameAngelfish_A_BaseColor.png",
+      "SHA256": "5b83014cb22643d151b0741f34dc28e31941bbcd5a7144b527040af897007eae",
+      "Bytes": 95666
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.glb",
+      "SHA256": "7addf98352a11dad37ba3767f97f326ee693b58ae67be68ad12a83ba8a758d13",
+      "Bytes": 850956
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_stats.json",
+      "SHA256": "d75623063df18df7a276b146f6984e4c7763fb8d1dfe5b38775325b898b9491f",
+      "Bytes": 2007
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_Verification.json",
+      "SHA256": "0d811691da680574946b6be7affa9c7a7b57134e27d6f59eb0871b35800da7ef",
+      "Bytes": 3831
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_EyeTopology_Verified.json",
+      "SHA256": "273903a0e91741155479b702fd3dd66392a95fe8dd1c1c1182bf7daa64e3a350",
+      "Bytes": 1354
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AttachmentWitness.json",
+      "SHA256": "b46176d6948f1d4357ccba13bae98b709f0e02212a3d214f1ec40196e023c39b",
+      "Bytes": 374
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1.glb",
+      "SHA256": "0a572bcb862e3ac5ed5b4873fd176756f4d8422db875efe4464e24a4cd166d0d",
+      "Bytes": 558756
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_stats.json",
+      "SHA256": "dc9e92f6f64a23abd3b64d77ca9c8e106b361bdc1a043261aaf25121a3d54911",
+      "Bytes": 2012
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_Verification.json",
+      "SHA256": "4733bc5b618c77a4b7c7b5ac5065c7a71f7197243032d811730dea5ce0f7d0c8",
+      "Bytes": 3833
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "11853c2e083f6731d87e9f0246b592a00d0b00967b8019108eed7c15373861bf",
+      "Bytes": 1359
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "82e9d1a32ac90266cdbefb37affdc9a331904efeef844cd64bca55df9e9d54a1",
+      "Bytes": 377
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2.glb",
+      "SHA256": "b2ca5e2d16255b97ec53ab9347175a2d5dd6468293b842d44600846945263638",
+      "Bytes": 421516
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_stats.json",
+      "SHA256": "7f2090464228ed613902b4726aed91794a742c5cb98a3dc059894cb1be17f0a1",
+      "Bytes": 2012
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_Verification.json",
+      "SHA256": "fd65cecb710d3aceea522bb88bc113c34487c32f8d5e6be19dfb3b378ee9c767",
+      "Bytes": 3831
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "8b1b81f13fbe49a66e2811c9f9ea9acc8c73bea00840e21677eb69b4a149c0f4",
+      "Bytes": 1359
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "063dae4935bb023ddd76e852093bae5eb8587e1f4268464c4e9dcff1d0a76972",
+      "Bytes": 376
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/FLAME_ANGELFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/FLAME_ANGELFISH_ACTUAL_NEAR.png",
+      "SHA256": "9382f03d0cf9ea8d2252325da905f2038cd80766b0202e6760c3b461afe3a29a",
+      "Bytes": 295026
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/FLAME_ANGELFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/FLAME_ANGELFISH_ACTUAL_NEAR.json",
+      "SHA256": "77b7fbe1805216db25e6aba9453297e84d1d3132d2ef81fd0c593b0664599cea",
+      "Bytes": 652
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_ArtistManifest.json",
+      "SHA256": "3725f48c3f9b764fa7f2a504b79065b89a1ec2beb5ab694dba28701fac68a106",
+      "Bytes": 7943
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AllLODs_Verified.json",
+      "SHA256": "d8c05d09c37db3d6439121439e9bcd9391d9b228bcecbded6b7d29ee92022861",
+      "Bytes": 13805
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.blend",
+      "SHA256": "5b9510c632938b7794003b980c90addf161fbdcf955d84398c969ab864cca3a5",
+      "Bytes": 1747552,
+      "ExactFrozenOriginalMasterSHA256": "709679782db5e4cafc4e4c48e153abd9e87ca70ed43b396b06b87716e8d55d14"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/textures/Fish_LongnoseHawkfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/textures/Fish_LongnoseHawkfish_A_BaseColor.png",
+      "SHA256": "51264999c742019de42b190fcc0a2a8451c146b3a4e574d4a3201ea32cbf2809",
+      "Bytes": 133501
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.glb",
+      "SHA256": "9c543dea95900fc96049f729b1001c4b0444797f38792f3db7119d07746e32e8",
+      "Bytes": 952360
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_stats.json",
+      "SHA256": "b1c1d65a871b5d75c092ca5b4739570f714c19dca4b6a13bc01f1439a947974c",
+      "Bytes": 2123
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_Verification.json",
+      "SHA256": "f04c57184baa2d24ef4eff692d94b9ab7c851727a55cb5c41bbc44e2a9c5273c",
+      "Bytes": 3864
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_EyeTopology_Verified.json",
+      "SHA256": "d707e410a1acea5db411a26a9a895bb2348d92ffacd22641c536a9ab3476cc58",
+      "Bytes": 1356
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AttachmentWitness.json",
+      "SHA256": "47b544e4e7a29810cb8f898dcaceb3be80d3f70c31bb8e07a59ca28473ac04f9",
+      "Bytes": 424
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1.glb",
+      "SHA256": "6bd0866c6d5b6686b65d9b129a0142d346ce8674575d6a45980adad25fad4bf7",
+      "Bytes": 651512
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_stats.json",
+      "SHA256": "d87e3a82e98ed4dd18eb72bea901e001af05a944944cd032022021e5231abf73",
+      "Bytes": 2128
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_Verification.json",
+      "SHA256": "de4f701442221aaa615b5a714ea6966325608b754f841d24ddbf310502659854",
+      "Bytes": 3869
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "38988b3e915ec097e0334b4582d6c16b30757df3292680dab2dbcea7fa659e55",
+      "Bytes": 1361
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "691c6ae81ebd04cd572e76ae4be23d36c3e442d7e269fc3f7490568bf9ec84d8",
+      "Bytes": 427
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2.glb",
+      "SHA256": "ff53dc3d627ce85eb7460f4e0c1b4520f8c029a6b5ad24ecc04773d4ffa21b5d",
+      "Bytes": 500956
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_stats.json",
+      "SHA256": "de56519fe66782321bd0d86ed7703b90d1ae2106a1dee79d0c491487d54769f7",
+      "Bytes": 2128
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_Verification.json",
+      "SHA256": "8c7ef97aff6522c5621855b277f8b883297e0577f6989671e874043ca78cc5e0",
+      "Bytes": 3871
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "98ec69200c0ecf9eba51f32c807e3b173fb8a426b5d0e3c4b386091fcdbc894e",
+      "Bytes": 1361
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "5045fe74516ffb1475e666dc2266d87e926176e7ca4f7d76e2f973d0f5027a6a",
+      "Bytes": 426
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.png",
+      "SHA256": "257de6194e0177fc0531fc591ef5a924880e4c2f5cfa11ffca45045fd38c0be5",
+      "Bytes": 273849
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.json",
+      "SHA256": "6fcc81ebe3e23b10df3d910f2056f1cb3de9f41b700963d6f44ce1c634fde577",
+      "Bytes": 659
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_ArtistManifest.json",
+      "SHA256": "c3e714f63639b1cd153d94e671b7b0d7f538739b8f93a3286938de2f4ecde4f9",
+      "Bytes": 8073
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AllLODs_Verified.json",
+      "SHA256": "d0e01fee9251298e3c70d0df3e82125538c171d2f99bec9381b68e72fe6307d2",
+      "Bytes": 13866
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.blend",
+      "SHA256": "0e8828ce7be78abcdda2b18a73a957bb17e829c0b4ccd0e69f1dea9a4f9d0261",
+      "Bytes": 1529028,
+      "ExactFrozenOriginalMasterSHA256": "0b1685e6aa7e0078864da6a55dd4f716d872c68c85c3658717ceb6c28fb2ff34"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/textures/Fish_OrangeSpottedFilefish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/textures/Fish_OrangeSpottedFilefish_A_BaseColor.png",
+      "SHA256": "ada8e525c53b349b98ea1036328335fd0f0a9c1f8ac625d72770774d5309f1a6",
+      "Bytes": 64808
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.glb",
+      "SHA256": "ec56eb7c8fb73e2b06451c6ba0ea58352222794e9ccb610e6ebfc7905ee803ca",
+      "Bytes": 817448
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_stats.json",
+      "SHA256": "cb1bbdf20ce426c5d0d55ba94c2a4f4b48ea8c456aa5c9cf0f28ed9fed60ae6d",
+      "Bytes": 2169
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_Verification.json",
+      "SHA256": "1c1727609f627f705d3f531e9c7f3beb938cd96af1c4516b73411c47687884b1",
+      "Bytes": 3892
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_EyeTopology_Verified.json",
+      "SHA256": "f8330f903417146b10ee9aa6705f4acb995146aa8ba484daf1d0bf1b44a45b26",
+      "Bytes": 1361
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AttachmentWitness.json",
+      "SHA256": "8c4931371a46792af6034ab28a94e97b6be596f5decf4e63fdad5ecfe1390d98",
+      "Bytes": 381
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1.glb",
+      "SHA256": "670448c2f2163076b4f24721ee261542cf93f55f0dbb074525d36b1d12fbb70c",
+      "Bytes": 521384
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_stats.json",
+      "SHA256": "0d8a656b05b4bed9ee2705aa3b76238628959b706c33f4e988ddbb0e9334de4a",
+      "Bytes": 2174
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_Verification.json",
+      "SHA256": "0effafa4d3139d6ae7c8510c32d06a4d5105d49cb8f19c86e57dba6ef16e6563",
+      "Bytes": 3894
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "e2f79d264fb593f43ea403fce903c91a98a43160425751160d92358b3510c6e0",
+      "Bytes": 1366
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "5dae864c86a96723d0b28844d8d490ae10b84635af43709040439673bfb6f05c",
+      "Bytes": 383
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2.glb",
+      "SHA256": "f331b9fa19a6df397a275addcfe3aecd68647325803a76fec5366ce21527e4e8",
+      "Bytes": 377676
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_stats.json",
+      "SHA256": "daf048919867c5d680d6ddaa176b6a988df94e8d1b1aa09cfea2949fa342c5dd",
+      "Bytes": 2174
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_Verification.json",
+      "SHA256": "4db4d20783ec4eab5783005dd43043c320cd1283829b9c501ab8ce504136bd55",
+      "Bytes": 3895
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "d6fcbf0335250cc6dc4cef95601a1371ff5e32ba242ee26e44f5d08f8bd110cb",
+      "Bytes": 1366
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "191f3b035364deddef18ddb5acc8db57c127b62affb0f3aeab68f34373e40465",
+      "Bytes": 381
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.png",
+      "SHA256": "d79fab2f86204c5d5e18e1f8f9c545233cf0d708a54d308d58b34651343a3769",
+      "Bytes": 253941
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.json",
+      "SHA256": "b4493c92c34904a2ac9169195952a8bb37a078827c745259a4075891f64b1227",
+      "Bytes": 683
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_ArtistManifest.json",
+      "SHA256": "0e1988bd50b74ebbd02211670dd8ccd655c4962befd23088ba3fea308f8575c3",
+      "Bytes": 7199
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AllLODs_Verified.json",
+      "SHA256": "0bfe9e77205be9eefaccdd7da28f1491b100fdf6cb0351be1da660a41b55b325",
+      "Bytes": 13625
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.blend",
+      "SHA256": "0e0ddb0c2c994ccfb667a8f3c1f84d22a422f16da777dfbe4df150b123808733",
+      "Bytes": 1908212,
+      "ExactFrozenOriginalMasterSHA256": "f5b64a7e61c47ff14353a519e618ef8da1676073df3aaf86c99cfb40ae22136f"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/textures/Fish_Mandarinfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/textures/Fish_Mandarinfish_A_BaseColor.png",
+      "SHA256": "684c5ce054bd9396e88a97491473ba2e0d5c8f31a18c6f3ee7a6aadc8e0fb273",
+      "Bytes": 266081
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.glb",
+      "SHA256": "db96c06058abb3b980238b18545f28fe974134a50baf22265ecfdb3932b46dc4",
+      "Bytes": 1128732
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_stats.json",
+      "SHA256": "b36dfcab39463cb0408655ff2fb06a7196bf021bfb6e0045ad9bdafe107062c6",
+      "Bytes": 1914
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_Verification.json",
+      "SHA256": "a8a7f47fd8c6635716856820feb637f51296fd29c3648227bc87c5b3e997adf4",
+      "Bytes": 3808
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_EyeTopology_Verified.json",
+      "SHA256": "9c9da084064d44ecb52efdc00fa771923163cda31a508eac2a7f8a38c22e6cd8",
+      "Bytes": 1352
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AttachmentWitness.json",
+      "SHA256": "fd92c8c2d0add4b28da189533c15bb53328fd7595c9fb0bedbc38dd402e0ce6e",
+      "Bytes": 381
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1.glb",
+      "SHA256": "831e5f308c1c8831de5c2bba9e0ad7c6fde3922df88cf93ad2e51c44ffdaa732",
+      "Bytes": 804340
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_stats.json",
+      "SHA256": "9eac7441fc115ebdbfa6706aad3d346c86bc39b5a429da303f44df304b2bc27a",
+      "Bytes": 1918
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_Verification.json",
+      "SHA256": "cbcfc071f519c5a93c30a485945ed019d3fcd94c7b42cb7e12f32a6824324a99",
+      "Bytes": 3811
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "d676492b488de04f37747d507cac8f05b69d6ea965d8d12edb8709ee478f34d5",
+      "Bytes": 1329
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "127b8611ac64b36b11e8914b878a2530b82f38b47692a97d2adbba00873aa35a",
+      "Bytes": 384
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2.glb",
+      "SHA256": "43430190d1023585251981f3283eb34c198f413bbb17256fd351e0e0aef440f0",
+      "Bytes": 646216
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_stats.json",
+      "SHA256": "cf6d4a0d9832cce92dd3041b96d21a05b318913e543f1bb7c674f0f119d57f00",
+      "Bytes": 1914
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_Verification.json",
+      "SHA256": "1ee45b9dc35e6b56bc5c3d4efc2c817122f33438c3bce3ec2de6fdbeb1f948e2",
+      "Bytes": 3812
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "e81d9eeeda11a1903b2a77c864dd5d96898656a1ff9b9ca9d9c59f4eabfd99fe",
+      "Bytes": 1343
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "10334a11a3536352baad904eedc2bfc0dcd69a7d543df7969f65dd0a0e6f24b1",
+      "Bytes": 383
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/MANDARINFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/MANDARINFISH_ACTUAL_NEAR.png",
+      "SHA256": "6177d20848de10787e4d8862e60b9841fd0e6f78694947a046a209a924cde54d",
+      "Bytes": 298024
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/MANDARINFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/MANDARINFISH_ACTUAL_NEAR.json",
+      "SHA256": "6af075ab05466a62c0672462868a953b9cc9f7a1635d994999a97b4a5a5ed914",
+      "Bytes": 639
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_ArtistManifest.json",
+      "SHA256": "b99a601b8587f528d8b4deb39a3f1c021cf77bfe060f83f2d07f60fdb1694536",
+      "Bytes": 7955
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AllLODs_Verified.json",
+      "SHA256": "243ab235d40202ca9242f84e03dc79790fdc52b67d5fa02fe1d90dc588fffb02",
+      "Bytes": 13790
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.blend",
+      "SHA256": "7fb39a410a8a8b0e0ffe37adc637aa21664b27b4c7224ecad6f9cdaf74141031",
+      "Bytes": 1442660,
+      "ExactFrozenOriginalMasterSHA256": "59f67b5cf657925a22201ed8c9160c4fa736faeeb53e38e2983fd188c613116f"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/textures/Fish_BluestripePipefish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/textures/Fish_BluestripePipefish_A_BaseColor.png",
+      "SHA256": "ef1e4aad99b8d4bcd0a8156a88effe8e288f7a0393c87dcb1262a53bef5524b2",
+      "Bytes": 73220
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.glb",
+      "SHA256": "a156a7ee9b465c5cafb1f46bc6978cba4c0d5ebff5915fc730b79511264a38cf",
+      "Bytes": 788600
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_stats.json",
+      "SHA256": "2c54c7cc87841f72e5060a19e09ca1edd301ab161db5ffa35514eb447e0fc454",
+      "Bytes": 2130
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_Verification.json",
+      "SHA256": "60acfb6e9f5d2781528d83bcf35e26374ad02c452dc8c1bc20201e911e3b0a04",
+      "Bytes": 3871
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_EyeTopology_Verified.json",
+      "SHA256": "e7ead4fd242e3af51b5ea0f0a7fcbc2812244656a395b2020cea65253ee8f3a3",
+      "Bytes": 1358
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AttachmentWitness.json",
+      "SHA256": "1349f0d489f915e64c7939de2933e23161083270e9895d84beb2a80e69675dc1",
+      "Bytes": 350
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1.glb",
+      "SHA256": "9f42409c339d3d85c1de4009b07dd590c3b3fd94e4b7b3f2996a5832a300f118",
+      "Bytes": 494328
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_stats.json",
+      "SHA256": "f50e5888a05dd6abf42c2b7f21f28bfc805b2875ed5d709017e3128568c915d1",
+      "Bytes": 2135
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_Verification.json",
+      "SHA256": "fb3807245cc116c6c935e68cd45caa241876a6f30670c637a94f3d133dce96b5",
+      "Bytes": 3875
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "5463e2dd747174ee50a9f58ab0fbf5de96d88994d0491dadaf897d1a98013d57",
+      "Bytes": 1363
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "2ecab49b83b1370ddd6b61887240479d6cdb7d721da92e15faa80516549d1db0",
+      "Bytes": 353
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2.glb",
+      "SHA256": "bc964a4f04a83558c3b33a9c45b35620cdeb4f1d55bd47464258212fa0c06d63",
+      "Bytes": 367844
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_stats.json",
+      "SHA256": "1037c04ba29957f1e087cb1c3a627231918561910d77e0d4eea4494b1dc65fae",
+      "Bytes": 2135
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_Verification.json",
+      "SHA256": "7b0df94d57bfbfe5d85a956cecd4f4b68830e59021aebec03bae01779a1c25f1",
+      "Bytes": 3876
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "9f0331fdf008252ed269aad004ec047d1fec307cbcd8274cf4eef6bf0e940de1",
+      "Bytes": 1363
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "c083cf268356780c31421601e3ad75ebca8bc51312e8a9ccf054625938dac330",
+      "Bytes": 352
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.png",
+      "SHA256": "0e207a42bb5ca347cb7833230b419e6f19f90fe03e9fd1fbf1fae3dc9be3e29f",
+      "Bytes": 230497
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.json",
+      "SHA256": "1d7a5069848e05eb589229f2d1692c77ae18fe0cd33398ad9f63b00228754b17",
+      "Bytes": 750
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_ArtistManifest.json",
+      "SHA256": "5e81c84a147459faf23b33bf8d5e44363c5424a281c24f101114dde566784e55",
+      "Bytes": 8135
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AllLODs_Verified.json",
+      "SHA256": "8bff52d0ffb93129e500582447f55c2d78bb2f42dc1eaf975d398dfaa996eae9",
+      "Bytes": 13958
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.blend",
+      "SHA256": "4e07de237c8323853d6bd210c441109d172906aa2fee7777e15687c9cf4095e0",
+      "Bytes": 1683668,
+      "ExactFrozenOriginalMasterSHA256": "80a164ed19faf94747e8de167161956e1efd8403557bb3f2e0f3e025befc681c"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/textures/Fish_BanggaiCardinalfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/textures/Fish_BanggaiCardinalfish_A_BaseColor.png",
+      "SHA256": "6e9afdf6fb16d232ca31856865df2fbfe6b3b8180daef545e37381ee33d0a7be",
+      "Bytes": 97121
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.glb",
+      "SHA256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+      "Bytes": 947756
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_stats.json",
+      "SHA256": "5a220e5cccc143799c6eebd87c949a2b7a780f52819e108e2828a12f87dfe33f",
+      "Bytes": 2178
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_Verification.json",
+      "SHA256": "c963d5ac9539355cf52d392ceabd3121b9f7002e78255bcc02b5f19977d5ce74",
+      "Bytes": 3918
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_EyeTopology_Verified.json",
+      "SHA256": "5a0f400fd7bf21e0df0b1c3b0fdd72212e38acbc1a0c2b072ab141830a5c175e",
+      "Bytes": 1357
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AttachmentWitness.json",
+      "SHA256": "7beb8bcddf8ecba894bfd1b047202feb9918246ed4b03c1b9456aee0ec4a076a",
+      "Bytes": 388
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1.glb",
+      "SHA256": "e2bfe350a7fc03fa2e5002f5f4d0c07c0f4499b2544049b8354ab53ca1f60d1e",
+      "Bytes": 628516
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_stats.json",
+      "SHA256": "e8c2d38d891df95fae26a00bcb76652ded23c6032be74e69d10d30cbf8d82887",
+      "Bytes": 2181
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_Verification.json",
+      "SHA256": "600594b5ec4128f7f3dbd394fba9a00077264568b441a2aac268ef9ea30c918b",
+      "Bytes": 3916
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "af0ce2e378589cea479d978500e4c23387223ee5187281a389804e15b3263b21",
+      "Bytes": 1364
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "1785961d585714e6fc25c1f2208e26685a789a29a9ab69862635b7f307425edd",
+      "Bytes": 391
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2.glb",
+      "SHA256": "01895e51e1b392780157b3f47748f76cab65312e4d6903217888a93bf0044531",
+      "Bytes": 469236
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_stats.json",
+      "SHA256": "3d354685ea91769ddf5ee55eca2a39a0adb1234afa34ec451756cd6528fc4948",
+      "Bytes": 2182
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_Verification.json",
+      "SHA256": "33a19eb27b4712cc63fcdf77e5660cebb49521a543089cbab1f3da1756c1d411",
+      "Bytes": 3919
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "3b85562cf9b1bfa2554b12dd69efa7ede9ddf63e199aede9e495f2c293e1bcf7",
+      "Bytes": 1364
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "3e26c4a3f66bc062dd31ec0813ea52da5852c27bd695d71112bffd8f97bdd799",
+      "Bytes": 390
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.png",
+      "SHA256": "2ed47183a7e25bfe71eb013a0d62ec5f5f854a481abe8c86c913af2b20adcda6",
+      "Bytes": 268296
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.json",
+      "SHA256": "5d5294e5d543fe387defe2488441d974c17b34b27bd4d660077cfd7420880afc",
+      "Bytes": 670
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_ArtistManifest.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_ArtistManifest.json",
+      "SHA256": "577ae43f61625a95334e1414a39f3dc4112461794b2c7d450a6ce67cf8225548",
+      "Bytes": 7983
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AllLODs_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AllLODs_Verified.json",
+      "SHA256": "db949d3e7e1b0288cb710ca7332af9b93b03fe2605829fcb7a4261094eaea210",
+      "Bytes": 13836
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.blend",
+      "SourceArtRootRelativePath": "marine_fish_checkpoint_bridge/repo_safe_masters/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.blend",
+      "SHA256": "a5a02af42b92221f58ddb0c472a8d27c388e9bba48a498d32ffb2441d257ba14",
+      "Bytes": 1720764,
+      "ExactFrozenOriginalMasterSHA256": "e47cb59c69ae842581c63007a0f394490357a76d9bf08fb8790adc454c4670eb"
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/textures/Fish_HarlequinTuskfish_A_BaseColor.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/textures/Fish_HarlequinTuskfish_A_BaseColor.png",
+      "SHA256": "0423ce5886c3ef6709c5cdf14cb7de1e9ecd014a5eb9ad910b10088f1e174950",
+      "Bytes": 202639
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.glb",
+      "SHA256": "1405bf1314cee39bdd523d22b1666bc81c4386b36bd435c87363c4d8f0d63f9f",
+      "Bytes": 957552
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_stats.json",
+      "SHA256": "a74b5ed8b0911f9dead36e60a59333699f26c1d89c95ab63040b2ac2140aea09",
+      "Bytes": 2139
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_Verification.json",
+      "SHA256": "d64194a1d1152f9f52c5decc379465864d3d3f77781dfce2e8f294d19c819211",
+      "Bytes": 3876
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_EyeTopology_Verified.json",
+      "SHA256": "6fdd9f8c5f2da3074b440e3b5a830de542b2a5c7a635a33829123231ed30d8c2",
+      "Bytes": 1357
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AttachmentWitness.json",
+      "SHA256": "f7ec3e132dbee91911476006ce544bd8ad6a75b2ad0c56ab6c102eab9a4a36f2",
+      "Bytes": 393
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1.glb",
+      "SHA256": "54985fefd30443a52e03fe1f43e71e4a15cdf3fb535bf77985bf5b4bc4cdf211",
+      "Bytes": 666232
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_stats.json",
+      "SHA256": "71470d409beac38703d63f1d5f0dd173ddb16f90b6e129b053cf10da4ea45665",
+      "Bytes": 2144
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_Verification.json",
+      "SHA256": "ba1ccaf37590bcb353aeca5f3520b8dbe223e0a4f315b514a1872a506fca7700",
+      "Bytes": 3878
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "9eb8a7be88b5e9da6764f4c4bc7e1395e24597897bf2ee1055109d2e1575b8e9",
+      "Bytes": 1362
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "854004024012b6e3074429f7cebba0afbcba9de7c5285f86702139f4c8fb6eac",
+      "Bytes": 396
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2.glb",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2.glb",
+      "SHA256": "a5f55d27a82da8c2010f456f6cf57da6ac95b73f64fc76c956f0d4282b37dcf9",
+      "Bytes": 529308
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_stats.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_stats.json",
+      "SHA256": "c53747380d9f8d470246de7b75dc12a6f5eb86a074b86402ac56a4fabe6e3c5c",
+      "Bytes": 2144
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_Verification.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_Verification.json",
+      "SHA256": "f410a4bb1765d5a4e92dbf71283a88ed13e456f23d7a097cb77e390dc46f83cf",
+      "Bytes": 3883
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_EyeTopology_Verified.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "d861b8686e655d991dfe0cac9cbb5c5d76eb84487b38b30297174309322c100d",
+      "Bytes": 1362
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_AttachmentWitness.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "d6af185364127cd0a82fa1cf342021dc047fea6cdf08ba1ca1eb50626d7e53e5",
+      "Bytes": 395
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.png",
+      "SHA256": "2f4a02d9a9c8115135a01017bea7eace7468e677482838f403684a09bffe70e4",
+      "Bytes": 278587
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.json",
+      "SHA256": "e3d4a60c931cc9019236addb546d79a4c3adc7e8ebf804474a7df985aaf6bdca",
+      "Bytes": 662
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/previews/ACTUAL_MARINE_REEF_COLLECTION_7.png",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/previews/ACTUAL_MARINE_REEF_COLLECTION_7.png",
+      "SHA256": "59923b642095fc71041e825f1efdb3b210010edfd9fdc77c8cc821759bf671b0",
+      "Bytes": 900878
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/build_marine_fish.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/build_marine_fish.py",
+      "SHA256": "17e0578a1830446793a7bde82269eeeb6012b65859713c5a4806064db64e949d",
+      "Bytes": 23452
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/shared_authoring_primitives.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/shared_authoring_primitives.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/verify_marine_glb.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/verify_marine_glb.py",
+      "SHA256": "ca1c2bcd835e441c7c0a70b3b415baffeb8417704e7a4f255a78e737ec791634",
+      "Bytes": 8988
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/verify_marine_eyes.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/verify_marine_eyes.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/verify_marine_attachments.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/verify_marine_attachments.py",
+      "SHA256": "4fd4de5f50b491cbc4e37f24dde835999cfa8b29f9c9c53285700e7ee5283035",
+      "Bytes": 4732
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/render_actual_marine.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/render_actual_marine.py",
+      "SHA256": "e36922fd9afb74d323e66cd70ecd764803589aff2ed1540a34be3033793027b1",
+      "Bytes": 4458
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/source/seal_marine_delivery.py",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/source/seal_marine_delivery.py",
+      "SHA256": "966cb6097976302b7873c89a8cf1cc5cf6a712845c959acb2d0d999b3f20cb49",
+      "Bytes": 6203
+    },
+    {
+      "DestinationRepositoryPath": "art/ocean_checkpoint_11/marine_fish_rudder_collection2/MARINE_REEF_7_ART_DELIVERY_MANIFEST.json",
+      "SourceArtRootRelativePath": "marine_fish_rudder_collection2/MARINE_REEF_7_ART_DELIVERY_MANIFEST.json",
+      "SHA256": "4529d38f7afa9d6597731e25a6d7c4e67916f6afd889bf52ad9da49bfcdd132d",
+      "Bytes": 70297,
+      "FrozenArtistManifestProvenanceOnly": true
+    }
+  ],
+  "SupportingBridgeProofFiles": [
+    {
+      "RepositoryPath": "art/ocean_checkpoint_11/marine_fish_checkpoint_bridge/build_marine_15_checkpoint_bridge.py",
+      "SHA256": "329ce33cea3bab96129b1b9786a4bb711c46d05c9d85478ed77b3f0c59984521",
+      "Bytes": 14772
+    },
+    {
+      "RepositoryPath": "art/ocean_checkpoint_11/marine_fish_checkpoint_bridge/sanitize_exact_marine_blender_metadata.py",
+      "SHA256": "fe914e03600c856b5e676b7da8ea40426dced4b8e14019e06bcb71a75b5f962e",
+      "Bytes": 5404
+    },
+    {
+      "RepositoryPath": "art/ocean_checkpoint_11/marine_fish_checkpoint_bridge/verify_repo_safe_marine_blender_masters.py",
+      "SHA256": "6199df355e9274a16d0ead5bc29fa7fa36905e0fa6ea126a2da870a0971b3525",
+      "Bytes": 7429
+    },
+    {
+      "RepositoryPath": "art/ocean_checkpoint_11/marine_fish_checkpoint_bridge/MARINE_15_REPO_SAFE_EDITABLE_MASTER_MAP.json",
+      "SHA256": "516ca130e639276f63ea9d1be55fe6d2b109c6ac1e9db0282b7398e74ca52d02",
+      "Bytes": 20762
+    },
+    {
+      "RepositoryPath": "art/ocean_checkpoint_11/marine_fish_checkpoint_bridge/ACTUAL_15_REPO_SAFE_MASTER_REOPEN_AND_POSE_PROOF.json",
+      "SHA256": "9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb",
+      "Bytes": 52231
+    },
+    {
+      "RepositoryPath": "art/ocean_checkpoint_11/marine_fish_checkpoint_bridge/MARINE_15_CHECKPOINT_ART_BRIDGE.json",
+      "SHA256": "6f7ab4a1cc9e7b98e9f154165d2e0389c895a204002c63f333e1e738af4ab86c",
+      "Bytes": 69687
+    }
+  ],
+  "IndependentSourceReefRawWeightProofSeparate": {
+    "RepositoryPath": "art/ocean_checkpoint_11/ocean_import_readiness/IndependentMarineReef15ExactRawAndCurrentExhibitSourceProof.json",
+    "SHA256": "ca657a657b7900739ea91c443f7224bec54971ef985841d336e8c1fecfe743a2",
+    "Bytes": 96805
+  },
+  "NoRepoWritesPerformed": true
+}

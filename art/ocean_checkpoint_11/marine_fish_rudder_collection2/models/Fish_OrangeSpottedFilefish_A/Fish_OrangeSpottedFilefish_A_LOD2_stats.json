@@ -1,0 +1,76 @@
+{
+  "triangles": 1752,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 1,
+  "animations": [
+    "Fish_OrangeSpottedFilefish_A_Active",
+    "Fish_OrangeSpottedFilefish_A_Cruise",
+    "Fish_OrangeSpottedFilefish_A_Escape",
+    "Fish_OrangeSpottedFilefish_A_Recovery",
+    "Fish_OrangeSpottedFilefish_A_Restraint",
+    "Fish_OrangeSpottedFilefish_A_Stunned",
+    "Fish_OrangeSpottedFilefish_A_Tell"
+  ],
+  "bytes": 377676,
+  "sha256": "f331b9fa19a6df397a275addcfe3aecd68647325803a76fec5366ce21527e4e8",
+  "variant": "Fish_OrangeSpottedFilefish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -2.0999999046325684,
+      -0.4369448721408844,
+      -0.7853999733924866
+    ],
+    "max": [
+      2.0999999046325684,
+      0.4369448721408844,
+      1.1172000169754028
+    ],
+    "dimensions": [
+      4.199999809265137,
+      0.8738897442817688,
+      1.9025999903678894
+    ]
+  },
+  "periods": {
+    "Fish_OrangeSpottedFilefish_A_Cruise": 0.8666666666666667,
+    "Fish_OrangeSpottedFilefish_A_Tell": 1.4333333333333333,
+    "Fish_OrangeSpottedFilefish_A_Active": 0.7666666666666667,
+    "Fish_OrangeSpottedFilefish_A_Escape": 0.7,
+    "Fish_OrangeSpottedFilefish_A_Recovery": 1.2,
+    "Fish_OrangeSpottedFilefish_A_Stunned": 1.4333333333333333,
+    "Fish_OrangeSpottedFilefish_A_Restraint": 1.0666666666666667
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.2269340753555298,
+        0.19918744266033173,
+        0.15233293175697327
+      ],
+      "outwardNormal": [
+        0.3483906686306,
+        0.9139883518218994,
+        0.20796425640583038
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.2269340753555298,
+        -0.19918744266033173,
+        0.15233293175697327
+      ],
+      "outwardNormal": [
+        0.3483906686306,
+        -0.9139883518218994,
+        0.20796425640583038
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "Western Australian Museum https://museum.wa.gov.au/online-collections/names/Oxymonacanthus-longirostris/ ; Fishes of Australia https://fishesofaustralia.net.au/home/species/812",
+  "noPBRScaleTexture": true
+}

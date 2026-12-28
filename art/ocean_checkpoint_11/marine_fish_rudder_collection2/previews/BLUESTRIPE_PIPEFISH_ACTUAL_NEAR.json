@@ -1,0 +1,22 @@
+{
+  "id": "BLUESTRIPE_PIPEFISH",
+  "label": "Bluestripe Pipefish",
+  "rawFile": "Fish_BluestripePipefish_A.glb",
+  "rawSha256": "a156a7ee9b465c5cafb1f46bc6978cba4c0d5ebff5915fc730b79511264a38cf",
+  "renderFile": "BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.png",
+  "renderSha256": "0e207a42bb5ca347cb7833230b419e6f19f90fe03e9fd1fbf1fae3dc9be3e29f",
+  "actualRestSizeBlenderXYZ": [
+    5.770041465759277,
+    0.6352996826171875,
+    0.6782076954841614
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07032827287912369,
+    0.43135201930999756,
+    0.9303282499313354,
+    0.5707472562789917
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "Fish_BluestripePipefish_A_Cruise_Fish_BluestripePipefish_A_Rig frame 6.599999829530716"
+}

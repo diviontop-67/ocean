@@ -1,0 +1,21 @@
+{
+  "id": "REGAL_BLUE_TANG",
+  "label": "Regal Blue Tang",
+  "rawFile": "Fish_RegalBlueTang_A.glb",
+  "rawSha256": "e8396f7a20284581aa8d91039654b4f31167222ec1cb3213f0e5bc030f1600a2",
+  "renderFile": "REGAL_BLUE_TANG_ACTUAL_NEAR.png",
+  "renderSha256": "01b605d03b3204eaba5286781cb571d65e488a0780a5626f82b86a5e4b1b2a67",
+  "actualRestSizeBlenderXYZ": [
+    3.6500000953674316,
+    1.171959400177002,
+    2.095766544342041
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07025188952684402,
+    0.14316274225711823,
+    0.9302518367767334,
+    0.8446463346481323
+  ],
+  "nativeStudioVerified": false
+}

@@ -1,0 +1,76 @@
+{
+  "triangles": 4756,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_OcellarisClownfish_A_Active",
+    "Fish_OcellarisClownfish_A_Cruise",
+    "Fish_OcellarisClownfish_A_Escape",
+    "Fish_OcellarisClownfish_A_Recovery",
+    "Fish_OcellarisClownfish_A_Restraint",
+    "Fish_OcellarisClownfish_A_Stunned",
+    "Fish_OcellarisClownfish_A_Tell"
+  ],
+  "bytes": 890608,
+  "sha256": "debf0696c8de7cac45ee51d89927de2c1f214900ac30fa36059bc89114e58fab",
+  "variant": "Fish_OcellarisClownfish_A",
+  "restBounds": {
+    "min": [
+      -1.600000023841858,
+      -0.6127544045448303,
+      -0.800000011920929
+    ],
+    "max": [
+      1.600000023841858,
+      0.6127544045448303,
+      0.8831999897956848
+    ],
+    "dimensions": [
+      3.200000047683716,
+      1.2255088090896606,
+      1.6832000017166138
+    ]
+  },
+  "periods": {
+    "Fish_OcellarisClownfish_A_Cruise": 0.5666666666666667,
+    "Fish_OcellarisClownfish_A_Tell": 0.9333333333333333,
+    "Fish_OcellarisClownfish_A_Active": 0.4666666666666667,
+    "Fish_OcellarisClownfish_A_Escape": 0.43333333333333335,
+    "Fish_OcellarisClownfish_A_Recovery": 0.7666666666666667,
+    "Fish_OcellarisClownfish_A_Stunned": 0.9333333333333333,
+    "Fish_OcellarisClownfish_A_Restraint": 0.6666666666666666
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1816760301589966,
+        0.3201659917831421,
+        0.15890705585479736
+      ],
+      "outwardNormal": [
+        0.24827156960964203,
+        0.9241762757301331,
+        0.29027485847473145
+      ],
+      "sharedBoundaryVertexCount": 28
+    },
+    {
+      "surfacePoint": [
+        1.1816760301589966,
+        -0.3201659917831421,
+        0.15890705585479736
+      ],
+      "outwardNormal": [
+        0.24827156960964203,
+        -0.9241762757301331,
+        0.29027485847473145
+      ],
+      "sharedBoundaryVertexCount": 28
+    }
+  ],
+  "originalReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/clown_anemonefish ; Monterey Bay Aquarium https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/clownfish",
+  "noPBRScaleTexture": true
+}

@@ -1,0 +1,20 @@
+{
+  "rawSha256": "16084ad55e2f980558c6e9d3d18836ec4d045c73185e71d34eb36595467142e7",
+  "file": "Fish_RegalBlueTang_A_LOD2.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    724,
+    160,
+    152,
+    152,
+    128,
+    128,
+    76,
+    76,
+    68,
+    68
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

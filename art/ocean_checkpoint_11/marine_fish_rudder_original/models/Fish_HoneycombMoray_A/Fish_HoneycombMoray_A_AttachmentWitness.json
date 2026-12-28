@@ -1,0 +1,16 @@
+{
+  "rawSha256": "e5e7a8ddf2d61923c974c84851ac250c41b9899d2426c4c5fd34e28e89dcb350",
+  "file": "Fish_HoneycombMoray_A.glb",
+  "trueTriangleIslandsAfterPositionWeld": 6,
+  "islandTriangleCounts": [
+    1956,
+    736,
+    736,
+    448,
+    140,
+    140
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

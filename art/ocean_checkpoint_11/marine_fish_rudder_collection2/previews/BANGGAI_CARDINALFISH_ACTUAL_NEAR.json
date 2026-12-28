@@ -1,0 +1,22 @@
+{
+  "id": "BANGGAI_CARDINALFISH",
+  "label": "Banggai Cardinalfish",
+  "rawFile": "Fish_BanggaiCardinalfish_A.glb",
+  "rawSha256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+  "renderFile": "BANGGAI_CARDINALFISH_ACTUAL_NEAR.png",
+  "renderSha256": "2ed47183a7e25bfe71eb013a0d62ec5f5f854a481abe8c86c913af2b20adcda6",
+  "actualRestSizeBlenderXYZ": [
+    3.700000286102295,
+    1.1850882768630981,
+    2.910869836807251
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.12642325460910797,
+    0.0822528749704361,
+    0.8747484683990479,
+    0.9122528433799744
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

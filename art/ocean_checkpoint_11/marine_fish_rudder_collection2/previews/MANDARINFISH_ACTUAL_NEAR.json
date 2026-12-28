@@ -1,0 +1,22 @@
+{
+  "id": "MANDARINFISH",
+  "label": "Mandarinfish",
+  "rawFile": "Fish_Mandarinfish_A.glb",
+  "rawSha256": "db96c06058abb3b980238b18545f28fe974134a50baf22265ecfdb3932b46dc4",
+  "renderFile": "MANDARINFISH_ACTUAL_NEAR.png",
+  "renderSha256": "6177d20848de10787e4d8862e60b9841fd0e6f78694947a046a209a924cde54d",
+  "actualRestSizeBlenderXYZ": [
+    3.5500001907348633,
+    2.51208233833313,
+    1.8841818571090698
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07452920824289322,
+    0.10019733011722565,
+    0.934529185295105,
+    0.8042662143707275
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

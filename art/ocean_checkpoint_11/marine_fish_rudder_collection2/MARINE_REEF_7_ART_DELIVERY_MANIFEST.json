@@ -1,0 +1,1667 @@
+{
+  "Schema": "OriginalMarineFishSourceArtDeliveryV1",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoGameCatalogBalanceSpawnLootOrAuthorityChange": true,
+  "Species": [
+    {
+      "ProposedSpeciesId": "FLAME_ANGELFISH",
+      "Name": "Flame Angelfish",
+      "ScientificTaxon": "Centropyge loriculus",
+      "ResearchReference": "Australian Museum https://australian.museum/learn/animals/fishes/flame-angelfish-centropyge-loriculus/ ; USGS https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=2591",
+      "AuthorLengthStudsNotGameplayStat": 3.25,
+      "ModelKey": "Fish_FlameAngelfish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.blend",
+        "SHA256": "cac77b01ef79ee57963d4a6d9a5d8cfb37c7d71ff96197a3255ef967d55ed562",
+        "Bytes": 1598712
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_ArtistManifest.json",
+        "SHA256": "fa31bc70dbe12164c5174434dcafad93e5fd6d8dab0bb78a9bd99f43ef06c8ba",
+        "Bytes": 7559
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 4740,
+          "MaximumPerMesh": 4740,
+          "GLB": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.glb",
+            "SHA256": "7addf98352a11dad37ba3767f97f326ee693b58ae67be68ad12a83ba8a758d13",
+            "Bytes": 850956
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_Verification.json",
+            "SHA256": "0d811691da680574946b6be7affa9c7a7b57134e27d6f59eb0871b35800da7ef",
+            "Bytes": 3831
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_EyeTopology_Verified.json",
+            "SHA256": "273903a0e91741155479b702fd3dd66392a95fe8dd1c1c1182bf7daa64e3a350",
+            "Bytes": 1354
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AttachmentWitness.json",
+            "SHA256": "b46176d6948f1d4357ccba13bae98b709f0e02212a3d214f1ec40196e023c39b",
+            "Bytes": 374
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.2500003576278687,
+            1.1201716661453247,
+            1.9200823903083801
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 2736,
+          "MaximumPerMesh": 2736,
+          "GLB": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1.glb",
+            "SHA256": "0a572bcb862e3ac5ed5b4873fd176756f4d8422db875efe4464e24a4cd166d0d",
+            "Bytes": 558756
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_Verification.json",
+            "SHA256": "4733bc5b618c77a4b7c7b5ac5065c7a71f7197243032d811730dea5ce0f7d0c8",
+            "Bytes": 3833
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "11853c2e083f6731d87e9f0246b592a00d0b00967b8019108eed7c15373861bf",
+            "Bytes": 1359
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "82e9d1a32ac90266cdbefb37affdc9a331904efeef844cd64bca55df9e9d54a1",
+            "Bytes": 377
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.2500003576278687,
+            1.1201716661453247,
+            1.9200823903083801
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 1868,
+          "MaximumPerMesh": 1868,
+          "GLB": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2.glb",
+            "SHA256": "b2ca5e2d16255b97ec53ab9347175a2d5dd6468293b842d44600846945263638",
+            "Bytes": 421516
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_Verification.json",
+            "SHA256": "fd65cecb710d3aceea522bb88bc113c34487c32f8d5e6be19dfb3b378ee9c767",
+            "Bytes": 3831
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "8b1b81f13fbe49a66e2811c9f9ea9acc8c73bea00840e21677eb69b4a149c0f4",
+            "Bytes": 1359
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "063dae4935bb023ddd76e852093bae5eb8587e1f4268464c4e9dcff1d0a76972",
+            "Bytes": 376
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.2500003576278687,
+            1.1201716661453247,
+            1.9200823903083801
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AllLODs_Verified.json",
+        "SHA256": "3411b9dac691c5dabed56780685ebecded834c2918e0d7a44839ea53438d8451",
+        "Bytes": 13694
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/FLAME_ANGELFISH_ACTUAL_NEAR.png",
+        "SHA256": "9382f03d0cf9ea8d2252325da905f2038cd80766b0202e6760c3b461afe3a29a",
+        "Bytes": 295026
+      }
+    },
+    {
+      "ProposedSpeciesId": "LONGNOSE_HAWKFISH",
+      "Name": "Longnose Hawkfish",
+      "ScientificTaxon": "Oxycirrhites typus",
+      "ResearchReference": "Australian Museum https://australian.museum/learn/animals/fishes/longnose-hawkfish-oxycirrhites-typus/ ; Smithsonian Tropical Research Institute https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1594",
+      "AuthorLengthStudsNotGameplayStat": 3.95,
+      "ModelKey": "Fish_LongnoseHawkfish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.blend",
+        "SHA256": "709679782db5e4cafc4e4c48e153abd9e87ca70ed43b396b06b87716e8d55d14",
+        "Bytes": 1747552
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_ArtistManifest.json",
+        "SHA256": "3725f48c3f9b764fa7f2a504b79065b89a1ec2beb5ab694dba28701fac68a106",
+        "Bytes": 7943
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 5292,
+          "MaximumPerMesh": 5292,
+          "GLB": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.glb",
+            "SHA256": "9c543dea95900fc96049f729b1001c4b0444797f38792f3db7119d07746e32e8",
+            "Bytes": 952360
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_Verification.json",
+            "SHA256": "f04c57184baa2d24ef4eff692d94b9ab7c851727a55cb5c41bbc44e2a9c5273c",
+            "Bytes": 3864
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_EyeTopology_Verified.json",
+            "SHA256": "d707e410a1acea5db411a26a9a895bb2348d92ffacd22641c536a9ab3476cc58",
+            "Bytes": 1356
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AttachmentWitness.json",
+            "SHA256": "47b544e4e7a29810cb8f898dcaceb3be80d3f70c31bb8e07a59ca28473ac04f9",
+            "Bytes": 424
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.950000047683716,
+            1.8222988843917847,
+            1.775960087776184
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 3268,
+          "MaximumPerMesh": 3268,
+          "GLB": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1.glb",
+            "SHA256": "6bd0866c6d5b6686b65d9b129a0142d346ce8674575d6a45980adad25fad4bf7",
+            "Bytes": 651512
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_Verification.json",
+            "SHA256": "de4f701442221aaa615b5a714ea6966325608b754f841d24ddbf310502659854",
+            "Bytes": 3869
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "38988b3e915ec097e0334b4582d6c16b30757df3292680dab2dbcea7fa659e55",
+            "Bytes": 1361
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "691c6ae81ebd04cd572e76ae4be23d36c3e442d7e269fc3f7490568bf9ec84d8",
+            "Bytes": 427
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.950000047683716,
+            1.8178772330284119,
+            1.7694788575172424
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 2148,
+          "MaximumPerMesh": 2148,
+          "GLB": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2.glb",
+            "SHA256": "ff53dc3d627ce85eb7460f4e0c1b4520f8c029a6b5ad24ecc04773d4ffa21b5d",
+            "Bytes": 500956
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_Verification.json",
+            "SHA256": "8c7ef97aff6522c5621855b277f8b883297e0577f6989671e874043ca78cc5e0",
+            "Bytes": 3871
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "98ec69200c0ecf9eba51f32c807e3b173fb8a426b5d0e3c4b386091fcdbc894e",
+            "Bytes": 1361
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "5045fe74516ffb1475e666dc2266d87e926176e7ca4f7d76e2f973d0f5027a6a",
+            "Bytes": 426
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.950000047683716,
+            1.8026291131973267,
+            1.741589367389679
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AllLODs_Verified.json",
+        "SHA256": "d8c05d09c37db3d6439121439e9bcd9391d9b228bcecbded6b7d29ee92022861",
+        "Bytes": 13805
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.png",
+        "SHA256": "257de6194e0177fc0531fc591ef5a924880e4c2f5cfa11ffca45045fd38c0be5",
+        "Bytes": 273849
+      }
+    },
+    {
+      "ProposedSpeciesId": "ORANGE_SPOTTED_FILEFISH",
+      "Name": "Orange-spotted Filefish",
+      "ScientificTaxon": "Oxymonacanthus longirostris",
+      "ResearchReference": "Western Australian Museum https://museum.wa.gov.au/online-collections/names/Oxymonacanthus-longirostris/ ; Fishes of Australia https://fishesofaustralia.net.au/home/species/812",
+      "AuthorLengthStudsNotGameplayStat": 4.2,
+      "ModelKey": "Fish_OrangeSpottedFilefish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.blend",
+        "SHA256": "0b1685e6aa7e0078864da6a55dd4f716d872c68c85c3658717ceb6c28fb2ff34",
+        "Bytes": 1529028
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_ArtistManifest.json",
+        "SHA256": "c3e714f63639b1cd153d94e671b7b0d7f538739b8f93a3286938de2f4ecde4f9",
+        "Bytes": 8073
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 4804,
+          "MaximumPerMesh": 4804,
+          "GLB": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.glb",
+            "SHA256": "ec56eb7c8fb73e2b06451c6ba0ea58352222794e9ccb610e6ebfc7905ee803ca",
+            "Bytes": 817448
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_Verification.json",
+            "SHA256": "1c1727609f627f705d3f531e9c7f3beb938cd96af1c4516b73411c47687884b1",
+            "Bytes": 3892
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_EyeTopology_Verified.json",
+            "SHA256": "f8330f903417146b10ee9aa6705f4acb995146aa8ba484daf1d0bf1b44a45b26",
+            "Bytes": 1361
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AttachmentWitness.json",
+            "SHA256": "8c4931371a46792af6034ab28a94e97b6be596f5decf4e63fdad5ecfe1390d98",
+            "Bytes": 381
+          },
+          "BoneCount": 12,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            4.199999809265137,
+            0.8738897144794464,
+            1.9025999307632446
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 2676,
+          "MaximumPerMesh": 2676,
+          "GLB": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1.glb",
+            "SHA256": "670448c2f2163076b4f24721ee261542cf93f55f0dbb074525d36b1d12fbb70c",
+            "Bytes": 521384
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_Verification.json",
+            "SHA256": "0effafa4d3139d6ae7c8510c32d06a4d5105d49cb8f19c86e57dba6ef16e6563",
+            "Bytes": 3894
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "e2f79d264fb593f43ea403fce903c91a98a43160425751160d92358b3510c6e0",
+            "Bytes": 1366
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "5dae864c86a96723d0b28844d8d490ae10b84635af43709040439673bfb6f05c",
+            "Bytes": 383
+          },
+          "BoneCount": 12,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            4.199999809265137,
+            0.8738897144794464,
+            1.9025998711585999
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 1752,
+          "MaximumPerMesh": 1752,
+          "GLB": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2.glb",
+            "SHA256": "f331b9fa19a6df397a275addcfe3aecd68647325803a76fec5366ce21527e4e8",
+            "Bytes": 377676
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_Verification.json",
+            "SHA256": "4db4d20783ec4eab5783005dd43043c320cd1283829b9c501ab8ce504136bd55",
+            "Bytes": 3895
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "d6fcbf0335250cc6dc4cef95601a1371ff5e32ba242ee26e44f5d08f8bd110cb",
+            "Bytes": 1366
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "191f3b035364deddef18ddb5acc8db57c127b62affb0f3aeab68f34373e40465",
+            "Bytes": 381
+          },
+          "BoneCount": 12,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            4.199999809265137,
+            0.8738897144794464,
+            1.9025998711585999
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AllLODs_Verified.json",
+        "SHA256": "d0e01fee9251298e3c70d0df3e82125538c171d2f99bec9381b68e72fe6307d2",
+        "Bytes": 13866
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.png",
+        "SHA256": "d79fab2f86204c5d5e18e1f8f9c545233cf0d708a54d308d58b34651343a3769",
+        "Bytes": 253941
+      }
+    },
+    {
+      "ProposedSpeciesId": "MANDARINFISH",
+      "Name": "Mandarinfish",
+      "ScientificTaxon": "Synchiropus splendidus",
+      "ResearchReference": "Aquarium of the Pacific https://www.aquariumofpacific.org/onlinelearningcenter/species/mandarin_goby",
+      "AuthorLengthStudsNotGameplayStat": 3.55,
+      "ModelKey": "Fish_Mandarinfish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.blend",
+        "SHA256": "f5b64a7e61c47ff14353a519e618ef8da1676073df3aaf86c99cfb40ae22136f",
+        "Bytes": 1908212
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_ArtistManifest.json",
+        "SHA256": "0e1988bd50b74ebbd02211670dd8ccd655c4962befd23088ba3fea308f8575c3",
+        "Bytes": 7199
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 5464,
+          "MaximumPerMesh": 5464,
+          "GLB": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.glb",
+            "SHA256": "db96c06058abb3b980238b18545f28fe974134a50baf22265ecfdb3932b46dc4",
+            "Bytes": 1128732
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_Verification.json",
+            "SHA256": "a8a7f47fd8c6635716856820feb637f51296fd29c3648227bc87c5b3e997adf4",
+            "Bytes": 3808
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_EyeTopology_Verified.json",
+            "SHA256": "9c9da084064d44ecb52efdc00fa771923163cda31a508eac2a7f8a38c22e6cd8",
+            "Bytes": 1352
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AttachmentWitness.json",
+            "SHA256": "fd92c8c2d0add4b28da189533c15bb53328fd7595c9fb0bedbc38dd402e0ce6e",
+            "Bytes": 381
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.5500001907348633,
+            2.51208233833313,
+            1.8841818571090698
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 3164,
+          "MaximumPerMesh": 3164,
+          "GLB": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1.glb",
+            "SHA256": "831e5f308c1c8831de5c2bba9e0ad7c6fde3922df88cf93ad2e51c44ffdaa732",
+            "Bytes": 804340
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_Verification.json",
+            "SHA256": "cbcfc071f519c5a93c30a485945ed019d3fcd94c7b42cb7e12f32a6824324a99",
+            "Bytes": 3811
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "d676492b488de04f37747d507cac8f05b69d6ea965d8d12edb8709ee478f34d5",
+            "Bytes": 1329
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "127b8611ac64b36b11e8914b878a2530b82f38b47692a97d2adbba00873aa35a",
+            "Bytes": 384
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.5500001907348633,
+            2.5085113048553467,
+            1.8686777353286743
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 2152,
+          "MaximumPerMesh": 2152,
+          "GLB": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2.glb",
+            "SHA256": "43430190d1023585251981f3283eb34c198f413bbb17256fd351e0e0aef440f0",
+            "Bytes": 646216
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_Verification.json",
+            "SHA256": "1ee45b9dc35e6b56bc5c3d4efc2c817122f33438c3bce3ec2de6fdbeb1f948e2",
+            "Bytes": 3812
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "e81d9eeeda11a1903b2a77c864dd5d96898656a1ff9b9ca9d9c59f4eabfd99fe",
+            "Bytes": 1343
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "10334a11a3536352baad904eedc2bfc0dcd69a7d543df7969f65dd0a0e6f24b1",
+            "Bytes": 383
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.5500001907348633,
+            2.508174777030945,
+            1.857312798500061
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AllLODs_Verified.json",
+        "SHA256": "0bfe9e77205be9eefaccdd7da28f1491b100fdf6cb0351be1da660a41b55b325",
+        "Bytes": 13625
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/MANDARINFISH_ACTUAL_NEAR.png",
+        "SHA256": "6177d20848de10787e4d8862e60b9841fd0e6f78694947a046a209a924cde54d",
+        "Bytes": 298024
+      }
+    },
+    {
+      "ProposedSpeciesId": "BLUESTRIPE_PIPEFISH",
+      "Name": "Bluestripe Pipefish",
+      "ScientificTaxon": "Doryrhamphus excisus",
+      "ResearchReference": "FAO Western Indian Ocean identification guide https://www.fao.org/fishery/docs/CDrom/bobp/cd1/Bobp/Publns/MAG/021.pdf ; Fishes of Australia https://fishesofaustralia.net.au/home/species/1525",
+      "AuthorLengthStudsNotGameplayStat": 5.8,
+      "ModelKey": "Fish_BluestripePipefish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.blend",
+        "SHA256": "59f67b5cf657925a22201ed8c9160c4fa736faeeb53e38e2983fd188c613116f",
+        "Bytes": 1442660
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_ArtistManifest.json",
+        "SHA256": "b99a601b8587f528d8b4deb39a3f1c021cf77bfe060f83f2d07f60fdb1694536",
+        "Bytes": 7955
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 4480,
+          "MaximumPerMesh": 4480,
+          "GLB": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.glb",
+            "SHA256": "a156a7ee9b465c5cafb1f46bc6978cba4c0d5ebff5915fc730b79511264a38cf",
+            "Bytes": 788600
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_Verification.json",
+            "SHA256": "60acfb6e9f5d2781528d83bcf35e26374ad02c452dc8c1bc20201e911e3b0a04",
+            "Bytes": 3871
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_EyeTopology_Verified.json",
+            "SHA256": "e7ead4fd242e3af51b5ea0f0a7fcbc2812244656a395b2020cea65253ee8f3a3",
+            "Bytes": 1358
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AttachmentWitness.json",
+            "SHA256": "1349f0d489f915e64c7939de2933e23161083270e9895d84beb2a80e69675dc1",
+            "Bytes": 350
+          },
+          "BoneCount": 11,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            5.800000429153442,
+            0.6380000412464142,
+            0.6785999536514282
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 2460,
+          "MaximumPerMesh": 2460,
+          "GLB": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1.glb",
+            "SHA256": "9f42409c339d3d85c1de4009b07dd590c3b3fd94e4b7b3f2996a5832a300f118",
+            "Bytes": 494328
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_Verification.json",
+            "SHA256": "fb3807245cc116c6c935e68cd45caa241876a6f30670c637a94f3d133dce96b5",
+            "Bytes": 3875
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "5463e2dd747174ee50a9f58ab0fbf5de96d88994d0491dadaf897d1a98013d57",
+            "Bytes": 1363
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "2ecab49b83b1370ddd6b61887240479d6cdb7d721da92e15faa80516549d1db0",
+            "Bytes": 353
+          },
+          "BoneCount": 11,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            5.800000429153442,
+            0.6380000412464142,
+            0.6785999536514282
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 1668,
+          "MaximumPerMesh": 1668,
+          "GLB": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2.glb",
+            "SHA256": "bc964a4f04a83558c3b33a9c45b35620cdeb4f1d55bd47464258212fa0c06d63",
+            "Bytes": 367844
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_Verification.json",
+            "SHA256": "7b0df94d57bfbfe5d85a956cecd4f4b68830e59021aebec03bae01779a1c25f1",
+            "Bytes": 3876
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "9f0331fdf008252ed269aad004ec047d1fec307cbcd8274cf4eef6bf0e940de1",
+            "Bytes": 1363
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "c083cf268356780c31421601e3ad75ebca8bc51312e8a9ccf054625938dac330",
+            "Bytes": 352
+          },
+          "BoneCount": 11,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            5.800000429153442,
+            0.6380000114440918,
+            0.6785999536514282
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AllLODs_Verified.json",
+        "SHA256": "243ab235d40202ca9242f84e03dc79790fdc52b67d5fa02fe1d90dc588fffb02",
+        "Bytes": 13790
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.png",
+        "SHA256": "0e207a42bb5ca347cb7833230b419e6f19f90fe03e9fd1fbf1fae3dc9be3e29f",
+        "Bytes": 230497
+      }
+    },
+    {
+      "ProposedSpeciesId": "BANGGAI_CARDINALFISH",
+      "Name": "Banggai Cardinalfish",
+      "ScientificTaxon": "Pterapogon kauderni",
+      "ResearchReference": "NOAA Fisheries https://www.fisheries.noaa.gov/species/banggai-cardinalfish ; National Aquarium https://aqua.org/explore/animals/banggai-cardinalfish ; Georgia Aquarium https://www.georgiaaquarium.org/animal/banggai-cardinalfish/",
+      "AuthorLengthStudsNotGameplayStat": 3.7,
+      "ModelKey": "Fish_BanggaiCardinalfish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.blend",
+        "SHA256": "80a164ed19faf94747e8de167161956e1efd8403557bb3f2e0f3e025befc681c",
+        "Bytes": 1683668
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_ArtistManifest.json",
+        "SHA256": "5e81c84a147459faf23b33bf8d5e44363c5424a281c24f101114dde566784e55",
+        "Bytes": 8135
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 5316,
+          "MaximumPerMesh": 5316,
+          "GLB": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.glb",
+            "SHA256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+            "Bytes": 947756
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_Verification.json",
+            "SHA256": "c963d5ac9539355cf52d392ceabd3121b9f7002e78255bcc02b5f19977d5ce74",
+            "Bytes": 3918
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_EyeTopology_Verified.json",
+            "SHA256": "5a0f400fd7bf21e0df0b1c3b0fdd72212e38acbc1a0c2b072ab141830a5c175e",
+            "Bytes": 1357
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AttachmentWitness.json",
+            "SHA256": "7beb8bcddf8ecba894bfd1b047202feb9918246ed4b03c1b9456aee0ec4a076a",
+            "Bytes": 388
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.7000001668930054,
+            1.185088336467743,
+            2.9108699560165405
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 3208,
+          "MaximumPerMesh": 3208,
+          "GLB": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1.glb",
+            "SHA256": "e2bfe350a7fc03fa2e5002f5f4d0c07c0f4499b2544049b8354ab53ca1f60d1e",
+            "Bytes": 628516
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_Verification.json",
+            "SHA256": "600594b5ec4128f7f3dbd394fba9a00077264568b441a2aac268ef9ea30c918b",
+            "Bytes": 3916
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "af0ce2e378589cea479d978500e4c23387223ee5187281a389804e15b3263b21",
+            "Bytes": 1364
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "1785961d585714e6fc25c1f2208e26685a789a29a9ab69862635b7f307425edd",
+            "Bytes": 391
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.7000001668930054,
+            1.185088336467743,
+            2.90284526348114
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 2116,
+          "MaximumPerMesh": 2116,
+          "GLB": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2.glb",
+            "SHA256": "01895e51e1b392780157b3f47748f76cab65312e4d6903217888a93bf0044531",
+            "Bytes": 469236
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_Verification.json",
+            "SHA256": "33a19eb27b4712cc63fcdf77e5660cebb49521a543089cbab1f3da1756c1d411",
+            "Bytes": 3919
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "3b85562cf9b1bfa2554b12dd69efa7ede9ddf63e199aede9e495f2c293e1bcf7",
+            "Bytes": 1364
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "3e26c4a3f66bc062dd31ec0813ea52da5852c27bd695d71112bffd8f97bdd799",
+            "Bytes": 390
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            3.7000001668930054,
+            1.185088336467743,
+            2.9246575832366943
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AllLODs_Verified.json",
+        "SHA256": "8bff52d0ffb93129e500582447f55c2d78bb2f42dc1eaf975d398dfaa996eae9",
+        "Bytes": 13958
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.png",
+        "SHA256": "2ed47183a7e25bfe71eb013a0d62ec5f5f854a481abe8c86c913af2b20adcda6",
+        "Bytes": 268296
+      }
+    },
+    {
+      "ProposedSpeciesId": "HARLEQUIN_TUSKFISH",
+      "Name": "Harlequin Tuskfish",
+      "ScientificTaxon": "Choerodon fasciatus",
+      "ResearchReference": "Australian Museum https://australian.museum/learn/animals/fishes/harlequin-tuskfish-choerodon-fasciatus/ ; Museums Victoria Fishes of Australia https://fishesofaustralia.net.au/home/species/1923",
+      "AuthorLengthStudsNotGameplayStat": 4.55,
+      "ModelKey": "Fish_HarlequinTuskfish_A",
+      "AuthorMaster": {
+        "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.blend",
+        "SHA256": "e47cb59c69ae842581c63007a0f394490357a76d9bf08fb8790adc454c4670eb",
+        "Bytes": 1720764
+      },
+      "ArtistManifest": {
+        "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_ArtistManifest.json",
+        "SHA256": "577ae43f61625a95334e1414a39f3dc4112461794b2c7d450a6ce67cf8225548",
+        "Bytes": 7983
+      },
+      "ThreeLODs": [
+        {
+          "LOD": 0,
+          "Triangles": 4732,
+          "MaximumPerMesh": 4732,
+          "GLB": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.glb",
+            "SHA256": "1405bf1314cee39bdd523d22b1666bc81c4386b36bd435c87363c4d8f0d63f9f",
+            "Bytes": 957552
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_Verification.json",
+            "SHA256": "d64194a1d1152f9f52c5decc379465864d3d3f77781dfce2e8f294d19c819211",
+            "Bytes": 3876
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_EyeTopology_Verified.json",
+            "SHA256": "6fdd9f8c5f2da3074b440e3b5a830de542b2a5c7a635a33829123231ed30d8c2",
+            "Bytes": 1357
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AttachmentWitness.json",
+            "SHA256": "f7ec3e132dbee91911476006ce544bd8ad6a75b2ad0c56ab6c102eab9a4a36f2",
+            "Bytes": 393
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            4.550000905990601,
+            2.0822839736938477,
+            2.190008759498596
+          ]
+        },
+        {
+          "LOD": 1,
+          "Triangles": 2788,
+          "MaximumPerMesh": 2788,
+          "GLB": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1.glb",
+            "SHA256": "54985fefd30443a52e03fe1f43e71e4a15cdf3fb535bf77985bf5b4bc4cdf211",
+            "Bytes": 666232
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_Verification.json",
+            "SHA256": "ba1ccaf37590bcb353aeca5f3520b8dbe223e0a4f315b514a1872a506fca7700",
+            "Bytes": 3878
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "9eb8a7be88b5e9da6764f4c4bc7e1395e24597897bf2ee1055109d2e1575b8e9",
+            "Bytes": 1362
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_AttachmentWitness.json",
+            "SHA256": "854004024012b6e3074429f7cebba0afbcba9de7c5285f86702139f4c8fb6eac",
+            "Bytes": 396
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            4.550000905990601,
+            2.0822839736938477,
+            2.190008759498596
+          ]
+        },
+        {
+          "LOD": 2,
+          "Triangles": 1920,
+          "MaximumPerMesh": 1920,
+          "GLB": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2.glb",
+            "SHA256": "a5f55d27a82da8c2010f456f6cf57da6ac95b73f64fc76c956f0d4282b37dcf9",
+            "Bytes": 529308
+          },
+          "RawAndPoseProof": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_Verification.json",
+            "SHA256": "f410a4bb1765d5a4e92dbf71283a88ed13e456f23d7a097cb77e390dc46f83cf",
+            "Bytes": 3883
+          },
+          "IntegratedEyeProof": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "d861b8686e655d991dfe0cac9cbb5c5d76eb84487b38b30297174309322c100d",
+            "Bytes": 1362
+          },
+          "AttachmentWitness": {
+            "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_AttachmentWitness.json",
+            "SHA256": "d6af185364127cd0a82fa1cf342021dc047fea6cdf08ba1ca1eb50626d7e53e5",
+            "Bytes": 395
+          },
+          "BoneCount": 14,
+          "ActualMeasuredBoundsBlenderXYZ": [
+            4.550000905990601,
+            2.0822839736938477,
+            2.190008759498596
+          ]
+        }
+      ],
+      "CrossLODProof": {
+        "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AllLODs_Verified.json",
+        "SHA256": "db949d3e7e1b0288cb710ca7332af9b93b03fe2605829fcb7a4261094eaea210",
+        "Bytes": 13836
+      },
+      "ActualRenderedPreview": {
+        "Path": "previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.png",
+        "SHA256": "2f4a02d9a9c8115135a01017bea7eace7468e677482838f403684a09bffe70e4",
+        "Bytes": 278587
+      }
+    }
+  ],
+  "SpeciesCount": 7,
+  "RawGLBCount": 21,
+  "NearLOD1LOD2TriangleTotals": [
+    34828,
+    20300,
+    13624
+  ],
+  "MaximumSingleImportedMeshTriangles": 5464,
+  "ActualCleanImportedActionLoops": 147,
+  "MeasuredDensePoseSamples": 3675,
+  "ActualEyeTopologyVerifiedCaps": 42,
+  "MinimumActualOutwardEyeVisibility": 1.0,
+  "ActualAttachmentConnectivityRestAndAnimationSamples": 588,
+  "AllActualAttachedGeometrySampledZeroDisconnected": true,
+  "WorstBidirectionalLOD95DeviationFractionOfArtistLength": 0.007320137305574103,
+  "OriginalBroadPigmentTexturesNoPhotorealScaleMaps": true,
+  "ActualGroupedNearGLBContactSheet": {
+    "Path": "previews/ACTUAL_MARINE_REEF_COLLECTION_7.png",
+    "SHA256": "59923b642095fc71041e825f1efdb3b210010edfd9fdc77c8cc821759bf671b0",
+    "Bytes": 900878
+  },
+  "ExactIntendedFiles": [
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_ArtistManifest.json",
+      "SHA256": "fa31bc70dbe12164c5174434dcafad93e5fd6d8dab0bb78a9bd99f43ef06c8ba",
+      "Bytes": 7559
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AllLODs_Verified.json",
+      "SHA256": "3411b9dac691c5dabed56780685ebecded834c2918e0d7a44839ea53438d8451",
+      "Bytes": 13694
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.blend",
+      "SHA256": "cac77b01ef79ee57963d4a6d9a5d8cfb37c7d71ff96197a3255ef967d55ed562",
+      "Bytes": 1598712
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/textures/Fish_FlameAngelfish_A_BaseColor.png",
+      "SHA256": "5b83014cb22643d151b0741f34dc28e31941bbcd5a7144b527040af897007eae",
+      "Bytes": 95666
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.glb",
+      "SHA256": "7addf98352a11dad37ba3767f97f326ee693b58ae67be68ad12a83ba8a758d13",
+      "Bytes": 850956
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_stats.json",
+      "SHA256": "d75623063df18df7a276b146f6984e4c7763fb8d1dfe5b38775325b898b9491f",
+      "Bytes": 2007
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_Verification.json",
+      "SHA256": "0d811691da680574946b6be7affa9c7a7b57134e27d6f59eb0871b35800da7ef",
+      "Bytes": 3831
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_EyeTopology_Verified.json",
+      "SHA256": "273903a0e91741155479b702fd3dd66392a95fe8dd1c1c1182bf7daa64e3a350",
+      "Bytes": 1354
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_AttachmentWitness.json",
+      "SHA256": "b46176d6948f1d4357ccba13bae98b709f0e02212a3d214f1ec40196e023c39b",
+      "Bytes": 374
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1.glb",
+      "SHA256": "0a572bcb862e3ac5ed5b4873fd176756f4d8422db875efe4464e24a4cd166d0d",
+      "Bytes": 558756
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_stats.json",
+      "SHA256": "dc9e92f6f64a23abd3b64d77ca9c8e106b361bdc1a043261aaf25121a3d54911",
+      "Bytes": 2012
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_Verification.json",
+      "SHA256": "4733bc5b618c77a4b7c7b5ac5065c7a71f7197243032d811730dea5ce0f7d0c8",
+      "Bytes": 3833
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "11853c2e083f6731d87e9f0246b592a00d0b00967b8019108eed7c15373861bf",
+      "Bytes": 1359
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "82e9d1a32ac90266cdbefb37affdc9a331904efeef844cd64bca55df9e9d54a1",
+      "Bytes": 377
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2.glb",
+      "SHA256": "b2ca5e2d16255b97ec53ab9347175a2d5dd6468293b842d44600846945263638",
+      "Bytes": 421516
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_stats.json",
+      "SHA256": "7f2090464228ed613902b4726aed91794a742c5cb98a3dc059894cb1be17f0a1",
+      "Bytes": 2012
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_Verification.json",
+      "SHA256": "fd65cecb710d3aceea522bb88bc113c34487c32f8d5e6be19dfb3b378ee9c767",
+      "Bytes": 3831
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "8b1b81f13fbe49a66e2811c9f9ea9acc8c73bea00840e21677eb69b4a149c0f4",
+      "Bytes": 1359
+    },
+    {
+      "Path": "models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "063dae4935bb023ddd76e852093bae5eb8587e1f4268464c4e9dcff1d0a76972",
+      "Bytes": 376
+    },
+    {
+      "Path": "previews/FLAME_ANGELFISH_ACTUAL_NEAR.png",
+      "SHA256": "9382f03d0cf9ea8d2252325da905f2038cd80766b0202e6760c3b461afe3a29a",
+      "Bytes": 295026
+    },
+    {
+      "Path": "previews/FLAME_ANGELFISH_ACTUAL_NEAR.json",
+      "SHA256": "77b7fbe1805216db25e6aba9453297e84d1d3132d2ef81fd0c593b0664599cea",
+      "Bytes": 652
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_ArtistManifest.json",
+      "SHA256": "3725f48c3f9b764fa7f2a504b79065b89a1ec2beb5ab694dba28701fac68a106",
+      "Bytes": 7943
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AllLODs_Verified.json",
+      "SHA256": "d8c05d09c37db3d6439121439e9bcd9391d9b228bcecbded6b7d29ee92022861",
+      "Bytes": 13805
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.blend",
+      "SHA256": "709679782db5e4cafc4e4c48e153abd9e87ca70ed43b396b06b87716e8d55d14",
+      "Bytes": 1747552
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/textures/Fish_LongnoseHawkfish_A_BaseColor.png",
+      "SHA256": "51264999c742019de42b190fcc0a2a8451c146b3a4e574d4a3201ea32cbf2809",
+      "Bytes": 133501
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.glb",
+      "SHA256": "9c543dea95900fc96049f729b1001c4b0444797f38792f3db7119d07746e32e8",
+      "Bytes": 952360
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_stats.json",
+      "SHA256": "b1c1d65a871b5d75c092ca5b4739570f714c19dca4b6a13bc01f1439a947974c",
+      "Bytes": 2123
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_Verification.json",
+      "SHA256": "f04c57184baa2d24ef4eff692d94b9ab7c851727a55cb5c41bbc44e2a9c5273c",
+      "Bytes": 3864
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_EyeTopology_Verified.json",
+      "SHA256": "d707e410a1acea5db411a26a9a895bb2348d92ffacd22641c536a9ab3476cc58",
+      "Bytes": 1356
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_AttachmentWitness.json",
+      "SHA256": "47b544e4e7a29810cb8f898dcaceb3be80d3f70c31bb8e07a59ca28473ac04f9",
+      "Bytes": 424
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1.glb",
+      "SHA256": "6bd0866c6d5b6686b65d9b129a0142d346ce8674575d6a45980adad25fad4bf7",
+      "Bytes": 651512
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_stats.json",
+      "SHA256": "d87e3a82e98ed4dd18eb72bea901e001af05a944944cd032022021e5231abf73",
+      "Bytes": 2128
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_Verification.json",
+      "SHA256": "de4f701442221aaa615b5a714ea6966325608b754f841d24ddbf310502659854",
+      "Bytes": 3869
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "38988b3e915ec097e0334b4582d6c16b30757df3292680dab2dbcea7fa659e55",
+      "Bytes": 1361
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "691c6ae81ebd04cd572e76ae4be23d36c3e442d7e269fc3f7490568bf9ec84d8",
+      "Bytes": 427
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2.glb",
+      "SHA256": "ff53dc3d627ce85eb7460f4e0c1b4520f8c029a6b5ad24ecc04773d4ffa21b5d",
+      "Bytes": 500956
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_stats.json",
+      "SHA256": "de56519fe66782321bd0d86ed7703b90d1ae2106a1dee79d0c491487d54769f7",
+      "Bytes": 2128
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_Verification.json",
+      "SHA256": "8c7ef97aff6522c5621855b277f8b883297e0577f6989671e874043ca78cc5e0",
+      "Bytes": 3871
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "98ec69200c0ecf9eba51f32c807e3b173fb8a426b5d0e3c4b386091fcdbc894e",
+      "Bytes": 1361
+    },
+    {
+      "Path": "models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "5045fe74516ffb1475e666dc2266d87e926176e7ca4f7d76e2f973d0f5027a6a",
+      "Bytes": 426
+    },
+    {
+      "Path": "previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.png",
+      "SHA256": "257de6194e0177fc0531fc591ef5a924880e4c2f5cfa11ffca45045fd38c0be5",
+      "Bytes": 273849
+    },
+    {
+      "Path": "previews/LONGNOSE_HAWKFISH_ACTUAL_NEAR.json",
+      "SHA256": "6fcc81ebe3e23b10df3d910f2056f1cb3de9f41b700963d6f44ce1c634fde577",
+      "Bytes": 659
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_ArtistManifest.json",
+      "SHA256": "c3e714f63639b1cd153d94e671b7b0d7f538739b8f93a3286938de2f4ecde4f9",
+      "Bytes": 8073
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AllLODs_Verified.json",
+      "SHA256": "d0e01fee9251298e3c70d0df3e82125538c171d2f99bec9381b68e72fe6307d2",
+      "Bytes": 13866
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.blend",
+      "SHA256": "0b1685e6aa7e0078864da6a55dd4f716d872c68c85c3658717ceb6c28fb2ff34",
+      "Bytes": 1529028
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/textures/Fish_OrangeSpottedFilefish_A_BaseColor.png",
+      "SHA256": "ada8e525c53b349b98ea1036328335fd0f0a9c1f8ac625d72770774d5309f1a6",
+      "Bytes": 64808
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.glb",
+      "SHA256": "ec56eb7c8fb73e2b06451c6ba0ea58352222794e9ccb610e6ebfc7905ee803ca",
+      "Bytes": 817448
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_stats.json",
+      "SHA256": "cb1bbdf20ce426c5d0d55ba94c2a4f4b48ea8c456aa5c9cf0f28ed9fed60ae6d",
+      "Bytes": 2169
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_Verification.json",
+      "SHA256": "1c1727609f627f705d3f531e9c7f3beb938cd96af1c4516b73411c47687884b1",
+      "Bytes": 3892
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_EyeTopology_Verified.json",
+      "SHA256": "f8330f903417146b10ee9aa6705f4acb995146aa8ba484daf1d0bf1b44a45b26",
+      "Bytes": 1361
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_AttachmentWitness.json",
+      "SHA256": "8c4931371a46792af6034ab28a94e97b6be596f5decf4e63fdad5ecfe1390d98",
+      "Bytes": 381
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1.glb",
+      "SHA256": "670448c2f2163076b4f24721ee261542cf93f55f0dbb074525d36b1d12fbb70c",
+      "Bytes": 521384
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_stats.json",
+      "SHA256": "0d8a656b05b4bed9ee2705aa3b76238628959b706c33f4e988ddbb0e9334de4a",
+      "Bytes": 2174
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_Verification.json",
+      "SHA256": "0effafa4d3139d6ae7c8510c32d06a4d5105d49cb8f19c86e57dba6ef16e6563",
+      "Bytes": 3894
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "e2f79d264fb593f43ea403fce903c91a98a43160425751160d92358b3510c6e0",
+      "Bytes": 1366
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "5dae864c86a96723d0b28844d8d490ae10b84635af43709040439673bfb6f05c",
+      "Bytes": 383
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2.glb",
+      "SHA256": "f331b9fa19a6df397a275addcfe3aecd68647325803a76fec5366ce21527e4e8",
+      "Bytes": 377676
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_stats.json",
+      "SHA256": "daf048919867c5d680d6ddaa176b6a988df94e8d1b1aa09cfea2949fa342c5dd",
+      "Bytes": 2174
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_Verification.json",
+      "SHA256": "4db4d20783ec4eab5783005dd43043c320cd1283829b9c501ab8ce504136bd55",
+      "Bytes": 3895
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "d6fcbf0335250cc6dc4cef95601a1371ff5e32ba242ee26e44f5d08f8bd110cb",
+      "Bytes": 1366
+    },
+    {
+      "Path": "models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "191f3b035364deddef18ddb5acc8db57c127b62affb0f3aeab68f34373e40465",
+      "Bytes": 381
+    },
+    {
+      "Path": "previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.png",
+      "SHA256": "d79fab2f86204c5d5e18e1f8f9c545233cf0d708a54d308d58b34651343a3769",
+      "Bytes": 253941
+    },
+    {
+      "Path": "previews/ORANGE_SPOTTED_FILEFISH_ACTUAL_NEAR.json",
+      "SHA256": "b4493c92c34904a2ac9169195952a8bb37a078827c745259a4075891f64b1227",
+      "Bytes": 683
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_ArtistManifest.json",
+      "SHA256": "0e1988bd50b74ebbd02211670dd8ccd655c4962befd23088ba3fea308f8575c3",
+      "Bytes": 7199
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AllLODs_Verified.json",
+      "SHA256": "0bfe9e77205be9eefaccdd7da28f1491b100fdf6cb0351be1da660a41b55b325",
+      "Bytes": 13625
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.blend",
+      "SHA256": "f5b64a7e61c47ff14353a519e618ef8da1676073df3aaf86c99cfb40ae22136f",
+      "Bytes": 1908212
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/textures/Fish_Mandarinfish_A_BaseColor.png",
+      "SHA256": "684c5ce054bd9396e88a97491473ba2e0d5c8f31a18c6f3ee7a6aadc8e0fb273",
+      "Bytes": 266081
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.glb",
+      "SHA256": "db96c06058abb3b980238b18545f28fe974134a50baf22265ecfdb3932b46dc4",
+      "Bytes": 1128732
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_stats.json",
+      "SHA256": "b36dfcab39463cb0408655ff2fb06a7196bf021bfb6e0045ad9bdafe107062c6",
+      "Bytes": 1914
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_Verification.json",
+      "SHA256": "a8a7f47fd8c6635716856820feb637f51296fd29c3648227bc87c5b3e997adf4",
+      "Bytes": 3808
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_EyeTopology_Verified.json",
+      "SHA256": "9c9da084064d44ecb52efdc00fa771923163cda31a508eac2a7f8a38c22e6cd8",
+      "Bytes": 1352
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_AttachmentWitness.json",
+      "SHA256": "fd92c8c2d0add4b28da189533c15bb53328fd7595c9fb0bedbc38dd402e0ce6e",
+      "Bytes": 381
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1.glb",
+      "SHA256": "831e5f308c1c8831de5c2bba9e0ad7c6fde3922df88cf93ad2e51c44ffdaa732",
+      "Bytes": 804340
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_stats.json",
+      "SHA256": "9eac7441fc115ebdbfa6706aad3d346c86bc39b5a429da303f44df304b2bc27a",
+      "Bytes": 1918
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_Verification.json",
+      "SHA256": "cbcfc071f519c5a93c30a485945ed019d3fcd94c7b42cb7e12f32a6824324a99",
+      "Bytes": 3811
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "d676492b488de04f37747d507cac8f05b69d6ea965d8d12edb8709ee478f34d5",
+      "Bytes": 1329
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "127b8611ac64b36b11e8914b878a2530b82f38b47692a97d2adbba00873aa35a",
+      "Bytes": 384
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2.glb",
+      "SHA256": "43430190d1023585251981f3283eb34c198f413bbb17256fd351e0e0aef440f0",
+      "Bytes": 646216
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_stats.json",
+      "SHA256": "cf6d4a0d9832cce92dd3041b96d21a05b318913e543f1bb7c674f0f119d57f00",
+      "Bytes": 1914
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_Verification.json",
+      "SHA256": "1ee45b9dc35e6b56bc5c3d4efc2c817122f33438c3bce3ec2de6fdbeb1f948e2",
+      "Bytes": 3812
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "e81d9eeeda11a1903b2a77c864dd5d96898656a1ff9b9ca9d9c59f4eabfd99fe",
+      "Bytes": 1343
+    },
+    {
+      "Path": "models/Fish_Mandarinfish_A/Fish_Mandarinfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "10334a11a3536352baad904eedc2bfc0dcd69a7d543df7969f65dd0a0e6f24b1",
+      "Bytes": 383
+    },
+    {
+      "Path": "previews/MANDARINFISH_ACTUAL_NEAR.png",
+      "SHA256": "6177d20848de10787e4d8862e60b9841fd0e6f78694947a046a209a924cde54d",
+      "Bytes": 298024
+    },
+    {
+      "Path": "previews/MANDARINFISH_ACTUAL_NEAR.json",
+      "SHA256": "6af075ab05466a62c0672462868a953b9cc9f7a1635d994999a97b4a5a5ed914",
+      "Bytes": 639
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_ArtistManifest.json",
+      "SHA256": "b99a601b8587f528d8b4deb39a3f1c021cf77bfe060f83f2d07f60fdb1694536",
+      "Bytes": 7955
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AllLODs_Verified.json",
+      "SHA256": "243ab235d40202ca9242f84e03dc79790fdc52b67d5fa02fe1d90dc588fffb02",
+      "Bytes": 13790
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.blend",
+      "SHA256": "59f67b5cf657925a22201ed8c9160c4fa736faeeb53e38e2983fd188c613116f",
+      "Bytes": 1442660
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/textures/Fish_BluestripePipefish_A_BaseColor.png",
+      "SHA256": "ef1e4aad99b8d4bcd0a8156a88effe8e288f7a0393c87dcb1262a53bef5524b2",
+      "Bytes": 73220
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.glb",
+      "SHA256": "a156a7ee9b465c5cafb1f46bc6978cba4c0d5ebff5915fc730b79511264a38cf",
+      "Bytes": 788600
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_stats.json",
+      "SHA256": "2c54c7cc87841f72e5060a19e09ca1edd301ab161db5ffa35514eb447e0fc454",
+      "Bytes": 2130
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_Verification.json",
+      "SHA256": "60acfb6e9f5d2781528d83bcf35e26374ad02c452dc8c1bc20201e911e3b0a04",
+      "Bytes": 3871
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_EyeTopology_Verified.json",
+      "SHA256": "e7ead4fd242e3af51b5ea0f0a7fcbc2812244656a395b2020cea65253ee8f3a3",
+      "Bytes": 1358
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_AttachmentWitness.json",
+      "SHA256": "1349f0d489f915e64c7939de2933e23161083270e9895d84beb2a80e69675dc1",
+      "Bytes": 350
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1.glb",
+      "SHA256": "9f42409c339d3d85c1de4009b07dd590c3b3fd94e4b7b3f2996a5832a300f118",
+      "Bytes": 494328
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_stats.json",
+      "SHA256": "f50e5888a05dd6abf42c2b7f21f28bfc805b2875ed5d709017e3128568c915d1",
+      "Bytes": 2135
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_Verification.json",
+      "SHA256": "fb3807245cc116c6c935e68cd45caa241876a6f30670c637a94f3d133dce96b5",
+      "Bytes": 3875
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "5463e2dd747174ee50a9f58ab0fbf5de96d88994d0491dadaf897d1a98013d57",
+      "Bytes": 1363
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "2ecab49b83b1370ddd6b61887240479d6cdb7d721da92e15faa80516549d1db0",
+      "Bytes": 353
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2.glb",
+      "SHA256": "bc964a4f04a83558c3b33a9c45b35620cdeb4f1d55bd47464258212fa0c06d63",
+      "Bytes": 367844
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_stats.json",
+      "SHA256": "1037c04ba29957f1e087cb1c3a627231918561910d77e0d4eea4494b1dc65fae",
+      "Bytes": 2135
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_Verification.json",
+      "SHA256": "7b0df94d57bfbfe5d85a956cecd4f4b68830e59021aebec03bae01779a1c25f1",
+      "Bytes": 3876
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "9f0331fdf008252ed269aad004ec047d1fec307cbcd8274cf4eef6bf0e940de1",
+      "Bytes": 1363
+    },
+    {
+      "Path": "models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "c083cf268356780c31421601e3ad75ebca8bc51312e8a9ccf054625938dac330",
+      "Bytes": 352
+    },
+    {
+      "Path": "previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.png",
+      "SHA256": "0e207a42bb5ca347cb7833230b419e6f19f90fe03e9fd1fbf1fae3dc9be3e29f",
+      "Bytes": 230497
+    },
+    {
+      "Path": "previews/BLUESTRIPE_PIPEFISH_ACTUAL_NEAR.json",
+      "SHA256": "1d7a5069848e05eb589229f2d1692c77ae18fe0cd33398ad9f63b00228754b17",
+      "Bytes": 750
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_ArtistManifest.json",
+      "SHA256": "5e81c84a147459faf23b33bf8d5e44363c5424a281c24f101114dde566784e55",
+      "Bytes": 8135
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AllLODs_Verified.json",
+      "SHA256": "8bff52d0ffb93129e500582447f55c2d78bb2f42dc1eaf975d398dfaa996eae9",
+      "Bytes": 13958
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.blend",
+      "SHA256": "80a164ed19faf94747e8de167161956e1efd8403557bb3f2e0f3e025befc681c",
+      "Bytes": 1683668
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/textures/Fish_BanggaiCardinalfish_A_BaseColor.png",
+      "SHA256": "6e9afdf6fb16d232ca31856865df2fbfe6b3b8180daef545e37381ee33d0a7be",
+      "Bytes": 97121
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.glb",
+      "SHA256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+      "Bytes": 947756
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_stats.json",
+      "SHA256": "5a220e5cccc143799c6eebd87c949a2b7a780f52819e108e2828a12f87dfe33f",
+      "Bytes": 2178
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_Verification.json",
+      "SHA256": "c963d5ac9539355cf52d392ceabd3121b9f7002e78255bcc02b5f19977d5ce74",
+      "Bytes": 3918
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_EyeTopology_Verified.json",
+      "SHA256": "5a0f400fd7bf21e0df0b1c3b0fdd72212e38acbc1a0c2b072ab141830a5c175e",
+      "Bytes": 1357
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_AttachmentWitness.json",
+      "SHA256": "7beb8bcddf8ecba894bfd1b047202feb9918246ed4b03c1b9456aee0ec4a076a",
+      "Bytes": 388
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1.glb",
+      "SHA256": "e2bfe350a7fc03fa2e5002f5f4d0c07c0f4499b2544049b8354ab53ca1f60d1e",
+      "Bytes": 628516
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_stats.json",
+      "SHA256": "e8c2d38d891df95fae26a00bcb76652ded23c6032be74e69d10d30cbf8d82887",
+      "Bytes": 2181
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_Verification.json",
+      "SHA256": "600594b5ec4128f7f3dbd394fba9a00077264568b441a2aac268ef9ea30c918b",
+      "Bytes": 3916
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "af0ce2e378589cea479d978500e4c23387223ee5187281a389804e15b3263b21",
+      "Bytes": 1364
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "1785961d585714e6fc25c1f2208e26685a789a29a9ab69862635b7f307425edd",
+      "Bytes": 391
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2.glb",
+      "SHA256": "01895e51e1b392780157b3f47748f76cab65312e4d6903217888a93bf0044531",
+      "Bytes": 469236
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_stats.json",
+      "SHA256": "3d354685ea91769ddf5ee55eca2a39a0adb1234afa34ec451756cd6528fc4948",
+      "Bytes": 2182
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_Verification.json",
+      "SHA256": "33a19eb27b4712cc63fcdf77e5660cebb49521a543089cbab1f3da1756c1d411",
+      "Bytes": 3919
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "3b85562cf9b1bfa2554b12dd69efa7ede9ddf63e199aede9e495f2c293e1bcf7",
+      "Bytes": 1364
+    },
+    {
+      "Path": "models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "3e26c4a3f66bc062dd31ec0813ea52da5852c27bd695d71112bffd8f97bdd799",
+      "Bytes": 390
+    },
+    {
+      "Path": "previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.png",
+      "SHA256": "2ed47183a7e25bfe71eb013a0d62ec5f5f854a481abe8c86c913af2b20adcda6",
+      "Bytes": 268296
+    },
+    {
+      "Path": "previews/BANGGAI_CARDINALFISH_ACTUAL_NEAR.json",
+      "SHA256": "5d5294e5d543fe387defe2488441d974c17b34b27bd4d660077cfd7420880afc",
+      "Bytes": 670
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_ArtistManifest.json",
+      "SHA256": "577ae43f61625a95334e1414a39f3dc4112461794b2c7d450a6ce67cf8225548",
+      "Bytes": 7983
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AllLODs_Verified.json",
+      "SHA256": "db949d3e7e1b0288cb710ca7332af9b93b03fe2605829fcb7a4261094eaea210",
+      "Bytes": 13836
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.blend",
+      "SHA256": "e47cb59c69ae842581c63007a0f394490357a76d9bf08fb8790adc454c4670eb",
+      "Bytes": 1720764
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/textures/Fish_HarlequinTuskfish_A_BaseColor.png",
+      "SHA256": "0423ce5886c3ef6709c5cdf14cb7de1e9ecd014a5eb9ad910b10088f1e174950",
+      "Bytes": 202639
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.glb",
+      "SHA256": "1405bf1314cee39bdd523d22b1666bc81c4386b36bd435c87363c4d8f0d63f9f",
+      "Bytes": 957552
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_stats.json",
+      "SHA256": "a74b5ed8b0911f9dead36e60a59333699f26c1d89c95ab63040b2ac2140aea09",
+      "Bytes": 2139
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_Verification.json",
+      "SHA256": "d64194a1d1152f9f52c5decc379465864d3d3f77781dfce2e8f294d19c819211",
+      "Bytes": 3876
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_EyeTopology_Verified.json",
+      "SHA256": "6fdd9f8c5f2da3074b440e3b5a830de542b2a5c7a635a33829123231ed30d8c2",
+      "Bytes": 1357
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_AttachmentWitness.json",
+      "SHA256": "f7ec3e132dbee91911476006ce544bd8ad6a75b2ad0c56ab6c102eab9a4a36f2",
+      "Bytes": 393
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1.glb",
+      "SHA256": "54985fefd30443a52e03fe1f43e71e4a15cdf3fb535bf77985bf5b4bc4cdf211",
+      "Bytes": 666232
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_stats.json",
+      "SHA256": "71470d409beac38703d63f1d5f0dd173ddb16f90b6e129b053cf10da4ea45665",
+      "Bytes": 2144
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_Verification.json",
+      "SHA256": "ba1ccaf37590bcb353aeca5f3520b8dbe223e0a4f315b514a1872a506fca7700",
+      "Bytes": 3878
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "9eb8a7be88b5e9da6764f4c4bc7e1395e24597897bf2ee1055109d2e1575b8e9",
+      "Bytes": 1362
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD1_AttachmentWitness.json",
+      "SHA256": "854004024012b6e3074429f7cebba0afbcba9de7c5285f86702139f4c8fb6eac",
+      "Bytes": 396
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2.glb",
+      "SHA256": "a5f55d27a82da8c2010f456f6cf57da6ac95b73f64fc76c956f0d4282b37dcf9",
+      "Bytes": 529308
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_stats.json",
+      "SHA256": "c53747380d9f8d470246de7b75dc12a6f5eb86a074b86402ac56a4fabe6e3c5c",
+      "Bytes": 2144
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_Verification.json",
+      "SHA256": "f410a4bb1765d5a4e92dbf71283a88ed13e456f23d7a097cb77e390dc46f83cf",
+      "Bytes": 3883
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "d861b8686e655d991dfe0cac9cbb5c5d76eb84487b38b30297174309322c100d",
+      "Bytes": 1362
+    },
+    {
+      "Path": "models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A_LOD2_AttachmentWitness.json",
+      "SHA256": "d6af185364127cd0a82fa1cf342021dc047fea6cdf08ba1ca1eb50626d7e53e5",
+      "Bytes": 395
+    },
+    {
+      "Path": "previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.png",
+      "SHA256": "2f4a02d9a9c8115135a01017bea7eace7468e677482838f403684a09bffe70e4",
+      "Bytes": 278587
+    },
+    {
+      "Path": "previews/HARLEQUIN_TUSKFISH_ACTUAL_NEAR.json",
+      "SHA256": "e3d4a60c931cc9019236addb546d79a4c3adc7e8ebf804474a7df985aaf6bdca",
+      "Bytes": 662
+    },
+    {
+      "Path": "previews/ACTUAL_MARINE_REEF_COLLECTION_7.png",
+      "SHA256": "59923b642095fc71041e825f1efdb3b210010edfd9fdc77c8cc821759bf671b0",
+      "Bytes": 900878
+    },
+    {
+      "Path": "source/build_marine_fish.py",
+      "SHA256": "17e0578a1830446793a7bde82269eeeb6012b65859713c5a4806064db64e949d",
+      "Bytes": 23452
+    },
+    {
+      "Path": "source/shared_authoring_primitives.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "Path": "source/verify_marine_glb.py",
+      "SHA256": "ca1c2bcd835e441c7c0a70b3b415baffeb8417704e7a4f255a78e737ec791634",
+      "Bytes": 8988
+    },
+    {
+      "Path": "source/verify_marine_eyes.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    },
+    {
+      "Path": "source/verify_marine_attachments.py",
+      "SHA256": "4fd4de5f50b491cbc4e37f24dde835999cfa8b29f9c9c53285700e7ee5283035",
+      "Bytes": 4732
+    },
+    {
+      "Path": "source/render_actual_marine.py",
+      "SHA256": "e36922fd9afb74d323e66cd70ecd764803589aff2ed1540a34be3033793027b1",
+      "Bytes": 4458
+    },
+    {
+      "Path": "source/seal_marine_delivery.py",
+      "SHA256": "966cb6097976302b7873c89a8cf1cc5cf6a712845c959acb2d0d999b3f20cb49",
+      "Bytes": 6203
+    }
+  ]
+}

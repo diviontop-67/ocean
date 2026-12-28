@@ -1,0 +1,433 @@
+{
+  "species": "REGAL_BLUE_TANG",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_RegalBlueTang_A.glb",
+      "sha256": "e8396f7a20284581aa8d91039654b4f31167222ec1cb3213f0e5bc030f1600a2",
+      "triangles": 4756,
+      "largest_mesh": 4756,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 11892,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 14268,
+      "rest_dims_Blender_X_Y_Z": [
+        3.6500000953674316,
+        1.1719593405723572,
+        2.0957666635513306
+      ],
+      "rest_min": [
+        -1.8250000476837158,
+        -0.585979700088501,
+        -1.0299668312072754
+      ],
+      "rest_max": [
+        1.8250000476837158,
+        0.5859796404838562,
+        1.0657998323440552
+      ],
+      "actual_runtime_normalize": 0.9999999738719372,
+      "max_animated_radius": 1.8787633295206512,
+      "canonical_radius_limit": 2.2700495589303773,
+      "max_animated_vertical_half": 1.065885039136572,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_RegalBlueTang_A_Active_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 1.0040468808541434,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8672355186391665,
+          "pose_vertical_half_studs": 1.0658423622120279
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Cruise_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.6658969535734446,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8738698174005495,
+          "pose_vertical_half_studs": 1.0658840854622804
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Escape_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 1.0858948674839564,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8654929766076802,
+          "pose_vertical_half_studs": 1.0658489187227818
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Recovery_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.35712898473467825,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8775330792407219,
+          "pose_vertical_half_studs": 1.0658846815087126
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Restraint_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.8423833788497542,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8706299294594804,
+          "pose_vertical_half_studs": 1.0658682306271845
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Stunned_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.08953938802737116,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8787633295206512,
+          "pose_vertical_half_studs": 1.0658620317442897
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Tell_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.5336416544204137,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8757506833348288,
+          "pose_vertical_half_studs": 1.065885039136572
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_RegalBlueTang_A_LOD1.glb",
+      "sha256": "38d957b92fa0186fdcc2b7c9f9fa65a113e42bbfd14d9983bacbfa745defc403",
+      "triangles": 2732,
+      "largest_mesh": 2732,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 6465,
+      "max_influences": 3,
+      "max_weight_error": 8.62637534737587e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 8196,
+      "rest_dims_Blender_X_Y_Z": [
+        3.6500000953674316,
+        1.1719593405723572,
+        2.0937389135360718
+      ],
+      "rest_min": [
+        -1.8250000476837158,
+        -0.585979700088501,
+        -1.0299668312072754
+      ],
+      "rest_max": [
+        1.8250000476837158,
+        0.5859796404838562,
+        1.0637720823287964
+      ],
+      "actual_runtime_normalize": 0.9999999738719372,
+      "max_animated_radius": 1.8759776497419343,
+      "canonical_radius_limit": 2.2700495589303773,
+      "max_animated_vertical_half": 1.0638547857792793,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_RegalBlueTang_A_Active_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 1.0040468808541434,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8642648749709172,
+          "pose_vertical_half_studs": 1.0638124664825943
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Cruise_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.6658969535734446,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8710044424061467,
+          "pose_vertical_half_studs": 1.063853355267842
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Escape_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 1.0858948674839564,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8624954242976253,
+          "pose_vertical_half_studs": 1.0638200958769264
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Recovery_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.35712898473467825,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8747270732965577,
+          "pose_vertical_half_studs": 1.06385442815142
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Restraint_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.8423833788497542,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8677126458842694,
+          "pose_vertical_half_studs": 1.0638370235956003
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Stunned_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.08953938802737116,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8759776497419343,
+          "pose_vertical_half_studs": 1.0638327320612886
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Tell_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.5336416544204137,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8729156846476194,
+          "pose_vertical_half_studs": 1.0638547857792793
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_RegalBlueTang_A_LOD2.glb",
+      "sha256": "16084ad55e2f980558c6e9d3d18836ec4d045c73185e71d34eb36595467142e7",
+      "triangles": 1732,
+      "largest_mesh": 1732,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3827,
+      "max_influences": 3,
+      "max_weight_error": 4.423782229423523e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5196,
+      "rest_dims_Blender_X_Y_Z": [
+        3.6500000953674316,
+        1.1719593405723572,
+        2.0937389135360718
+      ],
+      "rest_min": [
+        -1.8250000476837158,
+        -0.585979700088501,
+        -1.0299668312072754
+      ],
+      "rest_max": [
+        1.8250000476837158,
+        0.5859796404838562,
+        1.0637720823287964
+      ],
+      "actual_runtime_normalize": 0.9999999738719372,
+      "max_animated_radius": 1.8764137045972185,
+      "canonical_radius_limit": 2.2700495589303773,
+      "max_animated_vertical_half": 1.0638547857792793,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_RegalBlueTang_A_Active_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 1.0040468808541434,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8647191405575818,
+          "pose_vertical_half_studs": 1.0638124664825943
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Cruise_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.6658969535734446,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8714482528164473,
+          "pose_vertical_half_studs": 1.063853355267842
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Escape_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 1.0858948674839564,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.862952266993382,
+          "pose_vertical_half_studs": 1.0638200958769264
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Recovery_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.35712898473467825,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8751650671082922,
+          "pose_vertical_half_studs": 1.06385442815142
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Restraint_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.8423833788497542,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8681616687909355,
+          "pose_vertical_half_studs": 1.0638370235956003
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Stunned_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.08953938802737116,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8764137045972185,
+          "pose_vertical_half_studs": 1.0638327320612886
+        },
+        {
+          "clip": "Fish_RegalBlueTang_A_Tell_Fish_RegalBlueTang_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 25,
+          "max_vertex_motion_studs": 0.5336416544204137,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.8733565747577696,
+          "pose_vertical_half_studs": 1.0638547857792793
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.011825152672827244,
+      "lod_to_near_p95": 0.005347047653049229,
+      "max_error": 0.0234004445374012,
+      "p95_fraction_length": 0.003239767855569108
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.022096684202551842,
+      "lod_to_near_p95": 0.0025776869151741266,
+      "max_error": 0.04209132865071297,
+      "p95_fraction_length": 0.006053886082890916
+    }
+  ]
+}

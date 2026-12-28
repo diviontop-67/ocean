@@ -1,0 +1,22 @@
+{
+  "id": "HARLEQUIN_TUSKFISH",
+  "label": "Harlequin Tuskfish",
+  "rawFile": "Fish_HarlequinTuskfish_A.glb",
+  "rawSha256": "1405bf1314cee39bdd523d22b1666bc81c4386b36bd435c87363c4d8f0d63f9f",
+  "renderFile": "HARLEQUIN_TUSKFISH_ACTUAL_NEAR.png",
+  "renderSha256": "2f4a02d9a9c8115135a01017bea7eace7468e677482838f403684a09bffe70e4",
+  "actualRestSizeBlenderXYZ": [
+    4.55000114440918,
+    2.0822839736938477,
+    2.1900086402893066
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07155173271894455,
+    0.1965511590242386,
+    0.9315516948699951,
+    0.7881364822387695
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

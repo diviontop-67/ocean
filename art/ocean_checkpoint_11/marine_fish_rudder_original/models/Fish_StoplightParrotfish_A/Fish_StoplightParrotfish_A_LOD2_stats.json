@@ -1,0 +1,76 @@
+{
+  "triangles": 1732,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_StoplightParrotfish_A_Active",
+    "Fish_StoplightParrotfish_A_Cruise",
+    "Fish_StoplightParrotfish_A_Escape",
+    "Fish_StoplightParrotfish_A_Recovery",
+    "Fish_StoplightParrotfish_A_Restraint",
+    "Fish_StoplightParrotfish_A_Stunned",
+    "Fish_StoplightParrotfish_A_Tell"
+  ],
+  "bytes": 389552,
+  "sha256": "9e4c77065b291c86c2e53cf2f6a31b40457cc1dd891578f9e813bcb6109ca7a0",
+  "variant": "Fish_StoplightParrotfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -2.125,
+      -0.9889400005340576,
+      -1.008689284324646
+    ],
+    "max": [
+      2.125,
+      0.9889400005340576,
+      1.1117684841156006
+    ],
+    "dimensions": [
+      4.25,
+      1.9778800010681152,
+      2.1204577684402466
+    ]
+  },
+  "periods": {
+    "Fish_StoplightParrotfish_A_Cruise": 0.6333333333333333,
+    "Fish_StoplightParrotfish_A_Tell": 1.0666666666666667,
+    "Fish_StoplightParrotfish_A_Active": 0.5666666666666667,
+    "Fish_StoplightParrotfish_A_Escape": 0.5,
+    "Fish_StoplightParrotfish_A_Recovery": 0.9,
+    "Fish_StoplightParrotfish_A_Stunned": 1.0666666666666667,
+    "Fish_StoplightParrotfish_A_Restraint": 0.8
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.5466989278793335,
+        0.5728512406349182,
+        0.2307923436164856
+      ],
+      "outwardNormal": [
+        0.1352715641260147,
+        0.9322987198829651,
+        0.3354412615299225
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.5466989278793335,
+        -0.5728512406349182,
+        0.2307923436164856
+      ],
+      "outwardNormal": [
+        0.1352715641260147,
+        -0.9322987198829651,
+        0.3354412615299225
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "Florida Museum of Natural History https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/stoplight-parrotfish/",
+  "noPBRScaleTexture": true
+}

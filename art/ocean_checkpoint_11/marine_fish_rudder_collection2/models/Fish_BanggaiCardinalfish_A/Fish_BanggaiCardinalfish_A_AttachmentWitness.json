@@ -1,0 +1,21 @@
+{
+  "rawSha256": "432d0ae3ec6f1c6bed33b970c833b1799516112832332a8fa04dcf7460e6d443",
+  "file": "Fish_BanggaiCardinalfish_A.glb",
+  "trueTriangleIslandsAfterPositionWeld": 11,
+  "islandTriangleCounts": [
+    2132,
+    456,
+    456,
+    456,
+    448,
+    356,
+    356,
+    188,
+    188,
+    140,
+    140
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

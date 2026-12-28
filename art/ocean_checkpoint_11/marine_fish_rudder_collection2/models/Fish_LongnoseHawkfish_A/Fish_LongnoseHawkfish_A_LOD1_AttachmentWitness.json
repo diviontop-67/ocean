@@ -1,0 +1,26 @@
+{
+  "rawSha256": "6bd0866c6d5b6686b65d9b129a0142d346ce8674575d6a45980adad25fad4bf7",
+  "file": "Fish_LongnoseHawkfish_A_LOD1.glb",
+  "trueTriangleIslandsAfterPositionWeld": 16,
+  "islandTriangleCounts": [
+    1264,
+    300,
+    300,
+    284,
+    284,
+    276,
+    116,
+    116,
+    86,
+    86,
+    26,
+    26,
+    26,
+    26,
+    26,
+    26
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

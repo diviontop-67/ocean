@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "RED_LIONFISH",
+  "DisplayName": "Red Lionfish",
+  "ReferenceTaxon": "Pterois volitans",
+  "Reference": "Florida Museum of Natural History https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-lionfish/",
+  "ArtistLengthStuds": 4.4,
+  "CandidateRenderEnvelopeRadiusNotGameplay": 2.5,
+  "OriginalAtlasSHA256": "42b4df3ccd45261a63d2b553948871dfaeb8d7f6777da6f7c5b4511b58093781",
+  "Variants": [
+    {
+      "triangles": 6396,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 13,
+      "images": 1,
+      "animations": [
+        "Fish_RedLionfish_A_Active",
+        "Fish_RedLionfish_A_Cruise",
+        "Fish_RedLionfish_A_Escape",
+        "Fish_RedLionfish_A_Recovery",
+        "Fish_RedLionfish_A_Restraint",
+        "Fish_RedLionfish_A_Stunned",
+        "Fish_RedLionfish_A_Tell"
+      ],
+      "bytes": 1060580,
+      "sha256": "e1822a7a238e7457f33150e166e63a69ca69fd7077ee4cfccf536a5ae77ad688",
+      "variant": "Fish_RedLionfish_A",
+      "restBounds": {
+        "min": [
+          -2.200000047683716,
+          -1.875361680984497,
+          -1.46212899684906
+        ],
+        "max": [
+          2.200000047683716,
+          1.875361680984497,
+          1.7077480554580688
+        ],
+        "dimensions": [
+          4.400000095367432,
+          3.750723361968994,
+          3.169877052307129
+        ]
+      },
+      "periods": {
+        "Fish_RedLionfish_A_Cruise": 1.1,
+        "Fish_RedLionfish_A_Tell": 1.8666666666666667,
+        "Fish_RedLionfish_A_Active": 0.9666666666666667,
+        "Fish_RedLionfish_A_Escape": 0.9,
+        "Fish_RedLionfish_A_Recovery": 1.5333333333333334,
+        "Fish_RedLionfish_A_Stunned": 1.8666666666666667,
+        "Fish_RedLionfish_A_Restraint": 1.3666666666666667
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.6385756731033325,
+            0.5624540448188782,
+            0.2868785858154297
+          ],
+          "outwardNormal": [
+            0.2862998843193054,
+            0.879073977470398,
+            0.3811315596103668
+          ],
+          "sharedBoundaryVertexCount": 28
+        },
+        {
+          "surfacePoint": [
+            1.6385756731033325,
+            -0.5624540448188782,
+            0.2868785858154297
+          ],
+          "outwardNormal": [
+            0.2862998843193054,
+            -0.879073977470398,
+            0.3811315596103668
+          ],
+          "sharedBoundaryVertexCount": 28
+        }
+      ],
+      "originalReference": "Florida Museum of Natural History https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-lionfish/",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 3996,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 13,
+      "images": 1,
+      "animations": [
+        "Fish_RedLionfish_A_Active",
+        "Fish_RedLionfish_A_Cruise",
+        "Fish_RedLionfish_A_Escape",
+        "Fish_RedLionfish_A_Recovery",
+        "Fish_RedLionfish_A_Restraint",
+        "Fish_RedLionfish_A_Stunned",
+        "Fish_RedLionfish_A_Tell"
+      ],
+      "bytes": 730180,
+      "sha256": "667d7190ab489c9ef9d42f8e57003723afad285753b0c43e59a223b404d0e546",
+      "variant": "Fish_RedLionfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -2.200000047683716,
+          -1.9023569822311401,
+          -1.46212899684906
+        ],
+        "max": [
+          2.200000047683716,
+          1.9023569822311401,
+          1.7073605060577393
+        ],
+        "dimensions": [
+          4.400000095367432,
+          3.8047139644622803,
+          3.1694895029067993
+        ]
+      },
+      "periods": {
+        "Fish_RedLionfish_A_Cruise": 1.1,
+        "Fish_RedLionfish_A_Tell": 1.8666666666666667,
+        "Fish_RedLionfish_A_Active": 0.9666666666666667,
+        "Fish_RedLionfish_A_Escape": 0.9,
+        "Fish_RedLionfish_A_Recovery": 1.5333333333333334,
+        "Fish_RedLionfish_A_Stunned": 1.8666666666666667,
+        "Fish_RedLionfish_A_Restraint": 1.3666666666666667
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.6385756731033325,
+            0.5624540448188782,
+            0.2868785858154297
+          ],
+          "outwardNormal": [
+            0.2862998843193054,
+            0.879073977470398,
+            0.3811315596103668
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            1.6385756731033325,
+            -0.5624540448188782,
+            0.2868785858154297
+          ],
+          "outwardNormal": [
+            0.2862998843193054,
+            -0.879073977470398,
+            0.3811315596103668
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Florida Museum of Natural History https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-lionfish/",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2808,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 13,
+      "images": 1,
+      "animations": [
+        "Fish_RedLionfish_A_Active",
+        "Fish_RedLionfish_A_Cruise",
+        "Fish_RedLionfish_A_Escape",
+        "Fish_RedLionfish_A_Recovery",
+        "Fish_RedLionfish_A_Restraint",
+        "Fish_RedLionfish_A_Stunned",
+        "Fish_RedLionfish_A_Tell"
+      ],
+      "bytes": 557688,
+      "sha256": "8bc5e339453681d1523efb8967d8f9d8c6a9fcec6bb4b8484b7d5441c1668e82",
+      "variant": "Fish_RedLionfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -2.200000047683716,
+          -1.8723317384719849,
+          -1.46212899684906
+        ],
+        "max": [
+          2.200000047683716,
+          1.8723317384719849,
+          1.7076064348220825
+        ],
+        "dimensions": [
+          4.400000095367432,
+          3.7446634769439697,
+          3.1697354316711426
+        ]
+      },
+      "periods": {
+        "Fish_RedLionfish_A_Cruise": 1.1,
+        "Fish_RedLionfish_A_Tell": 1.8666666666666667,
+        "Fish_RedLionfish_A_Active": 0.9666666666666667,
+        "Fish_RedLionfish_A_Escape": 0.9,
+        "Fish_RedLionfish_A_Recovery": 1.5333333333333334,
+        "Fish_RedLionfish_A_Stunned": 1.8666666666666667,
+        "Fish_RedLionfish_A_Restraint": 1.3666666666666667
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.6385756731033325,
+            0.5624540448188782,
+            0.2868785858154297
+          ],
+          "outwardNormal": [
+            0.2862998843193054,
+            0.879073977470398,
+            0.3811315596103668
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            1.6385756731033325,
+            -0.5624540448188782,
+            0.2868785858154297
+          ],
+          "outwardNormal": [
+            0.2862998843193054,
+            -0.879073977470398,
+            0.3811315596103668
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Florida Museum of Natural History https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-lionfish/",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

@@ -1,0 +1,20 @@
+{
+  "rawSha256": "b2ca5e2d16255b97ec53ab9347175a2d5dd6468293b842d44600846945263638",
+  "file": "Fish_FlameAngelfish_A_LOD2.glb",
+  "trueTriangleIslandsAfterPositionWeld": 10,
+  "islandTriangleCounts": [
+    816,
+    160,
+    140,
+    140,
+    116,
+    116,
+    104,
+    104,
+    86,
+    86
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

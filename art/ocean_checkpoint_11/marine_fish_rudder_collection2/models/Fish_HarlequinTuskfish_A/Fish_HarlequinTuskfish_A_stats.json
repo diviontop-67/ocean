@@ -1,0 +1,76 @@
+{
+  "triangles": 4732,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_HarlequinTuskfish_A_Active",
+    "Fish_HarlequinTuskfish_A_Cruise",
+    "Fish_HarlequinTuskfish_A_Escape",
+    "Fish_HarlequinTuskfish_A_Recovery",
+    "Fish_HarlequinTuskfish_A_Restraint",
+    "Fish_HarlequinTuskfish_A_Stunned",
+    "Fish_HarlequinTuskfish_A_Tell"
+  ],
+  "bytes": 957552,
+  "sha256": "1405bf1314cee39bdd523d22b1666bc81c4386b36bd435c87363c4d8f0d63f9f",
+  "variant": "Fish_HarlequinTuskfish_A",
+  "restBounds": {
+    "min": [
+      -2.2750000953674316,
+      -1.0411418676376343,
+      -1.107108473777771
+    ],
+    "max": [
+      2.2750000953674316,
+      1.0411418676376343,
+      1.082900047302246
+    ],
+    "dimensions": [
+      4.550000190734863,
+      2.0822837352752686,
+      2.190008521080017
+    ]
+  },
+  "periods": {
+    "Fish_HarlequinTuskfish_A_Cruise": 0.6333333333333333,
+    "Fish_HarlequinTuskfish_A_Tell": 1.0333333333333334,
+    "Fish_HarlequinTuskfish_A_Active": 0.5333333333333333,
+    "Fish_HarlequinTuskfish_A_Escape": 0.5,
+    "Fish_HarlequinTuskfish_A_Recovery": 0.8666666666666667,
+    "Fish_HarlequinTuskfish_A_Stunned": 1.0333333333333334,
+    "Fish_HarlequinTuskfish_A_Restraint": 0.7666666666666667
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.6764919757843018,
+        0.585410475730896,
+        0.2395336925983429
+      ],
+      "outwardNormal": [
+        0.18510189652442932,
+        0.9237273931503296,
+        0.3353579342365265
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.6764919757843018,
+        -0.585410475730896,
+        0.2395336925983429
+      ],
+      "outwardNormal": [
+        0.18510189652442932,
+        -0.9237273931503296,
+        0.3353579342365265
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ],
+  "originalReference": "Australian Museum https://australian.museum/learn/animals/fishes/harlequin-tuskfish-choerodon-fasciatus/ ; Museums Victoria Fishes of Australia https://fishesofaustralia.net.au/home/species/1923",
+  "noPBRScaleTexture": true
+}

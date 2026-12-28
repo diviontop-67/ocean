@@ -320,6 +320,44 @@ ART10_ASSOCIATION_SHA='76c5389170f0d700be2f56834c57abd3dbfb281f3f9fee8a7c86d2ec7
 ART10_ASSOCIATION_PATH='art/ocean_checkpoint_10/proofs/UNIFIED884_MEASURED_EXPANDED_APEX_FINAL_SOURCE_ONLY.json'
 ART10_APPROVED_PNG_DERIVATIVES=['art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/previews/UnifiedAquarium_Approach_Actual.png', 'art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/previews/UnifiedAquarium_Exterior_Actual.png']
 ART10_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_10_SUCCESSOR_MANIFEST.json').read_text())
+# Exact approved additive reef15 checkpoint (no live/native activation).
+ART11_BASE='37f9be0117ca8d213a755d0b623380a079793405'
+ART11_PRIOR_ART10_SHA='6980019d090a46a74abdbe25107d1a0675fcbb719ef6bc4f78a322aef77749ea'
+ART11_PREFIX='art/ocean_checkpoint_11/'
+ART11_WITNESS='fd71a0d8eef57bbd66f057581c3cd262b1388625509a7bcfc05ebb1b678e2c27'
+ART11_CHECKPOINT_SHA='55b1a8521e42893aefbf88e298b87f73627ac6169f0a9b3d339dc5765630b800'
+ART11_COUNT=344
+ART11_BYTES=63128426
+ART11_BASE_ART={'Files': 3914, 'Bytes': 1054700883, 'SHA256': '7ed85b824eeab38889cc97e16765661b0fb549ffebf4bb56bc908267b736796d'}
+ART11_BASE_SOURCE={'Files': 171, 'Bytes': 6312693, 'SHA256': '6fa708bb92c42b2f65c460ac02f63e48cdbb4b8d8f6ff6439be4616c245ba3b0'}
+ART11_BASE_ASSET={'Files': 488, 'Bytes': 289012964, 'SHA256': '0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c'}
+ART11_BASE_EXTRA={'Files': 49, 'Bytes': 23928225, 'SHA256': '8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d'}
+ART11_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': 'e5ae61a4d0d48f3767f2dd3d50b1dae36561eacba789809f4309dc7b596f13ec', 'Bytes': 91147}, 'tests/test_v12_ui_selection.py': {'SHA256': 'abd17020eea636771710d821400916caf1724b77d6e6cd2e90169428ef696c3e', 'Bytes': 160118}}
+ART11_DERIVATIVE_PROOF_SHA='60d6f970c0204547f6e9ef317e9c07244485c8ebc6755d694a82b2a207e8866e'
+ART11_DERIVATIVE_PROOF_PATH='art/ocean_checkpoint_11/proofs/REEF15_FINAL_EDITABLE_MASTER_METADATA_ONLY_PROOF.json'
+ART11_DERIVATIVE_ROWS={'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_OcellarisClownfish_A/Fish_OcellarisClownfish_A.blend': {'OriginalSHA256': 'aa0c7a846591e48aa9a86b373967adba352d5fdb9697aea4bb46fc6dff77c0d0', 'OriginalBytes': 1607440, 'DerivativeSHA256': 'e26580aeedb53816e8f41c5abc92ea2cac6d1412a6ac1430325d39f6a0415f03', 'DerivativeBytes': 1607440, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 192, 'IndependentMaskedFullDataSHA256': '0927cd20af1f1d85009a57dd561397a3cc3b512a2a952e2c4f3cae2dd1342667', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RegalBlueTang_A/Fish_RegalBlueTang_A.blend': {'OriginalSHA256': '7e4eb6d9d61beb2d5a978c6c8254123009fd09b96bb8def4edc0af8677703e28', 'OriginalBytes': 1503884, 'DerivativeSHA256': '44dcd81df891f5e1bbec832e3e029c36132d92c2a19cb1a2102bec3c27ad7222', 'DerivativeBytes': 1503884, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 183, 'IndependentMaskedFullDataSHA256': '83c4cd7d7d8452f7f82eafe8052b7a432e8cad09605a96cc3fd74e275c61fad1', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_YellowTang_A/Fish_YellowTang_A.blend': {'OriginalSHA256': '13c2bb4eaffd0cf25225a7c362473625ed9b6125e75760fab5d1ee5a4932bc96', 'OriginalBytes': 1550228, 'DerivativeSHA256': 'd6861bebf71edecedf719c34fd1eb1f78b7135fa7ea85cf37c5385b255c00e72', 'DerivativeBytes': 1550228, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 177, 'IndependentMaskedFullDataSHA256': 'd3dc6be7ead12dd9dba8f14414dccb3cf9f09cd7a4feb818a54b5b43f76ed99e', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_ReefButterflyfish_A/Fish_ReefButterflyfish_A.blend': {'OriginalSHA256': '7700ed0cd235ce76c59c7e40e2df686c54aee63f31bb5207b6ea40420cb5e0c4', 'OriginalBytes': 1586576, 'DerivativeSHA256': '77194938dedf2cb1df7173049f5d1a6dde5ab211ec72911d322af02be0c0ef37', 'DerivativeBytes': 1586576, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 189, 'IndependentMaskedFullDataSHA256': '320d365b97f94a806b3804e790ae3ac5200fcd48a9936f4f9e6369bf1ebbce67', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_RedLionfish_A/Fish_RedLionfish_A.blend': {'OriginalSHA256': 'eac6910a1a594a2a55687e12f93782002022cda7c8b9a9446134ff10511ec997', 'OriginalBytes': 1921232, 'DerivativeSHA256': '7f794c10d9ecd7caa499f37cf9f8ee31a29532576ed1ca7ccaa0bd20be28e6b8', 'DerivativeBytes': 1921232, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 179, 'IndependentMaskedFullDataSHA256': '83a984746a1e6c74b6df78fd34baf9c2ae58d7b17c2f16db64e2ec6f4e5eacb9', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_StoplightParrotfish_A/Fish_StoplightParrotfish_A.blend': {'OriginalSHA256': '43e4e130de2efb3df1edfb23c55aeb3c95e1cd9760ec61e636d3ed5c854737e7', 'OriginalBytes': 1590068, 'DerivativeSHA256': 'cedf49727b06e44cd91fd4802d1c8b9ad7e9ad94ebfce6111891fb6c004ccdb4', 'DerivativeBytes': 1590068, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 193, 'IndependentMaskedFullDataSHA256': '6b6e2247805a7fe7316ec59ac0eaa3d35d758198de664385d2dba508e884f578', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_HoneycombMoray_A/Fish_HoneycombMoray_A.blend': {'OriginalSHA256': '308eb916e60762b87317014e52aeb67b4caaec92d2c230625b51ff1eb9359275', 'OriginalBytes': 1480184, 'DerivativeSHA256': 'ac5b08472dbb5ef4fa901e3a1de34953edcf65c46e528a3984c50d278b03f476', 'DerivativeBytes': 1480184, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 185, 'IndependentMaskedFullDataSHA256': '13dcb945acd91f93143573f1abeacdda5481ab3bcf9b6a9af22dcf59994d71f9', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_original/models/Fish_WartyFrogfish_A/Fish_WartyFrogfish_A.blend': {'OriginalSHA256': 'd6d9144cecdeb97c158399ba71276cc97ff19e521c839f1bcfc5ff15177756c7', 'OriginalBytes': 1726144, 'DerivativeSHA256': '4b094da46e697ff8b951b6a677b8dc0a93087e2f7a5c023b24d2b14f02b17c4a', 'DerivativeBytes': 1726144, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 183, 'IndependentMaskedFullDataSHA256': 'ad0bc223889600c9ef5b5ffcd961dc02174a944293e4efacd14bab0b95bc011c', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_FlameAngelfish_A/Fish_FlameAngelfish_A.blend': {'OriginalSHA256': 'cac77b01ef79ee57963d4a6d9a5d8cfb37c7d71ff96197a3255ef967d55ed562', 'OriginalBytes': 1598712, 'DerivativeSHA256': '36f6b4c5b21f4a983e4d6c4b1538b3fe752dd6ed9a983e01e10226ab5e23fd3d', 'DerivativeBytes': 1598712, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 188, 'IndependentMaskedFullDataSHA256': 'abb608067d189cb3d7e30c3c93853679f45d9ae5b5cf83d588185429ffdff157', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_LongnoseHawkfish_A/Fish_LongnoseHawkfish_A.blend': {'OriginalSHA256': '709679782db5e4cafc4e4c48e153abd9e87ca70ed43b396b06b87716e8d55d14', 'OriginalBytes': 1747552, 'DerivativeSHA256': '5b9510c632938b7794003b980c90addf161fbdcf955d84398c969ab864cca3a5', 'DerivativeBytes': 1747552, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 192, 'IndependentMaskedFullDataSHA256': '90c1a9a30c93fca109b267dfd1351d76fd68ec770cded4c85c110dac34387d94', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_OrangeSpottedFilefish_A/Fish_OrangeSpottedFilefish_A.blend': {'OriginalSHA256': '0b1685e6aa7e0078864da6a55dd4f716d872c68c85c3658717ceb6c28fb2ff34', 'OriginalBytes': 1529028, 'DerivativeSHA256': '0e8828ce7be78abcdda2b18a73a957bb17e829c0b4ccd0e69f1dea9a4f9d0261', 'DerivativeBytes': 1529028, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 200, 'IndependentMaskedFullDataSHA256': '9db68fc3004b83bc1c57834a68c9bae52d98b00ea580d95708a029b3cbe1b9fb', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_Mandarinfish_A/Fish_Mandarinfish_A.blend': {'OriginalSHA256': 'f5b64a7e61c47ff14353a519e618ef8da1676073df3aaf86c99cfb40ae22136f', 'OriginalBytes': 1908212, 'DerivativeSHA256': '0e0ddb0c2c994ccfb667a8f3c1f84d22a422f16da777dfbe4df150b123808733', 'DerivativeBytes': 1908212, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 182, 'IndependentMaskedFullDataSHA256': 'ec1aaac440a47b7cf6a58da3fe1d1a9af79c4368662aeaf3b0e6e909262b6064', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BluestripePipefish_A/Fish_BluestripePipefish_A.blend': {'OriginalSHA256': '59f67b5cf657925a22201ed8c9160c4fa736faeeb53e38e2983fd188c613116f', 'OriginalBytes': 1442660, 'DerivativeSHA256': '7fb39a410a8a8b0e0ffe37adc637aa21664b27b4c7224ecad6f9cdaf74141031', 'DerivativeBytes': 1442660, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 195, 'IndependentMaskedFullDataSHA256': '897490bf3493902a463f4231426c15d2c854b1a020034ed69a08c5b5e797cb32', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_BanggaiCardinalfish_A/Fish_BanggaiCardinalfish_A.blend': {'OriginalSHA256': '80a164ed19faf94747e8de167161956e1efd8403557bb3f2e0f3e025befc681c', 'OriginalBytes': 1683668, 'DerivativeSHA256': '4e07de237c8323853d6bd210c441109d172906aa2fee7777e15687c9cf4095e0', 'DerivativeBytes': 1683668, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 194, 'IndependentMaskedFullDataSHA256': '0818c7f20353d8f51ce2cae5a10dd8daa8a1a6a4b048ca29f0be1f698a3ca679', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}, 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/models/Fish_HarlequinTuskfish_A/Fish_HarlequinTuskfish_A.blend': {'OriginalSHA256': 'e47cb59c69ae842581c63007a0f394490357a76d9bf08fb8790adc454c4670eb', 'OriginalBytes': 1720764, 'DerivativeSHA256': 'a5a02af42b92221f58ddb0c472a8d27c388e9bba48a498d32ffb2441d257ba14', 'DerivativeBytes': 1720764, 'AllNonMetadataAuthorDataExact': True, 'IndependentActualBlenderReadbackVerified': True, 'ExactChangedOnlyMetadataBytes': 192, 'IndependentMaskedFullDataSHA256': '9d4a94bd638c4a1c69f78ae872dfee493dbdedc6f0f53085004e68888816d479', 'ActualReopenProofSHA256': '9f158ae166259ad07d5aa5226919e5bf7a022765a632b91bdc663acba4c3bacb'}}
+ART11_ROPE_PROOF_SHA='ca657a657b7900739ea91c443f7224bec54971ef985841d336e8c1fecfe743a2'
+ART11_ROPE_PROOF_PATH='art/ocean_checkpoint_11/ocean_import_readiness/IndependentMarineReef15ExactRawAndCurrentExhibitSourceProof.json'
+ART11_OWNER_MANIFESTS={'art/ocean_checkpoint_11/marine_fish_rudder_original/MARINE_REEF_8_ART_DELIVERY_MANIFEST.json': '97152607eaad7ef0ea446b84e39ae31dea811bf1f979fadf6c6122fc4e38c1eb', 'art/ocean_checkpoint_11/marine_fish_rudder_collection2/MARINE_REEF_7_ART_DELIVERY_MANIFEST.json': '4529d38f7afa9d6597731e25a6d7c4e67916f6afd889bf52ad9da49bfcdd132d'}
+ART11_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_11_SUCCESSOR_MANIFEST.json').read_text())
+
+def art11_verify_deltas(doc,override=None):
+    assert doc['BaseCommit']==ART11_BASE and doc['HistoricalArt10SuccessorSHA256']==ART11_PRIOR_ART10_SHA
+    assert digest((ROOT/'docs/overhaul/ART_CHECKPOINT_10_SUCCESSOR_MANIFEST.json').read_bytes())==ART11_PRIOR_ART10_SHA
+    x=doc['VerificationDeltas']
+    assert all(set(r)=={'Path','BaseSHA256','BaseBytes','SHA256','Bytes','Reason'}for r in x)
+    by={r['Path']:r for r in x};assert len(by)==len(x)==2 and set(by)==set(ART11_TEST_BASE)
+    for p,r in by.items():
+        assert (r['BaseSHA256'],r['BaseBytes'])==(ART11_TEST_BASE[p]['SHA256'],ART11_TEST_BASE[p]['Bytes']) and r['Reason'] and r['SHA256']!=r['BaseSHA256'],p
+        data=override[p]if override and p in override else(ROOT/p).read_bytes()
+        assert (digest(data),len(data))==(r['SHA256'],r['Bytes']),p
+    return by
+ART11_VERIFIER=art11_verify_deltas(ART11_DOC)
+def art11_current(path,old):
+    if path not in ART11_VERIFIER:return old
+    row=ART11_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
+    return row
+
 
 def art10_verify_deltas(doc,override=None):
     assert doc['BaseCommit']==ART10_BASE and doc['HistoricalConstructionSuccessorSHA256']==ART10_HISTORICAL_CONSTRUCTION_SHA and doc['HistoricalMultiFishSuccessorSHA256']==ART10_HISTORICAL_MULTIFISH_SHA
@@ -330,14 +368,15 @@ def art10_verify_deltas(doc,override=None):
     for p,r in by.items():
         assert (r['BaseSHA256'],r['BaseBytes'])==(ART10_TEST_BASE[p]['SHA256'],ART10_TEST_BASE[p]['Bytes']) and r['Reason'] and r['SHA256']!=r['BaseSHA256'],p
         data=override[p] if override and p in override else (ROOT/p).read_bytes()
-        assert (digest(data),len(data))==(r['SHA256'],r['Bytes']),p
+        expected=art11_current(p,r)
+        assert (digest(data),len(data))==(expected['SHA256'],expected['Bytes']),p
     return by
 ART10_VERIFIER=art10_verify_deltas(ART10_DOC)
 def art10_current(path,old):
     if path not in ART10_VERIFIER:return old
     row=ART10_VERIFIER[path]
     assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
-    return row
+    return art11_current(path,row)
 
 # Exact reviewed multi-fish and glass-support successor; source-only default off.
 MULTI_BASE='7a85eafbd4aa8e50d27073702ee7de20982c5172'
@@ -438,11 +477,11 @@ def observe_art08():
     private=re.compile(rb'/workspace/|/home/agent/|libfile_[A-Za-z0-9_-]+|[Ss]entinel_[A-Za-z0-9_]+|sandbox:/|ccarenv_|[.]codex/|personal-root:v[0-9]+|file_000[0-9A-Za-z]{8,}|chatgpt[.]com/(?:c|share)/|(?:ghp_|github_pat_)[A-Za-z0-9_]{10,}')
     for f in (ROOT/'art').rglob('*'):
         relative=f.relative_to(ROOT).as_posix()
-        if relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX)):assert not f.is_symlink(),relative
-        if not f.is_file() or ('__pycache__' in f.parts and f.suffix=='.pyc' and not relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX))):continue
+        if relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX,ART11_PREFIX)):assert not f.is_symlink(),relative
+        if not f.is_file() or ('__pycache__' in f.parts and f.suffix=='.pyc' and not relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX,ART11_PREFIX))):continue
         assert not f.is_symlink() and f.resolve().is_relative_to(ROOT),relative
         data=f.read_bytes();observed[relative]=(digest(data),len(data))
-        if relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX)):
+        if relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX,ART11_PREFIX)):
             assert not private.search(data),relative
             if f.suffix=='.glb':
                 assert data[:4]==b'glTF' and struct.unpack_from('<I',data,4)[0]==2 and struct.unpack_from('<I',data,8)[0]==len(data)
@@ -459,7 +498,69 @@ def observe_art08():
     return observed,models
 
 
-ART10_FULL_OBSERVED,ART_ALL_MODELS=observe_art08()
+
+ART11_FULL_OBSERVED,ART_ALL_MODELS=observe_art08()
+ART11_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART11_PREFIX)}
+def exact_art11(doc,observed=ART11_FULL_OBSERVED,verify_override=None):
+    assert set(doc)=={'BaseCommit','HistoricalArt10SuccessorSHA256','Scope','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactAddedArtWitnessSHA256','ExactAddedFileCount','ExactAddedBytes','CheckpointManifestSHA256','AddedArtFiles','VerificationDeltas','NativeStudioVerified','GameplayActivated'}
+    assert doc['BaseCommit']==ART11_BASE and doc['HistoricalArt10SuccessorSHA256']==ART11_PRIOR_ART10_SHA and doc['Scope']
+    assert doc['BaseSourceTree']==ART11_BASE_SOURCE and doc['BaseAssetTree']==ART11_BASE_ASSET and doc['BaseArtTree']==ART11_BASE_ART and doc['BaseExtraMediaTree']==ART11_BASE_EXTRA
+    assert doc['NativeStudioVerified'] is False and doc['GameplayActivated'] is False
+    assert (doc['ExactAddedArtWitnessSHA256'],doc['ExactAddedFileCount'],doc['ExactAddedBytes'],doc['CheckpointManifestSHA256'])==(ART11_WITNESS,ART11_COUNT,ART11_BYTES,ART11_CHECKPOINT_SHA)
+    added={r['Path']:r for r in doc['AddedArtFiles']};assert len(added)==len(doc['AddedArtFiles'])==ART11_COUNT and set(added)=={p for p in observed if p.startswith(ART11_PREFIX)}
+    witness=hashlib.sha256();size=0
+    for p,r in sorted(added.items()):
+        assert set(r)=={'Path','SHA256','Bytes'} and Path(p).as_posix()==p and p.startswith(ART11_PREFIX)and '..'not in Path(p).parts and '\\'not in p
+        assert observed.get(p)==(r['SHA256'],r['Bytes']),p
+        witness.update(p.encode()+b'\0'+r['SHA256'].encode()+b'\0'+str(r['Bytes']).encode()+b'\n');size+=r['Bytes']
+    assert witness.hexdigest()==ART11_WITNESS and size==ART11_BYTES
+    assert added[ART11_PREFIX+'MANIFEST.json']['SHA256']==ART11_CHECKPOINT_SHA
+    old=hashlib.sha256();n=total=0
+    for p,(h,l) in sorted(observed.items()):
+        if p in added:continue
+        old.update(p.encode()+b'\0'+h.encode()+b'\n');n+=1;total+=l
+    assert {'Files':n,'Bytes':total,'SHA256':old.hexdigest()}==ART11_BASE_ART
+    return added,art11_verify_deltas(doc,verify_override)
+ART11_ADDED,_art11_deltas=exact_art11(ART11_DOC);assert _art11_deltas==ART11_VERIFIER
+# Historical art10 verifier receives the reconstructed actual complete previous tree.
+ART10_FULL_OBSERVED={p:r for p,r in ART11_FULL_OBSERVED.items() if p not in ART11_ADDED}
+def verify_art11_current_reef_source():
+    m=json.loads((ROOT/(ART11_PREFIX+'MANIFEST.json')).read_text())
+    assert m['ActualAcceptedGenuineFamiliesOrSystems']==15 and m['ActualNewRawGLBCount']==45 and m['NativeStudioVerified'] is False and m['GameplayActivated'] is False
+    assert m['ActualAuthoredRawLoops']==315 and m['ActualCurrentExhibitWeightedPoses']==23040 and m['ActualWeightedVertexEvaluations']==176983040
+    assert max(x['MaxIndividualMeshTriangles'] for x in ART11_MODELS.values())==m['MaxIndividualNewMeshTriangles']==6396
+    raw={r['Path']:r for r in m['Models']};assert len(raw)==len(m['Models'])==45 and set(raw)==set(ART11_MODELS)
+    assert {r['Path']:{k:r[k]for k in ('Triangles','MaxIndividualMeshTriangles','MeshCount')}for r in m['Models']}==ART11_MODELS
+    families={}
+    for p,r in raw.items():
+        assert p.startswith(ART11_PREFIX) and r['NativeVerified'] is False and r['ActualSkins']==1 and r['ActualClips']==7
+        t=families.setdefault(r['ModelKey'],set());assert r['Tier']not in t;t.add(r['Tier'])
+        glb=(ROOT/p).read_bytes();size=struct.unpack_from('<I',glb,12)[0];g=json.loads(glb[20:20+size])
+        assert len(g['skins'])==r['ActualSkins'] and len(g['animations'])==r['ActualClips'] and len(g['skins'][0]['joints'])==r['ActualBones']
+        assert not any('uri'in b for b in g['buffers'])
+    assert len(families)==15 and all(x=={0,1,2}for x in families.values())
+    assert len({r['CommonName'].casefold()for r in raw.values()})==15
+    allfiles={r['Path']:r for r in m['Files']};assert len(allfiles)==len(m['Files'])==ART11_COUNT-1 and set(allfiles)==set(ART11_ADDED)-{ART11_PREFIX+'MANIFEST.json'}
+    derivatives={p:r for p,r in allfiles.items()if 'EditableMasterMetadataOnlyDerivative'in r}
+    assert set(derivatives)==set(ART11_DERIVATIVE_ROWS) and len(derivatives)==15
+    for p,r in allfiles.items():
+        assert r['NativeVerified'] is False and (r['SHA256'],r['Bytes'])==(ART11_ADDED[p]['SHA256'],ART11_ADDED[p]['Bytes']),p
+        if p in derivatives:
+            x=ART11_DERIVATIVE_ROWS[p];assert r['EditableMasterMetadataOnlyDerivative']==x and (r['OriginalSourceSHA256'],r['OriginalSourceBytes'])==(x['OriginalSHA256'],x['OriginalBytes'])and (r['SHA256'],r['Bytes'])==(x['DerivativeSHA256'],x['DerivativeBytes'])
+            assert x['AllNonMetadataAuthorDataExact'] is True and x['IndependentActualBlenderReadbackVerified'] is True
+        else:assert (r['OriginalSourceSHA256'],r['OriginalSourceBytes'])==(r['SHA256'],r['Bytes']),p
+    assert digest((ROOT/ART11_DERIVATIVE_PROOF_PATH).read_bytes())==ART11_DERIVATIVE_PROOF_SHA==m['ExactEditableMasterMetadataOnlyProofSHA256']
+    assert digest((ROOT/ART11_ROPE_PROOF_PATH).read_bytes())==ART11_ROPE_PROOF_SHA==m['ExactIndependentCurrentExhibitSourceProofSHA256']
+    rp=json.loads((ROOT/ART11_ROPE_PROOF_PATH).read_text());assert rp['SourceOnly'] and rp['NativeStudioVerified'] is False and rp['NoGameplayCatalogStatsSpawnOrLootChange']
+    assert (rp['Families'],rp['ExactRawVariants'],rp['ActualAuthoredRawLoops'],rp['ActualCurrentExhibitPoseEvaluations'],rp['ActualWeightedVertexEvaluations'],rp['ActualMaxSingleMeshTriangles'])==(15,45,315,23040,176983040,6396)
+    observed={r['SHA256'] for pack in rp['Packs'] for family in pack['Families'] for r in family['Variants']}
+    assert len(observed)==45 and observed=={r['SHA256']for r in raw.values()}
+    assert {p:r['SHA256']for p,r in allfiles.items()if p in ART11_OWNER_MANIFESTS}==ART11_OWNER_MANIFESTS
+    assert all(digest((ROOT/p).read_bytes())==h for p,h in ART11_OWNER_MANIFESTS.items())
+    assert ART11_BASE_SOURCE==ART10_BASE_SOURCE and ART11_BASE_ASSET==ART10_BASE_ASSET and ART11_BASE_EXTRA==ART10_BASE_EXTRA
+    assert rp['ExactCurrentSourceMotionSHA256']==digest((ROOT/'src/subcapture/CreatureMotion.luau').read_bytes())
+verify_art11_current_reef_source()
+
 ART10_MODELS={p:r for p,r in ART_ALL_MODELS.items()if p.startswith(ART10_PREFIX)}
 def exact_art10(doc,observed=ART10_FULL_OBSERVED,verify_override=None):
     assert set(doc)=={'BaseCommit','HistoricalConstructionSuccessorSHA256','HistoricalMultiFishSuccessorSHA256','Scope','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactAddedArtWitnessSHA256','ExactAddedFileCount','ExactAddedBytes','CheckpointManifestSHA256','AddedArtFiles','VerificationDeltas','NativeStudioVerified','GameplayActivated'}
@@ -898,6 +999,8 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             row=MULTI_ROWS[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
         if path in ART10_VERIFIER:
             row=ART10_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
+        if path in ART11_VERIFIER:
+            row=ART11_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
@@ -1108,3 +1211,21 @@ wrong=copy.deepcopy(ART10_DOC);wrong['VerificationDeltas'][0]['BaseSHA256']='0'*
 wrong=copy.deepcopy(ART10_DOC);wrong['NativeStudioVerified']=True;must_fail(lambda:exact_art10(wrong))
 q=next(iter(ART10_VERIFIER));must_fail(lambda:exact_art10(ART10_DOC,verify_override={q:(ROOT/q).read_bytes()+b'\n'}))
 print('PASS exact full aquarium art checkpoint10: all prior multi-fish runtime and 1888 art rows immutable, 884 source-only bindings, all new raw meshes under 20k, 13 strict tamper negatives; no native activation')
+
+# Exact add-only reef15 negative checks; old art guards remain active.
+old11=next(p for p in ART11_FULL_OBSERVED if p not in ART11_ADDED)
+new11=next(iter(ART11_ADDED))
+bad11=dict(ART11_FULL_OBSERVED);bad11[old11]=('0'*64,bad11[old11][1]);must_fail(lambda:exact_art11(ART11_DOC,bad11))
+bad11=dict(ART11_FULL_OBSERVED);bad11.pop(old11);must_fail(lambda:exact_art11(ART11_DOC,bad11))
+bad11=dict(ART11_FULL_OBSERVED);bad11[new11]=('0'*64,bad11[new11][1]);must_fail(lambda:exact_art11(ART11_DOC,bad11))
+bad11=dict(ART11_FULL_OBSERVED);bad11.pop(new11);must_fail(lambda:exact_art11(ART11_DOC,bad11))
+bad11=dict(ART11_FULL_OBSERVED);bad11[ART11_PREFIX+'unauthorized.png']=('0'*64,1);must_fail(lambda:exact_art11(ART11_DOC,bad11))
+bad11=dict(ART11_FULL_OBSERVED);bad11['art/unreviewed_extra.png']=('0'*64,1);must_fail(lambda:exact_art11(ART11_DOC,bad11))
+wrong11=copy.deepcopy(ART11_DOC);wrong11['AddedArtFiles'].append(copy.deepcopy(wrong11['AddedArtFiles'][0]));must_fail(lambda:exact_art11(wrong11))
+wrong11=copy.deepcopy(ART11_DOC);wrong11['AddedArtFiles'][0]['Path']=old11;must_fail(lambda:exact_art11(wrong11))
+wrong11=copy.deepcopy(ART11_DOC);wrong11['AddedArtFiles'][0]['Path']=ART11_PREFIX+'../forged.glb';must_fail(lambda:exact_art11(wrong11))
+wrong11=copy.deepcopy(ART11_DOC);wrong11['AddedArtFiles'][0]['Path']='assets/unapproved.glb';must_fail(lambda:exact_art11(wrong11))
+wrong11=copy.deepcopy(ART11_DOC);wrong11['VerificationDeltas'][0]['BaseSHA256']='0'*64;must_fail(lambda:exact_art11(wrong11))
+wrong11=copy.deepcopy(ART11_DOC);wrong11['NativeStudioVerified']=True;must_fail(lambda:exact_art11(wrong11))
+q11=next(iter(ART11_VERIFIER));must_fail(lambda:exact_art11(ART11_DOC,verify_override={q11:(ROOT/q11).read_bytes()+b'\n'}))
+print('PASS exact source-only 15 reef fish checkpoint11: 45 actual raw variants under20k; 315 loops and 23040 independent current weighted poses; 3914 prior art rows preserved; 13 exact tamper negatives, no activation')

@@ -1,0 +1,76 @@
+{
+  "triangles": 2732,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_ReefButterflyfish_A_Active",
+    "Fish_ReefButterflyfish_A_Cruise",
+    "Fish_ReefButterflyfish_A_Escape",
+    "Fish_ReefButterflyfish_A_Recovery",
+    "Fish_ReefButterflyfish_A_Restraint",
+    "Fish_ReefButterflyfish_A_Stunned",
+    "Fish_ReefButterflyfish_A_Tell"
+  ],
+  "bytes": 554688,
+  "sha256": "7aae3599b44aeac8e42c444b98178c48d145eaee57bfbd7a717910d9e93bd13e",
+  "variant": "Fish_ReefButterflyfish_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.7000000476837158,
+      -0.410684198141098,
+      -1.0437999963760376
+    ],
+    "max": [
+      1.7000000476837158,
+      0.410684198141098,
+      1.1253999471664429
+    ],
+    "dimensions": [
+      3.4000000953674316,
+      0.821368396282196,
+      2.1691999435424805
+    ]
+  },
+  "periods": {
+    "Fish_ReefButterflyfish_A_Cruise": 0.6666666666666666,
+    "Fish_ReefButterflyfish_A_Tell": 1.1,
+    "Fish_ReefButterflyfish_A_Active": 0.5666666666666667,
+    "Fish_ReefButterflyfish_A_Escape": 0.5333333333333333,
+    "Fish_ReefButterflyfish_A_Recovery": 0.9333333333333333,
+    "Fish_ReefButterflyfish_A_Stunned": 1.1,
+    "Fish_ReefButterflyfish_A_Restraint": 0.8
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1969852447509766,
+        0.18549901247024536,
+        0.24913126230239868
+      ],
+      "outwardNormal": [
+        0.29910343885421753,
+        0.9360241293907166,
+        0.18546158075332642
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.1969852447509766,
+        -0.18549901247024536,
+        0.24913126230239868
+      ],
+      "outwardNormal": [
+        0.29910343885421753,
+        -0.9360241293907166,
+        0.18546158075332642
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "Florida Museum of Natural History https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/reef-butterflyfish/",
+  "noPBRScaleTexture": true
+}

@@ -1,0 +1,137 @@
+{
+  "file": "Fish_WartyFrogfish_A_LOD2.glb",
+  "sha256": "a299b214ea215c0b6412c887012b61c5b899914acd3ce465b4be6751c9d51f03",
+  "triangles": 1814,
+  "largest_mesh": 1814,
+  "mesh_count": 1,
+  "bone_count": 15,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 3891,
+  "max_influences": 3,
+  "max_weight_error": 4.423782229423523e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 5442,
+  "rest_dims_Blender_X_Y_Z": [
+    3.608135938644409,
+    2.8451226949691772,
+    2.6195112466812134
+  ],
+  "rest_min": [
+    -1.7999999523162842,
+    -1.4225612878799438,
+    -1.3790141344070435
+  ],
+  "rest_max": [
+    1.808135986328125,
+    1.4225614070892334,
+    1.24049711227417
+  ],
+  "actual_runtime_normalize": 0.9977451130492978,
+  "max_animated_radius": 2.1374912015095293,
+  "canonical_radius_limit": 2.5104780421266386,
+  "max_animated_vertical_half": 1.420234565175719,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_WartyFrogfish_A_Active_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.5203834387520783,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.137490478918911,
+      "pose_vertical_half_studs": 1.4177600083628379
+    },
+    {
+      "clip": "Fish_WartyFrogfish_A_Cruise_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.0
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.34279324835221436,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.1374902465790226,
+      "pose_vertical_half_studs": 1.4066929529546106
+    },
+    {
+      "clip": "Fish_WartyFrogfish_A_Escape_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.5592609982271385,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.1374905575342877,
+      "pose_vertical_half_studs": 1.420234565175719
+    },
+    {
+      "clip": "Fish_WartyFrogfish_A_Recovery_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        32.79999923706055
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.18372309810382578,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.137444202055697,
+      "pose_vertical_half_studs": 1.392564964137131
+    },
+    {
+      "clip": "Fish_WartyFrogfish_A_Restraint_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        28.80000114440918
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.4323156164526151,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.1374912015095293,
+      "pose_vertical_half_studs": 1.4138769583138047
+    },
+    {
+      "clip": "Fish_WartyFrogfish_A_Stunned_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        39.20000076293945
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.046133186183344124,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.137353626700175,
+      "pose_vertical_half_studs": 1.3804879850616036
+    },
+    {
+      "clip": "Fish_WartyFrogfish_A_Tell_Fish_WartyFrogfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        39.20000076293945
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.27619709056731323,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.137479052939396,
+      "pose_vertical_half_studs": 1.4015008439157879
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

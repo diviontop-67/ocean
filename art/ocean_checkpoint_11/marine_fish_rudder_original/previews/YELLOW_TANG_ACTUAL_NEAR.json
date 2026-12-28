@@ -1,0 +1,21 @@
+{
+  "id": "YELLOW_TANG",
+  "label": "Yellow Tang",
+  "rawFile": "Fish_YellowTang_A.glb",
+  "rawSha256": "aaab9a0d7b4a01cc95a0d824e64679428b89976390f68cd8675bd0617a5cd458",
+  "renderFile": "YELLOW_TANG_ACTUAL_NEAR.png",
+  "renderSha256": "48f514832cd47c3551bb62cf089cb8ae802b807adb931543f6f8ab0880e695d8",
+  "actualRestSizeBlenderXYZ": [
+    3.4000000953674316,
+    0.9779036045074463,
+    2.499000072479248
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.09700483828783035,
+    0.08389971405267715,
+    0.9036104679107666,
+    0.9138997197151184
+  ],
+  "nativeStudioVerified": false
+}

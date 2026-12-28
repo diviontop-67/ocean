@@ -1,0 +1,32 @@
+{
+  "rawSha256": "8bc5e339453681d1523efb8967d8f9d8c6a9fcec6bb4b8484b7d5441c1668e82",
+  "file": "Fish_RedLionfish_A_LOD2.glb",
+  "trueTriangleIslandsAfterPositionWeld": 22,
+  "islandTriangleCounts": [
+    816,
+    404,
+    404,
+    160,
+    152,
+    152,
+    76,
+    76,
+    68,
+    68,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36
+  ],
+  "sampledCases": 28,
+  "unconnectedCases": [],
+  "nativeStudioVerified": false
+}

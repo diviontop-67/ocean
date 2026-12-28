@@ -1,0 +1,21 @@
+{
+  "id": "REEF_BUTTERFLYFISH",
+  "label": "Reef Butterflyfish",
+  "rawFile": "Fish_ReefButterflyfish_A.glb",
+  "rawSha256": "d816a740abc9ee987ee0ccabe30ab068f836f4558700c5e3f2fe4e34aff2230c",
+  "renderFile": "REEF_BUTTERFLYFISH_ACTUAL_NEAR.png",
+  "renderSha256": "540badeddf6b5f47678af62595f6fc0577d094edb785dfeb58c245e57f8ca9bb",
+  "actualRestSizeBlenderXYZ": [
+    3.4000000953674316,
+    0.8213684558868408,
+    2.1691999435424805
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07025151699781418,
+    0.11574994027614594,
+    0.9302515387535095,
+    0.8830219507217407
+  ],
+  "nativeStudioVerified": false
+}

@@ -1,0 +1,134 @@
+{
+  "file": "Fish_BluestripePipefish_A.glb",
+  "sha256": "a156a7ee9b465c5cafb1f46bc6978cba4c0d5ebff5915fc730b79511264a38cf",
+  "triangles": 4480,
+  "largest_mesh": 4480,
+  "mesh_count": 1,
+  "bone_count": 11,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Dorsal",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 9,
+  "weights_vertices": 11440,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 13440,
+  "rest_dims_Blender_X_Y_Z": [
+    5.800000429153442,
+    0.6380000412464142,
+    0.6785999536514282
+  ],
+  "rest_min": [
+    -2.9000003337860107,
+    -0.3189999759197235,
+    -0.3073999881744385
+  ],
+  "rest_max": [
+    2.9000000953674316,
+    0.3190000653266907,
+    0.37119996547698975
+  ],
+  "actual_runtime_normalize": 0.9999999260080327,
+  "max_animated_radius": 2.910081636141656,
+  "canonical_radius_limit": 2.995413160150032,
+  "max_animated_vertical_half": 0.3714036964742622,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_BluestripePipefish_A_Active_Fish_BluestripePipefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        18.399999618530273
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 1.1946271028222057,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.9002840668612766,
+      "pose_vertical_half_studs": 0.3713866197447976
+    },
+    {
+      "clip": "Fish_BluestripePipefish_A_Cruise_Fish_BluestripePipefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.7804990635884307,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.9052890221779637,
+      "pose_vertical_half_studs": 0.37140071624224397
+    },
+    {
+      "clip": "Fish_BluestripePipefish_A_Escape_Fish_BluestripePipefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 1.2601788998246117,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.9002840668612766,
+      "pose_vertical_half_studs": 0.3713338398357543
+    },
+    {
+      "clip": "Fish_BluestripePipefish_A_Recovery_Fish_BluestripePipefish_A_Ri",
+      "frames": [
+        0.8000000715255737,
+        28.80000114440918
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.4196557591626702,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.9087855685135655,
+      "pose_vertical_half_studs": 0.37140357726498147
+    },
+    {
+      "clip": "Fish_BluestripePipefish_A_Restraint_Fish_BluestripePipefish_A_R",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.9905634315389946,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.902217194485745,
+      "pose_vertical_half_studs": 0.3714004480213623
+    },
+    {
+      "clip": "Fish_BluestripePipefish_A_Stunned_Fish_BluestripePipefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        34.39999771118164
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.10541658640286018,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.910081636141656,
+      "pose_vertical_half_studs": 0.37132117384967667
+    },
+    {
+      "clip": "Fish_BluestripePipefish_A_Tell_Fish_BluestripePipefish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        34.39999771118164
+      ],
+      "samples": 25,
+      "max_vertex_motion_studs": 0.6296863481929499,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.9069847927167176,
+      "pose_vertical_half_studs": 0.3714036964742622
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

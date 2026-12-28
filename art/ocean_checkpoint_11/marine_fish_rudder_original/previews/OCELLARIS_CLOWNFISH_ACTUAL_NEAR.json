@@ -1,0 +1,22 @@
+{
+  "id": "OCELLARIS_CLOWNFISH",
+  "label": "Clownfish",
+  "rawFile": "Fish_OcellarisClownfish_A.glb",
+  "rawSha256": "debf0696c8de7cac45ee51d89927de2c1f214900ac30fa36059bc89114e58fab",
+  "renderFile": "OCELLARIS_CLOWNFISH_ACTUAL_NEAR.png",
+  "renderSha256": "eb615e66f6ebd317d0d2a8bd4d3fd6e31fb634e42ef6e4996d6db00bca63c559",
+  "actualRestSizeBlenderXYZ": [
+    3.200000286102295,
+    1.2255089282989502,
+    1.6832001209259033
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07094103842973709,
+    0.18408578634262085,
+    0.9309410452842712,
+    0.8147907853126526
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

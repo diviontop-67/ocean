@@ -1,0 +1,22 @@
+{
+  "id": "WARTY_FROGFISH",
+  "label": "Warty Frogfish",
+  "rawFile": "Fish_WartyFrogfish_A.glb",
+  "rawSha256": "3abeeb13626150664f512c81fd3c11d23226235df8d81d57b6fb8db5d43cd673",
+  "renderFile": "WARTY_FROGFISH_ACTUAL_NEAR.png",
+  "renderSha256": "6bf7b32e611aed8270c2347e1e788a482768061b548a9b55b4e7fe2050b1d72d",
+  "actualRestSizeBlenderXYZ": [
+    3.606438398361206,
+    2.845122814178467,
+    2.62373423576355
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.10975206643342972,
+    0.057148125022649765,
+    0.9046455025672913,
+    0.8871480822563171
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

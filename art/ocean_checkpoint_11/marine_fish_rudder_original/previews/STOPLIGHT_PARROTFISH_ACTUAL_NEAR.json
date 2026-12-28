@@ -1,0 +1,22 @@
+{
+  "id": "STOPLIGHT_PARROTFISH",
+  "label": "Stoplight Parrotfish",
+  "rawFile": "Fish_StoplightParrotfish_A.glb",
+  "rawSha256": "2017f02831695b4b1ded3950508d0d19c13756f4de38f26a3c6b8406513a850d",
+  "renderFile": "STOPLIGHT_PARROTFISH_ACTUAL_NEAR.png",
+  "renderSha256": "0a0f52325ff0169b8059e856f8875445da6b6b6bb563817d10ceeb4f3e6c5624",
+  "actualRestSizeBlenderXYZ": [
+    4.25,
+    1.9778802394866943,
+    2.126439332962036
+  ],
+  "cameraOnlyNormalizedFraming": true,
+  "projectionBounds01": [
+    0.07178016006946564,
+    0.18636128306388855,
+    0.9317801594734192,
+    0.7989639043807983
+  ],
+  "nativeStudioVerified": false,
+  "actualPose": "rest"
+}

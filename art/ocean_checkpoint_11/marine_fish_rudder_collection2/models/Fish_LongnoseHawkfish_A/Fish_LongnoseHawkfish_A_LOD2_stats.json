@@ -1,0 +1,76 @@
+{
+  "triangles": 2148,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_LongnoseHawkfish_A_Active",
+    "Fish_LongnoseHawkfish_A_Cruise",
+    "Fish_LongnoseHawkfish_A_Escape",
+    "Fish_LongnoseHawkfish_A_Recovery",
+    "Fish_LongnoseHawkfish_A_Restraint",
+    "Fish_LongnoseHawkfish_A_Stunned",
+    "Fish_LongnoseHawkfish_A_Tell"
+  ],
+  "bytes": 500956,
+  "sha256": "ff53dc3d627ce85eb7460f4e0c1b4520f8c029a6b5ad24ecc04773d4ffa21b5d",
+  "variant": "Fish_LongnoseHawkfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.975000023841858,
+      -0.9013144373893738,
+      -0.8454264402389526
+    ],
+    "max": [
+      1.975000023841858,
+      0.9013144373893738,
+      0.8961628079414368
+    ],
+    "dimensions": [
+      3.950000047683716,
+      1.8026288747787476,
+      1.7415892481803894
+    ]
+  },
+  "periods": {
+    "Fish_LongnoseHawkfish_A_Cruise": 0.7333333333333333,
+    "Fish_LongnoseHawkfish_A_Tell": 1.2333333333333334,
+    "Fish_LongnoseHawkfish_A_Active": 0.6333333333333333,
+    "Fish_LongnoseHawkfish_A_Escape": 0.6,
+    "Fish_LongnoseHawkfish_A_Recovery": 1.0333333333333334,
+    "Fish_LongnoseHawkfish_A_Stunned": 1.2333333333333334,
+    "Fish_LongnoseHawkfish_A_Restraint": 0.9
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.101521372795105,
+        0.2988784611225128,
+        0.17198635637760162
+      ],
+      "outwardNormal": [
+        0.35207512974739075,
+        0.8823994398117065,
+        0.3121127188205719
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.101521372795105,
+        -0.2988784611225128,
+        0.17198635637760162
+      ],
+      "outwardNormal": [
+        0.35207512974739075,
+        -0.8823994398117065,
+        0.3121127188205719
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "Australian Museum https://australian.museum/learn/animals/fishes/longnose-hawkfish-oxycirrhites-typus/ ; Smithsonian Tropical Research Institute https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1594",
+  "noPBRScaleTexture": true
+}
