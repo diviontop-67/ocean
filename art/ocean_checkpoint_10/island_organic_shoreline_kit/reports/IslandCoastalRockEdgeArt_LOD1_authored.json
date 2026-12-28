@@ -1,0 +1,477 @@
+{
+  "Name": "IslandCoastalRockEdgeArt_LOD1",
+  "ExactPlanSHA256": "da7fa90996f1c77db10753edc9de7867a056cffaf65261ec9fb3ddec2850e511",
+  "ExactGLBSHA256": "01776a65ad9fcf79cd81709f387284833c043483c85e6c5f283630bf0d5f2462",
+  "ExactBlendSHA256": "c6a718cce73fa92252900c620e22edf20abefa21620343f51af424346d56d406",
+  "TotalTriangles": 2880,
+  "MaxSingleMeshTriangles": 210,
+  "ActualRows": [
+    {
+      "Id": "SideCoastalRock_28",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -122.79866790771484,
+          -0.054999999701976776,
+          -93.20039367675781
+        ],
+        [
+          -120.46501922607422,
+          1.3542624711990356,
+          -90.41401672363281
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_29",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.44435119628906,
+          -0.054999999701976776,
+          -64.34524536132812
+        ],
+        [
+          -122.60872650146484,
+          1.326888084411621,
+          -61.212459564208984
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_30",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.4426040649414,
+          -0.054999999701976776,
+          -49.18300247192383
+        ],
+        [
+          -122.54621124267578,
+          1.2566896677017212,
+          -45.656246185302734
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_31",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.26937103271484,
+          -0.054999999701976776,
+          -29.644861221313477
+        ],
+        [
+          -122.7064208984375,
+          1.2450000047683716,
+          -25.681156158447266
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_32",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.22151947021484,
+          -0.05499999225139618,
+          28.107177734375
+        ],
+        [
+          -122.5018081665039,
+          1.2450000047683716,
+          30.666194915771484
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_33",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.45299530029297,
+          -0.05499999225139618,
+          51.7069091796875
+        ],
+        [
+          -122.46842956542969,
+          1.4509124755859375,
+          54.76176452636719
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_34",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -123.01042938232422,
+          -0.054999999701976776,
+          80.8102035522461
+        ],
+        [
+          -120.4260025024414,
+          1.2978720664978027,
+          84.0749282836914
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_35",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -123.29195404052734,
+          -0.05500000715255737,
+          94.0994644165039
+        ],
+        [
+          -120.69293975830078,
+          1.2450000047683716,
+          98.17542266845703
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_36",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          120.38510131835938,
+          -0.054999999701976776,
+          -91.04601287841797
+        ],
+        [
+          122.83366394042969,
+          1.2450000047683716,
+          -88.20125579833984
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_37",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          122.57561492919922,
+          -0.054999999701976776,
+          -58.593971252441406
+        ],
+        [
+          125.18609619140625,
+          1.2450000047683716,
+          -55.44252014160156
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_38",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          122.68146514892578,
+          -0.054999999701976776,
+          -47.60570526123047
+        ],
+        [
+          125.577880859375,
+          1.2450000047683716,
+          -44.14051055908203
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_39",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          122.50340270996094,
+          -0.05499999225139618,
+          -27.561946868896484
+        ],
+        [
+          125.07317352294922,
+          1.5513062477111816,
+          -23.258085250854492
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_40",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          122.49385833740234,
+          -0.054999999701976776,
+          26.71798324584961
+        ],
+        [
+          125.06855773925781,
+          1.2450000047683716,
+          29.23343276977539
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_41",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          121.5353012084961,
+          -0.05500000715255737,
+          50.30403518676758
+        ],
+        [
+          124.49434661865234,
+          1.392630934715271,
+          53.452571868896484
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_42",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          120.58209228515625,
+          -0.05500001460313797,
+          82.83753204345703
+        ],
+        [
+          123.11592102050781,
+          1.2450000047683716,
+          86.39934539794922
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "SideCoastalRock_43",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          120.53589630126953,
+          -0.05500000715255737,
+          93.40645599365234
+        ],
+        [
+          123.30155944824219,
+          1.2450000047683716,
+          97.22028350830078
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_44",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -57.36963653564453,
+          -0.05499999225139618,
+          -102.80061340332031
+        ],
+        [
+          -54.95757293701172,
+          0.962559700012207,
+          -101.30265045166016
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_45",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -17.74673080444336,
+          -0.054999999701976776,
+          -102.81906127929688
+        ],
+        [
+          -15.592860221862793,
+          0.9019085168838501,
+          -101.35255432128906
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_46",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          16.717802047729492,
+          -0.054999999701976776,
+          -102.6708984375
+        ],
+        [
+          19.137279510498047,
+          0.7497887015342712,
+          -101.1913070678711
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_47",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          55.918426513671875,
+          -0.05500000715255737,
+          -102.23286437988281
+        ],
+        [
+          58.21625518798828,
+          1.5327808856964111,
+          -100.79242706298828
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_48",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -57.34041976928711,
+          -0.054999999701976776,
+          101.25529479980469
+        ],
+        [
+          -54.8004150390625,
+          1.1775717735290527,
+          102.6614990234375
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_49",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -17.89056396484375,
+          -0.05500000715255737,
+          101.24044799804688
+        ],
+        [
+          -15.542981147766113,
+          1.3007360696792603,
+          102.59071350097656
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_50",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          16.813562393188477,
+          -0.05500000715255737,
+          101.2140884399414
+        ],
+        [
+          19.009124755859375,
+          0.625,
+          102.6968002319336
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    },
+    {
+      "Id": "BackCoastalRock_51",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          55.723506927490234,
+          -0.05500000715255737,
+          101.11085510253906
+        ],
+        [
+          58.349178314208984,
+          1.1759973764419556,
+          102.68492126464844
+        ]
+      ],
+      "VerticesBeforeMerge": 68
+    }
+  ],
+  "ActualMeshLeaves": [
+    {
+      "Name": "WestNorth_StoneDark",
+      "Triangles": 90
+    },
+    {
+      "Name": "WestNorth_StoneSand",
+      "Triangles": 210
+    },
+    {
+      "Name": "WestNorth_StoneSlate",
+      "Triangles": 210
+    },
+    {
+      "Name": "WestNorth_StoneCream",
+      "Triangles": 120
+    },
+    {
+      "Name": "WestNorth_StoneWarm",
+      "Triangles": 90
+    },
+    {
+      "Name": "EastNorth_StoneDark",
+      "Triangles": 120
+    },
+    {
+      "Name": "EastNorth_StoneSlate",
+      "Triangles": 210
+    },
+    {
+      "Name": "EastNorth_StoneWarm",
+      "Triangles": 90
+    },
+    {
+      "Name": "EastNorth_StoneCream",
+      "Triangles": 120
+    },
+    {
+      "Name": "EastNorth_StoneSand",
+      "Triangles": 180
+    },
+    {
+      "Name": "WestSouth_StoneDark",
+      "Triangles": 90
+    },
+    {
+      "Name": "WestSouth_StoneSand",
+      "Triangles": 180
+    },
+    {
+      "Name": "WestSouth_StoneSlate",
+      "Triangles": 210
+    },
+    {
+      "Name": "WestSouth_StoneCream",
+      "Triangles": 120
+    },
+    {
+      "Name": "WestSouth_StoneWarm",
+      "Triangles": 120
+    },
+    {
+      "Name": "EastSouth_StoneDark",
+      "Triangles": 120
+    },
+    {
+      "Name": "EastSouth_StoneSlate",
+      "Triangles": 210
+    },
+    {
+      "Name": "EastSouth_StoneWarm",
+      "Triangles": 120
+    },
+    {
+      "Name": "EastSouth_StoneCream",
+      "Triangles": 120
+    },
+    {
+      "Name": "EastSouth_StoneSand",
+      "Triangles": 150
+    }
+  ],
+  "NoNewNativeCollisionOrAuthority": true
+}

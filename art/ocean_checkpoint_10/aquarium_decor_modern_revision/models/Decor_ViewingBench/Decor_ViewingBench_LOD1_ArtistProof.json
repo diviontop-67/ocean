@@ -1,0 +1,46 @@
+{
+  "ModelKey": "Decor_ViewingBench",
+  "Tier": "LOD1",
+  "RawGLB": "models/Decor_ViewingBench/Decor_ViewingBench_LOD1.glb",
+  "RawSHA256": "4fcaa31d290d604925ce2c98d16448bdec84de5589327218c7698c93ca6b50ca",
+  "Blend": "models/Decor_ViewingBench/Decor_ViewingBench_LOD1.blend",
+  "BlendSHA256": "69e30420865298be99e0fec81d3070ce5f49b4b869749bb6c13ddb7c410bb029",
+  "SourceTriangles": 208,
+  "MaximumMeshTriangles": 116,
+  "ActualMeshLeaves": {
+    "BenchContinuousWaveShell": 116,
+    "BenchMarineCantileverFoot_0": 40,
+    "BenchMarineCantileverFoot_1": 40,
+    "BenchIntegratedSeatedCrossBrace": 12
+  },
+  "ArtistBoundsXYZ": [
+    [
+      -0.8600000143051147,
+      -0.36000001430511475,
+      -0.019999999552965164
+    ],
+    [
+      0.8600000143051147,
+      0.33000001311302185,
+      1.222000002861023
+    ]
+  ],
+  "ActualHorizontalRadius": 0.9323089803839071,
+  "RobloxSourceBoundsXYZ": [
+    [
+      -0.8600000143051147,
+      -0.019999999552965164,
+      -0.33000001311302185
+    ],
+    [
+      0.8600000143051147,
+      1.222000002861023,
+      0.36000001430511475
+    ]
+  ],
+  "ArtistFloorSocketBaseY": -0.02,
+  "OptionalPaidVisualOnly": true,
+  "NativeVerified": false,
+  "NativeAssetId": null,
+  "NoRuntimeOrPriceChange": true
+}

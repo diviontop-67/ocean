@@ -1,0 +1,1176 @@
+{
+  "CanonicalRoomEnvelopeXZ": {
+    "Max": [
+      33,
+      35
+    ],
+    "Min": [
+      -33,
+      -33
+    ],
+    "Size": [
+      66,
+      68
+    ]
+  },
+  "Checks": 281,
+  "NativeVerified": false,
+  "Navigation": {
+    "ApexDryTunnelEntry": [
+      0,
+      -1
+    ],
+    "ApexDryTunnelRearExit": [
+      0,
+      31
+    ],
+    "ApexPortal": [
+      0,
+      -5
+    ],
+    "ApexRearTurn": [
+      0,
+      33
+    ],
+    "BrinePortal": [
+      15,
+      -19
+    ],
+    "DeepPortal": [
+      24,
+      -5
+    ],
+    "EntrancePlotXZ": [
+      0,
+      -40.2
+    ],
+    "ReefPortal": [
+      -15,
+      -19
+    ],
+    "RiverPortal": [
+      -24,
+      -5
+    ],
+    "StarterEntrance": [
+      0,
+      -33
+    ]
+  },
+  "Note": "Actual logical room/tank positions and compatibility from current source. Ordinary curved shape extents/inspection positions are proposed and require actual raw geometry fit, Apex raw tunnel separately verified at its proposed centered XZ. No fabricated fish placement: display only actual banked owner assignments.",
+  "PlotSize": [
+    72,
+    12,
+    82
+  ],
+  "ProductionChanged": false,
+  "Rooms": [
+    {
+      "BossReward": false,
+      "Center": [
+        0,
+        0,
+        -19
+      ],
+      "Cost": 0,
+      "Doors": {
+        "Back": 0,
+        "Front": 0,
+        "Left": 0,
+        "Right": 0
+      },
+      "FootprintXZ": [
+        30,
+        28
+      ],
+      "Id": "StarterHall",
+      "Level": 1,
+      "Name": "Starter Hall",
+      "OriginalTankIds": [
+        "TankStarterA",
+        "TankStarterB",
+        "TankStarterC"
+      ],
+      "RectMaxXZ": [
+        15,
+        -5
+      ],
+      "RectMinXZ": [
+        -15,
+        -33
+      ]
+    },
+    {
+      "BossReward": false,
+      "Center": [
+        -24,
+        0,
+        -19
+      ],
+      "Cost": 1200,
+      "Doors": {
+        "Back": 0,
+        "Right": 0
+      },
+      "FootprintXZ": [
+        18,
+        28
+      ],
+      "Id": "ReefWing",
+      "Level": 2,
+      "Name": "Reef Wing",
+      "OriginalTankIds": [
+        "TankReefA",
+        "TankReefB"
+      ],
+      "RectMaxXZ": [
+        -15,
+        -5
+      ],
+      "RectMinXZ": [
+        -33,
+        -33
+      ]
+    },
+    {
+      "BossReward": false,
+      "Center": [
+        -22.5,
+        0,
+        15
+      ],
+      "Cost": 3000,
+      "Doors": {
+        "Front": -1.5
+      },
+      "FootprintXZ": [
+        21,
+        40
+      ],
+      "Id": "RiverGallery",
+      "Level": 3,
+      "Name": "River Gallery",
+      "OriginalTankIds": [
+        "TankRiverA"
+      ],
+      "PrerequisiteRoom": "ReefWing",
+      "RectMaxXZ": [
+        -12,
+        35
+      ],
+      "RectMinXZ": [
+        -33,
+        -5
+      ]
+    },
+    {
+      "BossReward": false,
+      "Center": [
+        24,
+        0,
+        -19
+      ],
+      "Cost": 5000,
+      "Doors": {
+        "Back": 0,
+        "Left": 0
+      },
+      "FootprintXZ": [
+        18,
+        28
+      ],
+      "Id": "BrineGallery",
+      "Level": 4,
+      "Name": "Brine Gallery",
+      "OriginalTankIds": [
+        "TankBrineA",
+        "TankBrineB"
+      ],
+      "PrerequisiteRoom": "ReefWing",
+      "RectMaxXZ": [
+        33,
+        -5
+      ],
+      "RectMinXZ": [
+        15,
+        -33
+      ],
+      "Survey": "SaltwaterSurvey"
+    },
+    {
+      "BossReward": false,
+      "Center": [
+        22.5,
+        0,
+        15
+      ],
+      "Cost": 8500,
+      "Doors": {
+        "Front": 1.5
+      },
+      "FootprintXZ": [
+        21,
+        40
+      ],
+      "Id": "DeepDome",
+      "Level": 5,
+      "Name": "Deep Dome",
+      "OriginalTankIds": [
+        "TankDeepA"
+      ],
+      "PrerequisiteRoom": "BrineGallery",
+      "RectMaxXZ": [
+        33,
+        35
+      ],
+      "RectMinXZ": [
+        12,
+        -5
+      ],
+      "Survey": "DeepGrottoSurvey"
+    },
+    {
+      "BossReward": true,
+      "Center": [
+        0,
+        0,
+        15
+      ],
+      "Cost": 0,
+      "Doors": {
+        "Front": 0
+      },
+      "FootprintXZ": [
+        24,
+        40
+      ],
+      "Id": "ApexHall",
+      "Level": 6,
+      "Name": "Apex Hall",
+      "OriginalTankIds": [
+        "TankApexA"
+      ],
+      "RectMaxXZ": [
+        12,
+        35
+      ],
+      "RectMinXZ": [
+        -12,
+        -5
+      ]
+    }
+  ],
+  "SourceOnly": true,
+  "Tanks": [
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Bristleback",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "BRISTLEBACK",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Dartfin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "DARTFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Pebblefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "PEBBLEFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": false,
+            "Name": "Zebra Angelfish",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "ZEBRAANGELFISH",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        -8.8,
+        0.12,
+        -12.8
+      ],
+      "Id": "TankStarterA",
+      "OldOriginRoomXYZ": [
+        -8.8,
+        0.12,
+        6.2
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        9.2,
+        9.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        -2.7,
+        0.3,
+        -12.8
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        -2.7,
+        0.3,
+        6.2
+      ],
+      "ProposedOriginRoomXYZ": [
+        -8.8,
+        0.12,
+        6.2
+      ],
+      "RoomId": "StarterHall",
+      "SelectableWater": false,
+      "ShapeName": "Circular freshwater viewing cylinder",
+      "ShapeType": "Circle",
+      "Template": "AquariumTank_SmallFresh",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        7.199999999999999,
+        4,
+        4.2
+      ],
+      "Yaw": -90
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Bristleback",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "BRISTLEBACK",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Dartfin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "DARTFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Pebblefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "PEBBLEFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": false,
+            "Name": "Zebra Angelfish",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "ZEBRAANGELFISH",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        8.8,
+        0.12,
+        -12.8
+      ],
+      "Id": "TankStarterB",
+      "OldOriginRoomXYZ": [
+        8.8,
+        0.12,
+        6.2
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        9.2,
+        9.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        2.7,
+        0.3,
+        -12.8
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        2.7,
+        0.3,
+        6.2
+      ],
+      "ProposedOriginRoomXYZ": [
+        8.8,
+        0.12,
+        6.2
+      ],
+      "RoomId": "StarterHall",
+      "SelectableWater": false,
+      "ShapeName": "Circular freshwater viewing cylinder",
+      "ShapeType": "Circle",
+      "Template": "AquariumTank_SmallFresh",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        7.199999999999999,
+        4,
+        4.2
+      ],
+      "Yaw": 90
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Bristleback",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "BRISTLEBACK",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Dartfin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "DARTFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Pebblefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "PEBBLEFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": false,
+            "Name": "Zebra Angelfish",
+            "SizeClasses": [
+              "Small",
+              "Standard"
+            ],
+            "SpeciesId": "ZEBRAANGELFISH",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        -8.8,
+        0.12,
+        -25.6
+      ],
+      "Id": "TankStarterC",
+      "OldOriginRoomXYZ": [
+        -8.8,
+        0.12,
+        -6.6
+      ],
+      "Optional": true,
+      "OuterFootprintXZ": [
+        9.2,
+        9.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        -2.7,
+        0.3,
+        -25.6
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        -2.7,
+        0.3,
+        -6.6
+      ],
+      "ProposedOriginRoomXYZ": [
+        -8.8,
+        0.12,
+        -6.6
+      ],
+      "RoomId": "StarterHall",
+      "SelectableWater": false,
+      "ShapeName": "Optional circular freshwater cylinder",
+      "ShapeType": "Circle",
+      "Template": "AquariumTank_SmallFresh",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        7.199999999999999,
+        4,
+        4.2
+      ],
+      "Yaw": -90
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Bristleback",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "BRISTLEBACK",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Dartfin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "DARTFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Pebblefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "PEBBLEFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": false,
+            "Name": "Zebra Angelfish",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ZEBRAANGELFISH",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        -24,
+        0.12,
+        -11.5
+      ],
+      "Id": "TankReefA",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        7.5
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        11,
+        7.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        -24,
+        0.3,
+        -17.2
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        1.8
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        7.5
+      ],
+      "RoomId": "ReefWing",
+      "SelectableWater": false,
+      "ShapeName": "Bowed panoramic freshwater reef",
+      "ShapeType": "Rounded panorama",
+      "Template": "AquariumTank_MediumFresh",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "Yaw": 0
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Bristleback",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "BRISTLEBACK",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Dartfin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "DARTFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Pebblefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "PEBBLEFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": false,
+            "Name": "Zebra Angelfish",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ZEBRAANGELFISH",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        -24,
+        0.12,
+        -26.5
+      ],
+      "Id": "TankReefB",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        -7.5
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        11,
+        7.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        -24,
+        0.3,
+        -20.8
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        -1.8
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        -7.5
+      ],
+      "RoomId": "ReefWing",
+      "SelectableWater": false,
+      "ShapeName": "Bowed panoramic freshwater reef",
+      "ShapeType": "Rounded panorama",
+      "Template": "AquariumTank_MediumFresh",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "Yaw": 180
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Bristleback",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "BRISTLEBACK",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Dartfin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "DARTFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Pebblefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "PEBBLEFIN",
+            "Water": "Freshwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": false,
+            "Name": "Zebra Angelfish",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ZEBRAANGELFISH",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        -22.5,
+        0.12,
+        18.2
+      ],
+      "Id": "TankRiverA",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        3.2
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        18.1,
+        9.3
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        -22.5,
+        0.3,
+        11.85
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        -3.15
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        3.2
+      ],
+      "RoomId": "RiverGallery",
+      "SelectableWater": false,
+      "ShapeName": "Long river capsule",
+      "ShapeType": "Capsule",
+      "Template": "AquariumTank_RiverLong",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        12.9,
+        5.7,
+        7.7
+      ],
+      "Yaw": 0
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Saltwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Glowgill",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "GLOWGILL",
+            "Water": "Saltwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Needlefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "NEEDLEFIN",
+            "Water": "Saltwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        24,
+        0.12,
+        -11.5
+      ],
+      "Id": "TankBrineA",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        7.5
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        11,
+        7.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        24,
+        0.3,
+        -17.2
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        1.8
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        7.5
+      ],
+      "RoomId": "BrineGallery",
+      "SelectableWater": false,
+      "ShapeName": "Curved saltwater lagoon view",
+      "ShapeType": "Rounded lagoon",
+      "Template": "AquariumTank_SaltReef",
+      "WaterType": "Saltwater",
+      "WetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "Yaw": 0
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Saltwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Glowgill",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "GLOWGILL",
+            "Water": "Saltwater"
+          },
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Needlefin",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "NEEDLEFIN",
+            "Water": "Saltwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        24,
+        0.12,
+        -26.5
+      ],
+      "Id": "TankBrineB",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        -7.5
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        11,
+        7.2
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        24,
+        0.3,
+        -20.8
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        -1.8
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        -7.5
+      ],
+      "RoomId": "BrineGallery",
+      "SelectableWater": false,
+      "ShapeName": "Curved saltwater lagoon view",
+      "ShapeType": "Rounded lagoon",
+      "Template": "AquariumTank_SaltReef",
+      "WaterType": "Saltwater",
+      "WetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "Yaw": 180
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Anchorjaw",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "ANCHORJAW",
+            "Water": "Freshwater"
+          }
+        ],
+        "Saltwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Glowgill",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "GLOWGILL",
+            "Water": "Saltwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": false,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        22.5,
+        0.12,
+        18.2
+      ],
+      "Id": "TankDeepA",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        3.2
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        16.4,
+        16.4
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        22.5,
+        0.3,
+        8
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        -7
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        3.2
+      ],
+      "RoomId": "DeepDome",
+      "SelectableWater": true,
+      "ShapeName": "Tall circular Deep Dome view",
+      "ShapeType": "Circle",
+      "Template": "AquariumTank_DeepDome",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        13.299999999999999,
+        7.2,
+        8.2
+      ],
+      "Yaw": 0
+    },
+    {
+      "ActualCompatibleSpeciesByWater": {
+        "Freshwater": [
+          {
+            "CaptureEnabledByCurrentDefault": true,
+            "Name": "Miremaw",
+            "SizeClasses": [
+              "Small",
+              "Standard",
+              "Large"
+            ],
+            "SpeciesId": "MIREMAW",
+            "Water": "Freshwater"
+          }
+        ]
+      },
+      "ActualRawGeometryVerified": true,
+      "Capacity": 1,
+      "CenterPlotXYZ": [
+        0,
+        0.12,
+        15
+      ],
+      "Id": "TankApexA",
+      "OldOriginRoomXYZ": [
+        0,
+        0.12,
+        3.2
+      ],
+      "Optional": false,
+      "OuterFootprintXZ": [
+        22.28,
+        32
+      ],
+      "ProposedDryInspectPlotXYZ": [
+        0,
+        0.3,
+        -2.8000000000000007
+      ],
+      "ProposedDryInspectRoomXYZ": [
+        0,
+        0.3,
+        -17.8
+      ],
+      "ProposedOriginRoomXYZ": [
+        0,
+        0.12,
+        0
+      ],
+      "RoomId": "ApexHall",
+      "SelectableWater": false,
+      "ShapeName": "Actual elevated wet reservoir + dry transparent walkthrough",
+      "ShapeType": "Verified raw tunnel",
+      "Template": "AquariumTank_Apex",
+      "WaterType": "Freshwater",
+      "WetBoundsSize": [
+        18.900000000000002,
+        9.5,
+        27.4
+      ],
+      "Yaw": 0
+    }
+  ]
+}

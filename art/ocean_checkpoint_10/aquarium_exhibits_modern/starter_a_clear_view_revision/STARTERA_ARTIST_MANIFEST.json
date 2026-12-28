@@ -1,0 +1,2567 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "NativeAssetIds": null,
+  "SourceGeneratorSHA256": "4c8ea6b15262becd2fb43faf8745452759cbcb66033a45c3b12625ee6103d29a",
+  "ExactArchitectLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "PreviousEquivalentTankGeometryLayoutSHA256": "6593b9203ce6febdfa9fde10ef9404c05f63c8b66bbe869b2585c94faae45aef",
+  "TankId": "TankStarterA",
+  "PiecePrefix": "Exhibit:TankStarterA:",
+  "Near": {
+    "Pieces": {
+      "Exhibit:TankStarterA:BasePlate": {
+        "PieceId": "Exhibit:TankStarterA:BasePlate",
+        "Object": "Exhibit_TankStarterA_BasePlate",
+        "Role": "TankBasePlate",
+        "Triangles": 508,
+        "VertexCount": 256,
+        "BoundsBlender": [
+          [
+            -4.599999904632568,
+            -4.599999904632568,
+            -0.019999999552965164
+          ],
+          [
+            4.599999904632568,
+            4.599999904632568,
+            0.20499999821186066
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.599999904632568,
+            -0.019999999552965164,
+            -4.599999904632568
+          ],
+          [
+            4.599999904632568,
+            0.20499999821186066,
+            4.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.6000002378517495,
+        "Material": "FrostedIvory_ArchitecturalStone",
+        "Materials": [
+          "FrostedIvory_ArchitecturalStone"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_BasePlate.glb",
+        "SHA256": "d73db813b2ca4f334fcced8daf3ce2aaa62b3df0174ac6b6925ac212304a7a29",
+        "Bytes": 25844
+      },
+      "Exhibit:TankStarterA:Pedestal": {
+        "PieceId": "Exhibit:TankStarterA:Pedestal",
+        "Object": "Exhibit_TankStarterA_Pedestal",
+        "Role": "Pedestal",
+        "Triangles": 764,
+        "VertexCount": 384,
+        "BoundsBlender": [
+          [
+            -4.530572414398193,
+            -4.530572414398193,
+            0.20499999821186066
+          ],
+          [
+            4.530572414398193,
+            4.530572414398193,
+            1.149999976158142
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.530572414398193,
+            0.20499999821186066,
+            -4.530572414398193
+          ],
+          [
+            4.530572414398193,
+            1.149999976158142,
+            4.530572414398193
+          ]
+        ],
+        "MaxHorizontalRadius": 4.530572446105461,
+        "Material": "DeepOceanBlue_Satin",
+        "Materials": [
+          "DeepOceanBlue_Satin"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Pedestal.glb",
+        "SHA256": "0b0d6cced8ebd3c9e8b861392be93fb901aa21f2f37e85daeaa6097403d9c8c5",
+        "Bytes": 39620
+      },
+      "Exhibit:TankStarterA:ServicePanel": {
+        "PieceId": "Exhibit:TankStarterA:ServicePanel",
+        "Object": "Exhibit_TankStarterA_ServicePanel",
+        "Role": "ServicePanel",
+        "Triangles": 108,
+        "VertexCount": 56,
+        "BoundsBlender": [
+          [
+            -0.7099999785423279,
+            -4.510000228881836,
+            0.35999998450279236
+          ],
+          [
+            0.7099999785423279,
+            -4.210000038146973,
+            1.0399999618530273
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -0.7099999785423279,
+            0.35999998450279236,
+            4.210000038146973
+          ],
+          [
+            0.7099999785423279,
+            1.0399999618530273,
+            4.510000228881836
+          ]
+        ],
+        "MaxHorizontalRadius": 4.557315769949984,
+        "Material": "DuskyTeal_ArchitecturalTrim",
+        "Materials": [
+          "DuskyTeal_ArchitecturalTrim"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_ServicePanel.glb",
+        "SHA256": "8172caa7ac6fae1fee7ff7962a5608098efc30684f94b54cb039b6223fde65af",
+        "Bytes": 9092
+      },
+      "Exhibit:TankStarterA:LifeSupport": {
+        "PieceId": "Exhibit:TankStarterA:LifeSupport",
+        "Object": "Exhibit_TankStarterA_LifeSupport",
+        "Role": "LifeSupportUnit",
+        "Triangles": 108,
+        "VertexCount": 56,
+        "BoundsBlender": [
+          [
+            2.510939836502075,
+            -3.5843207836151123,
+            0.3700000047683716
+          ],
+          [
+            3.5843207836151123,
+            -2.510939836502075,
+            1.090000033378601
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            2.510939836502075,
+            0.3700000047683716,
+            2.510939836502075
+          ],
+          [
+            3.5843207836151123,
+            1.090000033378601,
+            3.5843207836151123
+          ]
+        ],
+        "MaxHorizontalRadius": 4.549813331761269,
+        "Material": "GraphiteOcean_ThinSupport",
+        "Materials": [
+          "GraphiteOcean_ThinSupport"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_LifeSupport.glb",
+        "SHA256": "06d3f35d2b511335da3d68e63d9224c8becf1c41699f06def6d143faaef69b38",
+        "Bytes": 9128
+      },
+      "Exhibit:TankStarterA:LowerFrame": {
+        "PieceId": "Exhibit:TankStarterA:LowerFrame",
+        "Object": "Exhibit_TankStarterA_LowerFrame",
+        "Role": "LowerRim",
+        "Triangles": 512,
+        "VertexCount": 256,
+        "BoundsBlender": [
+          [
+            -4.550000190734863,
+            -4.550000190734863,
+            1.149999976158142
+          ],
+          [
+            4.550000190734863,
+            4.550000190734863,
+            1.440000057220459
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.550000190734863,
+            1.149999976158142,
+            -4.550000190734863
+          ],
+          [
+            4.550000190734863,
+            1.440000057220459,
+            4.550000190734863
+          ]
+        ],
+        "MaxHorizontalRadius": 4.550000190734863,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_LowerFrame.glb",
+        "SHA256": "eeaeb033e5c2f494d28e4e60e8960192d38990ac2e5577e6bc2d6abee9838719",
+        "Bytes": 22776
+      },
+      "Exhibit:TankStarterA:LowerAccent": {
+        "PieceId": "Exhibit:TankStarterA:LowerAccent",
+        "Object": "Exhibit_TankStarterA_LowerAccent",
+        "Role": "LowerAccent",
+        "Triangles": 512,
+        "VertexCount": 256,
+        "BoundsBlender": [
+          [
+            -4.59499979019165,
+            -4.59499979019165,
+            1.2450000047683716
+          ],
+          [
+            4.59499979019165,
+            4.59499979019165,
+            1.3350000381469727
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.59499979019165,
+            1.2450000047683716,
+            -4.59499979019165
+          ],
+          [
+            4.59499979019165,
+            1.3350000381469727,
+            4.59499979019165
+          ]
+        ],
+        "MaxHorizontalRadius": 4.595000142895988,
+        "Material": "SeaGlassAqua_Accent",
+        "Materials": [
+          "SeaGlassAqua_Accent"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_LowerAccent.glb",
+        "SHA256": "9944ba36cd61ed24418790a3ed70601552b1879278ae97d2a1f139c318d556c0",
+        "Bytes": 22860
+      },
+      "Exhibit:TankStarterA:Glass:01": {
+        "PieceId": "Exhibit:TankStarterA:Glass:01",
+        "Object": "Exhibit_TankStarterA_Glass_01",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            1.699114441871643,
+            1.699114441871643,
+            1.3949999809265137
+          ],
+          [
+            4.199032306671143,
+            4.199032306671143,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.699114441871643,
+            1.3949999809265137,
+            -4.199032306671143
+          ],
+          [
+            4.199032306671143,
+            5.480000019073486,
+            -1.699114441871643
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_01.glb",
+        "SHA256": "d50dc4aaa4d64b6c99e4e679a20f2ed576c76fa77ee033587726ad1b059842ae",
+        "Bytes": 5148
+      },
+      "Exhibit:TankStarterA:Glass:02": {
+        "PieceId": "Exhibit:TankStarterA:Glass:02",
+        "Object": "Exhibit_TankStarterA_Glass_02",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            -1.7392961978912354,
+            4.102025032043457,
+            1.3949999809265137
+          ],
+          [
+            1.7392961978912354,
+            4.545000076293945,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.7392961978912354,
+            1.3949999809265137,
+            -4.545000076293945
+          ],
+          [
+            1.7392961978912354,
+            5.480000019073486,
+            -4.102025032043457
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_02.glb",
+        "SHA256": "7b8add222fc23ac5a2abb979b774f35b64fb4d0b67c8010e735723152645156e",
+        "Bytes": 5156
+      },
+      "Exhibit:TankStarterA:Glass:03": {
+        "PieceId": "Exhibit:TankStarterA:Glass:03",
+        "Object": "Exhibit_TankStarterA_Glass_03",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            -4.199032306671143,
+            1.699114441871643,
+            1.3949999809265137
+          ],
+          [
+            -1.699114441871643,
+            4.199032306671143,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.199032306671143,
+            1.3949999809265137,
+            -4.199032306671143
+          ],
+          [
+            -1.699114441871643,
+            5.480000019073486,
+            -1.699114441871643
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_03.glb",
+        "SHA256": "36c5c365640a79aaf8eaffd2ed04ebc6ffd15d5b1af8c6635374673d6ef820df",
+        "Bytes": 5152
+      },
+      "Exhibit:TankStarterA:Glass:04": {
+        "PieceId": "Exhibit:TankStarterA:Glass:04",
+        "Object": "Exhibit_TankStarterA_Glass_04",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            -4.545000076293945,
+            -1.7392961978912354,
+            1.3949999809265137
+          ],
+          [
+            -4.102025032043457,
+            1.7392961978912354,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.545000076293945,
+            1.3949999809265137,
+            -1.7392961978912354
+          ],
+          [
+            -4.102025032043457,
+            5.480000019073486,
+            1.7392961978912354
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_04.glb",
+        "SHA256": "33fb649a92c7cbec2c566ec5b77ccfc4938241310961d8d46eb4a3b4ee9aaa95",
+        "Bytes": 5156
+      },
+      "Exhibit:TankStarterA:Glass:05": {
+        "PieceId": "Exhibit:TankStarterA:Glass:05",
+        "Object": "Exhibit_TankStarterA_Glass_05",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            -4.199032306671143,
+            -4.199032306671143,
+            1.3949999809265137
+          ],
+          [
+            -1.699114441871643,
+            -1.699114441871643,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.199032306671143,
+            1.3949999809265137,
+            1.699114441871643
+          ],
+          [
+            -1.699114441871643,
+            5.480000019073486,
+            4.199032306671143
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_05.glb",
+        "SHA256": "c4f85329bc623968b235d11b733cafbeaf04b434271bb3c4844dc6b6c5373bed",
+        "Bytes": 5148
+      },
+      "Exhibit:TankStarterA:Glass:06": {
+        "PieceId": "Exhibit:TankStarterA:Glass:06",
+        "Object": "Exhibit_TankStarterA_Glass_06",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            -1.7392961978912354,
+            -4.545000076293945,
+            1.3949999809265137
+          ],
+          [
+            1.7392961978912354,
+            -4.102025032043457,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.7392961978912354,
+            1.3949999809265137,
+            4.102025032043457
+          ],
+          [
+            1.7392961978912354,
+            5.480000019073486,
+            4.545000076293945
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_06.glb",
+        "SHA256": "8f1a16ead0274234b59f20a80988f4256815b8adfc7c13976604bbe9f2cc8413",
+        "Bytes": 5152
+      },
+      "Exhibit:TankStarterA:Glass:07": {
+        "PieceId": "Exhibit:TankStarterA:Glass:07",
+        "Object": "Exhibit_TankStarterA_Glass_07",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            1.699114441871643,
+            -4.199032306671143,
+            1.3949999809265137
+          ],
+          [
+            4.199032306671143,
+            -1.699114441871643,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.699114441871643,
+            1.3949999809265137,
+            1.699114441871643
+          ],
+          [
+            4.199032306671143,
+            5.480000019073486,
+            4.199032306671143
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_07.glb",
+        "SHA256": "ac6cabab40e3f6704122142c5727b7dfee94d5a909fb267633eac2ecbf0944ce",
+        "Bytes": 5144
+      },
+      "Exhibit:TankStarterA:Glass:08": {
+        "PieceId": "Exhibit:TankStarterA:Glass:08",
+        "Object": "Exhibit_TankStarterA_Glass_08",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "VertexCount": 36,
+        "BoundsBlender": [
+          [
+            4.102025032043457,
+            -1.7392961978912354,
+            1.3949999809265137
+          ],
+          [
+            4.545000076293945,
+            1.7392961978912354,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            4.102025032043457,
+            1.3949999809265137,
+            -1.7392961978912354
+          ],
+          [
+            4.545000076293945,
+            5.480000019073486,
+            1.7392961978912354
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Glass_08.glb",
+        "SHA256": "c6d2a407d80b33ca4a18388583ad422e1f3661231f0554422a736cd02e99f4ea",
+        "Bytes": 5152
+      },
+      "Exhibit:TankStarterA:Support:01": {
+        "PieceId": "Exhibit:TankStarterA:Support:01",
+        "Object": "Exhibit_TankStarterA_Support_01",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            4.067916393280029,
+            1.5816617012023926,
+            1.2599999904632568
+          ],
+          [
+            4.293193340301514,
+            1.881623387336731,
+            1.6100000143051147
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            4.067916393280029,
+            1.2599999904632568,
+            -1.881623387336731
+          ],
+          [
+            4.293193340301514,
+            1.6100000143051147,
+            -1.5816617012023926
+          ]
+        ],
+        "MaxHorizontalRadius": 4.592984574201324,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Support_01.glb",
+        "SHA256": "98b7f01dfcaea25b5721629eb63646b018761b88d89404e1dfae5898eb3c885f",
+        "Bytes": 3232
+      },
+      "Exhibit:TankStarterA:Support:02": {
+        "PieceId": "Exhibit:TankStarterA:Support:02",
+        "Object": "Exhibit_TankStarterA_Support_02",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -1.8797099590301514,
+            4.072535991668701,
+            5.269999980926514
+          ],
+          [
+            -1.5835751295089722,
+            4.288573741912842,
+            5.599999904632568
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.8797099590301514,
+            5.269999980926514,
+            -4.288573741912842
+          ],
+          [
+            -1.5835751295089722,
+            5.599999904632568,
+            -4.072535991668701
+          ]
+        ],
+        "MaxHorizontalRadius": 4.5879866469656445,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Support_02.glb",
+        "SHA256": "36069896ef2cb7812be8dadab2b1b70922751a6b2afe8897a40d42f4ef06bf1e",
+        "Bytes": 3232
+      },
+      "Exhibit:TankStarterA:Support:03": {
+        "PieceId": "Exhibit:TankStarterA:Support:03",
+        "Object": "Exhibit_TankStarterA_Support_03",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -4.293193340301514,
+            -1.881623387336731,
+            1.2599999904632568
+          ],
+          [
+            -4.067916393280029,
+            -1.5816617012023926,
+            1.6100000143051147
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.293193340301514,
+            1.2599999904632568,
+            1.5816617012023926
+          ],
+          [
+            -4.067916393280029,
+            1.6100000143051147,
+            1.881623387336731
+          ]
+        ],
+        "MaxHorizontalRadius": 4.592984574201324,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Support_03.glb",
+        "SHA256": "3823cae0763cbc188cfd27ee0b6ec978f531dc4742bc99b854044e814665a4f3",
+        "Bytes": 3232
+      },
+      "Exhibit:TankStarterA:Support:04": {
+        "PieceId": "Exhibit:TankStarterA:Support:04",
+        "Object": "Exhibit_TankStarterA_Support_04",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            1.5835751295089722,
+            -4.288573741912842,
+            5.269999980926514
+          ],
+          [
+            1.8797099590301514,
+            -4.072535991668701,
+            5.599999904632568
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.5835751295089722,
+            5.269999980926514,
+            4.072535991668701
+          ],
+          [
+            1.8797099590301514,
+            5.599999904632568,
+            4.288573741912842
+          ]
+        ],
+        "MaxHorizontalRadius": 4.5879866469656445,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Support_04.glb",
+        "SHA256": "4b4a13873afcae27d31b887d4dc4c7b0899706bbfc3a6ebf79e2b7e8b4eed487",
+        "Bytes": 3228
+      },
+      "Exhibit:TankStarterA:UpperFrame": {
+        "PieceId": "Exhibit:TankStarterA:UpperFrame",
+        "Object": "Exhibit_TankStarterA_UpperFrame",
+        "Role": "UpperRim",
+        "Triangles": 512,
+        "VertexCount": 256,
+        "BoundsBlender": [
+          [
+            -4.579999923706055,
+            -4.579999923706055,
+            5.429999828338623
+          ],
+          [
+            4.579999923706055,
+            4.579999923706055,
+            5.639999866485596
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.579999923706055,
+            5.429999828338623,
+            -4.579999923706055
+          ],
+          [
+            4.579999923706055,
+            5.639999866485596,
+            4.579999923706055
+          ]
+        ],
+        "MaxHorizontalRadius": 4.580000178325349,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_UpperFrame.glb",
+        "SHA256": "ef0af5f4e1e49522eaf2521622c80795d88eba3bee193ad8670a86cf171eb182",
+        "Bytes": 22776
+      },
+      "Exhibit:TankStarterA:UpperLip": {
+        "PieceId": "Exhibit:TankStarterA:UpperLip",
+        "Object": "Exhibit_TankStarterA_UpperLip",
+        "Role": "UpperLip",
+        "Triangles": 512,
+        "VertexCount": 256,
+        "BoundsBlender": [
+          [
+            -4.599999904632568,
+            -4.599999904632568,
+            5.639999866485596
+          ],
+          [
+            4.599999904632568,
+            4.599999904632568,
+            5.699999809265137
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.599999904632568,
+            5.639999866485596,
+            -4.599999904632568
+          ],
+          [
+            4.599999904632568,
+            5.699999809265137,
+            4.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.6000002378517495,
+        "Material": "DuskyTeal_ArchitecturalTrim",
+        "Materials": [
+          "DuskyTeal_ArchitecturalTrim"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_UpperLip.glb",
+        "SHA256": "270fb4caabb6fff4d878d005b944f7fdda912b3501f4f93f49926f9ac72118bc",
+        "Bytes": 22776
+      },
+      "Exhibit:TankStarterA:Light:01": {
+        "PieceId": "Exhibit:TankStarterA:Light:01",
+        "Object": "Exhibit_TankStarterA_Light_01",
+        "Role": "IndividualTankLight",
+        "Triangles": 124,
+        "VertexCount": 64,
+        "BoundsBlender": [
+          [
+            -1.5924488306045532,
+            1.780840516090393,
+            5.5
+          ],
+          [
+            4.049129486083984,
+            4.426827907562256,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.5924488306045532,
+            5.5,
+            -4.426827907562256
+          ],
+          [
+            4.049129486083984,
+            5.590000152587891,
+            -1.780840516090393
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000218230393,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Light_01.glb",
+        "SHA256": "83f0ab9135145f7e7932a55754623addd3db228370bc98996f69a7f783833cc4",
+        "Bytes": 6812
+      },
+      "Exhibit:TankStarterA:Light:02": {
+        "PieceId": "Exhibit:TankStarterA:Light:02",
+        "Object": "Exhibit_TankStarterA_Light_02",
+        "Role": "IndividualTankLight",
+        "Triangles": 124,
+        "VertexCount": 64,
+        "BoundsBlender": [
+          [
+            -4.426827907562256,
+            -1.5924488306045532,
+            5.5
+          ],
+          [
+            -1.780840516090393,
+            4.049129486083984,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.426827907562256,
+            5.5,
+            -4.049129486083984
+          ],
+          [
+            -1.780840516090393,
+            5.590000152587891,
+            1.5924488306045532
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000218230393,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Light_02.glb",
+        "SHA256": "43721d3ee0f7aba3b44106ea0f541b835526fe247242bf051b6f2cc50c2a547b",
+        "Bytes": 6812
+      },
+      "Exhibit:TankStarterA:Light:03": {
+        "PieceId": "Exhibit:TankStarterA:Light:03",
+        "Object": "Exhibit_TankStarterA_Light_03",
+        "Role": "IndividualTankLight",
+        "Triangles": 124,
+        "VertexCount": 64,
+        "BoundsBlender": [
+          [
+            -4.049129486083984,
+            -4.426827907562256,
+            5.5
+          ],
+          [
+            1.5924488306045532,
+            -1.780840516090393,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.049129486083984,
+            5.5,
+            1.780840516090393
+          ],
+          [
+            1.5924488306045532,
+            5.590000152587891,
+            4.426827907562256
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000218230393,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Light_03.glb",
+        "SHA256": "48412e0c277d2d9fa6f8554720a9467126173affd726e2d0048da8946d828b9f",
+        "Bytes": 6808
+      },
+      "Exhibit:TankStarterA:Light:04": {
+        "PieceId": "Exhibit:TankStarterA:Light:04",
+        "Object": "Exhibit_TankStarterA_Light_04",
+        "Role": "IndividualTankLight",
+        "Triangles": 124,
+        "VertexCount": 64,
+        "BoundsBlender": [
+          [
+            1.780840516090393,
+            -4.049129486083984,
+            5.5
+          ],
+          [
+            4.426827907562256,
+            1.5924488306045532,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.780840516090393,
+            5.5,
+            -1.5924488306045532
+          ],
+          [
+            4.426827907562256,
+            5.590000152587891,
+            4.049129486083984
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000218230393,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Light_04.glb",
+        "SHA256": "ac4698c7ca1fae7fe2987f259aaa2be6ee3f0b316d86e9602098f1e7519a2c5b",
+        "Bytes": 6808
+      },
+      "Exhibit:TankStarterA:WaterFill": {
+        "PieceId": "Exhibit:TankStarterA:WaterFill",
+        "Object": "Exhibit_TankStarterA_WaterFill",
+        "Role": "SealedTranslucentWaterVolumeVisual",
+        "Triangles": 636,
+        "VertexCount": 320,
+        "BoundsBlender": [
+          [
+            -4.425000190734863,
+            -4.425000190734863,
+            1.1510000228881836
+          ],
+          [
+            4.425000190734863,
+            4.425000190734863,
+            5.492000102996826
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.425000190734863,
+            1.1510000228881836,
+            -4.425000190734863
+          ],
+          [
+            4.425000190734863,
+            5.492000102996826,
+            4.425000190734863
+          ]
+        ],
+        "MaxHorizontalRadius": 4.425000190734863,
+        "Material": "ClearBlueWaterVolume",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_WaterFill.glb",
+        "SHA256": "a3eddfd559f6ead9fe0ae3db21ef033923ccfc7c5766ccca23c39e8e8033a91d",
+        "Bytes": 30584
+      },
+      "Exhibit:TankStarterA:Substrate": {
+        "PieceId": "Exhibit:TankStarterA:Substrate",
+        "Object": "Exhibit_TankStarterA_Substrate",
+        "Role": "ShallowSubstrate",
+        "Triangles": 508,
+        "VertexCount": 256,
+        "BoundsBlender": [
+          [
+            -4.360000133514404,
+            -4.360000133514404,
+            1.1399999856948853
+          ],
+          [
+            4.360000133514404,
+            4.360000133514404,
+            1.4049999713897705
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.360000133514404,
+            1.1399999856948853,
+            -4.360000133514404
+          ],
+          [
+            4.360000133514404,
+            1.4049999713897705,
+            4.360000133514404
+          ]
+        ],
+        "MaxHorizontalRadius": 4.360000133514404,
+        "Material": "PaleRiverSand",
+        "Materials": [
+          "PaleRiverSand"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Substrate.glb",
+        "SHA256": "8ed00c44c1d11c59058d28c73dfc28fb1fbb563e9a197c7fd6c4341866528b0a",
+        "Bytes": 25824
+      },
+      "Exhibit:TankStarterA:HabitatStone:01": {
+        "PieceId": "Exhibit:TankStarterA:HabitatStone:01",
+        "Object": "Exhibit_TankStarterA_HabitatStone_01",
+        "Role": "HabitatStone",
+        "Triangles": 80,
+        "VertexCount": 42,
+        "BoundsBlender": [
+          [
+            -2.3222153186798096,
+            -3.4119973182678223,
+            1.3899999856948853
+          ],
+          [
+            -1.3329496383666992,
+            -2.6507341861724854,
+            1.975662112236023
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -2.3222153186798096,
+            1.3899999856948853,
+            2.6507341861724854
+          ],
+          [
+            -1.3329496383666992,
+            1.975662112236023,
+            3.4119973182678223
+          ]
+        ],
+        "MaxHorizontalRadius": 3.9476951199718515,
+        "Material": "WeatheredRiverSlate",
+        "Materials": [
+          "WeatheredRiverSlate"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_HabitatStone_01.glb",
+        "SHA256": "c6d1665a53204e0c846746c27e835fc3f811729fad585e2b5841c972f83dc8bb",
+        "Bytes": 9672
+      },
+      "Exhibit:TankStarterA:HabitatStone:02": {
+        "PieceId": "Exhibit:TankStarterA:HabitatStone:02",
+        "Object": "Exhibit_TankStarterA_HabitatStone_02",
+        "Role": "HabitatStone",
+        "Triangles": 80,
+        "VertexCount": 42,
+        "BoundsBlender": [
+          [
+            1.3654963970184326,
+            -3.392047882080078,
+            1.3900001049041748
+          ],
+          [
+            2.239816188812256,
+            -2.671457290649414,
+            1.8826829195022583
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.3654963970184326,
+            1.3900001049041748,
+            2.671457290649414
+          ],
+          [
+            2.239816188812256,
+            1.8826829195022583,
+            3.392047882080078
+          ]
+        ],
+        "MaxHorizontalRadius": 3.9025285584520324,
+        "Material": "WarmRiverStone",
+        "Materials": [
+          "WarmRiverStone"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_HabitatStone_02.glb",
+        "SHA256": "f3b641cc6d658dd850d22bfda9e24a6783171206df21f9d08330bdc3e1922982",
+        "Bytes": 9664
+      },
+      "Exhibit:TankStarterA:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankStarterA:HabitatPlant:01",
+        "Object": "Exhibit_TankStarterA_HabitatPlant_01",
+        "Role": "HabitatPlant",
+        "Triangles": 360,
+        "VertexCount": 192,
+        "BoundsBlender": [
+          [
+            -1.4871896505355835,
+            -3.685500383377075,
+            1.3899999856948853
+          ],
+          [
+            -0.6999917030334473,
+            -2.8763396739959717,
+            2.9291131496429443
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.4871896505355835,
+            1.3899999856948853,
+            2.8763396739959717
+          ],
+          [
+            -0.6999917030334473,
+            2.9291131496429443,
+            3.685500383377075
+          ]
+        ],
+        "MaxHorizontalRadius": 3.8855895879119204,
+        "Material": "FreshRiverGreen",
+        "Materials": [
+          "FreshRiverGreen"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_HabitatPlant_01.glb",
+        "SHA256": "49c212007e5791fc33cf184e92beeb43ed9eab1604cef0c9ef9e2a5b1493b2a6",
+        "Bytes": 20732
+      },
+      "Exhibit:TankStarterA:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankStarterA:HabitatPlant:02",
+        "Object": "Exhibit_TankStarterA_HabitatPlant_02",
+        "Role": "HabitatPlant",
+        "Triangles": 360,
+        "VertexCount": 192,
+        "BoundsBlender": [
+          [
+            0.6480962634086609,
+            -3.6417078971862793,
+            1.3899999856948853
+          ],
+          [
+            1.502435564994812,
+            -2.7811086177825928,
+            2.9445912837982178
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            0.6480962634086609,
+            1.3899999856948853,
+            2.7811086177825928
+          ],
+          [
+            1.502435564994812,
+            2.9445912837982178,
+            3.6417078971862793
+          ]
+        ],
+        "MaxHorizontalRadius": 3.8259354064393665,
+        "Material": "FreshOliveLeaf",
+        "Materials": [
+          "FreshOliveLeaf"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_HabitatPlant_02.glb",
+        "SHA256": "f3dab1f1e56c4ced803e6d61ac509d7b13b2051ee228982a607f33e72dab2a7d",
+        "Bytes": 20728
+      },
+      "Exhibit:TankStarterA:Nameplate": {
+        "PieceId": "Exhibit:TankStarterA:Nameplate",
+        "Object": "Exhibit_TankStarterA_Nameplate",
+        "Role": "BlankDynamicPlaque",
+        "Triangles": 108,
+        "VertexCount": 56,
+        "BoundsBlender": [
+          [
+            -0.8100000023841858,
+            4.265000343322754,
+            0.48499998450279236
+          ],
+          [
+            0.8100000023841858,
+            4.494999885559082,
+            1.034999966621399
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -0.8100000023841858,
+            0.48499998450279236,
+            -4.494999885559082
+          ],
+          [
+            0.8100000023841858,
+            1.034999966621399,
+            -4.265000343322754
+          ]
+        ],
+        "MaxHorizontalRadius": 4.559632545423955,
+        "Material": "MatteWarmPearl_DisplayPlaque",
+        "Materials": [
+          "MatteWarmPearl_DisplayPlaque"
+        ],
+        "File": "models/Near/Exhibit_TankStarterA_Nameplate.glb",
+        "SHA256": "9070b273c9d3915922df80cd5e3fb9599564373ce7acaa8a521fb3b878f8b4bc",
+        "Bytes": 9048
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/Near/StarterA_Assembled_ProofOnly.glb",
+      "SHA256": "c260c85cadf3feec48d2a742256287d7d648a59b5fcf08aa575e11dce828e83d",
+      "Bytes": 355060
+    },
+    "Triangles": 6852,
+    "MaxLeafTriangles": 764
+  },
+  "LOD1": {
+    "Pieces": {
+      "Exhibit:TankStarterA:BasePlate": {
+        "PieceId": "Exhibit:TankStarterA:BasePlate",
+        "Object": "Exhibit_TankStarterA_BasePlate",
+        "Role": "TankBasePlate",
+        "Triangles": 252,
+        "VertexCount": 128,
+        "BoundsBlender": [
+          [
+            -4.599999904632568,
+            -4.599999904632568,
+            -0.019999999552965164
+          ],
+          [
+            4.599999904632568,
+            4.599999904632568,
+            0.20499999821186066
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.599999904632568,
+            -0.019999999552965164,
+            -4.599999904632568
+          ],
+          [
+            4.599999904632568,
+            0.20499999821186066,
+            4.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.6000001224441975,
+        "Material": "FrostedIvory_ArchitecturalStone",
+        "Materials": [
+          "FrostedIvory_ArchitecturalStone"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_BasePlate_LOD1.glb",
+        "SHA256": "d368cb93fd915eefb3b19bf38a593550518144f1af1fc31f870303b48e821afb",
+        "Bytes": 13552
+      },
+      "Exhibit:TankStarterA:Pedestal": {
+        "PieceId": "Exhibit:TankStarterA:Pedestal",
+        "Object": "Exhibit_TankStarterA_Pedestal",
+        "Role": "Pedestal",
+        "Triangles": 380,
+        "VertexCount": 192,
+        "BoundsBlender": [
+          [
+            -4.530572414398193,
+            -4.530572414398193,
+            0.20499999821186066
+          ],
+          [
+            4.530572414398193,
+            4.530572414398193,
+            1.149999976158142
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.530572414398193,
+            0.20499999821186066,
+            -4.530572414398193
+          ],
+          [
+            4.530572414398193,
+            1.149999976158142,
+            4.530572414398193
+          ]
+        ],
+        "MaxHorizontalRadius": 4.530572446105461,
+        "Material": "DeepOceanBlue_Satin",
+        "Materials": [
+          "DeepOceanBlue_Satin"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Pedestal_LOD1.glb",
+        "SHA256": "7c14d695e33051b40b41f57310d9bef7d4e511d8277582d8f675483d23167de4",
+        "Bytes": 20416
+      },
+      "Exhibit:TankStarterA:ServicePanel": {
+        "PieceId": "Exhibit:TankStarterA:ServicePanel",
+        "Object": "Exhibit_TankStarterA_ServicePanel",
+        "Role": "ServicePanel",
+        "Triangles": 108,
+        "VertexCount": 56,
+        "BoundsBlender": [
+          [
+            -0.7099999785423279,
+            -4.510000228881836,
+            0.35999998450279236
+          ],
+          [
+            0.7099999785423279,
+            -4.210000038146973,
+            1.0399999618530273
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -0.7099999785423279,
+            0.35999998450279236,
+            4.210000038146973
+          ],
+          [
+            0.7099999785423279,
+            1.0399999618530273,
+            4.510000228881836
+          ]
+        ],
+        "MaxHorizontalRadius": 4.557315769949984,
+        "Material": "DuskyTeal_ArchitecturalTrim",
+        "Materials": [
+          "DuskyTeal_ArchitecturalTrim"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_ServicePanel_LOD1.glb",
+        "SHA256": "8172caa7ac6fae1fee7ff7962a5608098efc30684f94b54cb039b6223fde65af",
+        "Bytes": 9092
+      },
+      "Exhibit:TankStarterA:LifeSupport": {
+        "PieceId": "Exhibit:TankStarterA:LifeSupport",
+        "Object": "Exhibit_TankStarterA_LifeSupport",
+        "Role": "LifeSupportUnit",
+        "Triangles": 108,
+        "VertexCount": 56,
+        "BoundsBlender": [
+          [
+            2.510939836502075,
+            -3.5843207836151123,
+            0.3700000047683716
+          ],
+          [
+            3.5843207836151123,
+            -2.510939836502075,
+            1.090000033378601
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            2.510939836502075,
+            0.3700000047683716,
+            2.510939836502075
+          ],
+          [
+            3.5843207836151123,
+            1.090000033378601,
+            3.5843207836151123
+          ]
+        ],
+        "MaxHorizontalRadius": 4.549813331761269,
+        "Material": "GraphiteOcean_ThinSupport",
+        "Materials": [
+          "GraphiteOcean_ThinSupport"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_LifeSupport_LOD1.glb",
+        "SHA256": "06d3f35d2b511335da3d68e63d9224c8becf1c41699f06def6d143faaef69b38",
+        "Bytes": 9128
+      },
+      "Exhibit:TankStarterA:LowerFrame": {
+        "PieceId": "Exhibit:TankStarterA:LowerFrame",
+        "Object": "Exhibit_TankStarterA_LowerFrame",
+        "Role": "LowerRim",
+        "Triangles": 256,
+        "VertexCount": 128,
+        "BoundsBlender": [
+          [
+            -4.550000190734863,
+            -4.550000190734863,
+            1.149999976158142
+          ],
+          [
+            4.550000190734863,
+            4.550000190734863,
+            1.440000057220459
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.550000190734863,
+            1.149999976158142,
+            -4.550000190734863
+          ],
+          [
+            4.550000190734863,
+            1.440000057220459,
+            4.550000190734863
+          ]
+        ],
+        "MaxHorizontalRadius": 4.550000190734863,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_LowerFrame_LOD1.glb",
+        "SHA256": "41cc038b0876e56b2fe3be04481e142262e09496a0fb6256687542f45daf3b6b",
+        "Bytes": 12020
+      },
+      "Exhibit:TankStarterA:LowerAccent": {
+        "PieceId": "Exhibit:TankStarterA:LowerAccent",
+        "Object": "Exhibit_TankStarterA_LowerAccent",
+        "Role": "LowerAccent",
+        "Triangles": 256,
+        "VertexCount": 128,
+        "BoundsBlender": [
+          [
+            -4.59499979019165,
+            -4.59499979019165,
+            1.2450000047683716
+          ],
+          [
+            4.59499979019165,
+            4.59499979019165,
+            1.3350000381469727
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.59499979019165,
+            1.2450000047683716,
+            -4.59499979019165
+          ],
+          [
+            4.59499979019165,
+            1.3350000381469727,
+            4.59499979019165
+          ]
+        ],
+        "MaxHorizontalRadius": 4.595000141787942,
+        "Material": "SeaGlassAqua_Accent",
+        "Materials": [
+          "SeaGlassAqua_Accent"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_LowerAccent_LOD1.glb",
+        "SHA256": "c3dce33c5bc1c8205db788d8df37054d44f64fc9f92ffb97a58f1d04e8c9f8d1",
+        "Bytes": 12104
+      },
+      "Exhibit:TankStarterA:Glass:01": {
+        "PieceId": "Exhibit:TankStarterA:Glass:01",
+        "Object": "Exhibit_TankStarterA_Glass_01",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            1.699114441871643,
+            1.699114441871643,
+            1.3949999809265137
+          ],
+          [
+            4.199032306671143,
+            4.199032306671143,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.699114441871643,
+            1.3949999809265137,
+            -4.199032306671143
+          ],
+          [
+            4.199032306671143,
+            5.480000019073486,
+            -1.699114441871643
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_01_LOD1.glb",
+        "SHA256": "8c4d67351018504afd963d68ec26f7c415a4f0c00f7e9a744a7bf2c66af30979",
+        "Bytes": 3800
+      },
+      "Exhibit:TankStarterA:Glass:02": {
+        "PieceId": "Exhibit:TankStarterA:Glass:02",
+        "Object": "Exhibit_TankStarterA_Glass_02",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -1.7392961978912354,
+            4.102025032043457,
+            1.3949999809265137
+          ],
+          [
+            1.7392961978912354,
+            4.545000076293945,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.7392961978912354,
+            1.3949999809265137,
+            -4.545000076293945
+          ],
+          [
+            1.7392961978912354,
+            5.480000019073486,
+            -4.102025032043457
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_02_LOD1.glb",
+        "SHA256": "1ebc9329701d790c38644c5375a0d32f108b1d2817e262135311c4fbd3ed4a35",
+        "Bytes": 3808
+      },
+      "Exhibit:TankStarterA:Glass:03": {
+        "PieceId": "Exhibit:TankStarterA:Glass:03",
+        "Object": "Exhibit_TankStarterA_Glass_03",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -4.199032306671143,
+            1.699114441871643,
+            1.3949999809265137
+          ],
+          [
+            -1.699114441871643,
+            4.199032306671143,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.199032306671143,
+            1.3949999809265137,
+            -4.199032306671143
+          ],
+          [
+            -1.699114441871643,
+            5.480000019073486,
+            -1.699114441871643
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_03_LOD1.glb",
+        "SHA256": "16de745ef60b82dfd988b78d8b808ca1b38be67537844b13fcc2a3217fa77dc7",
+        "Bytes": 3804
+      },
+      "Exhibit:TankStarterA:Glass:04": {
+        "PieceId": "Exhibit:TankStarterA:Glass:04",
+        "Object": "Exhibit_TankStarterA_Glass_04",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -4.545000076293945,
+            -1.7392961978912354,
+            1.3949999809265137
+          ],
+          [
+            -4.102025032043457,
+            1.7392961978912354,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.545000076293945,
+            1.3949999809265137,
+            -1.7392961978912354
+          ],
+          [
+            -4.102025032043457,
+            5.480000019073486,
+            1.7392961978912354
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_04_LOD1.glb",
+        "SHA256": "1e1293a95fcc8b0d4b03bf45abc31a23c713dd02de4ef1d1bcebc62a3e70cddf",
+        "Bytes": 3808
+      },
+      "Exhibit:TankStarterA:Glass:05": {
+        "PieceId": "Exhibit:TankStarterA:Glass:05",
+        "Object": "Exhibit_TankStarterA_Glass_05",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -4.199032306671143,
+            -4.199032306671143,
+            1.3949999809265137
+          ],
+          [
+            -1.699114441871643,
+            -1.699114441871643,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.199032306671143,
+            1.3949999809265137,
+            1.699114441871643
+          ],
+          [
+            -1.699114441871643,
+            5.480000019073486,
+            4.199032306671143
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_05_LOD1.glb",
+        "SHA256": "9663c0634879d5880876a2004fd3d65059ecba7ae173dd5766896c478e9085f5",
+        "Bytes": 3800
+      },
+      "Exhibit:TankStarterA:Glass:06": {
+        "PieceId": "Exhibit:TankStarterA:Glass:06",
+        "Object": "Exhibit_TankStarterA_Glass_06",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -1.7392961978912354,
+            -4.545000076293945,
+            1.3949999809265137
+          ],
+          [
+            1.7392961978912354,
+            -4.102025032043457,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.7392961978912354,
+            1.3949999809265137,
+            4.102025032043457
+          ],
+          [
+            1.7392961978912354,
+            5.480000019073486,
+            4.545000076293945
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_06_LOD1.glb",
+        "SHA256": "5ba7b9c146a1c1794c65b36b93a2590f72edbe4921b95e792ce59222933707c6",
+        "Bytes": 3804
+      },
+      "Exhibit:TankStarterA:Glass:07": {
+        "PieceId": "Exhibit:TankStarterA:Glass:07",
+        "Object": "Exhibit_TankStarterA_Glass_07",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            1.699114441871643,
+            -4.199032306671143,
+            1.3949999809265137
+          ],
+          [
+            4.199032306671143,
+            -1.699114441871643,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.699114441871643,
+            1.3949999809265137,
+            1.699114441871643
+          ],
+          [
+            4.199032306671143,
+            5.480000019073486,
+            4.199032306671143
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000155287711,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_07_LOD1.glb",
+        "SHA256": "50ed28490bf70c9bad04a2a61511bb97a3633b4da8f49dc6ee2388e19e0869da",
+        "Bytes": 3796
+      },
+      "Exhibit:TankStarterA:Glass:08": {
+        "PieceId": "Exhibit:TankStarterA:Glass:08",
+        "Object": "Exhibit_TankStarterA_Glass_08",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            4.102025032043457,
+            -1.7392961978912354,
+            1.3949999809265137
+          ],
+          [
+            4.545000076293945,
+            1.7392961978912354,
+            5.480000019073486
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            4.102025032043457,
+            1.3949999809265137,
+            -1.7392961978912354
+          ],
+          [
+            4.545000076293945,
+            5.480000019073486,
+            1.7392961978912354
+          ]
+        ],
+        "MaxHorizontalRadius": 4.54500015115759,
+        "Material": "ClearAqua_GlassPanel",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Glass_08_LOD1.glb",
+        "SHA256": "0442f3758ed87e2a573bfb375c68b81e290e7ccebbdbf5aab79f92728e224b90",
+        "Bytes": 3804
+      },
+      "Exhibit:TankStarterA:Support:01": {
+        "PieceId": "Exhibit:TankStarterA:Support:01",
+        "Object": "Exhibit_TankStarterA_Support_01",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            4.067916393280029,
+            1.5816617012023926,
+            1.2599999904632568
+          ],
+          [
+            4.293193340301514,
+            1.881623387336731,
+            1.6100000143051147
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            4.067916393280029,
+            1.2599999904632568,
+            -1.881623387336731
+          ],
+          [
+            4.293193340301514,
+            1.6100000143051147,
+            -1.5816617012023926
+          ]
+        ],
+        "MaxHorizontalRadius": 4.592984574201324,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Support_01_LOD1.glb",
+        "SHA256": "98b7f01dfcaea25b5721629eb63646b018761b88d89404e1dfae5898eb3c885f",
+        "Bytes": 3232
+      },
+      "Exhibit:TankStarterA:Support:02": {
+        "PieceId": "Exhibit:TankStarterA:Support:02",
+        "Object": "Exhibit_TankStarterA_Support_02",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -1.8797099590301514,
+            4.072535991668701,
+            5.269999980926514
+          ],
+          [
+            -1.5835751295089722,
+            4.288573741912842,
+            5.599999904632568
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.8797099590301514,
+            5.269999980926514,
+            -4.288573741912842
+          ],
+          [
+            -1.5835751295089722,
+            5.599999904632568,
+            -4.072535991668701
+          ]
+        ],
+        "MaxHorizontalRadius": 4.5879866469656445,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Support_02_LOD1.glb",
+        "SHA256": "36069896ef2cb7812be8dadab2b1b70922751a6b2afe8897a40d42f4ef06bf1e",
+        "Bytes": 3232
+      },
+      "Exhibit:TankStarterA:Support:03": {
+        "PieceId": "Exhibit:TankStarterA:Support:03",
+        "Object": "Exhibit_TankStarterA_Support_03",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            -4.293193340301514,
+            -1.881623387336731,
+            1.2599999904632568
+          ],
+          [
+            -4.067916393280029,
+            -1.5816617012023926,
+            1.6100000143051147
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.293193340301514,
+            1.2599999904632568,
+            1.5816617012023926
+          ],
+          [
+            -4.067916393280029,
+            1.6100000143051147,
+            1.881623387336731
+          ]
+        ],
+        "MaxHorizontalRadius": 4.592984574201324,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Support_03_LOD1.glb",
+        "SHA256": "3823cae0763cbc188cfd27ee0b6ec978f531dc4742bc99b854044e814665a4f3",
+        "Bytes": 3232
+      },
+      "Exhibit:TankStarterA:Support:04": {
+        "PieceId": "Exhibit:TankStarterA:Support:04",
+        "Object": "Exhibit_TankStarterA_Support_04",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "VertexCount": 20,
+        "BoundsBlender": [
+          [
+            1.5835751295089722,
+            -4.288573741912842,
+            5.269999980926514
+          ],
+          [
+            1.8797099590301514,
+            -4.072535991668701,
+            5.599999904632568
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.5835751295089722,
+            5.269999980926514,
+            4.072535991668701
+          ],
+          [
+            1.8797099590301514,
+            5.599999904632568,
+            4.288573741912842
+          ]
+        ],
+        "MaxHorizontalRadius": 4.5879866469656445,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Support_04_LOD1.glb",
+        "SHA256": "4b4a13873afcae27d31b887d4dc4c7b0899706bbfc3a6ebf79e2b7e8b4eed487",
+        "Bytes": 3228
+      },
+      "Exhibit:TankStarterA:UpperFrame": {
+        "PieceId": "Exhibit:TankStarterA:UpperFrame",
+        "Object": "Exhibit_TankStarterA_UpperFrame",
+        "Role": "UpperRim",
+        "Triangles": 256,
+        "VertexCount": 128,
+        "BoundsBlender": [
+          [
+            -4.579999923706055,
+            -4.579999923706055,
+            5.429999828338623
+          ],
+          [
+            4.579999923706055,
+            4.579999923706055,
+            5.639999866485596
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.579999923706055,
+            5.429999828338623,
+            -4.579999923706055
+          ],
+          [
+            4.579999923706055,
+            5.639999866485596,
+            4.579999923706055
+          ]
+        ],
+        "MaxHorizontalRadius": 4.580000178325349,
+        "Material": "LightPearl_EnamelFrame",
+        "Materials": [
+          "LightPearl_EnamelFrame"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_UpperFrame_LOD1.glb",
+        "SHA256": "730ff67fd5c9760cc2d527246db2067ad0f1474eddcab348b6283b2964302408",
+        "Bytes": 12020
+      },
+      "Exhibit:TankStarterA:UpperLip": {
+        "PieceId": "Exhibit:TankStarterA:UpperLip",
+        "Object": "Exhibit_TankStarterA_UpperLip",
+        "Role": "UpperLip",
+        "Triangles": 256,
+        "VertexCount": 128,
+        "BoundsBlender": [
+          [
+            -4.599999904632568,
+            -4.599999904632568,
+            5.639999866485596
+          ],
+          [
+            4.599999904632568,
+            4.599999904632568,
+            5.699999809265137
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.599999904632568,
+            5.639999866485596,
+            -4.599999904632568
+          ],
+          [
+            4.599999904632568,
+            5.699999809265137,
+            4.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.6000001224441975,
+        "Material": "DuskyTeal_ArchitecturalTrim",
+        "Materials": [
+          "DuskyTeal_ArchitecturalTrim"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_UpperLip_LOD1.glb",
+        "SHA256": "76768a7c948920c01f104933bac8fc983d3daaa24e035897a8ae85d677164ab4",
+        "Bytes": 12024
+      },
+      "Exhibit:TankStarterA:Light:01": {
+        "PieceId": "Exhibit:TankStarterA:Light:01",
+        "Object": "Exhibit_TankStarterA_Light_01",
+        "Role": "IndividualTankLight",
+        "Triangles": 60,
+        "VertexCount": 32,
+        "BoundsBlender": [
+          [
+            -1.5924488306045532,
+            1.780840516090393,
+            5.5
+          ],
+          [
+            4.049129486083984,
+            4.4201154708862305,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.5924488306045532,
+            5.5,
+            -4.4201154708862305
+          ],
+          [
+            4.049129486083984,
+            5.590000152587891,
+            -1.780840516090393
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000185427172,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Light_01_LOD1.glb",
+        "SHA256": "e601be1af9e49a2d4457d2df01ee8f52afd2f25c26cbe66cb7e89688e4021fdc",
+        "Bytes": 4120
+      },
+      "Exhibit:TankStarterA:Light:02": {
+        "PieceId": "Exhibit:TankStarterA:Light:02",
+        "Object": "Exhibit_TankStarterA_Light_02",
+        "Role": "IndividualTankLight",
+        "Triangles": 60,
+        "VertexCount": 32,
+        "BoundsBlender": [
+          [
+            -4.4201154708862305,
+            -1.5924488306045532,
+            5.5
+          ],
+          [
+            -1.780840516090393,
+            4.049129486083984,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.4201154708862305,
+            5.5,
+            -4.049129486083984
+          ],
+          [
+            -1.780840516090393,
+            5.590000152587891,
+            1.5924488306045532
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000185427172,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Light_02_LOD1.glb",
+        "SHA256": "98fd4049f447199d62f1b985268082f3d863203b1bbde531bfaffe09ec825d2b",
+        "Bytes": 4120
+      },
+      "Exhibit:TankStarterA:Light:03": {
+        "PieceId": "Exhibit:TankStarterA:Light:03",
+        "Object": "Exhibit_TankStarterA_Light_03",
+        "Role": "IndividualTankLight",
+        "Triangles": 60,
+        "VertexCount": 32,
+        "BoundsBlender": [
+          [
+            -4.049129486083984,
+            -4.4201154708862305,
+            5.5
+          ],
+          [
+            1.5924488306045532,
+            -1.780840516090393,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.049129486083984,
+            5.5,
+            1.780840516090393
+          ],
+          [
+            1.5924488306045532,
+            5.590000152587891,
+            4.4201154708862305
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000185427172,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Light_03_LOD1.glb",
+        "SHA256": "d3355441f80d2165694b8a5737fdc4422de45be7e4fe8daf4deb2f1a24593565",
+        "Bytes": 4120
+      },
+      "Exhibit:TankStarterA:Light:04": {
+        "PieceId": "Exhibit:TankStarterA:Light:04",
+        "Object": "Exhibit_TankStarterA_Light_04",
+        "Role": "IndividualTankLight",
+        "Triangles": 60,
+        "VertexCount": 32,
+        "BoundsBlender": [
+          [
+            1.780840516090393,
+            -4.049129486083984,
+            5.5
+          ],
+          [
+            4.4201154708862305,
+            1.5924488306045532,
+            5.590000152587891
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.780840516090393,
+            5.5,
+            -1.5924488306045532
+          ],
+          [
+            4.4201154708862305,
+            5.590000152587891,
+            4.049129486083984
+          ]
+        ],
+        "MaxHorizontalRadius": 4.430000185427172,
+        "Material": "SoftAquaWhite_TankLamp",
+        "Materials": [
+          "SoftAquaWhite_TankLamp"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Light_04_LOD1.glb",
+        "SHA256": "0e3ed388f4e30a50430b5834580a4bbc14a8bbe6e40d0c6befdbac76d1b858d6",
+        "Bytes": 4120
+      },
+      "Exhibit:TankStarterA:WaterFill": {
+        "PieceId": "Exhibit:TankStarterA:WaterFill",
+        "Object": "Exhibit_TankStarterA_WaterFill",
+        "Role": "SealedTranslucentWaterVolumeVisual",
+        "Triangles": 316,
+        "VertexCount": 160,
+        "BoundsBlender": [
+          [
+            -4.425000190734863,
+            -4.425000190734863,
+            1.1510000228881836
+          ],
+          [
+            4.425000190734863,
+            4.425000190734863,
+            5.492000102996826
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.425000190734863,
+            1.1510000228881836,
+            -4.425000190734863
+          ],
+          [
+            4.425000190734863,
+            5.492000102996826,
+            4.425000190734863
+          ]
+        ],
+        "MaxHorizontalRadius": 4.425000190734863,
+        "Material": "ClearBlueWaterVolume",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_WaterFill_LOD1.glb",
+        "SHA256": "57e3022383a671e9675cd0d92948ebe8574e86edbd87c1ce62a635a5e4078524",
+        "Bytes": 16372
+      },
+      "Exhibit:TankStarterA:Substrate": {
+        "PieceId": "Exhibit:TankStarterA:Substrate",
+        "Object": "Exhibit_TankStarterA_Substrate",
+        "Role": "ShallowSubstrate",
+        "Triangles": 252,
+        "VertexCount": 128,
+        "BoundsBlender": [
+          [
+            -4.360000133514404,
+            -4.360000133514404,
+            1.1399999856948853
+          ],
+          [
+            4.360000133514404,
+            4.360000133514404,
+            1.4049999713897705
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -4.360000133514404,
+            1.1399999856948853,
+            -4.360000133514404
+          ],
+          [
+            4.360000133514404,
+            1.4049999713897705,
+            4.360000133514404
+          ]
+        ],
+        "MaxHorizontalRadius": 4.360000133514404,
+        "Material": "PaleRiverSand",
+        "Materials": [
+          "PaleRiverSand"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Substrate_LOD1.glb",
+        "SHA256": "a1bfa67f87aed62d439d7e624ec1416371f37d67e34c18e8d1698a775d12fa6d",
+        "Bytes": 13532
+      },
+      "Exhibit:TankStarterA:HabitatStone:01": {
+        "PieceId": "Exhibit:TankStarterA:HabitatStone:01",
+        "Object": "Exhibit_TankStarterA_HabitatStone_01",
+        "Role": "HabitatStone",
+        "Triangles": 20,
+        "VertexCount": 12,
+        "BoundsBlender": [
+          [
+            -2.2635645866394043,
+            -3.395146369934082,
+            1.3899999856948853
+          ],
+          [
+            -1.3839441537857056,
+            -2.6588873863220215,
+            1.975662112236023
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -2.2635645866394043,
+            1.3899999856948853,
+            2.6588873863220215
+          ],
+          [
+            -1.3839441537857056,
+            1.975662112236023,
+            3.395146369934082
+          ]
+        ],
+        "MaxHorizontalRadius": 3.927972708404523,
+        "Material": "WeatheredRiverSlate",
+        "Materials": [
+          "WeatheredRiverSlate"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_HabitatStone_01_LOD1.glb",
+        "SHA256": "bb4bc4f8e27ae7780c85b0d1d32c5a35f40f8165f70152125ebd1d7e0379322c",
+        "Bytes": 3544
+      },
+      "Exhibit:TankStarterA:HabitatStone:02": {
+        "PieceId": "Exhibit:TankStarterA:HabitatStone:02",
+        "Object": "Exhibit_TankStarterA_HabitatStone_02",
+        "Role": "HabitatStone",
+        "Triangles": 20,
+        "VertexCount": 12,
+        "BoundsBlender": [
+          [
+            1.3996778726577759,
+            -3.3920438289642334,
+            1.3900001049041748
+          ],
+          [
+            2.1965575218200684,
+            -2.6765871047973633,
+            1.8826829195022583
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            1.3996778726577759,
+            1.3900001049041748,
+            2.6765871047973633
+          ],
+          [
+            2.1965575218200684,
+            1.8826829195022583,
+            3.3920438289642334
+          ]
+        ],
+        "MaxHorizontalRadius": 3.9025243281639472,
+        "Material": "WarmRiverStone",
+        "Materials": [
+          "WarmRiverStone"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_HabitatStone_02_LOD1.glb",
+        "SHA256": "fce9f123572261b86bb24acf3b79c8eaaeed4936b1ab2466924073d99c4a2298",
+        "Bytes": 3536
+      },
+      "Exhibit:TankStarterA:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankStarterA:HabitatPlant:01",
+        "Object": "Exhibit_TankStarterA_HabitatPlant_01",
+        "Role": "HabitatPlant",
+        "Triangles": 168,
+        "VertexCount": 96,
+        "BoundsBlender": [
+          [
+            -1.4871896505355835,
+            -3.685500383377075,
+            1.3899999856948853
+          ],
+          [
+            -0.6999917030334473,
+            -2.8763396739959717,
+            2.9291131496429443
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.4871896505355835,
+            1.3899999856948853,
+            2.8763396739959717
+          ],
+          [
+            -0.6999917030334473,
+            2.9291131496429443,
+            3.685500383377075
+          ]
+        ],
+        "MaxHorizontalRadius": 3.8855895879119204,
+        "Material": "FreshRiverGreen",
+        "Materials": [
+          "FreshRiverGreen"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_HabitatPlant_01_LOD1.glb",
+        "SHA256": "c6ecceff69cdd889958e03dc13f4b2650cb13cacdc6781d8ef0636d3c4329a29",
+        "Bytes": 10360
+      },
+      "Exhibit:TankStarterA:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankStarterA:HabitatPlant:02",
+        "Object": "Exhibit_TankStarterA_HabitatPlant_02",
+        "Role": "HabitatPlant",
+        "Triangles": 168,
+        "VertexCount": 96,
+        "BoundsBlender": [
+          [
+            0.6480962634086609,
+            -3.6417078971862793,
+            1.3899999856948853
+          ],
+          [
+            1.502435564994812,
+            -2.7811086177825928,
+            2.9445912837982178
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            0.6480962634086609,
+            1.3899999856948853,
+            2.7811086177825928
+          ],
+          [
+            1.502435564994812,
+            2.9445912837982178,
+            3.6417078971862793
+          ]
+        ],
+        "MaxHorizontalRadius": 3.8259354064393665,
+        "Material": "FreshOliveLeaf",
+        "Materials": [
+          "FreshOliveLeaf"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_HabitatPlant_02_LOD1.glb",
+        "SHA256": "d0f6768fc5d9bd3ccd6fe1014327e8403071e58a97a4068a19901be31d9dfb9a",
+        "Bytes": 10356
+      },
+      "Exhibit:TankStarterA:Nameplate": {
+        "PieceId": "Exhibit:TankStarterA:Nameplate",
+        "Object": "Exhibit_TankStarterA_Nameplate",
+        "Role": "BlankDynamicPlaque",
+        "Triangles": 108,
+        "VertexCount": 56,
+        "BoundsBlender": [
+          [
+            -0.8100000023841858,
+            4.265000343322754,
+            0.48499998450279236
+          ],
+          [
+            0.8100000023841858,
+            4.494999885559082,
+            1.034999966621399
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -0.8100000023841858,
+            0.48499998450279236,
+            -4.494999885559082
+          ],
+          [
+            0.8100000023841858,
+            1.034999966621399,
+            -4.265000343322754
+          ]
+        ],
+        "MaxHorizontalRadius": 4.559632545423955,
+        "Material": "MatteWarmPearl_DisplayPlaque",
+        "Materials": [
+          "MatteWarmPearl_DisplayPlaque"
+        ],
+        "File": "models/LOD1/Exhibit_TankStarterA_Nameplate_LOD1.glb",
+        "SHA256": "9070b273c9d3915922df80cd5e3fb9599564373ce7acaa8a521fb3b878f8b4bc",
+        "Bytes": 9048
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/LOD1/StarterA_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "67ffb2438a2b7cfd8e3fc463575c4998790322d36471a946884042608938be34",
+      "Bytes": 204964
+    },
+    "Triangles": 3596,
+    "MaxLeafTriangles": 380
+  },
+  "PieceCount": 31,
+  "TankOriginPlotXYZ": [
+    -8.8,
+    0.12,
+    -12.8
+  ],
+  "TankYaw": -90,
+  "OuterRadius": 4.6,
+  "Height": 5.7,
+  "CertifiedWetBoxRoblox": {
+    "Center": [
+      0,
+      3.45,
+      0
+    ],
+    "Size": [
+      7.2,
+      4.0,
+      4.2
+    ]
+  },
+  "PrivateFunctionalWetRequiredPieceIds": [
+    "Exhibit:TankStarterA:BasePlate",
+    "Exhibit:TankStarterA:Pedestal",
+    "Exhibit:TankStarterA:LifeSupport",
+    "Exhibit:TankStarterA:LowerFrame",
+    "Exhibit:TankStarterA:Glass:01",
+    "Exhibit:TankStarterA:Glass:02",
+    "Exhibit:TankStarterA:Glass:03",
+    "Exhibit:TankStarterA:Glass:04",
+    "Exhibit:TankStarterA:Glass:05",
+    "Exhibit:TankStarterA:Glass:06",
+    "Exhibit:TankStarterA:Glass:07",
+    "Exhibit:TankStarterA:Glass:08",
+    "Exhibit:TankStarterA:Support:01",
+    "Exhibit:TankStarterA:Support:02",
+    "Exhibit:TankStarterA:Support:03",
+    "Exhibit:TankStarterA:Support:04",
+    "Exhibit:TankStarterA:UpperFrame",
+    "Exhibit:TankStarterA:WaterFill"
+  ],
+  "PaidCompletionPieceIds": [
+    "Exhibit:TankStarterA:BasePlate",
+    "Exhibit:TankStarterA:Pedestal",
+    "Exhibit:TankStarterA:ServicePanel",
+    "Exhibit:TankStarterA:LifeSupport",
+    "Exhibit:TankStarterA:LowerFrame",
+    "Exhibit:TankStarterA:LowerAccent",
+    "Exhibit:TankStarterA:Glass:01",
+    "Exhibit:TankStarterA:Glass:02",
+    "Exhibit:TankStarterA:Glass:03",
+    "Exhibit:TankStarterA:Glass:04",
+    "Exhibit:TankStarterA:Glass:05",
+    "Exhibit:TankStarterA:Glass:06",
+    "Exhibit:TankStarterA:Glass:07",
+    "Exhibit:TankStarterA:Glass:08",
+    "Exhibit:TankStarterA:Support:01",
+    "Exhibit:TankStarterA:Support:02",
+    "Exhibit:TankStarterA:Support:03",
+    "Exhibit:TankStarterA:Support:04",
+    "Exhibit:TankStarterA:UpperFrame",
+    "Exhibit:TankStarterA:UpperLip",
+    "Exhibit:TankStarterA:Light:01",
+    "Exhibit:TankStarterA:Light:02",
+    "Exhibit:TankStarterA:Light:03",
+    "Exhibit:TankStarterA:Light:04",
+    "Exhibit:TankStarterA:WaterFill",
+    "Exhibit:TankStarterA:Substrate",
+    "Exhibit:TankStarterA:HabitatStone:01",
+    "Exhibit:TankStarterA:HabitatStone:02",
+    "Exhibit:TankStarterA:HabitatPlant:01",
+    "Exhibit:TankStarterA:HabitatPlant:02",
+    "Exhibit:TankStarterA:Nameplate"
+  ],
+  "DecorativeLaterPieceIds": [
+    "Exhibit:TankStarterA:ServicePanel",
+    "Exhibit:TankStarterA:LowerAccent",
+    "Exhibit:TankStarterA:UpperLip",
+    "Exhibit:TankStarterA:Light:01",
+    "Exhibit:TankStarterA:Light:02",
+    "Exhibit:TankStarterA:Light:03",
+    "Exhibit:TankStarterA:Light:04",
+    "Exhibit:TankStarterA:Substrate",
+    "Exhibit:TankStarterA:HabitatStone:01",
+    "Exhibit:TankStarterA:HabitatStone:02",
+    "Exhibit:TankStarterA:HabitatPlant:01",
+    "Exhibit:TankStarterA:HabitatPlant:02",
+    "Exhibit:TankStarterA:Nameplate"
+  ],
+  "NoPrebakedSpecimensOrPrices": true,
+  "WaterVisualIsSingleDistinctPurchasedNonCollidingVolume": true,
+  "ClearGlassAlpha": 0.022,
+  "InvisibleFlushPaneCapAlpha": 0.0,
+  "NoOpaqueMiddleViewingFaceSupports": true,
+  "BlueWaterAlpha": 0.048,
+  "WaterSurfaceAlpha": 0.112,
+  "SeparateAssembledProofNotPurchaseAsset": true,
+  "BlenderVersion": "4.3.2"
+}

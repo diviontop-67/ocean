@@ -1,0 +1,54 @@
+{
+  "View": "FullReservoir",
+  "TankGLBSHA256": "75090ffb95f0ef686256442d162d6612bf942691814e37131ea600c51e29f8c1",
+  "ActualRenderSHA256": "4e6498ff1888e7d7c064f635a1ef38dd98e10f4612fd71558d60161d3180c69c",
+  "ActualResolution": [
+    900,
+    720
+  ],
+  "ActualNewGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+  "ActualHorizontalGlassDeckRemovedAndTrueCircularVault": true,
+  "Renderer": "Blender Cycles CPU actual fresh GLB imports; exact raw material factors unchanged",
+  "BossPreview": {
+    "PreviewOnly": true,
+    "ActualApprovedMiremawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+    "ActualSourceSampleFileSHA256": "8b456d558e0acff68dacd4be0c9ab32592df50d51fabb4f970329b4a6145e012",
+    "ActualSourcePoseIndex": 128,
+    "SourceMode": {
+      "Reduced": false,
+      "Speed": 0.45
+    },
+    "OrbitSampleA": 1.5707963267948966,
+    "ActualScale": 0.3997334541024128,
+    "CenterTankBlender": [
+      1.714505461270337e-16,
+      -0.8500000238418579,
+      13.32581615447998
+    ],
+    "ActualPoseBoundsTankBlender": [
+      [
+        -3.820441508894147,
+        -12.78204625773131,
+        9.620727725574199
+      ],
+      [
+        4.819287431589878,
+        10.463125188503001,
+        17.030903433333748
+      ]
+    ],
+    "ActualPriorContinuousTranslationProofSHA256": "d75d6b7b4679a718c945bd10b354414e8120ccce5f73f7ee56e5ffe28ba153f1",
+    "ActualExpandedFullContinuousFitSHA256": "8a30bea0936515a04a82c417dbfc06dd28782f202256145839561e36b2838e04",
+    "ActualPreviewUsesCertified20x11x28Point8PhysicalWaterFit": true,
+    "ExpandedMarkerProposedSourceOnly": true
+  },
+  "CameraBlender": [
+    35.0,
+    -43.0,
+    18.5
+  ],
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "UnifiedBuildingFinal": false,
+  "Note": "Standalone source exhibit demonstration only; exact actual approved boss model loaded separately for previews, never baked into tank GLB. Whole architectural building not implied."
+}

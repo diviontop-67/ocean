@@ -1,0 +1,457 @@
+{
+  "Schema": "TempestTideCommonIslandPublicMarketAdditiveArtV1",
+  "Status": "Verified actual common island art only; private unified shell not yet placed; native QA pending",
+  "ArtFamilyCount": 5,
+  "NoPrivatePlotArchitectureChanged": true,
+  "NoNativeAssetIDsOrActivation": true,
+  "NoGameplayOrPhysicsAuthorityChange": true,
+  "NoFakeMerchantAvatar": true,
+  "PriorApprovedIslandAssetBytesPreserved": true,
+  "PriorApprovedCompactShopArchitecturesAndPortPreserved": true,
+  "ExactPublicPlan": {
+    "Path": "PUBLIC_MARKET_COMMON_PLAN.json",
+    "SHA256": "89c8740884e3935ca37bab5f546a7af74acaa54ad77033ef1c64496bc81c0428",
+    "Bytes": 12811
+  },
+  "ExactFreshRawProof": {
+    "Path": "reports/ACTUAL_PUBLIC_MARKET_FRESH_GLTF_ROUTE_PROOF.json",
+    "SHA256": "a981a2d94c2e41077da16dc2e875267f7c619b6b342f851154ee91f58d249b73",
+    "Bytes": 7056
+  },
+  "ExactNativeSourceAvatarWitness": {
+    "Path": "reports/EXACT_EXISTING_MERCHANT_AVATAR_SOURCE_WITNESS.json",
+    "SHA256": "d6ff46daa8cd7d0fa65f426e122424f83c106d289a2035bd1ab1ba2360f33ba2",
+    "Bytes": 5073
+  },
+  "ExactAssemblySourceManifest": {
+    "Path": "reports/ACTUAL_COMMON_PUBLIC_MARKET_ASSEMBLY_MANIFEST.json",
+    "SHA256": "929b06a8e6d867ca10e1c405f36bf2aa39ff6219fe5fbb65bcb2978bfd17025b",
+    "Bytes": 22776
+  },
+  "ExactActualCommonScene": {
+    "Path": "models/ActualCommonIslandPublicMarket_Assembly.blend",
+    "SHA256": "f9ad74781b9541d037aa05efb930764cc82cda19cd3c658a374909711d96dd35",
+    "Bytes": 3621786
+  },
+  "NewFamilies": [
+    {
+      "Family": "PublicMerchantCanopy_FrameDealer",
+      "ExactSourceMerchantId": "FrameDealer",
+      "ExactPlacement": [
+        -88,
+        0,
+        -10
+      ],
+      "YawDegrees": 180,
+      "DistinctRoofKind": "Gable",
+      "ExistingNativeOutfitKey": "Visitor_Collector_A",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_FrameDealer.blend",
+              "SHA256": "ca407f5bf4abe42fb509826035ab14baec82d31498adbb66f4d4dbeb6b9534f3",
+              "Bytes": 163637
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_FrameDealer.glb",
+              "SHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+              "Bytes": 488832
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameDealer_authored.json",
+              "SHA256": "54bf0f0c6e0bcf367fe8b37ed020a8b234a72e2fd5f67359bbcf39d8f0b51ff0",
+              "Bytes": 2514
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameDealer_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "c3fee1c57996e9d40d5c65906bcbd809578c406aade1515e70bc2ddcb21e31a1",
+              "Bytes": 52058
+            }
+          ],
+          "ActualTriangles": 8564,
+          "LargestSingleMeshTriangles": 1100,
+          "ActuallyGroundedComponents": 202,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        },
+        {
+          "Tier": "_LOD1",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_FrameDealer_LOD1.blend",
+              "SHA256": "bb82727ca62841eb0f6d363fdee9cf4276b5c6f5367610966344edea567ab109",
+              "Bytes": 155454
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_FrameDealer_LOD1.glb",
+              "SHA256": "74a3dd910ceac7f9497730c691c2b05348c4ede2316e77c316b9b99a6dd61d92",
+              "Bytes": 369948
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameDealer_LOD1_authored.json",
+              "SHA256": "9be14318bab09475c0324aa05b6ad73faa36d1bbc44089ac608b612d85f6faad",
+              "Bytes": 2513
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameDealer_LOD1_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "5a2f497f7a67144968697dd2a015dbe51b6eec5a0da3358d181d603e39bbb591",
+              "Bytes": 32156
+            }
+          ],
+          "ActualTriangles": 6388,
+          "LargestSingleMeshTriangles": 880,
+          "ActuallyGroundedComponents": 148,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        }
+      ]
+    },
+    {
+      "Family": "PublicMerchantCanopy_FrameEngineer",
+      "ExactSourceMerchantId": "FrameEngineer",
+      "ExactPlacement": [
+        -29,
+        0,
+        10
+      ],
+      "YawDegrees": 0,
+      "DistinctRoofKind": "LeanTo",
+      "ExistingNativeOutfitKey": "Visitor_Explorer_B",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_FrameEngineer.blend",
+              "SHA256": "a6ddc2bac20ff3fc9199ea8d7b8474e1d8c55dfcb5ec148771230cdc0281a526",
+              "Bytes": 167725
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_FrameEngineer.glb",
+              "SHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+              "Bytes": 465212
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameEngineer_authored.json",
+              "SHA256": "5e419eafcb610ef1186d006a2936d345c245746d5d8ee7814b420938c2df0208",
+              "Bytes": 2445
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameEngineer_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "5b0e9ee22d230009068bdb1029e77a907d7719ec974a305dd1d8ba9529a36cbf",
+              "Bytes": 47218
+            }
+          ],
+          "ActualTriangles": 8284,
+          "LargestSingleMeshTriangles": 1144,
+          "ActuallyGroundedComponents": 193,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        },
+        {
+          "Tier": "_LOD1",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_FrameEngineer_LOD1.blend",
+              "SHA256": "e43f96e0e7e12495b9434a09cada9cbf11e0e904508bd1893af0ee06854faacf",
+              "Bytes": 162970
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_FrameEngineer_LOD1.glb",
+              "SHA256": "cb156ce211cea93e67efab66a3dd6682d8d1e569a13c96f33d22db46fd5d37b0",
+              "Bytes": 367176
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameEngineer_LOD1_authored.json",
+              "SHA256": "e0edd2e854fff983316ab683c72b6a2b85ce6328030a79a1f8247d63255775c9",
+              "Bytes": 2446
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_FrameEngineer_LOD1_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "c1133134a12aa057af819680daab4273261922c47528f03f7bb6e84980b94dab",
+              "Bytes": 29087
+            }
+          ],
+          "ActualTriangles": 6496,
+          "LargestSingleMeshTriangles": 1144,
+          "ActuallyGroundedComponents": 148,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        }
+      ]
+    },
+    {
+      "Family": "PublicMerchantCanopy_UtilityDealer",
+      "ExactSourceMerchantId": "UtilityDealer",
+      "ExactPlacement": [
+        29,
+        0,
+        -10
+      ],
+      "YawDegrees": 180,
+      "DistinctRoofKind": "Hip",
+      "ExistingNativeOutfitKey": "Visitor_Casual_A",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_UtilityDealer.blend",
+              "SHA256": "524f4cd2f4f7203b3cf948cc932427d7d949f68bf305d9cd6949d09735c4b798",
+              "Bytes": 159342
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_UtilityDealer.glb",
+              "SHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+              "Bytes": 426732
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_UtilityDealer_authored.json",
+              "SHA256": "1329d40bbbe182a221eb8bd60174e1270fdcbc38ecc8cd8c6c69e8e173771306",
+              "Bytes": 2515
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_UtilityDealer_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "ed8cb7406fb249a2ece90263d45787a5ada1f60f578027ec16d530c0a762b78a",
+              "Bytes": 46343
+            }
+          ],
+          "ActualTriangles": 7596,
+          "LargestSingleMeshTriangles": 1100,
+          "ActuallyGroundedComponents": 184,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        },
+        {
+          "Tier": "_LOD1",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_UtilityDealer_LOD1.blend",
+              "SHA256": "dea9f3048eace83928f3bd62fe6398f6e9a84ac6aa0dd6ee12485180bab07302",
+              "Bytes": 150584
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_UtilityDealer_LOD1.glb",
+              "SHA256": "5d72e92cebc7c81f81b7e4937122f4152971cec9ca9580389a34d6e4a7dec394",
+              "Bytes": 319044
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_UtilityDealer_LOD1_authored.json",
+              "SHA256": "bdc51f6f2286025438f648c6dfc291f68f196ad0300788332155c242b34219bc",
+              "Bytes": 2515
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_UtilityDealer_LOD1_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "118dc2905cc6d0d6bba7152dcf1978c9c85f6f475d520b02a54f73c8c77790e3",
+              "Bytes": 28695
+            }
+          ],
+          "ActualTriangles": 5524,
+          "LargestSingleMeshTriangles": 924,
+          "ActuallyGroundedComponents": 142,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        }
+      ]
+    },
+    {
+      "Family": "PublicMerchantCanopy_GearDealer",
+      "ExactSourceMerchantId": "GearDealer",
+      "ExactPlacement": [
+        88,
+        0,
+        10
+      ],
+      "YawDegrees": 0,
+      "DistinctRoofKind": "AsymmetricGable",
+      "ExistingNativeOutfitKey": "Visitor_Explorer_A",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_GearDealer.blend",
+              "SHA256": "9fffe31b4ef5968fbaa6251efabd031801266df0f50fbee1307c1cf9a9737b1c",
+              "Bytes": 164655
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_GearDealer.glb",
+              "SHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+              "Bytes": 451252
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_GearDealer_authored.json",
+              "SHA256": "3f61c0fdea42abc5c90aaefad0fe0c609dbd7e66fc6e81c0c0ff5e7fe5d837d9",
+              "Bytes": 2518
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_GearDealer_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "f235b959c1b4db13d2b129f48de6e41bed794c6c384b196767aea2aad194cb4b",
+              "Bytes": 49678
+            }
+          ],
+          "ActualTriangles": 8012,
+          "LargestSingleMeshTriangles": 1100,
+          "ActuallyGroundedComponents": 191,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        },
+        {
+          "Tier": "_LOD1",
+          "ExactModelFiles": [
+            {
+              "Path": "models/PublicMerchantCanopy_GearDealer_LOD1.blend",
+              "SHA256": "5a40cbaecc55b0c0592ceeec0c98c807163a920fa2b12f94f290d9c218707173",
+              "Bytes": 158246
+            },
+            {
+              "Path": "models/PublicMerchantCanopy_GearDealer_LOD1.glb",
+              "SHA256": "cefc9ed2a835e17bd33399a3d964dce113d0c3f69c66c33d91dfda1c18b0a290",
+              "Bytes": 352908
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_GearDealer_LOD1_authored.json",
+              "SHA256": "bcf42044a462d7118374d79cc937a3a441330cb39d7bcd4f0268ddae10a972d0",
+              "Bytes": 2518
+            },
+            {
+              "Path": "reports/PublicMerchantCanopy_GearDealer_LOD1_ACTUAL_CONNECTED_COMPONENTS.json",
+              "SHA256": "e5d8b671d6de53c4a3f3658b8c4c8e25b19281a28d4165a189fdb261cab6cb5f",
+              "Bytes": 31287
+            }
+          ],
+          "ActualTriangles": 6188,
+          "LargestSingleMeshTriangles": 968,
+          "ActuallyGroundedComponents": 146,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualRoofCoverRays": 81,
+          "MinimumActualRoofOverStand": 6.62999963760376
+        }
+      ]
+    },
+    {
+      "Family": "IslandPublicPathInlays",
+      "ExistingPublicGroundOnly": true,
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ExactModelFiles": [
+            {
+              "Path": "models/IslandPublicPathInlays.blend",
+              "SHA256": "16a55dad2850921c184d2f6f0035f6a9ba9a35d3bcb1a7e07b5c774fa0478812",
+              "Bytes": 203185
+            },
+            {
+              "Path": "models/IslandPublicPathInlays.glb",
+              "SHA256": "74fc01f4411aed16bb9988f00d4b1bcde694e8abce91fb48dd005e197344afdc",
+              "Bytes": 155900
+            },
+            {
+              "Path": "reports/IslandPublicPathInlays_authored.json",
+              "SHA256": "9f61b12892ffc253f35998a63e92473d3da534861dcefe588023c5fdeab492cb",
+              "Bytes": 1037
+            },
+            {
+              "Path": "reports/PathInlayActualSurfaceSamples.json",
+              "SHA256": "849390717517a222d6855ffef227ffc70adb8a31aa0860bbed9c6adbb85f90f6",
+              "Bytes": 275
+            }
+          ],
+          "ActualTriangles": 2656,
+          "LargestSingleMeshTriangles": 576,
+          "ActualOldTerrainSupportSamples": 5600,
+          "MinMaxActualOverlayGap": [
+            0.010000001639127731,
+            0.020000003278255463
+          ]
+        },
+        {
+          "Tier": "_LOD1",
+          "ExactModelFiles": [
+            {
+              "Path": "models/IslandPublicPathInlays_LOD1.blend",
+              "SHA256": "471879b470538a0aa74508ad627febb158ae7e0c600b12a1c461bd40bc7d6eec",
+              "Bytes": 242185
+            },
+            {
+              "Path": "models/IslandPublicPathInlays_LOD1.glb",
+              "SHA256": "0972b32d29b8451f3857e9dd0e1aaf25aa8f28dc440420130aff0927efa206fb",
+              "Bytes": 90616
+            },
+            {
+              "Path": "reports/IslandPublicPathInlays_LOD1_authored.json",
+              "SHA256": "80434009d512606d91d19813ce2d6079631cb151d561fa5822bd0d0dc27a6c65",
+              "Bytes": 1042
+            },
+            {
+              "Path": "reports/PathInlayActualSurfaceSamples_LOD1.json",
+              "SHA256": "4506570f5b7de8e4b1d792dde617d9f2f5e5c0643fd847db8878b2b039cf2c1a",
+              "Bytes": 275
+            }
+          ],
+          "ActualTriangles": 1504,
+          "LargestSingleMeshTriangles": 320,
+          "ActualOldTerrainSupportSamples": 3168,
+          "MinMaxActualOverlayGap": [
+            0.010000001639127731,
+            0.020000003278255463
+          ]
+        }
+      ]
+    }
+  ],
+  "ActualCommonSourceModelPlacements": 59,
+  "ActualSourceRouteSweeps": 192,
+  "ActualRoofCoverageRays": 648,
+  "ActualGroundOverlaySamples": 8768,
+  "ActualFreshRawChecks": 19338,
+  "ActualAllGroundedOrPhysicallyConnectedComponents": 1354,
+  "NewNearTotalTriangles": 35112,
+  "NewLODTotalTriangles": 26100,
+  "MaximumSingleMeshTriangles": 1144,
+  "SourceFiles": [
+    {
+      "Path": "source/plan_public_market.py",
+      "SHA256": "4510fadfa9f0cd7226b00aa18901f342992887ca7ec843a74cfc8b3624e32196",
+      "Bytes": 5240
+    },
+    {
+      "Path": "source/build_public_market.py",
+      "SHA256": "5d3955cc2ffa9add14f66a411ff9cf350a32cce5297c64f5a18f61d52115374a",
+      "Bytes": 17966
+    },
+    {
+      "Path": "source/verify_public_market.py",
+      "SHA256": "ab4f5caaa1c20fc53c63c015f724abce24d9e1beded1afde6eea91fd3823defa",
+      "Bytes": 8530
+    },
+    {
+      "Path": "source/verify_stall_actual_components.py",
+      "SHA256": "11e438e08b752fb5e4fb197e519423be56d795baf303e4eeb1b28cd0a95d49df",
+      "Bytes": 5011
+    },
+    {
+      "Path": "source/render_public_market_assembly.py",
+      "SHA256": "5262ce771b9384dd10e99e54392e4f0dceb813a3db014f4c5feb1161a4bf178b",
+      "Bytes": 7981
+    },
+    {
+      "Path": "source/seal_public_market.py",
+      "SHA256": "05983698e5b0d2ee7a965c2f71acd261bf56486b024327964fbce720edd95014",
+      "Bytes": 5657
+    }
+  ],
+  "ExactPriorCommonWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactPriorCommonWorldBuilderSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+  "ExactPrivateUnifiedShellPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "NoPrivateShellPlaceholdersInCurrentFinalCommonScene": true
+}

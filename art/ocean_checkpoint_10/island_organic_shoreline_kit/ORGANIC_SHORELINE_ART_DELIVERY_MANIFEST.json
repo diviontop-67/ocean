@@ -1,0 +1,362 @@
+{
+  "Schema": "TempestTideExactOrganicCommonShorelineArtDeliveryV1",
+  "ModelFamilyCount": 3,
+  "SourceOnlyNoNativeActivation": true,
+  "ExactCanonicalWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "OriginalCanonicalWorldBuilderUnchanged": true,
+  "ActualVisualOnlyPockets": 82,
+  "ExactInheritedPalmVisualGroundReseatCount": 6,
+  "ActualRawProofChecks": 64707,
+  "ActualCanonicalLandPointsChecked": 49683,
+  "ActualContinuousExistingPathSweeps": 3936,
+  "NoPhysicalLandExtensionOrPrivateReserveIntrusion": true,
+  "HistoricalActualOverlapWitnessThreeRowsNowCorrected": true,
+  "Families": [
+    {
+      "Family": "IslandOrganicShoreSand",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ActualTriangleCount": 2700,
+          "ActualMeshLeaves": 16,
+          "MaxSingleMeshTriangles": 280,
+          "ActualMeshAndProofFiles": [
+            {
+              "Path": "models/IslandOrganicShoreSand.glb",
+              "SHA256": "a26234d8aed9daa3e419b1f30275f124878029628769ca2f9c2241ec7126ab52",
+              "Bytes": 170784
+            },
+            {
+              "Path": "models/IslandOrganicShoreSand.blend",
+              "SHA256": "9b54046953de7152452d33f1672a1242be218850671c780e2c3365cbf5acc7c5",
+              "Bytes": 179899
+            },
+            {
+              "Path": "reports/IslandOrganicShoreSand_authored.json",
+              "SHA256": "6c3bb59e6a7a8a044da8fe11147c4d5a77eb2e32d4ccad4a6338de59332f3e9a",
+              "Bytes": 11077
+            }
+          ]
+        },
+        {
+          "Tier": "_LOD1",
+          "ActualTriangleCount": 1620,
+          "ActualMeshLeaves": 16,
+          "MaxSingleMeshTriangles": 168,
+          "ActualMeshAndProofFiles": [
+            {
+              "Path": "models/IslandOrganicShoreSand_LOD1.glb",
+              "SHA256": "b88bf6a41bf9616971f0fc01d55c4f449f76340c83a9b67de2139a420d56000a",
+              "Bytes": 107312
+            },
+            {
+              "Path": "models/IslandOrganicShoreSand_LOD1.blend",
+              "SHA256": "44e8482cacfbfe806e6b6c246c24374c277be774d53f34e6ef62e2c69ec1f1db",
+              "Bytes": 239271
+            },
+            {
+              "Path": "reports/IslandOrganicShoreSand_LOD1_authored.json",
+              "SHA256": "07ea251d696d428265bf0ab9eb9fb01b1755994667f448a031d24bc8554075e8",
+              "Bytes": 11077
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Family": "IslandCoastalRockEdgeArt",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ActualTriangleCount": 8064,
+          "ActualMeshLeaves": 20,
+          "MaxSingleMeshTriangles": 560,
+          "ActualMeshAndProofFiles": [
+            {
+              "Path": "models/IslandCoastalRockEdgeArt.glb",
+              "SHA256": "048d3aae83b1b4535469b7862c545d2da510cc63240c3a3bfd4fb0ae9c7c8a74",
+              "Bytes": 644132
+            },
+            {
+              "Path": "models/IslandCoastalRockEdgeArt.blend",
+              "SHA256": "5c172c98e743c602fd5ad1fe11b1a0da393ae4dfef8e307d7dffaa78f48507f3",
+              "Bytes": 194277
+            },
+            {
+              "Path": "reports/IslandCoastalRockEdgeArt_authored.json",
+              "SHA256": "3e10bf805d0be6b522fccfdcee07de6da75b598bb48dbe92fb228f07a7391fd9",
+              "Bytes": 10340
+            }
+          ]
+        },
+        {
+          "Tier": "_LOD1",
+          "ActualTriangleCount": 2880,
+          "ActualMeshLeaves": 20,
+          "MaxSingleMeshTriangles": 210,
+          "ActualMeshAndProofFiles": [
+            {
+              "Path": "models/IslandCoastalRockEdgeArt_LOD1.glb",
+              "SHA256": "01776a65ad9fcf79cd81709f387284833c043483c85e6c5f283630bf0d5f2462",
+              "Bytes": 239732
+            },
+            {
+              "Path": "models/IslandCoastalRockEdgeArt_LOD1.blend",
+              "SHA256": "c6a718cce73fa92252900c620e22edf20abefa21620343f51af424346d56d406",
+              "Bytes": 237253
+            },
+            {
+              "Path": "reports/IslandCoastalRockEdgeArt_LOD1_authored.json",
+              "SHA256": "95b989f1f5ac2e1264730de36bcab8d34b2ddf9d3a058011098ea8d5a069dcd5",
+              "Bytes": 10297
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Family": "IslandOrganicGardenAccents",
+      "Variants": [
+        {
+          "Tier": "Near",
+          "ActualTriangleCount": 55220,
+          "ActualMeshLeaves": 52,
+          "MaxSingleMeshTriangles": 2550,
+          "ActualMeshAndProofFiles": [
+            {
+              "Path": "models/IslandOrganicGardenAccents.glb",
+              "SHA256": "07628efa36c07f73704abea7731fa96210fff2fd2b1bfc3291f2f6ffc69b14fd",
+              "Bytes": 4126164
+            },
+            {
+              "Path": "models/IslandOrganicGardenAccents.blend",
+              "SHA256": "0afac181b05eb177deb30c0b5c1e356296998944f7e68a47bb3f6b1875d90bd0",
+              "Bytes": 743053
+            },
+            {
+              "Path": "reports/IslandOrganicGardenAccents_authored.json",
+              "SHA256": "30c94e8fd8a4c4c680f782176b713a55ab22e5a8bee9ee31acf7e4096deb2b7d",
+              "Bytes": 15312
+            }
+          ]
+        },
+        {
+          "Tier": "_LOD1",
+          "ActualTriangleCount": 27768,
+          "ActualMeshLeaves": 52,
+          "MaxSingleMeshTriangles": 1350,
+          "ActualMeshAndProofFiles": [
+            {
+              "Path": "models/IslandOrganicGardenAccents_LOD1.glb",
+              "SHA256": "0eb4db1b499d2ef403540c3571b2d7f94bd7c95726a455f4917ef1f922fe407b",
+              "Bytes": 2080264
+            },
+            {
+              "Path": "models/IslandOrganicGardenAccents_LOD1.blend",
+              "SHA256": "7df6caca20cd945007d0db8a69b7d256a46c00816dd4bdab9c792df247369ce4",
+              "Bytes": 408805
+            },
+            {
+              "Path": "reports/IslandOrganicGardenAccents_LOD1_authored.json",
+              "SHA256": "2e45308718d49e3f8de06584edf8208b7fcba2c88ba0e43a55a2696e2f77bcd6",
+              "Bytes": 15242
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ExactFileWhitelist": [
+    {
+      "Path": "models/IslandOrganicShoreSand.glb",
+      "SHA256": "a26234d8aed9daa3e419b1f30275f124878029628769ca2f9c2241ec7126ab52",
+      "Bytes": 170784
+    },
+    {
+      "Path": "models/IslandOrganicShoreSand.blend",
+      "SHA256": "9b54046953de7152452d33f1672a1242be218850671c780e2c3365cbf5acc7c5",
+      "Bytes": 179899
+    },
+    {
+      "Path": "reports/IslandOrganicShoreSand_authored.json",
+      "SHA256": "6c3bb59e6a7a8a044da8fe11147c4d5a77eb2e32d4ccad4a6338de59332f3e9a",
+      "Bytes": 11077
+    },
+    {
+      "Path": "models/IslandOrganicShoreSand_LOD1.glb",
+      "SHA256": "b88bf6a41bf9616971f0fc01d55c4f449f76340c83a9b67de2139a420d56000a",
+      "Bytes": 107312
+    },
+    {
+      "Path": "models/IslandOrganicShoreSand_LOD1.blend",
+      "SHA256": "44e8482cacfbfe806e6b6c246c24374c277be774d53f34e6ef62e2c69ec1f1db",
+      "Bytes": 239271
+    },
+    {
+      "Path": "reports/IslandOrganicShoreSand_LOD1_authored.json",
+      "SHA256": "07ea251d696d428265bf0ab9eb9fb01b1755994667f448a031d24bc8554075e8",
+      "Bytes": 11077
+    },
+    {
+      "Path": "models/IslandCoastalRockEdgeArt.glb",
+      "SHA256": "048d3aae83b1b4535469b7862c545d2da510cc63240c3a3bfd4fb0ae9c7c8a74",
+      "Bytes": 644132
+    },
+    {
+      "Path": "models/IslandCoastalRockEdgeArt.blend",
+      "SHA256": "5c172c98e743c602fd5ad1fe11b1a0da393ae4dfef8e307d7dffaa78f48507f3",
+      "Bytes": 194277
+    },
+    {
+      "Path": "reports/IslandCoastalRockEdgeArt_authored.json",
+      "SHA256": "3e10bf805d0be6b522fccfdcee07de6da75b598bb48dbe92fb228f07a7391fd9",
+      "Bytes": 10340
+    },
+    {
+      "Path": "models/IslandCoastalRockEdgeArt_LOD1.glb",
+      "SHA256": "01776a65ad9fcf79cd81709f387284833c043483c85e6c5f283630bf0d5f2462",
+      "Bytes": 239732
+    },
+    {
+      "Path": "models/IslandCoastalRockEdgeArt_LOD1.blend",
+      "SHA256": "c6a718cce73fa92252900c620e22edf20abefa21620343f51af424346d56d406",
+      "Bytes": 237253
+    },
+    {
+      "Path": "reports/IslandCoastalRockEdgeArt_LOD1_authored.json",
+      "SHA256": "95b989f1f5ac2e1264730de36bcab8d34b2ddf9d3a058011098ea8d5a069dcd5",
+      "Bytes": 10297
+    },
+    {
+      "Path": "models/IslandOrganicGardenAccents.glb",
+      "SHA256": "07628efa36c07f73704abea7731fa96210fff2fd2b1bfc3291f2f6ffc69b14fd",
+      "Bytes": 4126164
+    },
+    {
+      "Path": "models/IslandOrganicGardenAccents.blend",
+      "SHA256": "0afac181b05eb177deb30c0b5c1e356296998944f7e68a47bb3f6b1875d90bd0",
+      "Bytes": 743053
+    },
+    {
+      "Path": "reports/IslandOrganicGardenAccents_authored.json",
+      "SHA256": "30c94e8fd8a4c4c680f782176b713a55ab22e5a8bee9ee31acf7e4096deb2b7d",
+      "Bytes": 15312
+    },
+    {
+      "Path": "models/IslandOrganicGardenAccents_LOD1.glb",
+      "SHA256": "0eb4db1b499d2ef403540c3571b2d7f94bd7c95726a455f4917ef1f922fe407b",
+      "Bytes": 2080264
+    },
+    {
+      "Path": "models/IslandOrganicGardenAccents_LOD1.blend",
+      "SHA256": "7df6caca20cd945007d0db8a69b7d256a46c00816dd4bdab9c792df247369ce4",
+      "Bytes": 408805
+    },
+    {
+      "Path": "reports/IslandOrganicGardenAccents_LOD1_authored.json",
+      "SHA256": "2e45308718d49e3f8de06584edf8208b7fcba2c88ba0e43a55a2696e2f77bcd6",
+      "Bytes": 15242
+    },
+    {
+      "Path": "ORGANIC_SHORELINE_EXACT_PLAN.json",
+      "SHA256": "da7fa90996f1c77db10753edc9de7867a056cffaf65261ec9fb3ddec2850e511",
+      "Bytes": 26979
+    },
+    {
+      "Path": "reports/ACTUAL_ORGANIC_SHORELINE_FRESH_PROOF.json",
+      "SHA256": "0d3159ab6fcb877402976742c4e6ca93d6cf36a3d7fb775e047834d2104ae6e7",
+      "Bytes": 86603
+    },
+    {
+      "Path": "reports/actual_raw_land_xz_checkpoints.json",
+      "SHA256": "e4948a75ad09eff0a671c21e35ebd01f2393c68a039419f16cedf3a952503c63",
+      "Bytes": 1063071
+    },
+    {
+      "Path": "reports/ACTUAL_CANONICAL_WORLD_LAND_POINTS_PROOF.json",
+      "SHA256": "1da81b85de592c90fa02e0868bcd9223345abe267d3702771304f3097459fade",
+      "Bytes": 190
+    },
+    {
+      "Path": "reports/ACTUAL_UNRESOLVED_OLD_PROP_INTERSECTIONS.json",
+      "SHA256": "4220002aa31c729b9132266246f63a7045adfba6b186d29b8c588619f54ed36e",
+      "Bytes": 857
+    },
+    {
+      "Path": "reports/ACTUAL_PREEXISTING_PALM_GROUND_SUPPORT_AUDIT.json",
+      "SHA256": "31dbc27425d1aa57ceebd759c01a6a6019133e70b13c5065e683efc28663e871",
+      "Bytes": 2405
+    },
+    {
+      "Path": "reports/ACTUAL_INHERITED_SIX_PALM_RESEAT_PROPOSAL.json",
+      "SHA256": "fc29ad72581af329e056082e44f2b024f92ff1582e37deea0ea2613c8260c304",
+      "Bytes": 11046
+    },
+    {
+      "Path": "reports/ACTUAL_ORGANIC_COMMON_ISLAND_ASSEMBLY_MANIFEST.json",
+      "SHA256": "74fd0f054b356987fb39f14edb58fa724c49054d488e33c0bda2078ab4c21cf3",
+      "Bytes": 6943
+    },
+    {
+      "Path": "models/ActualOrganicCommonIslandAssembly.blend",
+      "SHA256": "069c175fd6439549df54dbe0c863988f2d42d352d0770f9d85914e967d402022",
+      "Bytes": 5070367
+    },
+    {
+      "Path": "source/plan_organic_shoreline.py",
+      "SHA256": "d7246dc6d60b09ce3f88141aa46ee912d160bad5517b312c92588d86ccfc1eb9",
+      "Bytes": 7645
+    },
+    {
+      "Path": "source/relocate_intersecting_pockets.py",
+      "SHA256": "102978d836a6b908d740080893d4f240f3b1c768f31dfdafd3509aef0a57b0e6",
+      "Bytes": 2548
+    },
+    {
+      "Path": "source/build_organic_shoreline.py",
+      "SHA256": "1e58eb5852ad370d4361e3235a6488688bff4f6d6d82c98e91a8bc1ff7aefb73",
+      "Bytes": 10542
+    },
+    {
+      "Path": "source/verify_organic_shoreline.py",
+      "SHA256": "0a26c3c96ba87c501c68ceb21552cbd43fd4c8c6beef2b1223db6f7d3463bcbe",
+      "Bytes": 8222
+    },
+    {
+      "Path": "source/verify_actual_land_points.luau",
+      "SHA256": "61d0765b6a23bf685c92674ef8386928ea9edefd26a52161ac3b159d9baf5a9e",
+      "Bytes": 939
+    },
+    {
+      "Path": "source/audit_existing_palm_ground_support.py",
+      "SHA256": "6503e58eb8b586310e3ad0a5723e0a3c48e7200b9aa68b7fc64fa99f8315e459",
+      "Bytes": 1025
+    },
+    {
+      "Path": "source/plan_inherited_palm_reseat.py",
+      "SHA256": "a365687a93ad2a90d16b4504f5cf13d6a5f8ee73de377a7a2be1dcbff1726579",
+      "Bytes": 7261
+    },
+    {
+      "Path": "source/assemble_organic_common.py",
+      "SHA256": "bd607786526d156f1d3950a27b733a8737c073f8fe497dfe786fe48878f8241b",
+      "Bytes": 4368
+    },
+    {
+      "Path": "source/render_organic_common_shore.py",
+      "SHA256": "796ae4de5e9495b11e6d10e24512070606866f3066098d712af82ca63041d9cc",
+      "Bytes": 1630
+    },
+    {
+      "Path": "source/seal_organic_shoreline.py",
+      "SHA256": "6ba87daaad0770520f695f3c279b18e09271a9fe5c4741c4905f8eebdb4c5a78",
+      "Bytes": 3574
+    },
+    {
+      "Path": "README.md",
+      "SHA256": "4a0f0c5d5b9717b1d35f0ba94b11cf6beba3dcb121af1dd3682b99376c0f45c6",
+      "Bytes": 2197
+    }
+  ],
+  "ExactWhitelistByteCount": 15762703
+}

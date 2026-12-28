@@ -1,0 +1,1703 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoRuntimeActivation": true,
+  "ExistingPaidCatalogSHA256": "5ecb4fce6a0ea41f066d00d9144800f73b8b5b739c7aa6ab9c678909f79eb822",
+  "ExistingSocketWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactRevisedCandidateSocketProofSHA256": "696891b59dc5963afae318746959cbff43183385cb71ba00c269f969aa0612df",
+  "ExactPriorSourceDecorAdvisoryLocationsUsed": [
+    {
+      "Id": "Decor_ReefWing_01",
+      "PlotXZ": [
+        -32.52,
+        -32.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 11.438828438299012,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ReefWing_02",
+      "PlotXZ": [
+        -16.520000000000003,
+        -32.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 9.867207793864218,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ReefWing_03",
+      "PlotXZ": [
+        -32.52,
+        -6.520000000000003
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 4.867207793864217,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ReefWing_04",
+      "PlotXZ": [
+        -27.770000000000003,
+        -6.520000000000003
+      ],
+      "StaticExtra": 0.2900000000000027,
+      "RouteExtra": 0.11720779386421665,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_StarterHall_01",
+      "PlotXZ": [
+        -13.52,
+        -32.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 7.892148008428671,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_StarterHall_02",
+      "PlotXZ": [
+        13.48,
+        -32.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 4.1929545045153365,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_StarterHall_03",
+      "PlotXZ": [
+        -13.52,
+        -6.520000000000003
+      ],
+      "StaticExtra": 0.25,
+      "RouteExtra": 1.1405478860968614,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_StarterHall_04",
+      "PlotXZ": [
+        13.48,
+        -6.520000000000003
+      ],
+      "StaticExtra": 0.28999999999999915,
+      "RouteExtra": 1.180396863246151,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_BrineGallery_01",
+      "PlotXZ": [
+        16.479999999999997,
+        -32.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 6.133243381816929,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_BrineGallery_02",
+      "PlotXZ": [
+        32.48,
+        -32.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 11.415606393556192,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_BrineGallery_03",
+      "PlotXZ": [
+        27.729999999999997,
+        -6.520000000000003
+      ],
+      "StaticExtra": 0.2900000000000027,
+      "RouteExtra": 0.0772077938642104,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_BrineGallery_04",
+      "PlotXZ": [
+        32.48,
+        -6.520000000000003
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 4.82720779386421,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_RiverGallery_01",
+      "PlotXZ": [
+        -32.52,
+        -3.52
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 4.867207793864217,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_RiverGallery_02",
+      "PlotXZ": [
+        -13.520000000000003,
+        -3.52
+      ],
+      "StaticExtra": 0.24999999999999956,
+      "RouteExtra": 2.4465228491611652,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_RiverGallery_03",
+      "PlotXZ": [
+        -32.52,
+        34.48
+      ],
+      "StaticExtra": 0.09999999999999964,
+      "RouteExtra": 15.094365155451808,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_RiverGallery_04",
+      "PlotXZ": [
+        -16.270000000000003,
+        34.48
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 0.20558618651843874,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ApexHall_01",
+      "PlotXZ": [
+        -7.77,
+        34.48
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 0.1272077938642111,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ApexHall_02",
+      "PlotXZ": [
+        7.73,
+        34.48
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 0.1272077938642111,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ApexHall_03",
+      "PlotXZ": [
+        -5.27,
+        34.48
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 0.1272077938642111,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_ApexHall_04",
+      "PlotXZ": [
+        5.23,
+        34.48
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 0.1272077938642111,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_DeepDome_01",
+      "PlotXZ": [
+        13.48,
+        -3.52
+      ],
+      "StaticExtra": 0.24999999999999956,
+      "RouteExtra": 2.4756055612400543,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_DeepDome_02",
+      "PlotXZ": [
+        32.480000000000004,
+        -3.52
+      ],
+      "StaticExtra": 0.1399999999999988,
+      "RouteExtra": 4.8272077938642175,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_DeepDome_03",
+      "PlotXZ": [
+        16.23,
+        34.48
+      ],
+      "StaticExtra": 0.1400000000000059,
+      "RouteExtra": 0.17016241097487494,
+      "Radius": 1.08
+    },
+    {
+      "Id": "Decor_DeepDome_04",
+      "PlotXZ": [
+        32.480000000000004,
+        34.48
+      ],
+      "StaticExtra": 0.1399999999999988,
+      "RouteExtra": 15.90888778914395,
+      "Radius": 1.08
+    }
+  ],
+  "ActualFreshGLBImports": 8,
+  "ActualNearAndLODFamilies": 4,
+  "Rows": [
+    {
+      "ModelKey": "Decor_RiverPlant",
+      "Tier": "Near",
+      "ActualRawSHA256": "70673162d0e99b1b65d1febdd31a4ca0afe4fa1c1b2d42697b4fac4f5b10aa82",
+      "ActualFreshImportedMeshes": 32,
+      "ActualImportedTriangles": 3736,
+      "ActualMaximumMeshTriangles": 500,
+      "MaximumRawMeshTriangles": 500,
+      "ActualMaterialPrimitiveCount": 90,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.732140839099884,
+          -0.7356045842170715,
+          -0.019999999552965164
+        ],
+        [
+          0.6718864440917969,
+          0.7106714248657227,
+          2.3427655696868896
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.732140839099884,
+          -0.019999999552965164,
+          -0.7106714248657227
+        ],
+        [
+          0.6718864440917969,
+          2.3427655696868896,
+          0.7356045842170715
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.7500905912994678,
+      "ActualConnectedAllVisibleLeaves": 32,
+      "ActualContactPairs": [
+        [
+          "RiverBroadLivingLeaf_00",
+          "RiverBroadLivingLeaf_07",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "RiverBroadLivingLeaf_00",
+          "RiverLivingStem_00",
+          "ActualSurfaceOverlap",
+          30
+        ],
+        [
+          "RiverBroadLivingLeaf_00",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          48
+        ],
+        [
+          "RiverBroadLivingLeaf_01",
+          "RiverLivingStem_01",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverBroadLivingLeaf_02",
+          "RiverLivingStem_02",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverBroadLivingLeaf_03",
+          "RiverLivingStem_03",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverBroadLivingLeaf_04",
+          "RiverLivingStem_04",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverBroadLivingLeaf_05",
+          "RiverLivingStem_05",
+          "ActualSurfaceOverlap",
+          30
+        ],
+        [
+          "RiverBroadLivingLeaf_06",
+          "RiverLivingStem_06",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverBroadLivingLeaf_07",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          28
+        ],
+        [
+          "RiverCrownLeaf_00",
+          "RiverCrownLeaf_07",
+          "ActualSurfaceOverlap",
+          50
+        ],
+        [
+          "RiverCrownLeaf_00",
+          "RiverLivingStem_00",
+          "ActualSurfaceOverlap",
+          38
+        ],
+        [
+          "RiverCrownLeaf_01",
+          "RiverLivingStem_01",
+          "ActualSurfaceOverlap",
+          42
+        ],
+        [
+          "RiverCrownLeaf_02",
+          "RiverLivingStem_02",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverCrownLeaf_03",
+          "RiverLivingStem_03",
+          "ActualSurfaceOverlap",
+          42
+        ],
+        [
+          "RiverCrownLeaf_04",
+          "RiverLivingStem_04",
+          "ActualSurfaceOverlap",
+          50
+        ],
+        [
+          "RiverCrownLeaf_05",
+          "RiverLivingStem_05",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverCrownLeaf_06",
+          "RiverLivingStem_06",
+          "ActualSurfaceOverlap",
+          54
+        ],
+        [
+          "RiverCrownLeaf_07",
+          "RiverLivingStem_00",
+          "ActualSurfaceOverlap",
+          46
+        ],
+        [
+          "RiverCrownLeaf_07",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverLivingStem_00",
+          "RiverLivingStem_06",
+          "ActualSurfaceOverlap",
+          13
+        ],
+        [
+          "RiverLivingStem_00",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          84
+        ],
+        [
+          "RiverLivingStem_00",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_01",
+          "RiverLowFreshLeaf_0",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_01",
+          "RiverRootBedPebble0",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "RiverLivingStem_01",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_02",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_03",
+          "RiverLowFreshLeaf_1",
+          "ActualSurfaceOverlap",
+          10
+        ],
+        [
+          "RiverLivingStem_03",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_04",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_05",
+          "RiverLowFreshLeaf_2",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_05",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_06",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          7
+        ],
+        [
+          "RiverLivingStem_06",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLivingStem_07",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "RiverLowFreshLeaf_0",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "RiverLowFreshLeaf_1",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "RiverLowFreshLeaf_2",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "RiverRootBedPebble0",
+          "RiverSculptedSagePlanter",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "RiverRootBedPebble0",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          44
+        ],
+        [
+          "RiverRootBedPebble1",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          42
+        ],
+        [
+          "RiverRootBedPebble2",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          44
+        ],
+        [
+          "RiverSculptedSagePlanter",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          276
+        ]
+      ],
+      "ActualCandidatePairChecks": 80,
+      "ActualClosedGeometricTriangleEdges": 5604,
+      "TrueGlowEmissionNoNativeLightClaim": false,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_RiverPlant",
+      "Tier": "LOD1",
+      "ActualRawSHA256": "31e4205fdbe3533d61360f468ff6a8c8329fcc48153b91c3e73c5ff53db52ba6",
+      "ActualFreshImportedMeshes": 32,
+      "ActualImportedTriangles": 2068,
+      "ActualMaximumMeshTriangles": 284,
+      "MaximumRawMeshTriangles": 284,
+      "ActualMaterialPrimitiveCount": 90,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.732140839099884,
+          -0.7356045842170715,
+          -0.019999999552965164
+        ],
+        [
+          0.6718864440917969,
+          0.7106714248657227,
+          2.3427655696868896
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.732140839099884,
+          -0.019999999552965164,
+          -0.7106714248657227
+        ],
+        [
+          0.6718864440917969,
+          2.3427655696868896,
+          0.7356045842170715
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.7500905912994678,
+      "ActualConnectedAllVisibleLeaves": 32,
+      "ActualContactPairs": [
+        [
+          "RiverBroadLivingLeaf_00",
+          "RiverBroadLivingLeaf_07",
+          "ActualSurfaceOverlap",
+          10
+        ],
+        [
+          "RiverBroadLivingLeaf_00",
+          "RiverLivingStem_00",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "RiverBroadLivingLeaf_00",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverBroadLivingLeaf_01",
+          "RiverLivingStem_01",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "RiverBroadLivingLeaf_02",
+          "RiverLivingStem_02",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "RiverBroadLivingLeaf_03",
+          "RiverLivingStem_03",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "RiverBroadLivingLeaf_04",
+          "RiverLivingStem_04",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverBroadLivingLeaf_05",
+          "RiverLivingStem_05",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverBroadLivingLeaf_06",
+          "RiverLivingStem_06",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "RiverBroadLivingLeaf_07",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "RiverCrownLeaf_00",
+          "RiverCrownLeaf_07",
+          "ActualSurfaceOverlap",
+          44
+        ],
+        [
+          "RiverCrownLeaf_00",
+          "RiverLivingStem_00",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "RiverCrownLeaf_01",
+          "RiverLivingStem_01",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "RiverCrownLeaf_02",
+          "RiverLivingStem_02",
+          "ActualSurfaceOverlap",
+          28
+        ],
+        [
+          "RiverCrownLeaf_03",
+          "RiverLivingStem_03",
+          "ActualSurfaceOverlap",
+          28
+        ],
+        [
+          "RiverCrownLeaf_04",
+          "RiverLivingStem_04",
+          "ActualSurfaceOverlap",
+          34
+        ],
+        [
+          "RiverCrownLeaf_05",
+          "RiverLivingStem_05",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverCrownLeaf_06",
+          "RiverLivingStem_06",
+          "ActualSurfaceOverlap",
+          34
+        ],
+        [
+          "RiverCrownLeaf_07",
+          "RiverLivingStem_00",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "RiverCrownLeaf_07",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_00",
+          "RiverLivingStem_06",
+          "ActualSurfaceOverlap",
+          10
+        ],
+        [
+          "RiverLivingStem_00",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          58
+        ],
+        [
+          "RiverLivingStem_00",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          28
+        ],
+        [
+          "RiverLivingStem_01",
+          "RiverLowFreshLeaf_0",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "RiverLivingStem_01",
+          "RiverSculptedSagePlanter",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "RiverLivingStem_01",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_02",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_03",
+          "RiverLivingStem_04",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "RiverLivingStem_03",
+          "RiverLowFreshLeaf_1",
+          "ActualSurfaceOverlap",
+          10
+        ],
+        [
+          "RiverLivingStem_03",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "RiverLivingStem_04",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "RiverLivingStem_05",
+          "RiverLowFreshLeaf_2",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "RiverLivingStem_05",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_06",
+          "RiverLivingStem_07",
+          "ActualSurfaceOverlap",
+          10
+        ],
+        [
+          "RiverLivingStem_06",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "RiverLivingStem_07",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "RiverLowFreshLeaf_0",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "RiverLowFreshLeaf_1",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          14
+        ],
+        [
+          "RiverLowFreshLeaf_2",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "RiverRootBedPebble0",
+          "RiverSculptedSagePlanter",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "RiverRootBedPebble0",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverRootBedPebble1",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverRootBedPebble2",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "RiverSculptedSagePlanter",
+          "RiverWarmSandRootBed",
+          "ActualSurfaceOverlap",
+          218
+        ]
+      ],
+      "ActualCandidatePairChecks": 76,
+      "ActualClosedGeometricTriangleEdges": 3102,
+      "TrueGlowEmissionNoNativeLightClaim": false,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_ReefCoral",
+      "Tier": "Near",
+      "ActualRawSHA256": "bf2c497710c0a35c8158c84cd797f048a329a5e0340f534ab273f8eb26512c88",
+      "ActualFreshImportedMeshes": 25,
+      "ActualImportedTriangles": 2366,
+      "ActualMaximumMeshTriangles": 260,
+      "MaximumRawMeshTriangles": 260,
+      "ActualMaterialPrimitiveCount": 63,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.7412000298500061,
+          -0.6416845321655273,
+          -0.019999999552965164
+        ],
+        [
+          0.7412000298500061,
+          0.6416845321655273,
+          1.8441649675369263
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.7412000298500061,
+          -0.019999999552965164,
+          -0.6416845321655273
+        ],
+        [
+          0.7412000298500061,
+          1.8441649675369263,
+          0.6416845321655273
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.7437321871945093,
+      "ActualConnectedAllVisibleLeaves": 25,
+      "ActualContactPairs": [
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefMainLivingSculptureBranch_1",
+          "ActualSurfaceOverlap",
+          80
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefMainLivingSculptureBranch_2",
+          "ActualSurfaceOverlap",
+          28
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefPlateStalk_0",
+          "ActualSurfaceOverlap",
+          58
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          64
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          18
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefDistinctPlateCoral_2",
+          "ActualSurfaceOverlap",
+          63
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefMainLivingSculptureBranch_1",
+          "ActualSurfaceOverlap",
+          66
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefMainLivingSculptureBranch_2",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          58
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          48
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefMainLivingSculptureBranch_0",
+          "ActualSurfaceOverlap",
+          44
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefMainLivingSculptureBranch_1",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          28
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefPlateStalk_2",
+          "ActualSurfaceOverlap",
+          58
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefSeatedChildBranch_0_0",
+          "ActualSurfaceOverlap",
+          48
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          42
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSeatedChildBranch_0_0",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSeatedChildBranch_0_1",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSeatedChildBranch_0_2",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          49
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSeatedChildBranch_1_1",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSeatedChildBranch_1_2",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSeatedChildBranch_2_0",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSeatedChildBranch_2_1",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSeatedChildBranch_2_2",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "ReefNearNaturalBud_0_1",
+          "ReefSeatedChildBranch_0_1",
+          "ActualSurfaceOverlap",
+          25
+        ],
+        [
+          "ReefNearNaturalBud_1_1",
+          "ReefSeatedChildBranch_1_1",
+          "ActualSurfaceOverlap",
+          63
+        ],
+        [
+          "ReefNearNaturalBud_2_1",
+          "ReefSeatedChildBranch_2_1",
+          "ActualSurfaceOverlap",
+          57
+        ],
+        [
+          "ReefPlateStalk_0",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          18
+        ],
+        [
+          "ReefPlateStalk_1",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          18
+        ],
+        [
+          "ReefPlateStalk_1",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          32
+        ],
+        [
+          "ReefPlateStalk_2",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "ReefSculpturalLayeredStoneBase",
+          "ReefSmallSpongeTube_0",
+          "ActualSurfaceOverlap",
+          26
+        ],
+        [
+          "ReefSculpturalLayeredStoneBase",
+          "ReefSmallSpongeTube_1",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "ReefSculpturalLayeredStoneBase",
+          "ReefSmallSpongeTube_2",
+          "ActualSurfaceOverlap",
+          36
+        ]
+      ],
+      "ActualCandidatePairChecks": 53,
+      "ActualClosedGeometricTriangleEdges": 3549,
+      "TrueGlowEmissionNoNativeLightClaim": false,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_ReefCoral",
+      "Tier": "LOD1",
+      "ActualRawSHA256": "e940e7e0727113ddc46d0fd4afcb4391912a64d0e16e171db6b845f538f65c35",
+      "ActualFreshImportedMeshes": 22,
+      "ActualImportedTriangles": 1436,
+      "ActualMaximumMeshTriangles": 140,
+      "MaximumRawMeshTriangles": 140,
+      "ActualMaterialPrimitiveCount": 57,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.7312003374099731,
+          -0.6308395266532898,
+          -0.019999999552965164
+        ],
+        [
+          0.7312003374099731,
+          0.6308395266532898,
+          1.8443303108215332
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.7312003374099731,
+          -0.019999999552965164,
+          -0.6308395266532898
+        ],
+        [
+          0.7312003374099731,
+          1.8443303108215332,
+          0.6308395266532898
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.7411971344801784,
+      "ActualConnectedAllVisibleLeaves": 22,
+      "ActualContactPairs": [
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefMainLivingSculptureBranch_1",
+          "ActualSurfaceOverlap",
+          44
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefMainLivingSculptureBranch_2",
+          "ActualSurfaceOverlap",
+          18
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefPlateStalk_0",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          40
+        ],
+        [
+          "ReefDistinctPlateCoral_0",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          10
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefDistinctPlateCoral_2",
+          "ActualSurfaceOverlap",
+          46
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefMainLivingSculptureBranch_1",
+          "ActualSurfaceOverlap",
+          46
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefMainLivingSculptureBranch_2",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefSeatedChildBranch_0_0",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "ReefDistinctPlateCoral_1",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefMainLivingSculptureBranch_0",
+          "ActualSurfaceOverlap",
+          30
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefMainLivingSculptureBranch_1",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefPlateStalk_2",
+          "ActualSurfaceOverlap",
+          36
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefSeatedChildBranch_0_0",
+          "ActualSurfaceOverlap",
+          34
+        ],
+        [
+          "ReefDistinctPlateCoral_2",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          30
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          14
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSeatedChildBranch_0_0",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSeatedChildBranch_0_1",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefMainLivingSculptureBranch_0",
+          "ReefSeatedChildBranch_0_2",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefPlateStalk_1",
+          "ActualSurfaceOverlap",
+          38
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSeatedChildBranch_1_1",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefMainLivingSculptureBranch_1",
+          "ReefSeatedChildBranch_1_2",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          14
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSeatedChildBranch_2_0",
+          "ActualSurfaceOverlap",
+          18
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSeatedChildBranch_2_1",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "ReefMainLivingSculptureBranch_2",
+          "ReefSeatedChildBranch_2_2",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefPlateStalk_0",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "ReefPlateStalk_1",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "ReefPlateStalk_1",
+          "ReefSeatedChildBranch_1_0",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefPlateStalk_2",
+          "ReefSculpturalLayeredStoneBase",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "ReefSculpturalLayeredStoneBase",
+          "ReefSmallSpongeTube_0",
+          "ActualSurfaceOverlap",
+          22
+        ],
+        [
+          "ReefSculpturalLayeredStoneBase",
+          "ReefSmallSpongeTube_1",
+          "ActualSurfaceOverlap",
+          24
+        ],
+        [
+          "ReefSculpturalLayeredStoneBase",
+          "ReefSmallSpongeTube_2",
+          "ActualSurfaceOverlap",
+          24
+        ]
+      ],
+      "ActualCandidatePairChecks": 46,
+      "ActualClosedGeometricTriangleEdges": 2154,
+      "TrueGlowEmissionNoNativeLightClaim": false,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_ViewingBench",
+      "Tier": "Near",
+      "ActualRawSHA256": "9f31f4216281d375a5ba16fa8ddb87bc44c994af0c44712a7d49feaa12abf2b0",
+      "ActualFreshImportedMeshes": 4,
+      "ActualImportedTriangles": 284,
+      "ActualMaximumMeshTriangles": 192,
+      "MaximumRawMeshTriangles": 192,
+      "ActualMaterialPrimitiveCount": 8,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.8600000143051147,
+          -0.36000001430511475,
+          -0.019999999552965164
+        ],
+        [
+          0.8600000143051147,
+          0.33000001311302185,
+          1.222000002861023
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.8600000143051147,
+          -0.019999999552965164,
+          -0.33000001311302185
+        ],
+        [
+          0.8600000143051147,
+          1.222000002861023,
+          0.36000001430511475
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.9323089803839071,
+      "ActualConnectedAllVisibleLeaves": 4,
+      "ActualContactPairs": [
+        [
+          "BenchContinuousWaveShell",
+          "BenchMarineCantileverFoot_0",
+          "ActualSurfaceOverlap",
+          15
+        ],
+        [
+          "BenchContinuousWaveShell",
+          "BenchMarineCantileverFoot_1",
+          "ActualSurfaceOverlap",
+          15
+        ],
+        [
+          "BenchIntegratedSeatedCrossBrace",
+          "BenchMarineCantileverFoot_0",
+          "ActualSurfaceOverlap",
+          19
+        ],
+        [
+          "BenchIntegratedSeatedCrossBrace",
+          "BenchMarineCantileverFoot_1",
+          "ActualSurfaceOverlap",
+          19
+        ]
+      ],
+      "ActualCandidatePairChecks": 4,
+      "ActualClosedGeometricTriangleEdges": 426,
+      "TrueGlowEmissionNoNativeLightClaim": false,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_ViewingBench",
+      "Tier": "LOD1",
+      "ActualRawSHA256": "4fcaa31d290d604925ce2c98d16448bdec84de5589327218c7698c93ca6b50ca",
+      "ActualFreshImportedMeshes": 4,
+      "ActualImportedTriangles": 208,
+      "ActualMaximumMeshTriangles": 116,
+      "MaximumRawMeshTriangles": 116,
+      "ActualMaterialPrimitiveCount": 8,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.8600000143051147,
+          -0.36000001430511475,
+          -0.019999999552965164
+        ],
+        [
+          0.8600000143051147,
+          0.33000001311302185,
+          1.222000002861023
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.8600000143051147,
+          -0.019999999552965164,
+          -0.33000001311302185
+        ],
+        [
+          0.8600000143051147,
+          1.222000002861023,
+          0.36000001430511475
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.9323089803839071,
+      "ActualConnectedAllVisibleLeaves": 4,
+      "ActualContactPairs": [
+        [
+          "BenchContinuousWaveShell",
+          "BenchMarineCantileverFoot_0",
+          "ActualSurfaceOverlap",
+          13
+        ],
+        [
+          "BenchContinuousWaveShell",
+          "BenchMarineCantileverFoot_1",
+          "ActualSurfaceOverlap",
+          11
+        ],
+        [
+          "BenchIntegratedSeatedCrossBrace",
+          "BenchMarineCantileverFoot_0",
+          "ActualSurfaceOverlap",
+          19
+        ],
+        [
+          "BenchIntegratedSeatedCrossBrace",
+          "BenchMarineCantileverFoot_1",
+          "ActualSurfaceOverlap",
+          19
+        ]
+      ],
+      "ActualCandidatePairChecks": 4,
+      "ActualClosedGeometricTriangleEdges": 312,
+      "TrueGlowEmissionNoNativeLightClaim": false,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_GlowLamp",
+      "Tier": "Near",
+      "ActualRawSHA256": "087cd7ab59deb06fcb9c8b8a780aa49a5e7cc5b218d268d176609c1030207dd1",
+      "ActualFreshImportedMeshes": 6,
+      "ActualImportedTriangles": 1188,
+      "ActualMaximumMeshTriangles": 440,
+      "MaximumRawMeshTriangles": 440,
+      "ActualMaterialPrimitiveCount": 16,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.5162605047225952,
+          -0.5198727250099182,
+          -0.019999999552965164
+        ],
+        [
+          0.5304291844367981,
+          0.45947182178497314,
+          1.909999966621399
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.5162605047225952,
+          -0.019999999552965164,
+          -0.45947182178497314
+        ],
+        [
+          0.5304291844367981,
+          1.909999966621399,
+          0.5198727250099182
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.5328461385937922,
+      "ActualConnectedAllVisibleLeaves": 6,
+      "ActualContactPairs": [
+        [
+          "GlowLampActualEmissiveOpal",
+          "GlowLampPearlescentPetal_2",
+          "ActualSolidContainment",
+          0
+        ],
+        [
+          "GlowLampActualEmissiveOpal",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          144
+        ],
+        [
+          "GlowLampFacetedMarinePlinth",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          54
+        ],
+        [
+          "GlowLampPearlescentPetal_0",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          16
+        ],
+        [
+          "GlowLampPearlescentPetal_1",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          20
+        ],
+        [
+          "GlowLampPearlescentPetal_2",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          18
+        ]
+      ],
+      "ActualCandidatePairChecks": 8,
+      "ActualClosedGeometricTriangleEdges": 1782,
+      "TrueGlowEmissionNoNativeLightClaim": true,
+      "NativeVerified": false
+    },
+    {
+      "ModelKey": "Decor_GlowLamp",
+      "Tier": "LOD1",
+      "ActualRawSHA256": "e008425278269b6cefadb29f73e5ed61b6c93cdbf5db872f44ddc407f6aec129",
+      "ActualFreshImportedMeshes": 6,
+      "ActualImportedTriangles": 628,
+      "ActualMaximumMeshTriangles": 212,
+      "MaximumRawMeshTriangles": 212,
+      "ActualMaterialPrimitiveCount": 16,
+      "ActualWorldArtistBoundsXYZ": [
+        [
+          -0.5162605047225952,
+          -0.5198727250099182,
+          -0.019999999552965164
+        ],
+        [
+          0.5304291844367981,
+          0.45947182178497314,
+          1.909999966621399
+        ]
+      ],
+      "ActualRobloxBoundsXYZ": [
+        [
+          -0.5162605047225952,
+          -0.019999999552965164,
+          -0.45947182178497314
+        ],
+        [
+          0.5304291844367981,
+          1.909999966621399,
+          0.5198727250099182
+        ]
+      ],
+      "ActualMaxHorizontalRadius": 0.5328461385937922,
+      "ActualConnectedAllVisibleLeaves": 6,
+      "ActualContactPairs": [
+        [
+          "GlowLampActualEmissiveOpal",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          72
+        ],
+        [
+          "GlowLampFacetedMarinePlinth",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          38
+        ],
+        [
+          "GlowLampPearlescentPetal_0",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "GlowLampPearlescentPetal_1",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          12
+        ],
+        [
+          "GlowLampPearlescentPetal_2",
+          "GlowLampShellStemAndSeatedCup",
+          "ActualSurfaceOverlap",
+          12
+        ]
+      ],
+      "ActualCandidatePairChecks": 8,
+      "ActualClosedGeometricTriangleEdges": 942,
+      "TrueGlowEmissionNoNativeLightClaim": true,
+      "NativeVerified": false
+    }
+  ],
+  "ActualCandidateSocketFitChecks": 4608,
+  "MinimumActualGeometryStaticReserveBeyondConservativeBody": 0.24769101961609263,
+  "MinimumActualRouteAndGateReserveBeyondConservativeBody": 0.22489881348030338,
+  "LegacyUnsafeSocketIDsRequireActualSameIDRelocationBeforeActivation": [
+    "Decor_ReefWing_04",
+    "Decor_BrineGallery_03",
+    "Decor_RiverGallery_04",
+    "Decor_ApexHall_01",
+    "Decor_ApexHall_02",
+    "Decor_ApexHall_03",
+    "Decor_ApexHall_04",
+    "Decor_DeepDome_03"
+  ],
+  "PreservedOptionalPaidCatalogIDs": {
+    "RiverPlant": 80,
+    "ReefCoral": 120,
+    "ViewingBench": 100,
+    "GlowLamp": 140
+  },
+  "ViewingBenchVisualOnlyNoSeatBehavior": true,
+  "NoInventedNativeAssetIdsOrPointLight": true
+}

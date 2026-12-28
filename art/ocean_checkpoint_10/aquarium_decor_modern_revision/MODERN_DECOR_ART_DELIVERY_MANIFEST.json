@@ -1,0 +1,385 @@
+{
+  "Schema": "TempestTideModernAquariumOptionalDecorSourceV1",
+  "VisualApprovedByRoot": true,
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoNativePublishOrPriceAuthority": true,
+  "OptionalPaidFamilies": 4,
+  "ActualFreshGLBImports": 8,
+  "ActualRevisedSocketProofSHA256": "997d373174e058b27c5352b8dcf7f7751374aa6a1128bd0cd54565673c5a4e4b",
+  "ActualGroupedContactSHA256": "c109ea7c1ce27f2a3b992f82f87e2241a6aa490c3700abe338f66d8265db7ede",
+  "ExactCatalogPrices": {
+    "RiverPlant": 80,
+    "ReefCoral": 120,
+    "ViewingBench": 100,
+    "GlowLamp": 140
+  },
+  "LegacyUnsafeSocketIDsRequireActualSameIDRelocationBeforeActivation": [
+    "Decor_ReefWing_04",
+    "Decor_BrineGallery_03",
+    "Decor_RiverGallery_04",
+    "Decor_ApexHall_01",
+    "Decor_ApexHall_02",
+    "Decor_ApexHall_03",
+    "Decor_ApexHall_04",
+    "Decor_DeepDome_03"
+  ],
+  "Families": {
+    "Decor_RiverPlant": {
+      "Near": {
+        "RelativeRawPath": "models/Decor_RiverPlant/Decor_RiverPlant.glb",
+        "RawSHA256": "70673162d0e99b1b65d1febdd31a4ca0afe4fa1c1b2d42697b4fac4f5b10aa82",
+        "BlendSHA256": "30bf61104642c6b710f3d43109b8a13a7a7cf1404bcc2d00fcec4e71dfa4b169",
+        "ActualImportedTriangles": 3736,
+        "ActualMaxSingleMeshTriangles": 500,
+        "ActualMaxHorizontalRadius": 0.7500905912994678,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.732140839099884,
+            -0.019999999552965164,
+            -0.7106714248657227
+          ],
+          [
+            0.6718864440917969,
+            2.3427655696868896,
+            0.7356045842170715
+          ]
+        ],
+        "ActualConnectedLeaves": 32,
+        "NativeAssetId": null
+      },
+      "LOD1": {
+        "RelativeRawPath": "models/Decor_RiverPlant/Decor_RiverPlant_LOD1.glb",
+        "RawSHA256": "31e4205fdbe3533d61360f468ff6a8c8329fcc48153b91c3e73c5ff53db52ba6",
+        "BlendSHA256": "848a623c4037f150b58125d67fce110a34f9569ef476397955859da29683b0d2",
+        "ActualImportedTriangles": 2068,
+        "ActualMaxSingleMeshTriangles": 284,
+        "ActualMaxHorizontalRadius": 0.7500905912994678,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.732140839099884,
+            -0.019999999552965164,
+            -0.7106714248657227
+          ],
+          [
+            0.6718864440917969,
+            2.3427655696868896,
+            0.7356045842170715
+          ]
+        ],
+        "ActualConnectedLeaves": 32,
+        "NativeAssetId": null
+      }
+    },
+    "Decor_ReefCoral": {
+      "Near": {
+        "RelativeRawPath": "models/Decor_ReefCoral/Decor_ReefCoral.glb",
+        "RawSHA256": "bf2c497710c0a35c8158c84cd797f048a329a5e0340f534ab273f8eb26512c88",
+        "BlendSHA256": "404d69799aaf1bc61ad08592307f82936719d52d16e8696fb54557ea6ebe3365",
+        "ActualImportedTriangles": 2366,
+        "ActualMaxSingleMeshTriangles": 260,
+        "ActualMaxHorizontalRadius": 0.7437321871945093,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.7412000298500061,
+            -0.019999999552965164,
+            -0.6416845321655273
+          ],
+          [
+            0.7412000298500061,
+            1.8441649675369263,
+            0.6416845321655273
+          ]
+        ],
+        "ActualConnectedLeaves": 25,
+        "NativeAssetId": null
+      },
+      "LOD1": {
+        "RelativeRawPath": "models/Decor_ReefCoral/Decor_ReefCoral_LOD1.glb",
+        "RawSHA256": "e940e7e0727113ddc46d0fd4afcb4391912a64d0e16e171db6b845f538f65c35",
+        "BlendSHA256": "9d8a2884ecb2172a0cdcfda7c6bee4471a4320754ffde1601aa3a77f5549d317",
+        "ActualImportedTriangles": 1436,
+        "ActualMaxSingleMeshTriangles": 140,
+        "ActualMaxHorizontalRadius": 0.7411971344801784,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.7312003374099731,
+            -0.019999999552965164,
+            -0.6308395266532898
+          ],
+          [
+            0.7312003374099731,
+            1.8443303108215332,
+            0.6308395266532898
+          ]
+        ],
+        "ActualConnectedLeaves": 22,
+        "NativeAssetId": null
+      }
+    },
+    "Decor_ViewingBench": {
+      "Near": {
+        "RelativeRawPath": "models/Decor_ViewingBench/Decor_ViewingBench.glb",
+        "RawSHA256": "9f31f4216281d375a5ba16fa8ddb87bc44c994af0c44712a7d49feaa12abf2b0",
+        "BlendSHA256": "238427ca747c0dbf45ef57afeb6b554d8356fe769187af07839cd821626c8403",
+        "ActualImportedTriangles": 284,
+        "ActualMaxSingleMeshTriangles": 192,
+        "ActualMaxHorizontalRadius": 0.9323089803839071,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.8600000143051147,
+            -0.019999999552965164,
+            -0.33000001311302185
+          ],
+          [
+            0.8600000143051147,
+            1.222000002861023,
+            0.36000001430511475
+          ]
+        ],
+        "ActualConnectedLeaves": 4,
+        "NativeAssetId": null
+      },
+      "LOD1": {
+        "RelativeRawPath": "models/Decor_ViewingBench/Decor_ViewingBench_LOD1.glb",
+        "RawSHA256": "4fcaa31d290d604925ce2c98d16448bdec84de5589327218c7698c93ca6b50ca",
+        "BlendSHA256": "69e30420865298be99e0fec81d3070ce5f49b4b869749bb6c13ddb7c410bb029",
+        "ActualImportedTriangles": 208,
+        "ActualMaxSingleMeshTriangles": 116,
+        "ActualMaxHorizontalRadius": 0.9323089803839071,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.8600000143051147,
+            -0.019999999552965164,
+            -0.33000001311302185
+          ],
+          [
+            0.8600000143051147,
+            1.222000002861023,
+            0.36000001430511475
+          ]
+        ],
+        "ActualConnectedLeaves": 4,
+        "NativeAssetId": null
+      }
+    },
+    "Decor_GlowLamp": {
+      "Near": {
+        "RelativeRawPath": "models/Decor_GlowLamp/Decor_GlowLamp.glb",
+        "RawSHA256": "087cd7ab59deb06fcb9c8b8a780aa49a5e7cc5b218d268d176609c1030207dd1",
+        "BlendSHA256": "d049dfac7762ef95fcf7a9dc71817e8ae25fa8192694ab3f0ca05cca274bb838",
+        "ActualImportedTriangles": 1188,
+        "ActualMaxSingleMeshTriangles": 440,
+        "ActualMaxHorizontalRadius": 0.5328461385937922,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.5162605047225952,
+            -0.019999999552965164,
+            -0.45947182178497314
+          ],
+          [
+            0.5304291844367981,
+            1.909999966621399,
+            0.5198727250099182
+          ]
+        ],
+        "ActualConnectedLeaves": 6,
+        "NativeAssetId": null
+      },
+      "LOD1": {
+        "RelativeRawPath": "models/Decor_GlowLamp/Decor_GlowLamp_LOD1.glb",
+        "RawSHA256": "e008425278269b6cefadb29f73e5ed61b6c93cdbf5db872f44ddc407f6aec129",
+        "BlendSHA256": "d089ecfade718a8003a6c595f2e7ef7f629e7697255ce51e5a0d6d8966e16cb4",
+        "ActualImportedTriangles": 628,
+        "ActualMaxSingleMeshTriangles": 212,
+        "ActualMaxHorizontalRadius": 0.5328461385937922,
+        "ActualRobloxBoundsXYZ": [
+          [
+            -0.5162605047225952,
+            -0.019999999552965164,
+            -0.45947182178497314
+          ],
+          [
+            0.5304291844367981,
+            1.909999966621399,
+            0.5198727250099182
+          ]
+        ],
+        "ActualConnectedLeaves": 6,
+        "NativeAssetId": null
+      }
+    }
+  },
+  "ActualFileAllowlist": [
+    {
+      "RelativePath": "README.md",
+      "SHA256": "235f89cce521862f49e040ea543d86065883013f37779706786d029f4770e7c2",
+      "Bytes": 1639
+    },
+    {
+      "RelativePath": "models/Decor_GlowLamp/Decor_GlowLamp.blend",
+      "SHA256": "d049dfac7762ef95fcf7a9dc71817e8ae25fa8192694ab3f0ca05cca274bb838",
+      "Bytes": 584020
+    },
+    {
+      "RelativePath": "models/Decor_GlowLamp/Decor_GlowLamp.glb",
+      "SHA256": "087cd7ab59deb06fcb9c8b8a780aa49a5e7cc5b218d268d176609c1030207dd1",
+      "Bytes": 71488
+    },
+    {
+      "RelativePath": "models/Decor_GlowLamp/Decor_GlowLamp_ArtistProof.json",
+      "SHA256": "6837482eb013e4c5ec99c40340a3113631bb8149abbcadae74bfe9de223b24d4",
+      "Bytes": 1288
+    },
+    {
+      "RelativePath": "models/Decor_GlowLamp/Decor_GlowLamp_LOD1.blend",
+      "SHA256": "d089ecfade718a8003a6c595f2e7ef7f629e7697255ce51e5a0d6d8966e16cb4",
+      "Bytes": 564436
+    },
+    {
+      "RelativePath": "models/Decor_GlowLamp/Decor_GlowLamp_LOD1.glb",
+      "SHA256": "e008425278269b6cefadb29f73e5ed61b6c93cdbf5db872f44ddc407f6aec129",
+      "Bytes": 42724
+    },
+    {
+      "RelativePath": "models/Decor_GlowLamp/Decor_GlowLamp_LOD1_ArtistProof.json",
+      "SHA256": "ded066689c5a65f85a1d551039dff4ffcac36d88a7cff7631a60309ab9a42948",
+      "Bytes": 1297
+    },
+    {
+      "RelativePath": "models/Decor_ReefCoral/Decor_ReefCoral.blend",
+      "SHA256": "404d69799aaf1bc61ad08592307f82936719d52d16e8696fb54557ea6ebe3365",
+      "Bytes": 849424
+    },
+    {
+      "RelativePath": "models/Decor_ReefCoral/Decor_ReefCoral.glb",
+      "SHA256": "bf2c497710c0a35c8158c84cd797f048a329a5e0340f534ab273f8eb26512c88",
+      "Bytes": 152612
+    },
+    {
+      "RelativePath": "models/Decor_ReefCoral/Decor_ReefCoral_ArtistProof.json",
+      "SHA256": "8bf414455398c1ffd90d8d4458809c61f3f9160f175edf6e69a5d1c7ca83207e",
+      "Bytes": 1962
+    },
+    {
+      "RelativePath": "models/Decor_ReefCoral/Decor_ReefCoral_LOD1.blend",
+      "SHA256": "9d8a2884ecb2172a0cdcfda7c6bee4471a4320754ffde1601aa3a77f5549d317",
+      "Bytes": 804932
+    },
+    {
+      "RelativePath": "models/Decor_ReefCoral/Decor_ReefCoral_LOD1.glb",
+      "SHA256": "e940e7e0727113ddc46d0fd4afcb4391912a64d0e16e171db6b845f538f65c35",
+      "Bytes": 103476
+    },
+    {
+      "RelativePath": "models/Decor_ReefCoral/Decor_ReefCoral_LOD1_ArtistProof.json",
+      "SHA256": "dfdc05438ff063b072e15f2acd7faac63474740ae385f20e41f278fa515844f7",
+      "Bytes": 1870
+    },
+    {
+      "RelativePath": "models/Decor_RiverPlant/Decor_RiverPlant.blend",
+      "SHA256": "30bf61104642c6b710f3d43109b8a13a7a7cf1404bcc2d00fcec4e71dfa4b169",
+      "Bytes": 957860
+    },
+    {
+      "RelativePath": "models/Decor_RiverPlant/Decor_RiverPlant.glb",
+      "SHA256": "70673162d0e99b1b65d1febdd31a4ca0afe4fa1c1b2d42697b4fac4f5b10aa82",
+      "Bytes": 247948
+    },
+    {
+      "RelativePath": "models/Decor_RiverPlant/Decor_RiverPlant_ArtistProof.json",
+      "SHA256": "3d8ee67bf0fc72bf131cc8ee673684f8536d362a6af2ec532fe0cba8c000bfd7",
+      "Bytes": 2091
+    },
+    {
+      "RelativePath": "models/Decor_RiverPlant/Decor_RiverPlant_LOD1.blend",
+      "SHA256": "848a623c4037f150b58125d67fce110a34f9569ef476397955859da29683b0d2",
+      "Bytes": 898676
+    },
+    {
+      "RelativePath": "models/Decor_RiverPlant/Decor_RiverPlant_LOD1.glb",
+      "SHA256": "31e4205fdbe3533d61360f468ff6a8c8329fcc48153b91c3e73c5ff53db52ba6",
+      "Bytes": 159920
+    },
+    {
+      "RelativePath": "models/Decor_RiverPlant/Decor_RiverPlant_LOD1_ArtistProof.json",
+      "SHA256": "5eedf59094dc28e3881c7c23f5c4c17f180b1d56aecff36ac1e5fd56d667de9e",
+      "Bytes": 2078
+    },
+    {
+      "RelativePath": "models/Decor_ViewingBench/Decor_ViewingBench.blend",
+      "SHA256": "238427ca747c0dbf45ef57afeb6b554d8356fe769187af07839cd821626c8403",
+      "Bytes": 519460
+    },
+    {
+      "RelativePath": "models/Decor_ViewingBench/Decor_ViewingBench.glb",
+      "SHA256": "9f31f4216281d375a5ba16fa8ddb87bc44c994af0c44712a7d49feaa12abf2b0",
+      "Bytes": 19656
+    },
+    {
+      "RelativePath": "models/Decor_ViewingBench/Decor_ViewingBench_ArtistProof.json",
+      "SHA256": "be5c2084581b2167c9065b36a54ef9cb5ec87bcbaa8e94eade77189e4bf99bab",
+      "Bytes": 1232
+    },
+    {
+      "RelativePath": "models/Decor_ViewingBench/Decor_ViewingBench_LOD1.blend",
+      "SHA256": "69e30420865298be99e0fec81d3070ce5f49b4b869749bb6c13ddb7c410bb029",
+      "Bytes": 516688
+    },
+    {
+      "RelativePath": "models/Decor_ViewingBench/Decor_ViewingBench_LOD1.glb",
+      "SHA256": "4fcaa31d290d604925ce2c98d16448bdec84de5589327218c7698c93ca6b50ca",
+      "Bytes": 15728
+    },
+    {
+      "RelativePath": "models/Decor_ViewingBench/Decor_ViewingBench_LOD1_ArtistProof.json",
+      "SHA256": "d6f7b22388dd706f6b8e1de7ced73bba5203b269a0c39ddafe915dc132d820ce",
+      "Bytes": 1242
+    },
+    {
+      "RelativePath": "previews/ModernAquariumDecor_ActualRawLineup.png",
+      "SHA256": "0e8b3a1e1c307b79f71b1aff56cfd4af151c5fd44839e204df1e5909a24ed8b1",
+      "Bytes": 2115379
+    },
+    {
+      "RelativePath": "previews/ModernAquariumDecor_Actual_GroupedContact.png",
+      "SHA256": "c109ea7c1ce27f2a3b992f82f87e2241a6aa490c3700abe338f66d8265db7ede",
+      "Bytes": 1825333
+    },
+    {
+      "RelativePath": "reports/ACTUAL_RAW_DECOR_RENDER_PROOF.json",
+      "SHA256": "518f1421387dfcd2dc4cd8ebc71dbeb37816d08edf51fddf0a2aab3f7ab4c6f7",
+      "Bytes": 1387
+    },
+    {
+      "RelativePath": "reports/MODERN_DECOR_ACTUAL_RAW_AND_SOCKET_PROOF.json",
+      "SHA256": "997d373174e058b27c5352b8dcf7f7751374aa6a1128bd0cd54565673c5a4e4b",
+      "Bytes": 41759
+    },
+    {
+      "RelativePath": "source/build_modern_decor.py",
+      "SHA256": "80431f0a1f762780f6b172cae92fb9c80826e6a4743ee9129b424ff128a2dba4",
+      "Bytes": 17421
+    },
+    {
+      "RelativePath": "source/compose_actual_grouped_contact.py",
+      "SHA256": "417bee98b8347decb17c81adcb10a832154b49ec563886f7c80ac3f5277630f3",
+      "Bytes": 1352
+    },
+    {
+      "RelativePath": "source/render_actual_decor_contact.py",
+      "SHA256": "78347f189c2976088e56623c94aed2589aedc909895a5155df0aeb288422b6a8",
+      "Bytes": 3308
+    },
+    {
+      "RelativePath": "source/seal_modern_decor.py",
+      "SHA256": "de72f63214fb2b3abfe4a84267bc9dd109d8925e27532aa03f72ea2fd62fbed6",
+      "Bytes": 2385
+    },
+    {
+      "RelativePath": "source/verify_modern_decor.py",
+      "SHA256": "70de7001aab89b730ed7acf6694bbefcfc1c56f652cadce6e0f779674d831170",
+      "Bytes": 8107
+    }
+  ]
+}

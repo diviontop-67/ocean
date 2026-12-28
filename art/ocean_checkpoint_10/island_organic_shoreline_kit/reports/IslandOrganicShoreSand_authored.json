@@ -1,0 +1,509 @@
+{
+  "Name": "IslandOrganicShoreSand",
+  "ExactPlanSHA256": "da7fa90996f1c77db10753edc9de7867a056cffaf65261ec9fb3ddec2850e511",
+  "ExactGLBSHA256": "a26234d8aed9daa3e419b1f30275f124878029628769ca2f9c2241ec7126ab52",
+  "ExactBlendSHA256": "9b54046953de7152452d33f1672a1242be218850671c780e2c3365cbf5acc7c5",
+  "TotalTriangles": 2700,
+  "MaxSingleMeshTriangles": 280,
+  "ActualRows": [
+    {
+      "Id": "SideScallop_01",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -124.39888000488281,
+          0.006499985232949257,
+          -96.79300689697266
+        ],
+        [
+          -120.22259521484375,
+          0.006500015035271645,
+          -89.2018051147461
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_02",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -123.72413635253906,
+          0.006499992683529854,
+          -84.9649658203125
+        ],
+        [
+          -117.68981170654297,
+          0.03149999678134918,
+          -73.75736999511719
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_03",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.04708099365234,
+          0.006499985232949257,
+          -61.05804443359375
+        ],
+        [
+          -119.45677185058594,
+          0.006500015035271645,
+          -52.71918487548828
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_04",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -124.7375717163086,
+          0.006499992683529854,
+          -38.13370132446289
+        ],
+        [
+          -119.854736328125,
+          0.03149999678134918,
+          -25.523212432861328
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_05",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -124.37889099121094,
+          0.006499992683529854,
+          19.62104034423828
+        ],
+        [
+          -120.2421646118164,
+          0.006500007584691048,
+          29.951725006103516
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_06",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -125.12347412109375,
+          0.006499992683529854,
+          45.42710494995117
+        ],
+        [
+          -119.072265625,
+          0.006500007584691048,
+          52.72328186035156
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_07",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -124.1144790649414,
+          0.006499992683529854,
+          68.9347152709961
+        ],
+        [
+          -118.94437408447266,
+          0.05002489686012268,
+          80.65621948242188
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_08",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -123.93244171142578,
+          0.006499985232949257,
+          87.54847717285156
+        ],
+        [
+          -118.87549591064453,
+          0.006500015035271645,
+          95.84687805175781
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_09",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          118.91683959960938,
+          0.006499992683529854,
+          -95.09754180908203
+        ],
+        [
+          123.63507843017578,
+          0.006500007584691048,
+          -87.51249694824219
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_10",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          119.99102783203125,
+          0.006499992683529854,
+          -82.81574249267578
+        ],
+        [
+          124.1941146850586,
+          0.03149999678134918,
+          -71.23988342285156
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_11",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          119.0650405883789,
+          0.006499992683529854,
+          -59.665016174316406
+        ],
+        [
+          125.1585922241211,
+          0.006500007584691048,
+          -51.173973083496094
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_12",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          119.73848724365234,
+          0.006499985232949257,
+          -36.857215881347656
+        ],
+        [
+          124.94756317138672,
+          0.03149999678134918,
+          -23.856447219848633
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_13",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          119.88387298583984,
+          0.006499985232949257,
+          21.56144142150879
+        ],
+        [
+          124.72590637207031,
+          0.006500007584691048,
+          31.64421272277832
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_14",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          120.05022430419922,
+          0.006499992683529854,
+          46.93098449707031
+        ],
+        [
+          124.15022277832031,
+          0.006500007584691048,
+          54.640071868896484
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_15",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          117.90032196044922,
+          0.006499992683529854,
+          70.94205474853516
+        ],
+        [
+          123.57472229003906,
+          0.03150000423192978,
+          82.73243713378906
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "SideScallop_16",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          118.55934143066406,
+          0.006499992683529854,
+          89.84861755371094
+        ],
+        [
+          124.17379760742188,
+          0.006500007584691048,
+          98.14701843261719
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_17",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -78.28607177734375,
+          0.006499992683529854,
+          -101.72640991210938
+        ],
+        [
+          -69.5896987915039,
+          0.006500015035271645,
+          -99.47960662841797
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_18",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -59.96673583984375,
+          0.006499985232949257,
+          -103.410400390625
+        ],
+        [
+          -50.03166961669922,
+          0.006500015035271645,
+          -100.7208023071289
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_19",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -29.55396270751953,
+          0.006499985232949257,
+          -102.94596099853516
+        ],
+        [
+          -18.418743133544922,
+          0.006500015035271645,
+          -101.14196014404297
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_20",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          1.6002269983291626,
+          0.006499985232949257,
+          -103.15534973144531
+        ],
+        [
+          8.738332748413086,
+          0.006500007584691048,
+          -100.76213836669922
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_21",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          26.188936233520508,
+          0.006499985232949257,
+          -102.62923431396484
+        ],
+        [
+          34.22749328613281,
+          0.006500015035271645,
+          -99.71268463134766
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_22",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          56.435691833496094,
+          0.006499992683529854,
+          -102.91283416748047
+        ],
+        [
+          65.96831512451172,
+          0.006500007584691048,
+          -101.01090240478516
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_23",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -59.96991729736328,
+          0.006499985232949257,
+          100.64016723632812
+        ],
+        [
+          -50.43184280395508,
+          0.006500007584691048,
+          103.47423553466797
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_24",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -29.551551818847656,
+          0.006499992683529854,
+          101.1419448852539
+        ],
+        [
+          -18.416807174682617,
+          0.006500015035271645,
+          102.9459457397461
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_25",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          1.7103623151779175,
+          0.006499985232949257,
+          100.81175994873047
+        ],
+        [
+          8.663204193115234,
+          0.006500007584691048,
+          103.24264526367188
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_26",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          25.618120193481445,
+          0.006499992683529854,
+          100.72064971923828
+        ],
+        [
+          34.3491096496582,
+          0.006500015035271645,
+          103.4102554321289
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    },
+    {
+      "Id": "NorthSouthSandyLobe_27",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          56.030601501464844,
+          0.006499985232949257,
+          100.21109008789062
+        ],
+        [
+          65.56690979003906,
+          0.006500015035271645,
+          102.1123275756836
+        ]
+      ],
+      "VerticesBeforeMerge": 220
+    }
+  ],
+  "ActualMeshLeaves": [
+    {
+      "Name": "WestNorth_SandCream",
+      "Triangles": 160
+    },
+    {
+      "Name": "WestNorth_SandShade",
+      "Triangles": 280
+    },
+    {
+      "Name": "WestNorth_SandWarm",
+      "Triangles": 220
+    },
+    {
+      "Name": "WestNorth_SandWet",
+      "Triangles": 40
+    },
+    {
+      "Name": "EastNorth_SandShade",
+      "Triangles": 280
+    },
+    {
+      "Name": "EastNorth_SandWarm",
+      "Triangles": 200
+    },
+    {
+      "Name": "EastNorth_SandWet",
+      "Triangles": 80
+    },
+    {
+      "Name": "EastNorth_SandCream",
+      "Triangles": 140
+    },
+    {
+      "Name": "WestSouth_SandShade",
+      "Triangles": 240
+    },
+    {
+      "Name": "WestSouth_SandWarm",
+      "Triangles": 180
+    },
+    {
+      "Name": "WestSouth_SandWet",
+      "Triangles": 40
+    },
+    {
+      "Name": "WestSouth_SandCream",
+      "Triangles": 140
+    },
+    {
+      "Name": "EastSouth_SandShade",
+      "Triangles": 280
+    },
+    {
+      "Name": "EastSouth_SandWarm",
+      "Triangles": 200
+    },
+    {
+      "Name": "EastSouth_SandWet",
+      "Triangles": 80
+    },
+    {
+      "Name": "EastSouth_SandCream",
+      "Triangles": 140
+    }
+  ],
+  "NoNewNativeCollisionOrAuthority": true
+}

@@ -1,0 +1,1406 @@
+{
+  "ExistingExactKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExistingPieceCountUnchanged": 884,
+  "DependencyRowsCount": 32,
+  "SupplyOnlyAdditionalRequiresAll": {
+    "ApexHall:Bay:01_01:RoofFrame": [
+      "Shell:Span:048:HeaderBeam"
+    ],
+    "ApexHall:Bay:01_02:RoofFrame": [
+      "Shell:Span:051:HeaderBeam"
+    ],
+    "ApexHall:Bay:02_01:RoofFrame": [
+      "Shell:Span:065:HeaderBeam"
+    ],
+    "ApexHall:Bay:02_02:RoofFrame": [
+      "Shell:Span:071:HeaderBeam"
+    ],
+    "ApexHall:Bay:03_01:RoofFrame": [
+      "Shell:Span:017:HeaderBeam"
+    ],
+    "ApexHall:Bay:03_02:RoofFrame": [
+      "Shell:Span:020:HeaderBeam"
+    ],
+    "BrineGallery:Bay:01_01:RoofFrame": [
+      "Shell:Span:010:HeaderBeam"
+    ],
+    "BrineGallery:Bay:01_02:RoofFrame": [
+      "Shell:Span:012:HeaderBeam"
+    ],
+    "BrineGallery:Bay:02_01:RoofFrame": [
+      "Shell:Span:053:HeaderBeam"
+    ],
+    "BrineGallery:Bay:02_02:RoofFrame": [
+      "Shell:Span:038:HeaderBeam"
+    ],
+    "DeepDome:Bay:01_01:RoofFrame": [
+      "Shell:Span:070:HeaderBeam"
+    ],
+    "DeepDome:Bay:01_02:RoofFrame": [
+      "Shell:Span:054:HeaderBeam"
+    ],
+    "DeepDome:Bay:02_01:RoofFrame": [
+      "Shell:Span:071:HeaderBeam"
+    ],
+    "DeepDome:Bay:02_02:RoofFrame": [
+      "Shell:Span:041:HeaderBeam"
+    ],
+    "DeepDome:Bay:03_01:RoofFrame": [
+      "Shell:Span:022:HeaderBeam"
+    ],
+    "DeepDome:Bay:03_02:RoofFrame": [
+      "Shell:Span:024:HeaderBeam"
+    ],
+    "ReefWing:Bay:01_01:RoofFrame": [
+      "Shell:Span:001:HeaderBeam"
+    ],
+    "ReefWing:Bay:01_02:RoofFrame": [
+      "Shell:Span:003:HeaderBeam"
+    ],
+    "ReefWing:Bay:02_01:RoofFrame": [
+      "Shell:Span:028:HeaderBeam"
+    ],
+    "ReefWing:Bay:02_02:RoofFrame": [
+      "Shell:Span:046:HeaderBeam"
+    ],
+    "RiverGallery:Bay:01_01:RoofFrame": [
+      "Shell:Span:045:HeaderBeam"
+    ],
+    "RiverGallery:Bay:01_02:RoofFrame": [
+      "Shell:Span:064:HeaderBeam"
+    ],
+    "RiverGallery:Bay:02_01:RoofFrame": [
+      "Shell:Span:031:HeaderBeam"
+    ],
+    "RiverGallery:Bay:02_02:RoofFrame": [
+      "Shell:Span:065:HeaderBeam"
+    ],
+    "RiverGallery:Bay:03_01:RoofFrame": [
+      "Shell:Span:013:HeaderBeam"
+    ],
+    "RiverGallery:Bay:03_02:RoofFrame": [
+      "Shell:Span:015:HeaderBeam"
+    ],
+    "StarterHall:Bay:01_01:RoofFrame": [
+      "Shell:Span:005:HeaderBeam"
+    ],
+    "StarterHall:Bay:01_02:RoofFrame": [
+      "Portal:Entry:Frame"
+    ],
+    "StarterHall:Bay:01_03:RoofFrame": [
+      "Shell:Span:008:HeaderBeam"
+    ],
+    "StarterHall:Bay:02_01:RoofFrame": [
+      "Shell:Span:048:HeaderBeam"
+    ],
+    "StarterHall:Bay:02_02:RoofFrame": [
+      "Shell:Span:050:HeaderBeam"
+    ],
+    "StarterHall:Bay:02_03:RoofFrame": [
+      "Shell:Span:051:HeaderBeam"
+    ]
+  },
+  "NoNewPurchaseIdsOrAmounts": true,
+  "ExistingPrivateCoreClosure27": true,
+  "ExistingPublicCoreClosure74": true,
+  "ActualVerifiedTiers": [
+    {
+      "Tier": "Near",
+      "LedgerSHA256": "96ca188a28dfbec70dd53c4b4b16bfc1f733eeecae3defb5b096512fad67db6c",
+      "ActualProofSHA256": "0b970d2599dbdef4c40125042653423ab910ee4e023c1d9faf42e8e3b51fcbf8",
+      "ActualMasterBlendSHA256": "c0ab5667112cf36b345aa74a5a844ea70f549a260d2803a8854e8f2463fe7d21",
+      "Rows": {
+        "StarterHall:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:005:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:005:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:-33.8500",
+            "Shell:Post:h:-5.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Portal:Entry:Frame"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Portal:Entry:Frame",
+          "ExistingHeaderPostIds": [],
+          "SharedContactLongitudinalOverlapStuds": 8.61,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:01_03:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:008:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:008:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:-33.8500",
+            "Shell:Post:h:12.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:048:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:048:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:-5.0000",
+            "Shell:Post:h:-5.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:050:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:050:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:2.9100:-5.0000",
+            "Shell:Post:h:5.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 2.2,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:02_03:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:051:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:051:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:-5.0000",
+            "Shell:Post:h:12.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:001:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:001:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-33.8900:-33.8500",
+            "Shell:Post:h:-24.5000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:003:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:003:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-23.0000:-33.8500",
+            "Shell:Post:h:-15.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:028:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:028:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-33.8500:-12.2500",
+            "Shell:Post:v:-33.8500:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.25,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:046:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:046:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-21.0900:-5.0000",
+            "Shell:Post:h:-15.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:010:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:010:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:15.0000:-33.8500",
+            "Shell:Post:h:23.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:012:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:012:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:24.5000:-33.8500",
+            "Shell:Post:h:33.8900:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:053:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:053:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:15.0000:-5.0000",
+            "Shell:Post:h:21.0900:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:038:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:038:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:33.8500:-12.2500",
+            "Shell:Post:v:33.8500:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.25,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:045:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:045:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-33.8900:-5.0000",
+            "Shell:Post:h:-26.9100:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:064:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:064:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-12.0000:1.8333",
+            "Shell:Post:v:-12.0000:8.6667"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333333,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:031:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:031:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-33.8500:8.6667",
+            "Shell:Post:v:-33.8500:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:065:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:065:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-12.0000:8.6667",
+            "Shell:Post:v:-12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:03_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:013:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:013:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-33.8900:35.8500",
+            "Shell:Post:h:-24.5000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:03_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:015:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:015:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-23.0000:35.8500",
+            "Shell:Post:h:-15.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:048:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:048:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:-5.0000",
+            "Shell:Post:h:-5.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:051:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:051:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:-5.0000",
+            "Shell:Post:h:12.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:065:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:065:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-12.0000:8.6667",
+            "Shell:Post:v:-12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:071:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:071:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:12.0000:8.6667",
+            "Shell:Post:v:12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:03_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:017:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:017:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:35.8500",
+            "Shell:Post:h:-5.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:03_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:020:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:020:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:35.8500",
+            "Shell:Post:h:12.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:070:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:070:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:12.0000:1.8333",
+            "Shell:Post:v:12.0000:8.6667"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333333,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:054:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:054:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:26.9100:-5.0000",
+            "Shell:Post:h:33.8900:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:071:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:071:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:12.0000:8.6667",
+            "Shell:Post:v:12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:041:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:041:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:33.8500:8.6667",
+            "Shell:Post:v:33.8500:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:03_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:022:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:022:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:15.0000:35.8500",
+            "Shell:Post:h:23.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:03_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:024:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:024:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:24.5000:35.8500",
+            "Shell:Post:h:33.8900:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        }
+      },
+      "MeasuredContacts": {
+        "StarterHall:Bay:01_01:RoofFrame": {
+          "A": "StarterHall:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:005:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 70,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:01_02:RoofFrame": {
+          "A": "StarterHall:Bay:01_02:RoofFrame",
+          "B": "Portal:Entry:Frame",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 96,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:01_03:RoofFrame": {
+          "A": "StarterHall:Bay:01_03:RoofFrame",
+          "B": "Shell:Span:008:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 71,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:02_01:RoofFrame": {
+          "A": "StarterHall:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:048:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 71,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:02_02:RoofFrame": {
+          "A": "StarterHall:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:050:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 47,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:02_03:RoofFrame": {
+          "A": "StarterHall:Bay:02_03:RoofFrame",
+          "B": "Shell:Span:051:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 69,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:01_01:RoofFrame": {
+          "A": "ReefWing:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:001:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 91,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:01_02:RoofFrame": {
+          "A": "ReefWing:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:003:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 94,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:02_01:RoofFrame": {
+          "A": "ReefWing:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:028:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 85,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:02_02:RoofFrame": {
+          "A": "ReefWing:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:046:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 73,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:01_01:RoofFrame": {
+          "A": "BrineGallery:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:010:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 95,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:01_02:RoofFrame": {
+          "A": "BrineGallery:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:012:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 91,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:02_01:RoofFrame": {
+          "A": "BrineGallery:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:053:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 72,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:02_02:RoofFrame": {
+          "A": "BrineGallery:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:038:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 82,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:01_01:RoofFrame": {
+          "A": "RiverGallery:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:045:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 63,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:01_02:RoofFrame": {
+          "A": "RiverGallery:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:064:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 90,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:02_01:RoofFrame": {
+          "A": "RiverGallery:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:031:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 91,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:02_02:RoofFrame": {
+          "A": "RiverGallery:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:065:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 96,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:03_01:RoofFrame": {
+          "A": "RiverGallery:Bay:03_01:RoofFrame",
+          "B": "Shell:Span:013:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 83,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:03_02:RoofFrame": {
+          "A": "RiverGallery:Bay:03_02:RoofFrame",
+          "B": "Shell:Span:015:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 95,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:01_01:RoofFrame": {
+          "A": "ApexHall:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:048:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 71,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:01_02:RoofFrame": {
+          "A": "ApexHall:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:051:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 72,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:02_01:RoofFrame": {
+          "A": "ApexHall:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:065:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 52,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:02_02:RoofFrame": {
+          "A": "ApexHall:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:071:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 53,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:03_01:RoofFrame": {
+          "A": "ApexHall:Bay:03_01:RoofFrame",
+          "B": "Shell:Span:017:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 71,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:03_02:RoofFrame": {
+          "A": "ApexHall:Bay:03_02:RoofFrame",
+          "B": "Shell:Span:020:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 70,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:01_01:RoofFrame": {
+          "A": "DeepDome:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:070:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 91,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:01_02:RoofFrame": {
+          "A": "DeepDome:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:054:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 67,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:02_01:RoofFrame": {
+          "A": "DeepDome:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:071:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 93,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:02_02:RoofFrame": {
+          "A": "DeepDome:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:041:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 91,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:03_01:RoofFrame": {
+          "A": "DeepDome:Bay:03_01:RoofFrame",
+          "B": "Shell:Span:022:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 94,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:03_02:RoofFrame": {
+          "A": "DeepDome:Bay:03_02:RoofFrame",
+          "B": "Shell:Span:024:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 82,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        }
+      }
+    },
+    {
+      "Tier": "LOD1",
+      "LedgerSHA256": "8d27389e87eca601e6a6cff2125cd1901114425613cce311375ca10e8259c533",
+      "ActualProofSHA256": "1de214a4280e54e0c0c5d0f3f008c078b1696de40f7534f20f4dc7e5676c7dd9",
+      "ActualMasterBlendSHA256": "cc5eb2baef0a7adc6dd1cd89f8e7a167095001b1f1ecc5afebd6d92de3027844",
+      "Rows": {
+        "StarterHall:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:005:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:005:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:-33.8500",
+            "Shell:Post:h:-5.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Portal:Entry:Frame"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Portal:Entry:Frame",
+          "ExistingHeaderPostIds": [],
+          "SharedContactLongitudinalOverlapStuds": 8.61,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:01_03:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:008:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:008:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:-33.8500",
+            "Shell:Post:h:12.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:048:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:048:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:-5.0000",
+            "Shell:Post:h:-5.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:050:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:050:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:2.9100:-5.0000",
+            "Shell:Post:h:5.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 2.2,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "StarterHall:Bay:02_03:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:051:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:051:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:-5.0000",
+            "Shell:Post:h:12.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:001:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:001:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-33.8900:-33.8500",
+            "Shell:Post:h:-24.5000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:003:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:003:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-23.0000:-33.8500",
+            "Shell:Post:h:-15.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:028:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:028:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-33.8500:-12.2500",
+            "Shell:Post:v:-33.8500:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.25,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ReefWing:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:046:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:046:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-21.0900:-5.0000",
+            "Shell:Post:h:-15.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:010:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:010:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:15.0000:-33.8500",
+            "Shell:Post:h:23.0000:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:012:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:012:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:24.5000:-33.8500",
+            "Shell:Post:h:33.8900:-33.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:053:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:053:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:15.0000:-5.0000",
+            "Shell:Post:h:21.0900:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "BrineGallery:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:038:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:038:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:33.8500:-12.2500",
+            "Shell:Post:v:33.8500:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.25,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:045:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:045:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-33.8900:-5.0000",
+            "Shell:Post:h:-26.9100:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:064:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:064:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-12.0000:1.8333",
+            "Shell:Post:v:-12.0000:8.6667"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333333,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:031:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:031:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-33.8500:8.6667",
+            "Shell:Post:v:-33.8500:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:065:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:065:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-12.0000:8.6667",
+            "Shell:Post:v:-12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:03_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:013:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:013:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-33.8900:35.8500",
+            "Shell:Post:h:-24.5000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "RiverGallery:Bay:03_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:015:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:015:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-23.0000:35.8500",
+            "Shell:Post:h:-15.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:048:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:048:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:-5.0000",
+            "Shell:Post:h:-5.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:051:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:051:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:-5.0000",
+            "Shell:Post:h:12.0000:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:065:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:065:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:-12.0000:8.6667",
+            "Shell:Post:v:-12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:071:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:071:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:12.0000:8.6667",
+            "Shell:Post:v:12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:03_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:017:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:017:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:-12.0000:35.8500",
+            "Shell:Post:h:-5.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "ApexHall:Bay:03_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:020:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:020:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:5.0000:35.8500",
+            "Shell:Post:h:12.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:01_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:070:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:070:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:12.0000:1.8333",
+            "Shell:Post:v:12.0000:8.6667"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333333,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:01_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:054:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:054:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:26.9100:-5.0000",
+            "Shell:Post:h:33.8900:-5.0000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 7.199999999999999,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:02_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:071:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:071:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:12.0000:8.6667",
+            "Shell:Post:v:12.0000:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:02_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:041:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:041:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:v:33.8500:8.6667",
+            "Shell:Post:v:33.8500:15.5000"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 6.833333333333334,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:03_01:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:022:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:022:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:15.0000:35.8500",
+            "Shell:Post:h:23.0000:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 8.0,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        },
+        "DeepDome:Bay:03_02:RoofFrame": {
+          "AddRequiresAll": [
+            "Shell:Span:024:HeaderBeam"
+          ],
+          "CandidateDirectSupportHeaderOrPortal": "Shell:Span:024:HeaderBeam",
+          "ExistingHeaderPostIds": [
+            "Shell:Post:h:24.5000:35.8500",
+            "Shell:Post:h:33.8900:35.8500"
+          ],
+          "SharedContactLongitudinalOverlapStuds": 9.5,
+          "Reason": "Actual frame joins real purchased self-standing portal or wall header/post support; no overhead piece before support."
+        }
+      },
+      "MeasuredContacts": {
+        "StarterHall:Bay:01_01:RoofFrame": {
+          "A": "StarterHall:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:005:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 44,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:01_02:RoofFrame": {
+          "A": "StarterHall:Bay:01_02:RoofFrame",
+          "B": "Portal:Entry:Frame",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 68,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:01_03:RoofFrame": {
+          "A": "StarterHall:Bay:01_03:RoofFrame",
+          "B": "Shell:Span:008:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 46,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:02_01:RoofFrame": {
+          "A": "StarterHall:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:048:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 45,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:02_02:RoofFrame": {
+          "A": "StarterHall:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:050:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 35,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "StarterHall:Bay:02_03:RoofFrame": {
+          "A": "StarterHall:Bay:02_03:RoofFrame",
+          "B": "Shell:Span:051:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 45,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:01_01:RoofFrame": {
+          "A": "ReefWing:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:001:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 60,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:01_02:RoofFrame": {
+          "A": "ReefWing:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:003:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 56,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:02_01:RoofFrame": {
+          "A": "ReefWing:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:028:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 49,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ReefWing:Bay:02_02:RoofFrame": {
+          "A": "ReefWing:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:046:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 47,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:01_01:RoofFrame": {
+          "A": "BrineGallery:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:010:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 58,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:01_02:RoofFrame": {
+          "A": "BrineGallery:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:012:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 60,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:02_01:RoofFrame": {
+          "A": "BrineGallery:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:053:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 50,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "BrineGallery:Bay:02_02:RoofFrame": {
+          "A": "BrineGallery:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:038:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 46,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:01_01:RoofFrame": {
+          "A": "RiverGallery:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:045:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 47,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:01_02:RoofFrame": {
+          "A": "RiverGallery:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:064:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 38,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:02_01:RoofFrame": {
+          "A": "RiverGallery:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:031:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 35,
+          "ActualMinVertexToOtherSurface": 1.9073486328125e-06,
+          "Contact": true
+        },
+        "RiverGallery:Bay:02_02:RoofFrame": {
+          "A": "RiverGallery:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:065:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 42,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:03_01:RoofFrame": {
+          "A": "RiverGallery:Bay:03_01:RoofFrame",
+          "B": "Shell:Span:013:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 53,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "RiverGallery:Bay:03_02:RoofFrame": {
+          "A": "RiverGallery:Bay:03_02:RoofFrame",
+          "B": "Shell:Span:015:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 60,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:01_01:RoofFrame": {
+          "A": "ApexHall:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:048:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 47,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:01_02:RoofFrame": {
+          "A": "ApexHall:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:051:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 46,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:02_01:RoofFrame": {
+          "A": "ApexHall:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:065:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 24,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:02_02:RoofFrame": {
+          "A": "ApexHall:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:071:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 25,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:03_01:RoofFrame": {
+          "A": "ApexHall:Bay:03_01:RoofFrame",
+          "B": "Shell:Span:017:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 47,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "ApexHall:Bay:03_02:RoofFrame": {
+          "A": "ApexHall:Bay:03_02:RoofFrame",
+          "B": "Shell:Span:020:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 45,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:01_01:RoofFrame": {
+          "A": "DeepDome:Bay:01_01:RoofFrame",
+          "B": "Shell:Span:070:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 41,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:01_02:RoofFrame": {
+          "A": "DeepDome:Bay:01_02:RoofFrame",
+          "B": "Shell:Span:054:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 49,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:02_01:RoofFrame": {
+          "A": "DeepDome:Bay:02_01:RoofFrame",
+          "B": "Shell:Span:071:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 41,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:02_02:RoofFrame": {
+          "A": "DeepDome:Bay:02_02:RoofFrame",
+          "B": "Shell:Span:041:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 35,
+          "ActualMinVertexToOtherSurface": 1.9073486328125e-06,
+          "Contact": true
+        },
+        "DeepDome:Bay:03_01:RoofFrame": {
+          "A": "DeepDome:Bay:03_01:RoofFrame",
+          "B": "Shell:Span:022:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 57,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        },
+        "DeepDome:Bay:03_02:RoofFrame": {
+          "A": "DeepDome:Bay:03_02:RoofFrame",
+          "B": "Shell:Span:024:HeaderBeam",
+          "Reason": "Measured added purchase prerequisite prevents floating canopy",
+          "TriangleIntersections": 51,
+          "ActualMinVertexToOtherSurface": 0.0,
+          "Contact": true
+        }
+      }
+    }
+  ],
+  "FinalBothTiersReady": true,
+  "RuntimeAdoptionPending": true,
+  "NativeVerified": false
+}

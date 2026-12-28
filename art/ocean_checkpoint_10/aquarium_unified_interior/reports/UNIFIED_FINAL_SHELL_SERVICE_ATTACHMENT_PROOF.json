@@ -1,0 +1,203 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ActualShellSHA256": "c0ab5667112cf36b345aa74a5a844ea70f549a260d2803a8854e8f2463fe7d21",
+  "FixtureBindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+  "ActualShellPieceCount": 327,
+  "ActualShellTriangles": 61972,
+  "PaidPortalFrameMeshCount": 1,
+  "PaidPortalFrameTriangles": 220,
+  "ActualAssertions": 1112,
+  "Rows": [
+    {
+      "PieceId": "Service:BuildCounterBase",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 396
+    },
+    {
+      "PieceId": "Service:BuildCounterBase",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 292
+    },
+    {
+      "PieceId": "Service:BuildDisplay",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 128
+    },
+    {
+      "PieceId": "Service:BuildDisplay",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 104
+    },
+    {
+      "PieceId": "Service:BuildPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 308
+    },
+    {
+      "PieceId": "Service:BuildPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 308
+    },
+    {
+      "PieceId": "Service:ReceptionBase",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 772
+    },
+    {
+      "PieceId": "Service:ReceptionBase",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 692
+    },
+    {
+      "PieceId": "Service:ReceptionCounterTop",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 80
+    },
+    {
+      "PieceId": "Service:ReceptionCounterTop",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 56
+    },
+    {
+      "PieceId": "Service:RegisterDevice",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 176
+    },
+    {
+      "PieceId": "Service:RegisterDevice",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 176
+    },
+    {
+      "PieceId": "Service:RegisterLight",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 88
+    },
+    {
+      "PieceId": "Service:RegisterLight",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 88
+    },
+    {
+      "PieceId": "Service:OwnerBadgeFrame",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 486,
+      "ActualTriangles": 760,
+      "ActualPaidPortalFrameIntersectionPairs": 126,
+      "ActualExteriorReadabilityRays": 524,
+      "MinActualFrontSurfaceProjectionGap": 0.095001220703125
+    },
+    {
+      "PieceId": "Service:OwnerBadgeFrame",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 486,
+      "ActualTriangles": 760,
+      "ActualPaidPortalFrameIntersectionPairs": 126,
+      "ActualExteriorReadabilityRays": 524,
+      "MinActualFrontSurfaceProjectionGap": 0.095001220703125
+    },
+    {
+      "PieceId": "Service:OwnerBadgePlate",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 26,
+      "ActualTriangles": 44,
+      "ActualExteriorReadabilityRays": 16,
+      "MinActualFrontSurfaceProjectionGap": 0.10499954223632812
+    },
+    {
+      "PieceId": "Service:OwnerBadgePlate",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 26,
+      "ActualTriangles": 44,
+      "ActualExteriorReadabilityRays": 16,
+      "MinActualFrontSurfaceProjectionGap": 0.10499954223632812
+    },
+    {
+      "PieceId": "Sign:ReefWing:GalleryPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 884
+    },
+    {
+      "PieceId": "Sign:ReefWing:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 796
+    },
+    {
+      "PieceId": "Sign:StarterHall:GalleryPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1164
+    },
+    {
+      "PieceId": "Sign:StarterHall:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1076
+    },
+    {
+      "PieceId": "Sign:BrineGallery:GalleryPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1204
+    },
+    {
+      "PieceId": "Sign:BrineGallery:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1116
+    },
+    {
+      "PieceId": "Sign:RiverGallery:GalleryPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1180
+    },
+    {
+      "PieceId": "Sign:RiverGallery:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1092
+    },
+    {
+      "PieceId": "Sign:ApexHall:GalleryPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 716
+    },
+    {
+      "PieceId": "Sign:ApexHall:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 628
+    },
+    {
+      "PieceId": "Sign:DeepDome:GalleryPlaque",
+      "Tier": "Near",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 1016
+    },
+    {
+      "PieceId": "Sign:DeepDome:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualShellIntersectionPairs": 0,
+      "ActualTriangles": 928
+    }
+  ]
+}

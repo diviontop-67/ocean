@@ -1,0 +1,226 @@
+{
+  "SourceOnly": true,
+  "NativeStudioScreenshot": false,
+  "FixtureBindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+  "ReviewArrangementOnly": true,
+  "NoUnlistedAssets": true,
+  "Views": [
+    {
+      "Kind": "Header",
+      "RelativeFile": "previews/FixtureReview_Header_ACTUAL.png",
+      "SHA256": "5c66c5877fcfd0dd1b3da1f36035a2fbab2dba5b21eb9f600880e51652982002",
+      "ActualSources": [
+        {
+          "PieceId": "Service:OwnerBadgeFrame",
+          "RawSHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+          "ReviewPositionRobloxXYZ": [
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "PieceId": "Service:OwnerBadgePlate",
+          "RawSHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+          "ReviewPositionRobloxXYZ": [
+            0,
+            0,
+            -0.1599999999999966
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "Service",
+      "RelativeFile": "previews/FixtureReview_Service_ACTUAL.png",
+      "SHA256": "c3af6f7110d43132746d35446402b93d0418f81c290899b965d43176b0de2c56",
+      "ActualSources": [
+        {
+          "PieceId": "Service:ReceptionBase",
+          "RawSHA256": "6e1a15c283d78b1700b7fea7bcf4931606feb187ddc63b75fee75c065c3185dc",
+          "ReviewPositionRobloxXYZ": [
+            -3.1500000000000004,
+            0.75,
+            0.0
+          ]
+        },
+        {
+          "PieceId": "Service:ReceptionCounterTop",
+          "RawSHA256": "f741b8aca97f8bbb8ff48caee941f6f2cd5238b1c24858d5454e9824e961b476",
+          "ReviewPositionRobloxXYZ": [
+            -3.1500000000000004,
+            1.36,
+            0.0
+          ]
+        },
+        {
+          "PieceId": "Service:RegisterDevice",
+          "RawSHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+          "ReviewPositionRobloxXYZ": [
+            -3.1500000000000004,
+            1.5,
+            0.0
+          ]
+        },
+        {
+          "PieceId": "Service:RegisterLight",
+          "RawSHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+          "ReviewPositionRobloxXYZ": [
+            -3.1500000000000004,
+            2.14,
+            -0.22999999999999687
+          ]
+        },
+        {
+          "PieceId": "Service:BuildCounterBase",
+          "RawSHA256": "703b8d682631b5d60645baea49ea8fdf34bf0851c86c96a7d0bd66399ab5f26d",
+          "ReviewPositionRobloxXYZ": [
+            3.5,
+            1,
+            0.0
+          ]
+        },
+        {
+          "PieceId": "Service:BuildDisplay",
+          "RawSHA256": "23b724b08083d4ffe0c416b51d5081119c926a6a75364fac09ef3c28d6717c10",
+          "ReviewPositionRobloxXYZ": [
+            3.5,
+            1.94,
+            0.0
+          ]
+        },
+        {
+          "PieceId": "Service:BuildPlaque",
+          "RawSHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+          "ReviewPositionRobloxXYZ": [
+            3.5,
+            1.04,
+            0.5100000000000016
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "Lights",
+      "RelativeFile": "previews/FixtureReview_Lights_ACTUAL.png",
+      "SHA256": "0b2440e2fd1499aa53b4f1e0c1a6e4f2f553902742248a4874374f9f696a660b",
+      "ActualSources": [
+        {
+          "PieceId": "StarterHall:Bay:01_01:LightFixture",
+          "RawSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+          "ReviewPositionRobloxXYZ": [
+            -3.6,
+            0,
+            -2.25
+          ]
+        },
+        {
+          "PieceId": "ReefWing:Bay:01_01:LightFixture",
+          "RawSHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+          "ReviewPositionRobloxXYZ": [
+            0.0,
+            0,
+            -2.25
+          ]
+        },
+        {
+          "PieceId": "BrineGallery:Bay:01_01:LightFixture",
+          "RawSHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+          "ReviewPositionRobloxXYZ": [
+            3.6,
+            0,
+            -2.25
+          ]
+        },
+        {
+          "PieceId": "RiverGallery:Bay:01_01:LightFixture",
+          "RawSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+          "ReviewPositionRobloxXYZ": [
+            -3.6,
+            0,
+            2.25
+          ]
+        },
+        {
+          "PieceId": "DeepDome:Bay:01_01:LightFixture",
+          "RawSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+          "ReviewPositionRobloxXYZ": [
+            0.0,
+            0,
+            2.25
+          ]
+        },
+        {
+          "PieceId": "ApexHall:Bay:01_01:LightFixture",
+          "RawSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+          "ReviewPositionRobloxXYZ": [
+            3.6,
+            0,
+            2.25
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "Signs",
+      "RelativeFile": "previews/FixtureReview_Signs_ACTUAL.png",
+      "SHA256": "908e46784913d3522a87bda344f949f5a829b9c6945eb8f16c0e1bd3e1cd2740",
+      "ActualSources": [
+        {
+          "PieceId": "Sign:StarterHall:GalleryPlaque",
+          "RawSHA256": "3d855a6b1e2313b516980bb82565521e900566ba33d903e01301c1c896b3c489",
+          "ReviewPositionRobloxXYZ": [
+            -2.7,
+            3.72,
+            0
+          ]
+        },
+        {
+          "PieceId": "Sign:ReefWing:GalleryPlaque",
+          "RawSHA256": "c6d26971ef4059535bc2f9dcc3f0628cbe6d437edc6973eaf66cc0266d94f1aa",
+          "ReviewPositionRobloxXYZ": [
+            0.0,
+            3.72,
+            0
+          ]
+        },
+        {
+          "PieceId": "Sign:BrineGallery:GalleryPlaque",
+          "RawSHA256": "bd4829faea34be79cf32781339119d2a28cf118b40bf0e1403394c98c3f4e48d",
+          "ReviewPositionRobloxXYZ": [
+            2.7,
+            3.72,
+            0
+          ]
+        },
+        {
+          "PieceId": "Sign:RiverGallery:GalleryPlaque",
+          "RawSHA256": "57b526debf8241b747031f7e1122808f5777dbeded48083cda0a9f36ed8ab668",
+          "ReviewPositionRobloxXYZ": [
+            -2.7,
+            0,
+            0
+          ]
+        },
+        {
+          "PieceId": "Sign:DeepDome:GalleryPlaque",
+          "RawSHA256": "9a91223ee0922b7e6b7bace7c05f7411d73552dbd02bf517ebd64424a7a28e47",
+          "ReviewPositionRobloxXYZ": [
+            0.0,
+            0,
+            0
+          ]
+        },
+        {
+          "PieceId": "Sign:ApexHall:GalleryPlaque",
+          "RawSHA256": "1cdaf27269bfb3c7de986d6e7e313471c68d85158728ad94d5849cad81da86fd",
+          "ReviewPositionRobloxXYZ": [
+            2.7,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

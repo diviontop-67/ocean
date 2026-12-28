@@ -1,0 +1,551 @@
+{
+  "SourceOnly": true,
+  "ActualFreshRawGLBImports": true,
+  "NativeStudioVerified": false,
+  "NoGameplayLayoutClaim": true,
+  "ActualContactRawRenderSHA256": "7c3f48051b3a7136567b8ba6f666ead3d54d1a2819af5f6443697338ba0b9fd7",
+  "ActualResolution": [
+    2240,
+    1200
+  ],
+  "ActualRenderEngine": "Blender EEVEE exact imported source glass/water materials and real source fish; one optical contact scene with per-cell framing",
+  "Rows": [
+    {
+      "TankId": "TankStarterA",
+      "ActualSourceGLBSHA256": "c260c85cadf3feec48d2a742256287d7d648a59b5fcf08aa575e11dce828e83d",
+      "ActualManifestSHA256": "2b6f27b7a208a60d7ab42e6f7f1868498457d73f45e12c1a7647fdc4d1d3649f",
+      "ActualGeometryProofSHA256": "9a04c0a5b4c891f4372a7969e5fcc4894428416ac93cce7e04f38f9a9fc4bd59",
+      "ActualIndependentPieceCount": 31,
+      "ActualOuterDimensions": [
+        9.2,
+        9.2,
+        5.7
+      ],
+      "IndependentUniformReviewFramingScale": 1.2964805725584456,
+      "ActualScreenCenter": [
+        -21.0,
+        7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          -26.959998704950554,
+          2.3949587616736734
+        ],
+        [
+          -15.039999036835992,
+          12.405041433528245
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+          "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.8129031513781785,
+          "BoundsBlender": [
+            [
+              -1.5903972898205403,
+              -0.02690746882863304,
+              2.98598023341755
+            ],
+            [
+              0.918707557814813,
+              0.8588974836273299,
+              4.117317555718401
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 3
+        },
+        {
+          "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+          "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 103,
+          "ActualOrbitPhase": 6.626388980384689,
+          "Scale": 0.8129031513781785,
+          "BoundsBlender": [
+            [
+              0.6944373922683857,
+              -0.8843914364910148,
+              2.575164994464913
+            ],
+            [
+              2.965840841770048,
+              0.3345096516643764,
+              3.706486618057127
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 2,
+          "IllustrativeLegalSchoolCount": 3
+        },
+        {
+          "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+          "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 110,
+          "ActualOrbitPhase": 8.72038898038469,
+          "Scale": 0.8129031513781785,
+          "BoundsBlender": [
+            [
+              -2.6911522757877537,
+              -0.6396466088707626,
+              2.628793439136544
+            ],
+            [
+              -0.2413893904964235,
+              0.24437258986083243,
+              3.7601347830201632
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 3,
+          "IllustrativeLegalSchoolCount": 3
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": true,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        41,
+        103,
+        518,
+        504
+      ]
+    },
+    {
+      "TankId": "TankStarterB",
+      "ActualSourceGLBSHA256": "95e2ac65465c7bc0b5f4126c91031b013e6b66ce5c5c2c426b87995e8ec48d43",
+      "ActualManifestSHA256": "09dc4cd6fde7884610821cad23b5bd07810db079c882752513d47b29fa0b0d1d",
+      "ActualGeometryProofSHA256": "070e2b2f7d37d75fe1d3738f3679d35913e7e0d95363a91853bd4d9368907ebd",
+      "ActualIndependentPieceCount": 29,
+      "ActualOuterDimensions": [
+        9.2,
+        7.4,
+        5.7
+      ],
+      "IndependentUniformReviewFramingScale": 1.3309396334962313,
+      "ActualScreenCenter": [
+        -7.0,
+        7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          -12.959999629017682,
+          2.402715080366863
+        ],
+        [
+          -1.039999476411903,
+          12.397285760887396
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Dartfin_A",
+          "SourceSHA256": "c1631170fbb1434135c32f74eb000106e4125e39ea4dcc801da997b1e36d553a",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Large",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.7466666525381579,
+          "BoundsBlender": [
+            [
+              -1.6503655619778512,
+              -0.10648680214429684,
+              3.1148268713124594
+            ],
+            [
+              1.0155561182693513,
+              0.7871689744995789,
+              3.988426842988332
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 1
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": false,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        601,
+        104,
+        1078,
+        503
+      ]
+    },
+    {
+      "TankId": "TankStarterC",
+      "ActualSourceGLBSHA256": "ab0fa2465d080bb331fb2acc35979630cef029cf1944bfcc0792ce99ad7bb1f4",
+      "ActualManifestSHA256": "62afef3ff75739f47b4feff60072f29dfb64c7ebbe53d91a8a6578fa6ad15785",
+      "ActualGeometryProofSHA256": "43b041a2ce9ebcb848ddd8706fe78ca963ec7da4a355c5b1a485dac4445ef47f",
+      "ActualIndependentPieceCount": 29,
+      "ActualOuterDimensions": [
+        8.78,
+        6.2,
+        5.7
+      ],
+      "IndependentUniformReviewFramingScale": 1.3345624673244239,
+      "ActualScreenCenter": [
+        7.0,
+        7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          1.0399999931823607,
+          2.348901070479593
+        ],
+        [
+          12.959999578039296,
+          12.451099256122763
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+          "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.8129031513781785,
+          "BoundsBlender": [
+            [
+              -1.5903972898205403,
+              -0.02690746882863304,
+              2.98598023341755
+            ],
+            [
+              0.918707557814813,
+              0.8588974836273299,
+              4.117317555718401
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 3
+        },
+        {
+          "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+          "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 103,
+          "ActualOrbitPhase": 6.626388980384689,
+          "Scale": 0.8129031513781785,
+          "BoundsBlender": [
+            [
+              0.6944373922683857,
+              -0.8843914364910148,
+              2.575164994464913
+            ],
+            [
+              2.965840841770048,
+              0.3345096516643764,
+              3.706486618057127
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 2,
+          "IllustrativeLegalSchoolCount": 3
+        },
+        {
+          "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+          "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "ActualFitReferenceTank": "TankStarterA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 110,
+          "ActualOrbitPhase": 8.72038898038469,
+          "Scale": 0.8129031513781785,
+          "BoundsBlender": [
+            [
+              -2.6911522757877537,
+              -0.6396466088707626,
+              2.628793439136544
+            ],
+            [
+              -0.2413893904964235,
+              0.24437258986083243,
+              3.7601347830201632
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 3,
+          "IllustrativeLegalSchoolCount": 3
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": true,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        1161,
+        101,
+        1638,
+        506
+      ]
+    },
+    {
+      "TankId": "TankReefA",
+      "ActualSourceGLBSHA256": "54e6600ae889e677040867fc99f680223ae42b9d51678806d2bd07b2f79b117e",
+      "ActualManifestSHA256": "107190f4dfacacbf7465d4e850ee467368e16825f28dcd06c83fdc8d35d4261f",
+      "ActualGeometryProofSHA256": "ea9fe09db3a4c4e5104f4de1b95b385161d1b275437c1749d45d9235871f0e48",
+      "ActualIndependentPieceCount": 29,
+      "ActualOuterDimensions": [
+        11.0,
+        7.2,
+        6.8
+      ],
+      "IndependentUniformReviewFramingScale": 0.981295677766805,
+      "ActualScreenCenter": [
+        21.0,
+        7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          15.039997875048105,
+          2.95193593779745
+        ],
+        [
+          26.95999820393136,
+          11.848064564553852
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Anchorjaw_A",
+          "SourceSHA256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+          "ActualFitReferenceTank": "TankReefA",
+          "SizeClass": "Large",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.7400093114519515,
+          "BoundsBlender": [
+            [
+              -2.12253228735447,
+              -0.2870754242803829,
+              3.4031140509023317
+            ],
+            [
+              1.1949067399790518,
+              1.160879306098078,
+              4.800123366572734
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 1
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": false,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        1721,
+        126,
+        2198,
+        481
+      ]
+    },
+    {
+      "TankId": "TankReefB",
+      "ActualSourceGLBSHA256": "383cf19ee505c04bd8d9752a675e18d85ae10f07ff5683cf46440df2574a8031",
+      "ActualManifestSHA256": "893675e64f6d8704f2e0d449a62d16fa33c8df13dc2e120f4209d98a2c78e6ad",
+      "ActualGeometryProofSHA256": "526a5a54f059e4cc5e9dc1d9606ad082e9d02895b24edb6c92eaffb5ebb0bedd",
+      "ActualIndependentPieceCount": 29,
+      "ActualOuterDimensions": [
+        11.0,
+        7.2,
+        6.8
+      ],
+      "IndependentUniformReviewFramingScale": 0.9722699416301877,
+      "ActualScreenCenter": [
+        -21.0,
+        -7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          -26.960000049597628,
+          -11.837611407521717
+        ],
+        [
+          -15.03999991882025,
+          -2.9623892722205176
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Bristleback_A",
+          "SourceSHA256": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+          "ActualFitReferenceTank": "TankReefA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.7609755995442367,
+          "BoundsBlender": [
+            [
+              -2.040305901026805,
+              -0.21013907389311248,
+              3.2420407288637705
+            ],
+            [
+              1.0721119913111694,
+              1.2636896919248621,
+              4.959777084348133
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 1
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": false,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        41,
+        718,
+        518,
+        1073
+      ]
+    },
+    {
+      "TankId": "TankBrineA",
+      "ActualSourceGLBSHA256": "2dadd7413ee79bed4fa4413119b714be8c055b8759e1762190f7698766909136",
+      "ActualManifestSHA256": "5a732e600b3de32b424da17c414ea70aa249235fcbe6d63f59c1c40cc6c9fcd5",
+      "ActualGeometryProofSHA256": "ba1d95cbe39a69be63307e438bdfc39de4238564e912474ef3f5333897c4fd5a",
+      "ActualIndependentPieceCount": 29,
+      "ActualOuterDimensions": [
+        11.0,
+        7.0,
+        6.8
+      ],
+      "IndependentUniformReviewFramingScale": 0.989804187035201,
+      "ActualScreenCenter": [
+        -7.0,
+        -7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          -12.95999994629896,
+          -11.854474597896887
+        ],
+        [
+          -1.039999690468578,
+          -2.9455265326547626
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Needlefin_A",
+          "SourceSHA256": "205a1ebb4719eec67898c2f3998c5c58e9e68a54783a6c305a33717af12ab2c1",
+          "ActualFitReferenceTank": "TankBrineA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.6511092447343962,
+          "BoundsBlender": [
+            [
+              -2.05474004318813,
+              0.44053046857797207,
+              3.6678436265084713
+            ],
+            [
+              1.0445664689540677,
+              0.8932969855836619,
+              4.53541051656714
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 1
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": false,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        601,
+        717,
+        1078,
+        1074
+      ]
+    },
+    {
+      "TankId": "TankBrineB",
+      "ActualSourceGLBSHA256": "ae8138475c96b9fc6dbcde32ff82187c5a6f3c966ee53ee2196a190bb41f1b73",
+      "ActualManifestSHA256": "6fbd42f8382564a188835094ca9cb0c9d80b0c3c61bc2e17d7eef46ea2df2b52",
+      "ActualGeometryProofSHA256": "88c4d1c007d739e758d4d93474f93a44fdaf1a5e91e5c3515247a945be058d66",
+      "ActualIndependentPieceCount": 29,
+      "ActualOuterDimensions": [
+        11.0,
+        7.2,
+        6.8
+      ],
+      "IndependentUniformReviewFramingScale": 0.9868711090209431,
+      "ActualScreenCenter": [
+        7.0,
+        -7.4
+      ],
+      "ActualProjectedBounds": [
+        [
+          1.0399992252895613,
+          -11.861992407898693
+        ],
+        [
+          12.959999397928208,
+          -2.938010747403257
+        ]
+      ],
+      "SeparateWeightedActualFish": [
+        {
+          "ActualApprovedSourceFishKey": "Fish_Glowgill_A",
+          "SourceSHA256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+          "ActualFitReferenceTank": "TankBrineA",
+          "SizeClass": "Standard",
+          "ActualWeightedSourceSampleIndex": 96,
+          "ActualOrbitPhase": 4.53238898038469,
+          "Scale": 0.8214954610435824,
+          "BoundsBlender": [
+            [
+              -2.047915601599743,
+              0.11154700766720455,
+              3.4014173464069124
+            ],
+            [
+              1.056812517853687,
+              1.0859571782029582,
+              4.802070738223904
+            ]
+          ],
+          "SeparateActualFishPreviewNoBakedStock": true,
+          "ActualSchoolDisplayIndex": 1,
+          "IllustrativeLegalSchoolCount": 1
+        }
+      ],
+      "IllustrativeSchoolUsesActualRulesSampleIndexPhases": false,
+      "ActualClearGlassAlpha": 0.022,
+      "ActualWaterVolumeAlpha": 0.048,
+      "ActualWaterSurfaceAlpha": 0.112,
+      "ActualPixelBounds": [
+        1161,
+        717,
+        1638,
+        1074
+      ]
+    }
+  ]
+}

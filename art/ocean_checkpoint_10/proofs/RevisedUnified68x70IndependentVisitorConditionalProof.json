@@ -1,0 +1,2473 @@
+{
+  "CandidateDesignOnly": true,
+  "NativeVerified": false,
+  "NoRuntimeChanges": true,
+  "ExactCandidateSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "CanonicalStateExportSHA256": "3088fa35fdbbed9483c347d29cd0bf8dda317d1ace1931debdadbfdd0f3bec6b",
+  "CurrentSourceSHA256": {
+    "aquarium/AquariumCatalog.luau": "49a3207f002bb454d575b9c94c2a274241af6bd7629e0e9af6753f914e9a8440",
+    "overhaul_world/WorldConfig.luau": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+    "overhaul_world/WorldBuilder.luau": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+    "overhaul_world/VisitorPresentation.luau": "53d76544798d723ed45af9f609d86ce5db846b57aea3f4485d9962b516a4ec04",
+    "submarine/SubmarineInteractionContext.luau": "d5c424c8fa8a118c138861b8921eb099ec487ca5c4789fddf0f37a1e5134ec63",
+    "overhaul_world/AquariumExhibitRules.luau": "08c4d7f1c213029c8b38a3c757a8f3fbfa043c76133ddefeeca02bafbd87152b"
+  },
+  "States": 36,
+  "PlotStateCount": 216,
+  "Checks": 86938,
+  "Failures": [],
+  "BlockedAdvisory": [
+    {
+      "Id": "DecorationSocketsNeedExplicitSameIDRelocation",
+      "Detail": {
+        "Affected": [
+          {
+            "Id": "Decor_ReefWing_04",
+            "RegeneratedCorner": [
+              -16.5,
+              -6.5
+            ],
+            "StaticGapAfterRadius": 0.2699999999999996,
+            "RouteGapAfterRadiusAndAvatar": -1.756449184041958
+          },
+          {
+            "Id": "Decor_BrineGallery_03",
+            "RegeneratedCorner": [
+              16.5,
+              -6.5
+            ],
+            "StaticGapAfterRadius": 0.2699999999999996,
+            "RouteGapAfterRadiusAndAvatar": -1.756449184041958
+          },
+          {
+            "Id": "Decor_RiverGallery_04",
+            "RegeneratedCorner": [
+              -13.5,
+              34.5
+            ],
+            "StaticGapAfterRadius": 0.12000000000000277,
+            "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+          },
+          {
+            "Id": "Decor_ApexHall_01",
+            "RegeneratedCorner": [
+              -10.5,
+              -3.5
+            ],
+            "StaticGapAfterRadius": -0.7299999999999986,
+            "RouteGapAfterRadiusAndAvatar": 4.948277920907235
+          },
+          {
+            "Id": "Decor_ApexHall_02",
+            "RegeneratedCorner": [
+              10.5,
+              -3.5
+            ],
+            "StaticGapAfterRadius": -0.7299999999999986,
+            "RouteGapAfterRadiusAndAvatar": 4.948277920907235
+          },
+          {
+            "Id": "Decor_ApexHall_03",
+            "RegeneratedCorner": [
+              -10.5,
+              34.5
+            ],
+            "StaticGapAfterRadius": 0.12000000000000277,
+            "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+          },
+          {
+            "Id": "Decor_ApexHall_04",
+            "RegeneratedCorner": [
+              10.5,
+              34.5
+            ],
+            "StaticGapAfterRadius": 0.12000000000000277,
+            "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+          },
+          {
+            "Id": "Decor_DeepDome_03",
+            "RegeneratedCorner": [
+              13.5,
+              34.5
+            ],
+            "StaticGapAfterRadius": 0.12000000000000277,
+            "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+          }
+        ],
+        "ProposedCandidatesOnly": true,
+        "PreservePurchasedDecorIDs": true,
+        "MaximumRecommendedArtRadius": 1.0,
+        "AnalyticReservePerSocket": 1.08
+      }
+    }
+  ],
+  "Routes": {
+    "MainArrival": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ]
+      ],
+      "SegmentCount": 3,
+      "LowerBoundClearance": 3.99,
+      "ResidualAfterConservativeAvatar": 2.7172077938642145,
+      "LimitingObstacle": "SouthExterior0"
+    },
+    "FullLoop": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          -15,
+          -19.2
+        ],
+        [
+          -17.0,
+          -19.2
+        ],
+        [
+          -17.0,
+          -6.825
+        ],
+        [
+          -24,
+          -6.825
+        ],
+        [
+          -24,
+          -5
+        ],
+        [
+          -23,
+          -2
+        ],
+        [
+          -15.25,
+          3
+        ],
+        [
+          -15.25,
+          32
+        ],
+        [
+          -12,
+          32
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          14.3875,
+          32
+        ],
+        [
+          14.3875,
+          3
+        ],
+        [
+          23,
+          -2
+        ],
+        [
+          24,
+          -5
+        ],
+        [
+          24,
+          -6.825
+        ],
+        [
+          17,
+          -6.825
+        ],
+        [
+          17,
+          -19.2
+        ],
+        [
+          15,
+          -19.2
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -40.2
+        ]
+      ],
+      "SegmentCount": 26,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterA"
+    },
+    "ApexOnlyOutAndBack": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -40.2
+        ]
+      ],
+      "SegmentCount": 16,
+      "LowerBoundClearance": 2.79,
+      "ResidualAfterConservativeAvatar": 1.5172077938642143,
+      "LimitingObstacle": "MidWall1"
+    },
+    "SignatureTunnelThenDeepLoop": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          14.3875,
+          32
+        ],
+        [
+          14.3875,
+          3
+        ],
+        [
+          23,
+          -2
+        ],
+        [
+          24,
+          -5
+        ],
+        [
+          24,
+          -6.825
+        ],
+        [
+          17,
+          -6.825
+        ],
+        [
+          17,
+          -19.2
+        ],
+        [
+          15,
+          -19.2
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -40.2
+        ]
+      ],
+      "SegmentCount": 21,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterB"
+    },
+    "RiverLoopThenSignatureTunnel": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          -15,
+          -19.2
+        ],
+        [
+          -17.0,
+          -19.2
+        ],
+        [
+          -17.0,
+          -6.825
+        ],
+        [
+          -24,
+          -6.825
+        ],
+        [
+          -24,
+          -5
+        ],
+        [
+          -23,
+          -2
+        ],
+        [
+          -15.25,
+          3
+        ],
+        [
+          -15.25,
+          32
+        ],
+        [
+          -12,
+          32
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -40.2
+        ]
+      ],
+      "SegmentCount": 21,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterA"
+    },
+    "ApexTwoLaneTurn": {
+      "Points": [
+        [
+          0,
+          -5
+        ],
+        [
+          -1.3,
+          -3
+        ],
+        [
+          -1.3,
+          29
+        ],
+        [
+          -1.3,
+          32
+        ],
+        [
+          1.3,
+          32
+        ],
+        [
+          1.3,
+          29
+        ],
+        [
+          1.3,
+          -3
+        ],
+        [
+          0,
+          -5
+        ]
+      ],
+      "SegmentCount": 7,
+      "LowerBoundClearance": 1.4899999999999998,
+      "ResidualAfterConservativeAvatar": 0.21720779386421407,
+      "LimitingObstacle": "TankApexAEastSide"
+    },
+    "BuildFromSafeApron": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          4.0,
+          -37.2
+        ]
+      ],
+      "SegmentCount": 1,
+      "LowerBoundClearance": 3.190000000000003,
+      "ResidualAfterConservativeAvatar": 1.9172077938642174,
+      "LimitingObstacle": "SouthExterior1"
+    },
+    "BuildCounterWhenPurchased": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          -3.7,
+          -29.6
+        ]
+      ],
+      "SegmentCount": 3,
+      "LowerBoundClearance": 1.6965623006785964,
+      "ResidualAfterConservativeAvatar": 0.42377009454281067,
+      "LimitingObstacle": "TankStarterC"
+    },
+    "ReceptionWhenPurchased": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          4,
+          -26.3
+        ],
+        [
+          10.4,
+          -26.6
+        ]
+      ],
+      "SegmentCount": 4,
+      "LowerBoundClearance": 1.5800202065547404,
+      "ResidualAfterConservativeAvatar": 0.3072280004189547,
+      "LimitingObstacle": "ReceptionCounter"
+    },
+    "StarterA": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -12.8
+        ],
+        [
+          -2.4,
+          -12.8
+        ]
+      ],
+      "SegmentCount": 5,
+      "LowerBoundClearance": 1.6150000000000009,
+      "ResidualAfterConservativeAvatar": 0.3422077938642152,
+      "LimitingObstacle": "TankStarterA"
+    },
+    "StarterB": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -12.8
+        ],
+        [
+          2.4,
+          -12.8
+        ]
+      ],
+      "SegmentCount": 5,
+      "LowerBoundClearance": 1.6150000000000009,
+      "ResidualAfterConservativeAvatar": 0.3422077938642152,
+      "LimitingObstacle": "TankStarterB"
+    },
+    "StarterC": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          0,
+          -25.6
+        ],
+        [
+          -2.4,
+          -25.6
+        ]
+      ],
+      "SegmentCount": 5,
+      "LowerBoundClearance": 1.6150000000000009,
+      "ResidualAfterConservativeAvatar": 0.3422077938642152,
+      "LimitingObstacle": "TankStarterC"
+    },
+    "ReefA": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          -15,
+          -19.2
+        ],
+        [
+          -17,
+          -19.2
+        ],
+        [
+          -24.5,
+          -19.2
+        ],
+        [
+          -24.5,
+          -17.7
+        ]
+      ],
+      "SegmentCount": 7,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterA"
+    },
+    "ReefB": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          -15,
+          -19.2
+        ],
+        [
+          -17,
+          -19.2
+        ],
+        [
+          -24.5,
+          -19.2
+        ],
+        [
+          -24.5,
+          -21.3
+        ]
+      ],
+      "SegmentCount": 7,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterA"
+    },
+    "BrineA": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          15,
+          -19.2
+        ],
+        [
+          17,
+          -19.2
+        ],
+        [
+          24.5,
+          -19.2
+        ],
+        [
+          24.5,
+          -17.7
+        ]
+      ],
+      "SegmentCount": 7,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterB"
+    },
+    "BrineB": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          15,
+          -19.2
+        ],
+        [
+          17,
+          -19.2
+        ],
+        [
+          24.5,
+          -19.2
+        ],
+        [
+          24.5,
+          -21.3
+        ]
+      ],
+      "SegmentCount": 7,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterB"
+    },
+    "RiverView": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          -15,
+          -19.2
+        ],
+        [
+          -17.0,
+          -19.2
+        ],
+        [
+          -17.0,
+          -6.825
+        ],
+        [
+          -24,
+          -6.825
+        ],
+        [
+          -24,
+          -5
+        ],
+        [
+          -23,
+          -2
+        ],
+        [
+          -15.25,
+          3
+        ],
+        [
+          -15.25,
+          18.2
+        ],
+        [
+          -16.5,
+          18.2
+        ]
+      ],
+      "SegmentCount": 12,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterA"
+    },
+    "DeepView": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -29.5
+        ],
+        [
+          0,
+          -19.2
+        ],
+        [
+          15,
+          -19.2
+        ],
+        [
+          17,
+          -19.2
+        ],
+        [
+          17,
+          -6.825
+        ],
+        [
+          24,
+          -6.825
+        ],
+        [
+          24,
+          -5
+        ],
+        [
+          23,
+          -2
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          25,
+          8.0
+        ]
+      ],
+      "SegmentCount": 11,
+      "LowerBoundClearance": 1.614999999999999,
+      "ResidualAfterConservativeAvatar": 0.3422077938642134,
+      "LimitingObstacle": "TankStarterB"
+    },
+    "RiverToApexRear": {
+      "Points": [
+        [
+          -15.25,
+          3
+        ],
+        [
+          -15.25,
+          32
+        ],
+        [
+          -12,
+          32
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "SegmentCount": 3,
+      "LowerBoundClearance": 2.7899999999999974,
+      "ResidualAfterConservativeAvatar": 1.5172077938642117,
+      "LimitingObstacle": "RearWest1"
+    },
+    "DeepToApexRear": {
+      "Points": [
+        [
+          14.3875,
+          3
+        ],
+        [
+          14.3875,
+          32
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "SegmentCount": 3,
+      "LowerBoundClearance": 2.227499999999999,
+      "ResidualAfterConservativeAvatar": 0.9547077938642134,
+      "LimitingObstacle": "RearEast0"
+    },
+    "ActualContractorApproach": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          0,
+          -36.1
+        ],
+        [
+          8,
+          -36.1
+        ]
+      ],
+      "SegmentCount": 2,
+      "LowerBoundClearance": 2.0900000000000016,
+      "ResidualAfterConservativeAvatar": 0.8172077938642159,
+      "LimitingObstacle": "SouthExterior1"
+    },
+    "ProposedBuildGuideCorrected": {
+      "Points": [
+        [
+          0,
+          -40.2
+        ],
+        [
+          4,
+          -37.2
+        ]
+      ],
+      "SegmentCount": 1,
+      "LowerBoundClearance": 3.190000000000003,
+      "ResidualAfterConservativeAvatar": 1.9172077938642174,
+      "LimitingObstacle": "SouthExterior1"
+    },
+    "ApexRearThroughTunnelToLobby": {
+      "Points": [
+        [
+          0,
+          32
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -19.2
+        ]
+      ],
+      "SegmentCount": 5,
+      "LowerBoundClearance": 2.79,
+      "ResidualAfterConservativeAvatar": 1.5172077938642143,
+      "LimitingObstacle": "MidWall1"
+    },
+    "0_TopologyOnly": {
+      "Owned": [
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "1_TopologyOnly": {
+      "Owned": [
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "2_TopologyOnly": {
+      "Owned": [
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "3_TopologyOnly": {
+      "Owned": [
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "4_TopologyOnly": {
+      "Owned": [
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "5_TopologyOnly": {
+      "Owned": [
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "6_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "7_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "8_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "9_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "10_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "11_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "12_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "13_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "14_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "15_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "16_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "17_TopologyOnly": {
+      "Owned": [
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "18_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "19_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "20_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "21_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "22_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "23_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "24_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "25_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "26_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "27_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "28_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "29_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "30_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "31_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "32_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "33_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": false,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater"
+      }
+    },
+    "34_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Freshwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Freshwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    },
+    "35_TopologyOnly": {
+      "Owned": [
+        "ApexHall",
+        "BrineGallery",
+        "DeepDome",
+        "ReefWing",
+        "RiverGallery",
+        "StarterHall"
+      ],
+      "DeepWater": "Saltwater",
+      "OptionalStarterC": true,
+      "ExactTanks": {
+        "TankApexA": "Freshwater",
+        "TankBrineA": "Saltwater",
+        "TankBrineB": "Saltwater",
+        "TankDeepA": "Saltwater",
+        "TankReefA": "Freshwater",
+        "TankReefB": "Freshwater",
+        "TankRiverA": "Freshwater",
+        "TankStarterA": "Freshwater",
+        "TankStarterB": "Freshwater",
+        "TankStarterC": "Freshwater"
+      }
+    }
+  },
+  "ReadySubsetChecks": 4824,
+  "PartialConstructionAssumptions": [
+    "All unready gallery boundary coverage maintained as actual temporary non-paid barriers independent of unfinished walls; close if either endpoint not walk-ready.",
+    "Only proven complete connected dry floor routes and split wet exclusions constitute WalkReady; ownership/individual purchases alone never equal readiness.",
+    "New piece layouts/colliders not yet authored; arbitrary purchase masks not asserted; enumerate every room-ready subset within every legal historical entitlement and exact door gating.",
+    "Use actual approach markers and current merchant/ownership authorization; no auto-spend or duplicate NPC."
+  ],
+  "Portals": {
+    "Entry": {
+      "Between": [
+        "PlotApron",
+        "StarterHall"
+      ],
+      "Width": 8.0,
+      "ActualOpenThreeLaneLowerBound": 2.6900000000000004,
+      "MinimumResidual": 1.4172077938642147,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "Starter_Reef": {
+      "Between": [
+        "StarterHall",
+        "ReefWing"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.49,
+      "MinimumResidual": 0.2172077938642143,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "Starter_Brine": {
+      "Between": [
+        "StarterHall",
+        "BrineGallery"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.49,
+      "MinimumResidual": 0.2172077938642143,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "Starter_Apex": {
+      "Between": [
+        "StarterHall",
+        "ApexHall"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.4899999999999998,
+      "MinimumResidual": 0.21720779386421407,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "Reef_River": {
+      "Between": [
+        "ReefWing",
+        "RiverGallery"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.49,
+      "MinimumResidual": 0.2172077938642143,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "Brine_Deep": {
+      "Between": [
+        "BrineGallery",
+        "DeepDome"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.49,
+      "MinimumResidual": 0.2172077938642143,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "River_Apex_Rear": {
+      "Between": [
+        "RiverGallery",
+        "ApexHall"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.49,
+      "MinimumResidual": 0.2172077938642143,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    },
+    "Apex_Deep_Rear": {
+      "Between": [
+        "ApexHall",
+        "DeepDome"
+      ],
+      "Width": 5.6,
+      "ActualOpenThreeLaneLowerBound": 1.49,
+      "MinimumResidual": 0.2172077938642143,
+      "ClosedAllThreeLanes": true,
+      "RequiresBothWalkReady": true,
+      "ProposedPanelOverlapsJambEachSide": 0.025
+    }
+  },
+  "BaySupport": {
+    "StarterA": [
+      "StarterHall:Bay:01_02",
+      "StarterHall:Bay:02_02"
+    ],
+    "StarterB": [
+      "StarterHall:Bay:01_02",
+      "StarterHall:Bay:02_02"
+    ],
+    "ReceptionWhenPurchased": [
+      "StarterHall:Bay:01_02",
+      "StarterHall:Bay:01_03"
+    ],
+    "BuildCounterWhenPurchased": [
+      "StarterHall:Bay:01_02"
+    ],
+    "ApexOnlyOutAndBack": [
+      "ApexHall:Bay:01_01",
+      "ApexHall:Bay:01_02",
+      "ApexHall:Bay:02_01",
+      "ApexHall:Bay:02_02",
+      "ApexHall:Bay:03_01",
+      "ApexHall:Bay:03_02",
+      "StarterHall:Bay:01_02",
+      "StarterHall:Bay:02_02"
+    ],
+    "FullLoop": [
+      "ApexHall:Bay:03_01",
+      "ApexHall:Bay:03_02",
+      "BrineGallery:Bay:01_01",
+      "BrineGallery:Bay:02_01",
+      "BrineGallery:Bay:02_02",
+      "DeepDome:Bay:01_01",
+      "DeepDome:Bay:01_02",
+      "DeepDome:Bay:02_01",
+      "DeepDome:Bay:03_01",
+      "ReefWing:Bay:01_02",
+      "ReefWing:Bay:02_01",
+      "ReefWing:Bay:02_02",
+      "RiverGallery:Bay:01_01",
+      "RiverGallery:Bay:01_02",
+      "RiverGallery:Bay:02_02",
+      "RiverGallery:Bay:03_02",
+      "StarterHall:Bay:01_01",
+      "StarterHall:Bay:01_02",
+      "StarterHall:Bay:01_03",
+      "StarterHall:Bay:02_01",
+      "StarterHall:Bay:02_02",
+      "StarterHall:Bay:02_03"
+    ]
+  },
+  "AdvisoryDecor": {
+    "ReefWing": [
+      {
+        "Id": "Decor_ReefWing_01",
+        "PlotXZ": [
+          -32.52,
+          -32.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 11.438828438299012,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_ReefWing_02",
+        "PlotXZ": [
+          -16.520000000000003,
+          -32.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 9.867207793864218,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_ReefWing_03",
+        "PlotXZ": [
+          -32.52,
+          -6.520000000000003
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 4.867207793864217,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_ReefWing_04",
+        "PlotXZ": [
+          -27.770000000000003,
+          -6.520000000000003
+        ],
+        "StaticExtra": 0.2900000000000027,
+        "RouteExtra": 0.11720779386421665,
+        "Radius": 1.08
+      }
+    ],
+    "StarterHall": [
+      {
+        "Id": "Decor_StarterHall_01",
+        "PlotXZ": [
+          -13.52,
+          -32.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 7.892148008428671,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_StarterHall_02",
+        "PlotXZ": [
+          13.48,
+          -32.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 4.1929545045153365,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_StarterHall_03",
+        "PlotXZ": [
+          -13.52,
+          -6.520000000000003
+        ],
+        "StaticExtra": 0.25,
+        "RouteExtra": 1.1405478860968614,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_StarterHall_04",
+        "PlotXZ": [
+          13.48,
+          -6.520000000000003
+        ],
+        "StaticExtra": 0.28999999999999915,
+        "RouteExtra": 1.180396863246151,
+        "Radius": 1.08
+      }
+    ],
+    "BrineGallery": [
+      {
+        "Id": "Decor_BrineGallery_01",
+        "PlotXZ": [
+          16.479999999999997,
+          -32.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 6.133243381816929,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_BrineGallery_02",
+        "PlotXZ": [
+          32.48,
+          -32.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 11.415606393556192,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_BrineGallery_03",
+        "PlotXZ": [
+          27.729999999999997,
+          -6.520000000000003
+        ],
+        "StaticExtra": 0.2900000000000027,
+        "RouteExtra": 0.0772077938642104,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_BrineGallery_04",
+        "PlotXZ": [
+          32.48,
+          -6.520000000000003
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 4.82720779386421,
+        "Radius": 1.08
+      }
+    ],
+    "RiverGallery": [
+      {
+        "Id": "Decor_RiverGallery_01",
+        "PlotXZ": [
+          -32.52,
+          -3.52
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 4.867207793864217,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_RiverGallery_02",
+        "PlotXZ": [
+          -13.520000000000003,
+          -3.52
+        ],
+        "StaticExtra": 0.24999999999999956,
+        "RouteExtra": 2.4465228491611652,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_RiverGallery_03",
+        "PlotXZ": [
+          -32.52,
+          34.48
+        ],
+        "StaticExtra": 0.09999999999999964,
+        "RouteExtra": 15.094365155451808,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_RiverGallery_04",
+        "PlotXZ": [
+          -16.270000000000003,
+          34.48
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 0.20558618651843874,
+        "Radius": 1.08
+      }
+    ],
+    "ApexHall": [
+      {
+        "Id": "Decor_ApexHall_01",
+        "PlotXZ": [
+          -7.77,
+          34.48
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 0.1272077938642111,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_ApexHall_02",
+        "PlotXZ": [
+          7.73,
+          34.48
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 0.1272077938642111,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_ApexHall_03",
+        "PlotXZ": [
+          -5.27,
+          34.48
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 0.1272077938642111,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_ApexHall_04",
+        "PlotXZ": [
+          5.23,
+          34.48
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 0.1272077938642111,
+        "Radius": 1.08
+      }
+    ],
+    "DeepDome": [
+      {
+        "Id": "Decor_DeepDome_01",
+        "PlotXZ": [
+          13.48,
+          -3.52
+        ],
+        "StaticExtra": 0.24999999999999956,
+        "RouteExtra": 2.4756055612400543,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_DeepDome_02",
+        "PlotXZ": [
+          32.480000000000004,
+          -3.52
+        ],
+        "StaticExtra": 0.1399999999999988,
+        "RouteExtra": 4.8272077938642175,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_DeepDome_03",
+        "PlotXZ": [
+          16.23,
+          34.48
+        ],
+        "StaticExtra": 0.1400000000000059,
+        "RouteExtra": 0.17016241097487494,
+        "Radius": 1.08
+      },
+      {
+        "Id": "Decor_DeepDome_04",
+        "PlotXZ": [
+          32.480000000000004,
+          34.48
+        ],
+        "StaticExtra": 0.1399999999999988,
+        "RouteExtra": 15.90888778914395,
+        "Radius": 1.08
+      }
+    ]
+  },
+  "GeometryKind": "Actual source canonical metadata + all proposed analytic envelopes. No final new ordinary art/native import.",
+  "PlotProof": [
+    {
+      "Plot": "Plot01",
+      "BuildingAABB": [
+        -112.0,
+        24.0,
+        -44.0,
+        94.0
+      ],
+      "ActualY": 3.34,
+      "Yaw": 0,
+      "PlotPadHalfXZ": [
+        36.0,
+        41.0
+      ]
+    },
+    {
+      "Plot": "Plot02",
+      "BuildingAABB": [
+        -34.0,
+        24.0,
+        34.0,
+        94.0
+      ],
+      "ActualY": 3.34,
+      "Yaw": 0,
+      "PlotPadHalfXZ": [
+        36.0,
+        41.0
+      ]
+    },
+    {
+      "Plot": "Plot03",
+      "BuildingAABB": [
+        44.0,
+        24.0,
+        112.0,
+        94.0
+      ],
+      "ActualY": 3.34,
+      "Yaw": 0,
+      "PlotPadHalfXZ": [
+        36.0,
+        41.0
+      ]
+    },
+    {
+      "Plot": "Plot04",
+      "BuildingAABB": [
+        -112.0,
+        -94.0,
+        -43.99999999999999,
+        -23.999999999999993
+      ],
+      "ActualY": 3.34,
+      "Yaw": 180,
+      "PlotPadHalfXZ": [
+        36.0,
+        41.0
+      ]
+    },
+    {
+      "Plot": "Plot05",
+      "BuildingAABB": [
+        -34.00000000000001,
+        -94.0,
+        34.00000000000001,
+        -23.999999999999993
+      ],
+      "ActualY": 3.34,
+      "Yaw": 180,
+      "PlotPadHalfXZ": [
+        36.0,
+        41.0
+      ]
+    },
+    {
+      "Plot": "Plot06",
+      "BuildingAABB": [
+        43.99999999999999,
+        -94.0,
+        112.0,
+        -23.999999999999993
+      ],
+      "ActualY": 3.34,
+      "Yaw": 180,
+      "PlotPadHalfXZ": [
+        36.0,
+        41.0
+      ]
+    }
+  ],
+  "MinimumInterBuildingClearance": 9.999999999999986,
+  "ActualApexRawProofSHA256": "d4ef2607b0cb16de8e416ccd3526b53ebbd5d38a872084ed3c31eb12cfb1bcd3",
+  "PriorActualRoomTunnelMixedLODProofSHA256": "7e9ada1cfd392f5cbdb0608de2e8d0fc6058e96de9b1dd20083252137b01a970",
+  "ApexTransformOnly": {
+    "PriorZ": 15,
+    "ProposedZ": 13,
+    "ActualRawHashes": [
+      "eb2af09e6bd9eec3a771204c34ab375c5760beed159d0bdb01444349747dfef4",
+      "9e296576a67da891e95bedd48f04d36b8bc893faaa2c298d8157d5e12fd1bee5"
+    ],
+    "RawCurrentProofPreserved": true,
+    "CombinedNewRoomProofRequired": true
+  },
+  "ConservedCanonicalWetBounds": {
+    "TankApexA": [
+      18.900000000000002,
+      9.5,
+      27.4
+    ],
+    "TankBrineA": [
+      9.6,
+      5.1,
+      5.2
+    ],
+    "TankBrineB": [
+      9.6,
+      5.1,
+      5.2
+    ],
+    "TankDeepA": [
+      13.299999999999999,
+      7.2,
+      8.2
+    ],
+    "TankReefA": [
+      9.6,
+      5.1,
+      5.2
+    ],
+    "TankReefB": [
+      9.6,
+      5.1,
+      5.2
+    ],
+    "TankRiverA": [
+      12.9,
+      5.7,
+      7.7
+    ],
+    "TankStarterA": [
+      7.199999999999999,
+      4.0,
+      4.2
+    ],
+    "TankStarterB": [
+      7.199999999999999,
+      4.0,
+      4.2
+    ],
+    "TankStarterC": [
+      7.199999999999999,
+      4.0,
+      4.2
+    ]
+  },
+  "CorrectedOutsideBuildMarker": {
+    "CurrentCandidateXZ": [
+      4.0,
+      -37.2
+    ],
+    "DistanceHorizontal": 6.118823416311343,
+    "ActualNPCInteractXZ": [
+      10.0,
+      -36.0
+    ],
+    "MerchantRange": 12,
+    "PriorUnsafeXZ": [
+      -4.2,
+      -37.2
+    ],
+    "PriorDistanceHorizontal": 14.250614021858848,
+    "KeepActualMerchantGate": true
+  },
+  "MinFullSuiteResidual": 0.21720779386421407,
+  "SamplingGuarantee": "Every sampled Euclidean obstacle distance is 1-Lipschitz; subtract exactly half uniform segment spacing (\u2264.01) to bound continuous full sweep. No skipped segment; circles and capsules exact point distance; AABB signed interior clamped zero.",
+  "MinOwnedRouteResidual": 0.3422077938642134,
+  "UniqueEntitlementReadyMaskPairs": 258,
+  "UnsafeRegeneratedLegacyCornerDecorSockets": [
+    {
+      "Id": "Decor_ReefWing_04",
+      "RegeneratedCorner": [
+        -16.5,
+        -6.5
+      ],
+      "StaticGapAfterRadius": 0.2699999999999996,
+      "RouteGapAfterRadiusAndAvatar": -1.756449184041958
+    },
+    {
+      "Id": "Decor_BrineGallery_03",
+      "RegeneratedCorner": [
+        16.5,
+        -6.5
+      ],
+      "StaticGapAfterRadius": 0.2699999999999996,
+      "RouteGapAfterRadiusAndAvatar": -1.756449184041958
+    },
+    {
+      "Id": "Decor_RiverGallery_04",
+      "RegeneratedCorner": [
+        -13.5,
+        34.5
+      ],
+      "StaticGapAfterRadius": 0.12000000000000277,
+      "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+    },
+    {
+      "Id": "Decor_ApexHall_01",
+      "RegeneratedCorner": [
+        -10.5,
+        -3.5
+      ],
+      "StaticGapAfterRadius": -0.7299999999999986,
+      "RouteGapAfterRadiusAndAvatar": 4.948277920907235
+    },
+    {
+      "Id": "Decor_ApexHall_02",
+      "RegeneratedCorner": [
+        10.5,
+        -3.5
+      ],
+      "StaticGapAfterRadius": -0.7299999999999986,
+      "RouteGapAfterRadiusAndAvatar": 4.948277920907235
+    },
+    {
+      "Id": "Decor_ApexHall_03",
+      "RegeneratedCorner": [
+        -10.5,
+        34.5
+      ],
+      "StaticGapAfterRadius": 0.12000000000000277,
+      "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+    },
+    {
+      "Id": "Decor_ApexHall_04",
+      "RegeneratedCorner": [
+        10.5,
+        34.5
+      ],
+      "StaticGapAfterRadius": 0.12000000000000277,
+      "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+    },
+    {
+      "Id": "Decor_DeepDome_03",
+      "RegeneratedCorner": [
+        13.5,
+        34.5
+      ],
+      "StaticGapAfterRadius": 0.12000000000000277,
+      "RouteGapAfterRadiusAndAvatar": -1.152792206135783
+    }
+  ],
+  "ProposedAnalyticSameIdDecorCount": 24,
+  "ProposedDecorOverallMinStaticExtra": 0.09999999999999964,
+  "ProposedDecorOverallMinRouteGateExtra": 0.0772077938642104,
+  "StarterCoreRequiredBayUnion": [
+    "StarterHall:Bay:01_02",
+    "StarterHall:Bay:01_03",
+    "StarterHall:Bay:02_01",
+    "StarterHall:Bay:02_02"
+  ],
+  "ConditionalAuthorityWarnings": [
+    "Entry and every seam must require current generation/actual support; not simply logical owned. Closed full aperture must meet installed or temporary perimeter walls, no worksite climb/bypass.",
+    "Full perimeter loop deliberately differs from signature tunnel routes; new exact SignatureTunnelThenDeepLoop and RiverLoopThenSignatureTunnel are separate actual source plan paths, gated by appropriate rooms.",
+    "Future room/tank authority hold until native actual imported shape/pivot and full 3D dry/weighted wet fit. Preserve both current Deep water choices, tank/source IDs, historical entitlements, no migration implementation yet.",
+    "Common free apron and same-level substrate required before purchased visible foundation; no paid final props free. Temporary barriers safe, cannot close occupied route without evacuation/reassignment.",
+    "Decor provisional; verify actual same-ID relocation, source persisted purchased rotation, all rendered bounds, and actual route markers including first-time prompt."
+  ],
+  "Passed": true
+}

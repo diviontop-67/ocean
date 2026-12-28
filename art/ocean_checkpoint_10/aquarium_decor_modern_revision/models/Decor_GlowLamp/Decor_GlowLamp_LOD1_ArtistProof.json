@@ -1,0 +1,48 @@
+{
+  "ModelKey": "Decor_GlowLamp",
+  "Tier": "LOD1",
+  "RawGLB": "models/Decor_GlowLamp/Decor_GlowLamp_LOD1.glb",
+  "RawSHA256": "e008425278269b6cefadb29f73e5ed61b6c93cdbf5db872f44ddc407f6aec129",
+  "Blend": "models/Decor_GlowLamp/Decor_GlowLamp_LOD1.blend",
+  "BlendSHA256": "d089ecfade718a8003a6c595f2e7ef7f629e7697255ce51e5a0d6d8966e16cb4",
+  "SourceTriangles": 628,
+  "MaximumMeshTriangles": 212,
+  "ActualMeshLeaves": {
+    "GlowLampFacetedMarinePlinth": 140,
+    "GlowLampShellStemAndSeatedCup": 212,
+    "GlowLampActualEmissiveOpal": 168,
+    "GlowLampPearlescentPetal_0": 36,
+    "GlowLampPearlescentPetal_1": 36,
+    "GlowLampPearlescentPetal_2": 36
+  },
+  "ArtistBoundsXYZ": [
+    [
+      -0.5162605047225952,
+      -0.5198727250099182,
+      -0.019999999552965164
+    ],
+    [
+      0.5304291844367981,
+      0.45947182178497314,
+      1.909999966621399
+    ]
+  ],
+  "ActualHorizontalRadius": 0.5328461385937922,
+  "RobloxSourceBoundsXYZ": [
+    [
+      -0.5162605047225952,
+      -0.019999999552965164,
+      -0.45947182178497314
+    ],
+    [
+      0.5304291844367981,
+      1.909999966621399,
+      0.5198727250099182
+    ]
+  ],
+  "ArtistFloorSocketBaseY": -0.02,
+  "OptionalPaidVisualOnly": true,
+  "NativeVerified": false,
+  "NativeAssetId": null,
+  "NoRuntimeOrPriceChange": true
+}

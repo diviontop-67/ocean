@@ -1,0 +1,4448 @@
+{
+  "Tier": "LOD1",
+  "ActualMasterBlendSHA256": "cc5eb2baef0a7adc6dd1cd89f8e7a167095001b1f1ecc5afebd6d92de3027844",
+  "ExactPieceCatalogueSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ActualSourceMeshes": 327,
+  "ActualSourceTriangles": 30468,
+  "ActualMaximumMeshTriangles": 332,
+  "SourceChecks": 5321,
+  "ActualGeometrySupportContacts": [
+    {
+      "A": "Shell:Span:001:HeaderBeam",
+      "B": "Shell:Post:h:-33.8900:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:001:HeaderBeam",
+      "B": "Shell:Post:h:-24.5000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:001:GlassPane",
+      "B": "Shell:Span:001:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:001:GlassPane",
+      "B": "Shell:Post:h:-33.8900:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 43,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:001:GlassPane",
+      "B": "Shell:Post:h:-24.5000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 48,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:002:HeaderBeam",
+      "B": "Shell:Post:h:-24.5000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:002:HeaderBeam",
+      "B": "Shell:Post:h:-23.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:002:WallPanel",
+      "B": "Shell:Span:002:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:002:WallPanel",
+      "B": "Shell:Post:h:-24.5000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:002:WallPanel",
+      "B": "Shell:Post:h:-23.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:003:HeaderBeam",
+      "B": "Shell:Post:h:-23.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:003:HeaderBeam",
+      "B": "Shell:Post:h:-15.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:003:GlassPane",
+      "B": "Shell:Span:003:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 52,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:003:GlassPane",
+      "B": "Shell:Post:h:-23.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 43,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:003:GlassPane",
+      "B": "Shell:Post:h:-15.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 49,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:004:HeaderBeam",
+      "B": "Shell:Post:h:-15.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:004:HeaderBeam",
+      "B": "Shell:Post:h:-12.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:004:GlassPane",
+      "B": "Shell:Span:004:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:004:GlassPane",
+      "B": "Shell:Post:h:-15.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 43,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:004:GlassPane",
+      "B": "Shell:Post:h:-12.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 48,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:005:HeaderBeam",
+      "B": "Shell:Post:h:-12.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:005:HeaderBeam",
+      "B": "Shell:Post:h:-5.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:005:GlassPane",
+      "B": "Shell:Span:005:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:005:GlassPane",
+      "B": "Shell:Post:h:-12.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:005:GlassPane",
+      "B": "Shell:Post:h:-5.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 48,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:006:HeaderBeam",
+      "B": "Shell:Post:h:-5.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:006:HeaderBeam",
+      "B": "Shell:Post:h:-4.1100:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 2.384185791015625e-07,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:006:WallPanel",
+      "B": "Shell:Span:006:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:006:WallPanel",
+      "B": "Shell:Post:h:-5.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:006:WallPanel",
+      "B": "Shell:Post:h:-4.1100:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:007:HeaderBeam",
+      "B": "Shell:Post:h:4.1100:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 2.384185791015625e-07,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:007:HeaderBeam",
+      "B": "Shell:Post:h:5.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:007:WallPanel",
+      "B": "Shell:Span:007:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:007:WallPanel",
+      "B": "Shell:Post:h:4.1100:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:007:WallPanel",
+      "B": "Shell:Post:h:5.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:008:HeaderBeam",
+      "B": "Shell:Post:h:5.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:008:HeaderBeam",
+      "B": "Shell:Post:h:12.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:008:GlassPane",
+      "B": "Shell:Span:008:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:008:GlassPane",
+      "B": "Shell:Post:h:5.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:008:GlassPane",
+      "B": "Shell:Post:h:12.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 49,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:009:HeaderBeam",
+      "B": "Shell:Post:h:12.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:009:HeaderBeam",
+      "B": "Shell:Post:h:15.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:009:GlassPane",
+      "B": "Shell:Span:009:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:009:GlassPane",
+      "B": "Shell:Post:h:12.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:009:GlassPane",
+      "B": "Shell:Post:h:15.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 49,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:010:HeaderBeam",
+      "B": "Shell:Post:h:15.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:010:HeaderBeam",
+      "B": "Shell:Post:h:23.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:010:GlassPane",
+      "B": "Shell:Span:010:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 52,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:010:GlassPane",
+      "B": "Shell:Post:h:15.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 43,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:010:GlassPane",
+      "B": "Shell:Post:h:23.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 48,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:011:HeaderBeam",
+      "B": "Shell:Post:h:23.0000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:011:HeaderBeam",
+      "B": "Shell:Post:h:24.5000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:011:WallPanel",
+      "B": "Shell:Span:011:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:011:WallPanel",
+      "B": "Shell:Post:h:23.0000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:011:WallPanel",
+      "B": "Shell:Post:h:24.5000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:012:HeaderBeam",
+      "B": "Shell:Post:h:24.5000:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:012:HeaderBeam",
+      "B": "Shell:Post:h:33.8900:-33.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:012:GlassPane",
+      "B": "Shell:Span:012:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:012:GlassPane",
+      "B": "Shell:Post:h:24.5000:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 44,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:012:GlassPane",
+      "B": "Shell:Post:h:33.8900:-33.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 49,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:013:HeaderBeam",
+      "B": "Shell:Post:h:-33.8900:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:013:HeaderBeam",
+      "B": "Shell:Post:h:-24.5000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:013:WallPanel",
+      "B": "Shell:Span:013:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:013:WallPanel",
+      "B": "Shell:Post:h:-33.8900:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:013:WallPanel",
+      "B": "Shell:Post:h:-24.5000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:014:HeaderBeam",
+      "B": "Shell:Post:h:-24.5000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:014:HeaderBeam",
+      "B": "Shell:Post:h:-23.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:014:WallPanel",
+      "B": "Shell:Span:014:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:014:WallPanel",
+      "B": "Shell:Post:h:-24.5000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:014:WallPanel",
+      "B": "Shell:Post:h:-23.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:015:HeaderBeam",
+      "B": "Shell:Post:h:-23.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:015:HeaderBeam",
+      "B": "Shell:Post:h:-15.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:015:WallPanel",
+      "B": "Shell:Span:015:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 55,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:015:WallPanel",
+      "B": "Shell:Post:h:-23.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:015:WallPanel",
+      "B": "Shell:Post:h:-15.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:016:HeaderBeam",
+      "B": "Shell:Post:h:-15.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:016:HeaderBeam",
+      "B": "Shell:Post:h:-12.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:016:WallPanel",
+      "B": "Shell:Span:016:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:016:WallPanel",
+      "B": "Shell:Post:h:-15.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:016:WallPanel",
+      "B": "Shell:Post:h:-12.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:017:HeaderBeam",
+      "B": "Shell:Post:h:-12.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:017:HeaderBeam",
+      "B": "Shell:Post:h:-5.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:017:WallPanel",
+      "B": "Shell:Span:017:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:017:WallPanel",
+      "B": "Shell:Post:h:-12.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:017:WallPanel",
+      "B": "Shell:Post:h:-5.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:018:HeaderBeam",
+      "B": "Shell:Post:h:-5.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:018:HeaderBeam",
+      "B": "Shell:Post:h:0.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:018:WallPanel",
+      "B": "Shell:Span:018:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 36,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:018:WallPanel",
+      "B": "Shell:Post:h:-5.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:018:WallPanel",
+      "B": "Shell:Post:h:0.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 7.450580596923828e-09,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:019:HeaderBeam",
+      "B": "Shell:Post:h:0.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:019:HeaderBeam",
+      "B": "Shell:Post:h:5.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:019:WallPanel",
+      "B": "Shell:Span:019:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 36,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:019:WallPanel",
+      "B": "Shell:Post:h:0.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 7.450580596923828e-09,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:019:WallPanel",
+      "B": "Shell:Post:h:5.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:020:HeaderBeam",
+      "B": "Shell:Post:h:5.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:020:HeaderBeam",
+      "B": "Shell:Post:h:12.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:020:WallPanel",
+      "B": "Shell:Span:020:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:020:WallPanel",
+      "B": "Shell:Post:h:5.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:020:WallPanel",
+      "B": "Shell:Post:h:12.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:021:HeaderBeam",
+      "B": "Shell:Post:h:12.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:021:HeaderBeam",
+      "B": "Shell:Post:h:15.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:021:WallPanel",
+      "B": "Shell:Span:021:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:021:WallPanel",
+      "B": "Shell:Post:h:12.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:021:WallPanel",
+      "B": "Shell:Post:h:15.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:022:HeaderBeam",
+      "B": "Shell:Post:h:15.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:022:HeaderBeam",
+      "B": "Shell:Post:h:23.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:022:WallPanel",
+      "B": "Shell:Span:022:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 55,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:022:WallPanel",
+      "B": "Shell:Post:h:15.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:022:WallPanel",
+      "B": "Shell:Post:h:23.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:023:HeaderBeam",
+      "B": "Shell:Post:h:23.0000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:023:HeaderBeam",
+      "B": "Shell:Post:h:24.5000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:023:WallPanel",
+      "B": "Shell:Span:023:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:023:WallPanel",
+      "B": "Shell:Post:h:23.0000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:023:WallPanel",
+      "B": "Shell:Post:h:24.5000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:024:HeaderBeam",
+      "B": "Shell:Post:h:24.5000:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:024:HeaderBeam",
+      "B": "Shell:Post:h:33.8900:35.8500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:024:WallPanel",
+      "B": "Shell:Span:024:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.05500030517578125,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:024:WallPanel",
+      "B": "Shell:Post:h:24.5000:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:024:WallPanel",
+      "B": "Shell:Post:h:33.8900:35.8500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:025:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-33.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:025:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-26.7500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:025:GlassPane",
+      "B": "Shell:Span:025:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:025:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-33.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 51,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:025:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-26.7500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:026:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-26.7500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:026:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-19.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:026:GlassPane",
+      "B": "Shell:Span:026:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:026:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-26.7500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 51,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:026:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-19.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:027:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-19.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:027:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-12.2500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:027:GlassPane",
+      "B": "Shell:Span:027:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:027:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-19.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:027:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-12.2500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:028:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-12.2500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:028:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:028:GlassPane",
+      "B": "Shell:Span:028:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:028:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-12.2500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 51,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:028:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:029:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:029:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:029:GlassPane",
+      "B": "Shell:Span:029:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:029:GlassPane",
+      "B": "Shell:Post:v:-33.8500:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:029:GlassPane",
+      "B": "Shell:Post:v:-33.8500:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:030:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:030:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:030:GlassPane",
+      "B": "Shell:Span:030:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:030:GlassPane",
+      "B": "Shell:Post:v:-33.8500:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 51,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:030:GlassPane",
+      "B": "Shell:Post:v:-33.8500:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:031:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:031:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:031:GlassPane",
+      "B": "Shell:Span:031:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:031:GlassPane",
+      "B": "Shell:Post:v:-33.8500:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:031:GlassPane",
+      "B": "Shell:Post:v:-33.8500:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:032:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:032:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:032:GlassPane",
+      "B": "Shell:Span:032:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:032:GlassPane",
+      "B": "Shell:Post:v:-33.8500:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 51,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:032:GlassPane",
+      "B": "Shell:Post:v:-33.8500:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:033:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:033:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:29.1667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:033:GlassPane",
+      "B": "Shell:Span:033:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:033:GlassPane",
+      "B": "Shell:Post:v:-33.8500:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:033:GlassPane",
+      "B": "Shell:Post:v:-33.8500:29.1667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:034:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:29.1667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:034:HeaderBeam",
+      "B": "Shell:Post:v:-33.8500:35.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:034:GlassPane",
+      "B": "Shell:Span:034:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:034:GlassPane",
+      "B": "Shell:Post:v:-33.8500:29.1667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:034:GlassPane",
+      "B": "Shell:Post:v:-33.8500:35.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:035:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-33.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:035:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-26.7500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:035:GlassPane",
+      "B": "Shell:Span:035:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:035:GlassPane",
+      "B": "Shell:Post:v:33.8500:-33.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:035:GlassPane",
+      "B": "Shell:Post:v:33.8500:-26.7500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:036:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-26.7500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:036:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-19.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:036:GlassPane",
+      "B": "Shell:Span:036:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:036:GlassPane",
+      "B": "Shell:Post:v:33.8500:-26.7500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:036:GlassPane",
+      "B": "Shell:Post:v:33.8500:-19.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:037:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-19.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:037:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-12.2500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:037:GlassPane",
+      "B": "Shell:Span:037:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:037:GlassPane",
+      "B": "Shell:Post:v:33.8500:-19.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:037:GlassPane",
+      "B": "Shell:Post:v:33.8500:-12.2500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:038:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-12.2500",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:038:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:038:GlassPane",
+      "B": "Shell:Span:038:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:038:GlassPane",
+      "B": "Shell:Post:v:33.8500:-12.2500",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:038:GlassPane",
+      "B": "Shell:Post:v:33.8500:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:039:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:039:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:039:GlassPane",
+      "B": "Shell:Span:039:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:039:GlassPane",
+      "B": "Shell:Post:v:33.8500:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:039:GlassPane",
+      "B": "Shell:Post:v:33.8500:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:040:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:040:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:040:GlassPane",
+      "B": "Shell:Span:040:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:040:GlassPane",
+      "B": "Shell:Post:v:33.8500:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:040:GlassPane",
+      "B": "Shell:Post:v:33.8500:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:041:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:041:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:041:GlassPane",
+      "B": "Shell:Span:041:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:041:GlassPane",
+      "B": "Shell:Post:v:33.8500:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:041:GlassPane",
+      "B": "Shell:Post:v:33.8500:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:042:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:042:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:042:GlassPane",
+      "B": "Shell:Span:042:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:042:GlassPane",
+      "B": "Shell:Post:v:33.8500:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:042:GlassPane",
+      "B": "Shell:Post:v:33.8500:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:043:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:043:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:29.1667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:043:GlassPane",
+      "B": "Shell:Span:043:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:043:GlassPane",
+      "B": "Shell:Post:v:33.8500:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:043:GlassPane",
+      "B": "Shell:Post:v:33.8500:29.1667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:044:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:29.1667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.02500152587890625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:044:HeaderBeam",
+      "B": "Shell:Post:v:33.8500:35.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:044:GlassPane",
+      "B": "Shell:Span:044:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.00699615478515625,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:044:GlassPane",
+      "B": "Shell:Post:v:33.8500:29.1667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:044:GlassPane",
+      "B": "Shell:Post:v:33.8500:35.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:045:HeaderBeam",
+      "B": "Shell:Post:h:-33.8900:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:045:HeaderBeam",
+      "B": "Shell:Post:h:-26.9100:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:045:WallPanel",
+      "B": "Shell:Span:045:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.03283177688717842,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:045:WallPanel",
+      "B": "Shell:Post:h:-33.8900:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:045:WallPanel",
+      "B": "Shell:Post:h:-26.9100:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:046:HeaderBeam",
+      "B": "Shell:Post:h:-21.0900:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:046:HeaderBeam",
+      "B": "Shell:Post:h:-15.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:046:WallPanel",
+      "B": "Shell:Span:046:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.037493474781513214,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:046:WallPanel",
+      "B": "Shell:Post:h:-21.0900:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:046:WallPanel",
+      "B": "Shell:Post:h:-15.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:047:HeaderBeam",
+      "B": "Shell:Post:h:-15.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:047:HeaderBeam",
+      "B": "Shell:Post:h:-12.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:047:WallPanel",
+      "B": "Shell:Span:047:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 29,
+      "ActualMinVertexToOtherSurface": 0.03814523294568062,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:047:WallPanel",
+      "B": "Shell:Post:h:-15.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:047:WallPanel",
+      "B": "Shell:Post:h:-12.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:048:HeaderBeam",
+      "B": "Shell:Post:h:-12.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:048:HeaderBeam",
+      "B": "Shell:Post:h:-5.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:048:WallPanel",
+      "B": "Shell:Span:048:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.03866370767354965,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:048:WallPanel",
+      "B": "Shell:Post:h:-12.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:048:WallPanel",
+      "B": "Shell:Post:h:-5.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:049:HeaderBeam",
+      "B": "Shell:Post:h:-5.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:049:HeaderBeam",
+      "B": "Shell:Post:h:-2.9100:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 4.76837158203125e-07,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:049:WallPanel",
+      "B": "Shell:Span:049:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.039598412811756134,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:049:WallPanel",
+      "B": "Shell:Post:h:-5.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:049:WallPanel",
+      "B": "Shell:Post:h:-2.9100:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:050:HeaderBeam",
+      "B": "Shell:Post:h:2.9100:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 4.76837158203125e-07,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:050:HeaderBeam",
+      "B": "Shell:Post:h:5.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:050:WallPanel",
+      "B": "Shell:Span:050:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.03959834575653076,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:050:WallPanel",
+      "B": "Shell:Post:h:2.9100:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 21,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:050:WallPanel",
+      "B": "Shell:Post:h:5.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:051:HeaderBeam",
+      "B": "Shell:Post:h:5.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:051:HeaderBeam",
+      "B": "Shell:Post:h:12.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:051:WallPanel",
+      "B": "Shell:Span:051:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.038662105798721313,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:051:WallPanel",
+      "B": "Shell:Post:h:5.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:051:WallPanel",
+      "B": "Shell:Post:h:12.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:052:HeaderBeam",
+      "B": "Shell:Post:h:12.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:052:HeaderBeam",
+      "B": "Shell:Post:h:15.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:052:WallPanel",
+      "B": "Shell:Span:052:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 29,
+      "ActualMinVertexToOtherSurface": 0.03814523294568062,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:052:WallPanel",
+      "B": "Shell:Post:h:12.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:052:WallPanel",
+      "B": "Shell:Post:h:15.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:053:HeaderBeam",
+      "B": "Shell:Post:h:15.0000:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.02500009536743164,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:053:HeaderBeam",
+      "B": "Shell:Post:h:21.0900:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:053:WallPanel",
+      "B": "Shell:Span:053:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.037493474781513214,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:053:WallPanel",
+      "B": "Shell:Post:h:15.0000:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:053:WallPanel",
+      "B": "Shell:Post:h:21.0900:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:054:HeaderBeam",
+      "B": "Shell:Post:h:26.9100:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:054:HeaderBeam",
+      "B": "Shell:Post:h:33.8900:-5.0000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:054:WallPanel",
+      "B": "Shell:Span:054:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.03283177688717842,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:054:WallPanel",
+      "B": "Shell:Post:h:26.9100:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:054:WallPanel",
+      "B": "Shell:Post:h:33.8900:-5.0000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:055:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-33.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:055:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-27.9000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:055:WallPanel",
+      "B": "Shell:Span:055:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.03755214437842369,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:055:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-33.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:055:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-27.9000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:056:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-27.9000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:056:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-21.9100",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:056:WallPanel",
+      "B": "Shell:Span:056:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.03810716047883034,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:056:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-27.9000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:056:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-21.9100",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:057:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-16.0900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:057:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-10.6000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:057:WallPanel",
+      "B": "Shell:Span:057:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.038959212601184845,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:057:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-16.0900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:057:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-10.6000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:058:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-10.6000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:058:HeaderBeam",
+      "B": "Shell:Post:v:-15.0000:-5.1100",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:058:WallPanel",
+      "B": "Shell:Span:058:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0399111807346344,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:058:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-10.6000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:058:WallPanel",
+      "B": "Shell:Post:v:-15.0000:-5.1100",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:059:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-33.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:059:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-27.9000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:059:WallPanel",
+      "B": "Shell:Span:059:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.03755214437842369,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:059:WallPanel",
+      "B": "Shell:Post:v:15.0000:-33.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:059:WallPanel",
+      "B": "Shell:Post:v:15.0000:-27.9000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:060:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-27.9000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:060:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-21.9100",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:060:WallPanel",
+      "B": "Shell:Span:060:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.03810716047883034,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:060:WallPanel",
+      "B": "Shell:Post:v:15.0000:-27.9000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:060:WallPanel",
+      "B": "Shell:Post:v:15.0000:-21.9100",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:061:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-16.0900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:061:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-10.6000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:061:WallPanel",
+      "B": "Shell:Span:061:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.038959212601184845,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:061:WallPanel",
+      "B": "Shell:Post:v:15.0000:-16.0900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:061:WallPanel",
+      "B": "Shell:Post:v:15.0000:-10.6000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:062:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-10.6000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:062:HeaderBeam",
+      "B": "Shell:Post:v:15.0000:-5.1100",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:062:WallPanel",
+      "B": "Shell:Span:062:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0399111807346344,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:062:WallPanel",
+      "B": "Shell:Post:v:15.0000:-10.6000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:062:WallPanel",
+      "B": "Shell:Post:v:15.0000:-5.1100",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:063:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:-4.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:063:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:063:WallPanel",
+      "B": "Shell:Span:063:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.03999900817871094,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:063:WallPanel",
+      "B": "Shell:Post:v:-12.0000:-4.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:063:WallPanel",
+      "B": "Shell:Post:v:-12.0000:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:064:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:064:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:064:WallPanel",
+      "B": "Shell:Span:064:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.03999941423535347,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:064:WallPanel",
+      "B": "Shell:Post:v:-12.0000:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:064:WallPanel",
+      "B": "Shell:Post:v:-12.0000:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:065:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:065:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:065:WallPanel",
+      "B": "Shell:Span:065:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.039999619126319885,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:065:WallPanel",
+      "B": "Shell:Post:v:-12.0000:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:065:WallPanel",
+      "B": "Shell:Post:v:-12.0000:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:066:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:066:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:066:WallPanel",
+      "B": "Shell:Span:066:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.039984460920095444,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:066:WallPanel",
+      "B": "Shell:Post:v:-12.0000:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:066:WallPanel",
+      "B": "Shell:Post:v:-12.0000:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:067:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:067:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:29.0900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 25,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:067:WallPanel",
+      "B": "Shell:Span:067:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.03983728587627411,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:067:WallPanel",
+      "B": "Shell:Post:v:-12.0000:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:067:WallPanel",
+      "B": "Shell:Post:v:-12.0000:29.0900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:068:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:34.9100",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 25,
+      "ActualMinVertexToOtherSurface": 3.814697265625e-06,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:068:HeaderBeam",
+      "B": "Shell:Post:v:-12.0000:35.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:068:WallPanel",
+      "B": "Shell:Span:068:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.039968494325876236,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:068:WallPanel",
+      "B": "Shell:Post:v:-12.0000:34.9100",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:068:WallPanel",
+      "B": "Shell:Post:v:-12.0000:35.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:069:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:-4.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:069:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:069:WallPanel",
+      "B": "Shell:Span:069:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.03999900817871094,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:069:WallPanel",
+      "B": "Shell:Post:v:12.0000:-4.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:069:WallPanel",
+      "B": "Shell:Post:v:12.0000:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:070:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:1.8333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:070:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:070:WallPanel",
+      "B": "Shell:Span:070:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.03999941423535347,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:070:WallPanel",
+      "B": "Shell:Post:v:12.0000:1.8333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:070:WallPanel",
+      "B": "Shell:Post:v:12.0000:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:071:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:8.6667",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:071:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:071:WallPanel",
+      "B": "Shell:Span:071:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.039999619126319885,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:071:WallPanel",
+      "B": "Shell:Post:v:12.0000:8.6667",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:071:WallPanel",
+      "B": "Shell:Post:v:12.0000:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:072:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:15.5000",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 17,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:072:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:072:WallPanel",
+      "B": "Shell:Span:072:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.039984460920095444,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:072:WallPanel",
+      "B": "Shell:Post:v:12.0000:15.5000",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:072:WallPanel",
+      "B": "Shell:Post:v:12.0000:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:073:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:22.3333",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.025000572204589844,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:073:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:29.0900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 25,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:073:WallPanel",
+      "B": "Shell:Span:073:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.03983728587627411,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:073:WallPanel",
+      "B": "Shell:Post:v:12.0000:22.3333",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:073:WallPanel",
+      "B": "Shell:Post:v:12.0000:29.0900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:074:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:34.9100",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 25,
+      "ActualMinVertexToOtherSurface": 3.814697265625e-06,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:074:HeaderBeam",
+      "B": "Shell:Post:v:12.0000:35.8900",
+      "Reason": "Wall beam physically seated on paid post",
+      "TriangleIntersections": 23,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:074:WallPanel",
+      "B": "Shell:Span:074:HeaderBeam",
+      "Reason": "Paid pane seated in bought header",
+      "TriangleIntersections": 16,
+      "ActualMinVertexToOtherSurface": 0.039968494325876236,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:074:WallPanel",
+      "B": "Shell:Post:v:12.0000:34.9100",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "Shell:Span:074:WallPanel",
+      "B": "Shell:Post:v:12.0000:35.8900",
+      "Reason": "Paid pane physically touches side post",
+      "TriangleIntersections": 19,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:01_01:RoofFrame",
+      "B": "Shell:Span:005:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 44,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:01_01:RoofSection",
+      "B": "StarterHall:Bay:01_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 32,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:01_02:RoofFrame",
+      "B": "Portal:Entry:Frame",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 68,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:01_02:RoofSection",
+      "B": "StarterHall:Bay:01_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 33,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:01_03:RoofFrame",
+      "B": "Shell:Span:008:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:01_03:RoofSection",
+      "B": "StarterHall:Bay:01_03:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 35,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:02_01:RoofFrame",
+      "B": "Shell:Span:048:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:02_01:RoofSection",
+      "B": "StarterHall:Bay:02_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 30,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:02_02:RoofFrame",
+      "B": "Shell:Span:050:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 35,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:02_02:RoofSection",
+      "B": "StarterHall:Bay:02_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 36,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:02_03:RoofFrame",
+      "B": "Shell:Span:051:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "StarterHall:Bay:02_03:RoofSection",
+      "B": "StarterHall:Bay:02_03:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:01_01:RoofFrame",
+      "B": "Shell:Span:001:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 60,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:01_01:RoofSection",
+      "B": "ReefWing:Bay:01_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 26,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:01_02:RoofFrame",
+      "B": "Shell:Span:003:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 56,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:01_02:RoofSection",
+      "B": "ReefWing:Bay:01_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:02_01:RoofFrame",
+      "B": "Shell:Span:028:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 49,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:02_01:RoofSection",
+      "B": "ReefWing:Bay:02_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 25,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:02_02:RoofFrame",
+      "B": "Shell:Span:046:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ReefWing:Bay:02_02:RoofSection",
+      "B": "ReefWing:Bay:02_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 32,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:01_01:RoofFrame",
+      "B": "Shell:Span:010:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 58,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:01_01:RoofSection",
+      "B": "BrineGallery:Bay:01_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 34,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:01_02:RoofFrame",
+      "B": "Shell:Span:012:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 60,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:01_02:RoofSection",
+      "B": "BrineGallery:Bay:01_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 22,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:02_01:RoofFrame",
+      "B": "Shell:Span:053:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 50,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:02_01:RoofSection",
+      "B": "BrineGallery:Bay:02_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 39,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:02_02:RoofFrame",
+      "B": "Shell:Span:038:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "BrineGallery:Bay:02_02:RoofSection",
+      "B": "BrineGallery:Bay:02_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 20,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:01_01:RoofFrame",
+      "B": "Shell:Span:045:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:01_01:RoofSection",
+      "B": "RiverGallery:Bay:01_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 27,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:01_02:RoofFrame",
+      "B": "Shell:Span:064:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 38,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:01_02:RoofSection",
+      "B": "RiverGallery:Bay:01_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 38,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:02_01:RoofFrame",
+      "B": "Shell:Span:031:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 35,
+      "ActualMinVertexToOtherSurface": 1.9073486328125e-06,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:02_01:RoofSection",
+      "B": "RiverGallery:Bay:02_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 32,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:02_02:RoofFrame",
+      "B": "Shell:Span:065:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 42,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:02_02:RoofSection",
+      "B": "RiverGallery:Bay:02_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:03_01:RoofFrame",
+      "B": "Shell:Span:013:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 53,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:03_01:RoofSection",
+      "B": "RiverGallery:Bay:03_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 34,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:03_02:RoofFrame",
+      "B": "Shell:Span:015:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 60,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "RiverGallery:Bay:03_02:RoofSection",
+      "B": "RiverGallery:Bay:03_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 41,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:01_01:RoofFrame",
+      "B": "Shell:Span:048:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:01_01:RoofSection",
+      "B": "ApexHall:Bay:01_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 35,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:01_02:RoofFrame",
+      "B": "Shell:Span:051:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 46,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:01_02:RoofSection",
+      "B": "ApexHall:Bay:01_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 38,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:02_01:RoofFrame",
+      "B": "Shell:Span:065:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 24,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:02_01:RoofSection",
+      "B": "ApexHall:Bay:02_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 36,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:02_02:RoofFrame",
+      "B": "Shell:Span:071:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 25,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:02_02:RoofSection",
+      "B": "ApexHall:Bay:02_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 33,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:03_01:RoofFrame",
+      "B": "Shell:Span:017:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 47,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:03_01:RoofSection",
+      "B": "ApexHall:Bay:03_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 35,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:03_02:RoofFrame",
+      "B": "Shell:Span:020:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 45,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "ApexHall:Bay:03_02:RoofSection",
+      "B": "ApexHall:Bay:03_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 34,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:01_01:RoofFrame",
+      "B": "Shell:Span:070:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 41,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:01_01:RoofSection",
+      "B": "DeepDome:Bay:01_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 41,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:01_02:RoofFrame",
+      "B": "Shell:Span:054:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 49,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:01_02:RoofSection",
+      "B": "DeepDome:Bay:01_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 28,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:02_01:RoofFrame",
+      "B": "Shell:Span:071:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 41,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:02_01:RoofSection",
+      "B": "DeepDome:Bay:02_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 40,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:02_02:RoofFrame",
+      "B": "Shell:Span:041:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 35,
+      "ActualMinVertexToOtherSurface": 1.9073486328125e-06,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:02_02:RoofSection",
+      "B": "DeepDome:Bay:02_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 31,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:03_01:RoofFrame",
+      "B": "Shell:Span:022:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 57,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:03_01:RoofSection",
+      "B": "DeepDome:Bay:03_01:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 39,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:03_02:RoofFrame",
+      "B": "Shell:Span:024:HeaderBeam",
+      "Reason": "Measured added purchase prerequisite prevents floating canopy",
+      "TriangleIntersections": 51,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    },
+    {
+      "A": "DeepDome:Bay:03_02:RoofSection",
+      "B": "DeepDome:Bay:03_02:RoofFrame",
+      "Reason": "Paid roof cladding genuinely rests on its separately bought frame",
+      "TriangleIntersections": 38,
+      "ActualMinVertexToOtherSurface": 0.0,
+      "Contact": true
+    }
+  ],
+  "RoofSeamPairs": [
+    {
+      "A": "StarterHall:Bay:01_01:RoofSection",
+      "B": "StarterHall:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:01_01:RoofSection",
+      "B": "StarterHall:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:01_01:RoofSection",
+      "B": "ReefWing:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -15.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:01_02:RoofSection",
+      "B": "StarterHall:Bay:01_03:RoofSection",
+      "ActualBoundaryCoordinate": 5.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:01_02:RoofSection",
+      "B": "StarterHall:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:01_03:RoofSection",
+      "B": "StarterHall:Bay:02_03:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:01_03:RoofSection",
+      "B": "BrineGallery:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": 15.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_01:RoofSection",
+      "B": "StarterHall:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_01:RoofSection",
+      "B": "ReefWing:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -15.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_01:RoofSection",
+      "B": "RiverGallery:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_01:RoofSection",
+      "B": "ApexHall:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_02:RoofSection",
+      "B": "StarterHall:Bay:02_03:RoofSection",
+      "ActualBoundaryCoordinate": 5.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_02:RoofSection",
+      "B": "ApexHall:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 12,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_02:RoofSection",
+      "B": "ApexHall:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 12,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_03:RoofSection",
+      "B": "BrineGallery:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": 15.0,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_03:RoofSection",
+      "B": "ApexHall:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "StarterHall:Bay:02_03:RoofSection",
+      "B": "DeepDome:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:01_01:RoofSection",
+      "B": "ReefWing:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -24.5,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:01_01:RoofSection",
+      "B": "ReefWing:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 16,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:01_02:RoofSection",
+      "B": "ReefWing:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 24,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:02_01:RoofSection",
+      "B": "ReefWing:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -24.5,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:02_01:RoofSection",
+      "B": "RiverGallery:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 16,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:02_02:RoofSection",
+      "B": "RiverGallery:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 8,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ReefWing:Bay:02_02:RoofSection",
+      "B": "RiverGallery:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 18,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:01_01:RoofSection",
+      "B": "BrineGallery:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": 24.5,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:01_01:RoofSection",
+      "B": "BrineGallery:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 24,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:01_02:RoofSection",
+      "B": "BrineGallery:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -19.5,
+      "Axis": 2,
+      "SharedVertexCount": 16,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:02_01:RoofSection",
+      "B": "BrineGallery:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": 24.5,
+      "Axis": 0,
+      "SharedVertexCount": 14,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:02_01:RoofSection",
+      "B": "DeepDome:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 18,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:02_01:RoofSection",
+      "B": "DeepDome:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 8,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "BrineGallery:Bay:02_02:RoofSection",
+      "B": "DeepDome:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -5.0,
+      "Axis": 2,
+      "SharedVertexCount": 16,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:01_01:RoofSection",
+      "B": "RiverGallery:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": -23.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:01_01:RoofSection",
+      "B": "RiverGallery:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": 8.666666666666666,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:01_02:RoofSection",
+      "B": "RiverGallery:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": 8.666666666666666,
+      "Axis": 2,
+      "SharedVertexCount": 26,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:01_02:RoofSection",
+      "B": "ApexHall:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": -12.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:02_01:RoofSection",
+      "B": "RiverGallery:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": -23.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:02_01:RoofSection",
+      "B": "RiverGallery:Bay:03_01:RoofSection",
+      "ActualBoundaryCoordinate": 22.333333333333332,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:02_02:RoofSection",
+      "B": "RiverGallery:Bay:03_02:RoofSection",
+      "ActualBoundaryCoordinate": 22.333333333333332,
+      "Axis": 2,
+      "SharedVertexCount": 26,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:02_02:RoofSection",
+      "B": "ApexHall:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": -12.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:03_01:RoofSection",
+      "B": "RiverGallery:Bay:03_02:RoofSection",
+      "ActualBoundaryCoordinate": -23.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "RiverGallery:Bay:03_02:RoofSection",
+      "B": "ApexHall:Bay:03_01:RoofSection",
+      "ActualBoundaryCoordinate": -12.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:01_01:RoofSection",
+      "B": "ApexHall:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": 0.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:01_01:RoofSection",
+      "B": "ApexHall:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": 8.666666666666666,
+      "Axis": 2,
+      "SharedVertexCount": 24,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:01_02:RoofSection",
+      "B": "ApexHall:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": 8.666666666666666,
+      "Axis": 2,
+      "SharedVertexCount": 24,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:01_02:RoofSection",
+      "B": "DeepDome:Bay:01_01:RoofSection",
+      "ActualBoundaryCoordinate": 12.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:02_01:RoofSection",
+      "B": "ApexHall:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": 0.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:02_01:RoofSection",
+      "B": "ApexHall:Bay:03_01:RoofSection",
+      "ActualBoundaryCoordinate": 22.333333333333332,
+      "Axis": 2,
+      "SharedVertexCount": 24,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:02_02:RoofSection",
+      "B": "ApexHall:Bay:03_02:RoofSection",
+      "ActualBoundaryCoordinate": 22.333333333333332,
+      "Axis": 2,
+      "SharedVertexCount": 24,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:02_02:RoofSection",
+      "B": "DeepDome:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": 12.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:03_01:RoofSection",
+      "B": "ApexHall:Bay:03_02:RoofSection",
+      "ActualBoundaryCoordinate": 0.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "ApexHall:Bay:03_02:RoofSection",
+      "B": "DeepDome:Bay:03_01:RoofSection",
+      "ActualBoundaryCoordinate": 12.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:01_01:RoofSection",
+      "B": "DeepDome:Bay:01_02:RoofSection",
+      "ActualBoundaryCoordinate": 23.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:01_01:RoofSection",
+      "B": "DeepDome:Bay:02_01:RoofSection",
+      "ActualBoundaryCoordinate": 8.666666666666666,
+      "Axis": 2,
+      "SharedVertexCount": 26,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:01_02:RoofSection",
+      "B": "DeepDome:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": 8.666666666666666,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:02_01:RoofSection",
+      "B": "DeepDome:Bay:02_02:RoofSection",
+      "ActualBoundaryCoordinate": 23.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:02_01:RoofSection",
+      "B": "DeepDome:Bay:03_01:RoofSection",
+      "ActualBoundaryCoordinate": 22.333333333333332,
+      "Axis": 2,
+      "SharedVertexCount": 26,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:02_02:RoofSection",
+      "B": "DeepDome:Bay:03_02:RoofSection",
+      "ActualBoundaryCoordinate": 22.333333333333332,
+      "Axis": 2,
+      "SharedVertexCount": 22,
+      "MaxDelta": 0.0
+    },
+    {
+      "A": "DeepDome:Bay:03_01:RoofSection",
+      "B": "DeepDome:Bay:03_02:RoofSection",
+      "ActualBoundaryCoordinate": 23.0,
+      "Axis": 0,
+      "SharedVertexCount": 10,
+      "MaxDelta": 0.0
+    }
+  ],
+  "ActualDoorProof": [
+    {
+      "Portal": "Entry",
+      "ActualClearWidth": 8.03,
+      "Height": 8.0,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 29,
+          "ActualMinVertexToOtherSurface": 0.0299999937415123,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 31,
+          "ActualMinVertexToOtherSurface": 0.0299999937415123,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 18,
+          "ActualMinVertexToOtherSurface": 0.026999711990356445,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 16,
+          "ActualMinVertexToOtherSurface": 0.026999711990356445,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "Starter_Reef",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "Starter_Brine",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "Starter_Apex",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "Reef_River",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "Brine_Deep",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 43,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999969482421875,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "River_Apex_Rear",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 40,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 40,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ]
+    },
+    {
+      "Portal": "Apex_Deep_Rear",
+      "ActualClearWidth": 5.63,
+      "Height": 6.4,
+      "OpenLeafContacts": [
+        {
+          "TriangleIntersections": 40,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 40,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ],
+      "ClosedLeafContacts": [
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        },
+        {
+          "TriangleIntersections": 21,
+          "ActualMinVertexToOtherSurface": 0.006999015808105469,
+          "Contact": true
+        }
+      ]
+    }
+  ],
+  "ActualContinuousDryShellRoutes": {
+    "MainArrival": {
+      "ActualShellClearance": 3.999999761581421,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 2.727207555445635,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:h:-4.1100:-33.8500",
+        1
+      ]
+    },
+    "FullLoop": {
+      "ActualShellClearance": 1.6879999160766603,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.41520770994087464,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Reef_River:RightDoorLeaf",
+        6
+      ]
+    },
+    "ApexOnlyOutAndBack": {
+      "ActualShellClearance": 2.799999713897705,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.5272075077619194,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:h:-2.9100:-5.0000",
+        3
+      ]
+    },
+    "SignatureTunnelThenDeepLoop": {
+      "ActualShellClearance": 1.6879999160766603,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.41520770994087464,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Brine_Deep:LeftDoorLeaf",
+        14
+      ]
+    },
+    "RiverLoopThenSignatureTunnel": {
+      "ActualShellClearance": 1.6879999160766603,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.41520770994087464,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Reef_River:RightDoorLeaf",
+        6
+      ]
+    },
+    "ApexTwoLaneTurn": {
+      "ActualShellClearance": 2.289370279916051,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.0165780737802654,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Starter_Apex:Frame",
+        0
+      ]
+    },
+    "BuildFromSafeApron": {
+      "ActualShellClearance": 3.200035155431047,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.9272429492952612,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Entry:Frame",
+        0
+      ]
+    },
+    "BuildCounterWhenPurchased": {
+      "ActualShellClearance": 1.7584419389011832,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.48564973276539747,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Entry:Frame",
+        2
+      ]
+    },
+    "ReceptionWhenPurchased": {
+      "ActualShellClearance": 3.9371389048413534,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 2.6643466987055677,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Entry:Frame",
+        2
+      ]
+    },
+    "StarterA": {
+      "ActualShellClearance": 3.999999761581421,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 2.727207555445635,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:h:-4.1100:-33.8500",
+        1
+      ]
+    },
+    "StarterB": {
+      "ActualShellClearance": 3.999999761581421,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 2.727207555445635,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:h:-4.1100:-33.8500",
+        1
+      ]
+    },
+    "StarterC": {
+      "ActualShellClearance": 3.999999761581421,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 2.727207555445635,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:h:-4.1100:-33.8500",
+        1
+      ]
+    },
+    "ReefA": {
+      "ActualShellClearance": 2.5999992370605476,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.3272070309247619,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:v:-15.0000:-21.9100",
+        3
+      ]
+    },
+    "ReefB": {
+      "ActualShellClearance": 2.5999992370605476,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.3272070309247619,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:v:-15.0000:-21.9100",
+        3
+      ]
+    },
+    "BrineA": {
+      "ActualShellClearance": 2.5999992370605476,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.3272070309247619,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:v:15.0000:-21.9100",
+        3
+      ]
+    },
+    "BrineB": {
+      "ActualShellClearance": 2.5999992370605476,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.3272070309247619,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:v:15.0000:-21.9100",
+        3
+      ]
+    },
+    "RiverView": {
+      "ActualShellClearance": 1.6879999160766603,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.41520770994087464,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Reef_River:RightDoorLeaf",
+        6
+      ]
+    },
+    "DeepView": {
+      "ActualShellClearance": 1.6879999160766603,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.41520770994087464,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Brine_Deep:LeftDoorLeaf",
+        6
+      ]
+    },
+    "RiverToApexRear": {
+      "ActualShellClearance": 2.799999237060547,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 1.5272070309247612,
+      "ActualLimitingPieceAndSegment": [
+        "Shell:Post:v:-12.0000:29.0900",
+        1
+      ]
+    },
+    "DeepToApexRear": {
+      "ActualShellClearance": 2.2574998855590813,
+      "BodyRadius": 1.2727922061357857,
+      "RemainingReserve": 0.9847076794232956,
+      "ActualLimitingPieceAndSegment": [
+        "Portal:Apex_Deep_Rear:Frame",
+        0
+      ]
+    }
+  },
+  "ActualLowTriangleChecks": 3029,
+  "PrivateCoreClosureCountUnchanged": 27,
+  "PriorPublicCoreCount": 74,
+  "PublicCoreWithProposedSupportClosureCount": 74,
+  "PublicCoreNewNeededIds": [],
+  "PublicCoreActualClosure": [
+    "Exhibit:TankStarterA:BasePlate",
+    "Exhibit:TankStarterA:Glass:01",
+    "Exhibit:TankStarterA:Glass:02",
+    "Exhibit:TankStarterA:Glass:03",
+    "Exhibit:TankStarterA:Glass:04",
+    "Exhibit:TankStarterA:Glass:05",
+    "Exhibit:TankStarterA:Glass:06",
+    "Exhibit:TankStarterA:Glass:07",
+    "Exhibit:TankStarterA:Glass:08",
+    "Exhibit:TankStarterA:LifeSupport",
+    "Exhibit:TankStarterA:LowerFrame",
+    "Exhibit:TankStarterA:Pedestal",
+    "Exhibit:TankStarterA:Support:01",
+    "Exhibit:TankStarterA:Support:02",
+    "Exhibit:TankStarterA:Support:03",
+    "Exhibit:TankStarterA:Support:04",
+    "Exhibit:TankStarterA:UpperFrame",
+    "Exhibit:TankStarterA:WaterFill",
+    "Portal:Entry:Frame",
+    "Portal:Entry:LeftDoorLeaf",
+    "Portal:Entry:RightDoorLeaf",
+    "Shell:Post:h:-12.0000:-5.0000",
+    "Shell:Post:h:-15.0000:-5.0000",
+    "Shell:Post:h:-2.9100:-5.0000",
+    "Shell:Post:h:-4.1100:-33.8500",
+    "Shell:Post:h:-5.0000:-33.8500",
+    "Shell:Post:h:-5.0000:-5.0000",
+    "Shell:Post:h:2.9100:-5.0000",
+    "Shell:Post:h:4.1100:-33.8500",
+    "Shell:Post:h:5.0000:-33.8500",
+    "Shell:Post:h:5.0000:-5.0000",
+    "Shell:Post:v:-15.0000:-10.6000",
+    "Shell:Post:v:-15.0000:-16.0900",
+    "Shell:Post:v:-15.0000:-5.1100",
+    "Shell:Span:006:HeaderBeam",
+    "Shell:Span:006:WallPanel",
+    "Shell:Span:007:HeaderBeam",
+    "Shell:Span:007:WallPanel",
+    "Shell:Span:047:HeaderBeam",
+    "Shell:Span:047:WallPanel",
+    "Shell:Span:048:HeaderBeam",
+    "Shell:Span:048:WallPanel",
+    "Shell:Span:049:HeaderBeam",
+    "Shell:Span:049:WallPanel",
+    "Shell:Span:050:HeaderBeam",
+    "Shell:Span:050:WallPanel",
+    "Shell:Span:057:HeaderBeam",
+    "Shell:Span:057:WallPanel",
+    "Shell:Span:058:HeaderBeam",
+    "Shell:Span:058:WallPanel",
+    "StarterHall:Bay:01_02:FloorTile:01",
+    "StarterHall:Bay:01_02:FloorTile:02",
+    "StarterHall:Bay:01_02:FloorTile:03",
+    "StarterHall:Bay:01_02:FloorTile:04",
+    "StarterHall:Bay:01_02:Foundation",
+    "StarterHall:Bay:01_02:LightFixture",
+    "StarterHall:Bay:01_02:RoofFrame",
+    "StarterHall:Bay:01_02:RoofSection",
+    "StarterHall:Bay:02_01:FloorTile:01",
+    "StarterHall:Bay:02_01:FloorTile:02",
+    "StarterHall:Bay:02_01:FloorTile:03",
+    "StarterHall:Bay:02_01:FloorTile:04",
+    "StarterHall:Bay:02_01:Foundation",
+    "StarterHall:Bay:02_01:LightFixture",
+    "StarterHall:Bay:02_01:RoofFrame",
+    "StarterHall:Bay:02_01:RoofSection",
+    "StarterHall:Bay:02_02:FloorTile:01",
+    "StarterHall:Bay:02_02:FloorTile:02",
+    "StarterHall:Bay:02_02:FloorTile:03",
+    "StarterHall:Bay:02_02:FloorTile:04",
+    "StarterHall:Bay:02_02:Foundation",
+    "StarterHall:Bay:02_02:LightFixture",
+    "StarterHall:Bay:02_02:RoofFrame",
+    "StarterHall:Bay:02_02:RoofSection"
+  ],
+  "NoNewAuthorityOrPrice": true,
+  "NativeVerified": false
+}

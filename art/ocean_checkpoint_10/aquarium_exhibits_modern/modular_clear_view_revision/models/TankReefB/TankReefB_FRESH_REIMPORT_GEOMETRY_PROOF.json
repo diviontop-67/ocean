@@ -1,0 +1,2115 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ManifestSHA256": "893675e64f6d8704f2e0d449a62d16fa33c8df13dc2e120f4209d98a2c78e6ad",
+  "ActualFreshRawGLBs": 60,
+  "LogicalTankId": "TankReefB",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPurchaseKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ActualExistingWeightedFishPoseWetPrismProofSHA256": "b58b63228169e2fb29366defad751c1f9253350aab3dc9bb04e32b6a7b514b0f",
+  "NoWetOrDryAuthorityChanges": true,
+  "Rows": {
+    "Near": {
+      "IndividualActualGLBs": 29,
+      "ActualAssembledRawGLB": 1,
+      "ActualTriangles": 27096,
+      "ActualMaxMeshTriangles": 10948,
+      "WetInteriorActualTriangleHits": 0,
+      "EveryPieceMatchesAssembledTriangleGeometryAndMaterials": true,
+      "EveryFlushPaneVisibleFaceAlphaAndInvisibleCapVerified": true,
+      "ExactNoOpaqueCentralMiddleSupportClampBounds": true,
+      "GlassAndWaterClosedActualTriangleEdges": 1392,
+      "GlassDirectionalRayChecks": 384,
+      "WaterEnclosureRayChecks": 162,
+      "PrivateFunctionalEnclosureRayChecks": 162,
+      "BotanicalActualVerticesInsideWater": 44652,
+      "ActualMinPrivateHorizontalRayDistance": 0.45539283752441406,
+      "MaxActualHorizontalRadius": 6.135536358946928,
+      "ActualFloorContactPlotY": 0.10000000044703483,
+      "ActualProofOfPriorProxySubset": true,
+      "ExistingExactOwnRoute": "ReefB",
+      "ActualOwnRouteResidualAfterYawIndependentAvatar": 0.5772077938642122,
+      "ActualRawPlotBoundsXZ": [
+        [
+          -30.0,
+          -30.261728286743164
+        ],
+        [
+          -19.0,
+          -23.15000009536743
+        ]
+      ],
+      "RowCount": 29,
+      "Rows": {
+        "Exhibit:TankReefB:TankBase": {
+          "Triangles": 996,
+          "Bounds": [
+            [
+              -5.5,
+              -3.511728286743164,
+              -0.019999999552965164
+            ],
+            [
+              5.5,
+              3.5999999046325684,
+              1.159999966621399
+            ]
+          ],
+          "Radius": 6.135536358946928,
+          "Raw": {
+            "RawTriangles": 996,
+            "Materials": [
+              [
+                "ArchitecturalBodyCeramic",
+                "OPAQUE",
+                1
+              ],
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_TankBase"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:BaseFrame": {
+          "Triangles": 600,
+          "Bounds": [
+            [
+              -5.4730000495910645,
+              -3.4853904247283936,
+              1.1449999809265137
+            ],
+            [
+              5.4730000495910645,
+              3.572999954223633,
+              1.444000005722046
+            ]
+          ],
+          "Radius": 6.101973699480832,
+          "Raw": {
+            "RawTriangles": 600,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_BaseFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:CrownFrame": {
+          "Triangles": 800,
+          "Bounds": [
+            [
+              -5.48199987411499,
+              -3.4941697120666504,
+              6.114978790283203
+            ],
+            [
+              5.48199987411499,
+              3.5820000171661377,
+              6.800000190734863
+            ]
+          ],
+          "Radius": 6.113160646121217,
+          "Raw": {
+            "RawTriangles": 800,
+            "Materials": [
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_CrownFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:01": {
+          "Triangles": 76,
+          "Bounds": [
+            [
+              -4.316400051116943,
+              -3.4580769538879395,
+              1.3960000276565552
+            ],
+            [
+              4.316400051116943,
+              -3.1145832538604736,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 5.3734096723294,
+          "Raw": {
+            "RawTriangles": 76,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:02": {
+          "Triangles": 76,
+          "Bounds": [
+            [
+              4.241090774536133,
+              -3.2003471851348877,
+              1.3960000276565552
+            ],
+            [
+              5.445000171661377,
+              -2.491666555404663,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.067175706829234,
+          "Raw": {
+            "RawTriangles": 76,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:03": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              5.349999904632568,
+              -2.5602777004241943,
+              1.3960000276565552
+            ],
+            [
+              5.445000171661377,
+              2.570125102996826,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.02109374735578,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:04": {
+          "Triangles": 76,
+          "Bounds": [
+            [
+              4.231363773345947,
+              2.5012500286102295,
+              1.3960000276565552
+            ],
+            [
+              5.445000171661377,
+              3.2101943492889404,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.06670227021231,
+          "Raw": {
+            "RawTriangles": 76,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:05": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.30649995803833,
+              3.12416672706604,
+              1.3960000276565552
+            ],
+            [
+              4.30649995803833,
+              3.5450000762939453,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 5.371339651222103,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:06": {
+          "Triangles": 76,
+          "Bounds": [
+            [
+              -5.445000171661377,
+              2.5012500286102295,
+              1.3960000276565552
+            ],
+            [
+              -4.231363773345947,
+              3.2101943492889404,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.06670227021231,
+          "Raw": {
+            "RawTriangles": 76,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:07": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              -5.445000171661377,
+              -2.5602777004241943,
+              1.3960000276565552
+            ],
+            [
+              -5.349999904632568,
+              2.570125102996826,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.02109374735578,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:08": {
+          "Triangles": 76,
+          "Bounds": [
+            [
+              -5.445000171661377,
+              -3.2003471851348877,
+              1.3960000276565552
+            ],
+            [
+              -4.241090774536133,
+              -2.491666555404663,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.067175706829234,
+          "Raw": {
+            "RawTriangles": 76,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:01": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -4.442249774932861,
+              -3.2336175441741943,
+              1.190000057220459
+            ],
+            [
+              -4.127131938934326,
+              -3.0948545932769775,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 5.477357344479006,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:02": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.127227783203125,
+              -3.2326221466064453,
+              5.980000019073486
+            ],
+            [
+              4.4421539306640625,
+              -3.0958499908447266,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 5.476697339263976,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:03": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              5.348028182983398,
+              -2.685086727142334,
+              1.190000057220459
+            ],
+            [
+              5.461972236633301,
+              -2.3776912689208984,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 6.082734988276474,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:04": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              5.348551273345947,
+              2.3872780799865723,
+              5.980000019073486
+            ],
+            [
+              5.461449146270752,
+              2.694972038269043,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 6.0857767142313755,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:05": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.1153740882873535,
+              3.096778154373169,
+              1.190000057220459
+            ],
+            [
+              4.434353351593018,
+              3.2511661052703857,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 5.471657340243802,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:06": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -4.4342041015625,
+              3.097766876220703,
+              5.980000019073486
+            ],
+            [
+              -4.115523338317871,
+              3.2501773834228516,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 5.470957192437316,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:07": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -5.462449073791504,
+              2.3872618675231934,
+              1.190000057220459
+            ],
+            [
+              -5.347551345825195,
+              2.694988250732422,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 6.086680448680156,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:08": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -5.460972309112549,
+              -2.6850738525390625,
+              5.980000019073486
+            ],
+            [
+              -5.34902811050415,
+              -2.37770414352417,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 6.081832088396058,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:TankLight": {
+          "Triangles": 400,
+          "Bounds": [
+            [
+              -5.335000038146973,
+              -3.3507742881774902,
+              6.585000038146973
+            ],
+            [
+              5.335000038146973,
+              3.434999942779541,
+              6.664999961853027
+            ]
+          ],
+          "Radius": 5.930544639148941,
+          "Raw": {
+            "RawTriangles": 400,
+            "Materials": [
+              [
+                "ActualSeparateBoughtTankLight",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_TankLight"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:WaterFill": {
+          "Triangles": 496,
+          "Bounds": [
+            [
+              -5.336999893188477,
+              -3.352725028991699,
+              1.1510000228881836
+            ],
+            [
+              5.336999893188477,
+              3.437000036239624,
+              6.604000091552734
+            ]
+          ],
+          "Radius": 5.933027810667433,
+          "Raw": {
+            "RawTriangles": 496,
+            "Materials": [
+              [
+                "ClearBlueWaterVolume",
+                "BLEND",
+                0.048
+              ],
+              [
+                "VisibleClearTintedWaterSurface",
+                "BLEND",
+                0.112
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_WaterFill"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:LifeSupportUnit": {
+          "Triangles": 108,
+          "Bounds": [
+            [
+              -0.6943461894989014,
+              -3.3211419582366943,
+              0.35999998450279236
+            ],
+            [
+              0.5256538391113281,
+              -2.9911420345306396,
+              1.0199999809265137
+            ]
+          ],
+          "Radius": 3.3821217375548605,
+          "Raw": {
+            "RawTriangles": 108,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_LifeSupportUnit"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:IdentityPlaque": {
+          "Triangles": 108,
+          "Bounds": [
+            [
+              -0.2924945056438446,
+              3.130000114440918,
+              0.48000001907348633
+            ],
+            [
+              1.267505407333374,
+              3.3899998664855957,
+              0.9600000381469727
+            ]
+          ],
+          "Radius": 3.603695141193297,
+          "Raw": {
+            "RawTriangles": 108,
+            "Materials": [
+              [
+                "SoftIvoryIdentityPlaque",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_IdentityPlaque"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:SubstratePanel:01": {
+          "Triangles": 214,
+          "Bounds": [
+            [
+              -5.260000228881836,
+              -3.2776131629943848,
+              1.1399999856948853
+            ],
+            [
+              0.0,
+              3.359999895095825,
+              1.4008896350860596
+            ]
+          ],
+          "Radius": 5.837460430508703,
+          "Raw": {
+            "RawTriangles": 214,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_SubstratePanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:SubstratePanel:02": {
+          "Triangles": 214,
+          "Bounds": [
+            [
+              0.0,
+              -3.2776131629943848,
+              1.1399999856948853
+            ],
+            [
+              5.260000228881836,
+              3.359999895095825,
+              1.400347352027893
+            ]
+          ],
+          "Radius": 5.837460430508703,
+          "Raw": {
+            "RawTriangles": 214,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_SubstratePanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatRock:01": {
+          "Triangles": 272,
+          "Bounds": [
+            [
+              -4.190000057220459,
+              -3.000001907348633,
+              1.3899999856948853
+            ],
+            [
+              -0.10999999940395355,
+              -2.672531843185425,
+              2.865651845932007
+            ]
+          ],
+          "Radius": 5.109974108159161,
+          "Raw": {
+            "RawTriangles": 272,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatRock_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatRock:02": {
+          "Triangles": 272,
+          "Bounds": [
+            [
+              0.21199999749660492,
+              -2.9995687007904053,
+              1.3899999856948853
+            ],
+            [
+              4.0879998207092285,
+              -2.672727584838867,
+              3.106696367263794
+            ]
+          ],
+          "Radius": 5.031894982447265,
+          "Raw": {
+            "RawTriangles": 272,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatRock_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatPlant:01": {
+          "Triangles": 10948,
+          "Bounds": [
+            [
+              -4.065700531005859,
+              -2.8838183879852295,
+              1.3899999856948853
+            ],
+            [
+              -0.12478042393922806,
+              -2.8000810146331787,
+              4.212878227233887
+            ]
+          ],
+          "Radius": 4.971304735991952,
+          "Raw": {
+            "RawTriangles": 10948,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatRootShadow",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatPlant_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatPlant:02": {
+          "Triangles": 10948,
+          "Bounds": [
+            [
+              0.14995288848876953,
+              -2.8838183879852295,
+              1.3899999856948853
+            ],
+            [
+              4.012303829193115,
+              -2.8000810146331787,
+              4.138473033905029
+            ]
+          ],
+          "Radius": 4.923402262870498,
+          "Raw": {
+            "RawTriangles": 10948,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatRootShadow",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatPlant_02"
+          },
+          "WetInteriorTriangleHits": 0
+        }
+      }
+    },
+    "LOD1": {
+      "IndividualActualGLBs": 29,
+      "ActualAssembledRawGLB": 1,
+      "ActualTriangles": 7550,
+      "ActualMaxMeshTriangles": 2440,
+      "WetInteriorActualTriangleHits": 0,
+      "EveryPieceMatchesAssembledTriangleGeometryAndMaterials": true,
+      "EveryFlushPaneVisibleFaceAlphaAndInvisibleCapVerified": true,
+      "ExactNoOpaqueCentralMiddleSupportClampBounds": true,
+      "GlassAndWaterClosedActualTriangleEdges": 717,
+      "GlassDirectionalRayChecks": 384,
+      "WaterEnclosureRayChecks": 162,
+      "PrivateFunctionalEnclosureRayChecks": 162,
+      "BotanicalActualVerticesInsideWater": 10148,
+      "ActualMinPrivateHorizontalRayDistance": 0.4467903971672058,
+      "MaxActualHorizontalRadius": 6.134191928195553,
+      "ActualFloorContactPlotY": 0.10000000044703483,
+      "ActualProofOfPriorProxySubset": true,
+      "ExistingExactOwnRoute": "ReefB",
+      "ActualOwnRouteResidualAfterYawIndependentAvatar": 0.5772077938642122,
+      "ActualRawPlotBoundsXZ": [
+        [
+          -30.0,
+          -30.265000104904175
+        ],
+        [
+          -19.0,
+          -23.15000009536743
+        ]
+      ],
+      "RowCount": 29,
+      "Rows": {
+        "Exhibit:TankReefB:TankBase": {
+          "Triangles": 496,
+          "Bounds": [
+            [
+              -5.5,
+              -3.515000104904175,
+              -0.019999999552965164
+            ],
+            [
+              5.5,
+              3.5999999046325684,
+              1.159999966621399
+            ]
+          ],
+          "Radius": 6.134191928195553,
+          "Raw": {
+            "RawTriangles": 496,
+            "Materials": [
+              [
+                "ArchitecturalBodyCeramic",
+                "OPAQUE",
+                1
+              ],
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_TankBase"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:BaseFrame": {
+          "Triangles": 300,
+          "Bounds": [
+            [
+              -5.4730000495910645,
+              -3.4886374473571777,
+              1.1449999809265137
+            ],
+            [
+              5.4730000495910645,
+              3.572999954223633,
+              1.444000005722046
+            ]
+          ],
+          "Radius": 6.100567813520118,
+          "Raw": {
+            "RawTriangles": 300,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_BaseFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:CrownFrame": {
+          "Triangles": 400,
+          "Bounds": [
+            [
+              -5.48199987411499,
+              -3.497425079345703,
+              6.114978790283203
+            ],
+            [
+              5.48199987411499,
+              3.5820000171661377,
+              6.800000190734863
+            ]
+          ],
+          "Radius": 6.111775196919731,
+          "Raw": {
+            "RawTriangles": 400,
+            "Materials": [
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_CrownFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:01": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -4.316400051116943,
+              -3.461298704147339,
+              1.3960000276565552
+            ],
+            [
+              4.316400051116943,
+              -3.1145832538604736,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 5.3734096723294,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:02": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.241090774536133,
+              -3.2003471851348877,
+              1.3960000276565552
+            ],
+            [
+              5.445000171661377,
+              -2.491666555404663,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.065706585773047,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:03": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              5.349999904632568,
+              -2.5602777004241943,
+              1.3960000276565552
+            ],
+            [
+              5.445000171661377,
+              2.570125102996826,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.02109374735578,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:04": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.231363773345947,
+              2.5012500286102295,
+              1.3960000276565552
+            ],
+            [
+              5.445000171661377,
+              3.2101943492889404,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.064766147481605,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:05": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.30649995803833,
+              3.12416672706604,
+              1.3960000276565552
+            ],
+            [
+              4.30649995803833,
+              3.5450000762939453,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 5.371339651222103,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:06": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -5.445000171661377,
+              2.5012500286102295,
+              1.3960000276565552
+            ],
+            [
+              -4.231363773345947,
+              3.2101943492889404,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.064766147481605,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:07": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              -5.445000171661377,
+              -2.5602777004241943,
+              1.3960000276565552
+            ],
+            [
+              -5.349999904632568,
+              2.570125102996826,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.02109374735578,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:GlassPanel:08": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -5.445000171661377,
+              -3.2003471851348877,
+              1.3960000276565552
+            ],
+            [
+              -4.241090774536133,
+              -2.491666555404663,
+              6.599999904632568
+            ]
+          ],
+          "Radius": 6.065706585773047,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleFlushPaneCaps",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_GlassPanel_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:01": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -4.442249774932861,
+              -3.2336175441741943,
+              1.190000057220459
+            ],
+            [
+              -4.127131938934326,
+              -3.0948545932769775,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 5.477357344479006,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:02": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.127227783203125,
+              -3.2326221466064453,
+              5.980000019073486
+            ],
+            [
+              4.4421539306640625,
+              -3.0958499908447266,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 5.476697339263976,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:03": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              5.348028182983398,
+              -2.685086727142334,
+              1.190000057220459
+            ],
+            [
+              5.461972236633301,
+              -2.3776912689208984,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 6.082734988276474,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:04": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              5.348551273345947,
+              2.3872780799865723,
+              5.980000019073486
+            ],
+            [
+              5.461449146270752,
+              2.694972038269043,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 6.0857767142313755,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:05": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.1153740882873535,
+              3.096778154373169,
+              1.190000057220459
+            ],
+            [
+              4.434353351593018,
+              3.2511661052703857,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 5.471657340243802,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:06": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -4.4342041015625,
+              3.097766876220703,
+              5.980000019073486
+            ],
+            [
+              -4.115523338317871,
+              3.2501773834228516,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 5.470957192437316,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:07": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -5.462449073791504,
+              2.3872618675231934,
+              1.190000057220459
+            ],
+            [
+              -5.347551345825195,
+              2.694988250732422,
+              1.6299999952316284
+            ]
+          ],
+          "Radius": 6.086680448680156,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:Mullion:08": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -5.460972309112549,
+              -2.6850738525390625,
+              5.980000019073486
+            ],
+            [
+              -5.34902811050415,
+              -2.37770414352417,
+              6.699999809265137
+            ]
+          ],
+          "Radius": 6.081832088396058,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_Mullion_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:TankLight": {
+          "Triangles": 200,
+          "Bounds": [
+            [
+              -5.335000038146973,
+              -3.353895902633667,
+              6.585000038146973
+            ],
+            [
+              5.335000038146973,
+              3.434999942779541,
+              6.664999961853027
+            ]
+          ],
+          "Radius": 5.928828690325664,
+          "Raw": {
+            "RawTriangles": 200,
+            "Materials": [
+              [
+                "ActualSeparateBoughtTankLight",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_TankLight"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:WaterFill": {
+          "Triangles": 246,
+          "Bounds": [
+            [
+              -5.336999893188477,
+              -3.355848550796509,
+              1.1510000228881836
+            ],
+            [
+              5.336999893188477,
+              3.437000036239624,
+              6.604000091552734
+            ]
+          ],
+          "Radius": 5.9313161204231095,
+          "Raw": {
+            "RawTriangles": 246,
+            "Materials": [
+              [
+                "ClearBlueWaterVolume",
+                "BLEND",
+                0.048
+              ],
+              [
+                "VisibleClearTintedWaterSurface",
+                "BLEND",
+                0.112
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_WaterFill"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:LifeSupportUnit": {
+          "Triangles": 44,
+          "Bounds": [
+            [
+              -0.6100000143051147,
+              -3.3242499828338623,
+              0.35999998450279236
+            ],
+            [
+              0.6100000143051147,
+              -2.9942500591278076,
+              1.0199999809265137
+            ]
+          ],
+          "Radius": 3.3702615560680558,
+          "Raw": {
+            "RawTriangles": 44,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_LifeSupportUnit"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:IdentityPlaque": {
+          "Triangles": 44,
+          "Bounds": [
+            [
+              -0.2924945056438446,
+              3.130000114440918,
+              0.48000001907348633
+            ],
+            [
+              1.267505407333374,
+              3.3899998664855957,
+              0.9600000381469727
+            ]
+          ],
+          "Radius": 3.603695141193297,
+          "Raw": {
+            "RawTriangles": 44,
+            "Materials": [
+              [
+                "SoftIvoryIdentityPlaque",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_IdentityPlaque"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:SubstratePanel:01": {
+          "Triangles": 82,
+          "Bounds": [
+            [
+              -5.260000228881836,
+              -3.2806665897369385,
+              1.1399999856948853
+            ],
+            [
+              0.0,
+              3.359999895095825,
+              1.4008896350860596
+            ]
+          ],
+          "Radius": 5.835577082214364,
+          "Raw": {
+            "RawTriangles": 82,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_SubstratePanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:SubstratePanel:02": {
+          "Triangles": 82,
+          "Bounds": [
+            [
+              0.0,
+              -3.2806665897369385,
+              1.1399999856948853
+            ],
+            [
+              5.260000228881836,
+              3.359999895095825,
+              1.3997868299484253
+            ]
+          ],
+          "Radius": 5.835577082214364,
+          "Raw": {
+            "RawTriangles": 82,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_SubstratePanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatRock:01": {
+          "Triangles": 128,
+          "Bounds": [
+            [
+              -4.190000057220459,
+              -3.0005977153778076,
+              1.3899999856948853
+            ],
+            [
+              -0.10999999940395355,
+              -2.67038893699646,
+              2.9350805282592773
+            ]
+          ],
+          "Radius": 5.109199056264233,
+          "Raw": {
+            "RawTriangles": 128,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatRock_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatRock:02": {
+          "Triangles": 128,
+          "Bounds": [
+            [
+              0.21199999749660492,
+              -2.992893934249878,
+              1.3899999856948853
+            ],
+            [
+              4.0879998207092285,
+              -2.666004180908203,
+              2.7013542652130127
+            ]
+          ],
+          "Radius": 5.032424966256993,
+          "Raw": {
+            "RawTriangles": 128,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatRock_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatPlant:01": {
+          "Triangles": 2440,
+          "Bounds": [
+            [
+              -4.065273284912109,
+              -2.882673501968384,
+              1.3899999856948853
+            ],
+            [
+              -0.12092438340187073,
+              -2.7992098331451416,
+              4.258423328399658
+            ]
+          ],
+          "Radius": 4.970275314782749,
+          "Raw": {
+            "RawTriangles": 2440,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatRootShadow",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatPlant_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankReefB:HabitatPlant:02": {
+          "Triangles": 2440,
+          "Bounds": [
+            [
+              0.15038011968135834,
+              -2.882673501968384,
+              1.3899999856948853
+            ],
+            [
+              3.9685006141662598,
+              -2.7992098331451416,
+              4.226790428161621
+            ]
+          ],
+          "Radius": 4.887191480744414,
+          "Raw": {
+            "RawTriangles": 2440,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatRootShadow",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankReefB_HabitatPlant_02"
+          },
+          "WetInteriorTriangleHits": 0
+        }
+      }
+    }
+  }
+}

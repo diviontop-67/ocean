@@ -1,0 +1,2261 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoNativeAssetIds": true,
+  "NoLiveActivation": true,
+  "NoGameplayPriceOrPurchaseIDChange": true,
+  "VisualReviewStatus": "Parent personally accepted exact actual new semicircular approach; independent final raw shape and physical proof passed. No further geometry revisions. Group preview receipts supplied separately.",
+  "Scope": "TankApexA only; supersedes previous accepted flat-deck/shallow-ellipse Apex art; do not replace River/Deep or nine other accepted exhibits.",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPurchaseKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ExactCurrentArtistManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+  "ExactCurrentGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+  "ExactPreviousHistoricalApexArtistManifestSHA256": "e11c56e1567f8c6eaf08408429ea112ab730943dd6613861aef3e6f60abe9509",
+  "ExactPaidIndependentComponentCount": 79,
+  "ExactIndividualRawGLBCount": 158,
+  "ExactAssembledProofOnlyGLBCount": 2,
+  "NeverUseAssembledProofOnlyAsNativePurchaseAsset": true,
+  "CurrentGeometrySourceAssociation": {
+    "Exhibit:TankApexA:LowerRecessedPlinth": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerRecessedPlinth.glb",
+        "SHA256": "8821fdfac4b7860de91ef549d5de7f4e81ba828c3854742e33dbc7baf4c077f4",
+        "Bytes": 14704,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerRecessedPlinth"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerRecessedPlinth_LOD1.glb",
+        "SHA256": "34a0853b2721a1a61bf656cbccf85483a44831b473ce483925b340ac3d416c1d",
+        "Bytes": 9328,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerRecessedPlinth"
+      }
+    },
+    "Exhibit:TankApexA:GlassSupportDeckTrim": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_GlassSupportDeckTrim.glb",
+        "SHA256": "87ec0caf3f55a2d0c021a141daa773dd7e37eb03d88aecb04fe31c8c0f0158a9",
+        "Bytes": 14336,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:GlassSupportDeckTrim"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_GlassSupportDeckTrim_LOD1.glb",
+        "SHA256": "505ec256cef550c4eb70db1ccb202358bddfd7858ca8f71313735886ec0856a2",
+        "Bytes": 8956,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:GlassSupportDeckTrim"
+      }
+    },
+    "Exhibit:TankApexA:ElevatedClearWetDeck": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ElevatedClearWetDeck.glb",
+        "SHA256": "8aa4f7d2709240098fbe2542d5fc8742d89afd33f56729d0b4a09737bf01a222",
+        "Bytes": 20916,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ElevatedClearWetDeck"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ElevatedClearWetDeck_LOD1.glb",
+        "SHA256": "eaea24cce7c06ddc47a7b7b193941d4f0bfab140087ca1e3a8fca6464f9b778c",
+        "Bytes": 13996,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ElevatedClearWetDeck"
+      }
+    },
+    "Exhibit:TankApexA:UpperCrown": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperCrown.glb",
+        "SHA256": "3324bdc87688510a15c4e545dc0dbcdd7318fb2ebb4d4c3725b023a6d2e92e63",
+        "Bytes": 14328,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperCrown"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperCrown_LOD1.glb",
+        "SHA256": "81d1bdbd3b820f2a30c8d8a3865abdc6145b72da4bbea834d418a715c136498c",
+        "Bytes": 8952,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperCrown"
+      }
+    },
+    "Exhibit:TankApexA:LifeSupportUnit": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LifeSupportUnit.glb",
+        "SHA256": "2429212131fbebefb4c002fe3a875139df195784a4ddd6b3a46d789dcfd9ebaf",
+        "Bytes": 9028,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LifeSupportUnit"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LifeSupportUnit_LOD1.glb",
+        "SHA256": "6dc01ed6e2ed21568839da36736b5e79ae413d80c3c74721d4ef05ea67e8d7fc",
+        "Bytes": 4800,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LifeSupportUnit"
+      }
+    },
+    "Exhibit:TankApexA:WaterFill": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WaterFill.glb",
+        "SHA256": "68c2069e74aa5c7b18721820bbc788e886eb25c43785329fda33a3709c70d18d",
+        "Bytes": 17236,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WaterFill"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WaterFill_LOD1.glb",
+        "SHA256": "e855f329a3784169b2ebfe3e13952fb0579688cbec44d657e012df2cad8e3681",
+        "Bytes": 10508,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WaterFill"
+      }
+    },
+    "Exhibit:TankApexA:CornerPillar:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_01.glb",
+        "SHA256": "52e159e9268805877a4fc1e7b4dfd00f4f46b0dae921ac6b0b79992f5e33332f",
+        "Bytes": 9076,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_01_LOD1.glb",
+        "SHA256": "4fe1692707abf5f7e7df6865e6e8e9688121587bb54372150a603c3cba36dfe0",
+        "Bytes": 4848,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:01"
+      }
+    },
+    "Exhibit:TankApexA:CornerPillar:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_02.glb",
+        "SHA256": "d9fcd38a29fd1f8daa32166700ccc5f701456cc183192acfdeee0d12e70bddd3",
+        "Bytes": 9076,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_02_LOD1.glb",
+        "SHA256": "e9dc02e00432042711f9e8e0b111a34158310baaede5c42952a8b1e9ef953072",
+        "Bytes": 4848,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:02"
+      }
+    },
+    "Exhibit:TankApexA:CornerPillar:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_03.glb",
+        "SHA256": "3811f2d6d79296b36cfb22e1d2301e6be884428245f05220a25db83d2cd9a4de",
+        "Bytes": 9076,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_03_LOD1.glb",
+        "SHA256": "c8824c1e2e74d12818a5bc8368590231df10a18866e6073049acdbcd28317f64",
+        "Bytes": 4848,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:03"
+      }
+    },
+    "Exhibit:TankApexA:CornerPillar:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_04.glb",
+        "SHA256": "3d8968facfa2d1b8f009864c2860267de8616ce61fbf692c560bb6f17c7ff523",
+        "Bytes": 9076,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_04_LOD1.glb",
+        "SHA256": "d30795626512cec8e157f0f9620172778b42d1de4bca791ce7f45e13fa8d9489",
+        "Bytes": 4848,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:04"
+      }
+    },
+    "Exhibit:TankApexA:PortalCheek:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_01.glb",
+        "SHA256": "d39ee3ebb866ca09a38333f98580a538169e7221af64c6dd4658e35b0ff7bcb9",
+        "Bytes": 9068,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_01_LOD1.glb",
+        "SHA256": "a39a0d05408af3fbed8a3e90e04aef8a91e7751614c03f67a5a1a17b1666a81b",
+        "Bytes": 4840,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:01"
+      }
+    },
+    "Exhibit:TankApexA:PortalCheek:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_02.glb",
+        "SHA256": "c3a07f89889e4d3e814aa583c4e1d597241445e2d85c5e2ec69fe73e61aec549",
+        "Bytes": 9072,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_02_LOD1.glb",
+        "SHA256": "6f21648a8dcbc68d9153d3141bb3753960a4481bbf3bcd5f8ccf4da3ac4bb7ea",
+        "Bytes": 4844,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:02"
+      }
+    },
+    "Exhibit:TankApexA:PortalCheek:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_03.glb",
+        "SHA256": "dc670fc5c92fed234ff40711a68fcc0641db6a35dbd5b2c15a8f1f8cc9d0500c",
+        "Bytes": 9068,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_03_LOD1.glb",
+        "SHA256": "05fbf45d7ef4161268e1c7c9fbe6882e9ce807e4f62928151782a51a28e51b29",
+        "Bytes": 4840,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:03"
+      }
+    },
+    "Exhibit:TankApexA:PortalCheek:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_04.glb",
+        "SHA256": "96715f202be11a79780fac3280d6a00c2712d3f8e35dcbde3709719b6dcc46e9",
+        "Bytes": 9068,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_04_LOD1.glb",
+        "SHA256": "4af503003675ae77da9aec07160c36887f129a9c20031b3befae7920590c618d",
+        "Bytes": 4840,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:04"
+      }
+    },
+    "Exhibit:TankApexA:DryFloorSection:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_01.glb",
+        "SHA256": "74156f64b11b71bcd2e6de05fd9c4c4550d0f02a8af047b940de9436c0dfed0a",
+        "Bytes": 2260,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_01_LOD1.glb",
+        "SHA256": "74156f64b11b71bcd2e6de05fd9c4c4550d0f02a8af047b940de9436c0dfed0a",
+        "Bytes": 2260,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:01"
+      }
+    },
+    "Exhibit:TankApexA:DryFloorSection:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_02.glb",
+        "SHA256": "3ae8f5e1853171b5f77965dd574760aa2edd5415fbc7c8313fb8bb0629a2540b",
+        "Bytes": 2260,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_02_LOD1.glb",
+        "SHA256": "3ae8f5e1853171b5f77965dd574760aa2edd5415fbc7c8313fb8bb0629a2540b",
+        "Bytes": 2260,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:02"
+      }
+    },
+    "Exhibit:TankApexA:DryFloorSection:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_03.glb",
+        "SHA256": "fb5ee3bed94625eaae72f5959632234888bd9b6d02d63e00e6477476f91a1f79",
+        "Bytes": 2260,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_03_LOD1.glb",
+        "SHA256": "fb5ee3bed94625eaae72f5959632234888bd9b6d02d63e00e6477476f91a1f79",
+        "Bytes": 2260,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:03"
+      }
+    },
+    "Exhibit:TankApexA:DryFloorSection:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_04.glb",
+        "SHA256": "b49040601171f52eec378c5a4fec337070f3d01668a6fd80e375b8a1c9a68104",
+        "Bytes": 2264,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_04_LOD1.glb",
+        "SHA256": "b49040601171f52eec378c5a4fec337070f3d01668a6fd80e375b8a1c9a68104",
+        "Bytes": 2264,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:04"
+      }
+    },
+    "Exhibit:TankApexA:ArchFrame:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_01.glb",
+        "SHA256": "bde008eeb224fa8543242905f8ddce86a327eeb4a3ffc3912e5a574575fcf664",
+        "Bytes": 18404,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_01_LOD1.glb",
+        "SHA256": "aade81e81ef79fd630950dc9ed0840e26afd714ed35ca68bb21a933d227f2dc9",
+        "Bytes": 10340,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:01"
+      }
+    },
+    "Exhibit:TankApexA:ArchFrame:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_02.glb",
+        "SHA256": "e2052513abb08543fad09c13213030dbf1a9b8ee015b3cc4aade636b39c42b69",
+        "Bytes": 3232,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_02_LOD1.glb",
+        "SHA256": "e2052513abb08543fad09c13213030dbf1a9b8ee015b3cc4aade636b39c42b69",
+        "Bytes": 3232,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:02"
+      }
+    },
+    "Exhibit:TankApexA:ArchFrame:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_03.glb",
+        "SHA256": "ff4455acc11109dc2664ac0afbbf00e45b268bd0219947b5f3d63f6a4011a64f",
+        "Bytes": 3236,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_03_LOD1.glb",
+        "SHA256": "ff4455acc11109dc2664ac0afbbf00e45b268bd0219947b5f3d63f6a4011a64f",
+        "Bytes": 3236,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:03"
+      }
+    },
+    "Exhibit:TankApexA:ArchFrame:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_04.glb",
+        "SHA256": "df37152dc73a24d64cfbf15b1598e77e5be93ad8d2b9963b4781c0fdd298c73a",
+        "Bytes": 3236,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_04_LOD1.glb",
+        "SHA256": "df37152dc73a24d64cfbf15b1598e77e5be93ad8d2b9963b4781c0fdd298c73a",
+        "Bytes": 3236,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:04"
+      }
+    },
+    "Exhibit:TankApexA:ArchFrame:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_05.glb",
+        "SHA256": "32fc25819ea5ddef5a52178346e3f78ef96ac9469d4c5a1e636f881072787082",
+        "Bytes": 18408,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_05_LOD1.glb",
+        "SHA256": "f8abe6b1d8eea1098302927b755834cd9c6fcd9f64e806bc13542f2ff5b291c2",
+        "Bytes": 10340,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:05"
+      }
+    },
+    "Exhibit:TankApexA:DryArchGlass:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_01.glb",
+        "SHA256": "084743c804ce54ecb8d859ad4131f8db7ac845c474dbef952b3a89b9d3970923",
+        "Bytes": 19180,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_01_LOD1.glb",
+        "SHA256": "78ead3b2fe98a2ea550f7f6d49a437121c004c32c168c0cb6417b5f669b83fb9",
+        "Bytes": 11108,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:01"
+      }
+    },
+    "Exhibit:TankApexA:DryArchGlass:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_02.glb",
+        "SHA256": "37fc5e118f9481c20c091a997d6e10b45b56039258a6167399a05f06982e8bc0",
+        "Bytes": 19176,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_02_LOD1.glb",
+        "SHA256": "0a864902940f913104a74939fabbd4489f13e3189ce17a5c773382b94e680be5",
+        "Bytes": 11108,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:02"
+      }
+    },
+    "Exhibit:TankApexA:DryArchGlass:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_03.glb",
+        "SHA256": "bf43e8b5041acf39d38f97afb53c05b7542be7894dfcd03d137a02b9770ad20f",
+        "Bytes": 19180,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_03_LOD1.glb",
+        "SHA256": "a31d79bfd1daa61498eebf94388cc171adc728ba5faac35fe00b523fbd2a8217",
+        "Bytes": 11108,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:03"
+      }
+    },
+    "Exhibit:TankApexA:DryArchGlass:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_04.glb",
+        "SHA256": "08f77e25ce4f908e3399418c7dc19b338f84051aff5fc5a441d09e672ce04bf6",
+        "Bytes": 19184,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_04_LOD1.glb",
+        "SHA256": "afc7ffb7137e96ef63cdbdbbf70769682b50a968b6c2bec14b46bf71e594bcc9",
+        "Bytes": 11112,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:04"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_01.glb",
+        "SHA256": "7dc7c73464936592dc0c6d353d6ee07f202c5c9ea5472bcf14e3606b9605efc4",
+        "Bytes": 10328,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_01_LOD1.glb",
+        "SHA256": "303cbfafdc705c5b69c8b5cd6567cf58c5c671ba41ae1a4f0d12ccc4b7152fb0",
+        "Bytes": 6964,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:01"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_02.glb",
+        "SHA256": "abf69a5d1d00abf9f49a17e9341deee81dbee9d9529cd6de415bb6346305216c",
+        "Bytes": 2764,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_02_LOD1.glb",
+        "SHA256": "abf69a5d1d00abf9f49a17e9341deee81dbee9d9529cd6de415bb6346305216c",
+        "Bytes": 2764,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:02"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_03.glb",
+        "SHA256": "cbc30690a0d2af59995bb9c5c48883ad6d7494b8cb8ff666c34d667094e98139",
+        "Bytes": 2760,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_03_LOD1.glb",
+        "SHA256": "cbc30690a0d2af59995bb9c5c48883ad6d7494b8cb8ff666c34d667094e98139",
+        "Bytes": 2760,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:03"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_04.glb",
+        "SHA256": "f3116201daaf78b77cc8bf0d07ad0523a516576e725ac46add2d85d953f32d69",
+        "Bytes": 10324,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_04_LOD1.glb",
+        "SHA256": "8ed49fd9ea50974f44e2be881aed3fd94dbddcf02850c0ea58160fd1bd5dbfb1",
+        "Bytes": 6960,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:04"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_05.glb",
+        "SHA256": "c31c2ad6653389478cc7f98e6c6b3b52cd34270fd1d925c19928ece2535744e3",
+        "Bytes": 10324,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_05_LOD1.glb",
+        "SHA256": "00c7293665600b2c6306dfcc234b0e8a4ea57ac4bb8f1fda2507722e751d9c5b",
+        "Bytes": 6960,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:05"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:06": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_06.glb",
+        "SHA256": "66c53c6afa03a340f0e8d49e76c89d78519d420ffaa0723e6897267661081933",
+        "Bytes": 2764,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:06"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_06_LOD1.glb",
+        "SHA256": "66c53c6afa03a340f0e8d49e76c89d78519d420ffaa0723e6897267661081933",
+        "Bytes": 2764,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:06"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:07": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_07.glb",
+        "SHA256": "400d37cc1db11509ab9238318b3a2ef0c9a9e1861faace82025f60db32bd3c28",
+        "Bytes": 2768,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:07"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_07_LOD1.glb",
+        "SHA256": "400d37cc1db11509ab9238318b3a2ef0c9a9e1861faace82025f60db32bd3c28",
+        "Bytes": 2768,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:07"
+      }
+    },
+    "Exhibit:TankApexA:LowerReservoirGlass:08": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_08.glb",
+        "SHA256": "9cbfebaa04acdaba8ae08156fa574c356c33d8b0c3eb1342ee263432c7e58ccf",
+        "Bytes": 10328,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:08"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_08_LOD1.glb",
+        "SHA256": "eb7711152603d1e68aee6d2cf00abb6b83a63a31812e02049ea178b890423754",
+        "Bytes": 6964,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:08"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_01.glb",
+        "SHA256": "b54a55bde0ebd9b5cc0844ccb7670261549c1fe0d4988fa74ed9d628f4e6454b",
+        "Bytes": 5452,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_01_LOD1.glb",
+        "SHA256": "61aed725653211e8ad819136b91b47afc5895d7ff87e9c79c898201a0a9c463b",
+        "Bytes": 4104,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:01"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_02.glb",
+        "SHA256": "a350b1d905648321518fa8b38fcce68ea3de1a6dde2e61489144c26a437dcda7",
+        "Bytes": 2744,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_02_LOD1.glb",
+        "SHA256": "a350b1d905648321518fa8b38fcce68ea3de1a6dde2e61489144c26a437dcda7",
+        "Bytes": 2744,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:02"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_03.glb",
+        "SHA256": "11bddb0e9c3f998b8d148a31d46c589f7737125fbd224e4d41aa313070634a7a",
+        "Bytes": 2740,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_03_LOD1.glb",
+        "SHA256": "11bddb0e9c3f998b8d148a31d46c589f7737125fbd224e4d41aa313070634a7a",
+        "Bytes": 2740,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:03"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_04.glb",
+        "SHA256": "eb40761486e5467bb7e05bd247a2e2c91cab720691f3a4bd7afad8cfedb3b4c8",
+        "Bytes": 5448,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_04_LOD1.glb",
+        "SHA256": "42ebfa24a844d0248895018d06ed132a48fa9b63c0b5e99547807e3415be285b",
+        "Bytes": 4100,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:04"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_05.glb",
+        "SHA256": "47d6dfd053dea89dddd1990d3494d40f709ffd388f0f2be52e2870c1b0df2375",
+        "Bytes": 5448,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_05_LOD1.glb",
+        "SHA256": "31700a517f83f16911f31903a59038cb7e5b86f6df7d5c252a1cf311a236d9e6",
+        "Bytes": 4100,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:05"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:06": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_06.glb",
+        "SHA256": "d9e09d0a819e9271218ceac77dd011563419fb2649f27c5b89c6b0f5e33f04fd",
+        "Bytes": 2744,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:06"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_06_LOD1.glb",
+        "SHA256": "d9e09d0a819e9271218ceac77dd011563419fb2649f27c5b89c6b0f5e33f04fd",
+        "Bytes": 2744,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:06"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:07": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_07.glb",
+        "SHA256": "9d1a4b6d09f45b69d15242ab86ef941e6235618b9f71ffd5077a6db997fe6e09",
+        "Bytes": 2748,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:07"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_07_LOD1.glb",
+        "SHA256": "9d1a4b6d09f45b69d15242ab86ef941e6235618b9f71ffd5077a6db997fe6e09",
+        "Bytes": 2748,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:07"
+      }
+    },
+    "Exhibit:TankApexA:UpperReservoirGlass:08": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_08.glb",
+        "SHA256": "43b65ca6089d1d1c7d512f09d7d2b94fa5bfa7b1e50805d506a5c7589866c523",
+        "Bytes": 5452,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:08"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_08_LOD1.glb",
+        "SHA256": "fe2bb0f04067f50684dcd4745e2a7871c29412731d585f05b9e33005916fb20a",
+        "Bytes": 4104,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:08"
+      }
+    },
+    "Exhibit:TankApexA:LowerPearlInlay": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerPearlInlay.glb",
+        "SHA256": "47d3c8de6fe7c94ad918025736a53adb6b7eb68898c1921b1d8f55ad8422b49a",
+        "Bytes": 14676,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerPearlInlay"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerPearlInlay_LOD1.glb",
+        "SHA256": "efdc45844e08f0645ff5ee1a84cd5321d87042e567c1cf8130d8ff2dc3410d55",
+        "Bytes": 9300,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerPearlInlay"
+      }
+    },
+    "Exhibit:TankApexA:UpperPearlLip": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperPearlLip.glb",
+        "SHA256": "8f249cb08c1805303ba11beb43d9f81fda043865bac02bc4fc0bc319fe313e71",
+        "Bytes": 14332,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperPearlLip"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperPearlLip_LOD1.glb",
+        "SHA256": "28a584599212e0f5fc18f56e2826947a59925ee0d753c637c826d2678dd3ad10",
+        "Bytes": 8956,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperPearlLip"
+      }
+    },
+    "Exhibit:TankApexA:UpperSlimAccent": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperSlimAccent.glb",
+        "SHA256": "89c5bf9de8770bfeecc8183c97ea42329657dc2e3cb3ac9832b5b5f8abb0eb3a",
+        "Bytes": 14412,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperSlimAccent"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperSlimAccent_LOD1.glb",
+        "SHA256": "1279aacb67a2589fd96457d8170bf8c0eed2d423f086122b6e87757b14aaf223",
+        "Bytes": 9032,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperSlimAccent"
+      }
+    },
+    "Exhibit:TankApexA:IdentityPlaque": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_IdentityPlaque.glb",
+        "SHA256": "f5ff2090699e5a70f35844fb33ef7f0ec8d44ca63adf317ec4a53102c85a8a4e",
+        "Bytes": 9068,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:IdentityPlaque"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_IdentityPlaque_LOD1.glb",
+        "SHA256": "2738656d5e7f9086821f200791d36eb8815f7786c67ef1601f87b68ec826efbb",
+        "Bytes": 4840,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:IdentityPlaque"
+      }
+    },
+    "Exhibit:TankApexA:SideSubstrate:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideSubstrate_01.glb",
+        "SHA256": "58760429f7e710288987c3ea670b3ab7b0579e3e1d70a4fe941190bf129f3964",
+        "Bytes": 4808,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideSubstrate:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideSubstrate_01_LOD1.glb",
+        "SHA256": "58760429f7e710288987c3ea670b3ab7b0579e3e1d70a4fe941190bf129f3964",
+        "Bytes": 4808,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideSubstrate:01"
+      }
+    },
+    "Exhibit:TankApexA:SideSubstrate:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideSubstrate_02.glb",
+        "SHA256": "4cafd212e65a030d9cedf2ec867567c8dafbb6cc9d2ada1c1359733241989447",
+        "Bytes": 4804,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideSubstrate:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideSubstrate_02_LOD1.glb",
+        "SHA256": "4cafd212e65a030d9cedf2ec867567c8dafbb6cc9d2ada1c1359733241989447",
+        "Bytes": 4804,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideSubstrate:02"
+      }
+    },
+    "Exhibit:TankApexA:TunnelRimLight:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_TunnelRimLight_01.glb",
+        "SHA256": "3470d64af041c6ff30d1cf6d31b9832e23ef6430d4efcadf33f3ec868666795d",
+        "Bytes": 18472,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:TunnelRimLight:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_TunnelRimLight_01_LOD1.glb",
+        "SHA256": "3bc2c80e9be61120d237efc8874700fb06fceff0160205d56b67da98dca1d4fd",
+        "Bytes": 10404,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:TunnelRimLight:01"
+      }
+    },
+    "Exhibit:TankApexA:TunnelRimLight:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_TunnelRimLight_02.glb",
+        "SHA256": "2a02421e0b2caa712a7b55a1482909faa8f85d7d6f304c81eeaaa43a10ea34e2",
+        "Bytes": 18476,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:TunnelRimLight:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_TunnelRimLight_02_LOD1.glb",
+        "SHA256": "edcb407926d0614e852d6f11ebd354bc630ed97ff8595f25bcd166485289dea6",
+        "Bytes": 10408,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:TunnelRimLight:02"
+      }
+    },
+    "Exhibit:TankApexA:FloorGuide:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_FloorGuide_01.glb",
+        "SHA256": "ab309ece01037586d98ed319df984e4b39986388470f23dcf17d31837debb4c7",
+        "Bytes": 2368,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:FloorGuide:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_FloorGuide_01_LOD1.glb",
+        "SHA256": "ab309ece01037586d98ed319df984e4b39986388470f23dcf17d31837debb4c7",
+        "Bytes": 2368,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:FloorGuide:01"
+      }
+    },
+    "Exhibit:TankApexA:FloorGuide:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_FloorGuide_02.glb",
+        "SHA256": "5706662c6872547bc3b32b2c5160f9d7f87aca0d6ebd9e71db5bf115fad8537e",
+        "Bytes": 2368,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:FloorGuide:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_FloorGuide_02_LOD1.glb",
+        "SHA256": "5706662c6872547bc3b32b2c5160f9d7f87aca0d6ebd9e71db5bf115fad8537e",
+        "Bytes": 2368,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:FloorGuide:02"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_01.glb",
+        "SHA256": "d2aad7896804948afdf449a75d98bcf339c78fc841b9962adf19cec1457032c6",
+        "Bytes": 4892,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_01_LOD1.glb",
+        "SHA256": "d2aad7896804948afdf449a75d98bcf339c78fc841b9962adf19cec1457032c6",
+        "Bytes": 4892,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:01"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_02.glb",
+        "SHA256": "50131fd0295d7111dd083c66b75d56d6ca00d63dcb2fffc2363cfccfb784fd80",
+        "Bytes": 4904,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_02_LOD1.glb",
+        "SHA256": "50131fd0295d7111dd083c66b75d56d6ca00d63dcb2fffc2363cfccfb784fd80",
+        "Bytes": 4904,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:02"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_03.glb",
+        "SHA256": "fc426c61377e9a3b142463462a557522cd99f789d9bd8a5e4bb3d0b49ae29fef",
+        "Bytes": 4908,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_03_LOD1.glb",
+        "SHA256": "fc426c61377e9a3b142463462a557522cd99f789d9bd8a5e4bb3d0b49ae29fef",
+        "Bytes": 4908,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:03"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_04.glb",
+        "SHA256": "08afe044bdbf8b59965b732e59e64a6cd672bb08dfa94209f1915fc53975eaf0",
+        "Bytes": 4908,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_04_LOD1.glb",
+        "SHA256": "08afe044bdbf8b59965b732e59e64a6cd672bb08dfa94209f1915fc53975eaf0",
+        "Bytes": 4908,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:04"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_05.glb",
+        "SHA256": "20099ce3fb2865f01ba9a8d9620a43a3f653bfa257b9529245455979174e4617",
+        "Bytes": 4888,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_05_LOD1.glb",
+        "SHA256": "20099ce3fb2865f01ba9a8d9620a43a3f653bfa257b9529245455979174e4617",
+        "Bytes": 4888,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:05"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:06": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_06.glb",
+        "SHA256": "fd93ea8b60f31c6f7322d42a4a2657f3d961230f096ac736c1fb7e2c1644aaf9",
+        "Bytes": 4904,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:06"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_06_LOD1.glb",
+        "SHA256": "fd93ea8b60f31c6f7322d42a4a2657f3d961230f096ac736c1fb7e2c1644aaf9",
+        "Bytes": 4904,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:06"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:07": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_07.glb",
+        "SHA256": "237555f8ba5daf8e45f61147cb0febdd68c2d10b08feb5122271ae1ba5227cb7",
+        "Bytes": 4904,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:07"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_07_LOD1.glb",
+        "SHA256": "237555f8ba5daf8e45f61147cb0febdd68c2d10b08feb5122271ae1ba5227cb7",
+        "Bytes": 4904,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:07"
+      }
+    },
+    "Exhibit:TankApexA:SideGuideLight:08": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_08.glb",
+        "SHA256": "33206a9778d0782533df422c1e7be151424771c8d1f4415433f6bec54c838303",
+        "Bytes": 4908,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:08"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_08_LOD1.glb",
+        "SHA256": "33206a9778d0782533df422c1e7be151424771c8d1f4415433f6bec54c838303",
+        "Bytes": 4908,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:08"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_01.glb",
+        "SHA256": "4876a61f37d97d5db223886ce89e18618bf053dabda388dd163282a3fa438e7b",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_01_LOD1.glb",
+        "SHA256": "4876a61f37d97d5db223886ce89e18618bf053dabda388dd163282a3fa438e7b",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:01"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_02.glb",
+        "SHA256": "4b3a9ab9bcdfe1ad3ac5633ec5d9129e8d5f9b239e5fc81b87a7750e714f4486",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_02_LOD1.glb",
+        "SHA256": "4b3a9ab9bcdfe1ad3ac5633ec5d9129e8d5f9b239e5fc81b87a7750e714f4486",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:02"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_03.glb",
+        "SHA256": "df32fcd64a5526088d49355f36350e15ff16d885ae5dfcff98131b8b218efba9",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_03_LOD1.glb",
+        "SHA256": "df32fcd64a5526088d49355f36350e15ff16d885ae5dfcff98131b8b218efba9",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:03"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_04.glb",
+        "SHA256": "f11a3687a454aadd2a97eeba8f05ce54ceb99be9074e864192e72d7470e8a47f",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_04_LOD1.glb",
+        "SHA256": "f11a3687a454aadd2a97eeba8f05ce54ceb99be9074e864192e72d7470e8a47f",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:04"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_05.glb",
+        "SHA256": "efcf2af7b9a22acfdeb3c948ce6cbecf5c58e6ff8ee7796fd90d425bbd23c2d3",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_05_LOD1.glb",
+        "SHA256": "efcf2af7b9a22acfdeb3c948ce6cbecf5c58e6ff8ee7796fd90d425bbd23c2d3",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:05"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:06": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_06.glb",
+        "SHA256": "b78806268d3f1fe68534e64526b2375251893628d556270ca1788afb09a04930",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:06"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_06_LOD1.glb",
+        "SHA256": "b78806268d3f1fe68534e64526b2375251893628d556270ca1788afb09a04930",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:06"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:07": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_07.glb",
+        "SHA256": "64d36e43f04ed4b140f4cde80796420114fd8584df5cc2c2541330b73c9905a2",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:07"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_07_LOD1.glb",
+        "SHA256": "64d36e43f04ed4b140f4cde80796420114fd8584df5cc2c2541330b73c9905a2",
+        "Bytes": 4912,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:07"
+      }
+    },
+    "Exhibit:TankApexA:WetPerimeterLight:08": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_08.glb",
+        "SHA256": "f8a6439e0f3a5a55d6a6366523e4b31fbdb42502575c5e9878e0074a6af99452",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:08"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_08_LOD1.glb",
+        "SHA256": "f8a6439e0f3a5a55d6a6366523e4b31fbdb42502575c5e9878e0074a6af99452",
+        "Bytes": 4916,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:08"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:01:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_01.glb",
+        "SHA256": "47ce6704b9e2ebc3ece3ae74a861f6c5322b9c4e6548a7da38160e39ea46f540",
+        "Bytes": 9636,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_01_LOD1.glb",
+        "SHA256": "7a16fc61550af35fc1c2960087a9261bb130d724e37748650423831260f334f1",
+        "Bytes": 3504,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:01"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:01:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_02.glb",
+        "SHA256": "e326d5183bc99233f7293e02ac235b9a0421dcedc5fd50cbc895bf7be79fbc79",
+        "Bytes": 9632,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_02_LOD1.glb",
+        "SHA256": "9cdb71f636be146705462cb2cf405cdfb1cbe654d831688b633948436e4f0b6e",
+        "Bytes": 3504,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:02"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:01:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_03.glb",
+        "SHA256": "1f8842cea6e92228a98a950b880c89361f71b7f2915114a4f8d6ef53adf545d4",
+        "Bytes": 9616,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_03_LOD1.glb",
+        "SHA256": "9459d2de323d508d2f44dbc96cd9bf5fa46eb71db868924d84fd517318312f4f",
+        "Bytes": 3488,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:03"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:01:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_04.glb",
+        "SHA256": "5395e81af2bfb82ca781d6f93f6e4f5298864a67ab43e74c7fda1d1548766b26",
+        "Bytes": 9636,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_04_LOD1.glb",
+        "SHA256": "fc49d22c07d58d51cc8f3cf8a55d660c567138e0cc686ce6cdbd4aa29a9af7f4",
+        "Bytes": 3508,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:04"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:01:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_05.glb",
+        "SHA256": "ef3ce8fd18f0f87b47c8df10d8bc2871ca01ef8c74f3c34e120e08f1780cbf8c",
+        "Bytes": 9636,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_05_LOD1.glb",
+        "SHA256": "5a5a80700057b3cd1606a8a8778094c453390eb0c9085e8d1edda4b72ff3d457",
+        "Bytes": 3512,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:05"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:02:01": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_01.glb",
+        "SHA256": "8b9ce83a4f85bc6a40295b10824268d0022570c601a641735b50dd90df765845",
+        "Bytes": 9636,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:01"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_01_LOD1.glb",
+        "SHA256": "b542592845def5f61a06c8392bc60f144c9c258bd8a26d9a510749a58b5dc66e",
+        "Bytes": 3504,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:01"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:02:02": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_02.glb",
+        "SHA256": "1d7ddecda4520b00d801b9a54d52d7f25af740d7e7150102a87a144161f9d39a",
+        "Bytes": 9632,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:02"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_02_LOD1.glb",
+        "SHA256": "cb1642b1b5d5d068ed96d4a3b64705c23f3db9615757f4718b8dac72ebabb2c7",
+        "Bytes": 3504,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:02"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:02:03": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_03.glb",
+        "SHA256": "c0a1607352822ecb446690067e85ba211355c83c510fa0634f2856026f90018a",
+        "Bytes": 9616,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:03"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_03_LOD1.glb",
+        "SHA256": "11f197dfc057b5c138aa7d23da985ef75f853b0a418daf7afa55fb780cec2d4e",
+        "Bytes": 3488,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:03"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:02:04": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_04.glb",
+        "SHA256": "3f812ef030ce51eba57b679c5f577482a22ca3b5f6a6e81cfcb2c86257c1fc6a",
+        "Bytes": 9636,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:04"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_04_LOD1.glb",
+        "SHA256": "debe325161f648a10c3aa76a30e9a1f74fbd173e4ffcd2b0ac33bf0da137aa33",
+        "Bytes": 3508,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:04"
+      }
+    },
+    "Exhibit:TankApexA:SideRock:02:05": {
+      "Near": {
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_05.glb",
+        "SHA256": "22b10ad066c094ce651aa3dc6716fb5be6dce0aec4780edb107531fc4bd0989f",
+        "Bytes": 9636,
+        "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:05"
+      },
+      "LOD1": {
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_05_LOD1.glb",
+        "SHA256": "d7e1d9cb29c3fb1f6a56faf905b8b35606f586a630b3e27cf5dbf62cb744e372",
+        "Bytes": 3512,
+        "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:05"
+      }
+    }
+  },
+  "RuntimeMarkerAuthorityStillSeparateGated": true,
+  "OldCanonicalWetPrismPreserved": true,
+  "ActualExpandedPhysicalWetSize": [
+    20,
+    11,
+    28.8
+  ],
+  "ProposedPlotRelativeWetCenter": [
+    0,
+    13.17,
+    13
+  ],
+  "TrueCircularTunnelClearSpan": 9.84,
+  "ExternalDependenciesAndIndependentEvidenceReferences": [
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_exhibits_modern/source/build_modern_exhibit_tanks.py",
+      "SHA256": "1b082a3361e881b489ae62668cba74fdd9077b378d6bfeb78c25bb00fcde6a0f",
+      "Bytes": 14884,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_exhibits_modern/late_gallery_clear_view_revision/source/verify_late_river_deep_clear_view.py",
+      "SHA256": "d1382761eb89fdba02284e6f0a54f1fa0c3b3c4bddb7d1fbd608e0b76186e8da",
+      "Bytes": 14597,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_exhibits_modern/late_gallery_clear_view_revision/models/TankApexA/TankApexA_ARTIST_MANIFEST.json",
+      "SHA256": "e11c56e1567f8c6eaf08408429ea112ab730943dd6613861aef3e6f60abe9509",
+      "Bytes": 131826,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_unified_plan/revised/reports/Unified_Aquarium_Audited_Loop_Candidate.json",
+      "SHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "Bytes": 53724,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_unified_plan/revised/reports/Unified_Aquarium_Granular_Purchase_Kit_Proposal.json",
+      "SHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+      "Bytes": 1185819,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_planning/multifish_independent_qa/APEX_CURRENT_DRAFT_OLD_AND_EXPANDED_MIREMAW_CONTINUOUS_FIT.json",
+      "SHA256": "955f11b6a97dcf3a11b0c93947dca9e69cf7ec66acd8d58316e13676a8c70549",
+      "Bytes": 4448,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_planning/multifish_independent_qa/APEX_FINAL_OLD_AND_EXPANDED_MIREMAW_CONTINUOUS_FIT.json",
+      "SHA256": "8a30bea0936515a04a82c417dbfc06dd28782f202256145839561e36b2838e04",
+      "Bytes": 4901,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_planning/multifish_independent_qa/APEX_FINAL_RAW_79_IDS_WATER_ARCH_VIEW_AUDIT.json",
+      "SHA256": "fd04e7c57ba9206f05462d2afcf6e799bdfa75bccada5f9953576b68ecd6db31",
+      "Bytes": 2268,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_unified_shell_entrance_final/reports/UNIFIED_SHELL_Near_ACTUAL_MODEL_LEDGER.json",
+      "SHA256": "96ca188a28dfbec70dd53c4b4b16bfc1f733eeecae3defb5b096512fad67db6c",
+      "Bytes": 509050,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_unified_shell_entrance_final/reports/UNIFIED_SHELL_LOD1_ACTUAL_MODEL_LEDGER.json",
+      "SHA256": "8d27389e87eca601e6a6cff2125cd1901114425613cce311375ca10e8259c533",
+      "Bytes": 512220,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_unified_interior/reports/UNIFIED_INTERIOR_FIXTURES_BINDING_CANDIDATE.json",
+      "SHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+      "Bytes": 72741,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_planning/EXHIBIT_SUPPLEMENT_SOURCE.json",
+      "SHA256": "8b456d558e0acff68dacd4be0c9ab32592df50d51fabb4f970329b4a6145e012",
+      "Bytes": 4411280,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_planning/EXHIBIT_SUPPLEMENT_RESULT.json",
+      "SHA256": "f449246b73471276a1bb92010a10ea3c635feb5d4d720c039a2a3596f8018777",
+      "Bytes": 39925,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_planning/horizontal_exhibit_audit/APEX_ELEVATED_WET_TRANSLATION_PROOF.json",
+      "SHA256": "d75d6b7b4679a718c945bd10b354414e8120ccce5f73f7ee56e5ffe28ba153f1",
+      "Bytes": 65117,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/creatures/models/Creature_Miremaw_A/Creature_Miremaw_A.glb",
+      "SHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "Bytes": 2707556,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_exhibits_modern/models/AquariumTank_Apex/AquariumTank_Apex.glb",
+      "SHA256": "eb2af09e6bd9eec3a771204c34ab375c5760beed159d0bdb01444349747dfef4",
+      "Bytes": 403876,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    },
+    {
+      "ExternalSourceFile": "ocean_art_work/aquarium_exhibits_modern/models/AquariumTank_Apex/AquariumTank_Apex_LOD1.glb",
+      "SHA256": "9e296576a67da891e95bedd48f04d36b8bc893faaa2c298d8157d5e12fd1bee5",
+      "Bytes": 246444,
+      "ReferenceOnlyDoNotDuplicateHistoricalArt": true
+    }
+  ],
+  "ExactFileCount": 168,
+  "ExactByteCount": 3923678,
+  "Files": [
+    {
+      "File": "models/TankApexA/TankApexA_ARTIST_MANIFEST.json",
+      "SHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+      "Bytes": 132758,
+      "Role": "Exact current artist manifest"
+    },
+    {
+      "File": "models/TankApexA/TankApexA_FRESH_REIMPORT_GEOMETRY_PROOF.json",
+      "SHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+      "Bytes": 150019,
+      "Role": "Full actual individual+assembled near/far fresh reimport, circular dry, expanded wet, connected volume and support proof"
+    },
+    {
+      "File": "models/TankApexA/TankApexA_EditableMaster.blend",
+      "SHA256": "c2121b2daba88a4f5878fd08d6e5357a4439603d534b8b6d653df38c6f5e1913",
+      "Bytes": 1573176,
+      "Role": "Actual editable master; no native activation"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerRecessedPlinth.glb",
+      "SHA256": "8821fdfac4b7860de91ef549d5de7f4e81ba828c3854742e33dbc7baf4c077f4",
+      "Bytes": 14704,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerRecessedPlinth"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_GlassSupportDeckTrim.glb",
+      "SHA256": "87ec0caf3f55a2d0c021a141daa773dd7e37eb03d88aecb04fe31c8c0f0158a9",
+      "Bytes": 14336,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:GlassSupportDeckTrim"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_ElevatedClearWetDeck.glb",
+      "SHA256": "8aa4f7d2709240098fbe2542d5fc8742d89afd33f56729d0b4a09737bf01a222",
+      "Bytes": 20916,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ElevatedClearWetDeck"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperCrown.glb",
+      "SHA256": "3324bdc87688510a15c4e545dc0dbcdd7318fb2ebb4d4c3725b023a6d2e92e63",
+      "Bytes": 14328,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperCrown"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LifeSupportUnit.glb",
+      "SHA256": "2429212131fbebefb4c002fe3a875139df195784a4ddd6b3a46d789dcfd9ebaf",
+      "Bytes": 9028,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LifeSupportUnit"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WaterFill.glb",
+      "SHA256": "68c2069e74aa5c7b18721820bbc788e886eb25c43785329fda33a3709c70d18d",
+      "Bytes": 17236,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WaterFill"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_01.glb",
+      "SHA256": "52e159e9268805877a4fc1e7b4dfd00f4f46b0dae921ac6b0b79992f5e33332f",
+      "Bytes": 9076,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_02.glb",
+      "SHA256": "d9fcd38a29fd1f8daa32166700ccc5f701456cc183192acfdeee0d12e70bddd3",
+      "Bytes": 9076,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_03.glb",
+      "SHA256": "3811f2d6d79296b36cfb22e1d2301e6be884428245f05220a25db83d2cd9a4de",
+      "Bytes": 9076,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_04.glb",
+      "SHA256": "3d8968facfa2d1b8f009864c2860267de8616ce61fbf692c560bb6f17c7ff523",
+      "Bytes": 9076,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:CornerPillar:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_01.glb",
+      "SHA256": "d39ee3ebb866ca09a38333f98580a538169e7221af64c6dd4658e35b0ff7bcb9",
+      "Bytes": 9068,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_02.glb",
+      "SHA256": "c3a07f89889e4d3e814aa583c4e1d597241445e2d85c5e2ec69fe73e61aec549",
+      "Bytes": 9072,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_03.glb",
+      "SHA256": "dc670fc5c92fed234ff40711a68fcc0641db6a35dbd5b2c15a8f1f8cc9d0500c",
+      "Bytes": 9068,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_04.glb",
+      "SHA256": "96715f202be11a79780fac3280d6a00c2712d3f8e35dcbde3709719b6dcc46e9",
+      "Bytes": 9068,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:PortalCheek:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_01.glb",
+      "SHA256": "74156f64b11b71bcd2e6de05fd9c4c4550d0f02a8af047b940de9436c0dfed0a",
+      "Bytes": 2260,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_02.glb",
+      "SHA256": "3ae8f5e1853171b5f77965dd574760aa2edd5415fbc7c8313fb8bb0629a2540b",
+      "Bytes": 2260,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_03.glb",
+      "SHA256": "fb5ee3bed94625eaae72f5959632234888bd9b6d02d63e00e6477476f91a1f79",
+      "Bytes": 2260,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_04.glb",
+      "SHA256": "b49040601171f52eec378c5a4fec337070f3d01668a6fd80e375b8a1c9a68104",
+      "Bytes": 2264,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryFloorSection:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_01.glb",
+      "SHA256": "bde008eeb224fa8543242905f8ddce86a327eeb4a3ffc3912e5a574575fcf664",
+      "Bytes": 18404,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_02.glb",
+      "SHA256": "e2052513abb08543fad09c13213030dbf1a9b8ee015b3cc4aade636b39c42b69",
+      "Bytes": 3232,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_03.glb",
+      "SHA256": "ff4455acc11109dc2664ac0afbbf00e45b268bd0219947b5f3d63f6a4011a64f",
+      "Bytes": 3236,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_04.glb",
+      "SHA256": "df37152dc73a24d64cfbf15b1598e77e5be93ad8d2b9963b4781c0fdd298c73a",
+      "Bytes": 3236,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_05.glb",
+      "SHA256": "32fc25819ea5ddef5a52178346e3f78ef96ac9469d4c5a1e636f881072787082",
+      "Bytes": 18408,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:ArchFrame:05"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_01.glb",
+      "SHA256": "084743c804ce54ecb8d859ad4131f8db7ac845c474dbef952b3a89b9d3970923",
+      "Bytes": 19180,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_02.glb",
+      "SHA256": "37fc5e118f9481c20c091a997d6e10b45b56039258a6167399a05f06982e8bc0",
+      "Bytes": 19176,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_03.glb",
+      "SHA256": "bf43e8b5041acf39d38f97afb53c05b7542be7894dfcd03d137a02b9770ad20f",
+      "Bytes": 19180,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_04.glb",
+      "SHA256": "08f77e25ce4f908e3399418c7dc19b338f84051aff5fc5a441d09e672ce04bf6",
+      "Bytes": 19184,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:DryArchGlass:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_01.glb",
+      "SHA256": "7dc7c73464936592dc0c6d353d6ee07f202c5c9ea5472bcf14e3606b9605efc4",
+      "Bytes": 10328,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_02.glb",
+      "SHA256": "abf69a5d1d00abf9f49a17e9341deee81dbee9d9529cd6de415bb6346305216c",
+      "Bytes": 2764,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_03.glb",
+      "SHA256": "cbc30690a0d2af59995bb9c5c48883ad6d7494b8cb8ff666c34d667094e98139",
+      "Bytes": 2760,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_04.glb",
+      "SHA256": "f3116201daaf78b77cc8bf0d07ad0523a516576e725ac46add2d85d953f32d69",
+      "Bytes": 10324,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_05.glb",
+      "SHA256": "c31c2ad6653389478cc7f98e6c6b3b52cd34270fd1d925c19928ece2535744e3",
+      "Bytes": 10324,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:05"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_06.glb",
+      "SHA256": "66c53c6afa03a340f0e8d49e76c89d78519d420ffaa0723e6897267661081933",
+      "Bytes": 2764,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:06"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_07.glb",
+      "SHA256": "400d37cc1db11509ab9238318b3a2ef0c9a9e1861faace82025f60db32bd3c28",
+      "Bytes": 2768,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:07"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_08.glb",
+      "SHA256": "9cbfebaa04acdaba8ae08156fa574c356c33d8b0c3eb1342ee263432c7e58ccf",
+      "Bytes": 10328,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerReservoirGlass:08"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_01.glb",
+      "SHA256": "b54a55bde0ebd9b5cc0844ccb7670261549c1fe0d4988fa74ed9d628f4e6454b",
+      "Bytes": 5452,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_02.glb",
+      "SHA256": "a350b1d905648321518fa8b38fcce68ea3de1a6dde2e61489144c26a437dcda7",
+      "Bytes": 2744,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_03.glb",
+      "SHA256": "11bddb0e9c3f998b8d148a31d46c589f7737125fbd224e4d41aa313070634a7a",
+      "Bytes": 2740,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_04.glb",
+      "SHA256": "eb40761486e5467bb7e05bd247a2e2c91cab720691f3a4bd7afad8cfedb3b4c8",
+      "Bytes": 5448,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_05.glb",
+      "SHA256": "47d6dfd053dea89dddd1990d3494d40f709ffd388f0f2be52e2870c1b0df2375",
+      "Bytes": 5448,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:05"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_06.glb",
+      "SHA256": "d9e09d0a819e9271218ceac77dd011563419fb2649f27c5b89c6b0f5e33f04fd",
+      "Bytes": 2744,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:06"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_07.glb",
+      "SHA256": "9d1a4b6d09f45b69d15242ab86ef941e6235618b9f71ffd5077a6db997fe6e09",
+      "Bytes": 2748,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:07"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_08.glb",
+      "SHA256": "43b65ca6089d1d1c7d512f09d7d2b94fa5bfa7b1e50805d506a5c7589866c523",
+      "Bytes": 5452,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperReservoirGlass:08"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerPearlInlay.glb",
+      "SHA256": "47d3c8de6fe7c94ad918025736a53adb6b7eb68898c1921b1d8f55ad8422b49a",
+      "Bytes": 14676,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:LowerPearlInlay"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperPearlLip.glb",
+      "SHA256": "8f249cb08c1805303ba11beb43d9f81fda043865bac02bc4fc0bc319fe313e71",
+      "Bytes": 14332,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperPearlLip"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperSlimAccent.glb",
+      "SHA256": "89c5bf9de8770bfeecc8183c97ea42329657dc2e3cb3ac9832b5b5f8abb0eb3a",
+      "Bytes": 14412,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:UpperSlimAccent"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_IdentityPlaque.glb",
+      "SHA256": "f5ff2090699e5a70f35844fb33ef7f0ec8d44ca63adf317ec4a53102c85a8a4e",
+      "Bytes": 9068,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:IdentityPlaque"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideSubstrate_01.glb",
+      "SHA256": "58760429f7e710288987c3ea670b3ab7b0579e3e1d70a4fe941190bf129f3964",
+      "Bytes": 4808,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideSubstrate:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideSubstrate_02.glb",
+      "SHA256": "4cafd212e65a030d9cedf2ec867567c8dafbb6cc9d2ada1c1359733241989447",
+      "Bytes": 4804,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideSubstrate:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_TunnelRimLight_01.glb",
+      "SHA256": "3470d64af041c6ff30d1cf6d31b9832e23ef6430d4efcadf33f3ec868666795d",
+      "Bytes": 18472,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:TunnelRimLight:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_TunnelRimLight_02.glb",
+      "SHA256": "2a02421e0b2caa712a7b55a1482909faa8f85d7d6f304c81eeaaa43a10ea34e2",
+      "Bytes": 18476,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:TunnelRimLight:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_FloorGuide_01.glb",
+      "SHA256": "ab309ece01037586d98ed319df984e4b39986388470f23dcf17d31837debb4c7",
+      "Bytes": 2368,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:FloorGuide:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_FloorGuide_02.glb",
+      "SHA256": "5706662c6872547bc3b32b2c5160f9d7f87aca0d6ebd9e71db5bf115fad8537e",
+      "Bytes": 2368,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:FloorGuide:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_01.glb",
+      "SHA256": "d2aad7896804948afdf449a75d98bcf339c78fc841b9962adf19cec1457032c6",
+      "Bytes": 4892,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_02.glb",
+      "SHA256": "50131fd0295d7111dd083c66b75d56d6ca00d63dcb2fffc2363cfccfb784fd80",
+      "Bytes": 4904,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_03.glb",
+      "SHA256": "fc426c61377e9a3b142463462a557522cd99f789d9bd8a5e4bb3d0b49ae29fef",
+      "Bytes": 4908,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_04.glb",
+      "SHA256": "08afe044bdbf8b59965b732e59e64a6cd672bb08dfa94209f1915fc53975eaf0",
+      "Bytes": 4908,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_05.glb",
+      "SHA256": "20099ce3fb2865f01ba9a8d9620a43a3f653bfa257b9529245455979174e4617",
+      "Bytes": 4888,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:05"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_06.glb",
+      "SHA256": "fd93ea8b60f31c6f7322d42a4a2657f3d961230f096ac736c1fb7e2c1644aaf9",
+      "Bytes": 4904,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:06"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_07.glb",
+      "SHA256": "237555f8ba5daf8e45f61147cb0febdd68c2d10b08feb5122271ae1ba5227cb7",
+      "Bytes": 4904,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:07"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_08.glb",
+      "SHA256": "33206a9778d0782533df422c1e7be151424771c8d1f4415433f6bec54c838303",
+      "Bytes": 4908,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideGuideLight:08"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_01.glb",
+      "SHA256": "4876a61f37d97d5db223886ce89e18618bf053dabda388dd163282a3fa438e7b",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_02.glb",
+      "SHA256": "4b3a9ab9bcdfe1ad3ac5633ec5d9129e8d5f9b239e5fc81b87a7750e714f4486",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_03.glb",
+      "SHA256": "df32fcd64a5526088d49355f36350e15ff16d885ae5dfcff98131b8b218efba9",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_04.glb",
+      "SHA256": "f11a3687a454aadd2a97eeba8f05ce54ceb99be9074e864192e72d7470e8a47f",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_05.glb",
+      "SHA256": "efcf2af7b9a22acfdeb3c948ce6cbecf5c58e6ff8ee7796fd90d425bbd23c2d3",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:05"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_06.glb",
+      "SHA256": "b78806268d3f1fe68534e64526b2375251893628d556270ca1788afb09a04930",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:06"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_07.glb",
+      "SHA256": "64d36e43f04ed4b140f4cde80796420114fd8584df5cc2c2541330b73c9905a2",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:07"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_08.glb",
+      "SHA256": "f8a6439e0f3a5a55d6a6366523e4b31fbdb42502575c5e9878e0074a6af99452",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:WetPerimeterLight:08"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_01.glb",
+      "SHA256": "47ce6704b9e2ebc3ece3ae74a861f6c5322b9c4e6548a7da38160e39ea46f540",
+      "Bytes": 9636,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_02.glb",
+      "SHA256": "e326d5183bc99233f7293e02ac235b9a0421dcedc5fd50cbc895bf7be79fbc79",
+      "Bytes": 9632,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_03.glb",
+      "SHA256": "1f8842cea6e92228a98a950b880c89361f71b7f2915114a4f8d6ef53adf545d4",
+      "Bytes": 9616,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_04.glb",
+      "SHA256": "5395e81af2bfb82ca781d6f93f6e4f5298864a67ab43e74c7fda1d1548766b26",
+      "Bytes": 9636,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_05.glb",
+      "SHA256": "ef3ce8fd18f0f87b47c8df10d8bc2871ca01ef8c74f3c34e120e08f1780cbf8c",
+      "Bytes": 9636,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:01:05"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_01.glb",
+      "SHA256": "8b9ce83a4f85bc6a40295b10824268d0022570c601a641735b50dd90df765845",
+      "Bytes": 9636,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:01"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_02.glb",
+      "SHA256": "1d7ddecda4520b00d801b9a54d52d7f25af740d7e7150102a87a144161f9d39a",
+      "Bytes": 9632,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:02"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_03.glb",
+      "SHA256": "c0a1607352822ecb446690067e85ba211355c83c510fa0634f2856026f90018a",
+      "Bytes": 9616,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:03"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_04.glb",
+      "SHA256": "3f812ef030ce51eba57b679c5f577482a22ca3b5f6a6e81cfcb2c86257c1fc6a",
+      "Bytes": 9636,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:04"
+    },
+    {
+      "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_05.glb",
+      "SHA256": "22b10ad066c094ce651aa3dc6716fb5be6dce0aec4780edb107531fc4bd0989f",
+      "Bytes": 9636,
+      "Role": "Exact individual paid raw GLB Near Exhibit:TankApexA:SideRock:02:05"
+    },
+    {
+      "File": "models/TankApexA/Near/TankApexA_Assembled_ProofOnly.glb",
+      "SHA256": "75090ffb95f0ef686256442d162d6612bf942691814e37131ea600c51e29f8c1",
+      "Bytes": 570988,
+      "Role": "Whole tank assembly raw proof only; NEVER a single purchase asset"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerRecessedPlinth_LOD1.glb",
+      "SHA256": "34a0853b2721a1a61bf656cbccf85483a44831b473ce483925b340ac3d416c1d",
+      "Bytes": 9328,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerRecessedPlinth"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_GlassSupportDeckTrim_LOD1.glb",
+      "SHA256": "505ec256cef550c4eb70db1ccb202358bddfd7858ca8f71313735886ec0856a2",
+      "Bytes": 8956,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:GlassSupportDeckTrim"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ElevatedClearWetDeck_LOD1.glb",
+      "SHA256": "eaea24cce7c06ddc47a7b7b193941d4f0bfab140087ca1e3a8fca6464f9b778c",
+      "Bytes": 13996,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ElevatedClearWetDeck"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperCrown_LOD1.glb",
+      "SHA256": "81d1bdbd3b820f2a30c8d8a3865abdc6145b72da4bbea834d418a715c136498c",
+      "Bytes": 8952,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperCrown"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LifeSupportUnit_LOD1.glb",
+      "SHA256": "6dc01ed6e2ed21568839da36736b5e79ae413d80c3c74721d4ef05ea67e8d7fc",
+      "Bytes": 4800,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LifeSupportUnit"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WaterFill_LOD1.glb",
+      "SHA256": "e855f329a3784169b2ebfe3e13952fb0579688cbec44d657e012df2cad8e3681",
+      "Bytes": 10508,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WaterFill"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_01_LOD1.glb",
+      "SHA256": "4fe1692707abf5f7e7df6865e6e8e9688121587bb54372150a603c3cba36dfe0",
+      "Bytes": 4848,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_02_LOD1.glb",
+      "SHA256": "e9dc02e00432042711f9e8e0b111a34158310baaede5c42952a8b1e9ef953072",
+      "Bytes": 4848,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_03_LOD1.glb",
+      "SHA256": "c8824c1e2e74d12818a5bc8368590231df10a18866e6073049acdbcd28317f64",
+      "Bytes": 4848,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_04_LOD1.glb",
+      "SHA256": "d30795626512cec8e157f0f9620172778b42d1de4bca791ce7f45e13fa8d9489",
+      "Bytes": 4848,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:CornerPillar:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_01_LOD1.glb",
+      "SHA256": "a39a0d05408af3fbed8a3e90e04aef8a91e7751614c03f67a5a1a17b1666a81b",
+      "Bytes": 4840,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_02_LOD1.glb",
+      "SHA256": "6f21648a8dcbc68d9153d3141bb3753960a4481bbf3bcd5f8ccf4da3ac4bb7ea",
+      "Bytes": 4844,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_03_LOD1.glb",
+      "SHA256": "05fbf45d7ef4161268e1c7c9fbe6882e9ce807e4f62928151782a51a28e51b29",
+      "Bytes": 4840,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_04_LOD1.glb",
+      "SHA256": "4af503003675ae77da9aec07160c36887f129a9c20031b3befae7920590c618d",
+      "Bytes": 4840,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:PortalCheek:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_01_LOD1.glb",
+      "SHA256": "74156f64b11b71bcd2e6de05fd9c4c4550d0f02a8af047b940de9436c0dfed0a",
+      "Bytes": 2260,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_02_LOD1.glb",
+      "SHA256": "3ae8f5e1853171b5f77965dd574760aa2edd5415fbc7c8313fb8bb0629a2540b",
+      "Bytes": 2260,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_03_LOD1.glb",
+      "SHA256": "fb5ee3bed94625eaae72f5959632234888bd9b6d02d63e00e6477476f91a1f79",
+      "Bytes": 2260,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_04_LOD1.glb",
+      "SHA256": "b49040601171f52eec378c5a4fec337070f3d01668a6fd80e375b8a1c9a68104",
+      "Bytes": 2264,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryFloorSection:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_01_LOD1.glb",
+      "SHA256": "aade81e81ef79fd630950dc9ed0840e26afd714ed35ca68bb21a933d227f2dc9",
+      "Bytes": 10340,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_02_LOD1.glb",
+      "SHA256": "e2052513abb08543fad09c13213030dbf1a9b8ee015b3cc4aade636b39c42b69",
+      "Bytes": 3232,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_03_LOD1.glb",
+      "SHA256": "ff4455acc11109dc2664ac0afbbf00e45b268bd0219947b5f3d63f6a4011a64f",
+      "Bytes": 3236,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_04_LOD1.glb",
+      "SHA256": "df37152dc73a24d64cfbf15b1598e77e5be93ad8d2b9963b4781c0fdd298c73a",
+      "Bytes": 3236,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_05_LOD1.glb",
+      "SHA256": "f8abe6b1d8eea1098302927b755834cd9c6fcd9f64e806bc13542f2ff5b291c2",
+      "Bytes": 10340,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:ArchFrame:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_01_LOD1.glb",
+      "SHA256": "78ead3b2fe98a2ea550f7f6d49a437121c004c32c168c0cb6417b5f669b83fb9",
+      "Bytes": 11108,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_02_LOD1.glb",
+      "SHA256": "0a864902940f913104a74939fabbd4489f13e3189ce17a5c773382b94e680be5",
+      "Bytes": 11108,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_03_LOD1.glb",
+      "SHA256": "a31d79bfd1daa61498eebf94388cc171adc728ba5faac35fe00b523fbd2a8217",
+      "Bytes": 11108,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_04_LOD1.glb",
+      "SHA256": "afc7ffb7137e96ef63cdbdbbf70769682b50a968b6c2bec14b46bf71e594bcc9",
+      "Bytes": 11112,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:DryArchGlass:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_01_LOD1.glb",
+      "SHA256": "303cbfafdc705c5b69c8b5cd6567cf58c5c671ba41ae1a4f0d12ccc4b7152fb0",
+      "Bytes": 6964,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_02_LOD1.glb",
+      "SHA256": "abf69a5d1d00abf9f49a17e9341deee81dbee9d9529cd6de415bb6346305216c",
+      "Bytes": 2764,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_03_LOD1.glb",
+      "SHA256": "cbc30690a0d2af59995bb9c5c48883ad6d7494b8cb8ff666c34d667094e98139",
+      "Bytes": 2760,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_04_LOD1.glb",
+      "SHA256": "8ed49fd9ea50974f44e2be881aed3fd94dbddcf02850c0ea58160fd1bd5dbfb1",
+      "Bytes": 6960,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_05_LOD1.glb",
+      "SHA256": "00c7293665600b2c6306dfcc234b0e8a4ea57ac4bb8f1fda2507722e751d9c5b",
+      "Bytes": 6960,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_06_LOD1.glb",
+      "SHA256": "66c53c6afa03a340f0e8d49e76c89d78519d420ffaa0723e6897267661081933",
+      "Bytes": 2764,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:06"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_07_LOD1.glb",
+      "SHA256": "400d37cc1db11509ab9238318b3a2ef0c9a9e1861faace82025f60db32bd3c28",
+      "Bytes": 2768,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:07"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_08_LOD1.glb",
+      "SHA256": "eb7711152603d1e68aee6d2cf00abb6b83a63a31812e02049ea178b890423754",
+      "Bytes": 6964,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerReservoirGlass:08"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_01_LOD1.glb",
+      "SHA256": "61aed725653211e8ad819136b91b47afc5895d7ff87e9c79c898201a0a9c463b",
+      "Bytes": 4104,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_02_LOD1.glb",
+      "SHA256": "a350b1d905648321518fa8b38fcce68ea3de1a6dde2e61489144c26a437dcda7",
+      "Bytes": 2744,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_03_LOD1.glb",
+      "SHA256": "11bddb0e9c3f998b8d148a31d46c589f7737125fbd224e4d41aa313070634a7a",
+      "Bytes": 2740,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_04_LOD1.glb",
+      "SHA256": "42ebfa24a844d0248895018d06ed132a48fa9b63c0b5e99547807e3415be285b",
+      "Bytes": 4100,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_05_LOD1.glb",
+      "SHA256": "31700a517f83f16911f31903a59038cb7e5b86f6df7d5c252a1cf311a236d9e6",
+      "Bytes": 4100,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_06_LOD1.glb",
+      "SHA256": "d9e09d0a819e9271218ceac77dd011563419fb2649f27c5b89c6b0f5e33f04fd",
+      "Bytes": 2744,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:06"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_07_LOD1.glb",
+      "SHA256": "9d1a4b6d09f45b69d15242ab86ef941e6235618b9f71ffd5077a6db997fe6e09",
+      "Bytes": 2748,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:07"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_08_LOD1.glb",
+      "SHA256": "fe2bb0f04067f50684dcd4745e2a7871c29412731d585f05b9e33005916fb20a",
+      "Bytes": 4104,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperReservoirGlass:08"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerPearlInlay_LOD1.glb",
+      "SHA256": "efdc45844e08f0645ff5ee1a84cd5321d87042e567c1cf8130d8ff2dc3410d55",
+      "Bytes": 9300,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:LowerPearlInlay"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperPearlLip_LOD1.glb",
+      "SHA256": "28a584599212e0f5fc18f56e2826947a59925ee0d753c637c826d2678dd3ad10",
+      "Bytes": 8956,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperPearlLip"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperSlimAccent_LOD1.glb",
+      "SHA256": "1279aacb67a2589fd96457d8170bf8c0eed2d423f086122b6e87757b14aaf223",
+      "Bytes": 9032,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:UpperSlimAccent"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_IdentityPlaque_LOD1.glb",
+      "SHA256": "2738656d5e7f9086821f200791d36eb8815f7786c67ef1601f87b68ec826efbb",
+      "Bytes": 4840,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:IdentityPlaque"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideSubstrate_01_LOD1.glb",
+      "SHA256": "58760429f7e710288987c3ea670b3ab7b0579e3e1d70a4fe941190bf129f3964",
+      "Bytes": 4808,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideSubstrate:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideSubstrate_02_LOD1.glb",
+      "SHA256": "4cafd212e65a030d9cedf2ec867567c8dafbb6cc9d2ada1c1359733241989447",
+      "Bytes": 4804,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideSubstrate:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_TunnelRimLight_01_LOD1.glb",
+      "SHA256": "3bc2c80e9be61120d237efc8874700fb06fceff0160205d56b67da98dca1d4fd",
+      "Bytes": 10404,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:TunnelRimLight:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_TunnelRimLight_02_LOD1.glb",
+      "SHA256": "edcb407926d0614e852d6f11ebd354bc630ed97ff8595f25bcd166485289dea6",
+      "Bytes": 10408,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:TunnelRimLight:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_FloorGuide_01_LOD1.glb",
+      "SHA256": "ab309ece01037586d98ed319df984e4b39986388470f23dcf17d31837debb4c7",
+      "Bytes": 2368,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:FloorGuide:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_FloorGuide_02_LOD1.glb",
+      "SHA256": "5706662c6872547bc3b32b2c5160f9d7f87aca0d6ebd9e71db5bf115fad8537e",
+      "Bytes": 2368,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:FloorGuide:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_01_LOD1.glb",
+      "SHA256": "d2aad7896804948afdf449a75d98bcf339c78fc841b9962adf19cec1457032c6",
+      "Bytes": 4892,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_02_LOD1.glb",
+      "SHA256": "50131fd0295d7111dd083c66b75d56d6ca00d63dcb2fffc2363cfccfb784fd80",
+      "Bytes": 4904,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_03_LOD1.glb",
+      "SHA256": "fc426c61377e9a3b142463462a557522cd99f789d9bd8a5e4bb3d0b49ae29fef",
+      "Bytes": 4908,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_04_LOD1.glb",
+      "SHA256": "08afe044bdbf8b59965b732e59e64a6cd672bb08dfa94209f1915fc53975eaf0",
+      "Bytes": 4908,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_05_LOD1.glb",
+      "SHA256": "20099ce3fb2865f01ba9a8d9620a43a3f653bfa257b9529245455979174e4617",
+      "Bytes": 4888,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_06_LOD1.glb",
+      "SHA256": "fd93ea8b60f31c6f7322d42a4a2657f3d961230f096ac736c1fb7e2c1644aaf9",
+      "Bytes": 4904,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:06"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_07_LOD1.glb",
+      "SHA256": "237555f8ba5daf8e45f61147cb0febdd68c2d10b08feb5122271ae1ba5227cb7",
+      "Bytes": 4904,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:07"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_08_LOD1.glb",
+      "SHA256": "33206a9778d0782533df422c1e7be151424771c8d1f4415433f6bec54c838303",
+      "Bytes": 4908,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideGuideLight:08"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_01_LOD1.glb",
+      "SHA256": "4876a61f37d97d5db223886ce89e18618bf053dabda388dd163282a3fa438e7b",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_02_LOD1.glb",
+      "SHA256": "4b3a9ab9bcdfe1ad3ac5633ec5d9129e8d5f9b239e5fc81b87a7750e714f4486",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_03_LOD1.glb",
+      "SHA256": "df32fcd64a5526088d49355f36350e15ff16d885ae5dfcff98131b8b218efba9",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_04_LOD1.glb",
+      "SHA256": "f11a3687a454aadd2a97eeba8f05ce54ceb99be9074e864192e72d7470e8a47f",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_05_LOD1.glb",
+      "SHA256": "efcf2af7b9a22acfdeb3c948ce6cbecf5c58e6ff8ee7796fd90d425bbd23c2d3",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_06_LOD1.glb",
+      "SHA256": "b78806268d3f1fe68534e64526b2375251893628d556270ca1788afb09a04930",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:06"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_07_LOD1.glb",
+      "SHA256": "64d36e43f04ed4b140f4cde80796420114fd8584df5cc2c2541330b73c9905a2",
+      "Bytes": 4912,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:07"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_08_LOD1.glb",
+      "SHA256": "f8a6439e0f3a5a55d6a6366523e4b31fbdb42502575c5e9878e0074a6af99452",
+      "Bytes": 4916,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:WetPerimeterLight:08"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_01_LOD1.glb",
+      "SHA256": "7a16fc61550af35fc1c2960087a9261bb130d724e37748650423831260f334f1",
+      "Bytes": 3504,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_02_LOD1.glb",
+      "SHA256": "9cdb71f636be146705462cb2cf405cdfb1cbe654d831688b633948436e4f0b6e",
+      "Bytes": 3504,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_03_LOD1.glb",
+      "SHA256": "9459d2de323d508d2f44dbc96cd9bf5fa46eb71db868924d84fd517318312f4f",
+      "Bytes": 3488,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_04_LOD1.glb",
+      "SHA256": "fc49d22c07d58d51cc8f3cf8a55d660c567138e0cc686ce6cdbd4aa29a9af7f4",
+      "Bytes": 3508,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_05_LOD1.glb",
+      "SHA256": "5a5a80700057b3cd1606a8a8778094c453390eb0c9085e8d1edda4b72ff3d457",
+      "Bytes": 3512,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:01:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_01_LOD1.glb",
+      "SHA256": "b542592845def5f61a06c8392bc60f144c9c258bd8a26d9a510749a58b5dc66e",
+      "Bytes": 3504,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:01"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_02_LOD1.glb",
+      "SHA256": "cb1642b1b5d5d068ed96d4a3b64705c23f3db9615757f4718b8dac72ebabb2c7",
+      "Bytes": 3504,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:02"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_03_LOD1.glb",
+      "SHA256": "11f197dfc057b5c138aa7d23da985ef75f853b0a418daf7afa55fb780cec2d4e",
+      "Bytes": 3488,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:03"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_04_LOD1.glb",
+      "SHA256": "debe325161f648a10c3aa76a30e9a1f74fbd173e4ffcd2b0ac33bf0da137aa33",
+      "Bytes": 3508,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:04"
+    },
+    {
+      "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_05_LOD1.glb",
+      "SHA256": "d7e1d9cb29c3fb1f6a56faf905b8b35606f586a630b3e27cf5dbf62cb744e372",
+      "Bytes": 3512,
+      "Role": "Exact individual paid raw GLB LOD1 Exhibit:TankApexA:SideRock:02:05"
+    },
+    {
+      "File": "models/TankApexA/LOD1/TankApexA_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "c9d6ab248bbc2f5a62bb2e9a28c66491bb4c5f9bfc43885d87f1d720bf76eedb",
+      "Bytes": 354196,
+      "Role": "Whole tank assembly raw proof only; NEVER a single purchase asset"
+    },
+    {
+      "File": "source/build_apex_semicircular_expansion.py",
+      "SHA256": "eaf012ef11c6bb74412d6d2ff653c837c97ec9b9a809da918f722e605e69ed2b",
+      "Bytes": 17855,
+      "Role": "Exact deterministic geometry generator"
+    },
+    {
+      "File": "source/verify_apex_semicircular_expansion.py",
+      "SHA256": "ac8b5d429d665806df2b3bdc4b0324a8908e82564248dacf424fdb20bcc8c927",
+      "Bytes": 19199,
+      "Role": "Exact strict raw geometry and physical support verifier"
+    },
+    {
+      "File": "source/render_apex_semicircular_expansion.py",
+      "SHA256": "ee4e439421f37faf27910fd88c84fc7b7f8b0eab1bc86fb87fbb743048144b91",
+      "Bytes": 9423,
+      "Role": "Exact initial accepted actual semicircular approach preview source"
+    },
+    {
+      "File": "source/render_apex_final_expanded_fit.py",
+      "SHA256": "c1dc60d34aee1d59c1b50efce5eeb5f94516cd6a227d35c124f3e250a84c0c37",
+      "Bytes": 9422,
+      "Role": "Exact actual final expanded fit preview source"
+    },
+    {
+      "File": "source/denoise_actual_pixels.py",
+      "SHA256": "dc1bbd53d1243f5a88d3004f0a96af501a594033bfb14aa497266d531af04570",
+      "Bytes": 1178,
+      "Role": "Conservative non-generative pixel-noise filtering only"
+    }
+  ],
+  "Exclude": [
+    "Former Apex geometry and old visuals (prior local history preserved)",
+    "Any unverified native activation, room dimension change or server authority from artist source",
+    "Any duplicated external referenced prior art",
+    "Pending visual preview derivatives (separate exact receipt)"
+  ]
+}

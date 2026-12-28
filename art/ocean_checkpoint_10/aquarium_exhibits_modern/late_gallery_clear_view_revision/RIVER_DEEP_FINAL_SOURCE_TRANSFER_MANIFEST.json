@@ -1,0 +1,1062 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoNativeAssetIDs": true,
+  "NoGameplayOrPricingChange": true,
+  "Scope": "Exact accepted River/Deep only; previous Apex excluded and replaced by new semicircle edition separately",
+  "ExactPriorAcceptedThreeSourceManifestSHA256": "37bd0902e3778c7bca9db0fd54321a436edc31727bd773acddd99f6d7074a8c1",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPurchaseKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ExactPaidIndependentComponentCount": 66,
+  "ExactIndividualRawGLBCount": 132,
+  "ExactAssembledProofOnlyGLBCount": 4,
+  "NeverUseAssembledProofOnlyAsNativePurchaseAsset": true,
+  "Tanks": [
+    {
+      "TankId": "TankRiverA",
+      "ExactArtistManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+      "ExactGeometryProofSHA256": "efff82f244a6fc603b523e5dd23408fceda31d1902d7eddfdb4db47c14a5aa17",
+      "ActualIndependentPaidPieceCount": 29,
+      "ActualNearTriangles": 12296,
+      "ActualLODTriangles": 4556,
+      "ExactNearAssemblyProofOnlySHA256": "31fdf565438d6366387cded825ed8fed432fdf8f221f58131f084eeb5db8c886",
+      "ExactLODAssemblyProofOnlySHA256": "30bc4a36b384ebfcf12a96cba0d3fd570041e45030c5ae3322b83079d7f4cfbf",
+      "MaximumSingleActualMeshTriangles": 3580,
+      "ExactIndependentPaidPieceIDs": [
+        "Exhibit:TankRiverA:TankBase",
+        "Exhibit:TankRiverA:BaseFrame",
+        "Exhibit:TankRiverA:CrownFrame",
+        "Exhibit:TankRiverA:Mullion:01",
+        "Exhibit:TankRiverA:Mullion:02",
+        "Exhibit:TankRiverA:Mullion:03",
+        "Exhibit:TankRiverA:Mullion:04",
+        "Exhibit:TankRiverA:Mullion:05",
+        "Exhibit:TankRiverA:Mullion:06",
+        "Exhibit:TankRiverA:Mullion:07",
+        "Exhibit:TankRiverA:Mullion:08",
+        "Exhibit:TankRiverA:GlassPanel:01",
+        "Exhibit:TankRiverA:GlassPanel:02",
+        "Exhibit:TankRiverA:GlassPanel:03",
+        "Exhibit:TankRiverA:GlassPanel:04",
+        "Exhibit:TankRiverA:GlassPanel:05",
+        "Exhibit:TankRiverA:GlassPanel:06",
+        "Exhibit:TankRiverA:GlassPanel:07",
+        "Exhibit:TankRiverA:GlassPanel:08",
+        "Exhibit:TankRiverA:LifeSupportUnit",
+        "Exhibit:TankRiverA:WaterFill",
+        "Exhibit:TankRiverA:SubstratePanel:01",
+        "Exhibit:TankRiverA:SubstratePanel:02",
+        "Exhibit:TankRiverA:TankLight",
+        "Exhibit:TankRiverA:IdentityPlaque",
+        "Exhibit:TankRiverA:HabitatRock:01",
+        "Exhibit:TankRiverA:HabitatRock:02",
+        "Exhibit:TankRiverA:HabitatPlant:01",
+        "Exhibit:TankRiverA:HabitatPlant:02"
+      ],
+      "ActualReviewedPreviewFiles": [
+        {
+          "Image": {
+            "File": "preview/TankRiverA_Actual_Hero.png",
+            "SHA256": "86641d582dd7b138e76759caf37a84a3c1a84fe9c60a2405b43bb06bfc643f35",
+            "Bytes": 1429953,
+            "Role": "Actual source render review image"
+          },
+          "SourceMetadata": {
+            "File": "preview/TankRiverA_Actual_Hero.json",
+            "SHA256": "56b39b25b7fd44c34e2ef014c958f75bc11fdc2c940333efe0ee523b213578e8",
+            "Bytes": 3050,
+            "Role": "Exact actual preview source/pose proof"
+          },
+          "ExplicitSourceProvenance": {
+            "ExactCurrentSourceRender": true
+          }
+        }
+      ]
+    },
+    {
+      "TankId": "TankDeepA",
+      "ExactArtistManifestSHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e",
+      "ExactGeometryProofSHA256": "90be8b083cd9423ec134787cfbb6670308e675652899e961b230d736fb12a6ba",
+      "ActualIndependentPaidPieceCount": 37,
+      "ActualNearTriangles": 17524,
+      "ActualLODTriangles": 7392,
+      "ExactNearAssemblyProofOnlySHA256": "a456fe57d1544b4868afce2b52c003181a18e17aa4c9996012bb7e0a4debed04",
+      "ExactLODAssemblyProofOnlySHA256": "451968f5ded3b54269e1f788d35412ab0c232a85e269841e399f041226f1553e",
+      "MaximumSingleActualMeshTriangles": 3268,
+      "ExactIndependentPaidPieceIDs": [
+        "Exhibit:TankDeepA:TankBase",
+        "Exhibit:TankDeepA:BaseFrame",
+        "Exhibit:TankDeepA:CrownFrame",
+        "Exhibit:TankDeepA:Mullion:01",
+        "Exhibit:TankDeepA:Mullion:02",
+        "Exhibit:TankDeepA:Mullion:03",
+        "Exhibit:TankDeepA:Mullion:04",
+        "Exhibit:TankDeepA:Mullion:05",
+        "Exhibit:TankDeepA:Mullion:06",
+        "Exhibit:TankDeepA:Mullion:07",
+        "Exhibit:TankDeepA:Mullion:08",
+        "Exhibit:TankDeepA:Mullion:09",
+        "Exhibit:TankDeepA:Mullion:10",
+        "Exhibit:TankDeepA:Mullion:11",
+        "Exhibit:TankDeepA:Mullion:12",
+        "Exhibit:TankDeepA:GlassPanel:01",
+        "Exhibit:TankDeepA:GlassPanel:02",
+        "Exhibit:TankDeepA:GlassPanel:03",
+        "Exhibit:TankDeepA:GlassPanel:04",
+        "Exhibit:TankDeepA:GlassPanel:05",
+        "Exhibit:TankDeepA:GlassPanel:06",
+        "Exhibit:TankDeepA:GlassPanel:07",
+        "Exhibit:TankDeepA:GlassPanel:08",
+        "Exhibit:TankDeepA:GlassPanel:09",
+        "Exhibit:TankDeepA:GlassPanel:10",
+        "Exhibit:TankDeepA:GlassPanel:11",
+        "Exhibit:TankDeepA:GlassPanel:12",
+        "Exhibit:TankDeepA:LifeSupportUnit",
+        "Exhibit:TankDeepA:WaterFill",
+        "Exhibit:TankDeepA:SubstratePanel:01",
+        "Exhibit:TankDeepA:SubstratePanel:02",
+        "Exhibit:TankDeepA:TankLight",
+        "Exhibit:TankDeepA:IdentityPlaque",
+        "Exhibit:TankDeepA:HabitatRock:01",
+        "Exhibit:TankDeepA:HabitatRock:02",
+        "Exhibit:TankDeepA:HabitatPlant:01",
+        "Exhibit:TankDeepA:HabitatPlant:02"
+      ],
+      "ActualReviewedPreviewFiles": [
+        {
+          "Image": {
+            "File": "preview/TankDeepA_Actual_Hero.png",
+            "SHA256": "3f414d5d8b63575c36edbe5385abbfe5f7de5d67f37e7118afffedb54b72f7b5",
+            "Bytes": 1490653,
+            "Role": "Actual source render review image"
+          },
+          "SourceMetadata": {
+            "File": "preview/TankDeepA_Actual_Hero.json",
+            "SHA256": "f342a4a4614fda978ec92ed83a3607e15f6ccb91ed0cbe2fbcaa741aab28f54a",
+            "Bytes": 1555,
+            "Role": "Exact actual preview source/pose proof"
+          },
+          "ExplicitSourceProvenance": {
+            "ExactCurrentSourceRender": true
+          }
+        }
+      ]
+    }
+  ],
+  "ExactSourceDependencies": {
+    "Plan": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+    "Kit": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+    "NoHistoricalApexRawRequiredByRiverDeep": true,
+    "PriorExactRawSeamProofReferenceSHA256": "dd7b652c9d6a671f73a05b69fdd5681fb3d23a7eb38f9f3ff888d53fde85e69e"
+  },
+  "ExactFileCount": 151,
+  "ExactByteCount": 11341680,
+  "Files": [
+    {
+      "File": "models/TankRiverA/TankRiverA_ARTIST_MANIFEST.json",
+      "SHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+      "Bytes": 53851,
+      "Role": "Exact artist source manifest"
+    },
+    {
+      "File": "models/TankRiverA/TankRiverA_FRESH_REIMPORT_GEOMETRY_PROOF.json",
+      "SHA256": "efff82f244a6fc603b523e5dd23408fceda31d1902d7eddfdb4db47c14a5aa17",
+      "Bytes": 54593,
+      "Role": "Full actual fresh reimport wet/dry/route geometry proof"
+    },
+    {
+      "File": "models/TankRiverA/TankRiverA_EditableMaster.blend",
+      "SHA256": "b43c464e0374e756feb251dab65410002c0a0d6c81aa36e88a94d5db44ae3916",
+      "Bytes": 1485028,
+      "Role": "Editable artist master, never purchasable combined geometry"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_TankBase.glb",
+      "SHA256": "a930b0567666898f25ee35de2f81887f4c6c659cd315aef7780d2c47eb9d5d2e",
+      "Bytes": 55316,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_BaseFrame.glb",
+      "SHA256": "ae4fa127a78f7a551de7fe88b3ad17e5145d4a9823e96a064195420e4958575f",
+      "Bytes": 35304,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_CrownFrame.glb",
+      "SHA256": "f927cef083814dcaed6600336b95e136144878dee8f97dc13c0a920e1d773a0c",
+      "Bytes": 44504,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_01.glb",
+      "SHA256": "b71939b256dd206d0157d06940441029e664bcaf9a2e62a0117d9de08851420b",
+      "Bytes": 3584,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_02.glb",
+      "SHA256": "1e82da3642b1a50ac110d6aa4c928d5fdf8b1cb4ad08ed0f0d7c36ace48dc573",
+      "Bytes": 3572,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_03.glb",
+      "SHA256": "f09b049321f9b9e88344493e983b5a4ac02678ac830110572e66fcff0d0c47a9",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_04.glb",
+      "SHA256": "13ba5bbc452946d85e5468019e8fb993b5fe77712f79065d2a0c3c5636acc43a",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_05.glb",
+      "SHA256": "af2c7457b0d76cfbda374c0f8e0a740902c81c3feb60bc4b3b4f1ee4f650b5eb",
+      "Bytes": 3592,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_06.glb",
+      "SHA256": "6cd569038ffd810e2bf96b547850a736042b9377039fa2a00f3eaa9d4a599129",
+      "Bytes": 3580,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_07.glb",
+      "SHA256": "143677a734465a2dbbd5dc910e3393ec3ed90d9858e4dde2d4404b40f039e21d",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_Mullion_08.glb",
+      "SHA256": "354fa058d5a3ed7f5e6e8effd518242f2411b8e753e1257945f1b8ca125f6554",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_01.glb",
+      "SHA256": "99de17217dc865ca0a7f1f9f2300a15eaaee7ea4fe7880ed9a1d937634587ded",
+      "Bytes": 5124,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_02.glb",
+      "SHA256": "5e7b1671631d6e56224909f02f04251c7dc99a4fae3dab629f94ee664b650027",
+      "Bytes": 5156,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_03.glb",
+      "SHA256": "df09aa8b5db221f519ab268187fbac08d6adfdea1e692d0528d180d07dc29163",
+      "Bytes": 5128,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_04.glb",
+      "SHA256": "c98c5851efed5486a97554fdb1935375c2a7c520d3b3f2a6b7e175aa14872993",
+      "Bytes": 2764,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_05.glb",
+      "SHA256": "9488e358eba82d3512a10b93273f33392ab65b5570dbc487adaa1fcd18556355",
+      "Bytes": 5132,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_06.glb",
+      "SHA256": "626b93279d78d85741e5462c98b7183823796e50adb2926af310d1eb47f0b181",
+      "Bytes": 5160,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_07.glb",
+      "SHA256": "27820ca24ffbea3a0430298b83c64b71cb4c73fb62fedaf007a3f32a37554633",
+      "Bytes": 5128,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_GlassPanel_08.glb",
+      "SHA256": "16bef03a726634e6102858cee72d55de78747757e8d3239759191c19499a5d73",
+      "Bytes": 2760,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_LifeSupportUnit.glb",
+      "SHA256": "86c44f52890ff1d86627a97010cb9065c596fada578c5fe22f872b55b44b2258",
+      "Bytes": 9096,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_WaterFill.glb",
+      "SHA256": "6c26fa342d08492962fc98e8784103ca652c43808330eb0ade5de809919c0e7a",
+      "Bytes": 24356,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_SubstratePanel_01.glb",
+      "SHA256": "7052cf1892df5421fa59de23b8321bae806467b08133f80e89c4a326323edf94",
+      "Bytes": 15352,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_SubstratePanel_02.glb",
+      "SHA256": "2e79568c9d5c1ccd2826525774d6914190f723f6f63fa0e1913837f5924a5e78",
+      "Bytes": 15352,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_TankLight.glb",
+      "SHA256": "cdec552ffca6626577919219f1c8087a6545d01ddda2188258a86c892353ad9a",
+      "Bytes": 18296,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_IdentityPlaque.glb",
+      "SHA256": "1cadfd7e2fe0b741bd9886ee71fd17831d385f6d23f7a39009ac34f72ac3953e",
+      "Bytes": 9068,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_HabitatRock_01.glb",
+      "SHA256": "e39c84cc3c65fabeea3da072f76b9dc6ab9efc2c826fe077fb7132b29ddc8afd",
+      "Bytes": 16500,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_HabitatRock_02.glb",
+      "SHA256": "3444369d7c366f341866da575f55d0a1ee0b6a4b63eb08dcb7ec963909d0e7cd",
+      "Bytes": 16496,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_HabitatPlant_01.glb",
+      "SHA256": "41cb651cb95aa1450cbc3c26bb5fc9e07508e16588c6802c9e42d2ff416b2395",
+      "Bytes": 196132,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/Exhibit_TankRiverA_HabitatPlant_02.glb",
+      "SHA256": "48e10e912f04f8047312a9380bcc15b3502d000681c1aba8f9f5c93889c5d7ec",
+      "Bytes": 196136,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/Near/TankRiverA_Assembled_ProofOnly.glb",
+      "SHA256": "31fdf565438d6366387cded825ed8fed432fdf8f221f58131f084eeb5db8c886",
+      "Bytes": 694072,
+      "Role": "Assembled geometry proof only, NOT purchase/instance source"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_TankBase_LOD1.glb",
+      "SHA256": "65cc51813de2b80cd16434a330804da9a105b36f2583392b73a053bc90392e2c",
+      "Bytes": 30544,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_BaseFrame_LOD1.glb",
+      "SHA256": "d3ed31b9de01675672a0666279dea8e97be24f6dd47dae20a9c298cee892facd",
+      "Bytes": 19748,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_CrownFrame_LOD1.glb",
+      "SHA256": "9ce0ef4c9b9828954b16558c79aa7f2d64da0f0a7e66abc75ef4f3386757f511",
+      "Bytes": 24916,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_01_LOD1.glb",
+      "SHA256": "b71939b256dd206d0157d06940441029e664bcaf9a2e62a0117d9de08851420b",
+      "Bytes": 3584,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_02_LOD1.glb",
+      "SHA256": "1e82da3642b1a50ac110d6aa4c928d5fdf8b1cb4ad08ed0f0d7c36ace48dc573",
+      "Bytes": 3572,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_03_LOD1.glb",
+      "SHA256": "f09b049321f9b9e88344493e983b5a4ac02678ac830110572e66fcff0d0c47a9",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_04_LOD1.glb",
+      "SHA256": "13ba5bbc452946d85e5468019e8fb993b5fe77712f79065d2a0c3c5636acc43a",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_05_LOD1.glb",
+      "SHA256": "af2c7457b0d76cfbda374c0f8e0a740902c81c3feb60bc4b3b4f1ee4f650b5eb",
+      "Bytes": 3592,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_06_LOD1.glb",
+      "SHA256": "6cd569038ffd810e2bf96b547850a736042b9377039fa2a00f3eaa9d4a599129",
+      "Bytes": 3580,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_07_LOD1.glb",
+      "SHA256": "143677a734465a2dbbd5dc910e3393ec3ed90d9858e4dde2d4404b40f039e21d",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_Mullion_08_LOD1.glb",
+      "SHA256": "354fa058d5a3ed7f5e6e8effd518242f2411b8e753e1257945f1b8ca125f6554",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_01_LOD1.glb",
+      "SHA256": "ab76a506d14afdae44c85798cb333dd55144a629f56aba38e64d7172a5109839",
+      "Bytes": 3776,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_02_LOD1.glb",
+      "SHA256": "39dd7f52b421870000cb37a14d429d0868e8085306fec75f72b489681f39f88b",
+      "Bytes": 3808,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_03_LOD1.glb",
+      "SHA256": "5c24361eb5ccd591a3ba6d3a533e31fd328d495e3cadf14483dc4adf02772cb6",
+      "Bytes": 3780,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_04_LOD1.glb",
+      "SHA256": "c98c5851efed5486a97554fdb1935375c2a7c520d3b3f2a6b7e175aa14872993",
+      "Bytes": 2764,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_05_LOD1.glb",
+      "SHA256": "d87c5b3c8d1d889af91d11b09b537900b10eadc8757c1f563c0607f075a3c8f5",
+      "Bytes": 3784,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_06_LOD1.glb",
+      "SHA256": "cdad5ea304db7944fbe490f4b046f6c89488754c2b1491f028268607a3b45b55",
+      "Bytes": 3812,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_07_LOD1.glb",
+      "SHA256": "029be4de1a9c3ee2800c995c307756380d6397bb08275a0eccb415a00e523e2a",
+      "Bytes": 3780,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_GlassPanel_08_LOD1.glb",
+      "SHA256": "16bef03a726634e6102858cee72d55de78747757e8d3239759191c19499a5d73",
+      "Bytes": 2760,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_LifeSupportUnit_LOD1.glb",
+      "SHA256": "770de3f9c1962da9209b09402a6789973846e699c729393d9694545dff2e85c3",
+      "Bytes": 4868,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_WaterFill_LOD1.glb",
+      "SHA256": "2e69d8fae2841731da83956340bee07160bfcfde7f5aeac8133cf6daf988b9b9",
+      "Bytes": 13696,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_SubstratePanel_01_LOD1.glb",
+      "SHA256": "dcb63d781ef817aee85987afefb73cde173af9021de2867e0568a54a19937e5e",
+      "Bytes": 8536,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_SubstratePanel_02_LOD1.glb",
+      "SHA256": "86be331c8bbb735c97f613f02ad72b71ecd18062351d4b74792d9add6aa7ebe2",
+      "Bytes": 8540,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_TankLight_LOD1.glb",
+      "SHA256": "d714cd425d2df86dcf0df72b69965d470b808a0fc85e74bc2964ac2383a45c4e",
+      "Bytes": 10232,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_IdentityPlaque_LOD1.glb",
+      "SHA256": "3e521eaff7df03138209de31238546a1f565bc7f56247c11c93bba8384bedcbd",
+      "Bytes": 4840,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_HabitatRock_01_LOD1.glb",
+      "SHA256": "74dd67b4656e365cae860c14816a305c29ef574686f8cc1f9ad56d957b102c3a",
+      "Bytes": 9284,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_HabitatRock_02_LOD1.glb",
+      "SHA256": "4443c47da846836a7140559871c69f077ad56bc0ed7373edc341377a0d93a7da",
+      "Bytes": 9288,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_HabitatPlant_01_LOD1.glb",
+      "SHA256": "b26c8320bdf0da0a229f694b93d7ae152d43e83d4acff1349f33714de0c006d0",
+      "Bytes": 53496,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/Exhibit_TankRiverA_HabitatPlant_02_LOD1.glb",
+      "SHA256": "19aa403f1bb00d1d2217167d897ab1ea1c096ab20befab12571f0f3e0e2cc7b6",
+      "Bytes": 53504,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankRiverA/LOD1/TankRiverA_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "30bc4a36b384ebfcf12a96cba0d3fd570041e45030c5ae3322b83079d7f4cfbf",
+      "Bytes": 287332,
+      "Role": "Assembled geometry proof only, NOT purchase/instance source"
+    },
+    {
+      "File": "preview/TankRiverA_Actual_Hero.png",
+      "SHA256": "86641d582dd7b138e76759caf37a84a3c1a84fe9c60a2405b43bb06bfc643f35",
+      "Bytes": 1429953,
+      "Role": "Actual source render review image"
+    },
+    {
+      "File": "preview/TankRiverA_Actual_Hero.json",
+      "SHA256": "56b39b25b7fd44c34e2ef014c958f75bc11fdc2c940333efe0ee523b213578e8",
+      "Bytes": 3050,
+      "Role": "Exact actual preview source/pose proof"
+    },
+    {
+      "File": "models/TankDeepA/TankDeepA_ARTIST_MANIFEST.json",
+      "SHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e",
+      "Bytes": 67985,
+      "Role": "Exact artist source manifest"
+    },
+    {
+      "File": "models/TankDeepA/TankDeepA_FRESH_REIMPORT_GEOMETRY_PROOF.json",
+      "SHA256": "90be8b083cd9423ec134787cfbb6670308e675652899e961b230d736fb12a6ba",
+      "Bytes": 68283,
+      "Role": "Full actual fresh reimport wet/dry/route geometry proof"
+    },
+    {
+      "File": "models/TankDeepA/TankDeepA_EditableMaster.blend",
+      "SHA256": "0764cbd040e688aaf808d4f1bfa60939299f7ea5f02e9f97dd940b41d4f74772",
+      "Bytes": 1734248,
+      "Role": "Editable artist master, never purchasable combined geometry"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_TankBase.glb",
+      "SHA256": "1ecc4715dcc94ef1a14f5944a5c2effff3cdf45278ca06a2d5f4b27fe4a42b39",
+      "Bytes": 121544,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_BaseFrame.glb",
+      "SHA256": "0f069295abdb8971bd590a2c92ddc01f2e13a1e50d58c73967fc112533849b22",
+      "Bytes": 80668,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_CrownFrame.glb",
+      "SHA256": "2abdd57b427e324b5d32fde928211f1d342831e1cd17f7887f36dca83c8e1b45",
+      "Bytes": 101656,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_01.glb",
+      "SHA256": "31e95ac07c1157385c261885bf2fad733cc26a51e00895e9c6b23f033e0ca04c",
+      "Bytes": 3592,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_02.glb",
+      "SHA256": "99cf3a4f5858ee0ab9b8513b91b17311efb213d57e812eaa536a50ad286ea478",
+      "Bytes": 3572,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_03.glb",
+      "SHA256": "31c68b617ad54e54d2db675371a67e9a499710d1a94d07c54768f1e15c10f2a0",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_04.glb",
+      "SHA256": "5fdd3da54d338dfa66015986728255961d3c8e6d14f5c071aba42df22b966bee",
+      "Bytes": 3580,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_05.glb",
+      "SHA256": "29f161dd8f59b4da7f8bfb500d6f26abf8df4179e5a93b557bf0b59a39d9dec6",
+      "Bytes": 3592,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_06.glb",
+      "SHA256": "f29ae8e3ba931eb025026714f91e6eea6706b22d2eb0e3807c281b85febce9aa",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_07.glb",
+      "SHA256": "048da868286422d873ca740957b8b79b4b5dcecffd080cf6f02b29c59ebf9bb3",
+      "Bytes": 3596,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_08.glb",
+      "SHA256": "d7affc79c505aacdc255d54f4ef89a33281af84601a0b75f327fd867e2753146",
+      "Bytes": 3572,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_09.glb",
+      "SHA256": "bdf58f146e5dfded91851404d096440dbfb227f4143014f440b8a3d55c2b2160",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_10.glb",
+      "SHA256": "6704b233070c1544f0a1c06b7aca012870a25a1b972776f4b643fcd8d8d105b7",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_11.glb",
+      "SHA256": "4954792c260c6e924b34cf15cdfe48051428a59ea46b63eb1ee8e3ec4713193d",
+      "Bytes": 3584,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_12.glb",
+      "SHA256": "9e1470ec979575c9a30146fbba664a1a4adfc507893e4a8018dff92da346b95f",
+      "Bytes": 3568,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_01.glb",
+      "SHA256": "00853d9b7fe09a41160a2d6b30d24ac244160c0e53c7492e7188dc2204cedf4c",
+      "Bytes": 5796,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_02.glb",
+      "SHA256": "3f3e961191c920ae7e9994b99666f857c5928cadbc3e8110b3b8a14cdab506bd",
+      "Bytes": 5828,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_03.glb",
+      "SHA256": "c9d21409b2b2f0ec77f69f94e1c60e080c435a47102c5ff12df2034367327d31",
+      "Bytes": 5836,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_04.glb",
+      "SHA256": "14537c47e718da4888ace9860a08b6e4b436d6db218c87cdbcfc9a4415d23a81",
+      "Bytes": 5840,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_05.glb",
+      "SHA256": "25b8492f1fc6133decc86123ea584c092c2ba2908ae4dc6d5d3881809c5edcbb",
+      "Bytes": 5832,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_06.glb",
+      "SHA256": "8d3beeef8cda4dd47c46a7766d2762579d08e0af0851c1a2edcbf33494416be4",
+      "Bytes": 5840,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_07.glb",
+      "SHA256": "c738feb098eb1c3fda4db7e27bfd1d86fd8b719af5955d35f2f02a2214ad7dd7",
+      "Bytes": 5840,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_08.glb",
+      "SHA256": "0e3a5955aa2dd92ca51aab0c30f8df34a09260315d8d286da7c0acb6d37d03ba",
+      "Bytes": 5828,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_09.glb",
+      "SHA256": "fb495daf4d73a78e0e64b169b31082088c20c16c275600987916549672376e9c",
+      "Bytes": 5840,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_10.glb",
+      "SHA256": "8dd1d0688e5596e5b9a4d05c2999ee95b5a008d3eb863eb56c9aae8f2045b0cb",
+      "Bytes": 5836,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_11.glb",
+      "SHA256": "18c6ee110b4e174c95e0af2873d5b6e8696ff96afac8e47876cad14fde91d2ef",
+      "Bytes": 5824,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_12.glb",
+      "SHA256": "746ee46031eba6b09c8ea89010acc733b1a1d079b524a0e1987fe4037bb0ab22",
+      "Bytes": 5836,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_LifeSupportUnit.glb",
+      "SHA256": "fa39685d404cbdd5254b561813ceb9b7a524566c78c419f7fcd9783d70441708",
+      "Bytes": 9076,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_WaterFill.glb",
+      "SHA256": "ad23f9b14efe49fdb04f363a3e49febf5e2f08a1ae9bfaf59e3fb6cd7186f5ed",
+      "Bytes": 55636,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_SubstratePanel_01.glb",
+      "SHA256": "2e18887b1a3afe8fcb589fb3feb60063d936abd971ce7b9c3e18968d919d90b1",
+      "Bytes": 30060,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_SubstratePanel_02.glb",
+      "SHA256": "2bc23dcfa3cec7f6443d03ce6bcebbdc78165cd6048b27d09cf247a979efcf99",
+      "Bytes": 30060,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_TankLight.glb",
+      "SHA256": "b944bb54b88430c518e2459b7c2deaf662b7ad64b3121b2fe305614f5a9bc1c1",
+      "Bytes": 41812,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_IdentityPlaque.glb",
+      "SHA256": "4d42ab8c5d48a4e76ede4e948f45ef70d63128afdf89d4d333c49aa0dc016aa2",
+      "Bytes": 9048,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatRock_01.glb",
+      "SHA256": "8bf10462423348d70e5fa739e80fc40dd814681f8db65ab6a96036d22388178c",
+      "Bytes": 16480,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatRock_02.glb",
+      "SHA256": "84441f1003679708af29d05b244d05f4e9e1514c0b54b85da961bf0065d25dba",
+      "Bytes": 16476,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatPlant_01.glb",
+      "SHA256": "4b16449502982475e168687a91ae0f4c53ebf37a11b2a9f3165244c4ff21d9fd",
+      "Bytes": 179524,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatPlant_02.glb",
+      "SHA256": "9e2a10c6e9fdc074a5757178a01a3ca3b5e16e952b4f21e1505f881aca6a11a8",
+      "Bytes": 179512,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/Near/TankDeepA_Assembled_ProofOnly.glb",
+      "SHA256": "a456fe57d1544b4868afce2b52c003181a18e17aa4c9996012bb7e0a4debed04",
+      "Bytes": 937980,
+      "Role": "Assembled geometry proof only, NOT purchase/instance source"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_TankBase_LOD1.glb",
+      "SHA256": "daf9d372208dbf2d6b69071e6839032188e4321a9d94bb4c01563f34b7348e88",
+      "Bytes": 62496,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_BaseFrame_LOD1.glb",
+      "SHA256": "bd33aeb32dd5aff12fe0068c0597882451151c0d7680519e87bb38a38097dbc1",
+      "Bytes": 41780,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_CrownFrame_LOD1.glb",
+      "SHA256": "11f8f1bf3943cb02e1dd001b0221960c75b1e0a5c2335956eee337309f938069",
+      "Bytes": 52684,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_01_LOD1.glb",
+      "SHA256": "31e95ac07c1157385c261885bf2fad733cc26a51e00895e9c6b23f033e0ca04c",
+      "Bytes": 3592,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_02_LOD1.glb",
+      "SHA256": "99cf3a4f5858ee0ab9b8513b91b17311efb213d57e812eaa536a50ad286ea478",
+      "Bytes": 3572,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_03_LOD1.glb",
+      "SHA256": "31c68b617ad54e54d2db675371a67e9a499710d1a94d07c54768f1e15c10f2a0",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_04_LOD1.glb",
+      "SHA256": "5fdd3da54d338dfa66015986728255961d3c8e6d14f5c071aba42df22b966bee",
+      "Bytes": 3580,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_05_LOD1.glb",
+      "SHA256": "29f161dd8f59b4da7f8bfb500d6f26abf8df4179e5a93b557bf0b59a39d9dec6",
+      "Bytes": 3592,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_06_LOD1.glb",
+      "SHA256": "f29ae8e3ba931eb025026714f91e6eea6706b22d2eb0e3807c281b85febce9aa",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_07_LOD1.glb",
+      "SHA256": "048da868286422d873ca740957b8b79b4b5dcecffd080cf6f02b29c59ebf9bb3",
+      "Bytes": 3596,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_08_LOD1.glb",
+      "SHA256": "d7affc79c505aacdc255d54f4ef89a33281af84601a0b75f327fd867e2753146",
+      "Bytes": 3572,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_09_LOD1.glb",
+      "SHA256": "bdf58f146e5dfded91851404d096440dbfb227f4143014f440b8a3d55c2b2160",
+      "Bytes": 3588,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_10_LOD1.glb",
+      "SHA256": "6704b233070c1544f0a1c06b7aca012870a25a1b972776f4b643fcd8d8d105b7",
+      "Bytes": 3576,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_11_LOD1.glb",
+      "SHA256": "4954792c260c6e924b34cf15cdfe48051428a59ea46b63eb1ee8e3ec4713193d",
+      "Bytes": 3584,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_12_LOD1.glb",
+      "SHA256": "9e1470ec979575c9a30146fbba664a1a4adfc507893e4a8018dff92da346b95f",
+      "Bytes": 3568,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_01_LOD1.glb",
+      "SHA256": "880b20ff656821677390ef91504a15ef8dc970f02001f2e686884e2c1aa30e98",
+      "Bytes": 4112,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_02_LOD1.glb",
+      "SHA256": "2bd56f7145eb688c5dcc641ea1a832daf28a2f46dfaf4d9678909f2a1152b3be",
+      "Bytes": 4144,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_03_LOD1.glb",
+      "SHA256": "cc163afc2e6225e75280c18f217213bb1894ec45011845fd5413173f6f904503",
+      "Bytes": 4156,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_04_LOD1.glb",
+      "SHA256": "2128d66d8667d28eb0f49b0b362b523bd302ad860ce6c1cb0b348cb84106d309",
+      "Bytes": 4156,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_05_LOD1.glb",
+      "SHA256": "af03e717c3ef5efe0356baf901be5b35d08148b47ab970798ee75d52070e2d45",
+      "Bytes": 4148,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_06_LOD1.glb",
+      "SHA256": "dced0ea4fc1ab4adea80680d17ae5c35a3b442fddfa7944da88a89aec322dc72",
+      "Bytes": 4160,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_07_LOD1.glb",
+      "SHA256": "4a85f2e155a2613f7712f3632bc6d25e148f1b9048c494aafb44dd052fe6428a",
+      "Bytes": 4156,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_08_LOD1.glb",
+      "SHA256": "c6c533bd3f12202f9622f01f244a32e0c82d377576c009537ac1a2cba6e89421",
+      "Bytes": 4144,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_09_LOD1.glb",
+      "SHA256": "080f2e0d6299067899fb7b8e9580cbb417dadb3f90f32725e34f77a7e0ce0bd8",
+      "Bytes": 4156,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_10_LOD1.glb",
+      "SHA256": "db4322358157a77ee7009c90f3c11f1fae0e1487829bb59badd5db1376452f13",
+      "Bytes": 4152,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_11_LOD1.glb",
+      "SHA256": "1e3c6643976319069ad0274f89cdb1479e0652d5c2e61092dd97fd277ccd7413",
+      "Bytes": 4140,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_12_LOD1.glb",
+      "SHA256": "bda3581fc1ff780dcc934b5721137ec5f65fe569efbfa088f6e2403d063ae805",
+      "Bytes": 4152,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_LifeSupportUnit_LOD1.glb",
+      "SHA256": "e4689472f6d1d322fe814a187bcddd534a995ae549815cc313077bb417fd9dfb",
+      "Bytes": 4848,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_WaterFill_LOD1.glb",
+      "SHA256": "c6039add50a9ba5b9d53be0d2d09f7d74d90cb54ef599f840d3481c5586903a2",
+      "Bytes": 28992,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_SubstratePanel_01_LOD1.glb",
+      "SHA256": "9e8710381d1b226b062c966aa6201f5f7eb25e87b847965a15af5590cfded927",
+      "Bytes": 13728,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_SubstratePanel_02_LOD1.glb",
+      "SHA256": "76f0ec6f1b72759150b456442f2509f8311d3ab4c190023fef1c34a8eee1b8d9",
+      "Bytes": 13728,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_TankLight_LOD1.glb",
+      "SHA256": "6a5840eaa5494a4dfb2c1b22781221a9de54db70135a447fa36b7978c2997025",
+      "Bytes": 21648,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_IdentityPlaque_LOD1.glb",
+      "SHA256": "17c7fa1f51798f129323d7f4508cc56aead109b70c755bd5ac922ad5de9ea985",
+      "Bytes": 4820,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatRock_01_LOD1.glb",
+      "SHA256": "a22ad23e8b1619f9aa5a04aeb467a0ff08bbe7a7b66bcd410caf8404cb5e4f96",
+      "Bytes": 9264,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatRock_02_LOD1.glb",
+      "SHA256": "623a182aebd4a5d93aac9c72cbf1f27beb2e294adc7224832661701369671ee2",
+      "Bytes": 9264,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatPlant_01_LOD1.glb",
+      "SHA256": "e4f870759e5c3ae9ebadfc471ac287f46753cbf30c246defb69f587c167be6b8",
+      "Bytes": 53744,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatPlant_02_LOD1.glb",
+      "SHA256": "1340c8fb550047fc18e13dd96326330473164f31c5222eee2899adbb1de5e30b",
+      "Bytes": 53732,
+      "Role": "Independent paid component source near/LOD"
+    },
+    {
+      "File": "models/TankDeepA/LOD1/TankDeepA_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "451968f5ded3b54269e1f788d35412ab0c232a85e269841e399f041226f1553e",
+      "Bytes": 429136,
+      "Role": "Assembled geometry proof only, NOT purchase/instance source"
+    },
+    {
+      "File": "preview/TankDeepA_Actual_Hero.png",
+      "SHA256": "3f414d5d8b63575c36edbe5385abbfe5f7de5d67f37e7118afffedb54b72f7b5",
+      "Bytes": 1490653,
+      "Role": "Actual source render review image"
+    },
+    {
+      "File": "preview/TankDeepA_Actual_Hero.json",
+      "SHA256": "f342a4a4614fda978ec92ed83a3607e15f6ccb91ed0cbe2fbcaa741aab28f54a",
+      "Bytes": 1555,
+      "Role": "Exact actual preview source/pose proof"
+    },
+    {
+      "File": "source/build_late_river_deep_clear_view.py",
+      "SHA256": "4059a14bf213becf45db6e0447c092f2707a2f4c3ac3e0a4e5bf49dccf56df0f",
+      "Bytes": 37378,
+      "Role": "Actual source generator or independent proof/review code"
+    },
+    {
+      "File": "source/verify_late_river_deep_clear_view.py",
+      "SHA256": "d1382761eb89fdba02284e6f0a54f1fa0c3b3c4bddb7d1fbd608e0b76186e8da",
+      "Bytes": 14597,
+      "Role": "Actual source generator or independent proof/review code"
+    },
+    {
+      "File": "source/render_late_river_deep_clear_view.py",
+      "SHA256": "209999d019c463d4c5961b7c6068dde746f7819eddebe897ced4f4494dd67d5d",
+      "Bytes": 8310,
+      "Role": "Actual source generator or independent proof/review code"
+    },
+    {
+      "File": "reports/LATE_RIVER_DEEP_ACTUAL_LUSH_DELTA_PROOF.json",
+      "SHA256": "3ce17fcf38af04e3ce84a3a86d139b3fae96bf6340b1f3b7054395a3f7ac6653",
+      "Bytes": 37561,
+      "Role": "Exact raw source seam/limited affected-art delta proof"
+    },
+    {
+      "File": "reports/RIVER_DEEP_EXACT_RAW_SEAM_SUBSET_PROOF.json",
+      "SHA256": "a6dc95be4abfc9934aa74c34a108242fd12a6f55fa4d2692494631df1ea3d041",
+      "Bytes": 32787,
+      "Role": "Exact immutable prior River/Deep raw invisible seam proof subset, excludes old Apex rows"
+    }
+  ]
+}

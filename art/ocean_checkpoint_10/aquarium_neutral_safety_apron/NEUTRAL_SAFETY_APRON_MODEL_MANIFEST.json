@@ -1,0 +1,340 @@
+{
+  "Schema": "TempestTideNeutralPlotSafetyApronArtDeliveryV1",
+  "SourceOnly": true,
+  "ModelFamilyCount": 1,
+  "NoFreePaidConstructionOrInterior": true,
+  "NoNativeIDsOrActivation": true,
+  "ExactCanonicalNativePlotPhysicalCenter": [
+    0,
+    -0.13,
+    0
+  ],
+  "ExactCanonicalNativePlotPhysicalDimensions": [
+    72,
+    0.34,
+    82
+  ],
+  "VisualFootingOnlyGroundedLocalY": [
+    -0.345,
+    -0.29
+  ],
+  "ActualVisualSurfaceMaxLocalY": 0.049,
+  "ExactNewUnifiedReservedBuildingXZ": [
+    -34,
+    -34,
+    34,
+    36
+  ],
+  "ExactNeutralFrontApproachXZ": [
+    -4,
+    -41,
+    4,
+    -34
+  ],
+  "NoChangedPlotOrRouteAuthority": true,
+  "ExactActualRawSourceProof": {
+    "Path": "reports/ACTUAL_NEUTRAL_SAFETY_APRON_RAW_ROUTE_PROOF.json",
+    "SHA256": "e925cb3aa71605c359f6eed897a161c786fff854b59f970c03039a8424f5559d",
+    "Bytes": 8666
+  },
+  "FreshRawProofChecks": 28135,
+  "AllSixActualPreviouslySupportedGroundSamples": 8700,
+  "ActualPortalSurfaceSamples": 748,
+  "Variants": [
+    {
+      "Tier": "Near",
+      "ExactActualModelFiles": [
+        {
+          "Path": "models/AquariumNeutralSafetyApron.blend",
+          "SHA256": "8896c168172a17050c3d035aa47aab5c44119bf81ad6a9c4ae765e300a223d45",
+          "Bytes": 100443
+        },
+        {
+          "Path": "models/AquariumNeutralSafetyApron.glb",
+          "SHA256": "c6ed69ae7fe1ab5bbca70d64bb6bb741b2089e9a2b03f019ca4066ae6e746d51",
+          "Bytes": 20524
+        },
+        {
+          "Path": "reports/AquariumNeutralSafetyApron_authored.json",
+          "SHA256": "ff10679ffb8c2196a9c4d15e6c64921d32b3d1819d3495823b2d6195ed7574ea",
+          "Bytes": 1958
+        }
+      ],
+      "ActualTriangles": 276,
+      "MaxSingleMeshTriangles": 72,
+      "ActualSixPlotTransforms": [
+        {
+          "PlotId": "Plot01",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -114,
+            17,
+            -42,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot02",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -36,
+            17,
+            36,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot03",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            42,
+            17,
+            114,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot04",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -114,
+            -99,
+            -42,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot05",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -36,
+            -99,
+            36,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot06",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            42,
+            -99,
+            114,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        }
+      ],
+      "ActualPortalSurfaceSamples": 374
+    },
+    {
+      "Tier": "_LOD1",
+      "ExactActualModelFiles": [
+        {
+          "Path": "models/AquariumNeutralSafetyApron_LOD1.blend",
+          "SHA256": "0aa5555946611b7e5afeaa9e3a1b96fec34ba98026982ec4414639829bd1b2a8",
+          "Bytes": 105648
+        },
+        {
+          "Path": "models/AquariumNeutralSafetyApron_LOD1.glb",
+          "SHA256": "340e795157b8d1e54eaed4e07441356c4556cfe3e918becd12676dc327c2142b",
+          "Bytes": 17100
+        },
+        {
+          "Path": "reports/AquariumNeutralSafetyApron_LOD1_authored.json",
+          "SHA256": "95e83dba66fa3e04c6630551190f9ba86963bd7e2bbaedc031bbeaff7c082ee2",
+          "Bytes": 1881
+        }
+      ],
+      "ActualTriangles": 228,
+      "MaxSingleMeshTriangles": 72,
+      "ActualSixPlotTransforms": [
+        {
+          "PlotId": "Plot01",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -114,
+            17,
+            -42,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot02",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -36,
+            17,
+            36,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot03",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            42,
+            17,
+            114,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot04",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -114,
+            -99,
+            -42,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot05",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -36,
+            -99,
+            36,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008186697957
+        },
+        {
+          "PlotId": "Plot06",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            42,
+            -99,
+            114,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        }
+      ],
+      "ActualPortalSurfaceSamples": 374
+    }
+  ],
+  "SourceFiles": [
+    {
+      "Path": "source/build_neutral_safety_apron.py",
+      "SHA256": "d17136c8379e77d6d8594dbf2dd46c930646c7b90838e5707c86d47b9e96c82f",
+      "Bytes": 6356
+    },
+    {
+      "Path": "source/verify_actual_paid_foundation_visibility.py",
+      "SHA256": "5426d3ebccb43978679d0413315821436953bbf88b1f809ac817c61f1854f393",
+      "Bytes": 3718
+    },
+    {
+      "Path": "source/verify_neutral_safety_apron.py",
+      "SHA256": "de6b81314bb3e7b321da4d84a0d4614648c6eeecbf103005c77b5aa6d3e6acf6",
+      "Bytes": 5694
+    }
+  ],
+  "NoClaimOfCompletedPrivateShell": true,
+  "ExactPaidPurchaseVisibilityProof": {
+    "Path": "reports/ACTUAL_PAID_FLOOR_VISIBILITY_OVER_NEUTRAL_SUBSTRATE_PROOF.json",
+    "SHA256": "ee0dc802eca5202be364cf3ce467465addb1b846e14e999c49fba61c085d8f73",
+    "Bytes": 223571
+  },
+  "ActualUnbuiltCentralSubstrateSamples": 1250,
+  "ActualCentralUnbuiltVisualSurfaceLocalY": 0.017,
+  "NativePhysicalFloorTopLocalYUnchanged": 0.04,
+  "ActualPaidLayerVisibilityChecks": 2880,
+  "ActualMinimumVisibleFoundationRise": 0.02299995720386505,
+  "ActualMinimumVisibleTileRise": 0.08299995958805084
+}

@@ -1,0 +1,1607 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "NoLiveActivation": true,
+  "NativeAssetIds": null,
+  "GeneratorSHA256": "6f659799ccb52d581e5cfd2f39e51f80fd57f9bccb8fbcb95b3eea35b7664331",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactGranularKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "TankId": "TankStarterB",
+  "Shape": "Capsule",
+  "DesignLabel": "River pearl obround",
+  "TankOriginPlotXYZ": [
+    8.8,
+    0.12,
+    -12.8
+  ],
+  "TankYaw": 90,
+  "OuterHalfBlenderXY": [
+    4.6,
+    3.7
+  ],
+  "Height": 5.7,
+  "WetBoundsBlenderLo": [
+    -3.6,
+    -2.1,
+    1.45
+  ],
+  "WetBoundsBlenderHi": [
+    3.6,
+    2.1,
+    5.45
+  ],
+  "IndependentPieceIds": [
+    "Exhibit:TankStarterB:TankBase",
+    "Exhibit:TankStarterB:BaseFrame",
+    "Exhibit:TankStarterB:CrownFrame",
+    "Exhibit:TankStarterB:Mullion:01",
+    "Exhibit:TankStarterB:Mullion:02",
+    "Exhibit:TankStarterB:Mullion:03",
+    "Exhibit:TankStarterB:Mullion:04",
+    "Exhibit:TankStarterB:Mullion:05",
+    "Exhibit:TankStarterB:Mullion:06",
+    "Exhibit:TankStarterB:Mullion:07",
+    "Exhibit:TankStarterB:Mullion:08",
+    "Exhibit:TankStarterB:GlassPanel:01",
+    "Exhibit:TankStarterB:GlassPanel:02",
+    "Exhibit:TankStarterB:GlassPanel:03",
+    "Exhibit:TankStarterB:GlassPanel:04",
+    "Exhibit:TankStarterB:GlassPanel:05",
+    "Exhibit:TankStarterB:GlassPanel:06",
+    "Exhibit:TankStarterB:GlassPanel:07",
+    "Exhibit:TankStarterB:GlassPanel:08",
+    "Exhibit:TankStarterB:LifeSupportUnit",
+    "Exhibit:TankStarterB:WaterFill",
+    "Exhibit:TankStarterB:SubstratePanel:01",
+    "Exhibit:TankStarterB:SubstratePanel:02",
+    "Exhibit:TankStarterB:TankLight",
+    "Exhibit:TankStarterB:IdentityPlaque",
+    "Exhibit:TankStarterB:HabitatRock:01",
+    "Exhibit:TankStarterB:HabitatRock:02",
+    "Exhibit:TankStarterB:HabitatPlant:01",
+    "Exhibit:TankStarterB:HabitatPlant:02"
+  ],
+  "PrivateFunctionalWetRequiredPieceIds": [
+    "Exhibit:TankStarterB:TankBase",
+    "Exhibit:TankStarterB:BaseFrame",
+    "Exhibit:TankStarterB:CrownFrame",
+    "Exhibit:TankStarterB:Mullion:01",
+    "Exhibit:TankStarterB:Mullion:02",
+    "Exhibit:TankStarterB:Mullion:03",
+    "Exhibit:TankStarterB:Mullion:04",
+    "Exhibit:TankStarterB:Mullion:05",
+    "Exhibit:TankStarterB:Mullion:06",
+    "Exhibit:TankStarterB:Mullion:07",
+    "Exhibit:TankStarterB:Mullion:08",
+    "Exhibit:TankStarterB:GlassPanel:01",
+    "Exhibit:TankStarterB:GlassPanel:02",
+    "Exhibit:TankStarterB:GlassPanel:03",
+    "Exhibit:TankStarterB:GlassPanel:04",
+    "Exhibit:TankStarterB:GlassPanel:05",
+    "Exhibit:TankStarterB:GlassPanel:06",
+    "Exhibit:TankStarterB:GlassPanel:07",
+    "Exhibit:TankStarterB:GlassPanel:08",
+    "Exhibit:TankStarterB:LifeSupportUnit",
+    "Exhibit:TankStarterB:WaterFill"
+  ],
+  "ClearGlassAlpha": 0.022,
+  "InvisibleFlushPaneCapAlpha": 0.0,
+  "NoOpaqueMiddleViewingFaceSupports": true,
+  "ClearWaterVolumeAlpha": 0.048,
+  "WaterSurfaceAlpha": 0.112,
+  "Near": {
+    "Pieces": {
+      "Exhibit:TankStarterB:TankBase": {
+        "PieceId": "Exhibit:TankStarterB:TankBase",
+        "Role": "CompleteMoldedTankBase",
+        "Triangles": 796,
+        "BoundsBlender": [
+          [
+            -4.599999904632568,
+            -3.700000047683716,
+            -0.019999999552965164
+          ],
+          [
+            4.599999904632568,
+            3.700000047683716,
+            1.159999966621399
+          ]
+        ],
+        "MaxHorizontalRadius": 4.599999904632568,
+        "ActualObject": "Exhibit_TankStarterB_TankBase",
+        "Materials": [
+          "ArchitecturalBodyCeramic",
+          "ArchitecturalDeepSkirting",
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_TankBase.glb",
+        "SHA256": "afef991c1cc234468d246ff07b2fccd6800ddb65e60b905182fe9df936024015",
+        "Bytes": 43784
+      },
+      "Exhibit:TankStarterB:BaseFrame": {
+        "PieceId": "Exhibit:TankStarterB:BaseFrame",
+        "Role": "SeatedLowerGlassFrame",
+        "Triangles": 400,
+        "BoundsBlender": [
+          [
+            -4.554999828338623,
+            -3.6549999713897705,
+            1.149999976158142
+          ],
+          [
+            4.554999828338623,
+            3.6549999713897705,
+            1.444000005722046
+          ]
+        ],
+        "MaxHorizontalRadius": 4.554999828338623,
+        "ActualObject": "Exhibit_TankStarterB_BaseFrame",
+        "Materials": [
+          "PearlCastGlazingSupport"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_BaseFrame.glb",
+        "SHA256": "3653921a40f42e5d02df7c35dcca6dd58fdc615134006e2431f330568650a545",
+        "Bytes": 18084
+      },
+      "Exhibit:TankStarterB:CrownFrame": {
+        "PieceId": "Exhibit:TankStarterB:CrownFrame",
+        "Role": "SeatedUpperCrownFrame",
+        "Triangles": 400,
+        "BoundsBlender": [
+          [
+            -4.574999809265137,
+            -3.674999952316284,
+            5.406000137329102
+          ],
+          [
+            4.574999809265137,
+            3.674999952316284,
+            5.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 4.574999809265137,
+        "ActualObject": "Exhibit_TankStarterB_CrownFrame",
+        "Materials": [
+          "PearlCastGlazingSupport"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_CrownFrame.glb",
+        "SHA256": "cad36a686eaaecc8a655ebe5cda90e03247835485a9c464711a790f6b26291e5",
+        "Bytes": 18084
+      },
+      "Exhibit:TankStarterB:Mullion:01": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:01",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            0.7749412059783936,
+            -3.6601338386535645,
+            1.190000057220459
+          ],
+          [
+            1.0250587463378906,
+            -3.549866199493408,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 3.800706119779305,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_01",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_01.glb",
+        "SHA256": "5da1025a90804c7092aa9fc412355b6b8d296fd597e21cad9bc684044eff4605",
+        "Bytes": 4028
+      },
+      "Exhibit:TankStarterB:Mullion:02": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:02",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            3.9127564430236816,
+            -1.9377532005310059,
+            5.25
+          ],
+          [
+            4.13128662109375,
+            -1.6672468185424805,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.475513221272243,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_02",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_02.glb",
+        "SHA256": "85321880a76762250c627609e7c960136f0cbbe05a72575be93d11e0debb190c",
+        "Bytes": 4012
+      },
+      "Exhibit:TankStarterB:Mullion:03": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:03",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            3.9118905067443848,
+            1.6667468547821045,
+            1.190000057220459
+          ],
+          [
+            4.132152557373047,
+            1.9382531642913818,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 4.476504839408654,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_03",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_03.glb",
+        "SHA256": "5117e21b432618518aabd1079dd247fc9becf4db12342f9430bc836f87adeab2",
+        "Bytes": 4032
+      },
+      "Exhibit:TankStarterB:Mullion:04": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:04",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            0.7749422788619995,
+            3.5508663654327393,
+            5.25
+          ],
+          [
+            1.0250576734542847,
+            3.6591336727142334,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7997427363475427,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_04",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_04.glb",
+        "SHA256": "5b8ccdd1c9dd4050f28560ac83d1a8d628b30023a84d8ce25f845e23c2e1907d",
+        "Bytes": 4016
+      },
+      "Exhibit:TankStarterB:Mullion:05": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:05",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -1.0250587463378906,
+            3.549866199493408,
+            1.190000057220459
+          ],
+          [
+            -0.7749412059783936,
+            3.6601338386535645,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 3.800706119779305,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_05",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_05.glb",
+        "SHA256": "9979d2a4c52e2a9b35b804c5e3b3c8578534c477d0d910bfe7e27a4e835152e3",
+        "Bytes": 4036
+      },
+      "Exhibit:TankStarterB:Mullion:06": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:06",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.13128662109375,
+            1.6672468185424805,
+            5.25
+          ],
+          [
+            -3.9127564430236816,
+            1.9377532005310059,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.475513221272243,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_06",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_06.glb",
+        "SHA256": "ec70a55271f0effb8e7cc2f3a9ecab753b65f4ee5870a6a03235875b9b815315",
+        "Bytes": 4020
+      },
+      "Exhibit:TankStarterB:Mullion:07": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:07",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.132152557373047,
+            -1.9382531642913818,
+            1.190000057220459
+          ],
+          [
+            -3.9118905067443848,
+            -1.6667468547821045,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 4.476504839408654,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_07",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_07.glb",
+        "SHA256": "e6ef120801b0ba5f6f312ff1e3b5a35fd54fc66e326ce51c1a35ac6950af9299",
+        "Bytes": 4032
+      },
+      "Exhibit:TankStarterB:Mullion:08": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:08",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -1.0250576734542847,
+            -3.6591336727142334,
+            5.25
+          ],
+          [
+            -0.7749422788619995,
+            -3.5508663654327393,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7997427363475427,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_08",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_Mullion_08.glb",
+        "SHA256": "9baa28b8caba7130aaca0cc1496ef8af6cd566acc281abbfad8343d0c60b2746",
+        "Bytes": 4016
+      },
+      "Exhibit:TankStarterB:GlassPanel:01": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:01",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "BoundsBlender": [
+          [
+            0.8999999761581421,
+            -3.6449999809265137,
+            1.3960000276565552
+          ],
+          [
+            4.056662559509277,
+            -1.774999976158142,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_01",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_01.glb",
+        "SHA256": "133bf86dc1fe9680f22a76b4c6e67b2a0b8cb5d054acaf71c20f2dc5ee832fa9",
+        "Bytes": 5136
+      },
+      "Exhibit:TankStarterB:GlassPanel:02": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:02",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "BoundsBlender": [
+          [
+            3.9743902683258057,
+            -1.8224999904632568,
+            1.3960000276565552
+          ],
+          [
+            4.545000076293945,
+            1.8224999904632568,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000076293945,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_02",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_02.glb",
+        "SHA256": "bfb54728756ea17d5903cc15a927a590ebf61977eeb4ea486724e85c285b9acf",
+        "Bytes": 5140
+      },
+      "Exhibit:TankStarterB:GlassPanel:03": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:03",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "BoundsBlender": [
+          [
+            0.8999999761581421,
+            1.774999976158142,
+            1.3960000276565552
+          ],
+          [
+            4.056662559509277,
+            3.6449999809265137,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_03",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_03.glb",
+        "SHA256": "bf0fd93d1a60a31ac75f0dcb52a494e10b008434c59593fbcaf1fedc0ddf45d3",
+        "Bytes": 5140
+      },
+      "Exhibit:TankStarterB:GlassPanel:04": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:04",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -0.8999999761581421,
+            3.549999952316284,
+            1.3960000276565552
+          ],
+          [
+            0.8999999761581421,
+            3.6449999809265137,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7544673148183008,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_04",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_04.glb",
+        "SHA256": "9c872318e63880540672be9bb88e9c7faf39a1c5aedb1aa33482c05490e393f8",
+        "Bytes": 2780
+      },
+      "Exhibit:TankStarterB:GlassPanel:05": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:05",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "BoundsBlender": [
+          [
+            -4.056662559509277,
+            1.774999976158142,
+            1.3960000276565552
+          ],
+          [
+            -0.8999999761581421,
+            3.6449999809265137,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_05",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_05.glb",
+        "SHA256": "61e835751535102f255bd59b3357cabffcde3982933556d20938b73496b4aeae",
+        "Bytes": 5144
+      },
+      "Exhibit:TankStarterB:GlassPanel:06": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:06",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "BoundsBlender": [
+          [
+            -4.545000076293945,
+            -1.8224999904632568,
+            1.3960000276565552
+          ],
+          [
+            -3.9743902683258057,
+            1.8224999904632568,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000076293945,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_06",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_06.glb",
+        "SHA256": "4f003b32b5872716f65fb2f10b213c84e913ab9d7721a87b2489306044baab45",
+        "Bytes": 5144
+      },
+      "Exhibit:TankStarterB:GlassPanel:07": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:07",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 68,
+        "BoundsBlender": [
+          [
+            -4.056662559509277,
+            -3.6449999809265137,
+            1.3960000276565552
+          ],
+          [
+            -0.8999999761581421,
+            -1.774999976158142,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_07",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_07.glb",
+        "SHA256": "c0c7b7ba0fe10a1065ec19700ff6295ffb8690cb012767f0a093947ee09f34d8",
+        "Bytes": 5140
+      },
+      "Exhibit:TankStarterB:GlassPanel:08": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:08",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -0.8999999761581421,
+            -3.6449999809265137,
+            1.3960000276565552
+          ],
+          [
+            0.8999999761581421,
+            -3.549999952316284,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7544673148183008,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_08",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_GlassPanel_08.glb",
+        "SHA256": "ce41b69cb21009b194f7c769a7b8a51a11b4b826b4ebc9b5d5ab29f478dc7305",
+        "Bytes": 2776
+      },
+      "Exhibit:TankStarterB:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankStarterB:LifeSupportUnit",
+        "Role": "RealIndividuallyBoughtLifeSupportHousing",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -0.4480000138282776,
+            -3.504999876022339,
+            0.35999998450279236
+          ],
+          [
+            0.7720000147819519,
+            -3.174999952316284,
+            1.0199999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 3.5775848196593696,
+        "ActualObject": "Exhibit_TankStarterB_LifeSupportUnit",
+        "Materials": [
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_LifeSupportUnit.glb",
+        "SHA256": "4ea1d4cced91d0fd1e90b8264fdce72c50085369b0b0b7ea8352ceb25651148a",
+        "Bytes": 9104
+      },
+      "Exhibit:TankStarterB:WaterFill": {
+        "PieceId": "Exhibit:TankStarterB:WaterFill",
+        "Role": "SeparateWatertightWaterFillVolume",
+        "Triangles": 496,
+        "BoundsBlender": [
+          [
+            -4.436999797821045,
+            -3.5369999408721924,
+            1.1510000228881836
+          ],
+          [
+            4.436999797821045,
+            3.5369999408721924,
+            5.504000186920166
+          ]
+        ],
+        "MaxHorizontalRadius": 4.436999797821045,
+        "ActualObject": "Exhibit_TankStarterB_WaterFill",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_WaterFill.glb",
+        "SHA256": "ab8a7a7186b1b0ee8d5e808536aae41063a03e9a06e31db42ca2b77857e15708",
+        "Bytes": 24560
+      },
+      "Exhibit:TankStarterB:SubstratePanel:01": {
+        "PieceId": "Exhibit:TankStarterB:SubstratePanel:01",
+        "Role": "IndependentShallowSubstrateLeaf",
+        "Triangles": 104,
+        "BoundsBlender": [
+          [
+            -4.360000133514404,
+            -3.4600000381469727,
+            1.1399999856948853
+          ],
+          [
+            0.0,
+            3.4600000381469727,
+            1.4010000228881836
+          ]
+        ],
+        "MaxHorizontalRadius": 4.360000133514404,
+        "ActualObject": "Exhibit_TankStarterB_SubstratePanel_01",
+        "Materials": [
+          "WarmPaleHabitatSubstrate"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_SubstratePanel_01.glb",
+        "SHA256": "d83dfaaeab35a76cefca0142958e5c7d9c7d171eaf5e7a585f269d555ae0ed93",
+        "Bytes": 5812
+      },
+      "Exhibit:TankStarterB:SubstratePanel:02": {
+        "PieceId": "Exhibit:TankStarterB:SubstratePanel:02",
+        "Role": "IndependentShallowSubstrateLeaf",
+        "Triangles": 104,
+        "BoundsBlender": [
+          [
+            0.0,
+            -3.4600000381469727,
+            1.1399999856948853
+          ],
+          [
+            4.360000133514404,
+            3.4600000381469727,
+            1.4010000228881836
+          ]
+        ],
+        "MaxHorizontalRadius": 4.360000133514404,
+        "ActualObject": "Exhibit_TankStarterB_SubstratePanel_02",
+        "Materials": [
+          "SubtleAdjacentSubstrate"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_SubstratePanel_02.glb",
+        "SHA256": "0984a07006e69cdafb76f127ea1ee3576a890e34b7bbd3ad4108154e89c27375",
+        "Bytes": 5812
+      },
+      "Exhibit:TankStarterB:TankLight": {
+        "PieceId": "Exhibit:TankStarterB:TankLight",
+        "Role": "SeparatelyBoughtPerimeterGlowLight",
+        "Triangles": 400,
+        "BoundsBlender": [
+          [
+            -4.434999942779541,
+            -3.5350000858306885,
+            5.485000133514404
+          ],
+          [
+            4.434999942779541,
+            3.5350000858306885,
+            5.565000057220459
+          ]
+        ],
+        "MaxHorizontalRadius": 4.434999942779541,
+        "ActualObject": "Exhibit_TankStarterB_TankLight",
+        "Materials": [
+          "ActualSeparateBoughtTankLight"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_TankLight.glb",
+        "SHA256": "a87f530c5800fd06a9b6b7bedb9962de028d2599043a905d85bae5793ed1093a",
+        "Bytes": 18304
+      },
+      "Exhibit:TankStarterB:IdentityPlaque": {
+        "PieceId": "Exhibit:TankStarterB:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -0.6179999709129333,
+            3.2300000190734863,
+            0.48000001907348633
+          ],
+          [
+            0.9419999718666077,
+            3.489999771118164,
+            0.9600000381469727
+          ]
+        ],
+        "MaxHorizontalRadius": 3.6034299385436825,
+        "ActualObject": "Exhibit_TankStarterB_IdentityPlaque",
+        "Materials": [
+          "SoftIvoryIdentityPlaque"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_IdentityPlaque.glb",
+        "SHA256": "c09c7283a427973525a0002a3f91c4d8a24b23ebc7d409e1d9934a212a8f902f",
+        "Bytes": 9072
+      },
+      "Exhibit:TankStarterB:HabitatRock:01": {
+        "PieceId": "Exhibit:TankStarterB:HabitatRock:01",
+        "Role": "IndividualHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            -1.8557138442993164,
+            -2.9636144638061523,
+            1.3899999856948853
+          ],
+          [
+            -0.7446810603141785,
+            -2.439586639404297,
+            2.1068203449249268
+          ]
+        ],
+        "MaxHorizontalRadius": 3.362629978523577,
+        "ActualObject": "Exhibit_TankStarterB_HabitatRock_01",
+        "Materials": [
+          "HabitatSlate"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_HabitatRock_01.glb",
+        "SHA256": "40a5dd528d74cc4d8fcbaf3436b2b78ca3799a84e01ec91586dc1ecb3f8ca547",
+        "Bytes": 9672
+      },
+      "Exhibit:TankStarterB:HabitatRock:02": {
+        "PieceId": "Exhibit:TankStarterB:HabitatRock:02",
+        "Role": "IndividualHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            0.6822786331176758,
+            -2.9807357788085938,
+            1.3899999856948853
+          ],
+          [
+            1.8224399089813232,
+            -2.417232036590576,
+            1.9699428081512451
+          ]
+        ],
+        "MaxHorizontalRadius": 3.3409451963113708,
+        "ActualObject": "Exhibit_TankStarterB_HabitatRock_02",
+        "Materials": [
+          "WarmRiverStone"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_HabitatRock_02.glb",
+        "SHA256": "1e346ccae5783fe0e6dc1190d60f65e774c55b574286e711c3f7203dde17f569",
+        "Bytes": 9660
+      },
+      "Exhibit:TankStarterB:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankStarterB:HabitatPlant:01",
+        "Role": "IndividuallyBoughtDistinctBotanicalHabitat",
+        "Triangles": 364,
+        "BoundsBlender": [
+          [
+            -0.6777103543281555,
+            -2.9115965366363525,
+            1.3899999856948853
+          ],
+          [
+            -0.3957160711288452,
+            -2.5998945236206055,
+            2.9485363960266113
+          ]
+        ],
+        "MaxHorizontalRadius": 2.9669844420411193,
+        "ActualObject": "Exhibit_TankStarterB_HabitatPlant_01",
+        "Materials": [
+          "UnderwaterLivingPlant"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_HabitatPlant_01.glb",
+        "SHA256": "6b635df82826fb450af18046dbcb45d3bc0b9fbc31536cb650196eadb0dfafe0",
+        "Bytes": 20984
+      },
+      "Exhibit:TankStarterB:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankStarterB:HabitatPlant:02",
+        "Role": "IndividuallyBoughtDistinctBotanicalHabitat",
+        "Triangles": 364,
+        "BoundsBlender": [
+          [
+            0.4101620316505432,
+            -2.896374464035034,
+            1.3899999856948853
+          ],
+          [
+            0.7362700700759888,
+            -2.5986623764038086,
+            2.9366564750671387
+          ]
+        ],
+        "MaxHorizontalRadius": 2.9686000367454484,
+        "ActualObject": "Exhibit_TankStarterB_HabitatPlant_02",
+        "Materials": [
+          "DistinctHabitatPlant"
+        ],
+        "File": "models/TankStarterB/Near/Exhibit_TankStarterB_HabitatPlant_02.glb",
+        "SHA256": "e3b9e5d0654bdb48332514869148f320d6969f3c52959b164bb1825307826363",
+        "Bytes": 20980
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankStarterB/Near/TankStarterB_Assembled_ProofOnly.glb",
+      "SHA256": "95e2ac65465c7bc0b5f4126c91031b013e6b66ce5c5c2c426b87995e8ec48d43",
+      "Bytes": 258896
+    },
+    "Triangles": 4524,
+    "MaxLeafTriangles": 796
+  },
+  "LOD1": {
+    "Pieces": {
+      "Exhibit:TankStarterB:TankBase": {
+        "PieceId": "Exhibit:TankStarterB:TankBase",
+        "Role": "CompleteMoldedTankBase",
+        "Triangles": 412,
+        "BoundsBlender": [
+          [
+            -4.599999904632568,
+            -3.700000047683716,
+            -0.019999999552965164
+          ],
+          [
+            4.599999904632568,
+            3.700000047683716,
+            1.159999966621399
+          ]
+        ],
+        "MaxHorizontalRadius": 4.599999904632568,
+        "ActualObject": "Exhibit_TankStarterB_TankBase",
+        "Materials": [
+          "ArchitecturalBodyCeramic",
+          "ArchitecturalDeepSkirting",
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_TankBase_LOD1.glb",
+        "SHA256": "45938d7ae2c86b95526b34cc363ef2e4358515b5fb3683a3a35bb2681b9b152d",
+        "Bytes": 24480
+      },
+      "Exhibit:TankStarterB:BaseFrame": {
+        "PieceId": "Exhibit:TankStarterB:BaseFrame",
+        "Role": "SeatedLowerGlassFrame",
+        "Triangles": 208,
+        "BoundsBlender": [
+          [
+            -4.554999828338623,
+            -3.6549999713897705,
+            1.149999976158142
+          ],
+          [
+            4.554999828338623,
+            3.6549999713897705,
+            1.444000005722046
+          ]
+        ],
+        "MaxHorizontalRadius": 4.554999828338623,
+        "ActualObject": "Exhibit_TankStarterB_BaseFrame",
+        "Materials": [
+          "PearlCastGlazingSupport"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_BaseFrame_LOD1.glb",
+        "SHA256": "e49bcd615c6f9a95a99de72a43534704994af68ec213210f14c617248a4ede9a",
+        "Bytes": 10016
+      },
+      "Exhibit:TankStarterB:CrownFrame": {
+        "PieceId": "Exhibit:TankStarterB:CrownFrame",
+        "Role": "SeatedUpperCrownFrame",
+        "Triangles": 208,
+        "BoundsBlender": [
+          [
+            -4.574999809265137,
+            -3.674999952316284,
+            5.406000137329102
+          ],
+          [
+            4.574999809265137,
+            3.674999952316284,
+            5.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 4.574999809265137,
+        "ActualObject": "Exhibit_TankStarterB_CrownFrame",
+        "Materials": [
+          "PearlCastGlazingSupport"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_CrownFrame_LOD1.glb",
+        "SHA256": "c1a5ceb57c247b7d531c27fa240981ff1ca3604e20410e3966f711b9b047af2a",
+        "Bytes": 10020
+      },
+      "Exhibit:TankStarterB:Mullion:01": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:01",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            0.7749412059783936,
+            -3.6601338386535645,
+            1.190000057220459
+          ],
+          [
+            1.0250587463378906,
+            -3.549866199493408,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 3.800706119779305,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_01",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_01_LOD1.glb",
+        "SHA256": "5da1025a90804c7092aa9fc412355b6b8d296fd597e21cad9bc684044eff4605",
+        "Bytes": 4028
+      },
+      "Exhibit:TankStarterB:Mullion:02": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:02",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            3.9127564430236816,
+            -1.9377532005310059,
+            5.25
+          ],
+          [
+            4.13128662109375,
+            -1.6672468185424805,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.475513221272243,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_02",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_02_LOD1.glb",
+        "SHA256": "85321880a76762250c627609e7c960136f0cbbe05a72575be93d11e0debb190c",
+        "Bytes": 4012
+      },
+      "Exhibit:TankStarterB:Mullion:03": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:03",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            3.9118905067443848,
+            1.6667468547821045,
+            1.190000057220459
+          ],
+          [
+            4.132152557373047,
+            1.9382531642913818,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 4.476504839408654,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_03",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_03_LOD1.glb",
+        "SHA256": "5117e21b432618518aabd1079dd247fc9becf4db12342f9430bc836f87adeab2",
+        "Bytes": 4032
+      },
+      "Exhibit:TankStarterB:Mullion:04": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:04",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            0.7749422788619995,
+            3.5508663654327393,
+            5.25
+          ],
+          [
+            1.0250576734542847,
+            3.6591336727142334,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7997427363475427,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_04",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_04_LOD1.glb",
+        "SHA256": "5b8ccdd1c9dd4050f28560ac83d1a8d628b30023a84d8ce25f845e23c2e1907d",
+        "Bytes": 4016
+      },
+      "Exhibit:TankStarterB:Mullion:05": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:05",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -1.0250587463378906,
+            3.549866199493408,
+            1.190000057220459
+          ],
+          [
+            -0.7749412059783936,
+            3.6601338386535645,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 3.800706119779305,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_05",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_05_LOD1.glb",
+        "SHA256": "9979d2a4c52e2a9b35b804c5e3b3c8578534c477d0d910bfe7e27a4e835152e3",
+        "Bytes": 4036
+      },
+      "Exhibit:TankStarterB:Mullion:06": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:06",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.13128662109375,
+            1.6672468185424805,
+            5.25
+          ],
+          [
+            -3.9127564430236816,
+            1.9377532005310059,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 4.475513221272243,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_06",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_06_LOD1.glb",
+        "SHA256": "ec70a55271f0effb8e7cc2f3a9ecab753b65f4ee5870a6a03235875b9b815315",
+        "Bytes": 4020
+      },
+      "Exhibit:TankStarterB:Mullion:07": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:07",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.132152557373047,
+            -1.9382531642913818,
+            1.190000057220459
+          ],
+          [
+            -3.9118905067443848,
+            -1.6667468547821045,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 4.476504839408654,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_07",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_07_LOD1.glb",
+        "SHA256": "e6ef120801b0ba5f6f312ff1e3b5a35fd54fc66e326ce51c1a35ac6950af9299",
+        "Bytes": 4032
+      },
+      "Exhibit:TankStarterB:Mullion:08": {
+        "PieceId": "Exhibit:TankStarterB:Mullion:08",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -1.0250576734542847,
+            -3.6591336727142334,
+            5.25
+          ],
+          [
+            -0.7749422788619995,
+            -3.5508663654327393,
+            5.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7997427363475427,
+        "ActualObject": "Exhibit_TankStarterB_Mullion_08",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_Mullion_08_LOD1.glb",
+        "SHA256": "9baa28b8caba7130aaca0cc1496ef8af6cd566acc281abbfad8343d0c60b2746",
+        "Bytes": 4016
+      },
+      "Exhibit:TankStarterB:GlassPanel:01": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:01",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            0.8999999761581421,
+            -3.6449999809265137,
+            1.3960000276565552
+          ],
+          [
+            4.056662559509277,
+            -1.774999976158142,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_01",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_01_LOD1.glb",
+        "SHA256": "fff068494a32e60d71bee7e3835fcdaf5b8b6cb1c22a78117f7da7f39ac1ced7",
+        "Bytes": 3788
+      },
+      "Exhibit:TankStarterB:GlassPanel:02": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:02",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            3.9743902683258057,
+            -1.8224999904632568,
+            1.3960000276565552
+          ],
+          [
+            4.545000076293945,
+            1.8224999904632568,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000076293945,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_02",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_02_LOD1.glb",
+        "SHA256": "2398c0769b7bb0614a445638839e906c0450cd9f3ec0aec169f3e53ca5381177",
+        "Bytes": 3792
+      },
+      "Exhibit:TankStarterB:GlassPanel:03": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:03",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            0.8999999761581421,
+            1.774999976158142,
+            1.3960000276565552
+          ],
+          [
+            4.056662559509277,
+            3.6449999809265137,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_03",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_03_LOD1.glb",
+        "SHA256": "f836768d8f15cc0699842914927b74d29f4179ec50ad8be4fee36cc0654c0314",
+        "Bytes": 3792
+      },
+      "Exhibit:TankStarterB:GlassPanel:04": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:04",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -0.8999999761581421,
+            3.549999952316284,
+            1.3960000276565552
+          ],
+          [
+            0.8999999761581421,
+            3.6449999809265137,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7544673148183008,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_04",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_04_LOD1.glb",
+        "SHA256": "9c872318e63880540672be9bb88e9c7faf39a1c5aedb1aa33482c05490e393f8",
+        "Bytes": 2780
+      },
+      "Exhibit:TankStarterB:GlassPanel:05": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:05",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.056662559509277,
+            1.774999976158142,
+            1.3960000276565552
+          ],
+          [
+            -0.8999999761581421,
+            3.6449999809265137,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_05",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_05_LOD1.glb",
+        "SHA256": "e8126022ad8c1777ede7637874192f49de80b2fc2f848609533a0343ba4203b9",
+        "Bytes": 3796
+      },
+      "Exhibit:TankStarterB:GlassPanel:06": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:06",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.545000076293945,
+            -1.8224999904632568,
+            1.3960000276565552
+          ],
+          [
+            -3.9743902683258057,
+            1.8224999904632568,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.545000076293945,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_06",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_06_LOD1.glb",
+        "SHA256": "326acfbf393c9796381ca29e45e4ad8430993361ce4b58cbbdeffe076d233d55",
+        "Bytes": 3796
+      },
+      "Exhibit:TankStarterB:GlassPanel:07": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:07",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.056662559509277,
+            -3.6449999809265137,
+            1.3960000276565552
+          ],
+          [
+            -0.8999999761581421,
+            -1.774999976158142,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 4.447248288207319,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_07",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_07_LOD1.glb",
+        "SHA256": "49237f9bdc4d0d84829af9c143985ef0a23a01fd9392d56ec21b27929cd28664",
+        "Bytes": 3792
+      },
+      "Exhibit:TankStarterB:GlassPanel:08": {
+        "PieceId": "Exhibit:TankStarterB:GlassPanel:08",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -0.8999999761581421,
+            -3.6449999809265137,
+            1.3960000276565552
+          ],
+          [
+            0.8999999761581421,
+            -3.549999952316284,
+            5.5
+          ]
+        ],
+        "MaxHorizontalRadius": 3.7544673148183008,
+        "ActualObject": "Exhibit_TankStarterB_GlassPanel_08",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_GlassPanel_08_LOD1.glb",
+        "SHA256": "ce41b69cb21009b194f7c769a7b8a51a11b4b826b4ebc9b5d5ab29f478dc7305",
+        "Bytes": 2776
+      },
+      "Exhibit:TankStarterB:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankStarterB:LifeSupportUnit",
+        "Role": "RealIndividuallyBoughtLifeSupportHousing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -0.4480000138282776,
+            -3.504999876022339,
+            0.35999998450279236
+          ],
+          [
+            0.7720000147819519,
+            -3.174999952316284,
+            1.0199999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 3.5775848196593696,
+        "ActualObject": "Exhibit_TankStarterB_LifeSupportUnit",
+        "Materials": [
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_LifeSupportUnit_LOD1.glb",
+        "SHA256": "ad3c5f1d2b48990936213c8fa91101a831bc2150fcb43b813676af35d5d35e76",
+        "Bytes": 4876
+      },
+      "Exhibit:TankStarterB:WaterFill": {
+        "PieceId": "Exhibit:TankStarterB:WaterFill",
+        "Role": "SeparateWatertightWaterFillVolume",
+        "Triangles": 256,
+        "BoundsBlender": [
+          [
+            -4.436999797821045,
+            -3.5369999408721924,
+            1.1510000228881836
+          ],
+          [
+            4.436999797821045,
+            3.5369999408721924,
+            5.504000186920166
+          ]
+        ],
+        "MaxHorizontalRadius": 4.436999797821045,
+        "ActualObject": "Exhibit_TankStarterB_WaterFill",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_WaterFill_LOD1.glb",
+        "SHA256": "0abef9ef8243a29fca04282d95894496b93e01ed599ea50d03962a5d246c8231",
+        "Bytes": 13904
+      },
+      "Exhibit:TankStarterB:SubstratePanel:01": {
+        "PieceId": "Exhibit:TankStarterB:SubstratePanel:01",
+        "Role": "IndependentShallowSubstrateLeaf",
+        "Triangles": 56,
+        "BoundsBlender": [
+          [
+            -4.360000133514404,
+            -3.4600000381469727,
+            1.1399999856948853
+          ],
+          [
+            0.0,
+            3.4600000381469727,
+            1.4010000228881836
+          ]
+        ],
+        "MaxHorizontalRadius": 4.360000133514404,
+        "ActualObject": "Exhibit_TankStarterB_SubstratePanel_01",
+        "Materials": [
+          "WarmPaleHabitatSubstrate"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_SubstratePanel_01_LOD1.glb",
+        "SHA256": "099e3f9f3b4c15279b36ed53261d9f88923dbe4db8a913b64bb763dee2470550",
+        "Bytes": 3796
+      },
+      "Exhibit:TankStarterB:SubstratePanel:02": {
+        "PieceId": "Exhibit:TankStarterB:SubstratePanel:02",
+        "Role": "IndependentShallowSubstrateLeaf",
+        "Triangles": 56,
+        "BoundsBlender": [
+          [
+            0.0,
+            -3.4600000381469727,
+            1.1399999856948853
+          ],
+          [
+            4.360000133514404,
+            3.4600000381469727,
+            1.4010000228881836
+          ]
+        ],
+        "MaxHorizontalRadius": 4.360000133514404,
+        "ActualObject": "Exhibit_TankStarterB_SubstratePanel_02",
+        "Materials": [
+          "SubtleAdjacentSubstrate"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_SubstratePanel_02_LOD1.glb",
+        "SHA256": "38560b7019615ddb0fbfa00f4787e0a50933f849dbecaa04ed9190f199e764f8",
+        "Bytes": 3796
+      },
+      "Exhibit:TankStarterB:TankLight": {
+        "PieceId": "Exhibit:TankStarterB:TankLight",
+        "Role": "SeparatelyBoughtPerimeterGlowLight",
+        "Triangles": 208,
+        "BoundsBlender": [
+          [
+            -4.434999942779541,
+            -3.5350000858306885,
+            5.485000133514404
+          ],
+          [
+            4.434999942779541,
+            3.5350000858306885,
+            5.565000057220459
+          ]
+        ],
+        "MaxHorizontalRadius": 4.434999942779541,
+        "ActualObject": "Exhibit_TankStarterB_TankLight",
+        "Materials": [
+          "ActualSeparateBoughtTankLight"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_TankLight_LOD1.glb",
+        "SHA256": "5c3ef08261c558144b6563d5a993cbdb1913b7f0284c81009499fc315b77a789",
+        "Bytes": 10240
+      },
+      "Exhibit:TankStarterB:IdentityPlaque": {
+        "PieceId": "Exhibit:TankStarterB:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -0.6179999709129333,
+            3.2300000190734863,
+            0.48000001907348633
+          ],
+          [
+            0.9419999718666077,
+            3.489999771118164,
+            0.9600000381469727
+          ]
+        ],
+        "MaxHorizontalRadius": 3.6034299385436825,
+        "ActualObject": "Exhibit_TankStarterB_IdentityPlaque",
+        "Materials": [
+          "SoftIvoryIdentityPlaque"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_IdentityPlaque_LOD1.glb",
+        "SHA256": "93633b4c871433e1d9d338555b2fba782e4c3dc9106bec1167556004b5ffb6b8",
+        "Bytes": 4844
+      },
+      "Exhibit:TankStarterB:HabitatRock:01": {
+        "PieceId": "Exhibit:TankStarterB:HabitatRock:01",
+        "Role": "IndividualHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            -1.7613732814788818,
+            -2.9469211101531982,
+            1.3899999856948853
+          ],
+          [
+            -0.8370374441146851,
+            -2.433814525604248,
+            2.1068203449249268
+          ]
+        ],
+        "MaxHorizontalRadius": 3.2810842594776273,
+        "ActualObject": "Exhibit_TankStarterB_HabitatRock_01",
+        "Materials": [
+          "HabitatSlate"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_HabitatRock_01_LOD1.glb",
+        "SHA256": "e2327e8849088542404e2e60852739caaa33c61a1679ece9589de046c8f7c8e5",
+        "Bytes": 3544
+      },
+      "Exhibit:TankStarterB:HabitatRock:02": {
+        "PieceId": "Exhibit:TankStarterB:HabitatRock:02",
+        "Role": "IndividualHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            0.7628020644187927,
+            -2.934096574783325,
+            1.3899999856948853
+          ],
+          [
+            1.722046136856079,
+            -2.4318437576293945,
+            1.9699428081512451
+          ]
+        ],
+        "MaxHorizontalRadius": 3.3283144536104463,
+        "ActualObject": "Exhibit_TankStarterB_HabitatRock_02",
+        "Materials": [
+          "WarmRiverStone"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_HabitatRock_02_LOD1.glb",
+        "SHA256": "da62d303613b0b3cb691e8ecf7abb7e79a89c89decdaa38f24a113f6aeda52d4",
+        "Bytes": 3528
+      },
+      "Exhibit:TankStarterB:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankStarterB:HabitatPlant:01",
+        "Role": "IndividuallyBoughtDistinctBotanicalHabitat",
+        "Triangles": 140,
+        "BoundsBlender": [
+          [
+            -0.6715608239173889,
+            -2.8632569313049316,
+            1.3899999856948853
+          ],
+          [
+            -0.39833325147628784,
+            -2.6119842529296875,
+            2.9485363960266113
+          ]
+        ],
+        "MaxHorizontalRadius": 2.9074491179755917,
+        "ActualObject": "Exhibit_TankStarterB_HabitatPlant_01",
+        "Materials": [
+          "UnderwaterLivingPlant"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_HabitatPlant_01_LOD1.glb",
+        "SHA256": "6e38a26295b9bdd533f9183f7a4e7fcf507e0d6d0a68b7d441fd6fd7da06623c",
+        "Bytes": 8884
+      },
+      "Exhibit:TankStarterB:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankStarterB:HabitatPlant:02",
+        "Role": "IndividuallyBoughtDistinctBotanicalHabitat",
+        "Triangles": 140,
+        "BoundsBlender": [
+          [
+            0.4205417335033417,
+            -2.8702564239501953,
+            1.3899999856948853
+          ],
+          [
+            0.7331682443618774,
+            -2.594963788986206,
+            2.9366564750671387
+          ]
+        ],
+        "MaxHorizontalRadius": 2.9336930499452927,
+        "ActualObject": "Exhibit_TankStarterB_HabitatPlant_02",
+        "Materials": [
+          "DistinctHabitatPlant"
+        ],
+        "File": "models/TankStarterB/LOD1/Exhibit_TankStarterB_HabitatPlant_02_LOD1.glb",
+        "SHA256": "daa0e7bc48a14b3b918c9a4507d950b28545e03f8d6433e8d38cf9b29a06f31a",
+        "Bytes": 8880
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankStarterB/LOD1/TankStarterB_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "89f6505755e96609d397e464143e7e388b4272565deebb5f94f7bc76222eed23",
+      "Bytes": 151048
+    },
+    "Triangles": 2340,
+    "MaxLeafTriangles": 412
+  },
+  "NoBakedSpecimensOrPrices": true,
+  "SeparateAssembledProofNotPurchaseAsset": true
+}

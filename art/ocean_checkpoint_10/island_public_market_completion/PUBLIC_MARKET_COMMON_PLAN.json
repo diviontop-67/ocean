@@ -1,0 +1,734 @@
+{
+  "Schema": "TempestTidePublicMarketIslandVisualCandidateV1",
+  "ExactPredecessorCommonIslandPlanSHA256": "ce24b6ea5dfe9c39571c999d59ab614ff553f6d8526f11b1e663ebfdcdc0fdfb",
+  "ExactPredecessorWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactPredecessorWorldBuilderSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+  "ExactNewPrivateUnifiedPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "NoPrivatePlotArchitectureChanged": true,
+  "GroundNormalizedY": 0,
+  "SourceRuntimeGroundY": 3,
+  "ActualSixOriginalPlotReserves": [
+    {
+      "Id": "Plot01",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -114,
+        17,
+        -42,
+        99
+      ],
+      "Entrance": [
+        -78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot02",
+      "Center": [
+        0,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -36,
+        17,
+        36,
+        99
+      ],
+      "Entrance": [
+        0,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot03",
+      "Center": [
+        78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        42,
+        17,
+        114,
+        99
+      ],
+      "Entrance": [
+        78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot04",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -114,
+        -99,
+        -42,
+        -17
+      ],
+      "Entrance": [
+        -78,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot05",
+      "Center": [
+        0,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -36,
+        -99,
+        36,
+        -17
+      ],
+      "Entrance": [
+        0,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot06",
+      "Center": [
+        78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        42,
+        -99,
+        114,
+        -17
+      ],
+      "Entrance": [
+        78,
+        -17.799999999999997
+      ]
+    }
+  ],
+  "ActualExistingMerchantStations": [
+    {
+      "Id": "FrameDealer",
+      "Interact": [
+        -88,
+        -6
+      ],
+      "Stand": [
+        -88,
+        -10
+      ]
+    },
+    {
+      "Id": "FrameEngineer",
+      "Interact": [
+        -29,
+        6
+      ],
+      "Stand": [
+        -29,
+        10
+      ]
+    },
+    {
+      "Id": "UtilityDealer",
+      "Interact": [
+        29,
+        -6
+      ],
+      "Stand": [
+        29,
+        -10
+      ]
+    },
+    {
+      "Id": "GearDealer",
+      "Interact": [
+        88,
+        6
+      ],
+      "Stand": [
+        88,
+        10
+      ]
+    }
+  ],
+  "MarketCanopies": [
+    {
+      "Id": "FrameDealer",
+      "SignText": "Sub Sales",
+      "RoofKind": "Gable",
+      "Accent": "MarineBlue",
+      "Timber": "HoneyOak",
+      "ExactNativeOutfitKey": "Visitor_Collector_A",
+      "PlacementLocalRobloxXYZ": [
+        -88,
+        0,
+        -10
+      ],
+      "YawDegrees": 180,
+      "ExactNativeStandAbsoluteY": 3.15,
+      "ExactNativeInteractXZ": [
+        -88,
+        -6
+      ],
+      "ActualProtectedStandRelativeXZ": [
+        -1.85,
+        -1.85,
+        1.85,
+        1.85
+      ],
+      "LocalRoofBoxXZ": [
+        -2.65,
+        -1.75,
+        2.65,
+        4.75
+      ],
+      "WorldConservativeRoofBoxXZ": [
+        -90.65,
+        -14.75,
+        -85.35,
+        -8.25
+      ],
+      "MinimumHeadClearanceAboveGround": 6.55,
+      "NoChangedInteractionOrCollisionAuthority": true
+    },
+    {
+      "Id": "FrameEngineer",
+      "SignText": "Frame Engineer",
+      "RoofKind": "LeanTo",
+      "Accent": "ClayRose",
+      "Timber": "DarkOak",
+      "ExactNativeOutfitKey": "Visitor_Explorer_B",
+      "PlacementLocalRobloxXYZ": [
+        -29,
+        0,
+        10
+      ],
+      "YawDegrees": 0,
+      "ExactNativeStandAbsoluteY": 3.15,
+      "ExactNativeInteractXZ": [
+        -29,
+        6
+      ],
+      "ActualProtectedStandRelativeXZ": [
+        -1.85,
+        -1.85,
+        1.85,
+        1.85
+      ],
+      "LocalRoofBoxXZ": [
+        -2.65,
+        -1.75,
+        2.65,
+        4.75
+      ],
+      "WorldConservativeRoofBoxXZ": [
+        -31.65,
+        8.25,
+        -26.35,
+        14.75
+      ],
+      "MinimumHeadClearanceAboveGround": 6.55,
+      "NoChangedInteractionOrCollisionAuthority": true
+    },
+    {
+      "Id": "UtilityDealer",
+      "SignText": "Utilities",
+      "RoofKind": "Hip",
+      "Accent": "GardenGreen",
+      "Timber": "HoneyOak",
+      "ExactNativeOutfitKey": "Visitor_Casual_A",
+      "PlacementLocalRobloxXYZ": [
+        29,
+        0,
+        -10
+      ],
+      "YawDegrees": 180,
+      "ExactNativeStandAbsoluteY": 3.15,
+      "ExactNativeInteractXZ": [
+        29,
+        -6
+      ],
+      "ActualProtectedStandRelativeXZ": [
+        -1.85,
+        -1.85,
+        1.85,
+        1.85
+      ],
+      "LocalRoofBoxXZ": [
+        -2.65,
+        -1.75,
+        2.65,
+        4.75
+      ],
+      "WorldConservativeRoofBoxXZ": [
+        26.35,
+        -14.75,
+        31.65,
+        -8.25
+      ],
+      "MinimumHeadClearanceAboveGround": 6.55,
+      "NoChangedInteractionOrCollisionAuthority": true
+    },
+    {
+      "Id": "GearDealer",
+      "SignText": "Explorer Gear",
+      "RoofKind": "AsymmetricGable",
+      "Accent": "DenimBlue",
+      "Timber": "DarkOak",
+      "ExactNativeOutfitKey": "Visitor_Explorer_A",
+      "PlacementLocalRobloxXYZ": [
+        88,
+        0,
+        10
+      ],
+      "YawDegrees": 0,
+      "ExactNativeStandAbsoluteY": 3.15,
+      "ExactNativeInteractXZ": [
+        88,
+        6
+      ],
+      "ActualProtectedStandRelativeXZ": [
+        -1.85,
+        -1.85,
+        1.85,
+        1.85
+      ],
+      "LocalRoofBoxXZ": [
+        -2.65,
+        -1.75,
+        2.65,
+        4.75
+      ],
+      "WorldConservativeRoofBoxXZ": [
+        85.35,
+        8.25,
+        90.65,
+        14.75
+      ],
+      "MinimumHeadClearanceAboveGround": 6.55,
+      "NoChangedInteractionOrCollisionAuthority": true
+    }
+  ],
+  "AdditionalNativeStandApproachVerificationRoutes": [
+    {
+      "Id": "FrameDealer_ActualInteractToStand",
+      "Points": [
+        [
+          -88,
+          -6
+        ],
+        [
+          -88,
+          -10
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "FrameEngineer_ActualInteractToStand",
+      "Points": [
+        [
+          -29,
+          6
+        ],
+        [
+          -29,
+          10
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "UtilityDealer_ActualInteractToStand",
+      "Points": [
+        [
+          29,
+          -6
+        ],
+        [
+          29,
+          -10
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "GearDealer_ActualInteractToStand",
+      "Points": [
+        [
+          88,
+          6
+        ],
+        [
+          88,
+          10
+        ]
+      ],
+      "HalfWidth": 1.25
+    }
+  ],
+  "ActualExistingProtectedRoutes": [
+    {
+      "Id": "PromenadeToBoard",
+      "Points": [
+        [
+          -115,
+          0
+        ],
+        [
+          125,
+          0
+        ],
+        [
+          133,
+          0
+        ]
+      ],
+      "HalfWidth": 3.0
+    },
+    {
+      "Id": "Plot01_Entrance",
+      "Points": [
+        [
+          -78,
+          0
+        ],
+        [
+          -78,
+          17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot02_Entrance",
+      "Points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot03_Entrance",
+      "Points": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot04_Entrance",
+      "Points": [
+        [
+          -78,
+          0
+        ],
+        [
+          -78,
+          -17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot05_Entrance",
+      "Points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot06_Entrance",
+      "Points": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          -17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "FrameDealer_Approach",
+      "Points": [
+        [
+          -88,
+          0
+        ],
+        [
+          -88,
+          -6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "FrameEngineer_Approach",
+      "Points": [
+        [
+          -29,
+          0
+        ],
+        [
+          -29,
+          6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "UtilityDealer_Approach",
+      "Points": [
+        [
+          29,
+          0
+        ],
+        [
+          29,
+          -6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "GearDealer_Approach",
+      "Points": [
+        [
+          88,
+          0
+        ],
+        [
+          88,
+          6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "SharedShopApproach-1",
+      "Points": [
+        [
+          -104,
+          0
+        ],
+        [
+          -108,
+          -9
+        ],
+        [
+          -109,
+          -9
+        ]
+      ],
+      "HalfWidth": 1.2
+    },
+    {
+      "Id": "InterPlotWalk-38.7_-1",
+      "Points": [
+        [
+          -38.7,
+          -17
+        ],
+        [
+          -38.7,
+          -98
+        ]
+      ],
+      "HalfWidth": 1.05
+    },
+    {
+      "Id": "InterPlotWalk38.7_-1",
+      "Points": [
+        [
+          38.7,
+          -17
+        ],
+        [
+          38.7,
+          -98
+        ]
+      ],
+      "HalfWidth": 1.05
+    },
+    {
+      "Id": "SharedShopApproach1",
+      "Points": [
+        [
+          -104,
+          0
+        ],
+        [
+          -108,
+          9
+        ],
+        [
+          -109,
+          9
+        ]
+      ],
+      "HalfWidth": 1.2
+    },
+    {
+      "Id": "InterPlotWalk-38.7_1",
+      "Points": [
+        [
+          -38.7,
+          17
+        ],
+        [
+          -38.7,
+          98
+        ]
+      ],
+      "HalfWidth": 1.05
+    },
+    {
+      "Id": "InterPlotWalk38.7_1",
+      "Points": [
+        [
+          38.7,
+          17
+        ],
+        [
+          38.7,
+          98
+        ]
+      ],
+      "HalfWidth": 1.05
+    }
+  ],
+  "FlatPublicInlays": [
+    {
+      "Id": "PublicEntryPlaza_Plot01",
+      "CenterXZ": [
+        -78,
+        10.8
+      ],
+      "Radius": 2.3,
+      "Accent": "SeaTeal",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PublicEntryPlaza_Plot02",
+      "CenterXZ": [
+        0,
+        10.8
+      ],
+      "Radius": 2.3,
+      "Accent": "WarmGold",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PublicEntryPlaza_Plot03",
+      "CenterXZ": [
+        78,
+        10.8
+      ],
+      "Radius": 2.3,
+      "Accent": "OceanNavy",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PublicEntryPlaza_Plot04",
+      "CenterXZ": [
+        -78,
+        -10.8
+      ],
+      "Radius": 2.3,
+      "Accent": "SeaTeal",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PublicEntryPlaza_Plot05",
+      "CenterXZ": [
+        0,
+        -10.8
+      ],
+      "Radius": 2.3,
+      "Accent": "WarmGold",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PublicEntryPlaza_Plot06",
+      "CenterXZ": [
+        78,
+        -10.8
+      ],
+      "Radius": 2.3,
+      "Accent": "OceanNavy",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PromenadeMeetingInlay_-52",
+      "CenterXZ": [
+        -52,
+        0
+      ],
+      "Radius": 2.72,
+      "Accent": "WarmGold",
+      "GroundOnly": true
+    },
+    {
+      "Id": "PromenadeMeetingInlay_52",
+      "CenterXZ": [
+        52,
+        0
+      ],
+      "Radius": 2.72,
+      "Accent": "SeaTeal",
+      "GroundOnly": true
+    }
+  ],
+  "PlanBoxChecks": 384,
+  "NativeAppearance": {
+    "ActualRuntimeFactory": "VisitorAvatarFactory genuine R15 required by current source MerchantAvatarReady",
+    "FactorySourceSHA256": "04c7fbedaf6c7c5ba14ac2a82275306c72788da23ac0a2c3e56b0e553b4aabad",
+    "InteractionContextSourceSHA256": "d5c424c8fa8a118c138861b8921eb099ec487ca5c4789fddf0f37a1e5134ec63",
+    "NoFabricatedNPCVisualReadiness": true,
+    "NoR6NativeClaim": true,
+    "ResearchServicesPreserveExactApprovedCompactShopAssets": true
+  },
+  "AllExistingPublicAssetSourceBytesPreserved": true,
+  "NativeValidated": false,
+  "VisualOnlyNoCollisionOrAuthorityChange": true
+}

@@ -1,0 +1,85 @@
+{
+  "family": "West Sunlit Palace Garden Ruins",
+  "count": 1,
+  "source_only": true,
+  "native_verified": false,
+  "candidate_position": [
+    -170,
+    -26.96,
+    88
+  ],
+  "candidate_yaw": 33,
+  "actual_geometry_acceptance": "Root inspected whole fresh raw hero+approach, 189/124 grounded components, actual source reimport PASS5636/2804; zero delta",
+  "rows": [
+    {
+      "path": "source/build_sunlit_palace.py",
+      "sha256": "2d154cee5c54ec90079888753bdf7f47175ef586b89a94a29a58a3fffbbd21c8",
+      "bytes": 10963
+    },
+    {
+      "path": "source/check_connected_components.py",
+      "sha256": "a051511fd95a096e79f1b98738d556237a84ea22549ad214decfdfeffe91eee7",
+      "bytes": 2195
+    },
+    {
+      "path": "source/render_actual_raw.py",
+      "sha256": "6d4b1dcf322bfd1df1f2b64bf0ffdf7a4b60605a076073950f996c75c9201ae3",
+      "bytes": 2134
+    },
+    {
+      "path": "source/verify_actual_roundtrip.py",
+      "sha256": "956814689cbbc2dfe0dbd85348f9468535be5b34dd6e4cebeb1d8732ec2a5da3",
+      "bytes": 3222
+    },
+    {
+      "path": "models/WestSunlit_PalaceRuins_lod1.blend",
+      "sha256": "fe4f9c37607191fe94473ec26098bb5c1cf144e06147ef300d97957cee26fefa",
+      "bytes": 134598
+    },
+    {
+      "path": "models/WestSunlit_PalaceRuins_near.blend",
+      "sha256": "d9332ec1d0066d31c4a460725c7040b1f6713fab76b2b49361842141d883eb77",
+      "bytes": 169642
+    },
+    {
+      "path": "models/WestSunlit_PalaceRuins_lod1.glb",
+      "sha256": "564cb3490aeadc72b14ba838317de810613d06daf15b37affd0b2dea5751463d",
+      "bytes": 169428
+    },
+    {
+      "path": "models/WestSunlit_PalaceRuins_near.glb",
+      "sha256": "77114736a7c083b2da46f032952fec0154c44b00b95e70b698ce688175bad08f",
+      "bytes": 322436
+    },
+    {
+      "path": "reports/WestSunlit_PalaceRuins_lod1_source.json",
+      "sha256": "8c64cdab63305316ec9b63637124e844e34619ca09d72b00dc02eee4cd1f38f6",
+      "bytes": 1533
+    },
+    {
+      "path": "reports/WestSunlit_PalaceRuins_near_source.json",
+      "sha256": "d3bf0f0657cc75e61ab3ab2fd826cde255b2432d7c9c6385699d140cf87f44c4",
+      "bytes": 1539
+    },
+    {
+      "path": "reports/ACTUAL_COMPONENT_CONTACT_GRAPH.json",
+      "sha256": "43053a67a4f16695c31eb0f1ead8458b7f47b604d33c25c1534bdbf59108970d",
+      "bytes": 278
+    },
+    {
+      "path": "reports/EXACT_ACTUAL_GLBS_ROUNDTRIP.json",
+      "sha256": "60f9849a7baa4677323fe0e7394d3c152aabd0033a63468e6c6dbc387af9cad8",
+      "bytes": 15990
+    },
+    {
+      "path": "previews/Sunlit_Palace_APPROACH_ACTUAL.png",
+      "sha256": "ab0c3477c8aff153e54d343d7d8f6520fc1b71e084eb97572a9739f0d4e76c89",
+      "bytes": 1239398
+    },
+    {
+      "path": "previews/Sunlit_Palace_HERO_ACTUAL.png",
+      "sha256": "c4c65acb015488550e231c2fbc827b81d35dd8fbfb5f0fd359134c2414ccce26",
+      "bytes": 1967688
+    }
+  ]
+}

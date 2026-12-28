@@ -1,0 +1,141 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoLiveActivation": true,
+  "VisualReviewStatus": "Root accepted exact semicircular approach geometry; full reservoir view uses same exact frozen raw and independently certified expanded full-volume fish pose. Both are offline actual Blender previews.",
+  "ExactGeometryWhitelistSHA256": "e2826caf6ed633609ac8a8777916bc2df48005dda9315e78635c38fcb60e3ea2",
+  "ExactCurrentArtistManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+  "ExactActualGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+  "ExactIndependentFullExpanded24StudBossContinuousFitSHA256": "8a30bea0936515a04a82c417dbfc06dd28782f202256145839561e36b2838e04",
+  "ExactDenoisingCodeSHA256": "dc1bbd53d1243f5a88d3004f0a96af501a594033bfb14aa497266d531af04570",
+  "Rows": [
+    {
+      "View": "SemicircularApproach",
+      "ActualRawPNG": "preview/TankApexA_Semicircle_Actual_SemicircularApproach.png",
+      "ActualRawPNGSHA256": "6c2d51e6a5ab81be68b82ee74086824d0e1617e5b67ecab61ebd4aa625449153",
+      "DenoisedPNG": "preview/TankApexA_Semicircle_Actual_SemicircularApproach_Denoised.png",
+      "DenoisedPNGSHA256": "c32a4d887d8da91fdb81420826fc7b810d45ce6518084497582cbb5e37df811c",
+      "ActualRenderMetadataSHA256": "f875e97c23c80db7038abc2d0f3b7811183ab8e07f0b19c68c0db63bfc65c4b0",
+      "ActualRendererSourceSHA256": "ee4e439421f37faf27910fd88c84fc7b7f8b0eab1bc86fb87fbb743048144b91",
+      "ActualTankSourceGLBSHA256": "75090ffb95f0ef686256442d162d6612bf942691814e37131ea600c51e29f8c1",
+      "ActualEvaluatedFishPose": {
+        "PreviewOnly": true,
+        "ActualApprovedMiremawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+        "ActualSourceSampleFileSHA256": "8b456d558e0acff68dacd4be0c9ab32592df50d51fabb4f970329b4a6145e012",
+        "ActualSourcePoseIndex": 128,
+        "SourceMode": {
+          "Reduced": false,
+          "Speed": 0.45
+        },
+        "OrbitSampleA": 1.5707963267948966,
+        "ActualScale": 0.3833443824842138,
+        "CenterTankBlender": [
+          1.714505461270337e-16,
+          -0.8076013326644897,
+          13.32581615447998
+        ],
+        "ActualPoseBoundsTankBlender": [
+          [
+            -3.663803385616676,
+            -12.250432418390403,
+            9.772636722129704
+          ],
+          [
+            4.621696482343658,
+            10.041684692935505,
+            16.87899558537964
+          ]
+        ],
+        "ActualPriorContinuousTranslationProofSHA256": "d75d6b7b4679a718c945bd10b354414e8120ccce5f73f7ee56e5ffe28ba153f1",
+        "ActualExpandedCertifiedSubsetContinuousFitSHA256": "955f11b6a97dcf3a11b0c93947dca9e69cf7ec66acd8d58316e13676a8c70549",
+        "ActualPreviewUsesCertified18Point9x11x27Point4SubsetWithinLarger20x11x28Point8PhysicalWater": true,
+        "ExpandedMarkerProposedSourceOnly": true
+      },
+      "NonGenerativeNoiseFilteringOnly": true
+    },
+    {
+      "View": "FullReservoir",
+      "ActualRawPNG": "preview/TankApexA_Semicircle_Actual_FullReservoir.png",
+      "ActualRawPNGSHA256": "4e6498ff1888e7d7c064f635a1ef38dd98e10f4612fd71558d60161d3180c69c",
+      "DenoisedPNG": "preview/TankApexA_Semicircle_Actual_FullReservoir_Denoised.png",
+      "DenoisedPNGSHA256": "3652ed4b7da75e76a5c7804c990007f114917a27e1040b7e2d9cc22454ef2e48",
+      "ActualRenderMetadataSHA256": "57543ad6321f68c2a429f7f3e8a2fc74ca05ce6f57448491332d9803c2e7177b",
+      "ActualRendererSourceSHA256": "c1dc60d34aee1d59c1b50efce5eeb5f94516cd6a227d35c124f3e250a84c0c37",
+      "ActualTankSourceGLBSHA256": "75090ffb95f0ef686256442d162d6612bf942691814e37131ea600c51e29f8c1",
+      "ActualEvaluatedFishPose": {
+        "PreviewOnly": true,
+        "ActualApprovedMiremawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+        "ActualSourceSampleFileSHA256": "8b456d558e0acff68dacd4be0c9ab32592df50d51fabb4f970329b4a6145e012",
+        "ActualSourcePoseIndex": 128,
+        "SourceMode": {
+          "Reduced": false,
+          "Speed": 0.45
+        },
+        "OrbitSampleA": 1.5707963267948966,
+        "ActualScale": 0.3997334541024128,
+        "CenterTankBlender": [
+          1.714505461270337e-16,
+          -0.8500000238418579,
+          13.32581615447998
+        ],
+        "ActualPoseBoundsTankBlender": [
+          [
+            -3.820441508894147,
+            -12.78204625773131,
+            9.620727725574199
+          ],
+          [
+            4.819287431589878,
+            10.463125188503001,
+            17.030903433333748
+          ]
+        ],
+        "ActualPriorContinuousTranslationProofSHA256": "d75d6b7b4679a718c945bd10b354414e8120ccce5f73f7ee56e5ffe28ba153f1",
+        "ActualExpandedFullContinuousFitSHA256": "8a30bea0936515a04a82c417dbfc06dd28782f202256145839561e36b2838e04",
+        "ActualPreviewUsesCertified20x11x28Point8PhysicalWaterFit": true,
+        "ExpandedMarkerProposedSourceOnly": true
+      },
+      "NonGenerativeNoiseFilteringOnly": true
+    }
+  ],
+  "ExactFileCount": 6,
+  "ExactByteCount": 4728263,
+  "Files": [
+    {
+      "File": "preview/TankApexA_Semicircle_Actual_SemicircularApproach.png",
+      "SHA256": "6c2d51e6a5ab81be68b82ee74086824d0e1617e5b67ecab61ebd4aa625449153",
+      "Bytes": 1653082,
+      "Role": "Actual Blender raw render of exact new source"
+    },
+    {
+      "File": "preview/TankApexA_Semicircle_Actual_SemicircularApproach.json",
+      "SHA256": "f875e97c23c80db7038abc2d0f3b7811183ab8e07f0b19c68c0db63bfc65c4b0",
+      "Bytes": 2079,
+      "Role": "Exact actual source render and evaluated fish pose metadata"
+    },
+    {
+      "File": "preview/TankApexA_Semicircle_Actual_SemicircularApproach_Denoised.png",
+      "SHA256": "c32a4d887d8da91fdb81420826fc7b810d45ce6518084497582cbb5e37df811c",
+      "Bytes": 996610,
+      "Role": "Non-generative pixel-filter derivative; original actual raw preserved"
+    },
+    {
+      "File": "preview/TankApexA_Semicircle_Actual_FullReservoir.png",
+      "SHA256": "4e6498ff1888e7d7c064f635a1ef38dd98e10f4612fd71558d60161d3180c69c",
+      "Bytes": 1397569,
+      "Role": "Actual Blender raw render of exact new source"
+    },
+    {
+      "File": "preview/TankApexA_Semicircle_Actual_FullReservoir.json",
+      "SHA256": "57543ad6321f68c2a429f7f3e8a2fc74ca05ce6f57448491332d9803c2e7177b",
+      "Bytes": 1999,
+      "Role": "Exact actual source render and evaluated fish pose metadata"
+    },
+    {
+      "File": "preview/TankApexA_Semicircle_Actual_FullReservoir_Denoised.png",
+      "SHA256": "3652ed4b7da75e76a5c7804c990007f114917a27e1040b7e2d9cc22454ef2e48",
+      "Bytes": 676924,
+      "Role": "Non-generative pixel-filter derivative; original actual raw preserved"
+    }
+  ]
+}

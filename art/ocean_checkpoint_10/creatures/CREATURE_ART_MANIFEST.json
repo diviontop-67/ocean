@@ -1,0 +1,2101 @@
+{
+  "formatVersion": 1,
+  "sourceOnly": true,
+  "publishedToRoblox": false,
+  "nativeStudioVerified": false,
+  "axis": "Blender +X nose and +Z up; glTF +X nose and +Y up; centered source canonical studs",
+  "scope": "Seven canonical current creature keys (six fish plus Miremaw), and one independent user-approved visual angelfish candidate. Do not auto-add new species/loot/quest/habitat.",
+  "style": "Fisch/Abyss-inspired original faceted low-poly color blocks, no copied mesh/pixels, ordinary no realistic scales, restored recognizable prior glossy eye style with shared local body/eye vertices, no separate protruding eye or brow. Angler boss custom giant mouth, integrated shared skull-eye apertures, organically sculpted brow, jagged posterior fins and bony ridges, exact weak plate anchors and authored Jaw/Lure.",
+  "nativeRequirements": "Import exact canonical GLB model/skin names under existing template registry, confirm Bone names/world basis; existing CreatureMotion body/fin names only. Jaw and Lure have actual authored clips, but native runtime does not yet animate optional bones and no real gameplay jaw clamp or surface breach is claimed. None of these are published. Verify Roblox importer and actual performance separately.",
+  "archivedPrior": "archive/pre_lowpoly_user_revision, archive/pre_miremaw_eye_posterior_feedback and archive/pre_flat_eye_ordinary_feedback and archive/superseded_flat_dot_ordinary are separate preserved prior art; green/bronze boss noncatalog, obsolete detached or tiny-dot eye versions omitted. User references excluded.",
+  "modelCount": 8,
+  "variantCount": 24,
+  "importedLeafMax": 12552,
+  "totalRuntimeMotionSamples": 7680,
+  "art": [
+    {
+      "species": "PEBBLEFIN",
+      "key": "Fish_Pebblefin_A",
+      "role": "Canonical encounter",
+      "palette": "Orange / ivory / teal",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A.blend",
+        "bytes": 1302921,
+        "sha256": "f365916db8bf5c118c72e8f246ea58f3d20addd143dcad5752f3093070ba8abe"
+      },
+      "preview": {
+        "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_Beauty.png",
+        "bytes": 1509772,
+        "sha256": "eca6dc6b0ce97e9b2df01367ba7610a21a57429f017caf207f5b4685bca53ae5"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_Pebblefin_A/textures/Fish_Pebblefin_A_BaseColor.png",
+          "bytes": 39945,
+          "sha256": "319afe2dd74a8cd969bb985641a09965139e90cfcb04f845a82d058b4d51e3bd"
+        },
+        {
+          "path": "models/Fish_Pebblefin_A/textures/Fish_Pebblefin_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_Pebblefin_A/textures/Fish_Pebblefin_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_Pebblefin_A/textures/Fish_Pebblefin_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_Pebblefin_A",
+          "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A.glb",
+          "bytes": 460564,
+          "sha256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+          "triangles": 2532,
+          "meshLeaves": [
+            {
+              "name": "Fish_Pebblefin_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2532
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Pebblefin_A_BaseColor",
+              "sha256": "319afe2dd74a8cd969bb985641a09965139e90cfcb04f845a82d058b4d51e3bd",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 39945
+            },
+            {
+              "name": "Fish_Pebblefin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.100000262260437,
+            1.1057692766189575,
+            1.3916704654693604
+          ],
+          "canonicalRadius": 1.7219175357722565,
+          "maxAuthoredClipRadius": 1.6802621870583103,
+          "maxRuntimeSampleRadius": 1.7092150700147368,
+          "maxRuntimeSampleVertical": 0.7192593800494503,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.940696716308594e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_Verification.json",
+            "bytes": 3763,
+            "sha256": "d76f612ba667f1a8250a122b643e46292afe9c0fc22b867aa58ce990ad8e37ab"
+          },
+          "motionProof": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_RuntimeMotion_Verified.json",
+            "bytes": 672,
+            "sha256": "3fdcfd7a975e2269d0a5b7722f166851e25a1b6ffe0b92f0422f4aac241d3fcc"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_EyeTopology_Verified.json",
+            "bytes": 1348,
+            "sha256": "1666962964745ca88cb477c02bdd5a22fdfc127161086db100f9743f0fb1817a"
+          },
+          "atlasEyeTriangles": 392,
+          "sharedSkullEyePositions": 56
+        },
+        {
+          "assetName": "Fish_Pebblefin_A_LOD1",
+          "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1.glb",
+          "bytes": 341796,
+          "sha256": "95356113ebcefe365b9065cf0cce72af7c1cd935e128a688a4119ca0626526b6",
+          "triangles": 1612,
+          "meshLeaves": [
+            {
+              "name": "Fish_Pebblefin_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1612
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Pebblefin_A_BaseColor",
+              "sha256": "319afe2dd74a8cd969bb985641a09965139e90cfcb04f845a82d058b4d51e3bd",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 39945
+            },
+            {
+              "name": "Fish_Pebblefin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.100000262260437,
+            1.1057692766189575,
+            1.3919000625610352
+          ],
+          "canonicalRadius": 1.7219175357722565,
+          "maxAuthoredClipRadius": 1.6741984661782388,
+          "maxRuntimeSampleRadius": 1.7032963012094275,
+          "maxRuntimeSampleVertical": 0.7192563402128239,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.377216100692749e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1_Verification.json",
+            "bytes": 3766,
+            "sha256": "0319a5fe921a7c432ea91b956a360eaca6fb08063f4ff2a0363e3293ba97bb5e"
+          },
+          "motionProof": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 677,
+            "sha256": "d419ea568bb0aff5efa0117dbcee842b6e4bb8abeecae5c2caa5ad1fe8bb8bef"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1354,
+            "sha256": "51db1d416aba1552e6e3c06a54ebe3b0e2ebeb4d20754e1bce002d6620aa9479"
+          },
+          "atlasEyeTriangles": 280,
+          "sharedSkullEyePositions": 40
+        },
+        {
+          "assetName": "Fish_Pebblefin_A_LOD2",
+          "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2.glb",
+          "bytes": 293824,
+          "sha256": "f2d0cc77119abd7807be591e6c17a929d95eb740ae203c1b1e7f3bdf5726aa2e",
+          "triangles": 1140,
+          "meshLeaves": [
+            {
+              "name": "Fish_Pebblefin_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1140
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Pebblefin_A_BaseColor",
+              "sha256": "319afe2dd74a8cd969bb985641a09965139e90cfcb04f845a82d058b4d51e3bd",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 39945
+            },
+            {
+              "name": "Fish_Pebblefin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.100000262260437,
+            1.1057692766189575,
+            1.374072551727295
+          ],
+          "canonicalRadius": 1.7219175357722565,
+          "maxAuthoredClipRadius": 1.682129125661353,
+          "maxRuntimeSampleRadius": 1.7109926908948774,
+          "maxRuntimeSampleVertical": 0.7109475130387072,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.377216100692749e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2_Verification.json",
+            "bytes": 3763,
+            "sha256": "6c15e5545f6b66888472e80df7d667ab602900f95553a8a31f2a9158c8938609"
+          },
+          "motionProof": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 677,
+            "sha256": "fd869b1688e10dc3362b38aacf4c5af5e02d99a32a24d5844e704b12aee2cb3a"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1338,
+            "sha256": "677f0978191ecf18136d3563df2477d925caade41eaff0be6b25464b29b6c2f7"
+          },
+          "atlasEyeTriangles": 168,
+          "sharedSkullEyePositions": 24
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.020090710371732712,
+          "lod_to_near_p95": 0.009987123310565948,
+          "max_error": 0.02315579168498516,
+          "p95_fraction_length": 0.006480874313462165
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.030847948044538498,
+          "lod_to_near_p95": 0.008783286437392235,
+          "max_error": 0.04322155937552452,
+          "p95_fraction_length": 0.009950950982109193
+        }
+      ]
+    },
+    {
+      "species": "DARTFIN",
+      "key": "Fish_Dartfin_A",
+      "role": "Canonical encounter",
+      "palette": "Cobalt / silver / gold",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_Dartfin_A/Fish_Dartfin_A.blend",
+        "bytes": 1260177,
+        "sha256": "6dcaf2d59871df74dce98cbdf001a0689b2dad7e98419475dfeab09bc286d1eb"
+      },
+      "preview": {
+        "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_Beauty.png",
+        "bytes": 1380380,
+        "sha256": "27ee1b937c471de76d2e856b04e06d57332be6bef041c71194dc8e957a5fb4a2"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_Dartfin_A/textures/Fish_Dartfin_A_BaseColor.png",
+          "bytes": 38020,
+          "sha256": "5b3cc1cfa05b779e2230051a918a685fa9ff7a25b2b3f079c8f0439c9eef8b22"
+        },
+        {
+          "path": "models/Fish_Dartfin_A/textures/Fish_Dartfin_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_Dartfin_A/textures/Fish_Dartfin_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_Dartfin_A/textures/Fish_Dartfin_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_Dartfin_A",
+          "path": "models/Fish_Dartfin_A/Fish_Dartfin_A.glb",
+          "bytes": 463132,
+          "sha256": "c1631170fbb1434135c32f74eb000106e4125e39ea4dcc801da997b1e36d553a",
+          "triangles": 2564,
+          "meshLeaves": [
+            {
+              "name": "Fish_Dartfin_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2564
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Dartfin_A_BaseColor",
+              "sha256": "5b3cc1cfa05b779e2230051a918a685fa9ff7a25b2b3f079c8f0439c9eef8b22",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 38020
+            },
+            {
+              "name": "Fish_Dartfin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.5999999046325684,
+            1.207276701927185,
+            1.1699999570846558
+          ],
+          "canonicalRadius": 1.903785702225962,
+          "maxAuthoredClipRadius": 1.8908078230628016,
+          "maxRuntimeSampleRadius": 1.890800966864474,
+          "maxRuntimeSampleVertical": 0.5939999976158141,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 7.636845111846924e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_Verification.json",
+            "bytes": 3747,
+            "sha256": "8000effb1dfc67cc9a0f106fbc10c453afc783e7e077b376a4439431039b32fc"
+          },
+          "motionProof": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_RuntimeMotion_Verified.json",
+            "bytes": 667,
+            "sha256": "d836f4a86bd6df52600308547315c1c520d5a4781bbdcc01d5eef5288c2c8171"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_EyeTopology_Verified.json",
+            "bytes": 1347,
+            "sha256": "582cd670bc40acd2af97c4f8fd6ba0dfc8554b91f3689b6e1106841dccc339f1"
+          },
+          "atlasEyeTriangles": 336,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Fish_Dartfin_A_LOD1",
+          "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1.glb",
+          "bytes": 343044,
+          "sha256": "53e68e8cfcc869aec4aac1067c8821902b2fb303651e35cf6fd9790e3ac21198",
+          "triangles": 1788,
+          "meshLeaves": [
+            {
+              "name": "Fish_Dartfin_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1788
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Dartfin_A_BaseColor",
+              "sha256": "5b3cc1cfa05b779e2230051a918a685fa9ff7a25b2b3f079c8f0439c9eef8b22",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 38020
+            },
+            {
+              "name": "Fish_Dartfin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.5999999046325684,
+            1.207276701927185,
+            1.1699999570846558
+          ],
+          "canonicalRadius": 1.903785702225962,
+          "maxAuthoredClipRadius": 1.8870136474536947,
+          "maxRuntimeSampleRadius": 1.8870042487846739,
+          "maxRuntimeSampleVertical": 0.5939999976158141,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.377216100692749e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1_Verification.json",
+            "bytes": 3749,
+            "sha256": "1a8f13912374c13de2a985781a8fa8763e176385bceaae68ba743b3fc7db58da"
+          },
+          "motionProof": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 673,
+            "sha256": "714164f05bf4988dd074fbcff8855d6202ecab777b9887466016acee46cf4950"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1352,
+            "sha256": "1c23176787c05f3d61dfb35e5e567828c5f823957213064a7deb5182e04ffd04"
+          },
+          "atlasEyeTriangles": 336,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Fish_Dartfin_A_LOD2",
+          "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD2.glb",
+          "bytes": 282632,
+          "sha256": "9def3b44eba76348742af7e57dc760e052eee9c1f91efb22d540f400cf606a2d",
+          "triangles": 1236,
+          "meshLeaves": [
+            {
+              "name": "Fish_Dartfin_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1236
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Dartfin_A_BaseColor",
+              "sha256": "5b3cc1cfa05b779e2230051a918a685fa9ff7a25b2b3f079c8f0439c9eef8b22",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 38020
+            },
+            {
+              "name": "Fish_Dartfin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.5999999046325684,
+            1.207276701927185,
+            1.1699999570846558
+          ],
+          "canonicalRadius": 1.903785702225962,
+          "maxAuthoredClipRadius": 1.8924378553706798,
+          "maxRuntimeSampleRadius": 1.892434234517481,
+          "maxRuntimeSampleVertical": 0.5939999976158141,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.353933036327362e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD2_Verification.json",
+            "bytes": 3751,
+            "sha256": "69a6b2cc645eeb0dfb56ce11fbbf3481c9e2937ccd67e0267fe0a17916c3a860"
+          },
+          "motionProof": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 672,
+            "sha256": "433da79e22ea3ece287bf896918a75ad5a72fd68cd08a5b3ca0bf871c397bfde"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Dartfin_A/Fish_Dartfin_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1352,
+            "sha256": "60636a359c5990ebace2aa821fa21c2ce127d6dabe98eac2b0619e6b9062aabc"
+          },
+          "atlasEyeTriangles": 224,
+          "sharedSkullEyePositions": 32
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.013114950619637966,
+          "lod_to_near_p95": 0.006630761083215475,
+          "max_error": 0.023913446813821793,
+          "p95_fraction_length": 0.003643041838788324
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.021098075434565544,
+          "lod_to_near_p95": 0.005758879240602255,
+          "max_error": 0.02943810634315014,
+          "p95_fraction_length": 0.00586057650960154
+        }
+      ]
+    },
+    {
+      "species": "BRISTLEBACK",
+      "key": "Fish_Bristleback_A",
+      "role": "Canonical encounter",
+      "palette": "Vermilion / gold / deep teal",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_Bristleback_A/Fish_Bristleback_A.blend",
+        "bytes": 1449377,
+        "sha256": "48cc5512d31430ed4de6d663ae9c50605175e479b977e8d8d42854ecb6142856"
+      },
+      "preview": {
+        "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_Beauty.png",
+        "bytes": 1576238,
+        "sha256": "606d76df0b0dc918ed8ca1e75010ad2662f237e5de052194b3d4ea99cf55234b"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_Bristleback_A/textures/Fish_Bristleback_A_BaseColor.png",
+          "bytes": 49891,
+          "sha256": "93347c5ee5a121f21fbc1fc708a2dab0d9b7ed77571d97acdb267f0f918eacae"
+        },
+        {
+          "path": "models/Fish_Bristleback_A/textures/Fish_Bristleback_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_Bristleback_A/textures/Fish_Bristleback_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_Bristleback_A/textures/Fish_Bristleback_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_Bristleback_A",
+          "path": "models/Fish_Bristleback_A/Fish_Bristleback_A.glb",
+          "bytes": 600940,
+          "sha256": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+          "triangles": 3288,
+          "meshLeaves": [
+            {
+              "name": "Fish_Bristleback_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 3288
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Bristleback_A_BaseColor",
+              "sha256": "93347c5ee5a121f21fbc1fc708a2dab0d9b7ed77571d97acdb267f0f918eacae",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 49891
+            },
+            {
+              "name": "Fish_Bristleback_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.1000001430511475,
+            1.9373080730438232,
+            2.256148099899292
+          ],
+          "canonicalRadius": 2.3753947040439405,
+          "maxAuthoredClipRadius": 2.0674686914972895,
+          "maxRuntimeSampleRadius": 2.074925573287094,
+          "maxRuntimeSampleVertical": 1.2095552260856433,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.847564458847046e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_Verification.json",
+            "bytes": 3808,
+            "sha256": "4505c07a27d00fcf60dee4ec0b6c435bfb91e2ad4115fdbf801870eb8930b74f"
+          },
+          "motionProof": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_RuntimeMotion_Verified.json",
+            "bytes": 675,
+            "sha256": "d8f6773e09620d4b7145f9e5c81c03a9b489f56e8ed98c806ba828467636f4b3"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_EyeTopology_Verified.json",
+            "bytes": 1351,
+            "sha256": "81a722d6d999d24a9a6e51738f777988ac437e74aa7c2978b47def069f7f5f50"
+          },
+          "atlasEyeTriangles": 336,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Fish_Bristleback_A_LOD1",
+          "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD1.glb",
+          "bytes": 477576,
+          "sha256": "ee2ee3e0c9458f2fd3b28f1513d00f3af942fd48c0943acd9fcae12de28a02b0",
+          "triangles": 2408,
+          "meshLeaves": [
+            {
+              "name": "Fish_Bristleback_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2408
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Bristleback_A_BaseColor",
+              "sha256": "93347c5ee5a121f21fbc1fc708a2dab0d9b7ed77571d97acdb267f0f918eacae",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 49891
+            },
+            {
+              "name": "Fish_Bristleback_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.1000001430511475,
+            1.9373080730438232,
+            2.256148099899292
+          ],
+          "canonicalRadius": 2.3753947040439405,
+          "maxAuthoredClipRadius": 2.0673869340821183,
+          "maxRuntimeSampleRadius": 2.0748922005640797,
+          "maxRuntimeSampleVertical": 1.2095552260856433,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.847564458847046e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD1_Verification.json",
+            "bytes": 3812,
+            "sha256": "c4a30ed023e5e4bb5d375a5cdaf213044781a1ecb4c837ec2bb8913a3471f97b"
+          },
+          "motionProof": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 681,
+            "sha256": "ed892c6a849bc113ef9dc9738a3b40e35a917448aacae1b723c00f95e3405d31"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1356,
+            "sha256": "a6d8440ad5fa9d8e3d65e96634fcd0d151c14524db7e351db35baf78196acf8a"
+          },
+          "atlasEyeTriangles": 280,
+          "sharedSkullEyePositions": 40
+        },
+        {
+          "assetName": "Fish_Bristleback_A_LOD2",
+          "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD2.glb",
+          "bytes": 419240,
+          "sha256": "f10488a624f5a2cbcc854eb9db5bb6d5ece40614ed4ae118b98dbfb73956035d",
+          "triangles": 1872,
+          "meshLeaves": [
+            {
+              "name": "Fish_Bristleback_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1872
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Bristleback_A_BaseColor",
+              "sha256": "93347c5ee5a121f21fbc1fc708a2dab0d9b7ed77571d97acdb267f0f918eacae",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 49891
+            },
+            {
+              "name": "Fish_Bristleback_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.1000001430511475,
+            1.9373080730438232,
+            2.256148099899292
+          ],
+          "canonicalRadius": 2.3753947040439405,
+          "maxAuthoredClipRadius": 2.068090358389246,
+          "maxRuntimeSampleRadius": 2.075546738132475,
+          "maxRuntimeSampleVertical": 1.2095552260856433,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.847564458847046e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD2_Verification.json",
+            "bytes": 3807,
+            "sha256": "4f1d049829861eecd9b44683ae070aeb0004f674ea9f1000f257e13d547125e2"
+          },
+          "motionProof": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 680,
+            "sha256": "b11d5cd3a2b79ddd836c130d4d71124740c0ba44f964ae90f9f2a8fe1cc571d0"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Bristleback_A/Fish_Bristleback_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1340,
+            "sha256": "2dafd1d5e63c93c21c806bd54b2f152551ff80eea6b74b5bfd3924d28b2b07d1"
+          },
+          "atlasEyeTriangles": 168,
+          "sharedSkullEyePositions": 24
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.03194886073470116,
+          "lod_to_near_p95": 0.013419222086668015,
+          "max_error": 0.04349857568740845,
+          "p95_fraction_length": 0.007792405057244186
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.0525289885699749,
+          "lod_to_near_p95": 0.011073250323534012,
+          "max_error": 0.07459365576505661,
+          "p95_fraction_length": 0.012811948431701196
+        }
+      ]
+    },
+    {
+      "species": "NEEDLEFIN",
+      "key": "Fish_Needlefin_A",
+      "role": "Canonical encounter",
+      "palette": "Copper bronze / oxblood / cream",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_Needlefin_A/Fish_Needlefin_A.blend",
+        "bytes": 1307693,
+        "sha256": "b01b76bf898e9dc42c5af2b5b3559f9daa34a43d36896a91d2ac1400f0b177d3"
+      },
+      "preview": {
+        "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_Beauty.png",
+        "bytes": 1282059,
+        "sha256": "3682914d1182f2c6202ed02c6a21fe78aaab1e4e5bff9562e8affa74734282fa"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_Needlefin_A/textures/Fish_Needlefin_A_BaseColor.png",
+          "bytes": 37596,
+          "sha256": "fa9e5d247e700c8c8f3ab90ee0d35d087d06ce4b0c1e1829c8fd600913dd6261"
+        },
+        {
+          "path": "models/Fish_Needlefin_A/textures/Fish_Needlefin_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_Needlefin_A/textures/Fish_Needlefin_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_Needlefin_A/textures/Fish_Needlefin_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_Needlefin_A",
+          "path": "models/Fish_Needlefin_A/Fish_Needlefin_A.glb",
+          "bytes": 464608,
+          "sha256": "205a1ebb4719eec67898c2f3998c5c58e9e68a54783a6c305a33717af12ab2c1",
+          "triangles": 2476,
+          "meshLeaves": [
+            {
+              "name": "Fish_Needlefin_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2476
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Needlefin_A_BaseColor",
+              "sha256": "fa9e5d247e700c8c8f3ab90ee0d35d087d06ce4b0c1e1829c8fd600913dd6261",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 37596
+            },
+            {
+              "name": "Fish_Needlefin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.79182243347168,
+            0.7029397189617157,
+            1.3324444890022278
+          ],
+          "canonicalRadius": 2.5,
+          "maxAuthoredClipRadius": 2.481973055081928,
+          "maxRuntimeSampleRadius": 2.488046996096562,
+          "maxRuntimeSampleVertical": 0.6738591606479334,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.940696716308594e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_Verification.json",
+            "bytes": 3701,
+            "sha256": "3c5b397987dc02347a998624d512ea8747fba7c4d6f41fe0494376cc369b7ec8"
+          },
+          "motionProof": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_RuntimeMotion_Verified.json",
+            "bytes": 656,
+            "sha256": "92d88b2553bd6c198edda08633eacdbd595f7c9e59c8e814cabd5354776c2e65"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_EyeTopology_Verified.json",
+            "bytes": 1335,
+            "sha256": "f732e705caa5b8cc25d55fc55f6bb5ae140ee89a940f790b9065f009299aaae5"
+          },
+          "atlasEyeTriangles": 280,
+          "sharedSkullEyePositions": 40
+        },
+        {
+          "assetName": "Fish_Needlefin_A_LOD1",
+          "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD1.glb",
+          "bytes": 341056,
+          "sha256": "fb75b8cc62cb15666f741d8e373aba50d5e1eec0067c9a562a769147825888a8",
+          "triangles": 1608,
+          "meshLeaves": [
+            {
+              "name": "Fish_Needlefin_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1608
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Needlefin_A_BaseColor",
+              "sha256": "fa9e5d247e700c8c8f3ab90ee0d35d087d06ce4b0c1e1829c8fd600913dd6261",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 37596
+            },
+            {
+              "name": "Fish_Needlefin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.798272132873535,
+            0.7029397189617157,
+            1.341158390045166
+          ],
+          "canonicalRadius": 2.5,
+          "maxAuthoredClipRadius": 2.491365710798379,
+          "maxRuntimeSampleRadius": 2.496864156650713,
+          "maxRuntimeSampleVertical": 0.6720115245342555,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.355388227850199e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD1_Verification.json",
+            "bytes": 3708,
+            "sha256": "b88e4cf84f4f533be9f0052c0995bca51299d36dbcc5b060ef98a939765a7e20"
+          },
+          "motionProof": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 661,
+            "sha256": "eaab407c0c8626d0956da3a8b653ea1322f04c294a88371bfe0f8bd8f597776a"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1352,
+            "sha256": "3c7c025804f9e794f5a42a03daf67597de6e2ee514fe7d0d25675ee09c673f6f"
+          },
+          "atlasEyeTriangles": 224,
+          "sharedSkullEyePositions": 32
+        },
+        {
+          "assetName": "Fish_Needlefin_A_LOD2",
+          "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD2.glb",
+          "bytes": 286780,
+          "sha256": "2fdfccd2fe6475fe751716dc3f128d8ad543142ab7f93f7aeb226eb3db4057e4",
+          "triangles": 1324,
+          "meshLeaves": [
+            {
+              "name": "Fish_Needlefin_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1324
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Needlefin_A_BaseColor",
+              "sha256": "fa9e5d247e700c8c8f3ab90ee0d35d087d06ce4b0c1e1829c8fd600913dd6261",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 37596
+            },
+            {
+              "name": "Fish_Needlefin_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.790922164916992,
+            0.7029397189617157,
+            1.358225166797638
+          ],
+          "canonicalRadius": 2.5,
+          "maxAuthoredClipRadius": 2.491499699403978,
+          "maxRuntimeSampleRadius": 2.4976279632093514,
+          "maxRuntimeSampleVertical": 0.685364971974538,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.777715265750885e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD2_Verification.json",
+            "bytes": 3697,
+            "sha256": "1468a13dee937c2006495077a8dcba083c04185a4e6c080a8ed0659bf0c88d30"
+          },
+          "motionProof": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 661,
+            "sha256": "c599df6e94f6f3661c973882a0f6787102c0bc4734cef916f34b20949ba36138"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Needlefin_A/Fish_Needlefin_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1340,
+            "sha256": "5f75e773c0ff81c241b3e80e65363cac2de00f055609cc50c924ab5567e9752b"
+          },
+          "atlasEyeTriangles": 280,
+          "sharedSkullEyePositions": 40
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.009863661602139473,
+          "lod_to_near_p95": 0.005539843812584877,
+          "max_error": 0.021129315719008446,
+          "p95_fraction_length": 0.0020549295004457235
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.016969627700745924,
+          "lod_to_near_p95": 0.004751032683998346,
+          "max_error": 0.05017756670713425,
+          "p95_fraction_length": 0.0035353391043220677
+        }
+      ]
+    },
+    {
+      "species": "ANCHORJAW",
+      "key": "Fish_Anchorjaw_A",
+      "role": "Canonical encounter",
+      "palette": "Moss / olive / muted gold",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A.blend",
+        "bytes": 1622853,
+        "sha256": "984024dcaff645249d587aa74c5f208ff606749f4cf68ea4a6d7b22208671ff1"
+      },
+      "preview": {
+        "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_Beauty.png",
+        "bytes": 1461530,
+        "sha256": "af867579e50f6e73a33ee42bc85caf7cedae7b31f75f4ad938737dc08e4c5816"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_Anchorjaw_A/textures/Fish_Anchorjaw_A_BaseColor.png",
+          "bytes": 13998,
+          "sha256": "2b4becbca9f35d07e1af3fe031f39ffd99100e92204855a3118fac6c84af763a"
+        },
+        {
+          "path": "models/Fish_Anchorjaw_A/textures/Fish_Anchorjaw_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_Anchorjaw_A/textures/Fish_Anchorjaw_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_Anchorjaw_A/textures/Fish_Anchorjaw_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_Anchorjaw_A",
+          "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A.glb",
+          "bytes": 777956,
+          "sha256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+          "triangles": 4368,
+          "meshLeaves": [
+            {
+              "name": "Fish_Anchorjaw_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 4368
+            }
+          ],
+          "bones": 16,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Anchorjaw_A_BaseColor",
+              "sha256": "2b4becbca9f35d07e1af3fe031f39ffd99100e92204855a3118fac6c84af763a",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 13998
+            },
+            {
+              "name": "Fish_Anchorjaw_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.497240781784058,
+            1.9689739346504211,
+            1.8878483772277832
+          ],
+          "canonicalRadius": 2.5044959572736385,
+          "maxAuthoredClipRadius": 2.365317009568806,
+          "maxRuntimeSampleRadius": 2.432759865599829,
+          "maxRuntimeSampleVertical": 1.0447078362459008,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.195638656616211e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_Verification.json",
+            "bytes": 3750,
+            "sha256": "26e60fa93bacc2e9297f3d51b27ef964ff4d037901d3aef6e11c216b3dd9a28b"
+          },
+          "motionProof": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_RuntimeMotion_Verified.json",
+            "bytes": 670,
+            "sha256": "b6cf7995535604ca9e5d28b69e29bdef4963804979455253311eb2b5bf9bc9c1"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_EyeTopology_Verified.json",
+            "bytes": 1349,
+            "sha256": "2c2a96e5721b5e1471d00e616ab304b2c797fcf4e2bd61deaacc1225f47bffe8"
+          },
+          "atlasEyeTriangles": 280,
+          "sharedSkullEyePositions": 40
+        },
+        {
+          "assetName": "Fish_Anchorjaw_A_LOD1",
+          "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1.glb",
+          "bytes": 508316,
+          "sha256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+          "triangles": 2588,
+          "meshLeaves": [
+            {
+              "name": "Fish_Anchorjaw_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2588
+            }
+          ],
+          "bones": 16,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Anchorjaw_A_BaseColor",
+              "sha256": "2b4becbca9f35d07e1af3fe031f39ffd99100e92204855a3118fac6c84af763a",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 13998
+            },
+            {
+              "name": "Fish_Anchorjaw_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.49399995803833,
+            1.9689739346504211,
+            1.8886421918869019
+          ],
+          "canonicalRadius": 2.5044959572736385,
+          "maxAuthoredClipRadius": 2.3691860956264623,
+          "maxRuntimeSampleRadius": 2.4366528475026397,
+          "maxRuntimeSampleVertical": 1.0454578793309128,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.284083843231201e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1_Verification.json",
+            "bytes": 3752,
+            "sha256": "a7c1ca310beca53d44271fd1f48695265b4f118084a30efd360cb19d03c98f53"
+          },
+          "motionProof": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 676,
+            "sha256": "a7f308ac9ddfb18aa4024e1a5aa8e5b42530b5f0cb100fec9ca90cb409741174"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1352,
+            "sha256": "c78fde2a76a5ff3fa45095c6e3ae82452043f935662c6486400a08da7f2bae5b"
+          },
+          "atlasEyeTriangles": 224,
+          "sharedSkullEyePositions": 32
+        },
+        {
+          "assetName": "Fish_Anchorjaw_A_LOD2",
+          "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD2.glb",
+          "bytes": 405372,
+          "sha256": "4974eab2bdfda6688587e31c733e8130ea4b22bb97fbd2d822b31adea8bdbd80",
+          "triangles": 1848,
+          "meshLeaves": [
+            {
+              "name": "Fish_Anchorjaw_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1848
+            }
+          ],
+          "bones": 16,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Anchorjaw_A_BaseColor",
+              "sha256": "2b4becbca9f35d07e1af3fe031f39ffd99100e92204855a3118fac6c84af763a",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 13998
+            },
+            {
+              "name": "Fish_Anchorjaw_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            4.5,
+            1.9689739346504211,
+            1.8886421918869019
+          ],
+          "canonicalRadius": 2.5044959572736385,
+          "maxAuthoredClipRadius": 2.351124919523046,
+          "maxRuntimeSampleRadius": 2.41885148017485,
+          "maxRuntimeSampleVertical": 1.044041395187378,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.284083843231201e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD2_Verification.json",
+            "bytes": 3711,
+            "sha256": "edd185d6b753201c33373bc74afea5856ea60896b076e4836a692ad121b3cd65"
+          },
+          "motionProof": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 673,
+            "sha256": "f718184bd47788bdb1eeb38586051c17f89d96e8ca492bb619e42b1c942e479b"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1338,
+            "sha256": "a45ca6bfcbe2b6ebf20b7e684f8d98ff4e19e2d4ed9564230f2daac3763f44e5"
+          },
+          "atlasEyeTriangles": 168,
+          "sharedSkullEyePositions": 24
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.019677428528666496,
+          "lod_to_near_p95": 0.00949158240109682,
+          "max_error": 0.04301992058753967,
+          "p95_fraction_length": 0.004372761895259221
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.033423617482185364,
+          "lod_to_near_p95": 0.00761377764865756,
+          "max_error": 0.08682789653539658,
+          "p95_fraction_length": 0.007427470551596748
+        }
+      ]
+    },
+    {
+      "species": "GLOWGILL",
+      "key": "Fish_Glowgill_A",
+      "role": "Canonical encounter",
+      "palette": "Plum magenta / luminous mint",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_Glowgill_A/Fish_Glowgill_A.blend",
+        "bytes": 1413549,
+        "sha256": "9bbb048b588f9424dc765f00b0778bdd526817a56088c89698fdf90ee0186273"
+      },
+      "preview": {
+        "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_Beauty.png",
+        "bytes": 1582346,
+        "sha256": "b218dc88df7d7013991a143461e985e90a0208dc0613b55c3aec73472e387ac6"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_Glowgill_A/textures/Fish_Glowgill_A_BaseColor.png",
+          "bytes": 58430,
+          "sha256": "22133b328637982c74e923f6ca428b77bd1fc995de1ad1305b6b87de56d68c49"
+        },
+        {
+          "path": "models/Fish_Glowgill_A/textures/Fish_Glowgill_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_Glowgill_A/textures/Fish_Glowgill_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_Glowgill_A/textures/Fish_Glowgill_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        },
+        {
+          "path": "models/Fish_Glowgill_A/textures/Fish_Glowgill_A_Emission.png",
+          "bytes": 29488,
+          "sha256": "d1c8f6d43296865b9cb4ac19463af8796db15426e209fa7f7f2be69e47fcdf96"
+        },
+        {
+          "path": "models/Fish_Glowgill_A/textures/Fish_Glowgill_A_EmissiveMask.png",
+          "bytes": 15270,
+          "sha256": "85fb893be29a6cd7e63dd2d86a75fe20c806028a36ff6a945e8cdcfc6a2f3f91"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_Glowgill_A",
+          "path": "models/Fish_Glowgill_A/Fish_Glowgill_A.glb",
+          "bytes": 529864,
+          "sha256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+          "triangles": 2564,
+          "meshLeaves": [
+            {
+              "name": "Fish_Glowgill_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2564
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Glowgill_A_Emission",
+              "sha256": "d1c8f6d43296865b9cb4ac19463af8796db15426e209fa7f7f2be69e47fcdf96",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 29488
+            },
+            {
+              "name": "Fish_Glowgill_A_BaseColor",
+              "sha256": "22133b328637982c74e923f6ca428b77bd1fc995de1ad1305b6b87de56d68c49",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 58430
+            },
+            {
+              "name": "Fish_Glowgill_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.7979514598846436,
+            1.2482205629348755,
+            1.7061998844146729
+          ],
+          "canonicalRadius": 2.0615528128088303,
+          "maxAuthoredClipRadius": 1.9799690994189694,
+          "maxRuntimeSampleRadius": 2.009379971634375,
+          "maxRuntimeSampleVertical": 0.8555205874688782,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 5.681067705154419e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_Verification.json",
+            "bytes": 3751,
+            "sha256": "4d1f58570f085c3f588674830c79aa90f42f0df6c7fae5c1881c52afd0ad5aa7"
+          },
+          "motionProof": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_RuntimeMotion_Verified.json",
+            "bytes": 669,
+            "sha256": "a3b52a858859f05f9c64be4e7fd85f42927a41822d01e1a836b75a523390ab74"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_EyeTopology_Verified.json",
+            "bytes": 1348,
+            "sha256": "9ded4d8c1848f9a3762fb6b680b99bae6612fd2c23f20c25ecc710bd6bb31426"
+          },
+          "atlasEyeTriangles": 336,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Fish_Glowgill_A_LOD1",
+          "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD1.glb",
+          "bytes": 404640,
+          "sha256": "976d42a4963c497e367f5076cfaaf1d43c8df552c217a4e6af3122b14d6417d2",
+          "triangles": 1608,
+          "meshLeaves": [
+            {
+              "name": "Fish_Glowgill_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1608
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Glowgill_A_Emission",
+              "sha256": "d1c8f6d43296865b9cb4ac19463af8796db15426e209fa7f7f2be69e47fcdf96",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 29488
+            },
+            {
+              "name": "Fish_Glowgill_A_BaseColor",
+              "sha256": "22133b328637982c74e923f6ca428b77bd1fc995de1ad1305b6b87de56d68c49",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 58430
+            },
+            {
+              "name": "Fish_Glowgill_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.7726906538009644,
+            1.2482205629348755,
+            1.6844302415847778
+          ],
+          "canonicalRadius": 2.0615528128088303,
+          "maxAuthoredClipRadius": 1.9938991048980454,
+          "maxRuntimeSampleRadius": 2.023432005145688,
+          "maxRuntimeSampleVertical": 0.8612464354747906,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.3015461415052414e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD1_Verification.json",
+            "bytes": 3751,
+            "sha256": "ae5926218201ad530fd6ec71b63109c0c6673050ee8bb9e1500f028edb0eadea"
+          },
+          "motionProof": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 674,
+            "sha256": "83e6bf0107313564192c6d2bf3ec26178118f89525af427b35d2db5aa97fb462"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1329,
+            "sha256": "0903fa08b8dfc51f1af1117e1672bc0d562fe683d6b715c29ea3951c0b254906"
+          },
+          "atlasEyeTriangles": 224,
+          "sharedSkullEyePositions": 32
+        },
+        {
+          "assetName": "Fish_Glowgill_A_LOD2",
+          "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD2.glb",
+          "bytes": 347416,
+          "sha256": "d945a4362f5ce4c1abb0b4de06e36758cc0ede4fafcf3c4df65e4f27dcc378bd",
+          "triangles": 1232,
+          "meshLeaves": [
+            {
+              "name": "Fish_Glowgill_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1232
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_Glowgill_A_Emission",
+              "sha256": "d1c8f6d43296865b9cb4ac19463af8796db15426e209fa7f7f2be69e47fcdf96",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 29488
+            },
+            {
+              "name": "Fish_Glowgill_A_BaseColor",
+              "sha256": "22133b328637982c74e923f6ca428b77bd1fc995de1ad1305b6b87de56d68c49",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 58430
+            },
+            {
+              "name": "Fish_Glowgill_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.7800660133361816,
+            1.2482205629348755,
+            1.6603870391845703
+          ],
+          "canonicalRadius": 2.0615528128088303,
+          "maxAuthoredClipRadius": 1.9722750793910255,
+          "maxRuntimeSampleRadius": 2.002135569367396,
+          "maxRuntimeSampleVertical": 0.853758095525466,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.940696716308594e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD2_Verification.json",
+            "bytes": 3755,
+            "sha256": "23d9737a107bb70e276285ff18532b2d110215b0a3c3e8c3b120c1a324841336"
+          },
+          "motionProof": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 673,
+            "sha256": "939e65e04d793337a074022117c1ed87443921fed5959e4f6285f72b14d05d3f"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_Glowgill_A/Fish_Glowgill_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1341,
+            "sha256": "045152220a13b8a909738a045af4d928640a2d2aaacdf70dd94a1c819fd8921d"
+          },
+          "atlasEyeTriangles": 224,
+          "sharedSkullEyePositions": 32
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.019019776955246925,
+          "lod_to_near_p95": 0.01008278108201921,
+          "max_error": 0.02955820970237255,
+          "p95_fraction_length": 0.005005204461907086
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.029455875977873802,
+          "lod_to_near_p95": 0.008444756269454956,
+          "max_error": 0.06749884784221649,
+          "p95_fraction_length": 0.007751546309966791
+        }
+      ]
+    },
+    {
+      "species": "ZEBRAANGELFISH",
+      "key": "Fish_ZebraAngelfish_A",
+      "role": "Visual-only new candidate, not in current capture registry",
+      "palette": "Black / ivory / ember eye",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A.blend",
+        "bytes": 1465337,
+        "sha256": "e00b4b7b0b4d28b20393da99ca8c98c70a4ec15a541d4a984fd324ee37e1a88c"
+      },
+      "preview": {
+        "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_Beauty.png",
+        "bytes": 1357189,
+        "sha256": "ea275fe1683a93f8d4ae40039067267fc9001a24587d320e3aa1831f3a0ba2ef"
+      },
+      "additionalPreview": [],
+      "textures": [
+        {
+          "path": "models/Fish_ZebraAngelfish_A/textures/Fish_ZebraAngelfish_A_BaseColor.png",
+          "bytes": 113457,
+          "sha256": "c560d6a55096a513e256943a28d53be0d03e5ecd6e28ef665604dfce5610e4e2"
+        },
+        {
+          "path": "models/Fish_ZebraAngelfish_A/textures/Fish_ZebraAngelfish_A_Roughness.png",
+          "bytes": 10138,
+          "sha256": "46206ea6d6f78f8cb1c07366752a48ded2b297f98f8c38f6cd9f44da0400cff5"
+        },
+        {
+          "path": "models/Fish_ZebraAngelfish_A/textures/Fish_ZebraAngelfish_A_Metalness.png",
+          "bytes": 334,
+          "sha256": "ef2a4c8949cdab1ef24e678bdb88cc276b1fd75e62066e47011c2ce53996efe6"
+        },
+        {
+          "path": "models/Fish_ZebraAngelfish_A/textures/Fish_ZebraAngelfish_A_ORM.png",
+          "bytes": 14725,
+          "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Fish_ZebraAngelfish_A",
+          "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A.glb",
+          "bytes": 558340,
+          "sha256": "804cce5dadde805cd9ccf14a161026b55ca39bf08c5dd5fd688de9ab515cb404",
+          "triangles": 2540,
+          "meshLeaves": [
+            {
+              "name": "Fish_ZebraAngelfish_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 2540
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_ZebraAngelfish_A_BaseColor",
+              "sha256": "c560d6a55096a513e256943a28d53be0d03e5ecd6e28ef665604dfce5610e4e2",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 113457
+            },
+            {
+              "name": "Fish_ZebraAngelfish_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.4000000953674316,
+            0.7616908848285675,
+            4.2687013149261475
+          ],
+          "canonicalRadius": 2.7802877548915688,
+          "maxAuthoredClipRadius": 2.2103979209160847,
+          "maxRuntimeSampleRadius": 2.210403585248004,
+          "maxRuntimeSampleVertical": 2.1979209760239273,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.195638656616211e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_Verification.json",
+            "bytes": 3844,
+            "sha256": "09d31fb38ea66478fce44025b64478bd9336b9b209ee9625cd194392ba4595e1"
+          },
+          "motionProof": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_RuntimeMotion_Verified.json",
+            "bytes": 750,
+            "sha256": "39f4c5fa22573d31f10875cd5618b1f463bbd91d85e178802fa5a5388e4e7f98"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_EyeTopology_Verified.json",
+            "bytes": 1354,
+            "sha256": "cf70353748382126e52764ffd4a3a285a913da308c9fcbf9a34df21f5952ab8d"
+          },
+          "atlasEyeTriangles": 336,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Fish_ZebraAngelfish_A_LOD1",
+          "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD1.glb",
+          "bytes": 434364,
+          "sha256": "b1022d6799decd67d236c599bd598b856829de77e854e823f43abf4e2c5e6f91",
+          "triangles": 1584,
+          "meshLeaves": [
+            {
+              "name": "Fish_ZebraAngelfish_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1584
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_ZebraAngelfish_A_BaseColor",
+              "sha256": "c560d6a55096a513e256943a28d53be0d03e5ecd6e28ef665604dfce5610e4e2",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 113457
+            },
+            {
+              "name": "Fish_ZebraAngelfish_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.4000000953674316,
+            0.7616908848285675,
+            4.2687013149261475
+          ],
+          "canonicalRadius": 2.7802877548915688,
+          "maxAuthoredClipRadius": 2.2103979209160847,
+          "maxRuntimeSampleRadius": 2.210403585248004,
+          "maxRuntimeSampleVertical": 2.1979209760239273,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.842877388000488e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD1_Verification.json",
+            "bytes": 3849,
+            "sha256": "d9de316277b5125ff9d1c63cb29869a9ad7303d606eb06469ae8e418e17b44f0"
+          },
+          "motionProof": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 755,
+            "sha256": "edb569ff6c3beef91ac90f966735f03a590e7b6dbcb218f7a3bd1fba31308767"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1335,
+            "sha256": "41bd4b68defd037420c9f4346c99e5d43565cc281a6930e559a843a2d8d1dda7"
+          },
+          "atlasEyeTriangles": 224,
+          "sharedSkullEyePositions": 32
+        },
+        {
+          "assetName": "Fish_ZebraAngelfish_A_LOD2",
+          "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD2.glb",
+          "bytes": 368964,
+          "sha256": "44fcdfb73b8537942af6e0ef14bf77244eb668e983ed8fdf3e910e14a13a5969",
+          "triangles": 1076,
+          "meshLeaves": [
+            {
+              "name": "Fish_ZebraAngelfish_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1076
+            }
+          ],
+          "bones": 14,
+          "recognizedMotionEntries": 12,
+          "maps": [
+            {
+              "name": "Fish_ZebraAngelfish_A_BaseColor",
+              "sha256": "c560d6a55096a513e256943a28d53be0d03e5ecd6e28ef665604dfce5610e4e2",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 113457
+            },
+            {
+              "name": "Fish_ZebraAngelfish_A_ORM",
+              "sha256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+              "width": 512,
+              "height": 512,
+              "mime": "image/png",
+              "bytes": 14725
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            3.4000000953674316,
+            0.7616908848285675,
+            4.268964529037476
+          ],
+          "canonicalRadius": 2.7802877548915688,
+          "maxAuthoredClipRadius": 2.2105533565306086,
+          "maxRuntimeSampleRadius": 2.2105561517640435,
+          "maxRuntimeSampleVertical": 2.198052106238755,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.842877388000488e-08,
+          "plateAnchorErrors": {},
+          "verification": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD2_Verification.json",
+            "bytes": 3843,
+            "sha256": "c1309e636d89b6c626a695063467fd6c0f8670a872f0589e7df8459149d0804c"
+          },
+          "motionProof": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 755,
+            "sha256": "b07b7546eebbb804c60a9ee72dfc045128b43197795e6495b4c8362bd8e5e40f"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1343,
+            "sha256": "ec3c40772d312bef31f1f16e4485dcd3ba8e6d41d03b78df3ac4cfa28db1ae0d"
+          },
+          "atlasEyeTriangles": 168,
+          "sharedSkullEyePositions": 24
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.017925454303622246,
+          "lod_to_near_p95": 0.00816395878791809,
+          "max_error": 0.07855802774429321,
+          "p95_fraction_length": 0.005272192442241837
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.031952761113643646,
+          "lod_to_near_p95": 0.006716849282383919,
+          "max_error": 0.12493615597486496,
+          "p95_fraction_length": 0.009397870915777543
+        }
+      ]
+    },
+    {
+      "species": "MIREMAW",
+      "key": "Creature_Miremaw_A",
+      "role": "Canonical private boss encounter",
+      "palette": "Dark copper / slate / amber lure / teal plates",
+      "visualStyle": "Intentional broad faceted planes; no normal map or fine realistic scale texture. Ordinary prior-look glossy eyes are physically stitched into local skin apertures; boss eye sockets integrated directly in sculpted skull.",
+      "sourceMaster": {
+        "path": "models/Creature_Miremaw_A/Creature_Miremaw_A.blend",
+        "bytes": 3619893,
+        "sha256": "610fdbb928e060b91d196c2428fc4492dfd2020a69586dc71e140cfd51bbc0d7"
+      },
+      "preview": {
+        "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_Beauty.png",
+        "bytes": 1391167,
+        "sha256": "3903bae0250d65b8fbc037decabae0215958727736ebfd744ac29745e3158cd9"
+      },
+      "additionalPreview": [
+        {
+          "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_Front.png",
+          "bytes": 1640359,
+          "sha256": "71ac6cb3d7fc1449347933f7a1c30db0c0fedb6835c92f17e46befa198ad60d2"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_RearQuarter.png",
+          "bytes": 1424986,
+          "sha256": "3b9e7b96bd9d76a1d69d5dfb10b6e2b3ed533d0940e7bcc7ffa6e63c15e17b15"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_EyeClose.png",
+          "bytes": 1902132,
+          "sha256": "7923f7f20b588ba484b4ec49f16f8dbd5bd7670ff630055b9854b76e7aa13b81"
+        }
+      ],
+      "textures": [
+        {
+          "path": "models/Creature_Miremaw_A/textures/Creature_Miremaw_A_BaseColor.png",
+          "bytes": 223813,
+          "sha256": "fd12daa3cb53285c36ff2ad8f7ad3302c071126e9249cc62494095be08a9b850"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/textures/Creature_Miremaw_A_Roughness.png",
+          "bytes": 29603,
+          "sha256": "39fae52f7fe701a20be864dead6f4a9e98aaa3509191d70420456a753ef14cb6"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/textures/Creature_Miremaw_A_Metalness.png",
+          "bytes": 1097,
+          "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/textures/Creature_Miremaw_A_ORM.png",
+          "bytes": 40582,
+          "sha256": "64a239c37402fd9a0d8eed0f1ce003cebf93dbf98ec0a42ff9edfdca9cfe2ba4"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/textures/Creature_Miremaw_A_Emission.png",
+          "bytes": 18185,
+          "sha256": "b9a21422be803b738cf91da043c8510d229c50ba05accc92f56da4102bf776bf"
+        },
+        {
+          "path": "models/Creature_Miremaw_A/textures/Creature_Miremaw_A_EmissiveMask.png",
+          "bytes": 8957,
+          "sha256": "ed6476b33bfd65583aab606500f39cb6311fa47392aad67ee8162270e14d0b06"
+        }
+      ],
+      "variants": [
+        {
+          "assetName": "Creature_Miremaw_A",
+          "path": "models/Creature_Miremaw_A/Creature_Miremaw_A.glb",
+          "bytes": 2707556,
+          "sha256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+          "triangles": 16092,
+          "meshLeaves": [
+            {
+              "name": "Creature_Miremaw_A_Body_Geometry",
+              "primitives": 1,
+              "triangles": 3540
+            },
+            {
+              "name": "Creature_Miremaw_A_Details_Geometry",
+              "primitives": 1,
+              "triangles": 12552
+            }
+          ],
+          "bones": 18,
+          "recognizedMotionEntries": 24,
+          "maps": [
+            {
+              "name": "Creature_Miremaw_A_Emission",
+              "sha256": "b9a21422be803b738cf91da043c8510d229c50ba05accc92f56da4102bf776bf",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 18185
+            },
+            {
+              "name": "Creature_Miremaw_A_BaseColor",
+              "sha256": "fd12daa3cb53285c36ff2ad8f7ad3302c071126e9249cc62494095be08a9b850",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 223813
+            },
+            {
+              "name": "Creature_Miremaw_A_ORM",
+              "sha256": "64a239c37402fd9a0d8eed0f1ce003cebf93dbf98ec0a42ff9edfdca9cfe2ba4",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 40582
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            60.04000473022461,
+            20.479999542236328,
+            18.537793159484863
+          ],
+          "canonicalRadius": 31.718921797564306,
+          "maxAuthoredClipRadius": 29.982530797292636,
+          "maxRuntimeSampleRadius": 30.01999094231905,
+          "maxRuntimeSampleVertical": 9.831237791572697,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 6.402842700481415e-08,
+          "plateAnchorErrors": {
+            "PlateAnchor_01": 0.009310714746508686,
+            "PlateAnchor_02": 0.007213470300005797
+          },
+          "verification": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_Verification.json",
+            "bytes": 3855,
+            "sha256": "16010196f3d41a30d8341de07993bfd6000fc5641953cde6a8016c05f89a7d28"
+          },
+          "motionProof": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_RuntimeMotion_Verified.json",
+            "bytes": 687,
+            "sha256": "db7e9efa789ed7cf6517871bd02565795228e31caf9de181a73b33b213d3f1ed"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_EyeTopology_Verified.json",
+            "bytes": 1351,
+            "sha256": "3378989ab1df552051b04d611bbcc788651f40608b07eac0045203d7ca873e24"
+          },
+          "atlasEyeTriangles": 240,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Creature_Miremaw_A_LOD1",
+          "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD1.glb",
+          "bytes": 1689780,
+          "sha256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+          "triangles": 9008,
+          "meshLeaves": [
+            {
+              "name": "Creature_Miremaw_A_LOD1_Body_Geometry",
+              "primitives": 1,
+              "triangles": 1480
+            },
+            {
+              "name": "Creature_Miremaw_A_LOD1_Details_Geometry",
+              "primitives": 1,
+              "triangles": 7528
+            }
+          ],
+          "bones": 18,
+          "recognizedMotionEntries": 24,
+          "maps": [
+            {
+              "name": "Creature_Miremaw_A_Emission",
+              "sha256": "b9a21422be803b738cf91da043c8510d229c50ba05accc92f56da4102bf776bf",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 18185
+            },
+            {
+              "name": "Creature_Miremaw_A_BaseColor",
+              "sha256": "fd12daa3cb53285c36ff2ad8f7ad3302c071126e9249cc62494095be08a9b850",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 223813
+            },
+            {
+              "name": "Creature_Miremaw_A_ORM",
+              "sha256": "64a239c37402fd9a0d8eed0f1ce003cebf93dbf98ec0a42ff9edfdca9cfe2ba4",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 40582
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            60.04000473022461,
+            20.479999542236328,
+            18.510271072387695
+          ],
+          "canonicalRadius": 31.718921797564306,
+          "maxAuthoredClipRadius": 29.982526985137113,
+          "maxRuntimeSampleRadius": 30.019989991185344,
+          "maxRuntimeSampleVertical": 9.803735931596966,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 8.754432201385498e-08,
+          "plateAnchorErrors": {
+            "PlateAnchor_01": 0.009310714746508686,
+            "PlateAnchor_02": 0.007215099925102972
+          },
+          "verification": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD1_Verification.json",
+            "bytes": 3864,
+            "sha256": "bbc088f07a9da3cb0f7ba5abbf4ecddad2c49dd46ac3045e6e4a85bf1fd946bb"
+          },
+          "motionProof": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD1_RuntimeMotion_Verified.json",
+            "bytes": 693,
+            "sha256": "bb8ea5406e8feca8f2ba5c48121d1c0d07c17b5d50df5324ba691dc7c95f14d3"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD1_EyeTopology_Verified.json",
+            "bytes": 1356,
+            "sha256": "e476ef435d6d51591e2b36a2cd21ebfc1b1a9043874265049cf2cbfd2c795179"
+          },
+          "atlasEyeTriangles": 240,
+          "sharedSkullEyePositions": 48
+        },
+        {
+          "assetName": "Creature_Miremaw_A_LOD2",
+          "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD2.glb",
+          "bytes": 1195952,
+          "sha256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+          "triangles": 5428,
+          "meshLeaves": [
+            {
+              "name": "Creature_Miremaw_A_LOD2_Body_Geometry",
+              "primitives": 1,
+              "triangles": 644
+            },
+            {
+              "name": "Creature_Miremaw_A_LOD2_Details_Geometry",
+              "primitives": 1,
+              "triangles": 4784
+            }
+          ],
+          "bones": 18,
+          "recognizedMotionEntries": 24,
+          "maps": [
+            {
+              "name": "Creature_Miremaw_A_Emission",
+              "sha256": "b9a21422be803b738cf91da043c8510d229c50ba05accc92f56da4102bf776bf",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 18185
+            },
+            {
+              "name": "Creature_Miremaw_A_BaseColor",
+              "sha256": "fd12daa3cb53285c36ff2ad8f7ad3302c071126e9249cc62494095be08a9b850",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 223813
+            },
+            {
+              "name": "Creature_Miremaw_A_ORM",
+              "sha256": "64a239c37402fd9a0d8eed0f1ce003cebf93dbf98ec0a42ff9edfdca9cfe2ba4",
+              "width": 1024,
+              "height": 1024,
+              "mime": "image/png",
+              "bytes": 40582
+            }
+          ],
+          "measuredRestDimensionsBlenderXYZ": [
+            59.95271682739258,
+            20.479999542236328,
+            18.510271072387695
+          ],
+          "canonicalRadius": 31.718921797564306,
+          "maxAuthoredClipRadius": 30.02617991765846,
+          "maxRuntimeSampleRadius": 30.063697469201372,
+          "maxRuntimeSampleVertical": 9.818009639643874,
+          "authoredClipEndpointDeltaMax": 0.0,
+          "rigWeightErrorMax": 4.377216100692749e-08,
+          "plateAnchorErrors": {
+            "PlateAnchor_01": 0.011023152726143804,
+            "PlateAnchor_02": 0.00852862970506635
+          },
+          "verification": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD2_Verification.json",
+            "bytes": 3871,
+            "sha256": "d6e52d39fe49c0231710bffa7c4e4c30555c753a050f6b5939116f56a4e8ce9d"
+          },
+          "motionProof": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD2_RuntimeMotion_Verified.json",
+            "bytes": 693,
+            "sha256": "537c2a348617745f3984e97bb20b675f6de87b49e298dfe3d057b45caa70b15c"
+          },
+          "eyeTopologyProof": {
+            "path": "models/Creature_Miremaw_A/Creature_Miremaw_A_LOD2_EyeTopology_Verified.json",
+            "bytes": 1326,
+            "sha256": "7025c5f3b5cd387f65ebc13577c09987311929d913d3e4cd7a4f7a4e9930d021"
+          },
+          "atlasEyeTriangles": 200,
+          "sharedSkullEyePositions": 40
+        }
+      ],
+      "LODGeometry": [
+        {
+          "lod": 1,
+          "near_to_lod_p95": 0.21428744494915009,
+          "lod_to_near_p95": 0.18376759737730008,
+          "max_error": 1.482391119003296,
+          "p95_fraction_length": 0.0035714574158191683
+        },
+        {
+          "lod": 2,
+          "near_to_lod_p95": 0.36934389472007473,
+          "lod_to_near_p95": 0.11100687868893132,
+          "max_error": 1.6123254299163818,
+          "p95_fraction_length": 0.006155731578667912
+        }
+      ]
+    }
+  ]
+}

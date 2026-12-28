@@ -1,0 +1,1318 @@
+{
+  "Tier": "Near",
+  "ExactMasterSHA256": "c0ab5667112cf36b345aa74a5a844ea70f549a260d2803a8854e8f2463fe7d21",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactCatalogueSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ActualAllPaidArchitecturalPieces": 327,
+  "ActualOptionalSourceGroups": 33,
+  "AlwaysIndividualPortalCount": 24,
+  "ActualAllOwnedAndMissingPieceCoverageChecks": 1212,
+  "AllPaidGeometryExactlyPreserved": true,
+  "RawSourceMeshCountPerPlotIndividual": 327,
+  "FullyPurchasedOptionalGroupedSourceMeshCountPerPlot": 57,
+  "FullyPurchasedOptionalGroupedSourceMeshCountSixPlots": 342,
+  "ConservativeNativeMaterialPrimitiveMeshPartEstimatePerPlotIndividual": 1248,
+  "ConservativeNativeMaterialPrimitiveMeshPartEstimatePerPlotGrouped": 377,
+  "ConservativeNativeMaterialPrimitiveMeshPartEstimateSixPlotsIndividual": 7488,
+  "ConservativeNativeMaterialPrimitiveMeshPartEstimateSixPlotsGrouped": 2262,
+  "ActualTrianglesPerPlot": 61972,
+  "ActualTrianglesSixPlots": 371832,
+  "ActualMaxBatchMeshTriangles": 8448,
+  "PreserveIndividualPartialAssetsAndCollisionAuthority": true,
+  "BatchOnlyWhenAllExactConstituentsOwnedAndNativeVerifiedReady": true,
+  "NoNativeVerifiedOrPublished": true,
+  "Groups": {
+    "Roof_ApexHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Roof_ApexHall",
+      "RequiresAllExactPaidPieceIds": [
+        "ApexHall:Bay:01_01:RoofFrame",
+        "ApexHall:Bay:01_01:RoofSection",
+        "ApexHall:Bay:01_02:RoofFrame",
+        "ApexHall:Bay:01_02:RoofSection",
+        "ApexHall:Bay:02_01:RoofFrame",
+        "ApexHall:Bay:02_01:RoofSection",
+        "ApexHall:Bay:02_02:RoofFrame",
+        "ApexHall:Bay:02_02:RoofSection",
+        "ApexHall:Bay:03_01:RoofFrame",
+        "ApexHall:Bay:03_01:RoofSection",
+        "ApexHall:Bay:03_02:RoofFrame",
+        "ApexHall:Bay:03_02:RoofSection"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "ApexHall:Bay:01_01:RoofFrame": "eba41fffa897dd091426b8894b50954f2592b98779e215347df155be44af3221",
+        "ApexHall:Bay:01_01:RoofSection": "75bec895c233fdf87995a3911f18340a9638efffb7ef703ded76000d32b1d7a8",
+        "ApexHall:Bay:01_02:RoofFrame": "99366393272e44672a4f1351e97da3960604a913c77ff326292d5142ec89b94f",
+        "ApexHall:Bay:01_02:RoofSection": "d30ce69871e55d9383c6f3a4b1ee0ae9f4cc5ea63f503dfc2fbe72942f87244c",
+        "ApexHall:Bay:02_01:RoofFrame": "be373f5eeef0347cf2ab709017b4093671bd376808cc873c1ec541db5a831c45",
+        "ApexHall:Bay:02_01:RoofSection": "8be3484f40173ff288318a475e179f003b8150dc36fdb74c50d45426ad5e0355",
+        "ApexHall:Bay:02_02:RoofFrame": "750bb3a47f9314d66e6bc0ed778d98ff3ddd4b317ca4f912fe94dedefcc916c0",
+        "ApexHall:Bay:02_02:RoofSection": "c6bca9e3c20c05fbfdf5a0830d8d427b6c61cb171d73c7df2b29b68cbbf5c71f",
+        "ApexHall:Bay:03_01:RoofFrame": "889cfb03406098b19fd9ba9571cc6455bddf1085e959bf97c2f6121ac3ebfb1f",
+        "ApexHall:Bay:03_01:RoofSection": "0ddb17782b29dc4d80a5bd702b2726f72a2f36c6883284fe7291956b0c356642",
+        "ApexHall:Bay:03_02:RoofFrame": "53dcd974aff87bb2b146b0bc0477e59d77b0785b730663e434db45d0e26f95c1",
+        "ApexHall:Bay:03_02:RoofSection": "b2add333fa5a1b4e8e67e047139ef2073c22f7e04cf2d60120fbf06e25be12dc"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Roof_ApexHall.glb",
+      "ActualRawSHA256": "b47a9c9ccb494a42255244c9d5276cb5e8e6de59a7f0802bf2633fe80e10e175",
+      "ActualRawBytes": 504896,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 8040,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        0.0,
+        20.314952850341797,
+        15.5
+      ],
+      "ActualTriangleCount": 8040,
+      "NativeAssetId": null
+    },
+    "Roof_BrineGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Roof_BrineGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "BrineGallery:Bay:01_01:RoofFrame",
+        "BrineGallery:Bay:01_01:RoofSection",
+        "BrineGallery:Bay:01_02:RoofFrame",
+        "BrineGallery:Bay:01_02:RoofSection",
+        "BrineGallery:Bay:02_01:RoofFrame",
+        "BrineGallery:Bay:02_01:RoofSection",
+        "BrineGallery:Bay:02_02:RoofFrame",
+        "BrineGallery:Bay:02_02:RoofSection"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "BrineGallery:Bay:01_01:RoofFrame": "844be0d2c76cc0cec65e42b1a185fa0a5ca6bd97a31da4e2cb1cba1243edbece",
+        "BrineGallery:Bay:01_01:RoofSection": "188ff782892169ca8c2685c81eea1b3a90ca8193ab31d849db0eb19f2a4eaf29",
+        "BrineGallery:Bay:01_02:RoofFrame": "0244c1e5f7ce9dff23cb7c303dfed2980c58bfd51ca11fcd1a08ada3101c8bde",
+        "BrineGallery:Bay:01_02:RoofSection": "089c94b04272c4a65169934240453ee98a33e2b08d31b9c7c91f9e30989d32a2",
+        "BrineGallery:Bay:02_01:RoofFrame": "fc77aaacf7b548275444b120d92edf82c5881d383b2a22853efe7f16d4742ed5",
+        "BrineGallery:Bay:02_01:RoofSection": "7c58147d17eaad14538261f14ec8a5d0ff252bcd3211c38acc87fc9709f1f11e",
+        "BrineGallery:Bay:02_02:RoofFrame": "b7fc530fbae8088f14552e9ae515160d33e0396323dbeec47c2014500eab4803",
+        "BrineGallery:Bay:02_02:RoofSection": "29425d36bbcb4bd61c6af21f64e56fde617c1f283942d5595d5fd01b7e945227"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Roof_BrineGallery.glb",
+      "ActualRawSHA256": "53f3dbe61db7a65bc12cae38b8a78cb8384ec7502d52f0c2f223d972e01fdaa5",
+      "ActualRawBytes": 316908,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 4680,
+      "ActualMaximumWorldCoordinateDelta": 4.76837158203125e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        24.5,
+        11.229999542236328,
+        -19.5
+      ],
+      "ActualTriangleCount": 4680,
+      "NativeAssetId": null
+    },
+    "Roof_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Roof_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "DeepDome:Bay:01_01:RoofFrame",
+        "DeepDome:Bay:01_01:RoofSection",
+        "DeepDome:Bay:01_02:RoofFrame",
+        "DeepDome:Bay:01_02:RoofSection",
+        "DeepDome:Bay:02_01:RoofFrame",
+        "DeepDome:Bay:02_01:RoofSection",
+        "DeepDome:Bay:02_02:RoofFrame",
+        "DeepDome:Bay:02_02:RoofSection",
+        "DeepDome:Bay:03_01:RoofFrame",
+        "DeepDome:Bay:03_01:RoofSection",
+        "DeepDome:Bay:03_02:RoofFrame",
+        "DeepDome:Bay:03_02:RoofSection"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "DeepDome:Bay:01_01:RoofFrame": "109981637ee6418c03629805a08c39212012f29cf54de1728b72464e6ff75a9a",
+        "DeepDome:Bay:01_01:RoofSection": "68eed2d411ec2f77ab6ace57b674acd50e19552060d3eb984c54d51800d2ef0f",
+        "DeepDome:Bay:01_02:RoofFrame": "d0c362373e7c87c816081bd51da4ba9402ab2df385beb4d20daeece1f730147f",
+        "DeepDome:Bay:01_02:RoofSection": "84e3bd73ccf7d21c8762242c2fada001bf8f145ce59e9ba854ba573d350058c6",
+        "DeepDome:Bay:02_01:RoofFrame": "d4f2d858e4e56da63de50787cb73ed888ed511c4a14a3ceb589f737be04b1b29",
+        "DeepDome:Bay:02_01:RoofSection": "5aa5d1f06675bf565be5db9b38e785f753d5c7757e37de569f002ab11caf98cb",
+        "DeepDome:Bay:02_02:RoofFrame": "7fea40b34dd90a0f29089ec537bfec42f8bb5446d60ed54c8b70c116b43c5f01",
+        "DeepDome:Bay:02_02:RoofSection": "99b0454cae85263bfc847569ed01a688d5e7462fc682844f8b7d0147a01081d9",
+        "DeepDome:Bay:03_01:RoofFrame": "8ebaab2c765a3b6cca31e3cd4e7211c0581fc017938b1266319a2336c9f60472",
+        "DeepDome:Bay:03_01:RoofSection": "935519bd74cbe9f7512e237ff5d2d296028da3dbe4b106d0cb37767447c09f09",
+        "DeepDome:Bay:03_02:RoofFrame": "41d5f2ef10fa306f724fa688c9fea359ae7aac68f125e7831d5e683e880515ce",
+        "DeepDome:Bay:03_02:RoofSection": "2bdb862ccdbfa33afdb0b7bfc25ef2b0e65ef804a9ea493415194c9beea27de1"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Roof_DeepDome.glb",
+      "ActualRawSHA256": "4ada775dd475462eefc0f736e580c8bb388d4a5e91e0aeb48411757797ee47ee",
+      "ActualRawBytes": 530968,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 8448,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        23.0,
+        12.479999542236328,
+        15.5
+      ],
+      "ActualTriangleCount": 8448,
+      "NativeAssetId": null
+    },
+    "Roof_ReefWing": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Roof_ReefWing",
+      "RequiresAllExactPaidPieceIds": [
+        "ReefWing:Bay:01_01:RoofFrame",
+        "ReefWing:Bay:01_01:RoofSection",
+        "ReefWing:Bay:01_02:RoofFrame",
+        "ReefWing:Bay:01_02:RoofSection",
+        "ReefWing:Bay:02_01:RoofFrame",
+        "ReefWing:Bay:02_01:RoofSection",
+        "ReefWing:Bay:02_02:RoofFrame",
+        "ReefWing:Bay:02_02:RoofSection"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "ReefWing:Bay:01_01:RoofFrame": "aeb50bb96f0fb0319de47df098e4b04fd0342f6672cb096b8c153cc9b2725c0c",
+        "ReefWing:Bay:01_01:RoofSection": "94f182de0d5ce87d64c2a50848837c14f1ce43fa191ae492b432558998f1f631",
+        "ReefWing:Bay:01_02:RoofFrame": "595843737da0299d07e3f57402c18685e010392cfd487e606265c62fc55cb831",
+        "ReefWing:Bay:01_02:RoofSection": "8a7f761faf343d163b24c7ad5dc03203f2c6efc968f05ae32146712d92350bf8",
+        "ReefWing:Bay:02_01:RoofFrame": "a441a2700defaac96032869fa744dfdf9384019eb7478077f8d0d42af901e141",
+        "ReefWing:Bay:02_01:RoofSection": "901884a1b5ef1652a14acc96dd60c9c6b687d1b8e6855a05cc1f0967d1ba105b",
+        "ReefWing:Bay:02_02:RoofFrame": "6678cb63f87fcc47ad77d5bbf2820bfaf0c77c34091986d7c3508be3f4cac639",
+        "ReefWing:Bay:02_02:RoofSection": "7ba579328555cc6b97a4e16c88ad90c5034f23064b4c5e6b3b9d0072a649010f"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Roof_ReefWing.glb",
+      "ActualRawSHA256": "f4a9ab659970a9104c74be0e96efed3ffc209e12edae985d05b9165f84566031",
+      "ActualRawBytes": 316928,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 4680,
+      "ActualMaximumWorldCoordinateDelta": 4.76837158203125e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        -24.5,
+        11.229999542236328,
+        -19.5
+      ],
+      "ActualTriangleCount": 4680,
+      "NativeAssetId": null
+    },
+    "Roof_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Roof_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "RiverGallery:Bay:01_01:RoofFrame",
+        "RiverGallery:Bay:01_01:RoofSection",
+        "RiverGallery:Bay:01_02:RoofFrame",
+        "RiverGallery:Bay:01_02:RoofSection",
+        "RiverGallery:Bay:02_01:RoofFrame",
+        "RiverGallery:Bay:02_01:RoofSection",
+        "RiverGallery:Bay:02_02:RoofFrame",
+        "RiverGallery:Bay:02_02:RoofSection",
+        "RiverGallery:Bay:03_01:RoofFrame",
+        "RiverGallery:Bay:03_01:RoofSection",
+        "RiverGallery:Bay:03_02:RoofFrame",
+        "RiverGallery:Bay:03_02:RoofSection"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "RiverGallery:Bay:01_01:RoofFrame": "985213581689c65d5119c69131d76c5798e41b78f465484fbbcf7303c6e0a67a",
+        "RiverGallery:Bay:01_01:RoofSection": "a1618e09f3d434db2d130a94aadb771d7c82478931e19e232bed5e36d9477cc4",
+        "RiverGallery:Bay:01_02:RoofFrame": "b61178081545278743b997d870e5f9d8b4bba5cbe0be448584a81eae8a03e267",
+        "RiverGallery:Bay:01_02:RoofSection": "e27fb0b3b0fcd649af940955be565fef0831977bdb8ec5c177f13279d2835890",
+        "RiverGallery:Bay:02_01:RoofFrame": "a7164655b5e678018dc60e150cafaa22224f2b37a75a6f81ef314c107f97a165",
+        "RiverGallery:Bay:02_01:RoofSection": "ae19b1697b79082bcbcc7eccfcab903dc01f906e070c2ebd70015fa21ce4bbf9",
+        "RiverGallery:Bay:02_02:RoofFrame": "d8dc93d83377f1497ccadd676071b0ec30db09e647eb695c35f4a060d3adbc1f",
+        "RiverGallery:Bay:02_02:RoofSection": "e9179faf166a5c79d3f3c7d2621a35b973b02e8110d1f55579b0d4cd8da77620",
+        "RiverGallery:Bay:03_01:RoofFrame": "b7394fe237c1a08a464dd3ef3e1a905b1cd4b9e023531606bc605a729557bda6",
+        "RiverGallery:Bay:03_01:RoofSection": "ae789729562fc0e7f1e0e4dcd2841a3fc44891e60911ff26f1302db6b67f994e",
+        "RiverGallery:Bay:03_02:RoofFrame": "567e4e6fda51cabf26cc6f9b1b3733e0448a41ec585ace1050b3e60d69501b83",
+        "RiverGallery:Bay:03_02:RoofSection": "a24447eed945cd38c97a4d7de6c98e0cd52761b8e913cdadb6366ad8fd9fd917"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Roof_RiverGallery.glb",
+      "ActualRawSHA256": "4c5138c0c7c3e3d0e5e0a575e62c410639e3d89cca77a005fc66985c46ec68eb",
+      "ActualRawBytes": 532084,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 8448,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        -23.0,
+        12.479999542236328,
+        15.5
+      ],
+      "ActualTriangleCount": 8448,
+      "NativeAssetId": null
+    },
+    "Roof_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Roof_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "StarterHall:Bay:01_01:RoofFrame",
+        "StarterHall:Bay:01_01:RoofSection",
+        "StarterHall:Bay:01_02:RoofFrame",
+        "StarterHall:Bay:01_02:RoofSection",
+        "StarterHall:Bay:01_03:RoofFrame",
+        "StarterHall:Bay:01_03:RoofSection",
+        "StarterHall:Bay:02_01:RoofFrame",
+        "StarterHall:Bay:02_01:RoofSection",
+        "StarterHall:Bay:02_02:RoofFrame",
+        "StarterHall:Bay:02_02:RoofSection",
+        "StarterHall:Bay:02_03:RoofFrame",
+        "StarterHall:Bay:02_03:RoofSection"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "StarterHall:Bay:01_01:RoofFrame": "0d71dc232a33719539e95aa1202d137ba6ef004270f18100825f0c03fe57ea35",
+        "StarterHall:Bay:01_01:RoofSection": "bc13feaf245415868e9e7e542826ceee0d22461718abdb5c40fb5c044a2ebeca",
+        "StarterHall:Bay:01_02:RoofFrame": "9b3931ff649e5f5dbf5723ab634b4475afbf1de2e7f1b13d4d9047fc90cada67",
+        "StarterHall:Bay:01_02:RoofSection": "562c99604bc0ee3ea5513dc43f5056c739614f5669fe1609b0ecec6edc712217",
+        "StarterHall:Bay:01_03:RoofFrame": "4d0537727b4b3f6682c029cbfdab659d7e225235b2749552e85fd618b323d8c2",
+        "StarterHall:Bay:01_03:RoofSection": "5ff5f02b98f95eb2e6e741b724b3a34165989c7946094f7023c093dfb4dcaa95",
+        "StarterHall:Bay:02_01:RoofFrame": "6192a23757dada3035e4c2fd17c5ab5ff44aa0e481f8a8710567813e7f61a979",
+        "StarterHall:Bay:02_01:RoofSection": "a1c32380ded01fde797cc495919541fef72c6beb460f4d996b67c92df79e239f",
+        "StarterHall:Bay:02_02:RoofFrame": "d37d58e78ad9598475e108e37d26060c83cfad5fde4c923b89b4f2a6aee58e65",
+        "StarterHall:Bay:02_02:RoofSection": "b9e84070bf3ef7bac931aa5d6fc438aebf9db7f436c12a97c3ce196e39bf169a",
+        "StarterHall:Bay:02_03:RoofFrame": "fd5264ac7cc89c34ba01c99106980ca17fd25c305f1fe8c2e4c93a504e7ed836",
+        "StarterHall:Bay:02_03:RoofSection": "b7808a40e78d967c88da5ae67bbabe4fdeef8772f2c46074947df27d9420ed70"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Roof_StarterHall.glb",
+      "ActualRawSHA256": "897bc95646a2f32695fb34320ed5c22d2633e1995ef703c80757cacadec41abb",
+      "ActualRawBytes": 511876,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 7632,
+      "ActualMaximumWorldCoordinateDelta": 4.76837158203125e-07,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        0.0,
+        14.545305252075195,
+        -19.5
+      ],
+      "ActualTriangleCount": 7632,
+      "NativeAssetId": null
+    },
+    "Wall_EastExterior0_BrineGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_EastExterior0_BrineGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:33.8500:-12.2500",
+        "Shell:Post:v:33.8500:-19.5000",
+        "Shell:Post:v:33.8500:-26.7500",
+        "Shell:Post:v:33.8500:-33.8900",
+        "Shell:Post:v:33.8500:-5.0000",
+        "Shell:Span:035:GlassPane",
+        "Shell:Span:035:HeaderBeam",
+        "Shell:Span:036:GlassPane",
+        "Shell:Span:036:HeaderBeam",
+        "Shell:Span:037:GlassPane",
+        "Shell:Span:037:HeaderBeam",
+        "Shell:Span:038:GlassPane",
+        "Shell:Span:038:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:33.8500:-12.2500": "0fc622abb3d8c10be2c9e7a08d75becfcb8204629934b3315c9f24883316de27",
+        "Shell:Post:v:33.8500:-19.5000": "615edc410c99f4e999e28bf38acb59d09f6591559aa27f9e8f0979bd2423ddfa",
+        "Shell:Post:v:33.8500:-26.7500": "c176ed4a780d3a804e9de272a18524df94419e4bc54d30efe4a9512781442a82",
+        "Shell:Post:v:33.8500:-33.8900": "e3ba26c99420ce806ffbc1dea31d4eaa42503393bcce242a32bd1150c72296fc",
+        "Shell:Post:v:33.8500:-5.0000": "0084fa260b111ef7a1927692810c88eefc249be61a582a62fc9ffc079893afee",
+        "Shell:Span:035:GlassPane": "e99d9a676d47ed794c29d89962bef916c7d1b00a808259ef0a7be0b61874526b",
+        "Shell:Span:035:HeaderBeam": "913c5d48e5a637a03525bda7b58f1d0fd10bfae93e20e84eed20877e213e26ee",
+        "Shell:Span:036:GlassPane": "0cc59c420e2fc00004cfec1ada796e05fd297ce22b0bb83c33a91d436b1d3c80",
+        "Shell:Span:036:HeaderBeam": "72b04cc1a3bb7b8774bc6cf1ddd18e53be66fb23dba2aa1c14fc0da4541efe16",
+        "Shell:Span:037:GlassPane": "2b5b43ce45719acb6ce4fcb9c34b3af300aa026c565e50d00a1258710cbf2185",
+        "Shell:Span:037:HeaderBeam": "7aaa0254ea40c81848e375b5efc165e9ff2d6e751e9c49852cfd181bdd4abbf7",
+        "Shell:Span:038:GlassPane": "1522d93d9fc467b741615bade730b15aaced5c7bbeb251759ece5daf6622241c",
+        "Shell:Span:038:HeaderBeam": "e44e61eed7ce5641b0735fe9ad64db519100fe971418774c755715c163bdea3d"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_EastExterior0_BrineGallery.glb",
+      "ActualRawSHA256": "b271d613848dc5408943f0d270bc755ea19cd4b3995436da19d6db8fee3ccf32",
+      "ActualRawBytes": 52400,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1020,
+      "ActualMaximumWorldCoordinateDelta": 4.76837158203125e-07,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        33.849998474121094,
+        0.10000000149011612,
+        -19.44499969482422
+      ],
+      "ActualTriangleCount": 1020,
+      "NativeAssetId": null
+    },
+    "Wall_EastExterior0_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_EastExterior0_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:33.8500:1.8333",
+        "Shell:Post:v:33.8500:15.5000",
+        "Shell:Post:v:33.8500:22.3333",
+        "Shell:Post:v:33.8500:29.1667",
+        "Shell:Post:v:33.8500:35.8900",
+        "Shell:Post:v:33.8500:8.6667",
+        "Shell:Span:039:GlassPane",
+        "Shell:Span:039:HeaderBeam",
+        "Shell:Span:040:GlassPane",
+        "Shell:Span:040:HeaderBeam",
+        "Shell:Span:041:GlassPane",
+        "Shell:Span:041:HeaderBeam",
+        "Shell:Span:042:GlassPane",
+        "Shell:Span:042:HeaderBeam",
+        "Shell:Span:043:GlassPane",
+        "Shell:Span:043:HeaderBeam",
+        "Shell:Span:044:GlassPane",
+        "Shell:Span:044:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:33.8500:1.8333": "67d90c098c45f989db8024f1127b06bdd3792b9f5ec9d08787f6c5adc985fcc4",
+        "Shell:Post:v:33.8500:15.5000": "6063800e688ff63dc968f70be6d05a7e15f8c631e1641149d0966a8317540b8d",
+        "Shell:Post:v:33.8500:22.3333": "9c0514033610836fb6ba80422f35615fb6dafba218d4c52210b385bf0719dc64",
+        "Shell:Post:v:33.8500:29.1667": "7b4d72bae518ec2ba0e33f771ae5bb6dad2806b99b34db0367f0cc968753e84c",
+        "Shell:Post:v:33.8500:35.8900": "9862d1a59cbbad070cfe37397afc68d66fdc46b8408b84a5d482d78b6696e79b",
+        "Shell:Post:v:33.8500:8.6667": "cf3f47005191446294040e4d44fc9214897791de38ee2bbd652cef0c1d366ddf",
+        "Shell:Span:039:GlassPane": "75a32b1ad27f2675c5b43db2db8bc8731b83a044851db4435d3787a63defc8ec",
+        "Shell:Span:039:HeaderBeam": "d960f614dca73e9e7122b53aeb7bda2a987289b0effdced3a3ad733cbf260e0a",
+        "Shell:Span:040:GlassPane": "5146455036c02722672632d316de8259c5b81cb9f304ad35a695851f9b56ab22",
+        "Shell:Span:040:HeaderBeam": "820e1c8c0358b4923ef57da261c7a96bc193fb0a2dca76eef8d654ea5fc8223d",
+        "Shell:Span:041:GlassPane": "ebf9c6ba81f5d559f9bceacc48c435a3b316883f392345c4efd222f8661b6350",
+        "Shell:Span:041:HeaderBeam": "47477c74c88b121af7478d11042282a934b87112cd2ee5d36578a25e52496d00",
+        "Shell:Span:042:GlassPane": "d6673267296db4f852b90f61616db30cd759a7bd91b04088a818388e305287bc",
+        "Shell:Span:042:HeaderBeam": "222ad69d66984e804f34b4a8407d8389f3036ac8c253bffa56dfc82b69f9a29f",
+        "Shell:Span:043:GlassPane": "60e3d9d715ecedf9f426e295de158f1399565a26602d5bac819ff5e0b3f636b9",
+        "Shell:Span:043:HeaderBeam": "453740d032c4247e5fab0f9ff28973b8b5391c7410ae8aeaf09c2fd16beb42f6",
+        "Shell:Span:044:GlassPane": "017a4d3cd99af012d25152e792cde3405e59c148126663cbfc6db879cd1ac09c",
+        "Shell:Span:044:HeaderBeam": "a47ce3d4db9eba8aa9230b0e770365564f2ae95e310323bcdae567947da89815"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_EastExterior0_DeepDome.glb",
+      "ActualRawSHA256": "12558455a316b2bcd3b62b5fcb32a916567734609a85f84c74a2698da59e2f81",
+      "ActualRawBytes": 70548,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1440,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        33.849998474121094,
+        0.10000000149011612,
+        15.5
+      ],
+      "ActualTriangleCount": 1440,
+      "NativeAssetId": null
+    },
+    "Wall_FrontEast0_BrineGallery_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_FrontEast0_BrineGallery_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:15.0000:-21.9100",
+        "Shell:Post:v:15.0000:-27.9000",
+        "Shell:Post:v:15.0000:-33.8900",
+        "Shell:Span:059:HeaderBeam",
+        "Shell:Span:059:WallPanel",
+        "Shell:Span:060:HeaderBeam",
+        "Shell:Span:060:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:15.0000:-21.9100": "7bf4c70831327eb8fd6ee8c1225489b71264c79f36e488c7f201e98444b21874",
+        "Shell:Post:v:15.0000:-27.9000": "20052af6323e8354cb43dda912e97cb9948666b6598a946f9c2558d0250b6e03",
+        "Shell:Post:v:15.0000:-33.8900": "d12ed5e6f93d30694e0fbf468665949b648620ea77c37a1ff5e570a3f587b4ee",
+        "Shell:Span:059:HeaderBeam": "c1fc2d7e4afa1eeaea5e9c0cc8276a88b8ccc92eabed4f799fd29dff6024423e",
+        "Shell:Span:059:WallPanel": "53d4fe22c7f8cd5eb84e2884c76bd13bb6da75741db10ed847b91c39c9cd2be9",
+        "Shell:Span:060:HeaderBeam": "95efa7104f03b21cb57c86944bc60460e9f7b8d617bc772f6ca8aab24c8612b6",
+        "Shell:Span:060:WallPanel": "a069c0e508dc6fb2456cb1a919f6d9ce8b1026b027bc8c2be5f2ac2ca71124e6"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_FrontEast0_BrineGallery_StarterHall.glb",
+      "ActualRawSHA256": "79be99b23c58aedb80fe2beff031c6e910f4ac8fa8a3569c5f7079a846e2c300",
+      "ActualRawBytes": 24460,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 308,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 12,
+      "PlotOriginXYZ": [
+        15.0,
+        0.10000000149011612,
+        -27.899999618530273
+      ],
+      "ActualTriangleCount": 308,
+      "NativeAssetId": null
+    },
+    "Wall_FrontEast1_BrineGallery_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_FrontEast1_BrineGallery_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:15.0000:-10.6000",
+        "Shell:Post:v:15.0000:-16.0900",
+        "Shell:Post:v:15.0000:-5.1100",
+        "Shell:Span:061:HeaderBeam",
+        "Shell:Span:061:WallPanel",
+        "Shell:Span:062:HeaderBeam",
+        "Shell:Span:062:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:15.0000:-10.6000": "3b6370552bf8ae982228ebdd7141c5b03fa51ae040a865e788474d9bcfdaccc0",
+        "Shell:Post:v:15.0000:-16.0900": "944df77f165b90423bbd57a8ce4167b5d0e7ccdd9e9f5c57463e52826e699612",
+        "Shell:Post:v:15.0000:-5.1100": "47acf21eed3823d6a5c0c46eae1c44180accb7b435f853fba4e54c305133ab5a",
+        "Shell:Span:061:HeaderBeam": "add44bd8637352f6859ea75ec6aa528628f7a53acbe80b6442ecf5e2cd04358d",
+        "Shell:Span:061:WallPanel": "1b837ebdaf6a8405221a29af0b0304e38f7622ab7945f8cd3b279ef64a02a7cc",
+        "Shell:Span:062:HeaderBeam": "05a0d140be258e3e563d019f5330afbc599eacc4fe2935355e34f1a79425c6ed",
+        "Shell:Span:062:WallPanel": "62ca675c653716f6e120faf1b327a8b7d402274fa4253178f6ba5ce351f6d1b5"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_FrontEast1_BrineGallery_StarterHall.glb",
+      "ActualRawSHA256": "00c85ce4acc8daf5970343f1376743897a3c62a6f132971e6451945655afbcfa",
+      "ActualRawBytes": 22372,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 296,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        15.0,
+        0.10000000149011612,
+        -10.600000381469727
+      ],
+      "ActualTriangleCount": 296,
+      "NativeAssetId": null
+    },
+    "Wall_FrontWest0_ReefWing_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_FrontWest0_ReefWing_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:-15.0000:-21.9100",
+        "Shell:Post:v:-15.0000:-27.9000",
+        "Shell:Post:v:-15.0000:-33.8900",
+        "Shell:Span:055:HeaderBeam",
+        "Shell:Span:055:WallPanel",
+        "Shell:Span:056:HeaderBeam",
+        "Shell:Span:056:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:-15.0000:-21.9100": "996ae454672970c3fc5c6b0299dc9e13306a7d8ebbd0035ec9d54609c6b558d7",
+        "Shell:Post:v:-15.0000:-27.9000": "2bc40d1c39ac4fda2e7219b8f749152b2657004010d4fb8f8f195e6ba9e26d6c",
+        "Shell:Post:v:-15.0000:-33.8900": "2f028ff22d2dc9a42b1b25844f0663da0223e39f16d798b2a77ba6828fc4194b",
+        "Shell:Span:055:HeaderBeam": "864c65b402c75a8da421983eb635b2e96d892541b10068c6dabbed3f110afeab",
+        "Shell:Span:055:WallPanel": "0cd1e7a1857b2d1f8881602412a8845b82d8f470715355d9a82fae327c33f8e9",
+        "Shell:Span:056:HeaderBeam": "92b60d319815e635d5fb39852f86ddb1ed387afca1ece63d0bcfd7a8a0a3c4f2",
+        "Shell:Span:056:WallPanel": "b747248d4ebad2ee5b8ded6a5aefa96582b95e0e8979815c2514ce6d35c0dabc"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_FrontWest0_ReefWing_StarterHall.glb",
+      "ActualRawSHA256": "5597718cae1e8328d2ad2d09dfb8bc61ed0295bfa92a5fcee837d0f9bb5ff2c7",
+      "ActualRawBytes": 23644,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 308,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 11,
+      "PlotOriginXYZ": [
+        -15.0,
+        0.10000000149011612,
+        -27.899999618530273
+      ],
+      "ActualTriangleCount": 308,
+      "NativeAssetId": null
+    },
+    "Wall_FrontWest1_ReefWing_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_FrontWest1_ReefWing_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:-15.0000:-10.6000",
+        "Shell:Post:v:-15.0000:-16.0900",
+        "Shell:Post:v:-15.0000:-5.1100",
+        "Shell:Span:057:HeaderBeam",
+        "Shell:Span:057:WallPanel",
+        "Shell:Span:058:HeaderBeam",
+        "Shell:Span:058:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:-15.0000:-10.6000": "642df32448158495251b92601d01de5b58ce9136a32364102bc64526f85009e1",
+        "Shell:Post:v:-15.0000:-16.0900": "dabe9f70da48b0c25268f6150f67211169d5736e6f7dac39927ed74a1203e0c4",
+        "Shell:Post:v:-15.0000:-5.1100": "50c1d046f5d9b2926a2772c390e5d92963638b88bd7b977244218f24f37f102a",
+        "Shell:Span:057:HeaderBeam": "dc137c26acd52cf7c529ce81a00f6fba0a61396ba3de679c80d2fe67d1a6e7e1",
+        "Shell:Span:057:WallPanel": "5a1634e173a97f617e30547c4818a095d8cb141c2944512ab7ce7ab4563a6944",
+        "Shell:Span:058:HeaderBeam": "678bacd5ef09302f824215920452be385cf47c3cbf62ea21613aa837a85ab9fe",
+        "Shell:Span:058:WallPanel": "13048651cffd532e869c855a57d9f25aa21ac67f7397147cf2dcc6b32acdea27"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_FrontWest1_ReefWing_StarterHall.glb",
+      "ActualRawSHA256": "d2451ecb181612dd5256ff4c53fa589cfd657291d5d9ccb62f5cbed72adc5444",
+      "ActualRawBytes": 22364,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 296,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        -15.0,
+        0.10000000149011612,
+        -10.600000381469727
+      ],
+      "ActualTriangleCount": 296,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall0_ReefWing_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall0_ReefWing_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-26.9100:-5.0000",
+        "Shell:Post:h:-33.8900:-5.0000",
+        "Shell:Span:045:HeaderBeam",
+        "Shell:Span:045:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-26.9100:-5.0000": "11638997a09af508ef813ffaa3912af096c80e9b1e5822c6405118e3434cc089",
+        "Shell:Post:h:-33.8900:-5.0000": "4556c3f9214dcd64cd00a47f59d35496dee4dc93ca9edcb7f6fad2e42464eb9c",
+        "Shell:Span:045:HeaderBeam": "4823859f56c7b3a3ee2009fa94033f509c2a01463448ab5800e8a1969306d05d",
+        "Shell:Span:045:WallPanel": "f2a3acee12d790c0b76376439c08b30e85284252d436aef10d64533908dc99dd"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall0_ReefWing_RiverGallery.glb",
+      "ActualRawSHA256": "eb32804db3f5b550847db2c375aa0766c6b4d536be376faa22edff28612dfc04",
+      "ActualRawBytes": 19468,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 252,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        -30.399999618530273,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 252,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall1_ApexHall_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall1_ApexHall_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-12.0000:-5.0000",
+        "Shell:Post:h:-2.9100:-5.0000",
+        "Shell:Post:h:-5.0000:-5.0000",
+        "Shell:Span:048:HeaderBeam",
+        "Shell:Span:048:WallPanel",
+        "Shell:Span:049:HeaderBeam",
+        "Shell:Span:049:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-12.0000:-5.0000": "aad0eefa696943baca3a3580a747ba77886620a7eb1d0e60211475d4279e78a2",
+        "Shell:Post:h:-2.9100:-5.0000": "049f5404734e04094cb16ce65c795f2cc66d75b06dc093b31e5abf665c2d6496",
+        "Shell:Post:h:-5.0000:-5.0000": "985fc63e99927105a13d8770280c27ebe4aa1cf9c706892a1f98578816920768",
+        "Shell:Span:048:HeaderBeam": "709effa6bb692afe1b11caa157290fe50a2c2b25f6f016201a6b39d809e64f86",
+        "Shell:Span:048:WallPanel": "b9ee20636d921679b9f1b18ab1aa07118583eedb0d7c7191ebbc30ea1827e791",
+        "Shell:Span:049:HeaderBeam": "fcb596e86cb7832caeb53018f3b4ce4eecd27f3c82f020d675c753a559036455",
+        "Shell:Span:049:WallPanel": "b85fe7b6d31525f9bbdd67ef0b0aa083ca5764875a63c8b044cc6389a3b7fe5c"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall1_ApexHall_StarterHall.glb",
+      "ActualRawSHA256": "e9a0e80883511f3a249c1cc0c872e26ddd09646422b5f078bbb9bbccaf8591da",
+      "ActualRawBytes": 27012,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 416,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        -7.454999923706055,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 416,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall1_ReefWing_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall1_ReefWing_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-15.0000:-5.0000",
+        "Shell:Post:h:-21.0900:-5.0000",
+        "Shell:Span:046:HeaderBeam",
+        "Shell:Span:046:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-15.0000:-5.0000": "abf08e69133208a04a8d688e74af5cf3f48be6169fcb130d27d8c520a5ee7da2",
+        "Shell:Post:h:-21.0900:-5.0000": "114f296943e8acf2b8a4c573a43f7304d26e130fbd4172f337413cc1c6e23422",
+        "Shell:Span:046:HeaderBeam": "8d02f14405acfbf9b2aa0ec290318834fe8ada97042c5062b17c302d0e50ca5f",
+        "Shell:Span:046:WallPanel": "877c5ebb74fbf6337674856a7c83629d0c3c9854ff0467896b11f4c3ce71d4d4"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall1_ReefWing_RiverGallery.glb",
+      "ActualRawSHA256": "7ac585ce9cae4fc9b4eb6a25bd96e1cb20242662eba1b3888ae31af0174d16fa",
+      "ActualRawBytes": 20316,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 276,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        -18.045000076293945,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 276,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall1_RiverGallery_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall1_RiverGallery_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Span:047:HeaderBeam",
+        "Shell:Span:047:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Span:047:HeaderBeam": "e29be9548ed7e3bc361df5174e52805d4b4e5cbec9b4fd47d226523f550b6262",
+        "Shell:Span:047:WallPanel": "f39099cb07508625a62a991fd26fc6d07b846865639dc213818cfe1d7d9af3c8"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall1_RiverGallery_StarterHall.glb",
+      "ActualRawSHA256": "70bad7e235b7f1cbc189f9fe7018caa4ba2aa578bab1618edf1bac255b30b509",
+      "ActualRawBytes": 13528,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 160,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        -13.5,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 160,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall2_ApexHall_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall2_ApexHall_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:12.0000:-5.0000",
+        "Shell:Post:h:2.9100:-5.0000",
+        "Shell:Post:h:5.0000:-5.0000",
+        "Shell:Span:050:HeaderBeam",
+        "Shell:Span:050:WallPanel",
+        "Shell:Span:051:HeaderBeam",
+        "Shell:Span:051:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:12.0000:-5.0000": "f23718ce628b5205eeaf0783297b32d585f0153e2acab03002dd79541b02b7e8",
+        "Shell:Post:h:2.9100:-5.0000": "0a95a091ac46ca30ce06af4b9c07a737f9f922f3fbc223e5971db466853e9acb",
+        "Shell:Post:h:5.0000:-5.0000": "ecf8f349b3b12fb1daff07f02323a0aebfe532962ababf43d07a14fa011fcf18",
+        "Shell:Span:050:HeaderBeam": "1006c1e21224336e33b23b8285a2b6557a6f7b484f5b3b5aa1208d35d2018f9c",
+        "Shell:Span:050:WallPanel": "655c0d140fe57d512f6a84d483fe360453a18c3cea14dfe3c11c471cd23d2d6a",
+        "Shell:Span:051:HeaderBeam": "5229603bf877f3ab970dd1ba1770db21716a34f4d4d20b74e817bf41f014c493",
+        "Shell:Span:051:WallPanel": "de381d47fe8fa01e50747cc3e1b85ca3732b15c8d43500c771634360466d3abb"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall2_ApexHall_StarterHall.glb",
+      "ActualRawSHA256": "aef095b7121126a2eb254cf3aa94e679505cf7f0d65788ab23838c5246e93a66",
+      "ActualRawBytes": 27776,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 416,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 11,
+      "PlotOriginXYZ": [
+        7.454999923706055,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 416,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall2_BrineGallery_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall2_BrineGallery_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:15.0000:-5.0000",
+        "Shell:Post:h:21.0900:-5.0000",
+        "Shell:Span:053:HeaderBeam",
+        "Shell:Span:053:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:15.0000:-5.0000": "b83555bf595d1367dd90851eaf5bfa10a1651facddc3a7600609777cb0ba2366",
+        "Shell:Post:h:21.0900:-5.0000": "0a13455c8163ea9091b78f8a7c3d881dd16347b4ea0f4914975c06d70abee615",
+        "Shell:Span:053:HeaderBeam": "c577fb3a6edb2bb9fb1919285bca1134a50555f2974e7c80eb9f446621bef795",
+        "Shell:Span:053:WallPanel": "e37fe6c23beb1b460287ef4df8c2a7d517942a92a50d4a2068da595f624c5572"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall2_BrineGallery_DeepDome.glb",
+      "ActualRawSHA256": "360aa881f314b908aa58e104653743f47a1bb3041c39154b5d06c0a342fe8c5e",
+      "ActualRawBytes": 20312,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 276,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        18.045000076293945,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 276,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall2_DeepDome_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall2_DeepDome_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Span:052:HeaderBeam",
+        "Shell:Span:052:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Span:052:HeaderBeam": "eb4afea291f73fdcf103032684f48d14e6969a2452b86df45c24ae4cf12944a6",
+        "Shell:Span:052:WallPanel": "f789f07f1acfc494c1f84b220209c3c5938c0ae060033fdcd5c8502554b13e89"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall2_DeepDome_StarterHall.glb",
+      "ActualRawSHA256": "4013615ceee5d079bc629c745b001f0fcb8d683a58bee197d7edac913f08ff6b",
+      "ActualRawBytes": 13512,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 160,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        13.5,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 160,
+      "NativeAssetId": null
+    },
+    "Wall_MidWall3_BrineGallery_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_MidWall3_BrineGallery_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:26.9100:-5.0000",
+        "Shell:Post:h:33.8900:-5.0000",
+        "Shell:Span:054:HeaderBeam",
+        "Shell:Span:054:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:26.9100:-5.0000": "436429208eba2e16025151d83ae2a126bd494d30855374ca323bbf11f1500f5b",
+        "Shell:Post:h:33.8900:-5.0000": "bb5ae346a8a8c8f84bdd45dac538181236c590c7ffec2d598cc7a7bf8b35c493",
+        "Shell:Span:054:HeaderBeam": "4afcae71c47652be2836529e67d43dde26a5cb469c7fea2ee86563967191e1fa",
+        "Shell:Span:054:WallPanel": "2f001e1fbedfd30a8403b9ca8a64161e31d46dfcf6a531c904d8d20edaaca5e5"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_MidWall3_BrineGallery_DeepDome.glb",
+      "ActualRawSHA256": "2a318bf24d3265bcd6b9a72228601fe60c07a3f6731987878f4e69551b2f1e32",
+      "ActualRawBytes": 19464,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 252,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        30.399999618530273,
+        0.10000000149011612,
+        -5.0
+      ],
+      "ActualTriangleCount": 252,
+      "NativeAssetId": null
+    },
+    "Wall_NorthExterior0_ApexHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_NorthExterior0_ApexHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-12.0000:35.8500",
+        "Shell:Post:h:-5.0000:35.8500",
+        "Shell:Post:h:0.0000:35.8500",
+        "Shell:Post:h:12.0000:35.8500",
+        "Shell:Post:h:5.0000:35.8500",
+        "Shell:Span:017:HeaderBeam",
+        "Shell:Span:017:WallPanel",
+        "Shell:Span:018:HeaderBeam",
+        "Shell:Span:018:WallPanel",
+        "Shell:Span:019:HeaderBeam",
+        "Shell:Span:019:WallPanel",
+        "Shell:Span:020:HeaderBeam",
+        "Shell:Span:020:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-12.0000:35.8500": "905b2dba0c2b55ecd8964e4d4aa0de5a6978ebe607ae807bcbab766569498847",
+        "Shell:Post:h:-5.0000:35.8500": "0301764fb60c378d3be54d8ae5a8504830275cdfe1ec17b06f2538837c1195f2",
+        "Shell:Post:h:0.0000:35.8500": "9c3ca0b84783c02952e7b5309621826f49edf2cd49a2f0e42a9ce4d3b7f0461e",
+        "Shell:Post:h:12.0000:35.8500": "d3bc3edaf18e557f4c5191d0e93f4a946c82b4728a27a918fcbdc688c02468d2",
+        "Shell:Post:h:5.0000:35.8500": "5b815bf0b7844b9db36b20e9c1aa144aa338d43710460a2273da3d153706cf53",
+        "Shell:Span:017:HeaderBeam": "9908343a72ef46374fdd062ece9c6b5e207fe89950fc186b478c0476b2feac9b",
+        "Shell:Span:017:WallPanel": "cea4f9a5fc3af149711359f142be5717e7af1bc34a1102a7bb167545fe0a4256",
+        "Shell:Span:018:HeaderBeam": "54a29c3290506d7f35e1a247905ecb0423cffce3b3bf971e1a49ef9e85ee30bb",
+        "Shell:Span:018:WallPanel": "0deb053737f7e77b41b9951be08f400ef6a3032f32a553d88892b398929bfaf5",
+        "Shell:Span:019:HeaderBeam": "67a38d231524e3004849686c428735dfd3f67703a9f40c382f15519422d91c30",
+        "Shell:Span:019:WallPanel": "39793747517eafa451580c7142592b0c8b716e07fca7e23d5ce934136979c57f",
+        "Shell:Span:020:HeaderBeam": "05ac484be350785d2f488014b2d8c7ecb693c01284ce9d3c259c2a354d595a15",
+        "Shell:Span:020:WallPanel": "0e4dde1160c1ee8c684ddb964cfab9be053398a4dd1073c0970f38f730f1e135"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_NorthExterior0_ApexHall.glb",
+      "ActualRawSHA256": "a57e791ce0a07114d62f379a915ad1c523a008016388e3b1f04a4377d6ae7a0a",
+      "ActualRawBytes": 55596,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1196,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 7,
+      "PlotOriginXYZ": [
+        0.0,
+        0.10000000149011612,
+        35.849998474121094
+      ],
+      "ActualTriangleCount": 1196,
+      "NativeAssetId": null
+    },
+    "Wall_NorthExterior0_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_NorthExterior0_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:15.0000:35.8500",
+        "Shell:Post:h:23.0000:35.8500",
+        "Shell:Post:h:24.5000:35.8500",
+        "Shell:Post:h:33.8900:35.8500",
+        "Shell:Span:021:HeaderBeam",
+        "Shell:Span:021:WallPanel",
+        "Shell:Span:022:HeaderBeam",
+        "Shell:Span:022:WallPanel",
+        "Shell:Span:023:HeaderBeam",
+        "Shell:Span:023:WallPanel",
+        "Shell:Span:024:HeaderBeam",
+        "Shell:Span:024:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:15.0000:35.8500": "3fdfaf4240b56cb7134f759d15aba7c4dd5d32a60dc7cba5a3991bcaad697fb9",
+        "Shell:Post:h:23.0000:35.8500": "325b5431542acb75ff4e5989fe72af7371da0f198af40886c2e39a94d297b314",
+        "Shell:Post:h:24.5000:35.8500": "2bad5b91d7a7aac1a75c5d9e8516c82f6bf25488d0cb98abde19322b0b95a9fc",
+        "Shell:Post:h:33.8900:35.8500": "e9776ffd02b5e7c80aff6fc9dd62e7b28b48a9878444e67870b4f785cb72c4d6",
+        "Shell:Span:021:HeaderBeam": "987ff2685c767dd5c4e23ebd564ef6db5a0b12df41339b8739a4b868b2afc4f6",
+        "Shell:Span:021:WallPanel": "0d375e9ea905a78b01207775b9f69a61bca3c4ab897cdd97adc151338f099858",
+        "Shell:Span:022:HeaderBeam": "c8abc76adfe21af1e903d82f7df54737621be02664443b73edfdee282edf86e9",
+        "Shell:Span:022:WallPanel": "a5e4e8ef4cd0d3946a67eec6c25efd7b2662627fd653f9c90316b34ec0dbfa23",
+        "Shell:Span:023:HeaderBeam": "0fbb1e4df7bb0a710156c05fe1b37bd83286cbee86a93568f505cd7dd3a2b833",
+        "Shell:Span:023:WallPanel": "766875aa8efe3f07561d241dd2fb44b0559feb3ccdca294bb743a03293083ed1",
+        "Shell:Span:024:HeaderBeam": "64c45ad7396093db19432ff1bc5f7a99155e2a3e98fea501e5d5205d9e10a07e",
+        "Shell:Span:024:WallPanel": "8a09d2610b62e24ea62cd4b0f90a2c7c374496892a94792a62dc5f8be9f942e5"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_NorthExterior0_DeepDome.glb",
+      "ActualRawSHA256": "ebbf8c77374151340241ba04f419260b84c5e472d90959171a57b2302b013b75",
+      "ActualRawBytes": 54656,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1232,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 6,
+      "PlotOriginXYZ": [
+        23.0,
+        0.10000000149011612,
+        35.849998474121094
+      ],
+      "ActualTriangleCount": 1232,
+      "NativeAssetId": null
+    },
+    "Wall_NorthExterior0_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_NorthExterior0_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-15.0000:35.8500",
+        "Shell:Post:h:-23.0000:35.8500",
+        "Shell:Post:h:-24.5000:35.8500",
+        "Shell:Post:h:-33.8900:35.8500",
+        "Shell:Span:013:HeaderBeam",
+        "Shell:Span:013:WallPanel",
+        "Shell:Span:014:HeaderBeam",
+        "Shell:Span:014:WallPanel",
+        "Shell:Span:015:HeaderBeam",
+        "Shell:Span:015:WallPanel",
+        "Shell:Span:016:HeaderBeam",
+        "Shell:Span:016:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-15.0000:35.8500": "20d6011f8abae177f5ddc8d5d65b8242269213cb4e1923baf4aaf5f16eb6e19d",
+        "Shell:Post:h:-23.0000:35.8500": "0fa426c76e14b2221c80a492eecd60f80cd31147bb99106edf0066d3af92fa25",
+        "Shell:Post:h:-24.5000:35.8500": "bc380947ee072b3177d883041f2a629496d24357b4fdc9eb3a168051539d9ab2",
+        "Shell:Post:h:-33.8900:35.8500": "6fd6c3f372296d7413d6ab7d3cf379c2ec7c815d9828e52ad8a3c0fb1963b2a6",
+        "Shell:Span:013:HeaderBeam": "ecf4302a4be04667f294b86ad7d3335af2247978f82a7b6dc1e904a620ea3ab3",
+        "Shell:Span:013:WallPanel": "6e176fbc24508c63170cfd2214bf27c092aa15313c741fb216dfc0e05219d37a",
+        "Shell:Span:014:HeaderBeam": "48516151d7ef86cfaf460c71f598d7d7839581607576740286e846dcb479502c",
+        "Shell:Span:014:WallPanel": "6e91992d458556c0199a75027ff2dd68d9969ec3a7f05520eccf4a2585b44394",
+        "Shell:Span:015:HeaderBeam": "9799346db323e15f0f95b8584b7f1fe1f733a9e9412647324a00f584c79973b3",
+        "Shell:Span:015:WallPanel": "5e5e4a6781d60bca33dc08588583a480c874d790b50ab5df1c56cee29bb4f209",
+        "Shell:Span:016:HeaderBeam": "b02c46c5e145946423efa3093b66eebe726afa541992a2c1ef8dfdeef9dcf42f",
+        "Shell:Span:016:WallPanel": "d9620f977600f9f58af66f7b6c5cf8941cd76e24a78f5cf652e69295c68a50de"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_NorthExterior0_RiverGallery.glb",
+      "ActualRawSHA256": "f3e0984d65d2b3d7f3ea9812a91e7be3fbe02a6206e250617819e04b2f6eac30",
+      "ActualRawBytes": 54772,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1232,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 6,
+      "PlotOriginXYZ": [
+        -23.0,
+        0.10000000149011612,
+        35.849998474121094
+      ],
+      "ActualTriangleCount": 1232,
+      "NativeAssetId": null
+    },
+    "Wall_RearEast0_ApexHall_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_RearEast0_ApexHall_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:12.0000:-4.8900",
+        "Shell:Post:v:12.0000:1.8333",
+        "Shell:Post:v:12.0000:15.5000",
+        "Shell:Post:v:12.0000:22.3333",
+        "Shell:Post:v:12.0000:29.0900",
+        "Shell:Post:v:12.0000:8.6667",
+        "Shell:Span:069:HeaderBeam",
+        "Shell:Span:069:WallPanel",
+        "Shell:Span:070:HeaderBeam",
+        "Shell:Span:070:WallPanel",
+        "Shell:Span:071:HeaderBeam",
+        "Shell:Span:071:WallPanel",
+        "Shell:Span:072:HeaderBeam",
+        "Shell:Span:072:WallPanel",
+        "Shell:Span:073:HeaderBeam",
+        "Shell:Span:073:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:12.0000:-4.8900": "a65b4df62da65d13e41fe738dfff977739c93953e9c26617b6e0d4511abb0bc9",
+        "Shell:Post:v:12.0000:1.8333": "e9965d2a2a36094da6df3ab0e578e43b56f3b912c16601dde706bf33f7f64dfc",
+        "Shell:Post:v:12.0000:15.5000": "a20f9ddddc6b27ae7e10063bdb7066dbc2b90fd4f282a0d6f96dace91420e8f9",
+        "Shell:Post:v:12.0000:22.3333": "e85b0393e1913e171074b9c3e2933c945c07a26d84d2900dcd3433b797d7bd11",
+        "Shell:Post:v:12.0000:29.0900": "0aae84fcbb316e7b06987851cc16dade0ecb122292c4e45de96988bb5c2c3a89",
+        "Shell:Post:v:12.0000:8.6667": "6ff59c5c1698b1f18552aa8ecc980c7870a6989c2fdaf2add4dc5fb59c5d9abe",
+        "Shell:Span:069:HeaderBeam": "9ef6604863ebb2da41c27bf650ce32a09074d28aa9e9ffb337f5ecc1614801e1",
+        "Shell:Span:069:WallPanel": "5fbdb5735653aa4d2535b698f8d50c0f20a4f9e925611c2f07c28544c3957439",
+        "Shell:Span:070:HeaderBeam": "4e59fdac0c2cf1903f4235d9d9154307fd6409133110a77d7a0e0abceaa086e4",
+        "Shell:Span:070:WallPanel": "bc75203b21a8c3d8bfc201e680490b1d342d4f81ca7854cd6abbcbdad905a147",
+        "Shell:Span:071:HeaderBeam": "5a62cc965ab36300c7c9a307d7bd8f0e02021f802d1b30b71c3e568a09dc89bd",
+        "Shell:Span:071:WallPanel": "65b504b58d0d3b59a8739cbff1174f2ac2bf6654089f61a82557d07a4e3e0312",
+        "Shell:Span:072:HeaderBeam": "a07918f035e9f587233f68c57dfa534474105ce0ef3705f09194f25d676b2ee5",
+        "Shell:Span:072:WallPanel": "ec48988e9bedf5142d0af2567e72769824dfa751ea7b048bfaf22b41852af72f",
+        "Shell:Span:073:HeaderBeam": "6464b4e686d12e729c854298aa7851b13870f575bf2109e2ab6b97660af834d0",
+        "Shell:Span:073:WallPanel": "ce583edcd8f1fc643e1e135f808d15f9470ed404c2337d703abfba7fd108e6a1"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_RearEast0_ApexHall_DeepDome.glb",
+      "ActualRawSHA256": "6340170632f25a711da3422a2b20b6c88f7e0337e20288aeb9a54b0c6f81caec",
+      "ActualRawBytes": 45356,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 800,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 11,
+      "PlotOriginXYZ": [
+        12.0,
+        0.10000000149011612,
+        12.100000381469727
+      ],
+      "ActualTriangleCount": 800,
+      "NativeAssetId": null
+    },
+    "Wall_RearEast1_ApexHall_DeepDome": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_RearEast1_ApexHall_DeepDome",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:12.0000:34.9100",
+        "Shell:Post:v:12.0000:35.8900",
+        "Shell:Span:074:HeaderBeam",
+        "Shell:Span:074:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:12.0000:34.9100": "beb38a31251bfb7b4bebcf53b011a8134327c1ea3a82f324bb519ad2227fa358",
+        "Shell:Post:v:12.0000:35.8900": "64f8de3c94b1270c0a609bfb7bdd20dd072393e74f3e3ba1cb16ef02abe27c11",
+        "Shell:Span:074:HeaderBeam": "e31c1a6db097c76ad8fe2316880ec7b93996137a0e702a37b7edb7c92bfdb3da",
+        "Shell:Span:074:WallPanel": "fea0ec4046530ea0e7774b9ff423e1810c4a7d0f254d5b1709c3921e6691f3c7"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_RearEast1_ApexHall_DeepDome.glb",
+      "ActualRawSHA256": "cde9ba51efff93bdfcae6fb56be7be2f59c2e7ae15368dbb4701243f143ddf54",
+      "ActualRawBytes": 15076,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 132,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        12.0,
+        0.10000000149011612,
+        35.400001525878906
+      ],
+      "ActualTriangleCount": 132,
+      "NativeAssetId": null
+    },
+    "Wall_RearWest0_ApexHall_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_RearWest0_ApexHall_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:-12.0000:-4.8900",
+        "Shell:Post:v:-12.0000:1.8333",
+        "Shell:Post:v:-12.0000:15.5000",
+        "Shell:Post:v:-12.0000:22.3333",
+        "Shell:Post:v:-12.0000:29.0900",
+        "Shell:Post:v:-12.0000:8.6667",
+        "Shell:Span:063:HeaderBeam",
+        "Shell:Span:063:WallPanel",
+        "Shell:Span:064:HeaderBeam",
+        "Shell:Span:064:WallPanel",
+        "Shell:Span:065:HeaderBeam",
+        "Shell:Span:065:WallPanel",
+        "Shell:Span:066:HeaderBeam",
+        "Shell:Span:066:WallPanel",
+        "Shell:Span:067:HeaderBeam",
+        "Shell:Span:067:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:-12.0000:-4.8900": "667d34bfb8b0bec9784af12ab1e69a279dddb69a999edbcd9d265b5fe00877f8",
+        "Shell:Post:v:-12.0000:1.8333": "b0c56e5d89bfe54ceab39b52cb3755864442d506b68eafa03f6f49484f68f745",
+        "Shell:Post:v:-12.0000:15.5000": "add25340de36c34e5b8536a7f589414d43bfdb4680c9fba4e6db0ff99b8d1f00",
+        "Shell:Post:v:-12.0000:22.3333": "ee59c162806cba99c18d2d9b272faa6f1356de59b96a6db5c69583bd75dae44e",
+        "Shell:Post:v:-12.0000:29.0900": "7bc7ce539aae78b4e5aba8a9b84ac6c30d1f301ce55db5b4a5b5b1860046d566",
+        "Shell:Post:v:-12.0000:8.6667": "f06d5fcd5905cea2e8799ce8bfb22c0372f8a2bfcc80ad42f7b09d835bc5cefd",
+        "Shell:Span:063:HeaderBeam": "c88a57f584c62639c289348786cdb62c8c79e155b7157d19bc5e29e9c277c2b5",
+        "Shell:Span:063:WallPanel": "891791a84381db19f83348f24d883b1b01952bdd32fe8f3451b0c0cdab4ed959",
+        "Shell:Span:064:HeaderBeam": "0f6a821753d94313e18f1041123c15ed2788666ea6880c93e4eb0a4d696aea75",
+        "Shell:Span:064:WallPanel": "01d84835c3af5c5f5e5bd6044dd262b99d0f464666b38a159bac069c325dd45b",
+        "Shell:Span:065:HeaderBeam": "465fdce194d815c41a78fe063f972e381e0cc3becd23d7caec1b5f4c8b1674a5",
+        "Shell:Span:065:WallPanel": "9111bcd88deb1e5277287723f1e07afadb9132a31a6d9092dbd0601e465769a4",
+        "Shell:Span:066:HeaderBeam": "af2d8464fc3a2134cc5630006513ea0a9d66da44192a7ee3d9207f94148f8e99",
+        "Shell:Span:066:WallPanel": "e7115014504a7acfe69c3d3d19c4941f781af285a100834432518a4038c06c34",
+        "Shell:Span:067:HeaderBeam": "21e6aa91dadb75a8c417e6df4136f35522d4b59a0031e880ddb4d30ce3c7fbb9",
+        "Shell:Span:067:WallPanel": "b7ed4716d389055c4960677953a9a2e455234698c4cd8f503d08eeb0ef64b970"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_RearWest0_ApexHall_RiverGallery.glb",
+      "ActualRawSHA256": "680ab56cfaaf1806afa67e37bd14ac9bdf7559ccd3b1ebf7da43ae86a5589a00",
+      "ActualRawBytes": 45380,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 800,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 11,
+      "PlotOriginXYZ": [
+        -12.0,
+        0.10000000149011612,
+        12.100000381469727
+      ],
+      "ActualTriangleCount": 800,
+      "NativeAssetId": null
+    },
+    "Wall_RearWest1_ApexHall_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_RearWest1_ApexHall_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:-12.0000:34.9100",
+        "Shell:Post:v:-12.0000:35.8900",
+        "Shell:Span:068:HeaderBeam",
+        "Shell:Span:068:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:-12.0000:34.9100": "54c9ff088d234bd0df4e23b140061399facaad0ed9bcac66fb50be6133f268a6",
+        "Shell:Post:v:-12.0000:35.8900": "666dd97ac3544ded898ea5af84b806b0d5dc9198f9e482875305102bd5b36b7b",
+        "Shell:Span:068:HeaderBeam": "8ac62574a4508798b9abe7c7a5ed4d88a34b66490e264f560de32f282390d817",
+        "Shell:Span:068:WallPanel": "2f0411c701dd2382a5388fec46f46847711427f8778fccab34235f87170b2a02"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_RearWest1_ApexHall_RiverGallery.glb",
+      "ActualRawSHA256": "a859dbd7c68cdbb4679fb40f12342dcf4785691ac3b61aac05662a336a3bd2f6",
+      "ActualRawBytes": 15092,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 132,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 10,
+      "PlotOriginXYZ": [
+        -12.0,
+        0.10000000149011612,
+        35.400001525878906
+      ],
+      "ActualTriangleCount": 132,
+      "NativeAssetId": null
+    },
+    "Wall_SouthExterior0_ReefWing": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_SouthExterior0_ReefWing",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-15.0000:-33.8500",
+        "Shell:Post:h:-23.0000:-33.8500",
+        "Shell:Post:h:-24.5000:-33.8500",
+        "Shell:Post:h:-33.8900:-33.8500",
+        "Shell:Span:001:GlassPane",
+        "Shell:Span:001:HeaderBeam",
+        "Shell:Span:002:HeaderBeam",
+        "Shell:Span:002:WallPanel",
+        "Shell:Span:003:GlassPane",
+        "Shell:Span:003:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-15.0000:-33.8500": "8c55e19a92e53c0cf072a88cdbcdd57705bdc1faff11ae24e5b7f59623ddbeaa",
+        "Shell:Post:h:-23.0000:-33.8500": "a77fbbd9bbf851b0b87cfc51162836374a5c08164a872e748474655280f54668",
+        "Shell:Post:h:-24.5000:-33.8500": "3e19ed3cbb7dd69290d5a29a5225d6502a62c04d39e7d76d109d48153171a248",
+        "Shell:Post:h:-33.8900:-33.8500": "9aac24c2f297df0ef18fc8afd9183581b21c1bfab3169534d980d716629e741b",
+        "Shell:Span:001:GlassPane": "2bfc232a46b6922cb7be69bd206200cd46677a32a81dde378f5affe191bf1bc5",
+        "Shell:Span:001:HeaderBeam": "d7d31895a637890a43e58f1cb18f050bf4daecf3c674961a42f670c2a0e76c48",
+        "Shell:Span:002:HeaderBeam": "e059c802762cc10eee8d541f4212c90a3b47840875640c86e132a170a75b2ecd",
+        "Shell:Span:002:WallPanel": "7336332d1ed1adee2dfa88affe6697883428c72c0463c8379d80fa7372eda1b1",
+        "Shell:Span:003:GlassPane": "6edc2c9decf659a024a29493ab8ce6fcd0458ab82fd2430ca3a442a09f2b2d47",
+        "Shell:Span:003:HeaderBeam": "b76285239b2e0bc9bc3101ea0c07495c9cd77f799fdda73ddffb6d570ce9cde9"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_SouthExterior0_ReefWing.glb",
+      "ActualRawSHA256": "d9fdb5617a973d0c9657bd1e54a4ed74f5adc56584792ec6d4747d0fd0fbd4e3",
+      "ActualRawBytes": 57968,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1216,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        -24.44499969482422,
+        0.10000000149011612,
+        -33.849998474121094
+      ],
+      "ActualTriangleCount": 1216,
+      "NativeAssetId": null
+    },
+    "Wall_SouthExterior0_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_SouthExterior0_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:-12.0000:-33.8500",
+        "Shell:Post:h:-4.1100:-33.8500",
+        "Shell:Post:h:-5.0000:-33.8500",
+        "Shell:Span:004:GlassPane",
+        "Shell:Span:004:HeaderBeam",
+        "Shell:Span:005:GlassPane",
+        "Shell:Span:005:HeaderBeam",
+        "Shell:Span:006:HeaderBeam",
+        "Shell:Span:006:WallPanel"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:-12.0000:-33.8500": "d844c972e3c8b5c6a5cd47f143dd54de08e5ab065b5139aa2a2a0e30f2cdc484",
+        "Shell:Post:h:-4.1100:-33.8500": "e5c8788d6bcd19571f07c1fdd71fac8dc8d6e9be3e2d566b554da6c3191608ce",
+        "Shell:Post:h:-5.0000:-33.8500": "e41f8792dcf60285b5a6e2fd82c73db1f95dd68861e658a3beee4b9cd2ddd6a9",
+        "Shell:Span:004:GlassPane": "f4ee69f1dee46feb671593aabdd4f4118fb378e71d6b7ce4341cd44cd13ca4fd",
+        "Shell:Span:004:HeaderBeam": "4335f51e0e787eedf067627f8bb1194f2c4a757640f3e14260a18a15e0d29b53",
+        "Shell:Span:005:GlassPane": "42c93187905db6cf86ef2d518652fc2ce8e527085ed4456fa36ce88ca7e3574f",
+        "Shell:Span:005:HeaderBeam": "cb121e9388d9ca401c4ba4eb344540fe69cdf28439facf39d836dc70a73f0d65",
+        "Shell:Span:006:HeaderBeam": "920b63dff6f4722bbc518943cfc16d3983e29e0158cb91c6276d3a6c186f5af6",
+        "Shell:Span:006:WallPanel": "8f875c87f03ebbb04078fac4481fc63a0c426b8cf3aeae649a5659d8e34c5c55"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_SouthExterior0_StarterHall.glb",
+      "ActualRawSHA256": "26716cce7dcbd4f5caef307e81b908f19f2005808e61f353e24a41b9c68575ce",
+      "ActualRawBytes": 43076,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 796,
+      "ActualMaximumWorldCoordinateDelta": 2.384185791015625e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        -9.5,
+        0.10000000149011612,
+        -33.849998474121094
+      ],
+      "ActualTriangleCount": 796,
+      "NativeAssetId": null
+    },
+    "Wall_SouthExterior1_BrineGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_SouthExterior1_BrineGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:15.0000:-33.8500",
+        "Shell:Post:h:23.0000:-33.8500",
+        "Shell:Post:h:24.5000:-33.8500",
+        "Shell:Post:h:33.8900:-33.8500",
+        "Shell:Span:010:GlassPane",
+        "Shell:Span:010:HeaderBeam",
+        "Shell:Span:011:HeaderBeam",
+        "Shell:Span:011:WallPanel",
+        "Shell:Span:012:GlassPane",
+        "Shell:Span:012:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:15.0000:-33.8500": "aafa1145c7bb46f5f8afd50fd275c41f54ceb541186bd6b4235d9b278958d8f2",
+        "Shell:Post:h:23.0000:-33.8500": "7115a26aa09a46c5a0df374924d8e9880967252d3ef90b125d36de3f3729f9bf",
+        "Shell:Post:h:24.5000:-33.8500": "e16e43f02f28f29def705281afe9b481a182a23b76d50f4273bbfb0487a46922",
+        "Shell:Post:h:33.8900:-33.8500": "75bf3cbe3ee5a7f050c257cd31d76e75f23f101fa60fe30995c69e2e67795d67",
+        "Shell:Span:010:GlassPane": "a7b07345cb1fb724a96aafc63209fd5e402a71189c21bc787ec3dbc6edab7b24",
+        "Shell:Span:010:HeaderBeam": "572774a216912802018246874130f4c216e0e95ebf1bbb4839d5b10f36eea4b3",
+        "Shell:Span:011:HeaderBeam": "1671d2c2781d8e7b54d9aedd6f1dab5f07ac2d3a22d697967b3f2ee430ccb120",
+        "Shell:Span:011:WallPanel": "b0e0fb5cdec84be2cdfa00bab8f6f3496788a078a811ce1b67da8907264d0c65",
+        "Shell:Span:012:GlassPane": "370ff1348a6b02f43bc0ad1afb7a7f00f1b779a3a75ce116227ff1e04a4c97c6",
+        "Shell:Span:012:HeaderBeam": "add747396c74ece5da27c9f4540ad9c954d28521b3f04178662cc181ab26fb0d"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_SouthExterior1_BrineGallery.glb",
+      "ActualRawSHA256": "a607eb88f5c973d1e2f2556fe9e9f92c1131f017e3fb8d0ba149fa0b5303eaf5",
+      "ActualRawBytes": 58004,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1216,
+      "ActualMaximumWorldCoordinateDelta": 0.0,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        24.44499969482422,
+        0.10000000149011612,
+        -33.849998474121094
+      ],
+      "ActualTriangleCount": 1216,
+      "NativeAssetId": null
+    },
+    "Wall_SouthExterior1_StarterHall": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_SouthExterior1_StarterHall",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:h:12.0000:-33.8500",
+        "Shell:Post:h:4.1100:-33.8500",
+        "Shell:Post:h:5.0000:-33.8500",
+        "Shell:Span:007:HeaderBeam",
+        "Shell:Span:007:WallPanel",
+        "Shell:Span:008:GlassPane",
+        "Shell:Span:008:HeaderBeam",
+        "Shell:Span:009:GlassPane",
+        "Shell:Span:009:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:h:12.0000:-33.8500": "673b981dc26b9f6a651520e7476cc4ece8ca034d95e2585ad238d3ef49b888ca",
+        "Shell:Post:h:4.1100:-33.8500": "96b062cc0383cef5ff9f2b596af77945c67a199834c42cba909cd4071359af1e",
+        "Shell:Post:h:5.0000:-33.8500": "0a5b65a245ce18294553b371f1e3aa9c19e12567589cf0b818e85ad28a471f0a",
+        "Shell:Span:007:HeaderBeam": "1ac065daeaa49f1716b683174965fc62612a680c52fd080738c0f54bf7743aea",
+        "Shell:Span:007:WallPanel": "8234ce8891d24ff5ad818123cdc5cc0daba7cafab7cbe3e1b7b53c00586efafa",
+        "Shell:Span:008:GlassPane": "57aa2df53c3ceab3e587967608c6b77811a7689721a20ca6fe3e8b392ddd5ff2",
+        "Shell:Span:008:HeaderBeam": "ee72258588566c2bd1bb773e619707f48f99af2fcb91634c3fcd8b2edf758e9f",
+        "Shell:Span:009:GlassPane": "0239aaea8d2c810276b504c12986723cae17fc2607c79eaf84f002a569d994c3",
+        "Shell:Span:009:HeaderBeam": "39b90bd689644c9ec85cffe353620546bc31675688d3a5a2b157623ff38f2454"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_SouthExterior1_StarterHall.glb",
+      "ActualRawSHA256": "adc54ab57aad795d2c1e53d8fbdba81da3b42a0f3c1c8b1a9bd5ccc31caa3701",
+      "ActualRawBytes": 43120,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 796,
+      "ActualMaximumWorldCoordinateDelta": 2.384185791015625e-07,
+      "ActualGLTFMaterialPrimitives": 9,
+      "PlotOriginXYZ": [
+        9.5,
+        0.10000000149011612,
+        -33.849998474121094
+      ],
+      "ActualTriangleCount": 796,
+      "NativeAssetId": null
+    },
+    "Wall_WestExterior0_ReefWing": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_WestExterior0_ReefWing",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:-33.8500:-12.2500",
+        "Shell:Post:v:-33.8500:-19.5000",
+        "Shell:Post:v:-33.8500:-26.7500",
+        "Shell:Post:v:-33.8500:-33.8900",
+        "Shell:Post:v:-33.8500:-5.0000",
+        "Shell:Span:025:GlassPane",
+        "Shell:Span:025:HeaderBeam",
+        "Shell:Span:026:GlassPane",
+        "Shell:Span:026:HeaderBeam",
+        "Shell:Span:027:GlassPane",
+        "Shell:Span:027:HeaderBeam",
+        "Shell:Span:028:GlassPane",
+        "Shell:Span:028:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:-33.8500:-12.2500": "db438d3daf0913fde09e2dfa2d2fcdc59acec8c8c2ad9a392e3a1c5fca195001",
+        "Shell:Post:v:-33.8500:-19.5000": "f2ab10a955cf1657c3681674deefb8fabe909ca97c8dd6239360f5252c39c689",
+        "Shell:Post:v:-33.8500:-26.7500": "9513307ec4ee39bde12e316ce8fea14da13cda77575ff0bda748d56e4dcf13bb",
+        "Shell:Post:v:-33.8500:-33.8900": "5ca0b9336fcc22cdf2e633a46ff896b900de9b07d0c6b8ac5b2fedc4fe41fba7",
+        "Shell:Post:v:-33.8500:-5.0000": "902d6dce99f04cf3628077130db09d680f37b5df3d196232a752dbfb767b6607",
+        "Shell:Span:025:GlassPane": "32a4d6c6646a071b1af6d65d736c80084c55ba6d412ee0f51b058fb058b7af68",
+        "Shell:Span:025:HeaderBeam": "eaa64233e0ac4febaa67a44be0dff0930798b0338793b75883c0b9fef4be9bfe",
+        "Shell:Span:026:GlassPane": "e549afc7f998b03b5553248a9d6a7ce2ed4c284aaeefaedf2edc6dc354ccf2b2",
+        "Shell:Span:026:HeaderBeam": "166821116df4cfee583dd092b0f77869507fe06e32fc4f60c5ccf1944df5de47",
+        "Shell:Span:027:GlassPane": "4f10503c058592059be6f1e029a4fe2aed0fda23604d01c7c9c538db519048ad",
+        "Shell:Span:027:HeaderBeam": "4a6a0b16906d0fdc10dd858b78cff20b7243dc1a77769ea307688c2aaa29333d",
+        "Shell:Span:028:GlassPane": "b68030ced49c38ffe58e8f99765ad422d898b2a1935e69d9e4ccbbfc5c5b9960",
+        "Shell:Span:028:HeaderBeam": "b07ce4ec3579e442872778a9d3de1abea0095384ed2a73ee732e41641b8433be"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_WestExterior0_ReefWing.glb",
+      "ActualRawSHA256": "0b8a041fd420b5f8d0ae6cd55fd76b33ac7c465572d3c8c5f812fba66cf9fa32",
+      "ActualRawBytes": 52384,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1020,
+      "ActualMaximumWorldCoordinateDelta": 4.76837158203125e-07,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        -33.849998474121094,
+        0.10000000149011612,
+        -19.44499969482422
+      ],
+      "ActualTriangleCount": 1020,
+      "NativeAssetId": null
+    },
+    "Wall_WestExterior0_RiverGallery": {
+      "OptionalVisualBatchKey": "AQ_CompletedVisual_Wall_WestExterior0_RiverGallery",
+      "RequiresAllExactPaidPieceIds": [
+        "Shell:Post:v:-33.8500:1.8333",
+        "Shell:Post:v:-33.8500:15.5000",
+        "Shell:Post:v:-33.8500:22.3333",
+        "Shell:Post:v:-33.8500:29.1667",
+        "Shell:Post:v:-33.8500:35.8900",
+        "Shell:Post:v:-33.8500:8.6667",
+        "Shell:Span:029:GlassPane",
+        "Shell:Span:029:HeaderBeam",
+        "Shell:Span:030:GlassPane",
+        "Shell:Span:030:HeaderBeam",
+        "Shell:Span:031:GlassPane",
+        "Shell:Span:031:HeaderBeam",
+        "Shell:Span:032:GlassPane",
+        "Shell:Span:032:HeaderBeam",
+        "Shell:Span:033:GlassPane",
+        "Shell:Span:033:HeaderBeam",
+        "Shell:Span:034:GlassPane",
+        "Shell:Span:034:HeaderBeam"
+      ],
+      "ExactSourceIndividualRawSHA256s": {
+        "Shell:Post:v:-33.8500:1.8333": "66c382f459a44e0125e70cccb2f1e25ba50d619d01bcc8c1eed4db84162ceb61",
+        "Shell:Post:v:-33.8500:15.5000": "5c1b5f39bdf997f2a5da818aa43d0675b99632bdf5fc528e5abba30be45e5637",
+        "Shell:Post:v:-33.8500:22.3333": "4a53d95d696a149802ecade9ab6965d54fd015982a3a2a39af809e5bfb64dc4a",
+        "Shell:Post:v:-33.8500:29.1667": "a56f57da6f3ad323e9deada6306edac5340280242f34b40a32e7b92e9934322d",
+        "Shell:Post:v:-33.8500:35.8900": "7a66830fc385336fa39fbd43f1780852f2c7e64afbec5e6f0b67ffa71f6789da",
+        "Shell:Post:v:-33.8500:8.6667": "95f959c48b07dc9d014afb7a17ff527d5908a2fe97f699454e746654ff764071",
+        "Shell:Span:029:GlassPane": "74c57046b6a8bf1123fbc556babc7488a1811b14b21eaac5b5456f613db41f4e",
+        "Shell:Span:029:HeaderBeam": "d9282632cb9c4da11e1103f368bd2d118c45c148e718e50491a7442d18963a7f",
+        "Shell:Span:030:GlassPane": "adf5a1b17451c23e443c64684103aaa41a726e0b323f33a1b4015e5f578f8fb8",
+        "Shell:Span:030:HeaderBeam": "df59de22fd8eb70ed1fd3976e74bd9ae5c8b8e58f474f953066557677641ed9e",
+        "Shell:Span:031:GlassPane": "a6d639cda46c5c38a324621cc3f360d1dc6fdb6203b02cf6020f9773038bb852",
+        "Shell:Span:031:HeaderBeam": "d0a13cbc87ae3adfd0aba630b0b88982e745e1a0ac06cd93c40bca80b42db2e3",
+        "Shell:Span:032:GlassPane": "ca4a4f77b5c1fd3b8b652bc1a44b74d71f5485d23b6cfe683cfcfa7b73bf466a",
+        "Shell:Span:032:HeaderBeam": "e2cd2dd0704358c1af919a888c26623e1f7bfa0e3abd7c06a37e39b1bfebaa0e",
+        "Shell:Span:033:GlassPane": "1fefdf047199fc993c27ee2809df246ca0d8bbb3866dfc314b1cbbfeb32ea07f",
+        "Shell:Span:033:HeaderBeam": "975cc14454525540af04bd98e1a21b702d048d58fb25ab21f8af6daf86aab5ef",
+        "Shell:Span:034:GlassPane": "caefbfec6aeae3fec41f1008bb1e3f4951c4d5eb150d7ec6babacee023c54e9b",
+        "Shell:Span:034:HeaderBeam": "bdbebb8584c9c4030f75cec7a15e58a45c65871ee4eac8ef88b865650010a2ad"
+      },
+      "ActualRawPath": "delivery/optional_completed_visual_batches/Near/AQ_CompletedVisual_Wall_WestExterior0_RiverGallery.glb",
+      "ActualRawSHA256": "2911907bd46ae4ebf428a6dddef7f63a022e8a3ffc49b12dcc30db4d2fc5c0b5",
+      "ActualRawBytes": 70540,
+      "ActualReimportMatchedEveryTriangleAndMaterial": 1440,
+      "ActualMaximumWorldCoordinateDelta": 9.5367431640625e-07,
+      "ActualGLTFMaterialPrimitives": 8,
+      "PlotOriginXYZ": [
+        -33.849998474121094,
+        0.10000000149011612,
+        15.5
+      ],
+      "ActualTriangleCount": 1440,
+      "NativeAssetId": null
+    }
+  },
+  "AlwaysIndividualPortalPieces": [
+    "Portal:Apex_Deep_Rear:Frame",
+    "Portal:Apex_Deep_Rear:LeftDoorLeaf",
+    "Portal:Apex_Deep_Rear:RightDoorLeaf",
+    "Portal:Brine_Deep:Frame",
+    "Portal:Brine_Deep:LeftDoorLeaf",
+    "Portal:Brine_Deep:RightDoorLeaf",
+    "Portal:Entry:Frame",
+    "Portal:Entry:LeftDoorLeaf",
+    "Portal:Entry:RightDoorLeaf",
+    "Portal:Reef_River:Frame",
+    "Portal:Reef_River:LeftDoorLeaf",
+    "Portal:Reef_River:RightDoorLeaf",
+    "Portal:River_Apex_Rear:Frame",
+    "Portal:River_Apex_Rear:LeftDoorLeaf",
+    "Portal:River_Apex_Rear:RightDoorLeaf",
+    "Portal:Starter_Apex:Frame",
+    "Portal:Starter_Apex:LeftDoorLeaf",
+    "Portal:Starter_Apex:RightDoorLeaf",
+    "Portal:Starter_Brine:Frame",
+    "Portal:Starter_Brine:LeftDoorLeaf",
+    "Portal:Starter_Brine:RightDoorLeaf",
+    "Portal:Starter_Reef:Frame",
+    "Portal:Starter_Reef:LeftDoorLeaf",
+    "Portal:Starter_Reef:RightDoorLeaf"
+  ]
+}

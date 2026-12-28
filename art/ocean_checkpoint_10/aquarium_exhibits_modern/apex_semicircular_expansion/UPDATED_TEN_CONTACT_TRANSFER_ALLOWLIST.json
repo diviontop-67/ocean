@@ -1,0 +1,25 @@
+{
+  "SourceOnly": true,
+  "NoLiveActivation": true,
+  "ExactFileCount": 3,
+  "ExactBytes": 3164979,
+  "ActualVisualReceiptSHA256": "e0f873db193a827f4b8792d67c61dc0aa9f71758f94e5574cde6ed9ecfc9af22",
+  "ExactPriorNinePixelsPreserved": true,
+  "Files": [
+    {
+      "File": "source/compose_updated_ten_contact.py",
+      "SHA256": "eed040dff3288b4e03242942c6e17dc82327bcb30667a2ec497c3a463d6de647",
+      "Bytes": 5762
+    },
+    {
+      "File": "preview/Ten_Seamless_Aquarium_Exhibits_Expanded_Apex_Actual_Contact.png",
+      "SHA256": "9daa4e97f71cb3c0558425cff82b88b6ee5e4ec8916e4a1896b9960e0f253000",
+      "Bytes": 3130306
+    },
+    {
+      "File": "preview/Ten_Seamless_Aquarium_Exhibits_Expanded_Apex_Actual_Contact.json",
+      "SHA256": "079626fea817a1338fba2d63f12255eeec301d8ee4921cf1f365e4a54d2e15f1",
+      "Bytes": 28911
+    }
+  ]
+}

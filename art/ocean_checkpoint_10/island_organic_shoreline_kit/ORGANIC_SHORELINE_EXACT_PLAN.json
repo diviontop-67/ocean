@@ -1,0 +1,1367 @@
+{
+  "Schema": "TempestTideOrganicPublicShorelineCandidateV1",
+  "ExactPreviousIslandPlanSHA256": "ce24b6ea5dfe9c39571c999d59ab614ff553f6d8526f11b1e663ebfdcdc0fdfb",
+  "ExactNewPublicMarketPlanSHA256": "89c8740884e3935ca37bab5f546a7af74acaa54ad77033ef1c64496bc81c0428",
+  "ExactActualExistingCanonicalOutlineSourceSHA256": "a3bad0ad68130da2ba000e35075af434fec8af4434eeac6f96f63d6a19b90168",
+  "ExactCanonicalWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactNativeLandFootprintUnchanged": true,
+  "ActualOutlineVertexCount": 195,
+  "ExactOriginalSixPlotReserves": [
+    {
+      "Id": "Plot01",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -114,
+        17,
+        -42,
+        99
+      ],
+      "Entrance": [
+        -78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot02",
+      "Center": [
+        0,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -36,
+        17,
+        36,
+        99
+      ],
+      "Entrance": [
+        0,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot03",
+      "Center": [
+        78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        42,
+        17,
+        114,
+        99
+      ],
+      "Entrance": [
+        78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot04",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -114,
+        -99,
+        -42,
+        -17
+      ],
+      "Entrance": [
+        -78,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot05",
+      "Center": [
+        0,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -36,
+        -99,
+        36,
+        -17
+      ],
+      "Entrance": [
+        0,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot06",
+      "Center": [
+        78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        42,
+        -99,
+        114,
+        -17
+      ],
+      "Entrance": [
+        78,
+        -17.799999999999997
+      ]
+    }
+  ],
+  "ProtectedShopAndHarborReserves": [
+    [
+      "CompactShops",
+      [
+        -126,
+        -17,
+        -108,
+        17
+      ]
+    ],
+    [
+      "HarborAndProtectedDock",
+      [
+        105,
+        -12,
+        169,
+        12
+      ]
+    ]
+  ],
+  "NoWalkableLandExtensionOrWaterApproachIntrusion": true,
+  "ActualCandidateRectangleTests": 1032,
+  "CountsByKind": {
+    "SandPatch": 27,
+    "RockPocket": 24,
+    "CoastalGarden": 19,
+    "PromenadeGarden": 12
+  },
+  "Rows": [
+    {
+      "Id": "SideScallop_01",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -122.2,
+      "Z": -93.1,
+      "HalfExtent": [
+        2.5,
+        4.3
+      ],
+      "Style": "CreamSand",
+      "Seed": 800,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_02",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -120.6,
+      "Z": -79.1,
+      "HalfExtent": [
+        3.46,
+        6.58
+      ],
+      "Style": "WarmSand",
+      "Seed": 813,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_03",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -122.2,
+      "Z": -57.1,
+      "HalfExtent": [
+        3.14,
+        5.06
+      ],
+      "Style": "CreamSand",
+      "Seed": 826,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_04",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -122.2,
+      "Z": -32.1,
+      "HalfExtent": [
+        2.82,
+        7.34
+      ],
+      "Style": "WarmSand",
+      "Seed": 839,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_05",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -122.2,
+      "Z": 24.9,
+      "HalfExtent": [
+        2.5,
+        5.82
+      ],
+      "Style": "CreamSand",
+      "Seed": 852,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_06",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -122.2,
+      "Z": 48.9,
+      "HalfExtent": [
+        3.46,
+        4.3
+      ],
+      "Style": "WarmSand",
+      "Seed": 865,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_07",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -121.4,
+      "Z": 74.9,
+      "HalfExtent": [
+        3.14,
+        6.58
+      ],
+      "Style": "CreamSand",
+      "Seed": 878,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_08",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": -121.4,
+      "Z": 91.9,
+      "HalfExtent": [
+        2.82,
+        5.06
+      ],
+      "Style": "WarmSand",
+      "Seed": 891,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_09",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 121.4,
+      "Z": -91.2,
+      "HalfExtent": [
+        2.82,
+        4.3
+      ],
+      "Style": "CreamSand",
+      "Seed": 970,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_10",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 122.2,
+      "Z": -77.2,
+      "HalfExtent": [
+        2.5,
+        6.58
+      ],
+      "Style": "WarmSand",
+      "Seed": 983,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_11",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 122.2,
+      "Z": -55.2,
+      "HalfExtent": [
+        3.46,
+        5.06
+      ],
+      "Style": "CreamSand",
+      "Seed": 996,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_12",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 122.2,
+      "Z": -30.2,
+      "HalfExtent": [
+        3.14,
+        7.34
+      ],
+      "Style": "WarmSand",
+      "Seed": 1009,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_13",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 122.2,
+      "Z": 26.8,
+      "HalfExtent": [
+        2.82,
+        5.82
+      ],
+      "Style": "CreamSand",
+      "Seed": 1022,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_14",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 122.2,
+      "Z": 50.8,
+      "HalfExtent": [
+        2.5,
+        4.3
+      ],
+      "Style": "WarmSand",
+      "Seed": 1035,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_15",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 120.6,
+      "Z": 76.8,
+      "HalfExtent": [
+        3.46,
+        6.58
+      ],
+      "Style": "CreamSand",
+      "Seed": 1048,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideScallop_16",
+      "Kind": "SandPatch",
+      "Group": "SideScallop",
+      "X": 121.4,
+      "Z": 93.8,
+      "HalfExtent": [
+        3.14,
+        5.06
+      ],
+      "Style": "WarmSand",
+      "Seed": 1061,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_17",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": -74.0,
+      "Z": -100.55,
+      "HalfExtent": [
+        4.87,
+        1.37
+      ],
+      "Style": "CreamSand",
+      "Seed": 1507,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_18",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": -55,
+      "Z": -102.0,
+      "HalfExtent": [
+        5.54,
+        1.64
+      ],
+      "Style": "WetSand",
+      "Seed": 1514,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_19",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": -24,
+      "Z": -102.0,
+      "HalfExtent": [
+        6.21,
+        1.1
+      ],
+      "Style": "CreamSand",
+      "Seed": 1521,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_20",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": 5,
+      "Z": -102.0,
+      "HalfExtent": [
+        4.2,
+        1.37
+      ],
+      "Style": "WetSand",
+      "Seed": 1528,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_21",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": 30,
+      "Z": -101.2,
+      "HalfExtent": [
+        4.87,
+        1.64
+      ],
+      "Style": "CreamSand",
+      "Seed": 1535,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_22",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": 61,
+      "Z": -102.0,
+      "HalfExtent": [
+        5.54,
+        1.1
+      ],
+      "Style": "WetSand",
+      "Seed": 1542,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_23",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": -55,
+      "Z": 102.0,
+      "HalfExtent": [
+        5.54,
+        1.64
+      ],
+      "Style": "WetSand",
+      "Seed": 1694,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_24",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": -24,
+      "Z": 102.0,
+      "HalfExtent": [
+        6.21,
+        1.1
+      ],
+      "Style": "CreamSand",
+      "Seed": 1701,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_25",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": 5,
+      "Z": 102.0,
+      "HalfExtent": [
+        4.2,
+        1.37
+      ],
+      "Style": "WetSand",
+      "Seed": 1708,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_26",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": 30,
+      "Z": 102.0,
+      "HalfExtent": [
+        4.87,
+        1.64
+      ],
+      "Style": "CreamSand",
+      "Seed": 1715,
+      "VisualOnly": true
+    },
+    {
+      "Id": "NorthSouthSandyLobe_27",
+      "Kind": "SandPatch",
+      "Group": "NorthSouthSandyLobe",
+      "X": 61,
+      "Z": 101.2,
+      "HalfExtent": [
+        5.54,
+        1.1
+      ],
+      "Style": "WetSand",
+      "Seed": 1722,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_28",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -121.8,
+      "Z": -91.8,
+      "HalfExtent": [
+        2.0,
+        2.15
+      ],
+      "Style": "Sandstone",
+      "Seed": 2200,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_29",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -124.0,
+      "Z": -62.8,
+      "HalfExtent": [
+        2.18,
+        2.5
+      ],
+      "Style": "SlateCream",
+      "Seed": 2231,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_30",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -124.0,
+      "Z": -47.8,
+      "HalfExtent": [
+        2.36,
+        2.85
+      ],
+      "Style": "Sandstone",
+      "Seed": 2262,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_31",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -124.0,
+      "Z": -27.8,
+      "HalfExtent": [
+        2.0,
+        3.2
+      ],
+      "Style": "SlateCream",
+      "Seed": 2293,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_32",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -124.0,
+      "Z": 29.2,
+      "HalfExtent": [
+        2.18,
+        2.15
+      ],
+      "Style": "Sandstone",
+      "Seed": 2324,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_33",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -124.0,
+      "Z": 53.2,
+      "HalfExtent": [
+        2.36,
+        2.5
+      ],
+      "Style": "SlateCream",
+      "Seed": 2355,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_34",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -121.8,
+      "Z": 82.2,
+      "HalfExtent": [
+        2.0,
+        2.85
+      ],
+      "Style": "Sandstone",
+      "Seed": 2386,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_35",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": -121.8,
+      "Z": 96.2,
+      "HalfExtent": [
+        2.18,
+        3.2
+      ],
+      "Style": "SlateCream",
+      "Seed": 2417,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_36",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 121.8,
+      "Z": -89.6,
+      "HalfExtent": [
+        2.0,
+        2.15
+      ],
+      "Style": "Sandstone",
+      "Seed": 2510,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_37",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 124.0,
+      "Z": -57.1,
+      "HalfExtent": [
+        2.18,
+        2.5
+      ],
+      "Style": "SlateCream",
+      "Seed": 2541,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_38",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 124.0,
+      "Z": -45.6,
+      "HalfExtent": [
+        2.36,
+        2.85
+      ],
+      "Style": "Sandstone",
+      "Seed": 2572,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_39",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 124.0,
+      "Z": -25.6,
+      "HalfExtent": [
+        2.0,
+        3.2
+      ],
+      "Style": "SlateCream",
+      "Seed": 2603,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_40",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 124.0,
+      "Z": 28.1,
+      "HalfExtent": [
+        2.18,
+        2.15
+      ],
+      "Style": "Sandstone",
+      "Seed": 2634,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_41",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 122.7,
+      "Z": 52.1,
+      "HalfExtent": [
+        2.36,
+        2.5
+      ],
+      "Style": "SlateCream",
+      "Seed": 2665,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_42",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 121.8,
+      "Z": 84.4,
+      "HalfExtent": [
+        2.0,
+        2.85
+      ],
+      "Style": "Sandstone",
+      "Seed": 2696,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideCoastalRock_43",
+      "Kind": "RockPocket",
+      "Group": "SideCoastalRock",
+      "X": 121.8,
+      "Z": 95.1,
+      "HalfExtent": [
+        2.18,
+        3.2
+      ],
+      "Style": "SlateCream",
+      "Seed": 2727,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_44",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": -56.0,
+      "Z": -102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 2923,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_45",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": -16.8,
+      "Z": -102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 2946,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_46",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": 17.8,
+      "Z": -102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 2969,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_47",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": 57.0,
+      "Z": -101.4,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 2992,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_48",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": -56.0,
+      "Z": 102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 3103,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_49",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": -16.8,
+      "Z": 102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 3126,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_50",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": 17.8,
+      "Z": 102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 3149,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackCoastalRock_51",
+      "Kind": "RockPocket",
+      "Group": "BackCoastalRock",
+      "X": 57.0,
+      "Z": 102.0,
+      "HalfExtent": [
+        1.85,
+        1.16
+      ],
+      "Style": "WarmGrey",
+      "Seed": 3172,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_52",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": -119.55,
+      "Z": -85.7,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "AmberPalms",
+      "Seed": 3600,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_53",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": -119.55,
+      "Z": -54,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "CoralBush",
+      "Seed": 3653,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_54",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": -118.65,
+      "Z": -30,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "LeafCluster",
+      "Seed": 3706,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_55",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": -118.65,
+      "Z": 28,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "AmberPalms",
+      "Seed": 3759,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_56",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": -119.55,
+      "Z": 60.5,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "CoralBush",
+      "Seed": 3812,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_57",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": -119.55,
+      "Z": 90,
+      "HalfExtent": [
+        2.408,
+        2.623
+      ],
+      "Style": "LeafCluster",
+      "Seed": 3865,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_58",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": 119.55,
+      "Z": -83.2,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "CoralBush",
+      "Seed": 4030,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_59",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": 118.65,
+      "Z": -55.1,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "LeafCluster",
+      "Seed": 4083,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_60",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": 118.65,
+      "Z": -27.5,
+      "HalfExtent": [
+        2.408,
+        2.623
+      ],
+      "Style": "AmberPalms",
+      "Seed": 4136,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_61",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": 118.65,
+      "Z": 26.9,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "CoralBush",
+      "Seed": 4189,
+      "VisualOnly": true
+    },
+    {
+      "Id": "SideOrganicGarden_62",
+      "Kind": "CoastalGarden",
+      "Group": "SideOrganicGarden",
+      "X": 119.55,
+      "Z": 60.8,
+      "HalfExtent": [
+        2.8,
+        3.05
+      ],
+      "Style": "LeafCluster",
+      "Seed": 4242,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_63",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": -51.0,
+      "Z": -101.0,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "CoralBush",
+      "Seed": 4323,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_64",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": -21,
+      "Z": -102.1,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "LeafCluster",
+      "Seed": 4346,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_65",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": 25.0,
+      "Z": -101.0,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "CoralBush",
+      "Seed": 4369,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_66",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": 62.0,
+      "Z": -101.0,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "LeafCluster",
+      "Seed": 4392,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_67",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": -50,
+      "Z": 101.1273,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "CoralBush",
+      "Seed": 4543,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_68",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": -23,
+      "Z": 102.1198,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "LeafCluster",
+      "Seed": 4566,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_69",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": 27,
+      "Z": 100.894,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "CoralBush",
+      "Seed": 4589,
+      "VisualOnly": true
+    },
+    {
+      "Id": "BackMixedLowGarden_70",
+      "Kind": "CoastalGarden",
+      "Group": "BackMixedLowGarden",
+      "X": 51,
+      "Z": 100.8658,
+      "HalfExtent": [
+        1.9,
+        1.2
+      ],
+      "Style": "LeafCluster",
+      "Seed": 4612,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_71",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": -106.1,
+      "Z": -13.0,
+      "HalfExtent": [
+        1.65,
+        1.0
+      ],
+      "Style": "CoastalCream",
+      "Seed": 5000,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_72",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": -58.0,
+      "Z": -13.0,
+      "HalfExtent": [
+        1.88,
+        1.17
+      ],
+      "Style": "CoralBush",
+      "Seed": 5047,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_73",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": -7.8,
+      "Z": -13.0,
+      "HalfExtent": [
+        2.11,
+        1.0
+      ],
+      "Style": "AmberPalms",
+      "Seed": 5094,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_74",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": 20.0,
+      "Z": -13.0,
+      "HalfExtent": [
+        1.65,
+        1.17
+      ],
+      "Style": "CoastalCream",
+      "Seed": 5141,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_75",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": 59,
+      "Z": -13.0,
+      "HalfExtent": [
+        1.88,
+        1.0
+      ],
+      "Style": "CoralBush",
+      "Seed": 5188,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_76",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": 98.0,
+      "Z": -11.7,
+      "HalfExtent": [
+        2.11,
+        1.17
+      ],
+      "Style": "AmberPalms",
+      "Seed": 5235,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_77",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": -92.0,
+      "Z": 13.0,
+      "HalfExtent": [
+        1.65,
+        1.0
+      ],
+      "Style": "CoralBush",
+      "Seed": 5240,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_78",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": -60.8,
+      "Z": 13.3854,
+      "HalfExtent": [
+        1.88,
+        1.17
+      ],
+      "Style": "AmberPalms",
+      "Seed": 5287,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_79",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": -15.0,
+      "Z": 11.9062,
+      "HalfExtent": [
+        2.11,
+        1.0
+      ],
+      "Style": "CoastalCream",
+      "Seed": 5334,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_80",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": 21,
+      "Z": 12.7249,
+      "HalfExtent": [
+        1.65,
+        1.17
+      ],
+      "Style": "CoralBush",
+      "Seed": 5381,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_81",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": 59.0,
+      "Z": 12.6466,
+      "HalfExtent": [
+        1.88,
+        1.0
+      ],
+      "Style": "AmberPalms",
+      "Seed": 5428,
+      "VisualOnly": true
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_82",
+      "Kind": "PromenadeGarden",
+      "Group": "PublicLayeredFlowerPocket",
+      "X": 97.9,
+      "Z": 11.786,
+      "HalfExtent": [
+        2.11,
+        1.17
+      ],
+      "Style": "CoastalCream",
+      "Seed": 5475,
+      "VisualOnly": true
+    }
+  ],
+  "NoNewGameplayCollisionOrNativeAuthority": true,
+  "IndependentlyDetectedActualOldBakedRockIntersectionsCorrected": [
+    {
+      "Original": {
+        "Id": "BackMixedLowGarden_64",
+        "X": -21,
+        "Z": -101.0,
+        "HalfExtent": [
+          1.9,
+          1.2
+        ]
+      },
+      "Repaired": {
+        "Id": "BackMixedLowGarden_64",
+        "X": -21,
+        "Z": -102.1,
+        "HalfExtent": [
+          1.9,
+          1.2
+        ]
+      }
+    },
+    {
+      "Original": {
+        "Id": "BackMixedLowGarden_65",
+        "X": 22,
+        "Z": -101.0,
+        "HalfExtent": [
+          1.9,
+          1.2
+        ]
+      },
+      "Repaired": {
+        "Id": "BackMixedLowGarden_65",
+        "X": 25.0,
+        "Z": -101.0,
+        "HalfExtent": [
+          1.9,
+          1.2
+        ]
+      }
+    },
+    {
+      "Original": {
+        "Id": "BackMixedLowGarden_68",
+        "X": -23,
+        "Z": 101.0198,
+        "HalfExtent": [
+          1.9,
+          1.2
+        ]
+      },
+      "Repaired": {
+        "Id": "BackMixedLowGarden_68",
+        "X": -23,
+        "Z": 102.1198,
+        "HalfExtent": [
+          1.9,
+          1.2
+        ]
+      }
+    }
+  ],
+  "ExactSupersededOldRawIntersectionReportSHA256": "4220002aa31c729b9132266246f63a7045adfba6b186d29b8c588619f54ed36e"
+}

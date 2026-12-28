@@ -1,0 +1,74 @@
+{
+  "ModelKey": "Decor_RiverPlant",
+  "Tier": "Near",
+  "RawGLB": "models/Decor_RiverPlant/Decor_RiverPlant.glb",
+  "RawSHA256": "70673162d0e99b1b65d1febdd31a4ca0afe4fa1c1b2d42697b4fac4f5b10aa82",
+  "Blend": "models/Decor_RiverPlant/Decor_RiverPlant.blend",
+  "BlendSHA256": "30bf61104642c6b710f3d43109b8a13a7a7cf1404bcc2d00fcec4e71dfa4b169",
+  "SourceTriangles": 3736,
+  "MaximumMeshTriangles": 500,
+  "ActualMeshLeaves": {
+    "RiverSculptedSagePlanter": 500,
+    "RiverWarmSandRootBed": 152,
+    "RiverLivingStem_00": 86,
+    "RiverBroadLivingLeaf_00": 104,
+    "RiverCrownLeaf_00": 104,
+    "RiverLivingStem_01": 86,
+    "RiverBroadLivingLeaf_01": 104,
+    "RiverCrownLeaf_01": 104,
+    "RiverLivingStem_02": 86,
+    "RiverBroadLivingLeaf_02": 104,
+    "RiverCrownLeaf_02": 104,
+    "RiverLivingStem_03": 86,
+    "RiverBroadLivingLeaf_03": 104,
+    "RiverCrownLeaf_03": 104,
+    "RiverLivingStem_04": 86,
+    "RiverBroadLivingLeaf_04": 104,
+    "RiverCrownLeaf_04": 104,
+    "RiverLivingStem_05": 86,
+    "RiverBroadLivingLeaf_05": 104,
+    "RiverCrownLeaf_05": 104,
+    "RiverLivingStem_06": 86,
+    "RiverBroadLivingLeaf_06": 104,
+    "RiverCrownLeaf_06": 104,
+    "RiverLivingStem_07": 86,
+    "RiverBroadLivingLeaf_07": 104,
+    "RiverCrownLeaf_07": 104,
+    "RiverLowFreshLeaf_0": 104,
+    "RiverLowFreshLeaf_1": 104,
+    "RiverLowFreshLeaf_2": 104,
+    "RiverRootBedPebble0": 140,
+    "RiverRootBedPebble1": 140,
+    "RiverRootBedPebble2": 140
+  },
+  "ArtistBoundsXYZ": [
+    [
+      -0.732140839099884,
+      -0.7356045842170715,
+      -0.019999999552965164
+    ],
+    [
+      0.6718864440917969,
+      0.7106714248657227,
+      2.3427655696868896
+    ]
+  ],
+  "ActualHorizontalRadius": 0.7500905912994678,
+  "RobloxSourceBoundsXYZ": [
+    [
+      -0.732140839099884,
+      -0.019999999552965164,
+      -0.7106714248657227
+    ],
+    [
+      0.6718864440917969,
+      2.3427655696868896,
+      0.7356045842170715
+    ]
+  ],
+  "ArtistFloorSocketBaseY": -0.02,
+  "OptionalPaidVisualOnly": true,
+  "NativeVerified": false,
+  "NativeAssetId": null,
+  "NoRuntimeOrPriceChange": true
+}

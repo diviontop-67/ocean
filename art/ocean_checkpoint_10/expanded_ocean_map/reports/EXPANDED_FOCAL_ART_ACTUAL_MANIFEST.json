@@ -1,0 +1,243 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoCanonicalOrGameplayChange": true,
+  "Assets": [
+    {
+      "Key": "Habitat_ColossalCrystalEscarpment_A",
+      "Tier": "Near",
+      "GLB": "models/Habitat_ColossalCrystalEscarpment_A.glb",
+      "GLBSHA256": "df311745473eadda7a5881640684d0dc812f7aa7260b81d8b964f379b2a37520",
+      "GLBBytes": 187884,
+      "EditableBlend": "models/Habitat_ColossalCrystalEscarpment_A.blend",
+      "EditableBlendSHA256": "208a175170dc7cc65a92f741a5b2b0acfb7565026606284d658dcb55b116098c",
+      "Triangles": 2350,
+      "MaxMeshTriangles": 1596,
+      "GameMeshTriangles": {
+        "Habitat_ColossalCrystalEscarpment_A_Rock": 1596,
+        "Habitat_ColossalCrystalEscarpment_A_GiantCrystals": 348,
+        "Habitat_ColossalCrystalEscarpment_A_MinorCrystals": 406
+      },
+      "EditableLeaves": 36,
+      "ActualBoundsBlender": [
+        [
+          -9.801546096801758,
+          -6.800000190734863,
+          -0.03999999910593033
+        ],
+        [
+          10.0,
+          5.349999904632568,
+          43.29999923706055
+        ]
+      ],
+      "HorizontalRadius": 10.47520902375045,
+      "HeightAboveBed": 43.29999923706055,
+      "MinY": -0.03999999910593033,
+      "DegenerateTriangles": 0,
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActualMaterialCount": 17,
+      "ActualEmissionMaterialNames": [
+        "Cobalt blue crystal deep facets",
+        "Vivid electric sapphire crystal",
+        "Bright cyan luminous mineral face",
+        "Sapphire darker edge",
+        "Indigo amethyst shadow facet",
+        "Violet mineral broad face",
+        "Luminescent pale amethyst facet",
+        "Deep violet fracture edge",
+        "Deep turquoise mineral",
+        "Seafoam cyan brilliant facet",
+        "Aqua bright emissive mineral core",
+        "Blue-green crystal edge"
+      ],
+      "ActualProposedPlacementMeta": {
+        "ActualArtFamily": "Deep colossal jointed basalt crystal escarpment",
+        "SourceCandidatePositionRoblox": [
+          -306,
+          -124.96,
+          388
+        ],
+        "SourceCandidateYawDeg": 82,
+        "ReservedHorizontalRadius": 12,
+        "ProposedHeight": 44,
+        "FrontDirection": "Blender -Y transported to Roblox +Z at yaw82 toward actual west descent; no active collision or collectible",
+        "Design": "Massive intergrown luminous cyan, sapphire, violet blades on one dark layered basalt cliff, not a radial crown."
+      },
+      "FreshGLTFReimportPASS": true,
+      "ReimportActualBoundsError": 0.0
+    },
+    {
+      "Key": "Habitat_ColossalCrystalEscarpment_A_LOD1",
+      "Tier": "LOD1",
+      "GLB": "models/Habitat_ColossalCrystalEscarpment_A_LOD1.glb",
+      "GLBSHA256": "1ae3fba8ec9a978ff56848d34ed6fc02bff68220264318687bc4f7ce8a6d3c40",
+      "GLBBytes": 104520,
+      "EditableBlend": "models/Habitat_ColossalCrystalEscarpment_A_LOD1.blend",
+      "EditableBlendSHA256": "90c51fed7dde2686b78c339b5ba4c37c3c0d99040aca144c51d287bfeb317208",
+      "Triangles": 1140,
+      "MaxMeshTriangles": 760,
+      "GameMeshTriangles": {
+        "Habitat_ColossalCrystalEscarpment_A_LOD1_Rock": 760,
+        "Habitat_ColossalCrystalEscarpment_A_LOD1_GiantCrystals": 228,
+        "Habitat_ColossalCrystalEscarpment_A_LOD1_MinorCrystals": 152
+      },
+      "EditableLeaves": 27,
+      "ActualBoundsBlender": [
+        [
+          -10.086836814880371,
+          -6.800000190734863,
+          -0.03999999910593033
+        ],
+        [
+          10.0,
+          5.349999904632568,
+          43.29999923706055
+        ]
+      ],
+      "HorizontalRadius": 10.47520902375045,
+      "HeightAboveBed": 43.29999923706055,
+      "MinY": -0.03999999910593033,
+      "DegenerateTriangles": 0,
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActualMaterialCount": 17,
+      "ActualEmissionMaterialNames": [
+        "Cobalt blue crystal deep facets",
+        "Vivid electric sapphire crystal",
+        "Bright cyan luminous mineral face",
+        "Sapphire darker edge",
+        "Indigo amethyst shadow facet",
+        "Violet mineral broad face",
+        "Luminescent pale amethyst facet",
+        "Deep violet fracture edge",
+        "Deep turquoise mineral",
+        "Seafoam cyan brilliant facet",
+        "Aqua bright emissive mineral core",
+        "Blue-green crystal edge"
+      ],
+      "ActualProposedPlacementMeta": {
+        "ActualArtFamily": "Deep colossal jointed basalt crystal escarpment",
+        "SourceCandidatePositionRoblox": [
+          -306,
+          -124.96,
+          388
+        ],
+        "SourceCandidateYawDeg": 82,
+        "ReservedHorizontalRadius": 12,
+        "ProposedHeight": 44,
+        "FrontDirection": "Blender -Y transported to Roblox +Z at yaw82 toward actual west descent; no active collision or collectible",
+        "Design": "Massive intergrown luminous cyan, sapphire, violet blades on one dark layered basalt cliff, not a radial crown."
+      },
+      "FreshGLTFReimportPASS": true,
+      "ReimportActualBoundsError": 0.0
+    },
+    {
+      "Key": "Landmark_DrownedStoneCauseway_A",
+      "Tier": "Near",
+      "GLB": "models/Landmark_DrownedStoneCauseway_A.glb",
+      "GLBSHA256": "5b6554994dba103d7780ca1640ea35241a2b0772e571aada41c34413753f7c89",
+      "GLBBytes": 334036,
+      "EditableBlend": "models/Landmark_DrownedStoneCauseway_A.blend",
+      "EditableBlendSHA256": "c47b0be700305d63e8547afa370ac418fbe4ef25c7d86dd8068e9eafcf0bfae6",
+      "Triangles": 4884,
+      "MaxMeshTriangles": 4244,
+      "GameMeshTriangles": {
+        "Landmark_DrownedStoneCauseway_A_Masonry": 4244,
+        "Landmark_DrownedStoneCauseway_A_RootAndMoss": 640
+      },
+      "EditableLeaves": 85,
+      "ActualBoundsBlender": [
+        [
+          -11.50896167755127,
+          -2.9268181324005127,
+          -0.040000006556510925
+        ],
+        [
+          11.399999618530273,
+          2.9661738872528076,
+          18.65591812133789
+        ]
+      ],
+      "HorizontalRadius": 11.616368360856162,
+      "HeightAboveBed": 18.65591812133789,
+      "MinY": -0.040000006556510925,
+      "DegenerateTriangles": 0,
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActualMaterialCount": 9,
+      "ActualEmissionMaterialNames": [],
+      "ActualProposedPlacementMeta": {
+        "ActualArtFamily": "Rootmaze drowned monumental elevated stone causeway",
+        "SourceCandidatePositionRoblox": [
+          60,
+          -54.96,
+          368
+        ],
+        "SourceCandidateYawDeg": 30,
+        "OrientedLocalHalfXZ": [
+          11.8,
+          3.0
+        ],
+        "ProposedHeight": 20,
+        "Design": "Asymmetric tall broken arches and elevated causeway fragments woven with rooted freshwater masonry; actual scenic destination only, no active traversal."
+      },
+      "FreshGLTFReimportPASS": true,
+      "ReimportActualBoundsError": 7.450580596923828e-09
+    },
+    {
+      "Key": "Landmark_DrownedStoneCauseway_A_LOD1",
+      "Tier": "LOD1",
+      "GLB": "models/Landmark_DrownedStoneCauseway_A_LOD1.glb",
+      "GLBSHA256": "7120236f764ad5a83b635893de8f97b4b591435676fc4a73667b2f17c5686128",
+      "GLBBytes": 240824,
+      "EditableBlend": "models/Landmark_DrownedStoneCauseway_A_LOD1.blend",
+      "EditableBlendSHA256": "64c1b514eead8cfc48b6b75714cedaf6f50d2e3c625e6754ff1246d34410229b",
+      "Triangles": 3502,
+      "MaxMeshTriangles": 3272,
+      "GameMeshTriangles": {
+        "Landmark_DrownedStoneCauseway_A_LOD1_Masonry": 3272,
+        "Landmark_DrownedStoneCauseway_A_LOD1_RootAndMoss": 230
+      },
+      "EditableLeaves": 65,
+      "ActualBoundsBlender": [
+        [
+          -11.463226318359375,
+          -2.9348299503326416,
+          -0.040000006556510925
+        ],
+        [
+          11.399999618530273,
+          2.9726762771606445,
+          18.65591812133789
+        ]
+      ],
+      "HorizontalRadius": 11.555873811506993,
+      "HeightAboveBed": 18.65591812133789,
+      "MinY": -0.040000006556510925,
+      "DegenerateTriangles": 0,
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActualMaterialCount": 8,
+      "ActualEmissionMaterialNames": [],
+      "ActualProposedPlacementMeta": {
+        "ActualArtFamily": "Rootmaze drowned monumental elevated stone causeway",
+        "SourceCandidatePositionRoblox": [
+          60,
+          -54.96,
+          368
+        ],
+        "SourceCandidateYawDeg": 30,
+        "OrientedLocalHalfXZ": [
+          11.8,
+          3.0
+        ],
+        "ProposedHeight": 20,
+        "Design": "Asymmetric tall broken arches and elevated causeway fragments woven with rooted freshwater masonry; actual scenic destination only, no active traversal."
+      },
+      "FreshGLTFReimportPASS": true,
+      "ReimportActualBoundsError": 7.450580596923828e-09
+    }
+  ]
+}

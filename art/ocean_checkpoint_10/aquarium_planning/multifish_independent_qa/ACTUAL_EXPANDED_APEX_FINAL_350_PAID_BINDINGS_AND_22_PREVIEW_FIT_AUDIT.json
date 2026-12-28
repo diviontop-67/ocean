@@ -1,0 +1,1225 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoGameAuthorityClaim": true,
+  "ExactActualMasterSHA256": "66c6b11ee7f2d0f5f34583c2c44988ae9a74cb402b0169bc5354fb6438333d5e",
+  "ExactActualMasterLedgerSHA256": "1da3b5f4a76ef147f790255e08683d06e8a1079b6c44969508527bcc5d1d141c",
+  "ExactCurrentTenModelContactMetadataSHA256": "079626fea817a1338fba2d63f12255eeec301d8ee4921cf1f365e4a54d2e15f1",
+  "ActualTankPaidIDsIndependentlyChecked": 350,
+  "ActualPaidTankTrianglesVerified": 109180,
+  "All350IndividualExactRawPathHashAndTransformMatch": true,
+  "ActualMaxImportedBoundsDifferenceStuds": 2.1934509284449177e-06,
+  "ActualMaxWorldMatrixDifference": 7.629394538355427e-07,
+  "ActualTankRows": [
+    {
+      "TankId": "TankApexA",
+      "ActualManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+      "ActualSourceGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+      "ExactIndividualPaidCount": 79,
+      "ActualPaidNearTriangles": 9844,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          -11.140000343322754,
+          0.06499999761581421,
+          -3.0
+        ],
+        [
+          11.140000343322754,
+          19.350000381469727,
+          29.0
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -10.0,
+          -14.4,
+          7.55
+        ],
+        [
+          10.0,
+          14.4,
+          18.55
+        ]
+      ]
+    },
+    {
+      "TankId": "TankBrineA",
+      "ActualManifestSHA256": "5a732e600b3de32b424da17c414ea70aa249235fcbe6d63f59c1c40cc6c9fcd5",
+      "ActualSourceGeometryProofSHA256": "ba1d95cbe39a69be63307e438bdfc39de4238564e912474ef3f5333897c4fd5a",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 6236,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          19.0,
+          0.09999999403953552,
+          -15.75
+        ],
+        [
+          30.0,
+          6.920000076293945,
+          -8.75
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ]
+    },
+    {
+      "TankId": "TankBrineB",
+      "ActualManifestSHA256": "6fbd42f8382564a188835094ca9cb0c9d80b0c3c61bc2e17d7eef46ea2df2b52",
+      "ActualSourceGeometryProofSHA256": "88c4d1c007d739e758d4d93474f93a44fdaf1a5e91e5c3515247a945be058d66",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 9408,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          19.00200080871582,
+          0.09999999403953552,
+          -30.295167922973633
+        ],
+        [
+          29.98662567138672,
+          6.920000076293945,
+          -23.16499900817871
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ]
+    },
+    {
+      "TankId": "TankDeepA",
+      "ActualManifestSHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e",
+      "ActualSourceGeometryProofSHA256": "90be8b083cd9423ec134787cfbb6670308e675652899e961b230d736fb12a6ba",
+      "ExactIndividualPaidCount": 37,
+      "ActualPaidNearTriangles": 17524,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          16.799999237060547,
+          0.09999999403953552,
+          10.000000953674316
+        ],
+        [
+          33.20000076293945,
+          9.019999504089355,
+          26.400001525878906
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -6.65,
+          -4.1,
+          1.45
+        ],
+        [
+          6.65,
+          4.1,
+          8.65
+        ]
+      ]
+    },
+    {
+      "TankId": "TankReefA",
+      "ActualManifestSHA256": "107190f4dfacacbf7465d4e850ee467368e16825f28dcd06c83fdc8d35d4261f",
+      "ActualSourceGeometryProofSHA256": "ea9fe09db3a4c4e5104f4de1b95b385161d1b275437c1749d45d9235871f0e48",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 13356,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          -29.987998962402344,
+          0.09999999403953552,
+          -15.829878807067871
+        ],
+        [
+          -19.012001037597656,
+          6.920000076293945,
+          -8.91116714477539
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ]
+    },
+    {
+      "TankId": "TankReefB",
+      "ActualManifestSHA256": "893675e64f6d8704f2e0d449a62d16fa33c8df13dc2e120f4209d98a2c78e6ad",
+      "ActualSourceGeometryProofSHA256": "526a5a54f059e4cc5e9dc1d9606ad082e9d02895b24edb6c92eaffb5ebb0bedd",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 27096,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          -30.0,
+          0.09999999403953552,
+          -30.261728286743164
+        ],
+        [
+          -19.0,
+          6.920000076293945,
+          -23.149999618530273
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ]
+    },
+    {
+      "TankId": "TankRiverA",
+      "ActualManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+      "ActualSourceGeometryProofSHA256": "efff82f244a6fc603b523e5dd23408fceda31d1902d7eddfdb4db47c14a5aa17",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 12296,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          -27.650001525878906,
+          0.09999999403953552,
+          9.15000057220459
+        ],
+        [
+          -18.349998474121094,
+          7.519999980926514,
+          27.25
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -6.45,
+          -3.85,
+          1.45
+        ],
+        [
+          6.45,
+          3.85,
+          7.15
+        ]
+      ]
+    },
+    {
+      "TankId": "TankStarterA",
+      "ActualManifestSHA256": "2b6f27b7a208a60d7ab42e6f7f1868498457d73f45e12c1a7647fdc4d1d3649f",
+      "ActualSourceGeometryProofSHA256": "9a04c0a5b4c891f4372a7969e5fcc4894428416ac93cce7e04f38f9a9fc4bd59",
+      "ExactIndividualPaidCount": 31,
+      "ActualPaidNearTriangles": 6852,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          -13.399999618530273,
+          0.09999999403953552,
+          -17.399999618530273
+        ],
+        [
+          -4.200000286102295,
+          5.819999694824219,
+          -8.200000762939453
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -3.6,
+          -2.1,
+          1.4500000000000002
+        ],
+        [
+          3.6,
+          2.1,
+          5.45
+        ]
+      ]
+    },
+    {
+      "TankId": "TankStarterB",
+      "ActualManifestSHA256": "09dc4cd6fde7884610821cad23b5bd07810db079c882752513d47b29fa0b0d1d",
+      "ActualSourceGeometryProofSHA256": "070e2b2f7d37d75fe1d3738f3679d35913e7e0d95363a91853bd4d9368907ebd",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 4524,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          5.099999904632568,
+          0.09999999403953552,
+          -17.399999618530273
+        ],
+        [
+          12.5,
+          5.819999694824219,
+          -8.200000762939453
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -3.6,
+          -2.1,
+          1.45
+        ],
+        [
+          3.6,
+          2.1,
+          5.45
+        ]
+      ]
+    },
+    {
+      "TankId": "TankStarterC",
+      "ActualManifestSHA256": "62afef3ff75739f47b4feff60072f29dfb64c7ebbe53d91a8a6578fa6ad15785",
+      "ActualSourceGeometryProofSHA256": "43b041a2ce9ebcb848ddd8706fe78ca963ec7da4a355c5b1a485dac4445ef47f",
+      "ExactIndividualPaidCount": 29,
+      "ActualPaidNearTriangles": 2044,
+      "ActualAllIndividualPlacementVerified": true,
+      "ActualPlotAggregateBoundsXYZ": [
+        [
+          -11.90000057220459,
+          0.09999999403953552,
+          -29.989999771118164
+        ],
+        [
+          -5.700000286102295,
+          5.819999694824219,
+          -21.21000099182129
+        ]
+      ],
+      "ExactWetLocalBoundsBlender": [
+        [
+          -3.6,
+          -2.1,
+          1.45
+        ],
+        [
+          3.6,
+          2.1,
+          5.45
+        ]
+      ]
+    }
+  ],
+  "ActualSeparateSpecimenPreviewCount": 22,
+  "OriginalMasterConditionalSpecimenCount": 10,
+  "OriginalMasterPreviewMinActualWetReserve": 1.1387978076934813,
+  "ExactAdditionalTransientPreviewProofSHA256": "cbceaf39930ac08e10e2278a6ceb80aafc5ebe6d88719178556ebf1dc298ec9c",
+  "TransientAdditionalSpecimenCount": 12,
+  "TransientAdditionalMinActualWetReserve": 0.17999877929687536,
+  "All22ActualPreviewAABBsPositivePairSeparation": true,
+  "MinAllPairTrueEuclideanAABBSeparation": 0.2945842742919922,
+  "MinSameTankTrueEuclideanAABBSeparation": 0.2945842742919922,
+  "MinCrossTankTrueEuclideanAABBSeparation": 8.894950556755067,
+  "CountsByTankIllustrativeNotOwnership": {
+    "TankStarterA": 2,
+    "TankStarterB": 2,
+    "TankStarterC": 2,
+    "TankReefA": 2,
+    "TankReefB": 3,
+    "TankBrineA": 2,
+    "TankBrineB": 2,
+    "TankRiverA": 3,
+    "TankDeepA": 3,
+    "TankApexA": 1
+  },
+  "PreviewRows": [
+    {
+      "TankId": "TankStarterA",
+      "SpeciesId": "PEBBLEFIN",
+      "ExampleId": "TankStarterA_PEBBLEFIN",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -1.3612905740737915,
+          -0.8421856164932251,
+          2.5887978076934814
+        ],
+        [
+          1.214819312095642,
+          0.7959179282188416,
+          4.311202049255371
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -9.642185616493226,
+          11.585180687904359,
+          2.7087978076934816
+        ],
+        [
+          -8.00408207178116,
+          14.161290574073792,
+          4.431202049255371
+        ]
+      ],
+      "ActualMinWetClearance": 1.1387978076934813
+    },
+    {
+      "TankId": "TankStarterB",
+      "SpeciesId": "DARTFIN",
+      "ExampleId": "TankStarterB_DARTFIN",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -1.0011686086654663,
+          -0.6902751922607422,
+          2.7273495197296143
+        ],
+        [
+          1.1551225185394287,
+          0.8507456183433533,
+          4.1726508140563965
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          7.949254381656647,
+          11.798831391334534,
+          2.8473495197296144
+        ],
+        [
+          9.490275192260743,
+          13.95512251853943,
+          4.292650814056397
+        ]
+      ],
+      "ActualMinWetClearance": 1.2492543816566468
+    },
+    {
+      "TankId": "TankStarterC",
+      "SpeciesId": "BRISTLEBACK",
+      "ExampleId": "TankStarterC_BRISTLEBACK",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -0.8925853967666626,
+          -0.6159888505935669,
+          2.9013376235961914
+        ],
+        [
+          0.797785222530365,
+          0.5821569561958313,
+          3.9986624717712402
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -9.415988850593568,
+          24.802214777469636,
+          3.0213376235961915
+        ],
+        [
+          -8.21784304380417,
+          26.492585396766664,
+          4.11866247177124
+        ]
+      ],
+      "ActualMinWetClearance": 1.45133752822876
+    },
+    {
+      "TankId": "TankReefA",
+      "SpeciesId": "ANCHORJAW",
+      "ExampleId": "TankReefA_ANCHORJAW",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -1.6534290313720703,
+          -0.7527551651000977,
+          3.246896505355835
+        ],
+        [
+          1.5770511627197266,
+          0.7619838714599609,
+          4.753103256225586
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -26.15342903137207,
+          11.497244834899902,
+          3.366896505355835
+        ],
+        [
+          -22.922948837280273,
+          13.011983871459961,
+          4.873103256225586
+        ]
+      ],
+      "ActualMinWetClearance": 1.796896505355835
+    },
+    {
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "ExampleId": "TankReefB_PEBBLEFIN",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -1.597489833831787,
+          -1.096118688583374,
+          2.9079999923706055
+        ],
+        [
+          1.5333123207092285,
+          1.079571008682251,
+          5.0920000076293945
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -26.03331232070923,
+          25.67042899131775,
+          3.0279999923706056
+        ],
+        [
+          -22.902510166168213,
+          27.846118688583374,
+          5.212000007629395
+        ]
+      ],
+      "ActualMinWetClearance": 1.4579999923706053
+    },
+    {
+      "TankId": "TankBrineA",
+      "SpeciesId": "NEEDLEFIN",
+      "ExampleId": "TankBrineA_NEEDLEFIN",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -1.6305007934570312,
+          -0.672236442565918,
+          3.3253302574157715
+        ],
+        [
+          1.52783203125,
+          0.6476163864135742,
+          4.6746697425842285
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          22.86949920654297,
+          11.577763557434082,
+          3.4453302574157716
+        ],
+        [
+          26.02783203125,
+          12.897616386413574,
+          4.794669742584229
+        ]
+      ],
+      "ActualMinWetClearance": 1.8753302574157713
+    },
+    {
+      "TankId": "TankBrineB",
+      "SpeciesId": "GLOWGILL",
+      "ExampleId": "TankBrineB_GLOWGILL",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -1.642205834388733,
+          -0.9258482456207275,
+          3.076016426086426
+        ],
+        [
+          1.53019380569458,
+          0.8940446376800537,
+          4.923983573913574
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          22.96980619430542,
+          25.855955362319946,
+          3.196016426086426
+        ],
+        [
+          26.142205834388733,
+          27.675848245620728,
+          5.043983573913574
+        ]
+      ],
+      "ActualMinWetClearance": 1.6260164260864256
+    },
+    {
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "ExampleId": "TankRiverA_DARTFIN",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -2.1814231872558594,
+          -1.3060259819030762,
+          2.9605002403259277
+        ],
+        [
+          2.3032543659210205,
+          1.3322721719741821,
+          5.639500141143799
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -24.332272171974182,
+          -20.38142318725586,
+          3.080500240325928
+        ],
+        [
+          -21.693974018096924,
+          -15.896745634078979,
+          5.759500141143799
+        ]
+      ],
+      "ActualMinWetClearance": 1.5104998588562015
+    },
+    {
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "ExampleId": "TankDeepA_ANCHORJAW",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -2.756366729736328,
+          -1.2672252655029297,
+          3.7832417488098145
+        ],
+        [
+          2.6408023834228516,
+          1.2729167938232422,
+          6.316758632659912
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          22.243633270263672,
+          -19.46722526550293,
+          3.9032417488098146
+        ],
+        [
+          27.64080238342285,
+          -16.927083206176757,
+          6.436758632659912
+        ]
+      ],
+      "ActualMinWetClearance": 2.3332413673400882
+    },
+    {
+      "TankId": "TankApexA",
+      "SpeciesId": "MIREMAW",
+      "ExampleId": "TankApexA_MIREMAW",
+      "ExtraPreview": false,
+      "ActualWetLocalBounds": [
+        [
+          -4.093270301818848,
+          -11.374048233032227,
+          9.350412368774414
+        ],
+        [
+          4.093270778656006,
+          11.374046325683594,
+          16.74958610534668
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -4.093270301818848,
+          -24.374048233032227,
+          9.470412368774413
+        ],
+        [
+          4.093270778656006,
+          -1.6259536743164062,
+          16.86958610534668
+        ]
+      ],
+      "ActualMinWetClearance": 1.8004123687744142
+    },
+    {
+      "TankId": "TankStarterA",
+      "SpeciesId": "PEBBLEFIN",
+      "ExampleId": "TankStarterA_PEBBLEFIN_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          2.0838847160339355,
+          -1.6334633827209473,
+          1.6299999952316284
+        ],
+        [
+          3.419999599456787,
+          0.2962975800037384,
+          2.973475456237793
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -10.433463382720948,
+          9.380000400543214,
+          1.7499999952316285
+        ],
+        [
+          -8.503702419996262,
+          10.716115283966065,
+          3.093475456237793
+        ]
+      ],
+      "ActualMinWetClearance": 0.17999999523162824
+    },
+    {
+      "TankId": "TankStarterB",
+      "SpeciesId": "DARTFIN",
+      "ExampleId": "TankStarterB_DARTFIN_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          -2.562174081802368,
+          -0.9250413179397583,
+          2.8863325119018555
+        ],
+        [
+          -1.4410154819488525,
+          0.9250414967536926,
+          4.013667583465576
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          7.874958503246308,
+          10.237825918197633,
+          3.0063325119018556
+        ],
+        [
+          9.725041317939759,
+          11.358984518051148,
+          4.133667583465576
+        ]
+      ],
+      "ActualMinWetClearance": 1.037825918197632
+    },
+    {
+      "TankId": "TankStarterC",
+      "SpeciesId": "BRISTLEBACK",
+      "ExampleId": "TankStarterC_BRISTLEBACK_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          1.5453780889511108,
+          -0.9828005433082581,
+          2.9013376235961914
+        ],
+        [
+          2.5437588691711426,
+          0.9827999472618103,
+          3.9986624717712402
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -9.782800543308259,
+          23.05624113082886,
+          3.0213376235961915
+        ],
+        [
+          -7.81720005273819,
+          24.05462191104889,
+          4.11866247177124
+        ]
+      ],
+      "ActualMinWetClearance": 1.0562411308288575
+    },
+    {
+      "TankId": "TankReefA",
+      "SpeciesId": "ANCHORJAW",
+      "ExampleId": "TankReefA_ANCHORJAW_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          2.2438526153564453,
+          -1.2167997360229492,
+          3.4125795364379883
+        ],
+        [
+          3.408733367919922,
+          1.2167997360229492,
+          4.58742094039917
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -22.256147384643555,
+          11.03320026397705,
+          3.5325795364379884
+        ],
+        [
+          -21.091266632080078,
+          13.46679973602295,
+          4.70742094039917
+        ]
+      ],
+      "ActualMinWetClearance": 1.3832002639770509
+    },
+    {
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "ExampleId": "TankReefB_PEBBLEFIN_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          1.8278965950012207,
+          -1.1946120262145996,
+          3.1683247089385986
+        ],
+        [
+          3.4821362495422363,
+          1.1946148872375488,
+          4.8316755294799805
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -27.982136249542236,
+          25.55538511276245,
+          3.2883247089385987
+        ],
+        [
+          -26.32789659500122,
+          27.9446120262146,
+          4.951675529479981
+        ]
+      ],
+      "ActualMinWetClearance": 1.3178637504577635
+    },
+    {
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "ExampleId": "TankReefB_PEBBLEFIN_ExtraPreview3",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          -4.62000036239624,
+          -2.0523834228515625,
+          2.0914974212646484
+        ],
+        [
+          -2.9657607078552246,
+          0.336843341588974,
+          3.754848003387451
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -21.534239292144775,
+          26.413156658411026,
+          2.2114974212646485
+        ],
+        [
+          -19.87999963760376,
+          28.802383422851562,
+          3.8748480033874513
+        ]
+      ],
+      "ActualMinWetClearance": 0.1799996376037596
+    },
+    {
+      "TankId": "TankBrineA",
+      "SpeciesId": "NEEDLEFIN",
+      "ExampleId": "TankBrineA_NEEDLEFIN_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          2.339387893676758,
+          -1.2167987823486328,
+          2.8468799591064453
+        ],
+        [
+          3.391874313354492,
+          1.2167997360229492,
+          3.899364948272705
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          26.839387893676758,
+          11.033201217651367,
+          2.9668799591064454
+        ],
+        [
+          27.891874313354492,
+          13.46679973602295,
+          4.019364948272705
+        ]
+      ],
+      "ActualMinWetClearance": 1.3832002639770509
+    },
+    {
+      "TankId": "TankBrineB",
+      "SpeciesId": "GLOWGILL",
+      "ExampleId": "TankBrineB_GLOWGILL_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          2.091665744781494,
+          -1.1717510223388672,
+          3.3243370056152344
+        ],
+        [
+          3.4355874061584473,
+          1.1717510223388672,
+          4.675662994384766
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          21.064412593841553,
+          25.578248977661133,
+          3.4443370056152345
+        ],
+        [
+          22.408334255218506,
+          27.921751022338867,
+          4.795662994384766
+        ]
+      ],
+      "ActualMinWetClearance": 1.3644125938415526
+    },
+    {
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "ExampleId": "TankRiverA_DARTFIN_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          -4.697319030761719,
+          -1.6959091424942017,
+          3.2666099071502686
+        ],
+        [
+          -2.6418607234954834,
+          1.6959078311920166,
+          5.333390235900879
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -24.695907831192017,
+          -22.897319030761718,
+          3.3866099071502687
+        ],
+        [
+          -21.3040908575058,
+          -20.841860723495483,
+          5.453390235900879
+        ]
+      ],
+      "ActualMinWetClearance": 1.7526809692382814
+    },
+    {
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "ExampleId": "TankRiverA_DARTFIN_ExtraPreview3",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          2.6418612003326416,
+          -1.6959086656570435,
+          3.2666099071502686
+        ],
+        [
+          4.697319030761719,
+          1.6959084272384644,
+          5.333390235900879
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          -24.695908427238464,
+          -15.558138799667358,
+          3.3866099071502687
+        ],
+        [
+          -21.304091334342957,
+          -13.50268096923828,
+          5.453390235900879
+        ]
+      ],
+      "ActualMinWetClearance": 1.7526809692382814
+    },
+    {
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "ExampleId": "TankDeepA_ANCHORJAW_ExtraPreview2",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          4.633073806762695,
+          -3.9200000762939453,
+          1.6299997568130493
+        ],
+        [
+          6.470001220703125,
+          -0.08239936828613281,
+          3.4826340675354004
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          29.633073806762695,
+          -22.120000076293945,
+          1.7499997568130494
+        ],
+        [
+          31.470001220703125,
+          -18.282399368286132,
+          3.6026340675354005
+        ]
+      ],
+      "ActualMinWetClearance": 0.17999877929687536
+    },
+    {
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "ExampleId": "TankDeepA_ANCHORJAW_ExtraPreview3",
+      "ExtraPreview": true,
+      "ActualWetLocalBounds": [
+        [
+          4.633073806762695,
+          -3.9200000762939453,
+          5.869260787963867
+        ],
+        [
+          6.470001220703125,
+          -0.08239936828613281,
+          7.721895217895508
+        ]
+      ],
+      "ActualWorldBoundsDerivedFromExactPoseAABB": [
+        [
+          29.633073806762695,
+          -22.120000076293945,
+          5.989260787963867
+        ],
+        [
+          31.470001220703125,
+          -18.282399368286132,
+          7.841895217895508
+        ]
+      ],
+      "ActualMinWetClearance": 0.17999877929687536
+    }
+  ],
+  "EvaluatedPoseIllustrativeVsCanonicalNeutralFitScaleAudit": [
+    {
+      "TankId": "TankStarterA",
+      "SpeciesId": "PEBBLEFIN",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.8612022313136284,
+      "CanonicalNeutralRestFitScale": 0.8129031570347299,
+      "RelativeDifference": 0.05941553290933399
+    },
+    {
+      "TankId": "TankStarterB",
+      "SpeciesId": "DARTFIN",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.7226505604318819,
+      "CanonicalNeutralRestFitScale": 0.7000000185436678,
+      "RelativeDifference": 0.032357916125971053
+    },
+    {
+      "TankId": "TankStarterC",
+      "SpeciesId": "BRISTLEBACK",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.48830937355460863,
+      "CanonicalNeutralRestFitScale": 0.47941461741931435,
+      "RelativeDifference": 0.018553368654411706
+    },
+    {
+      "TankId": "TankReefA",
+      "SpeciesId": "ANCHORJAW",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.7378180801063847,
+      "CanonicalNeutralRestFitScale": 0.694259018498502,
+      "RelativeDifference": 0.06274180161474807
+    },
+    {
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 1.092000065088276,
+      "CanonicalNeutralRestFitScale": 1.0735482962744372,
+      "RelativeDifference": 0.017187646683314073
+    },
+    {
+      "TankId": "TankBrineA",
+      "SpeciesId": "NEEDLEFIN",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.6746697176644689,
+      "CanonicalNeutralRestFitScale": 0.6502340662640844,
+      "RelativeDifference": 0.03757977729585815
+    },
+    {
+      "TankId": "TankBrineB",
+      "SpeciesId": "GLOWGILL",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.9239835019822233,
+      "CanonicalNeutralRestFitScale": 0.8821290440675434,
+      "RelativeDifference": 0.04744709200559449
+    },
+    {
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 1.3395,
+      "CanonicalNeutralRestFitScale": 1.3688889251520613,
+      "RelativeDifference": -0.021469181766370693
+    },
+    {
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 1.2410478475635598,
+      "CanonicalNeutralRestFitScale": 1.1677792721410698,
+      "RelativeDifference": 0.06274180161474807
+    },
+    {
+      "TankId": "TankApexA",
+      "SpeciesId": "MIREMAW",
+      "ExtraPreview": false,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.3997334794998477,
+      "CanonicalNeutralRestFitScale": 0.3997334921985664,
+      "RelativeDifference": -3.176796270487614e-08
+    },
+    {
+      "TankId": "TankStarterA",
+      "SpeciesId": "PEBBLEFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.6717377404246301,
+      "CanonicalNeutralRestFitScale": 0.6340644624870894,
+      "RelativeDifference": 0.05941553290933377
+    },
+    {
+      "TankId": "TankStarterB",
+      "SpeciesId": "DARTFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.563667437136868,
+      "CanonicalNeutralRestFitScale": 0.5460000144640609,
+      "RelativeDifference": 0.032357916125971053
+    },
+    {
+      "TankId": "TankStarterC",
+      "SpeciesId": "BRISTLEBACK",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.48830937355460863,
+      "CanonicalNeutralRestFitScale": 0.47941461741931435,
+      "RelativeDifference": 0.018553368654411706
+    },
+    {
+      "TankId": "TankReefA",
+      "SpeciesId": "ANCHORJAW",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.5754981024829801,
+      "CanonicalNeutralRestFitScale": 0.5415220344288316,
+      "RelativeDifference": 0.06274180161474785
+    },
+    {
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.8316752976685897,
+      "CanonicalNeutralRestFitScale": 0.7850321916506822,
+      "RelativeDifference": 0.05941553290933377
+    },
+    {
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.8316752976685897,
+      "CanonicalNeutralRestFitScale": 0.7850321916506822,
+      "RelativeDifference": 0.05941553290933377
+    },
+    {
+      "TankId": "TankBrineA",
+      "SpeciesId": "NEEDLEFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.5262423797782858,
+      "CanonicalNeutralRestFitScale": 0.5071825716859859,
+      "RelativeDifference": 0.03757977729585793
+    },
+    {
+      "TankId": "TankBrineB",
+      "SpeciesId": "GLOWGILL",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.6756629358245008,
+      "CanonicalNeutralRestFitScale": 0.6450568634743912,
+      "RelativeDifference": 0.04744709200559449
+    },
+    {
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 1.0333903014175911,
+      "CanonicalNeutralRestFitScale": 1.001000026517445,
+      "RelativeDifference": 0.03235791612597083
+    },
+    {
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 1.0333903014175911,
+      "CanonicalNeutralRestFitScale": 1.001000026517445,
+      "RelativeDifference": 0.03235791612597083
+    },
+    {
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.907516238530853,
+      "CanonicalNeutralRestFitScale": 0.8539385927531572,
+      "RelativeDifference": 0.06274180161474807
+    },
+    {
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "ExtraPreview": true,
+      "ActualEvaluatedPoseIllustrativeFitScale": 0.907516238530853,
+      "CanonicalNeutralRestFitScale": 0.8539385927531572,
+      "RelativeDifference": 0.06274180161474807
+    }
+  ],
+  "ExpandedApexVerifiedSeparateBossCurrentAndOldWet": {
+    "NewActualWetReserve": 1.8004123687744142,
+    "PriorCanonicalActualWetReserve": 0.300413894653321,
+    "NoRuntimeMarkerChange": true
+  },
+  "Checks": 3162
+}

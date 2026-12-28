@@ -1,0 +1,717 @@
+{
+  "Name": "IslandOrganicGardenAccents",
+  "ExactPlanSHA256": "da7fa90996f1c77db10753edc9de7867a056cffaf65261ec9fb3ddec2850e511",
+  "ExactGLBSHA256": "07628efa36c07f73704abea7731fa96210fff2fd2b1bfc3291f2f6ffc69b14fd",
+  "ExactBlendSHA256": "0afac181b05eb177deb30c0b5c1e356296998944f7e68a47bb3f6b1875d90bd0",
+  "TotalTriangles": 55220,
+  "MaxSingleMeshTriangles": 2550,
+  "ActualRows": [
+    {
+      "Id": "SideOrganicGarden_52",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -121.73404693603516,
+          -0.03500000014901161,
+          -88.43925476074219
+        ],
+        [
+          -117.14205169677734,
+          6.086233615875244,
+          -82.96990203857422
+        ]
+      ],
+      "VerticesBeforeMerge": 876
+    },
+    {
+      "Id": "SideOrganicGarden_53",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -122.02616119384766,
+          -0.03500000759959221,
+          -56.620567321777344
+        ],
+        [
+          -117.01786041259766,
+          1.3037641048431396,
+          -51.618568420410156
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_54",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -121.12163543701172,
+          -0.03500000759959221,
+          -32.38199234008789
+        ],
+        [
+          -116.11634826660156,
+          1.320081353187561,
+          -27.37999153137207
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_55",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -121.18894958496094,
+          -0.03500000759959221,
+          25.322656631469727
+        ],
+        [
+          -116.2392578125,
+          6.121942043304443,
+          30.40406036376953
+        ]
+      ],
+      "VerticesBeforeMerge": 876
+    },
+    {
+      "Id": "SideOrganicGarden_56",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -122.08610534667969,
+          -0.03500000014901161,
+          58.11676788330078
+        ],
+        [
+          -117.08745574951172,
+          1.2683329582214355,
+          63.11973190307617
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_57",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -121.68252563476562,
+          -0.03500000014901161,
+          87.74596405029297
+        ],
+        [
+          -117.3735122680664,
+          1.3005266189575195,
+          92.04768371582031
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_58",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          117.01554107666016,
+          -0.03500000759959221,
+          -85.90191650390625
+        ],
+        [
+          121.93034362792969,
+          1.2564127445220947,
+          -80.75499725341797
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_59",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          116.13903045654297,
+          -0.03500000014901161,
+          -57.479000091552734
+        ],
+        [
+          121.16036987304688,
+          1.2638992071151733,
+          -52.47700119018555
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_60",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          116.52294921875,
+          -0.03500000759959221,
+          -29.739580154418945
+        ],
+        [
+          120.56965637207031,
+          6.134927272796631,
+          -25.12394142150879
+        ]
+      ],
+      "VerticesBeforeMerge": 876
+    },
+    {
+      "Id": "SideOrganicGarden_61",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          116.14668273925781,
+          -0.03500000759959221,
+          24.350566864013672
+        ],
+        [
+          120.93928527832031,
+          1.2765294313430786,
+          29.649009704589844
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "SideOrganicGarden_62",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          117.04690551757812,
+          -0.03500000014901161,
+          58.05082702636719
+        ],
+        [
+          121.83879852294922,
+          1.123918056488037,
+          63.34992980957031
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_63",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -52.72034454345703,
+          -0.03500000759959221,
+          -101.93746948242188
+        ],
+        [
+          -49.326595306396484,
+          1.3345094919204712,
+          -99.96946716308594
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_64",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -22.719690322875977,
+          -0.03500000759959221,
+          -103.16329956054688
+        ],
+        [
+          -19.385358810424805,
+          1.323461890220642,
+          -101.13758850097656
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_65",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          23.290414810180664,
+          -0.03500000759959221,
+          -102.03189086914062
+        ],
+        [
+          26.696748733520508,
+          1.3011506795883179,
+          -100.06388854980469
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_66",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          60.515464782714844,
+          -0.03500000014901161,
+          -102.0867919921875
+        ],
+        [
+          63.63146209716797,
+          1.2698173522949219,
+          -99.94414520263672
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_67",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -51.4827766418457,
+          -0.03500000014901161,
+          100.04412078857422
+        ],
+        [
+          -48.36677551269531,
+          1.2463325262069702,
+          102.1932601928711
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_68",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -24.706811904907227,
+          -0.03500000014901161,
+          101.08782958984375
+        ],
+        [
+          -21.29973793029785,
+          1.3196927309036255,
+          103.05583190917969
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_69",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          25.349140167236328,
+          -0.03500000759959221,
+          99.84915924072266
+        ],
+        [
+          28.72334098815918,
+          1.3122217655181885,
+          101.83358001708984
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "BackMixedLowGarden_70",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          49.49363327026367,
+          -0.03500000014901161,
+          99.83696746826172
+        ],
+        [
+          52.673336029052734,
+          1.273213505744934,
+          101.95345306396484
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_71",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -107.38737487792969,
+          -0.03500000759959221,
+          -13.901350021362305
+        ],
+        [
+          -104.6813735961914,
+          0.7954401969909668,
+          -12.109336853027344
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_72",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -59.69306564331055,
+          -0.03500000759959221,
+          -14.006026268005371
+        ],
+        [
+          -56.3232307434082,
+          0.811777651309967,
+          -12.087225914001465
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_73",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -9.445816040039062,
+          -0.03500000014901161,
+          -13.897615432739258
+        ],
+        [
+          -5.985415458679199,
+          0.704865574836731,
+          -12.104324340820312
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_74",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          18.515974044799805,
+          -0.03500000759959221,
+          -13.912679672241211
+        ],
+        [
+          21.474315643310547,
+          0.7755193710327148,
+          -11.993880271911621
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_75",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          57.53359603881836,
+          -0.03500000759959221,
+          -13.896186828613281
+        ],
+        [
+          60.616798400878906,
+          0.8039364218711853,
+          -12.102863311767578
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_76",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          96.20222473144531,
+          -0.03500000759959221,
+          -12.63526725769043
+        ],
+        [
+          99.91068267822266,
+          0.820481538772583,
+          -10.665031433105469
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_77",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -93.45301818847656,
+          -0.03500000759959221,
+          12.141240119934082
+        ],
+        [
+          -90.50596618652344,
+          0.761161744594574,
+          13.78123950958252
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_78",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -62.45738220214844,
+          -0.03500000014901161,
+          12.325119972229004
+        ],
+        [
+          -59.30675506591797,
+          0.8365544676780701,
+          14.387151718139648
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_79",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          -16.912328720092773,
+          -0.03500000759959221,
+          11.112770080566406
+        ],
+        [
+          -13.191983222961426,
+          0.8284428715705872,
+          12.787271499633789
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_80",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          19.51228904724121,
+          -0.03500000759959221,
+          11.811994552612305
+        ],
+        [
+          22.468774795532227,
+          0.7922535538673401,
+          13.730794906616211
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_81",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          57.2990837097168,
+          -0.03500000014901161,
+          11.787531852722168
+        ],
+        [
+          60.66032409667969,
+          0.8282559514045715,
+          13.427532196044922
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    },
+    {
+      "Id": "PublicLayeredFlowerPocket_82",
+      "ActualArtistBoundsRuntimeXYZ": [
+        [
+          96.1844253540039,
+          -0.03500000759959221,
+          10.803107261657715
+        ],
+        [
+          99.78187561035156,
+          0.8340809345245361,
+          12.842079162597656
+        ]
+      ],
+      "VerticesBeforeMerge": 1200
+    }
+  ],
+  "ActualMeshLeaves": [
+    {
+      "Name": "WestNorth_Foliage",
+      "Triangles": 2170
+    },
+    {
+      "Name": "WestNorth_FoliageDark",
+      "Triangles": 2100
+    },
+    {
+      "Name": "WestNorth_FoliageGold",
+      "Triangles": 504
+    },
+    {
+      "Name": "WestNorth_FoliageLight",
+      "Triangles": 1554
+    },
+    {
+      "Name": "WestNorth_PetalCoral",
+      "Triangles": 1500
+    },
+    {
+      "Name": "WestNorth_PetalCream",
+      "Triangles": 1200
+    },
+    {
+      "Name": "WestNorth_PetalDark",
+      "Triangles": 1350
+    },
+    {
+      "Name": "WestNorth_PetalGold",
+      "Triangles": 2250
+    },
+    {
+      "Name": "WestNorth_Soil",
+      "Triangles": 160
+    },
+    {
+      "Name": "WestNorth_SoilEdge",
+      "Triangles": 640
+    },
+    {
+      "Name": "EastNorth_Foliage",
+      "Triangles": 2170
+    },
+    {
+      "Name": "EastNorth_FoliageDark",
+      "Triangles": 2100
+    },
+    {
+      "Name": "EastNorth_FoliageGold",
+      "Triangles": 504
+    },
+    {
+      "Name": "EastNorth_FoliageLight",
+      "Triangles": 1554
+    },
+    {
+      "Name": "EastNorth_PetalCoral",
+      "Triangles": 1200
+    },
+    {
+      "Name": "EastNorth_PetalCream",
+      "Triangles": 1350
+    },
+    {
+      "Name": "EastNorth_PetalDark",
+      "Triangles": 1350
+    },
+    {
+      "Name": "EastNorth_PetalGold",
+      "Triangles": 2400
+    },
+    {
+      "Name": "EastNorth_Soil",
+      "Triangles": 160
+    },
+    {
+      "Name": "EastNorth_SoilEdge",
+      "Triangles": 640
+    },
+    {
+      "Name": "WestSouth_Foliage",
+      "Triangles": 2058
+    },
+    {
+      "Name": "WestSouth_FoliageDark",
+      "Triangles": 2100
+    },
+    {
+      "Name": "WestSouth_FoliageGold",
+      "Triangles": 560
+    },
+    {
+      "Name": "WestSouth_FoliageLight",
+      "Triangles": 1610
+    },
+    {
+      "Name": "WestSouth_PetalCoral",
+      "Triangles": 1350
+    },
+    {
+      "Name": "WestSouth_PetalCream",
+      "Triangles": 1350
+    },
+    {
+      "Name": "WestSouth_PetalDark",
+      "Triangles": 1350
+    },
+    {
+      "Name": "WestSouth_PetalGold",
+      "Triangles": 2250
+    },
+    {
+      "Name": "WestSouth_Soil",
+      "Triangles": 160
+    },
+    {
+      "Name": "WestSouth_SoilEdge",
+      "Triangles": 640
+    },
+    {
+      "Name": "EastSouth_Foliage",
+      "Triangles": 1946
+    },
+    {
+      "Name": "EastSouth_FoliageDark",
+      "Triangles": 1988
+    },
+    {
+      "Name": "EastSouth_FoliageGold",
+      "Triangles": 504
+    },
+    {
+      "Name": "EastSouth_FoliageLight",
+      "Triangles": 1554
+    },
+    {
+      "Name": "EastSouth_PetalCoral",
+      "Triangles": 1200
+    },
+    {
+      "Name": "EastSouth_PetalCream",
+      "Triangles": 1350
+    },
+    {
+      "Name": "EastSouth_PetalDark",
+      "Triangles": 1200
+    },
+    {
+      "Name": "EastSouth_PetalGold",
+      "Triangles": 2550
+    },
+    {
+      "Name": "EastSouth_Soil",
+      "Triangles": 140
+    },
+    {
+      "Name": "EastSouth_SoilEdge",
+      "Triangles": 560
+    },
+    {
+      "Name": "WestNorth_Bark",
+      "Triangles": 152
+    },
+    {
+      "Name": "WestNorth_PalmDark",
+      "Triangles": 208
+    },
+    {
+      "Name": "WestNorth_PalmGreen",
+      "Triangles": 144
+    },
+    {
+      "Name": "WestNorth_PalmLight",
+      "Triangles": 144
+    },
+    {
+      "Name": "WestSouth_Bark",
+      "Triangles": 152
+    },
+    {
+      "Name": "WestSouth_PalmDark",
+      "Triangles": 208
+    },
+    {
+      "Name": "WestSouth_PalmGreen",
+      "Triangles": 144
+    },
+    {
+      "Name": "WestSouth_PalmLight",
+      "Triangles": 144
+    },
+    {
+      "Name": "EastNorth_Bark",
+      "Triangles": 152
+    },
+    {
+      "Name": "EastNorth_PalmDark",
+      "Triangles": 208
+    },
+    {
+      "Name": "EastNorth_PalmGreen",
+      "Triangles": 144
+    },
+    {
+      "Name": "EastNorth_PalmLight",
+      "Triangles": 144
+    }
+  ],
+  "NoNewNativeCollisionOrAuthority": true
+}

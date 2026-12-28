@@ -1,0 +1,64 @@
+{
+  "ManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+  "GeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+  "ContinuousWeightedMiremawFitSHA256": "8a30bea0936515a04a82c417dbfc06dd28782f202256145839561e36b2838e04",
+  "IndependentRawAccessorSourceSHA256": "be4fb89a6af9b6c451e05dc47eb77b8dde11ee3f90d4c1b0f3ab5ce2dedb6b4c",
+  "ActualIndependentAssertions": 6711,
+  "Rows": [
+    {
+      "Tier": "Near",
+      "ActualTankPlotTop": 19.34999954223633,
+      "ActualRoomRoofReserve": 0.9649533081054678,
+      "ActualFixtureReserve": 1.5113196323087372,
+      "ActualOpaqueEndPerimeterRayCounts": {
+        "Exhibit:TankApexA:ArchFrame:01": 11,
+        "Exhibit:TankApexA:ArchFrame:05": 11
+      },
+      "ActualPaidModels": 79,
+      "ActualTriangles": 9844,
+      "MinimumOriginalDryRoofReserve": 0.043109560326986505,
+      "MinimumExpanded4HighDryRoofReserve": 0.5996592335727918,
+      "ExactOpaqueFreeDryToWetViewRays": 99,
+      "ActualInsideWetWitnesses": 630,
+      "ActualOutsideDryWitnesses": 396,
+      "ExactSATClearanceBoxes": [
+        "OldWet",
+        "NewUpperWet",
+        "NegativeSideWet",
+        "PositiveSideWet",
+        "OriginalDryPortal",
+        "ExpandedDryLane",
+        "ExistingDryVisitorSweeps"
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "ActualTankPlotTop": 19.34999954223633,
+      "ActualRoomRoofReserve": 0.9649533081054678,
+      "ActualFixtureReserve": 1.5113196323087372,
+      "ActualOpaqueEndPerimeterRayCounts": {
+        "Exhibit:TankApexA:ArchFrame:01": 11,
+        "Exhibit:TankApexA:ArchFrame:05": 11
+      },
+      "ActualPaidModels": 79,
+      "ActualTriangles": 5564,
+      "MinimumOriginalDryRoofReserve": 0.03366421242970823,
+      "MinimumExpanded4HighDryRoofReserve": 0.5778219694780807,
+      "ExactOpaqueFreeDryToWetViewRays": 99,
+      "ActualInsideWetWitnesses": 630,
+      "ActualOutsideDryWitnesses": 396,
+      "ExactSATClearanceBoxes": [
+        "OldWet",
+        "NewUpperWet",
+        "NegativeSideWet",
+        "PositiveSideWet",
+        "OriginalDryPortal",
+        "ExpandedDryLane",
+        "ExistingDryVisitorSweeps"
+      ]
+    }
+  ],
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoLiveStateChange": true
+}

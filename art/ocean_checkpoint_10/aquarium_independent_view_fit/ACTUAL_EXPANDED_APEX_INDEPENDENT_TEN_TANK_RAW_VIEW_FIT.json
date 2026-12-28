@@ -1,0 +1,2896 @@
+{
+  "Schema": "IndependentTenTankExactRawGLTFViewFitV1",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ActualChecks": 5300,
+  "ExactTenTankIds": 10,
+  "ActualTwoTierIndependentPartFiles": 700,
+  "ActualTotalSightRays": 1870,
+  "ActualOpaqueFreeSightRays": 1776,
+  "NoNativeStudioClaim": true,
+  "SourceReviewOnly": true,
+  "ActualTankRows": [
+    {
+      "TankId": "TankStarterA",
+      "ManifestSHA256": "2b6f27b7a208a60d7ab42e6f7f1868498457d73f45e12c1a7647fdc4d1d3649f",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -3.6,
+          1.4500000000000002,
+          -2.1
+        ],
+        [
+          3.6,
+          5.45,
+          2.1
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 31,
+          "ActualRawTriangles": 6852,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -4.599999904632568,
+              -0.019999999552965164,
+              -4.599999904632568
+            ],
+            [
+              4.599999904632568,
+              5.699999809265137,
+              4.599999904632568
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 98,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 236,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankStarterA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankStarterA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 31,
+          "ActualRawTriangles": 3596,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -4.599999904632568,
+              -0.019999999552965164,
+              -4.599999904632568
+            ],
+            [
+              4.599999904632568,
+              5.699999809265137,
+              4.599999904632568
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 99,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 238,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankStarterA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankBrineA",
+      "ManifestSHA256": "5a732e600b3de32b424da17c414ea70aa249235fcbe6d63f59c1c40cc6c9fcd5",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -4.8,
+          1.45,
+          -2.6
+        ],
+        [
+          4.8,
+          6.55,
+          2.6
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 6236,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.5,
+              -0.019999999552965164,
+              -3.5
+            ],
+            [
+              5.5,
+              6.800000190734863,
+              3.5
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 94,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 188,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.5,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 2916,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.5,
+              -0.019999999552965164,
+              -3.5
+            ],
+            [
+              5.5,
+              6.800000190734863,
+              3.5
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 96,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 192,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankBrineB",
+      "ManifestSHA256": "6fbd42f8382564a188835094ca9cb0c9d80b0c3c61bc2e17d7eef46ea2df2b52",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -4.8,
+          1.45,
+          -2.6
+        ],
+        [
+          4.8,
+          6.55,
+          2.6
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 9408,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.4866251945495605,
+              -0.019999999552965164,
+              -3.5850000381469727
+            ],
+            [
+              5.498000144958496,
+              6.800000190734863,
+              3.5451667308807373
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 96,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 192,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineB:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineB:HabitatPlant:02",
+                "Exhibit:TankBrineB:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 2932,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.4866251945495605,
+              -0.019999999552965164,
+              -3.5850000381469727
+            ],
+            [
+              5.498000144958496,
+              6.800000190734863,
+              3.5451667308807373
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 99,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 198,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankBrineB:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankReefA",
+      "ManifestSHA256": "107190f4dfacacbf7465d4e850ee467368e16825f28dcd06c83fdc8d35d4261f",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -4.8,
+          1.45,
+          -2.6
+        ],
+        [
+          4.8,
+          6.55,
+          2.6
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 13356,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.48799991607666,
+              -0.019999999552965164,
+              -3.57987904548645
+            ],
+            [
+              5.48799991607666,
+              6.800000190734863,
+              3.3388333320617676
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 94,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 188,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:02",
+                "Exhibit:TankReefA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 4246,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.48799991607666,
+              -0.019999999552965164,
+              -3.5880000591278076
+            ],
+            [
+              5.48799991607666,
+              6.800000190734863,
+              3.3388333320617676
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 97,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 204,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:02",
+                "Exhibit:TankReefA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefA:HabitatPlant:02",
+                "Exhibit:TankReefA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankReefB",
+      "ManifestSHA256": "893675e64f6d8704f2e0d449a62d16fa33c8df13dc2e120f4209d98a2c78e6ad",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -4.8,
+          1.45,
+          -2.6
+        ],
+        [
+          4.8,
+          6.55,
+          2.6
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 27096,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.5,
+              -0.019999999552965164,
+              -3.5999999046325684
+            ],
+            [
+              5.5,
+              6.800000190734863,
+              3.511728286743164
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 93,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 186,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 7550,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -5.5,
+              -0.019999999552965164,
+              -3.5999999046325684
+            ],
+            [
+              5.5,
+              6.800000190734863,
+              3.515000104904175
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 96,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 202,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankReefB:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankStarterB",
+      "ManifestSHA256": "09dc4cd6fde7884610821cad23b5bd07810db079c882752513d47b29fa0b0d1d",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -3.6,
+          1.45,
+          -2.1
+        ],
+        [
+          3.6,
+          5.45,
+          2.1
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 4524,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -4.599999904632568,
+              -0.019999999552965164,
+              -3.700000047683716
+            ],
+            [
+              4.599999904632568,
+              5.699999809265137,
+              3.700000047683716
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 100,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 220,
+          "BlockedOrMissingPaneSightSamples": []
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 2340,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -4.599999904632568,
+              -0.019999999552965164,
+              -3.700000047683716
+            ],
+            [
+              4.599999904632568,
+              5.699999809265137,
+              3.700000047683716
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 100,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 220,
+          "BlockedOrMissingPaneSightSamples": []
+        }
+      ]
+    },
+    {
+      "TankId": "TankStarterC",
+      "ManifestSHA256": "62afef3ff75739f47b4feff60072f29dfb64c7ebbe53d91a8a6578fa6ad15785",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -3.6,
+          1.45,
+          -2.1
+        ],
+        [
+          3.6,
+          5.45,
+          2.1
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 2044,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -4.389999866485596,
+              -0.019999999552965164,
+              -3.0999999046325684
+            ],
+            [
+              4.389999866485596,
+              5.699999809265137,
+              3.0999999046325684
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 99,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 218,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankStarterC:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 1348,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -4.389999866485596,
+              -0.019999999552965164,
+              -3.0999999046325684
+            ],
+            [
+              4.389999866485596,
+              5.699999809265137,
+              3.0999999046325684
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 100,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 220,
+          "BlockedOrMissingPaneSightSamples": []
+        }
+      ]
+    },
+    {
+      "TankId": "TankDeepA",
+      "ManifestSHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -6.65,
+          1.45,
+          -4.1
+        ],
+        [
+          6.65,
+          8.65,
+          4.1
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 37,
+          "ActualRawTriangles": 17524,
+          "TransparentIndependentActualPaneParts": 12,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -8.199999809265137,
+              -0.019999999552965164,
+              -8.199999809265137
+            ],
+            [
+              8.199999809265137,
+              8.899999618530273,
+              8.199999809265137
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 81,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 198,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 37,
+          "ActualRawTriangles": 7392,
+          "TransparentIndependentActualPaneParts": 12,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -8.199999809265137,
+              -0.019999999552965164,
+              -8.199999809265137
+            ],
+            [
+              8.199999809265137,
+              8.899999618530273,
+              8.199999809265137
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 84,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 200,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": -1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankDeepA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankRiverA",
+      "ManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -6.45,
+          1.45,
+          -3.85
+        ],
+        [
+          6.45,
+          7.15,
+          3.85
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 12296,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -9.050000190734863,
+              -0.019999999552965164,
+              -4.650000095367432
+            ],
+            [
+              9.050000190734863,
+              7.400000095367432,
+              4.650000095367432
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 88,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 194,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02",
+                "Exhibit:TankRiverA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 29,
+          "ActualRawTriangles": 4556,
+          "TransparentIndependentActualPaneParts": 8,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -9.050000190734863,
+              -0.019999999552965164,
+              -4.650000095367432
+            ],
+            [
+              9.050000190734863,
+              7.400000095367432,
+              4.650000095367432
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 92,
+          "ActualCanonicalPublicInspectRays": 15,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 15,
+          "ActualActualSightRays": 100,
+          "ActualBlendPaneTriangleHits": 200,
+          "BlockedOrMissingPaneSightSamples": [
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": -0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02",
+                "Exhibit:TankRiverA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.35,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 4
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.28,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatRock:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 0,
+              "Side": 1,
+              "EyeSideOffset": 0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:02"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": -0.55,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            },
+            {
+              "Axis": 2,
+              "Side": 1,
+              "EyeSideOffset": 0,
+              "HeightFraction": 0.2,
+              "ActualOpaquePieces": [
+                "Exhibit:TankRiverA:HabitatPlant:01",
+                "Exhibit:TankRiverA:HabitatRock:01"
+              ],
+              "ActualBlendPaneHitCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TankId": "TankApexA",
+      "ManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+      "ExactLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+      "ExactOldWetBoxRawRuntimeXYZ": [
+        [
+          -9.45,
+          7.55,
+          -13.7
+        ],
+        [
+          9.45,
+          17.05,
+          13.7
+        ]
+      ],
+      "ActualBothTiers": [
+        {
+          "Tier": "Near",
+          "ActualIndividualRawPartCount": 79,
+          "ActualRawTriangles": 9844,
+          "TransparentIndependentActualPaneParts": 21,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "BLEND",
+              0.025
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -11.140000343322754,
+              -0.054999999701976776,
+              -16.0
+            ],
+            [
+              11.140000343322754,
+              19.229999542236328,
+              16.0
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 35,
+          "ActualCanonicalPublicInspectRays": 0,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 0,
+          "ActualActualSightRays": 35,
+          "ActualBlendPaneTriangleHits": 132,
+          "BlockedOrMissingPaneSightSamples": []
+        },
+        {
+          "Tier": "LOD1",
+          "ActualIndividualRawPartCount": 79,
+          "ActualRawTriangles": 5564,
+          "TransparentIndependentActualPaneParts": 21,
+          "ActualGLTFPaneMaterialModes": [
+            [
+              "BLEND",
+              0.022
+            ],
+            [
+              "BLEND",
+              0.025
+            ],
+            [
+              "MASK",
+              0.0
+            ]
+          ],
+          "ActualRawLocalBoundsXYZ": [
+            [
+              -11.140000343322754,
+              -0.054999999701976776,
+              -16.0
+            ],
+            [
+              11.140000343322754,
+              19.229999542236328,
+              16.0
+            ]
+          ],
+          "ActualOpaqueFreeSightRays": 35,
+          "ActualCanonicalPublicInspectRays": 0,
+          "ActualCanonicalPublicInspectCompletelyUnobstructedRays": 0,
+          "ActualActualSightRays": 35,
+          "ActualBlendPaneTriangleHits": 132,
+          "BlockedOrMissingPaneSightSamples": []
+        }
+      ]
+    }
+  ],
+  "NoOpaqueStructuralMullionTriangleInCentral70PercentViewingBand": true,
+  "MaximumActualPerimeterClampWetHeightPenetrationFraction": 0.11176470214245364,
+  "ActualStructurallyBlockedOrMissingPaneSightSamples": [],
+  "ActualNaturallyOccludedByRealHabitatDecor": [
+    {
+      "TankId": "TankStarterA",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankStarterA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankStarterA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankStarterA",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankStarterA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankBrineA",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.5,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankBrineA",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankBrineB",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineB:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineB:HabitatPlant:02",
+            "Exhibit:TankBrineB:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankBrineB",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankBrineB:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankReefA",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:02",
+            "Exhibit:TankReefA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankReefA",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:02",
+            "Exhibit:TankReefA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefA:HabitatPlant:02",
+            "Exhibit:TankReefA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankReefB",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankReefB",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankReefB:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankStarterC",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankStarterC:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankDeepA",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankDeepA",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": -1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankDeepA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankRiverA",
+      "Tier": "Near",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02",
+            "Exhibit:TankRiverA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    },
+    {
+      "TankId": "TankRiverA",
+      "Tier": "LOD1",
+      "IntentionalActualHabitatOcclusionSamples": [
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": -0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02",
+            "Exhibit:TankRiverA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.35,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 4
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.28,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatRock:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 0,
+          "Side": 1,
+          "EyeSideOffset": 0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:02"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": -0.55,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        },
+        {
+          "Axis": 2,
+          "Side": 1,
+          "EyeSideOffset": 0,
+          "HeightFraction": 0.2,
+          "ActualOpaquePieces": [
+            "Exhibit:TankRiverA:HabitatPlant:01",
+            "Exhibit:TankRiverA:HabitatRock:01"
+          ],
+          "ActualBlendPaneHitCount": 2
+        }
+      ]
+    }
+  ],
+  "ActualCanonicalPublicInspectRays": 270
+}

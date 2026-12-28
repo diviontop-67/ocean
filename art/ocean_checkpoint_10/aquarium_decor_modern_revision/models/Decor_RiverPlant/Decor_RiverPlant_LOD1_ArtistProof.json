@@ -1,0 +1,74 @@
+{
+  "ModelKey": "Decor_RiverPlant",
+  "Tier": "LOD1",
+  "RawGLB": "models/Decor_RiverPlant/Decor_RiverPlant_LOD1.glb",
+  "RawSHA256": "31e4205fdbe3533d61360f468ff6a8c8329fcc48153b91c3e73c5ff53db52ba6",
+  "Blend": "models/Decor_RiverPlant/Decor_RiverPlant_LOD1.blend",
+  "BlendSHA256": "848a623c4037f150b58125d67fce110a34f9569ef476397955859da29683b0d2",
+  "SourceTriangles": 2068,
+  "MaximumMeshTriangles": 284,
+  "ActualMeshLeaves": {
+    "RiverSculptedSagePlanter": 284,
+    "RiverWarmSandRootBed": 92,
+    "RiverLivingStem_00": 56,
+    "RiverBroadLivingLeaf_00": 56,
+    "RiverCrownLeaf_00": 56,
+    "RiverLivingStem_01": 56,
+    "RiverBroadLivingLeaf_01": 56,
+    "RiverCrownLeaf_01": 56,
+    "RiverLivingStem_02": 56,
+    "RiverBroadLivingLeaf_02": 56,
+    "RiverCrownLeaf_02": 56,
+    "RiverLivingStem_03": 56,
+    "RiverBroadLivingLeaf_03": 56,
+    "RiverCrownLeaf_03": 56,
+    "RiverLivingStem_04": 56,
+    "RiverBroadLivingLeaf_04": 56,
+    "RiverCrownLeaf_04": 56,
+    "RiverLivingStem_05": 56,
+    "RiverBroadLivingLeaf_05": 56,
+    "RiverCrownLeaf_05": 56,
+    "RiverLivingStem_06": 56,
+    "RiverBroadLivingLeaf_06": 56,
+    "RiverCrownLeaf_06": 56,
+    "RiverLivingStem_07": 56,
+    "RiverBroadLivingLeaf_07": 56,
+    "RiverCrownLeaf_07": 56,
+    "RiverLowFreshLeaf_0": 56,
+    "RiverLowFreshLeaf_1": 56,
+    "RiverLowFreshLeaf_2": 56,
+    "RiverRootBedPebble0": 60,
+    "RiverRootBedPebble1": 60,
+    "RiverRootBedPebble2": 60
+  },
+  "ArtistBoundsXYZ": [
+    [
+      -0.732140839099884,
+      -0.7356045842170715,
+      -0.019999999552965164
+    ],
+    [
+      0.6718864440917969,
+      0.7106714248657227,
+      2.3427655696868896
+    ]
+  ],
+  "ActualHorizontalRadius": 0.7500905912994678,
+  "RobloxSourceBoundsXYZ": [
+    [
+      -0.732140839099884,
+      -0.019999999552965164,
+      -0.7106714248657227
+    ],
+    [
+      0.6718864440917969,
+      2.3427655696868896,
+      0.7356045842170715
+    ]
+  ],
+  "ArtistFloorSocketBaseY": -0.02,
+  "OptionalPaidVisualOnly": true,
+  "NativeVerified": false,
+  "NativeAssetId": null,
+  "NoRuntimeOrPriceChange": true
+}

@@ -1,0 +1,291 @@
+{
+  "Schema": "ActualNeutralPlotSafetyApronFreshRawProofV1",
+  "NativeStudioVerified": false,
+  "SourceAuthorityUnchanged": true,
+  "PaidInteriorAndDecorUnchanged": true,
+  "NoNativeActivation": true,
+  "ActualFreshProofChecks": 28135,
+  "ActualAllSixPlotGroundSupportSamples": 8700,
+  "ActualFrontPortalApproachSamples": 748,
+  "ActualUnbuiltCentralSubstrateSamples": 1250,
+  "PaidFoundationTopActualSourceY": 0.04,
+  "ActualVisualPurchaseLayerMargin": 0.023,
+  "Variants": [
+    {
+      "Tier": "Near",
+      "ExactNewGLBSHA256": "c6ed69ae7fe1ab5bbca70d64bb6bb741b2089e9a2b03f019ca4066ae6e746d51",
+      "ExactNewAuthorBlendSHA256": "8896c168172a17050c3d035aa47aab5c44119bf81ad6a9c4ae765e300a223d45",
+      "ExactOldCommonTerrainGLBSHA256": "7ceb7cb06456b5bb09fc360c76dfd127ee19f80c4d9f85669f9cf9d7c8ea0378",
+      "ActualMeshTriangles": 276,
+      "MaximumSingleMeshTriangles": 72,
+      "ActualRawBoundsRuntimeXYZ": [
+        [
+          -36.0,
+          -0.3449999988079071,
+          -41.0
+        ],
+        [
+          36.0,
+          0.04899999871850014,
+          41.0
+        ]
+      ],
+      "ActualUnbuiltCentralSubstrateSamples": 625,
+      "ActualCentralVisualSurfaceY": 0.017,
+      "NativePhysicalFloorTopUnchanged": 0.04,
+      "ActualFrontPortalApproachSamples": 374,
+      "ActualApproachSurfaceMinMax": [
+        0.04899998754262924,
+        0.049000002443790436
+      ],
+      "SixExactPlotTransforms": [
+        {
+          "PlotId": "Plot01",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -114,
+            17,
+            -42,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot02",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -36,
+            17,
+            36,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot03",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            42,
+            17,
+            114,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot04",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -114,
+            -99,
+            -42,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot05",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -36,
+            -99,
+            36,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        },
+        {
+          "PlotId": "Plot06",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            42,
+            -99,
+            114,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        }
+      ]
+    },
+    {
+      "Tier": "_LOD1",
+      "ExactNewGLBSHA256": "340e795157b8d1e54eaed4e07441356c4556cfe3e918becd12676dc327c2142b",
+      "ExactNewAuthorBlendSHA256": "0aa5555946611b7e5afeaa9e3a1b96fec34ba98026982ec4414639829bd1b2a8",
+      "ExactOldCommonTerrainGLBSHA256": "9879495c681380b3ed56ec258928bb876dca67b88d6afb032c9572225040d444",
+      "ActualMeshTriangles": 228,
+      "MaximumSingleMeshTriangles": 72,
+      "ActualRawBoundsRuntimeXYZ": [
+        [
+          -36.0,
+          -0.3449999988079071,
+          -41.0
+        ],
+        [
+          36.0,
+          0.04899999871850014,
+          41.0
+        ]
+      ],
+      "ActualUnbuiltCentralSubstrateSamples": 625,
+      "ActualCentralVisualSurfaceY": 0.017,
+      "NativePhysicalFloorTopUnchanged": 0.04,
+      "ActualFrontPortalApproachSamples": 374,
+      "ActualApproachSurfaceMinMax": [
+        0.048999980092048645,
+        0.049000002443790436
+      ],
+      "SixExactPlotTransforms": [
+        {
+          "PlotId": "Plot01",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -114,
+            17,
+            -42,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot02",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            -36,
+            17,
+            36,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot03",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            58
+          ],
+          "YawDegrees": 0,
+          "ExactOriginalPlotXZ": [
+            42,
+            17,
+            114,
+            99
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot04",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            -78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -114,
+            -99,
+            -42,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008559226987
+        },
+        {
+          "PlotId": "Plot05",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            0,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            -36,
+            -99,
+            36,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008186697957
+        },
+        {
+          "PlotId": "Plot06",
+          "ExactOriginalPlotRootNormalizedXYZ": [
+            78,
+            0.3399999141693115,
+            -58
+          ],
+          "YawDegrees": 180,
+          "ExactOriginalPlotXZ": [
+            42,
+            -99,
+            114,
+            -17
+          ],
+          "ActualOldGroundSupportSamples": 725,
+          "MinimumExistingTerrainVisualFootingOverlap": 0.005000070929527256,
+          "MaximumExistingTerrainVisualFootingOverlap": 0.04900008931756017
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,694 @@
+{
+  "Schema": "ActualIndependentBoldSignRawVisibilityV1",
+  "ActualTier": "Near",
+  "ExactCurrentBindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+  "ExactCurrentShellRawSHA256": "3a77c80ae201bdb6e5f700994dbd8037327bb2e844402acd4211f15c2c68d2c6",
+  "ExactSourceLayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ActualCurrentTenTankManifests": [
+    {
+      "Id": "TankStarterA",
+      "ExactCurrentManifestSHA256": "2b6f27b7a208a60d7ab42e6f7f1868498457d73f45e12c1a7647fdc4d1d3649f"
+    },
+    {
+      "Id": "TankBrineA",
+      "ExactCurrentManifestSHA256": "5a732e600b3de32b424da17c414ea70aa249235fcbe6d63f59c1c40cc6c9fcd5"
+    },
+    {
+      "Id": "TankBrineB",
+      "ExactCurrentManifestSHA256": "6fbd42f8382564a188835094ca9cb0c9d80b0c3c61bc2e17d7eef46ea2df2b52"
+    },
+    {
+      "Id": "TankReefA",
+      "ExactCurrentManifestSHA256": "107190f4dfacacbf7465d4e850ee467368e16825f28dcd06c83fdc8d35d4261f"
+    },
+    {
+      "Id": "TankReefB",
+      "ExactCurrentManifestSHA256": "893675e64f6d8704f2e0d449a62d16fa33c8df13dc2e120f4209d98a2c78e6ad"
+    },
+    {
+      "Id": "TankStarterB",
+      "ExactCurrentManifestSHA256": "09dc4cd6fde7884610821cad23b5bd07810db079c882752513d47b29fa0b0d1d"
+    },
+    {
+      "Id": "TankStarterC",
+      "ExactCurrentManifestSHA256": "62afef3ff75739f47b4feff60072f29dfb64c7ebbe53d91a8a6578fa6ad15785"
+    },
+    {
+      "Id": "TankDeepA",
+      "ExactCurrentManifestSHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e"
+    },
+    {
+      "Id": "TankRiverA",
+      "ExactCurrentManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a"
+    },
+    {
+      "Id": "TankApexA",
+      "ExactCurrentManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606"
+    }
+  ],
+  "ActualSigns": [
+    {
+      "PieceId": "Service:OwnerBadgeFrame",
+      "ExactCurrentRawSHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          -2.2685364710270064,
+          9.055118586737661,
+          -34.10900013246922
+        ],
+        [
+          2.3273407430480835,
+          9.595118645330729,
+          -34.09499986915841
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 11.132216834092404,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "MainArrival:ActualApron",
+          "EyePlotXYZ": [
+            0.0,
+            4.65,
+            -40.2
+          ],
+          "DistanceToSignHorizontal": 6.32,
+          "FrontFacingCosine": 1.0,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "MainArrival:ActualApron",
+        "EyePlotXYZ": [
+          0.0,
+          4.65,
+          -40.2
+        ],
+        "DistanceToSignHorizontal": 6.32,
+        "FrontFacingCosine": 1.0,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    },
+    {
+      "PieceId": "Sign:ReefWing:GalleryPlaque",
+      "ExactCurrentRawSHA256": "c6d26971ef4059535bc2f9dcc3f0628cbe6d437edc6973eaf66cc0266d94f1aa",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          -26.823000027286025,
+          1.9749999432916316,
+          -21.212764978408813
+        ],
+        [
+          -26.806999967945604,
+          2.395000018561396,
+          -19.787235021591187
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 12.341941065910689,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "ReefB",
+          "EyePlotXYZ": [
+            -24.5,
+            4.65,
+            -20.6
+          ],
+          "DistanceToSignHorizontal": 2.5019992006393608,
+          "FrontFacingCosine": 0.9992009587217894,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ReefB",
+          "EyePlotXYZ": [
+            -24.5,
+            4.65,
+            -19.9
+          ],
+          "DistanceToSignHorizontal": 2.5709920264364885,
+          "FrontFacingCosine": 0.9723873019805174,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ReefB",
+          "EyePlotXYZ": [
+            -24.5,
+            4.65,
+            -21.3
+          ],
+          "DistanceToSignHorizontal": 2.6248809496813377,
+          "FrontFacingCosine": 0.9524241471993241,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ReefA",
+          "EyePlotXYZ": [
+            -24.5,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.8178005607210745,
+          "FrontFacingCosine": 0.887216801234595,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ReefA",
+          "EyePlotXYZ": [
+            -24.5,
+            4.65,
+            -18.45
+          ],
+          "DistanceToSignHorizontal": 3.233032632065443,
+          "FrontFacingCosine": 0.7732677904963983,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "ReefB",
+        "EyePlotXYZ": [
+          -24.5,
+          4.65,
+          -20.6
+        ],
+        "DistanceToSignHorizontal": 2.5019992006393608,
+        "FrontFacingCosine": 0.9992009587217894,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    },
+    {
+      "PieceId": "Sign:StarterHall:GalleryPlaque",
+      "ExactCurrentRawSHA256": "3d855a6b1e2313b516980bb82565521e900566ba33d903e01301c1c896b3c489",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          -14.270000040531158,
+          2.060573724895064,
+          -21.57300001578843
+        ],
+        [
+          -12.729999959468842,
+          2.3094262369579632,
+          -21.556999979443198
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 12.341941065910689,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -13.5,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.5500000000000007,
+          "FrontFacingCosine": 1.0,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -12.75,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.6580067720004035,
+          "FrontFacingCosine": 0.9593655015712705,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -14.25,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.6580067720004035,
+          "FrontFacingCosine": 0.9593655015712705,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -12.0,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.9584624384974036,
+          "FrontFacingCosine": 0.8619342151577696,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -15.0,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.9584624384974036,
+          "FrontFacingCosine": 0.8619342151577696,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "FullLoop",
+        "EyePlotXYZ": [
+          -13.5,
+          4.65,
+          -19.2
+        ],
+        "DistanceToSignHorizontal": 2.5500000000000007,
+        "FrontFacingCosine": 1.0,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    },
+    {
+      "PieceId": "Sign:BrineGallery:GalleryPlaque",
+      "ExactCurrentRawSHA256": "bd4829faea34be79cf32781339119d2a28cf118b40bf0e1403394c98c3f4e48d",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          16.47999995946884,
+          2.0015191411000584,
+          -21.573000023722937
+        ],
+        [
+          18.02000004053116,
+          2.3684808207529686,
+          -21.55699997150869
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 12.341941065910689,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            17.0,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.562225595063792,
+          "FrontFacingCosine": 0.9952285251199798,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "BrineA",
+          "EyePlotXYZ": [
+            17.75,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.5985572920372575,
+          "FrontFacingCosine": 0.9813137496771571,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            16.333333333333332,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.709756036579268,
+          "FrontFacingCosine": 0.9410441255881693,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "BrineA",
+          "EyePlotXYZ": [
+            18.5,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 2.839894364232586,
+          "FrontFacingCosine": 0.8979207227269799,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            15.666666666666666,
+            4.65,
+            -19.2
+          ],
+          "DistanceToSignHorizontal": 3.0015736613390733,
+          "FrontFacingCosine": 0.8495543630478104,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "FullLoop",
+        "EyePlotXYZ": [
+          17.0,
+          4.65,
+          -19.2
+        ],
+        "DistanceToSignHorizontal": 2.562225595063792,
+        "FrontFacingCosine": 0.9952285251199798,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    },
+    {
+      "PieceId": "Sign:RiverGallery:GalleryPlaque",
+      "ExactCurrentRawSHA256": "57b526debf8241b747031f7e1122808f5777dbeded48083cda0a9f36ed8ab668",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          -25.46915826331632,
+          2.0014312391383657,
+          -1.5168467029956267
+        ],
+        [
+          -24.707389102271215,
+          2.3685687227146617,
+          -0.1628151689014462
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 12.341941065910689,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -23.0,
+            4.65,
+            -2.0
+          ],
+          "DistanceToSignHorizontal": 2.57390753524675,
+          "FrontFacingCosine": 0.9999999967714014,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -23.2,
+            4.65,
+            -2.6
+          ],
+          "DistanceToSignHorizontal": 2.7613402542968157,
+          "FrontFacingCosine": 0.9743137863199646,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -22.403846153846153,
+            4.65,
+            -1.6153846153846154
+          ],
+          "DistanceToSignHorizontal": 2.9748079347280076,
+          "FrontFacingCosine": 0.9776443894807165,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -23.4,
+            4.65,
+            -3.2
+          ],
+          "DistanceToSignHorizontal": 3.070016286601751,
+          "FrontFacingCosine": 0.9143001104836849,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            -21.807692307692307,
+            4.65,
+            -1.2307692307692308
+          ],
+          "DistanceToSignHorizontal": 3.475718817996524,
+          "FrontFacingCosine": 0.9329583942787503,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "FullLoop",
+        "EyePlotXYZ": [
+          -23.0,
+          4.65,
+          -2.0
+        ],
+        "DistanceToSignHorizontal": 2.57390753524675,
+        "FrontFacingCosine": 0.9999999967714014,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    },
+    {
+      "PieceId": "Sign:ApexHall:GalleryPlaque",
+      "ExactCurrentRawSHA256": "1cdaf27269bfb3c7de986d6e7e313471c68d85158728ad94d5849cad81da86fd",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          -3.545730134575044,
+          2.0518252743344663,
+          -4.381965499884837
+        ],
+        [
+          -3.1174237297503815,
+          2.318174687518561,
+          -3.4649506736416646
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 12.341941065910689,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "ApexTwoLaneTurn",
+          "EyePlotXYZ": [
+            -1.3,
+            4.65,
+            -3.0
+          ],
+          "DistanceToSignHorizontal": 2.4166091947189146,
+          "FrontFacingCosine": 0.9999999976178479,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ApexTwoLaneTurn",
+          "EyePlotXYZ": [
+            -0.9750000000000001,
+            4.65,
+            -3.5
+          ],
+          "DistanceToSignHorizontal": 2.574028943116219,
+          "FrontFacingCosine": 0.9734224355816432,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ApexTwoLaneTurn",
+          "EyePlotXYZ": [
+            -1.3,
+            4.65,
+            -2.255813953488372
+          ],
+          "DistanceToSignHorizontal": 2.807522923298377,
+          "FrontFacingCosine": 0.9704315431567551,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ApexTwoLaneTurn",
+          "EyePlotXYZ": [
+            -0.65,
+            4.65,
+            -4.0
+          ],
+          "DistanceToSignHorizontal": 2.85,
+          "FrontFacingCosine": 0.9103950376033272,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "ApexTwoLaneTurn",
+          "EyePlotXYZ": [
+            -0.325,
+            4.65,
+            -4.5
+          ],
+          "DistanceToSignHorizontal": 3.214128964431888,
+          "FrontFacingCosine": 0.8349491327108206,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "ApexTwoLaneTurn",
+        "EyePlotXYZ": [
+          -1.3,
+          4.65,
+          -3.0
+        ],
+        "DistanceToSignHorizontal": 2.4166091947189146,
+        "FrontFacingCosine": 0.9999999976178479,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    },
+    {
+      "PieceId": "Sign:DeepDome:GalleryPlaque",
+      "ExactCurrentRawSHA256": "9a91223ee0922b7e6b7bace7c05f7411d73552dbd02bf517ebd64424a7a28e47",
+      "ActualRawPrimaryGlyphBoundsPlotXYZ": [
+        [
+          17.502389468997343,
+          1.9749999432916316,
+          3.2052871993903125
+        ],
+        [
+          18.811828134175503,
+          2.395000018561396,
+          3.9747363605909283
+        ]
+      ],
+      "ActualRawGlyphVsDarkBackingContrastRatio": 12.341941065910689,
+      "ActualContinuousPublicSweeps": 174,
+      "NoActualSourceRouteShapeHit": true,
+      "ActualTextVisibilityFromExactSourceRouteCandidates": [
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            16.848214285714285,
+            4.65,
+            1.5714285714285714
+          ],
+          "DistanceToSignHorizontal": 2.590593881364516,
+          "FrontFacingCosine": 0.9989555069029743,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            17.463392857142857,
+            4.65,
+            1.2142857142857142
+          ],
+          "DistanceToSignHorizontal": 2.6549195347447703,
+          "FrontFacingCosine": 0.9747396773533913,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            16.233035714285712,
+            4.65,
+            1.9285714285714286
+          ],
+          "DistanceToSignHorizontal": 2.7176730801667945,
+          "FrontFacingCosine": 0.952256051718076,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            18.07857142857143,
+            4.65,
+            0.8571428571428572
+          ],
+          "DistanceToSignHorizontal": 2.8979320564985014,
+          "FrontFacingCosine": 0.8929894652468956,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        },
+        {
+          "AcceptedActualRoute": "FullLoop",
+          "EyePlotXYZ": [
+            15.617857142857142,
+            4.65,
+            2.2857142857142856
+          ],
+          "DistanceToSignHorizontal": 3.0120273361092513,
+          "FrontFacingCosine": 0.859206428639187,
+          "UnoccludedActualTextFaceSamples": 21,
+          "ActualGlyphFaceSamples": 21,
+          "ActualBlockingGeometry": []
+        }
+      ],
+      "StrongestActualView": {
+        "AcceptedActualRoute": "FullLoop",
+        "EyePlotXYZ": [
+          16.848214285714285,
+          4.65,
+          1.5714285714285714
+        ],
+        "DistanceToSignHorizontal": 2.590593881364516,
+        "FrontFacingCosine": 0.9989555069029743,
+        "UnoccludedActualTextFaceSamples": 21,
+        "ActualGlyphFaceSamples": 21,
+        "ActualBlockingGeometry": []
+      }
+    }
+  ],
+  "ActualChecks": 1869,
+  "NoNativeOrGameplayClaim": true
+}

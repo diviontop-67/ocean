@@ -1,0 +1,54 @@
+{
+  "View": "SemicircularApproach",
+  "TankGLBSHA256": "75090ffb95f0ef686256442d162d6612bf942691814e37131ea600c51e29f8c1",
+  "ActualRenderSHA256": "6c2d51e6a5ab81be68b82ee74086824d0e1617e5b67ecab61ebd4aa625449153",
+  "ActualResolution": [
+    900,
+    720
+  ],
+  "ActualNewGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+  "ActualHorizontalGlassDeckRemovedAndTrueCircularVault": true,
+  "Renderer": "Blender Cycles CPU actual fresh GLB imports; exact raw material factors unchanged",
+  "BossPreview": {
+    "PreviewOnly": true,
+    "ActualApprovedMiremawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+    "ActualSourceSampleFileSHA256": "8b456d558e0acff68dacd4be0c9ab32592df50d51fabb4f970329b4a6145e012",
+    "ActualSourcePoseIndex": 128,
+    "SourceMode": {
+      "Reduced": false,
+      "Speed": 0.45
+    },
+    "OrbitSampleA": 1.5707963267948966,
+    "ActualScale": 0.3833443824842138,
+    "CenterTankBlender": [
+      1.714505461270337e-16,
+      -0.8076013326644897,
+      13.32581615447998
+    ],
+    "ActualPoseBoundsTankBlender": [
+      [
+        -3.663803385616676,
+        -12.250432418390403,
+        9.772636722129704
+      ],
+      [
+        4.621696482343658,
+        10.041684692935505,
+        16.87899558537964
+      ]
+    ],
+    "ActualPriorContinuousTranslationProofSHA256": "d75d6b7b4679a718c945bd10b354414e8120ccce5f73f7ee56e5ffe28ba153f1",
+    "ActualExpandedCertifiedSubsetContinuousFitSHA256": "955f11b6a97dcf3a11b0c93947dca9e69cf7ec66acd8d58316e13676a8c70549",
+    "ActualPreviewUsesCertified18Point9x11x27Point4SubsetWithinLarger20x11x28Point8PhysicalWater": true,
+    "ExpandedMarkerProposedSourceOnly": true
+  },
+  "CameraBlender": [
+    0.0,
+    -20.600000381469727,
+    2.6500000953674316
+  ],
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "UnifiedBuildingFinal": false,
+  "Note": "Standalone source exhibit demonstration only; exact actual approved boss model loaded separately for previews, never baked into tank GLB. Whole architectural building not implied."
+}

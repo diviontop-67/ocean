@@ -1,0 +1,2354 @@
+{
+  "Schema": "TempestTideUnifiedInteriorPaidFixturesV1",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativeAssetIdsAbsent": true,
+  "NoNewPurchaseIds": true,
+  "KitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "LayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPieceCount": 47,
+  "LightCount": 32,
+  "ServiceAndSignCount": 15,
+  "RawMeshes": {
+    "InteriorGalleryPlaque_ApexHall": {
+      "AssetKey": "InteriorGalleryPlaque_ApexHall",
+      "RelativeFile": "models/InteriorGalleryPlaque_ApexHall.glb",
+      "SHA256": "1cdaf27269bfb3c7de986d6e7e313471c68d85158728ad94d5849cad81da86fd",
+      "Triangles": 716,
+      "MaxMeshTriangles": 228,
+      "Leaves": 12,
+      "BoundsRobloxXYZ": [
+        [
+          -0.6600000262260437,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          0.6600000262260437,
+          3.299999952316284,
+          0.2094999998807907
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_ApexHall_LOD1": {
+      "AssetKey": "InteriorGalleryPlaque_ApexHall_LOD1",
+      "RelativeFile": "models/InteriorGalleryPlaque_ApexHall_LOD1.glb",
+      "SHA256": "a7b85bd3c96acb69ce17762471980b2d07d83364e62780cc3494a3277ff879c7",
+      "Triangles": 628,
+      "MaxMeshTriangles": 228,
+      "Leaves": 10,
+      "BoundsRobloxXYZ": [
+        [
+          -0.6600000262260437,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          0.6600000262260437,
+          3.299999952316284,
+          0.2094999998807907
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_BrineGallery": {
+      "AssetKey": "InteriorGalleryPlaque_BrineGallery",
+      "RelativeFile": "models/InteriorGalleryPlaque_BrineGallery.glb",
+      "SHA256": "bd4829faea34be79cf32781339119d2a28cf118b40bf0e1403394c98c3f4e48d",
+      "Triangles": 1204,
+      "MaxMeshTriangles": 448,
+      "Leaves": 12,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_BrineGallery_LOD1": {
+      "AssetKey": "InteriorGalleryPlaque_BrineGallery_LOD1",
+      "RelativeFile": "models/InteriorGalleryPlaque_BrineGallery_LOD1.glb",
+      "SHA256": "431ebd9424fd1a954b47baab52280b5ae361e5f843cfb2b7586cc6d725fd5fee",
+      "Triangles": 1116,
+      "MaxMeshTriangles": 448,
+      "Leaves": 10,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_DeepDome": {
+      "AssetKey": "InteriorGalleryPlaque_DeepDome",
+      "RelativeFile": "models/InteriorGalleryPlaque_DeepDome.glb",
+      "SHA256": "9a91223ee0922b7e6b7bace7c05f7411d73552dbd02bf517ebd64424a7a28e47",
+      "Triangles": 1016,
+      "MaxMeshTriangles": 340,
+      "Leaves": 13,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_DeepDome_LOD1": {
+      "AssetKey": "InteriorGalleryPlaque_DeepDome_LOD1",
+      "RelativeFile": "models/InteriorGalleryPlaque_DeepDome_LOD1.glb",
+      "SHA256": "f5e2c960897e141f9bd001e482152cc192e8f136eca5a14b97e060d4c252452a",
+      "Triangles": 928,
+      "MaxMeshTriangles": 340,
+      "Leaves": 11,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_ReefWing": {
+      "AssetKey": "InteriorGalleryPlaque_ReefWing",
+      "RelativeFile": "models/InteriorGalleryPlaque_ReefWing.glb",
+      "SHA256": "c6d26971ef4059535bc2f9dcc3f0628cbe6d437edc6973eaf66cc0266d94f1aa",
+      "Triangles": 884,
+      "MaxMeshTriangles": 264,
+      "Leaves": 12,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_ReefWing_LOD1": {
+      "AssetKey": "InteriorGalleryPlaque_ReefWing_LOD1",
+      "RelativeFile": "models/InteriorGalleryPlaque_ReefWing_LOD1.glb",
+      "SHA256": "ff952ed724991f988206782d9b254c9798a5b90aa9d3ed280ad2a0113252565f",
+      "Triangles": 796,
+      "MaxMeshTriangles": 264,
+      "Leaves": 10,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_RiverGallery": {
+      "AssetKey": "InteriorGalleryPlaque_RiverGallery",
+      "RelativeFile": "models/InteriorGalleryPlaque_RiverGallery.glb",
+      "SHA256": "57b526debf8241b747031f7e1122808f5777dbeded48083cda0a9f36ed8ab668",
+      "Triangles": 1180,
+      "MaxMeshTriangles": 448,
+      "Leaves": 13,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.21899999678134918
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_RiverGallery_LOD1": {
+      "AssetKey": "InteriorGalleryPlaque_RiverGallery_LOD1",
+      "RelativeFile": "models/InteriorGalleryPlaque_RiverGallery_LOD1.glb",
+      "SHA256": "569f192d2bedf33a51fb9d5f57fc95905a77f0edf63824d2f9c9f6c0a9f1be65",
+      "Triangles": 1092,
+      "MaxMeshTriangles": 448,
+      "Leaves": 11,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.21899999678134918
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_StarterHall": {
+      "AssetKey": "InteriorGalleryPlaque_StarterHall",
+      "RelativeFile": "models/InteriorGalleryPlaque_StarterHall.glb",
+      "SHA256": "3d855a6b1e2313b516980bb82565521e900566ba33d903e01301c1c896b3c489",
+      "Triangles": 1164,
+      "MaxMeshTriangles": 628,
+      "Leaves": 13,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorGalleryPlaque_StarterHall_LOD1": {
+      "AssetKey": "InteriorGalleryPlaque_StarterHall_LOD1",
+      "RelativeFile": "models/InteriorGalleryPlaque_StarterHall_LOD1.glb",
+      "SHA256": "0d8d756df4b559ab69b8b2e352ce0a4297dd357438dcac50b0915aa78e37150d",
+      "Triangles": 1076,
+      "MaxMeshTriangles": 628,
+      "Leaves": 11,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_ApexHall": {
+      "AssetKey": "InteriorLight_ApexHall",
+      "RelativeFile": "models/InteriorLight_ApexHall.glb",
+      "SHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "Triangles": 1136,
+      "MaxMeshTriangles": 192,
+      "Leaves": 12,
+      "BoundsRobloxXYZ": [
+        [
+          -1.1200000047683716,
+          -1.0420000553131104,
+          -1.75
+        ],
+        [
+          1.1200000047683716,
+          0.10500000417232513,
+          1.75
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_ApexHall_LOD1": {
+      "AssetKey": "InteriorLight_ApexHall_LOD1",
+      "RelativeFile": "models/InteriorLight_ApexHall_LOD1.glb",
+      "SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5",
+      "Triangles": 1000,
+      "MaxMeshTriangles": 192,
+      "Leaves": 10,
+      "BoundsRobloxXYZ": [
+        [
+          -1.1200000047683716,
+          -1.0420000553131104,
+          -1.75
+        ],
+        [
+          1.1200000047683716,
+          0.10500000417232513,
+          1.75
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_BrineGallery": {
+      "AssetKey": "InteriorLight_BrineGallery",
+      "RelativeFile": "models/InteriorLight_BrineGallery.glb",
+      "SHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+      "Triangles": 496,
+      "MaxMeshTriangles": 60,
+      "Leaves": 12,
+      "BoundsRobloxXYZ": [
+        [
+          -0.6425094604492188,
+          -1.125,
+          -1.317720890045166
+        ],
+        [
+          0.6425094604492188,
+          0.10500000417232513,
+          1.317720890045166
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_BrineGallery_LOD1": {
+      "AssetKey": "InteriorLight_BrineGallery_LOD1",
+      "RelativeFile": "models/InteriorLight_BrineGallery_LOD1.glb",
+      "SHA256": "a6ca2d626250d06a82743fd921c088e5d0c5fadf8b239876ddf9d36ba4e1ad69",
+      "Triangles": 404,
+      "MaxMeshTriangles": 60,
+      "Leaves": 11,
+      "BoundsRobloxXYZ": [
+        [
+          -0.6425094604492188,
+          -1.125,
+          -1.317720890045166
+        ],
+        [
+          0.6425094604492188,
+          0.10500000417232513,
+          1.317720890045166
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_DeepDome": {
+      "AssetKey": "InteriorLight_DeepDome",
+      "RelativeFile": "models/InteriorLight_DeepDome.glb",
+      "SHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "Triangles": 452,
+      "MaxMeshTriangles": 64,
+      "Leaves": 9,
+      "BoundsRobloxXYZ": [
+        [
+          -1.0,
+          -1.0549999475479126,
+          -1.1200000047683716
+        ],
+        [
+          1.0,
+          0.10500000417232513,
+          1.1200000047683716
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_DeepDome_LOD1": {
+      "AssetKey": "InteriorLight_DeepDome_LOD1",
+      "RelativeFile": "models/InteriorLight_DeepDome_LOD1.glb",
+      "SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba",
+      "Triangles": 404,
+      "MaxMeshTriangles": 64,
+      "Leaves": 9,
+      "BoundsRobloxXYZ": [
+        [
+          -1.0,
+          -1.0549999475479126,
+          -1.1200000047683716
+        ],
+        [
+          1.0,
+          0.10500000417232513,
+          1.1200000047683716
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_ReefWing": {
+      "AssetKey": "InteriorLight_ReefWing",
+      "RelativeFile": "models/InteriorLight_ReefWing.glb",
+      "SHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+      "Triangles": 636,
+      "MaxMeshTriangles": 60,
+      "Leaves": 15,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9179869294166565,
+          -1.1699999570846558,
+          -0.5970322489738464
+        ],
+        [
+          0.9179869294166565,
+          0.10500000417232513,
+          1.059999942779541
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_ReefWing_LOD1": {
+      "AssetKey": "InteriorLight_ReefWing_LOD1",
+      "RelativeFile": "models/InteriorLight_ReefWing_LOD1.glb",
+      "SHA256": "6a60cf773c22153c6bf0bd027d691b219fc00e76c35c67addc838210ce73f6aa",
+      "Triangles": 588,
+      "MaxMeshTriangles": 60,
+      "Leaves": 15,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9179869294166565,
+          -1.1699999570846558,
+          -0.5970322489738464
+        ],
+        [
+          0.9179869294166565,
+          0.10500000417232513,
+          1.059999942779541
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_RiverGallery": {
+      "AssetKey": "InteriorLight_RiverGallery",
+      "RelativeFile": "models/InteriorLight_RiverGallery.glb",
+      "SHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "Triangles": 692,
+      "MaxMeshTriangles": 132,
+      "Leaves": 15,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9025209546089172,
+          -1.0449999570846558,
+          -1.153054118156433
+        ],
+        [
+          0.6340311765670776,
+          0.10500000417232513,
+          1.265477180480957
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_RiverGallery_LOD1": {
+      "AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "RelativeFile": "models/InteriorLight_RiverGallery_LOD1.glb",
+      "SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3",
+      "Triangles": 512,
+      "MaxMeshTriangles": 60,
+      "Leaves": 14,
+      "BoundsRobloxXYZ": [
+        [
+          -0.9025209546089172,
+          -1.0449999570846558,
+          -1.153054118156433
+        ],
+        [
+          0.6340311765670776,
+          0.10500000417232513,
+          1.265477180480957
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_StarterHall": {
+      "AssetKey": "InteriorLight_StarterHall",
+      "RelativeFile": "models/InteriorLight_StarterHall.glb",
+      "SHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "Triangles": 1028,
+      "MaxMeshTriangles": 132,
+      "Leaves": 11,
+      "BoundsRobloxXYZ": [
+        [
+          -0.7749999761581421,
+          -1.1295000314712524,
+          -1.4129315614700317
+        ],
+        [
+          0.7749999761581421,
+          0.10500000417232513,
+          1.4129315614700317
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorLight_StarterHall_LOD1": {
+      "AssetKey": "InteriorLight_StarterHall_LOD1",
+      "RelativeFile": "models/InteriorLight_StarterHall_LOD1.glb",
+      "SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba",
+      "Triangles": 716,
+      "MaxMeshTriangles": 132,
+      "Leaves": 9,
+      "BoundsRobloxXYZ": [
+        [
+          -0.7749999761581421,
+          -1.1295000314712524,
+          -1.4129315614700317
+        ],
+        [
+          0.7749999761581421,
+          0.10500000417232513,
+          1.4129315614700317
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_BuildCounterBase": {
+      "AssetKey": "InteriorService_BuildCounterBase",
+      "RelativeFile": "models/InteriorService_BuildCounterBase.glb",
+      "SHA256": "703b8d682631b5d60645baea49ea8fdf34bf0851c86c96a7d0bd66399ab5f26d",
+      "Triangles": 396,
+      "MaxMeshTriangles": 192,
+      "Leaves": 4,
+      "BoundsRobloxXYZ": [
+        [
+          -1.125,
+          -0.8999999761581421,
+          -0.574999988079071
+        ],
+        [
+          1.125,
+          0.9399999976158142,
+          0.574999988079071
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_BuildCounterBase_LOD1": {
+      "AssetKey": "InteriorService_BuildCounterBase_LOD1",
+      "RelativeFile": "models/InteriorService_BuildCounterBase_LOD1.glb",
+      "SHA256": "faf4fbcecc9770916bba1b1f76229947d2ddfb3178c1d06657d8df60e5358974",
+      "Triangles": 292,
+      "MaxMeshTriangles": 136,
+      "Leaves": 4,
+      "BoundsRobloxXYZ": [
+        [
+          -1.125,
+          -0.8999999761581421,
+          -0.574999988079071
+        ],
+        [
+          1.125,
+          0.9399999976158142,
+          0.574999988079071
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_BuildDisplay": {
+      "AssetKey": "InteriorService_BuildDisplay",
+      "RelativeFile": "models/InteriorService_BuildDisplay.glb",
+      "SHA256": "23b724b08083d4ffe0c416b51d5081119c926a6a75364fac09ef3c28d6717c10",
+      "Triangles": 128,
+      "MaxMeshTriangles": 80,
+      "Leaves": 5,
+      "BoundsRobloxXYZ": [
+        [
+          -0.7649999856948853,
+          0.0,
+          -0.4000000059604645
+        ],
+        [
+          0.7649999856948853,
+          0.6499999761581421,
+          0.4000000059604645
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_BuildDisplay_LOD1": {
+      "AssetKey": "InteriorService_BuildDisplay_LOD1",
+      "RelativeFile": "models/InteriorService_BuildDisplay_LOD1.glb",
+      "SHA256": "620f439fd7f98fc726841c1275acd794856c5cb5afa14b421c427cfae37705e4",
+      "Triangles": 104,
+      "MaxMeshTriangles": 56,
+      "Leaves": 5,
+      "BoundsRobloxXYZ": [
+        [
+          -0.7649999856948853,
+          0.0,
+          -0.4000000059604645
+        ],
+        [
+          0.7649999856948853,
+          0.6499999761581421,
+          0.4000000059604645
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_BuildPlaque": {
+      "AssetKey": "InteriorService_BuildPlaque",
+      "RelativeFile": "models/InteriorService_BuildPlaque.glb",
+      "SHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+      "Triangles": 308,
+      "MaxMeshTriangles": 264,
+      "Leaves": 2,
+      "BoundsRobloxXYZ": [
+        [
+          -0.675000011920929,
+          -0.18000000715255737,
+          -0.05000000074505806
+        ],
+        [
+          0.675000011920929,
+          0.18000000715255737,
+          0.06000000610947609
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_BuildPlaque_LOD1": {
+      "AssetKey": "InteriorService_BuildPlaque_LOD1",
+      "RelativeFile": "models/InteriorService_BuildPlaque_LOD1.glb",
+      "SHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+      "Triangles": 308,
+      "MaxMeshTriangles": 264,
+      "Leaves": 2,
+      "BoundsRobloxXYZ": [
+        [
+          -0.675000011920929,
+          -0.18000000715255737,
+          -0.05000000074505806
+        ],
+        [
+          0.675000011920929,
+          0.18000000715255737,
+          0.06000000610947609
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_OwnerBadgeFrame": {
+      "AssetKey": "InteriorService_OwnerBadgeFrame",
+      "RelativeFile": "models/InteriorService_OwnerBadgeFrame.glb",
+      "SHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "Triangles": 760,
+      "MaxMeshTriangles": 496,
+      "Leaves": 7,
+      "BoundsRobloxXYZ": [
+        [
+          -6.300000190734863,
+          -0.699999988079071,
+          -0.2370000034570694
+        ],
+        [
+          6.300000190734863,
+          0.699999988079071,
+          0.14000000059604645
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_OwnerBadgeFrame_LOD1": {
+      "AssetKey": "InteriorService_OwnerBadgeFrame_LOD1",
+      "RelativeFile": "models/InteriorService_OwnerBadgeFrame_LOD1.glb",
+      "SHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "Triangles": 760,
+      "MaxMeshTriangles": 496,
+      "Leaves": 7,
+      "BoundsRobloxXYZ": [
+        [
+          -6.300000190734863,
+          -0.699999988079071,
+          -0.2370000034570694
+        ],
+        [
+          6.300000190734863,
+          0.699999988079071,
+          0.14000000059604645
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_OwnerBadgePlate": {
+      "AssetKey": "InteriorService_OwnerBadgePlate",
+      "RelativeFile": "models/InteriorService_OwnerBadgePlate.glb",
+      "SHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "Triangles": 44,
+      "MaxMeshTriangles": 44,
+      "Leaves": 1,
+      "BoundsRobloxXYZ": [
+        [
+          -4.409999847412109,
+          -0.5750000476837158,
+          -0.06499999761581421
+        ],
+        [
+          4.409999847412109,
+          -0.14500001072883606,
+          0.06499999761581421
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_OwnerBadgePlate_LOD1": {
+      "AssetKey": "InteriorService_OwnerBadgePlate_LOD1",
+      "RelativeFile": "models/InteriorService_OwnerBadgePlate_LOD1.glb",
+      "SHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "Triangles": 44,
+      "MaxMeshTriangles": 44,
+      "Leaves": 1,
+      "BoundsRobloxXYZ": [
+        [
+          -4.409999847412109,
+          -0.5750000476837158,
+          -0.06499999761581421
+        ],
+        [
+          4.409999847412109,
+          -0.14500001072883606,
+          0.06499999761581421
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_ReceptionBase": {
+      "AssetKey": "InteriorService_ReceptionBase",
+      "RelativeFile": "models/InteriorService_ReceptionBase.glb",
+      "SHA256": "6e1a15c283d78b1700b7fea7bcf4931606feb187ddc63b75fee75c065c3185dc",
+      "Triangles": 772,
+      "MaxMeshTriangles": 456,
+      "Leaves": 4,
+      "BoundsRobloxXYZ": [
+        [
+          -2.5850000381469727,
+          -0.6499999761581421,
+          -0.8600000143051147
+        ],
+        [
+          2.5850000381469727,
+          0.6100000143051147,
+          0.9039999842643738
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_ReceptionBase_LOD1": {
+      "AssetKey": "InteriorService_ReceptionBase_LOD1",
+      "RelativeFile": "models/InteriorService_ReceptionBase_LOD1.glb",
+      "SHA256": "c4e6ade8ac23d56fd7ca6f28ec9954f5e609c50a5a5fe3e49ec9b1088e40a57d",
+      "Triangles": 692,
+      "MaxMeshTriangles": 456,
+      "Leaves": 4,
+      "BoundsRobloxXYZ": [
+        [
+          -2.5850000381469727,
+          -0.6499999761581421,
+          -0.8600000143051147
+        ],
+        [
+          2.5850000381469727,
+          0.6100000143051147,
+          0.9039999842643738
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_ReceptionCounterTop": {
+      "AssetKey": "InteriorService_ReceptionCounterTop",
+      "RelativeFile": "models/InteriorService_ReceptionCounterTop.glb",
+      "SHA256": "f741b8aca97f8bbb8ff48caee941f6f2cd5238b1c24858d5454e9824e961b476",
+      "Triangles": 80,
+      "MaxMeshTriangles": 80,
+      "Leaves": 1,
+      "BoundsRobloxXYZ": [
+        [
+          -2.625,
+          -0.017999999225139618,
+          -0.9100000262260437
+        ],
+        [
+          2.625,
+          0.14000000059604645,
+          0.9100000262260437
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_ReceptionCounterTop_LOD1": {
+      "AssetKey": "InteriorService_ReceptionCounterTop_LOD1",
+      "RelativeFile": "models/InteriorService_ReceptionCounterTop_LOD1.glb",
+      "SHA256": "ba76a886834abb4d04a602e911bf6d28129b463e963c3f922b3cca8e4dd5729a",
+      "Triangles": 56,
+      "MaxMeshTriangles": 56,
+      "Leaves": 1,
+      "BoundsRobloxXYZ": [
+        [
+          -2.625,
+          -0.017999999225139618,
+          -0.9100000262260437
+        ],
+        [
+          2.625,
+          0.14000000059604645,
+          0.9100000262260437
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_RegisterDevice": {
+      "AssetKey": "InteriorService_RegisterDevice",
+      "RelativeFile": "models/InteriorService_RegisterDevice.glb",
+      "SHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+      "Triangles": 176,
+      "MaxMeshTriangles": 44,
+      "Leaves": 4,
+      "BoundsRobloxXYZ": [
+        [
+          -0.625,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.625,
+          0.6800000071525574,
+          0.22499999403953552
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_RegisterDevice_LOD1": {
+      "AssetKey": "InteriorService_RegisterDevice_LOD1",
+      "RelativeFile": "models/InteriorService_RegisterDevice_LOD1.glb",
+      "SHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+      "Triangles": 176,
+      "MaxMeshTriangles": 44,
+      "Leaves": 4,
+      "BoundsRobloxXYZ": [
+        [
+          -0.625,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.625,
+          0.6800000071525574,
+          0.22499999403953552
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_RegisterLight": {
+      "AssetKey": "InteriorService_RegisterLight",
+      "RelativeFile": "models/InteriorService_RegisterLight.glb",
+      "SHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+      "Triangles": 88,
+      "MaxMeshTriangles": 44,
+      "Leaves": 2,
+      "BoundsRobloxXYZ": [
+        [
+          -0.17000000178813934,
+          0.0,
+          -0.10000000149011612
+        ],
+        [
+          0.17000000178813934,
+          0.10500000417232513,
+          0.10000000149011612
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    },
+    "InteriorService_RegisterLight_LOD1": {
+      "AssetKey": "InteriorService_RegisterLight_LOD1",
+      "RelativeFile": "models/InteriorService_RegisterLight_LOD1.glb",
+      "SHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+      "Triangles": 88,
+      "MaxMeshTriangles": 44,
+      "Leaves": 2,
+      "BoundsRobloxXYZ": [
+        [
+          -0.17000000178813934,
+          0.0,
+          -0.10000000149011612
+        ],
+        [
+          0.17000000178813934,
+          0.10500000417232513,
+          0.10000000149011612
+        ]
+      ],
+      "ActualNativeAssetId": null,
+      "SourceOnly": true
+    }
+  },
+  "Pieces": [
+    {
+      "PieceId": "StarterHall:Bay:01_01:LightFixture",
+      "RoomId": "StarterHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -10.0,
+        16.349827839319797,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_StarterHall",
+      "LOD1AssetKey": "InteriorLight_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -10.0,
+          12.88,
+          -26.75
+        ],
+        "FixtureMinY": 12.7
+      },
+      "NearSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "LOD1SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba"
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:LightFixture",
+      "RoomId": "StarterHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "StarterHall:Bay:01_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        0.0,
+        17.18125,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_StarterHall",
+      "LOD1AssetKey": "InteriorLight_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          0.0,
+          12.88,
+          -26.75
+        ],
+        "FixtureMinY": 12.7
+      },
+      "NearSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "LOD1SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba"
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:LightFixture",
+      "RoomId": "StarterHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "StarterHall:Bay:01_03:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.0,
+        16.349827839319797,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_StarterHall",
+      "LOD1AssetKey": "InteriorLight_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          10.0,
+          12.88,
+          -26.75
+        ],
+        "FixtureMinY": 12.7
+      },
+      "NearSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "LOD1SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba"
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:LightFixture",
+      "RoomId": "StarterHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "StarterHall:Bay:02_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -10.0,
+        20.334923728046526,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_StarterHall",
+      "LOD1AssetKey": "InteriorLight_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -10.0,
+          12.88,
+          -12.25
+        ],
+        "FixtureMinY": 12.7
+      },
+      "NearSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "LOD1SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba"
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:LightFixture",
+      "RoomId": "StarterHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "StarterHall:Bay:02_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        0.0,
+        21.71875,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_StarterHall",
+      "LOD1AssetKey": "InteriorLight_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          0.0,
+          12.88,
+          -12.25
+        ],
+        "FixtureMinY": 12.7
+      },
+      "NearSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "LOD1SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba"
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:LightFixture",
+      "RoomId": "StarterHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "StarterHall:Bay:02_03:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.0,
+        20.334923728046526,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_StarterHall",
+      "LOD1AssetKey": "InteriorLight_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          10.0,
+          12.88,
+          -12.25
+        ],
+        "FixtureMinY": 12.7
+      },
+      "NearSHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "LOD1SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba"
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_01:LightFixture",
+      "RoomId": "ReefWing",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ReefWing:Bay:01_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -29.25,
+        12.545927513661207,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ReefWing",
+      "LOD1AssetKey": "InteriorLight_ReefWing_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -29.25,
+          10.38,
+          -26.75
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+      "LOD1SHA256": "6a60cf773c22153c6bf0bd027d691b219fc00e76c35c67addc838210ce73f6aa"
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_02:LightFixture",
+      "RoomId": "ReefWing",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ReefWing:Bay:01_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -19.75,
+        14.631040383405063,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ReefWing",
+      "LOD1AssetKey": "InteriorLight_ReefWing_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -19.75,
+          10.38,
+          -26.75
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+      "LOD1SHA256": "6a60cf773c22153c6bf0bd027d691b219fc00e76c35c67addc838210ce73f6aa"
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_01:LightFixture",
+      "RoomId": "ReefWing",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ReefWing:Bay:02_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -29.25,
+        14.003678957962217,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ReefWing",
+      "LOD1AssetKey": "InteriorLight_ReefWing_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -29.25,
+          10.38,
+          -12.25
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+      "LOD1SHA256": "6a60cf773c22153c6bf0bd027d691b219fc00e76c35c67addc838210ce73f6aa"
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_02:LightFixture",
+      "RoomId": "ReefWing",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ReefWing:Bay:02_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -19.75,
+        17.474158944662616,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ReefWing",
+      "LOD1AssetKey": "InteriorLight_ReefWing_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -19.75,
+          10.38,
+          -12.25
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+      "LOD1SHA256": "6a60cf773c22153c6bf0bd027d691b219fc00e76c35c67addc838210ce73f6aa"
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_01:LightFixture",
+      "RoomId": "BrineGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "BrineGallery:Bay:01_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        19.75,
+        14.631040383405063,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_BrineGallery",
+      "LOD1AssetKey": "InteriorLight_BrineGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          19.75,
+          10.38,
+          -26.75
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+      "LOD1SHA256": "a6ca2d626250d06a82743fd921c088e5d0c5fadf8b239876ddf9d36ba4e1ad69"
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_02:LightFixture",
+      "RoomId": "BrineGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "BrineGallery:Bay:01_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        29.25,
+        12.545927513661207,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_BrineGallery",
+      "LOD1AssetKey": "InteriorLight_BrineGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          29.25,
+          10.38,
+          -26.75
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+      "LOD1SHA256": "a6ca2d626250d06a82743fd921c088e5d0c5fadf8b239876ddf9d36ba4e1ad69"
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_01:LightFixture",
+      "RoomId": "BrineGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "BrineGallery:Bay:02_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        19.75,
+        17.474158944662616,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_BrineGallery",
+      "LOD1AssetKey": "InteriorLight_BrineGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          19.75,
+          10.38,
+          -12.25
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+      "LOD1SHA256": "a6ca2d626250d06a82743fd921c088e5d0c5fadf8b239876ddf9d36ba4e1ad69"
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_02:LightFixture",
+      "RoomId": "BrineGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "BrineGallery:Bay:02_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        29.25,
+        14.003678957962217,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_BrineGallery",
+      "LOD1AssetKey": "InteriorLight_BrineGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          29.25,
+          10.38,
+          -12.25
+        ],
+        "FixtureMinY": 10.2
+      },
+      "NearSHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+      "LOD1SHA256": "a6ca2d626250d06a82743fd921c088e5d0c5fadf8b239876ddf9d36ba4e1ad69"
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_01:LightFixture",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "RiverGallery:Bay:01_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -28.5,
+        14.640611143077638,
+        1.833333333333333
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_RiverGallery",
+      "LOD1AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -28.5,
+          11.38,
+          1.833333333333333
+        ],
+        "FixtureMinY": 11.2
+      },
+      "NearSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "LOD1SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3"
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_02:LightFixture",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "RiverGallery:Bay:01_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -17.5,
+        18.93326837766208,
+        1.833333333333333
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_RiverGallery",
+      "LOD1AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -17.5,
+          11.38,
+          1.833333333333333
+        ],
+        "FixtureMinY": 11.2
+      },
+      "NearSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "LOD1SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3"
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_01:LightFixture",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "RiverGallery:Bay:02_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -28.5,
+        14.671693895773416,
+        15.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_RiverGallery",
+      "LOD1AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -28.5,
+          11.38,
+          15.5
+        ],
+        "FixtureMinY": 11.2
+      },
+      "NearSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "LOD1SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3"
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_02:LightFixture",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "RiverGallery:Bay:02_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -17.5,
+        18.891365644203404,
+        15.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_RiverGallery",
+      "LOD1AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -17.5,
+          11.38,
+          15.5
+        ],
+        "FixtureMinY": 11.2
+      },
+      "NearSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "LOD1SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3"
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_01:LightFixture",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "RiverGallery:Bay:03_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -28.5,
+        14.702776648469197,
+        29.166666666666664
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_RiverGallery",
+      "LOD1AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -28.5,
+          11.38,
+          29.166666666666664
+        ],
+        "FixtureMinY": 11.2
+      },
+      "NearSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "LOD1SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3"
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_02:LightFixture",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "RiverGallery:Bay:03_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -17.5,
+        18.849462910744723,
+        29.166666666666664
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_RiverGallery",
+      "LOD1AssetKey": "InteriorLight_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -17.5,
+          11.38,
+          29.166666666666664
+        ],
+        "FixtureMinY": 11.2
+      },
+      "NearSHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "LOD1SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3"
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_01:LightFixture",
+      "RoomId": "ApexHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ApexHall:Bay:01_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -6.0,
+        22.094626047974476,
+        1.833333333333333
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ApexHall",
+      "LOD1AssetKey": "InteriorLight_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -6.0,
+          18.38,
+          1.833333333333333
+        ],
+        "FixtureMinY": 18.2
+      },
+      "NearSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "LOD1SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5"
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_02:LightFixture",
+      "RoomId": "ApexHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ApexHall:Bay:01_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        6.0,
+        22.094626047974476,
+        1.833333333333333
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ApexHall",
+      "LOD1AssetKey": "InteriorLight_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          6.0,
+          18.38,
+          1.833333333333333
+        ],
+        "FixtureMinY": 18.2
+      },
+      "NearSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "LOD1SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5"
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_01:LightFixture",
+      "RoomId": "ApexHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ApexHall:Bay:02_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -6.0,
+        21.998972638916328,
+        15.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ApexHall",
+      "LOD1AssetKey": "InteriorLight_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -6.0,
+          18.38,
+          15.5
+        ],
+        "FixtureMinY": 18.2
+      },
+      "NearSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "LOD1SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5"
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_02:LightFixture",
+      "RoomId": "ApexHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ApexHall:Bay:02_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        6.0,
+        21.998972638916328,
+        15.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ApexHall",
+      "LOD1AssetKey": "InteriorLight_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          6.0,
+          18.38,
+          15.5
+        ],
+        "FixtureMinY": 18.2
+      },
+      "NearSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "LOD1SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5"
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_01:LightFixture",
+      "RoomId": "ApexHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ApexHall:Bay:03_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -6.0,
+        21.903319229858177,
+        29.166666666666664
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ApexHall",
+      "LOD1AssetKey": "InteriorLight_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          -6.0,
+          18.38,
+          29.166666666666664
+        ],
+        "FixtureMinY": 18.2
+      },
+      "NearSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "LOD1SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5"
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_02:LightFixture",
+      "RoomId": "ApexHall",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "ApexHall:Bay:03_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        6.0,
+        21.903319229858177,
+        29.166666666666664
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_ApexHall",
+      "LOD1AssetKey": "InteriorLight_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          6.0,
+          18.38,
+          29.166666666666664
+        ],
+        "FixtureMinY": 18.2
+      },
+      "NearSHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "LOD1SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5"
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_01:LightFixture",
+      "RoomId": "DeepDome",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "DeepDome:Bay:01_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        17.5,
+        18.93326837766208,
+        1.833333333333333
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_DeepDome",
+      "LOD1AssetKey": "InteriorLight_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          17.5,
+          12.08,
+          1.833333333333333
+        ],
+        "FixtureMinY": 11.899999999999999
+      },
+      "NearSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "LOD1SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba"
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_02:LightFixture",
+      "RoomId": "DeepDome",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "DeepDome:Bay:01_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        28.5,
+        14.640611143077638,
+        1.833333333333333
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_DeepDome",
+      "LOD1AssetKey": "InteriorLight_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          28.5,
+          12.08,
+          1.833333333333333
+        ],
+        "FixtureMinY": 11.899999999999999
+      },
+      "NearSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "LOD1SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba"
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_01:LightFixture",
+      "RoomId": "DeepDome",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "DeepDome:Bay:02_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        17.5,
+        18.891365644203404,
+        15.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_DeepDome",
+      "LOD1AssetKey": "InteriorLight_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          17.5,
+          12.08,
+          15.5
+        ],
+        "FixtureMinY": 11.899999999999999
+      },
+      "NearSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "LOD1SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba"
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_02:LightFixture",
+      "RoomId": "DeepDome",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "DeepDome:Bay:02_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        28.5,
+        14.671693895773416,
+        15.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_DeepDome",
+      "LOD1AssetKey": "InteriorLight_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          28.5,
+          12.08,
+          15.5
+        ],
+        "FixtureMinY": 11.899999999999999
+      },
+      "NearSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "LOD1SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba"
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_01:LightFixture",
+      "RoomId": "DeepDome",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "DeepDome:Bay:03_01:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        17.5,
+        18.849462910744723,
+        29.166666666666664
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_DeepDome",
+      "LOD1AssetKey": "InteriorLight_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          17.5,
+          12.08,
+          29.166666666666664
+        ],
+        "FixtureMinY": 11.899999999999999
+      },
+      "NearSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "LOD1SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba"
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_02:LightFixture",
+      "RoomId": "DeepDome",
+      "Category": "IndividualCeilingLight",
+      "RequiresAll": [
+        "DeepDome:Bay:03_02:RoofSection"
+      ],
+      "PlacementPlotLocalXYZ": [
+        28.5,
+        14.702776648469197,
+        29.166666666666664
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorLight_DeepDome",
+      "LOD1AssetKey": "InteriorLight_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "SuggestedMountPlotXYZ": [
+          28.5,
+          12.08,
+          29.166666666666664
+        ],
+        "FixtureMinY": 11.899999999999999
+      },
+      "NearSHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "LOD1SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba"
+    },
+    {
+      "PieceId": "Service:BuildCounterBase",
+      "RoomId": "StarterHall",
+      "Category": "IndividualBuildCounterBase",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:FloorTile:01",
+        "StarterHall:Bay:01_01:FloorTile:02",
+        "StarterHall:Bay:01_01:FloorTile:03",
+        "StarterHall:Bay:01_01:FloorTile:04",
+        "StarterHall:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -6,
+        1,
+        -31.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_BuildCounterBase",
+      "LOD1AssetKey": "InteriorService_BuildCounterBase_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXYZ": [
+          -6,
+          1,
+          -31.5
+        ]
+      },
+      "NearSHA256": "703b8d682631b5d60645baea49ea8fdf34bf0851c86c96a7d0bd66399ab5f26d",
+      "LOD1SHA256": "faf4fbcecc9770916bba1b1f76229947d2ddfb3178c1d06657d8df60e5358974"
+    },
+    {
+      "PieceId": "Service:BuildDisplay",
+      "RoomId": "StarterHall",
+      "Category": "IndividualBuildDisplay",
+      "RequiresAll": [
+        "Service:BuildCounterBase"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -6,
+        1.94,
+        -31.5
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_BuildDisplay",
+      "LOD1AssetKey": "InteriorService_BuildDisplay_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXZ": [
+          -6,
+          -31.5
+        ]
+      },
+      "NearSHA256": "23b724b08083d4ffe0c416b51d5081119c926a6a75364fac09ef3c28d6717c10",
+      "LOD1SHA256": "620f439fd7f98fc726841c1275acd794856c5cb5afa14b421c427cfae37705e4"
+    },
+    {
+      "PieceId": "Service:BuildPlaque",
+      "RoomId": "StarterHall",
+      "Category": "IndividualBuildPlaque",
+      "RequiresAll": [
+        "Service:BuildCounterBase"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -6,
+        1.04,
+        -30.99
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_BuildPlaque",
+      "LOD1AssetKey": "InteriorService_BuildPlaque_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXZ": [
+          -6,
+          -31.5
+        ]
+      },
+      "NearSHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+      "LOD1SHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521"
+    },
+    {
+      "PieceId": "Service:ReceptionBase",
+      "RoomId": "StarterHall",
+      "Category": "IndividualReceptionCounter",
+      "RequiresAll": [
+        "StarterHall:Bay:01_03:FloorTile:01",
+        "StarterHall:Bay:01_03:FloorTile:02",
+        "StarterHall:Bay:01_03:FloorTile:03",
+        "StarterHall:Bay:01_03:FloorTile:04",
+        "StarterHall:Bay:01_03:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.4,
+        0.75,
+        -29.1
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_ReceptionBase",
+      "LOD1AssetKey": "InteriorService_ReceptionBase_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXYZ": [
+          10.4,
+          0.75,
+          -29.1
+        ]
+      },
+      "NearSHA256": "6e1a15c283d78b1700b7fea7bcf4931606feb187ddc63b75fee75c065c3185dc",
+      "LOD1SHA256": "c4e6ade8ac23d56fd7ca6f28ec9954f5e609c50a5a5fe3e49ec9b1088e40a57d"
+    },
+    {
+      "PieceId": "Service:ReceptionCounterTop",
+      "RoomId": "StarterHall",
+      "Category": "IndividualReceptionCounterTop",
+      "RequiresAll": [
+        "Service:ReceptionBase"
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.4,
+        1.36,
+        -29.1
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_ReceptionCounterTop",
+      "LOD1AssetKey": "InteriorService_ReceptionCounterTop_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXZ": [
+          10.4,
+          -29.1
+        ]
+      },
+      "NearSHA256": "f741b8aca97f8bbb8ff48caee941f6f2cd5238b1c24858d5454e9824e961b476",
+      "LOD1SHA256": "ba76a886834abb4d04a602e911bf6d28129b463e963c3f922b3cca8e4dd5729a"
+    },
+    {
+      "PieceId": "Service:RegisterDevice",
+      "RoomId": "StarterHall",
+      "Category": "IndividualRegisterDevice",
+      "RequiresAll": [
+        "Service:ReceptionCounterTop"
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.4,
+        1.5,
+        -29.1
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_RegisterDevice",
+      "LOD1AssetKey": "InteriorService_RegisterDevice_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXZ": [
+          10.4,
+          -29.1
+        ]
+      },
+      "NearSHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+      "LOD1SHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152"
+    },
+    {
+      "PieceId": "Service:RegisterLight",
+      "RoomId": "StarterHall",
+      "Category": "IndividualRegisterLight",
+      "RequiresAll": [
+        "Service:RegisterDevice"
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.4,
+        2.14,
+        -29.33
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_RegisterLight",
+      "LOD1AssetKey": "InteriorService_RegisterLight_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXZ": [
+          10.4,
+          -29.1
+        ]
+      },
+      "NearSHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+      "LOD1SHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd"
+    },
+    {
+      "PieceId": "Service:OwnerBadgeFrame",
+      "RoomId": "StarterHall",
+      "Category": "IndividualOwnerBadgeFrame",
+      "RequiresAll": [
+        "Portal:Entry:Frame"
+      ],
+      "PlacementPlotLocalXYZ": [
+        0,
+        9,
+        -33.88
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_OwnerBadgeFrame",
+      "LOD1AssetKey": "InteriorService_OwnerBadgeFrame_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXYZ": [
+          0,
+          9,
+          -33.88
+        ]
+      },
+      "NearSHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "LOD1SHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "ArrivalIdentityNotes": "Static AQUARIUM header on frame; separately bought blank dynamic owner name field. Exact original ids and registration centers, no free part."
+    },
+    {
+      "PieceId": "Service:OwnerBadgePlate",
+      "RoomId": "StarterHall",
+      "Category": "IndividualOwnerBadgePlate",
+      "RequiresAll": [
+        "Service:OwnerBadgeFrame"
+      ],
+      "PlacementPlotLocalXYZ": [
+        0,
+        9,
+        -34.04
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorService_OwnerBadgePlate",
+      "LOD1AssetKey": "InteriorService_OwnerBadgePlate_LOD1",
+      "OriginalPlanPlacement": {
+        "PlotXYZ": [
+          0,
+          9,
+          -33.88
+        ]
+      },
+      "NearSHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "LOD1SHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "ArrivalIdentityNotes": "Static AQUARIUM header on frame; separately bought blank dynamic owner name field. Exact original ids and registration centers, no free part."
+    },
+    {
+      "PieceId": "Sign:ReefWing:GalleryPlaque",
+      "RoomId": "ReefWing",
+      "Category": "IndividualGalleryPlaque",
+      "RequiresAll": [
+        "ReefWing:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -27.0,
+        0.04,
+        -20.5
+      ],
+      "YawDegrees": 90.0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorGalleryPlaque_ReefWing",
+      "LOD1AssetKey": "InteriorGalleryPlaque_ReefWing_LOD1",
+      "OriginalPlanPlacement": {
+        "RoomId": "ReefWing",
+        "PlacementPendingExactDryRouteFit": true
+      },
+      "NearSHA256": "c6d26971ef4059535bc2f9dcc3f0628cbe6d437edc6973eaf66cc0266d94f1aa",
+      "LOD1SHA256": "ff952ed724991f988206782d9b254c9798a5b90aa9d3ed280ad2a0113252565f"
+    },
+    {
+      "PieceId": "Sign:StarterHall:GalleryPlaque",
+      "RoomId": "StarterHall",
+      "Category": "IndividualGalleryPlaque",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -13.5,
+        0.04,
+        -21.75
+      ],
+      "YawDegrees": 0.0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorGalleryPlaque_StarterHall",
+      "LOD1AssetKey": "InteriorGalleryPlaque_StarterHall_LOD1",
+      "OriginalPlanPlacement": {
+        "RoomId": "StarterHall",
+        "PlacementPendingExactDryRouteFit": true
+      },
+      "NearSHA256": "3d855a6b1e2313b516980bb82565521e900566ba33d903e01301c1c896b3c489",
+      "LOD1SHA256": "0d8d756df4b559ab69b8b2e352ce0a4297dd357438dcac50b0915aa78e37150d"
+    },
+    {
+      "PieceId": "Sign:BrineGallery:GalleryPlaque",
+      "RoomId": "BrineGallery",
+      "Category": "IndividualGalleryPlaque",
+      "RequiresAll": [
+        "BrineGallery:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        17.25,
+        0.04,
+        -21.75
+      ],
+      "YawDegrees": 0.0,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorGalleryPlaque_BrineGallery",
+      "LOD1AssetKey": "InteriorGalleryPlaque_BrineGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "RoomId": "BrineGallery",
+        "PlacementPendingExactDryRouteFit": true
+      },
+      "NearSHA256": "bd4829faea34be79cf32781339119d2a28cf118b40bf0e1403394c98c3f4e48d",
+      "LOD1SHA256": "431ebd9424fd1a954b47baab52280b5ae361e5f843cfb2b7586cc6d725fd5fee"
+    },
+    {
+      "PieceId": "Sign:RiverGallery:GalleryPlaque",
+      "RoomId": "RiverGallery",
+      "Category": "IndividualGalleryPlaque",
+      "RequiresAll": [
+        "RiverGallery:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -25.25,
+        0.04,
+        -0.75
+      ],
+      "YawDegrees": 119.05,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorGalleryPlaque_RiverGallery",
+      "LOD1AssetKey": "InteriorGalleryPlaque_RiverGallery_LOD1",
+      "OriginalPlanPlacement": {
+        "RoomId": "RiverGallery",
+        "PlacementPendingExactDryRouteFit": true
+      },
+      "NearSHA256": "57b526debf8241b747031f7e1122808f5777dbeded48083cda0a9f36ed8ab668",
+      "LOD1SHA256": "569f192d2bedf33a51fb9d5f57fc95905a77f0edf63824d2f9c9f6c0a9f1be65"
+    },
+    {
+      "PieceId": "Sign:ApexHall:GalleryPlaque",
+      "RoomId": "ApexHall",
+      "Category": "IndividualGalleryPlaque",
+      "RequiresAll": [
+        "ApexHall:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        -3.5,
+        0.04,
+        -4.0
+      ],
+      "YawDegrees": 65.56,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorGalleryPlaque_ApexHall",
+      "LOD1AssetKey": "InteriorGalleryPlaque_ApexHall_LOD1",
+      "OriginalPlanPlacement": {
+        "RoomId": "ApexHall",
+        "PlacementPendingExactDryRouteFit": true
+      },
+      "NearSHA256": "1cdaf27269bfb3c7de986d6e7e313471c68d85158728ad94d5849cad81da86fd",
+      "LOD1SHA256": "a7b85bd3c96acb69ce17762471980b2d07d83364e62780cc3494a3277ff879c7"
+    },
+    {
+      "PieceId": "Sign:DeepDome:GalleryPlaque",
+      "RoomId": "DeepDome",
+      "Category": "IndividualGalleryPlaque",
+      "RequiresAll": [
+        "DeepDome:Bay:01_01:Foundation"
+      ],
+      "PlacementPlotLocalXYZ": [
+        18.25,
+        0.04,
+        3.75
+      ],
+      "YawDegrees": -149.86,
+      "Scale": 1,
+      "NativeAssetId": null,
+      "PriceCoins": null,
+      "NearAssetKey": "InteriorGalleryPlaque_DeepDome",
+      "LOD1AssetKey": "InteriorGalleryPlaque_DeepDome_LOD1",
+      "OriginalPlanPlacement": {
+        "RoomId": "DeepDome",
+        "PlacementPendingExactDryRouteFit": true
+      },
+      "NearSHA256": "9a91223ee0922b7e6b7bace7c05f7411d73552dbd02bf517ebd64424a7a28e47",
+      "LOD1SHA256": "f5e2c960897e141f9bd001e482152cc192e8f136eca5a14b97e060d4c252452a"
+    }
+  ],
+  "RoofMountContract": "h(x,z) exact Lighting analytic curve, root y=h-.10. Center contact h+.005, housing lower, no actual light authority.",
+  "GalleryPlaques": "Physically self-supporting freestanding planned first foundation; actual clearance proof separate. Owner name dynamic not baked.",
+  "ArrivalIdentityRevision": {
+    "ExactTwoExistingPieceIds": [
+      "Service:OwnerBadgeFrame",
+      "Service:OwnerBadgePlate"
+    ],
+    "NoOtherRawMeshesChanged": true,
+    "PreviousBadgeRawSHA256": {
+      "InteriorService_OwnerBadgeFrame": "9ded91b7df6261fa661a1cecf1c014c645406864f23fe68f2f61fd848f6a2f9e",
+      "InteriorService_OwnerBadgeFrame_LOD1": "9ded91b7df6261fa661a1cecf1c014c645406864f23fe68f2f61fd848f6a2f9e",
+      "InteriorService_OwnerBadgePlate": "5d0c32c91ffb8dbe79e9dffb7bba49f72e6d79e20d10cf5a83fb5df39b09e475",
+      "InteriorService_OwnerBadgePlate_LOD1": "5d0c32c91ffb8dbe79e9dffb7bba49f72e6d79e20d10cf5a83fb5df39b09e475"
+    },
+    "FrameWidth": 12.6,
+    "FrameMinY": 8.3,
+    "DynamicOwnerTextReserved": true,
+    "StaticIdentity": "AQUARIUM"
+  },
+  "ServiceCurvedRefinement": {
+    "SameExistingFourPaidIds": [
+      "Service:BuildCounterBase",
+      "Service:BuildDisplay",
+      "Service:ReceptionBase",
+      "Service:ReceptionCounterTop"
+    ],
+    "NoUnpaidNewPieces": true,
+    "AllOtherRawHashesPreserved": true,
+    "PreviousRawSHA256": {
+      "InteriorService_BuildCounterBase": "b04b806e935093ed9fe1e4d52a521a12996b5d96435a9326d76da90e2d382897",
+      "InteriorService_BuildCounterBase_LOD1": "b04b806e935093ed9fe1e4d52a521a12996b5d96435a9326d76da90e2d382897",
+      "InteriorService_BuildDisplay": "915b5126ee928308559d31112e0e795023a9821f5e2c70a24c19e386b9230a1a",
+      "InteriorService_BuildDisplay_LOD1": "915b5126ee928308559d31112e0e795023a9821f5e2c70a24c19e386b9230a1a",
+      "InteriorService_ReceptionBase": "90de6926aa21eff2fabaaa900ca0185f2d4176b429a926cdd8fa312a27c3a558",
+      "InteriorService_ReceptionBase_LOD1": "fa95427df6a8a88acc57f678cf218aca050c584b5a2335f7be6768923fd4f342",
+      "InteriorService_ReceptionCounterTop": "e3c615a11e919a168f3e56f323090fcf3a86dab02d9a95046c2127906c5e29d5",
+      "InteriorService_ReceptionCounterTop_LOD1": "e3c615a11e919a168f3e56f323090fcf3a86dab02d9a95046c2127906c5e29d5"
+    }
+  },
+  "StylizedGalleryLightRevision": {
+    "SameExisting32PaidIds": true,
+    "SixDistinctSculpturalFixtureTypes": true,
+    "NoNewUnpaidComponents": true,
+    "AllOtherRawHashesPreserved": true,
+    "HistoricalRawSHA256": {
+      "InteriorLight_ApexHall": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "InteriorLight_ApexHall_LOD1": "ca591df93ecf98dc712502fca9173024c415f2a1e757cb5aa3d566a539a9b00f",
+      "InteriorLight_BrineGallery": "5be941bae3ac52c4e7af152c7bdffa9a1a75cda00f58e83aace10735387819d1",
+      "InteriorLight_BrineGallery_LOD1": "b3af43965fcf6382410511465c7c22ee4fa152ef2196d508c909a296b1391571",
+      "InteriorLight_DeepDome": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "InteriorLight_DeepDome_LOD1": "68efbc40ede49836e1095288f26da020f6d04b60f388b0a24f60a2f995b3fe22",
+      "InteriorLight_ReefWing": "d60633da897b7834dca39c82176f557e4d25a07439d6a020fa061ca81bef5179",
+      "InteriorLight_ReefWing_LOD1": "95a6814464f6d0cae4162f4944521a885f97eabfc64741509856933c604f5480",
+      "InteriorLight_RiverGallery": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "InteriorLight_RiverGallery_LOD1": "fcd866ba60271ce33bae32bccbb12058d8bf46627b054ace5b2421221e385bd8",
+      "InteriorLight_StarterHall": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "InteriorLight_StarterHall_LOD1": "988b9622abf869021e326e7363e54d508105720eb0948c053433000dd9f10f7f"
+    }
+  },
+  "BoldGallerySignRevision": {
+    "SameExistingSixPaidIds": true,
+    "PhysicallyWiderTallerBoldTypography": true,
+    "RoomColorAndHabitatPictograms": true,
+    "AllOtherRawHashesPreserved": true,
+    "HistoricalRawSHA256": {
+      "InteriorGalleryPlaque_ApexHall": "ee6f7184b3d0d66b78ea541a6752eef62c3de894f8d951a67fdf5c5c939e12e0",
+      "InteriorGalleryPlaque_ApexHall_LOD1": "ee6f7184b3d0d66b78ea541a6752eef62c3de894f8d951a67fdf5c5c939e12e0",
+      "InteriorGalleryPlaque_BrineGallery": "1f96e7ba83ae36d45d8307b2681a0e8b0de4724f36c22f97369674c2c613ac96",
+      "InteriorGalleryPlaque_BrineGallery_LOD1": "1f96e7ba83ae36d45d8307b2681a0e8b0de4724f36c22f97369674c2c613ac96",
+      "InteriorGalleryPlaque_DeepDome": "04992e45009ebc3ff9c78aa68fe2eddbaab429a35dbed2f4741ef8e77d7dd07b",
+      "InteriorGalleryPlaque_DeepDome_LOD1": "04992e45009ebc3ff9c78aa68fe2eddbaab429a35dbed2f4741ef8e77d7dd07b",
+      "InteriorGalleryPlaque_ReefWing": "6eb2551553233c884c4203c2915b56147770ad3a3217a87a7373888d6030d23e",
+      "InteriorGalleryPlaque_ReefWing_LOD1": "6eb2551553233c884c4203c2915b56147770ad3a3217a87a7373888d6030d23e",
+      "InteriorGalleryPlaque_RiverGallery": "eaa80d872a29e9233f5cab6e73b8bd8859f789f86fbe2c812a06bc57aacd8ead",
+      "InteriorGalleryPlaque_RiverGallery_LOD1": "eaa80d872a29e9233f5cab6e73b8bd8859f789f86fbe2c812a06bc57aacd8ead",
+      "InteriorGalleryPlaque_StarterHall": "c0499e852a00091404f890770cc7bbef4ab0298c91ce95f3d59bb3cd1714c7d9",
+      "InteriorGalleryPlaque_StarterHall_LOD1": "c0499e852a00091404f890770cc7bbef4ab0298c91ce95f3d59bb3cd1714c7d9"
+    }
+  }
+}

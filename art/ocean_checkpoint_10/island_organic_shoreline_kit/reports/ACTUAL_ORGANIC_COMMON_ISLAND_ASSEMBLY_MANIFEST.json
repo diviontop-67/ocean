@@ -1,0 +1,279 @@
+{
+  "Schema": "ActualOrganicCommonIslandAssemblyV1",
+  "ExactPreviousCommonSceneSHA256": "f9ad74781b9541d037aa05efb930764cc82cda19cd3c658a374909711d96dd35",
+  "ExactPreviousCommonAssemblyManifestSHA256": "929b06a8e6d867ca10e1c405f36bf2aa39ff6219fe5fbb65bcb2978bfd17025b",
+  "PreviousActualModelPlacementCount": 59,
+  "NewActualThreeLandscapeModelPlacements": [
+    {
+      "ExactRawGLBRelativeToArt": "island_organic_shoreline_kit/models/IslandOrganicShoreSand.glb",
+      "ExactRawSHA256": "a26234d8aed9daa3e419b1f30275f124878029628769ca2f9c2241ec7126ab52",
+      "PlacementNormalizedRobloxXYZ": [
+        0,
+        0,
+        0
+      ],
+      "YawDegrees": 0,
+      "ActualAuthoredRowCount": 27,
+      "ActualTriangles": 2700,
+      "NoNewColliderOrRuntimeAuthority": true
+    },
+    {
+      "ExactRawGLBRelativeToArt": "island_organic_shoreline_kit/models/IslandCoastalRockEdgeArt.glb",
+      "ExactRawSHA256": "048d3aae83b1b4535469b7862c545d2da510cc63240c3a3bfd4fb0ae9c7c8a74",
+      "PlacementNormalizedRobloxXYZ": [
+        0,
+        0,
+        0
+      ],
+      "YawDegrees": 0,
+      "ActualAuthoredRowCount": 24,
+      "ActualTriangles": 8064,
+      "NoNewColliderOrRuntimeAuthority": true
+    },
+    {
+      "ExactRawGLBRelativeToArt": "island_organic_shoreline_kit/models/IslandOrganicGardenAccents.glb",
+      "ExactRawSHA256": "07628efa36c07f73704abea7731fa96210fff2fd2b1bfc3291f2f6ffc69b14fd",
+      "PlacementNormalizedRobloxXYZ": [
+        0,
+        0,
+        0
+      ],
+      "YawDegrees": 0,
+      "ActualAuthoredRowCount": 31,
+      "ActualTriangles": 55220,
+      "NoNewColliderOrRuntimeAuthority": true
+    }
+  ],
+  "ActualArtistRootModelPlacementCount": 62,
+  "ActualGroundedShorelineAndGardenPockets": 82,
+  "ExactSixPalmReseatSourceProposalSHA256": "fc29ad72581af329e056082e44f2b024f92ff1582e37deea0ea2613c8260c304",
+  "ActualFourteenOriginalPalmRawPlacementsWithSixCorrections": [
+    {
+      "OriginalSourceRoot": [
+        -112,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        -120.0,
+        0,
+        -100.0
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 37.24225668350351,
+      "Scale": 1.0,
+      "CandidateRelocated": true
+    },
+    {
+      "OriginalSourceRoot": [
+        -112,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        -120.0,
+        0,
+        100.0
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 37.24225668350351,
+      "Scale": 1.0,
+      "CandidateRelocated": true
+    },
+    {
+      "OriginalSourceRoot": [
+        -78,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        -78,
+        0,
+        -102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 74.48451336700703,
+      "Scale": 1.1,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        -78,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        -50.0,
+        0,
+        105.5
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 74.48451336700703,
+      "Scale": 1.1,
+      "CandidateRelocated": true
+    },
+    {
+      "OriginalSourceRoot": [
+        -39,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        -39,
+        0,
+        -102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 111.72677005051054,
+      "Scale": 0.9,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        -39,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        -39,
+        0,
+        102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 111.72677005051054,
+      "Scale": 0.9,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        0,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        0,
+        0,
+        -102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 148.96902673401405,
+      "Scale": 1.0,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        0,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        0,
+        0,
+        102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 148.96902673401405,
+      "Scale": 1.0,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        39,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        39,
+        0,
+        -102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 186.21128341751756,
+      "Scale": 1.1,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        39,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        39,
+        0,
+        102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 186.21128341751756,
+      "Scale": 1.1,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        78,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        78,
+        0,
+        -102
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 223.45354010102108,
+      "Scale": 0.9,
+      "CandidateRelocated": false
+    },
+    {
+      "OriginalSourceRoot": [
+        78,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        66.0,
+        0,
+        102.5
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 223.45354010102108,
+      "Scale": 0.9,
+      "CandidateRelocated": true
+    },
+    {
+      "OriginalSourceRoot": [
+        112,
+        0,
+        -102
+      ],
+      "ExactNewArtistRoot": [
+        119.0,
+        0,
+        -100.0
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 260.69579678452453,
+      "Scale": 1.0,
+      "CandidateRelocated": true
+    },
+    {
+      "OriginalSourceRoot": [
+        112,
+        0,
+        102
+      ],
+      "ExactNewArtistRoot": [
+        119.0,
+        0,
+        100.0
+      ],
+      "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "YawDegrees": 260.69579678452453,
+      "Scale": 1.0,
+      "CandidateRelocated": true
+    }
+  ],
+  "OnlyArtistReseatNoCommittedSourceChange": true,
+  "ArtistSceneSHA256": "069c175fd6439549df54dbe0c863988f2d42d352d0770f9d85914e967d402022",
+  "SourceOnlyNoNativeOrNewPaidPlotConstruction": true
+}

@@ -1,0 +1,3037 @@
+{
+  "Schema": "TempestTideOrganicShorelineFreshActualGeometryProofV1",
+  "ExactOriginalNativeWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactOrganicPlanSHA256": "da7fa90996f1c77db10753edc9de7867a056cffaf65261ec9fb3ddec2850e511",
+  "ExactPreviousCommonAssemblyManifestSHA256": "929b06a8e6d867ca10e1c405f36bf2aa39ff6219fe5fbb65bcb2978bfd17025b",
+  "Checks": 64707,
+  "IndependentlyReimportedNearLODEditionCounts": 6,
+  "ActualRawGroundSupportVertexTests": 55710,
+  "ActualContinuousExistingRoutesSwept": 3936,
+  "ActualRaisedRowOldTerrainOcclusionChecks": 110,
+  "ActualNearbyOriginalPlacedNativeArtChecks": 0,
+  "ActualUniqueLandXZPoints": 49683,
+  "ExactCanonicalLandShapeNoExtension": true,
+  "NoPrivatePlotOrShopHarborIntrusion": true,
+  "NoNewNativeColliderOrRuntimeAuthority": true,
+  "NativeActivation": false,
+  "ActualModelVariants": [
+    {
+      "Family": "IslandOrganicShoreSand",
+      "Tier": "Near",
+      "ActualRawSHA256": "a26234d8aed9daa3e419b1f30275f124878029628769ca2f9c2241ec7126ab52",
+      "ActualTriangleCount": 2700,
+      "MaximumMeshTriangles": 280,
+      "ActualMeshLeaves": 16,
+      "ActualXZVertexMinimumLandEdgeMargin": 0.39464570152125544,
+      "ActualRows": [
+        {
+          "Id": "SideScallop_01",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.39888000488281,
+              0.006499985232949257,
+              -96.79300689697266
+            ],
+            [
+              -120.22259521484375,
+              0.006500015035271645,
+              -89.2018051147461
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_02",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.72413635253906,
+              0.006499992683529854,
+              -84.9649658203125
+            ],
+            [
+              -117.68981170654297,
+              0.03149999678134918,
+              -73.75736999511719
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000089406967165
+        },
+        {
+          "Id": "SideScallop_03",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.04708099365234,
+              0.006499985232949257,
+              -61.05804443359375
+            ],
+            [
+              -119.45677185058594,
+              0.006500015035271645,
+              -52.71918487548828
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_04",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.7375717163086,
+              0.006499992683529854,
+              -38.13370132446289
+            ],
+            [
+              -119.854736328125,
+              0.03149999678134918,
+              -25.523212432861328
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_05",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.37889099121094,
+              0.006499992683529854,
+              19.62104034423828
+            ],
+            [
+              -120.2421646118164,
+              0.006500007584691048,
+              29.951725006103516
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_06",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.12347412109375,
+              0.006499992683529854,
+              45.42710494995117
+            ],
+            [
+              -119.072265625,
+              0.006500007584691048,
+              52.72328186035156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_07",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.1144790649414,
+              0.006499992683529854,
+              68.9347152709961
+            ],
+            [
+              -118.94437408447266,
+              0.05002489686012268,
+              80.65621948242188
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000089406967165
+        },
+        {
+          "Id": "SideScallop_08",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.93244171142578,
+              0.006499985232949257,
+              87.54847717285156
+            ],
+            [
+              -118.87549591064453,
+              0.006500015035271645,
+              95.84687805175781
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_09",
+          "ActualRawBoundsXYZ": [
+            [
+              118.91683959960938,
+              0.006499992683529854,
+              -95.09754180908203
+            ],
+            [
+              123.63507843017578,
+              0.006500007584691048,
+              -87.51249694824219
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_10",
+          "ActualRawBoundsXYZ": [
+            [
+              119.99102783203125,
+              0.006499992683529854,
+              -82.81574249267578
+            ],
+            [
+              124.1941146850586,
+              0.03149999678134918,
+              -71.23988342285156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_11",
+          "ActualRawBoundsXYZ": [
+            [
+              119.0650405883789,
+              0.006499992683529854,
+              -59.665016174316406
+            ],
+            [
+              125.1585922241211,
+              0.006500007584691048,
+              -51.173973083496094
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_12",
+          "ActualRawBoundsXYZ": [
+            [
+              119.73848724365234,
+              0.006499985232949257,
+              -36.857215881347656
+            ],
+            [
+              124.94756317138672,
+              0.03149999678134918,
+              -23.856447219848633
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_13",
+          "ActualRawBoundsXYZ": [
+            [
+              119.88387298583984,
+              0.006499985232949257,
+              21.56144142150879
+            ],
+            [
+              124.72590637207031,
+              0.006500007584691048,
+              31.64421272277832
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_14",
+          "ActualRawBoundsXYZ": [
+            [
+              120.05022430419922,
+              0.006499992683529854,
+              46.93098449707031
+            ],
+            [
+              124.15022277832031,
+              0.006500007584691048,
+              54.640071868896484
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_15",
+          "ActualRawBoundsXYZ": [
+            [
+              117.90032196044922,
+              0.006499992683529854,
+              70.94205474853516
+            ],
+            [
+              123.57472229003906,
+              0.03150000423192978,
+              82.73243713378906
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_16",
+          "ActualRawBoundsXYZ": [
+            [
+              118.55934143066406,
+              0.006499992683529854,
+              89.84861755371094
+            ],
+            [
+              124.17379760742188,
+              0.006500007584691048,
+              98.14701843261719
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_17",
+          "ActualRawBoundsXYZ": [
+            [
+              -78.28607177734375,
+              0.006499992683529854,
+              -101.72640991210938
+            ],
+            [
+              -69.5896987915039,
+              0.006500015035271645,
+              -99.47960662841797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_18",
+          "ActualRawBoundsXYZ": [
+            [
+              -59.96673583984375,
+              0.006499985232949257,
+              -103.410400390625
+            ],
+            [
+              -50.03166961669922,
+              0.006500015035271645,
+              -100.7208023071289
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_19",
+          "ActualRawBoundsXYZ": [
+            [
+              -29.55396270751953,
+              0.006499985232949257,
+              -102.94596099853516
+            ],
+            [
+              -18.418743133544922,
+              0.006500015035271645,
+              -101.14196014404297
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_20",
+          "ActualRawBoundsXYZ": [
+            [
+              1.6002269983291626,
+              0.006499985232949257,
+              -103.15534973144531
+            ],
+            [
+              8.738332748413086,
+              0.006500007584691048,
+              -100.76213836669922
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_21",
+          "ActualRawBoundsXYZ": [
+            [
+              26.188936233520508,
+              0.006499985232949257,
+              -102.62923431396484
+            ],
+            [
+              34.22749328613281,
+              0.006500015035271645,
+              -99.71268463134766
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_22",
+          "ActualRawBoundsXYZ": [
+            [
+              56.435691833496094,
+              0.006499992683529854,
+              -102.91283416748047
+            ],
+            [
+              65.96831512451172,
+              0.006500007584691048,
+              -101.01090240478516
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_23",
+          "ActualRawBoundsXYZ": [
+            [
+              -59.96991729736328,
+              0.006499985232949257,
+              100.64016723632812
+            ],
+            [
+              -50.43184280395508,
+              0.006500007584691048,
+              103.47423553466797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_24",
+          "ActualRawBoundsXYZ": [
+            [
+              -29.551551818847656,
+              0.006499992683529854,
+              101.1419448852539
+            ],
+            [
+              -18.416807174682617,
+              0.006500015035271645,
+              102.9459457397461
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_25",
+          "ActualRawBoundsXYZ": [
+            [
+              1.7103623151779175,
+              0.006499985232949257,
+              100.81175994873047
+            ],
+            [
+              8.663204193115234,
+              0.006500007584691048,
+              103.24264526367188
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_26",
+          "ActualRawBoundsXYZ": [
+            [
+              25.618120193481445,
+              0.006499992683529854,
+              100.72064971923828
+            ],
+            [
+              34.3491096496582,
+              0.006500015035271645,
+              103.4102554321289
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_27",
+          "ActualRawBoundsXYZ": [
+            [
+              56.030601501464844,
+              0.006499985232949257,
+              100.21109008789062
+            ],
+            [
+              65.56690979003906,
+              0.006500015035271645,
+              102.1123275756836
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 61,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        }
+      ]
+    },
+    {
+      "Family": "IslandCoastalRockEdgeArt",
+      "Tier": "Near",
+      "ActualRawSHA256": "048d3aae83b1b4535469b7862c545d2da510cc63240c3a3bfd4fb0ae9c7c8a74",
+      "ActualTriangleCount": 8064,
+      "MaximumMeshTriangles": 560,
+      "ActualMeshLeaves": 20,
+      "ActualXZVertexMinimumLandEdgeMargin": 0.7064603064155394,
+      "ActualRows": [
+        {
+          "Id": "SideCoastalRock_28",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.19621276855469,
+              -0.054999999701976776,
+              -93.2229232788086
+            ],
+            [
+              -120.5251693725586,
+              1.3542624711990356,
+              -90.35991668701172
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_29",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.32181549072266,
+              -0.054999999701976776,
+              -64.4225082397461
+            ],
+            [
+              -122.33162689208984,
+              1.326888084411621,
+              -61.14308166503906
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_30",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.8347396850586,
+              -0.054999999701976776,
+              -49.67447280883789
+            ],
+            [
+              -122.53255462646484,
+              1.2566896677017212,
+              -46.036808013916016
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_31",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.30875396728516,
+              -0.054999999701976776,
+              -30.195207595825195
+            ],
+            [
+              -122.60230255126953,
+              1.2450000047683716,
+              -25.610069274902344
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_32",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.43417358398438,
+              -0.05499999225139618,
+              27.688779830932617
+            ],
+            [
+              -122.44905853271484,
+              1.2450000047683716,
+              30.5991153717041
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_33",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.71683502197266,
+              -0.05499999225139618,
+              51.67701721191406
+            ],
+            [
+              -122.39375305175781,
+              1.4509124755859375,
+              54.74238204956055
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_34",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.16565704345703,
+              -0.054999999701976776,
+              80.3058853149414
+            ],
+            [
+              -120.44965362548828,
+              1.2978720664978027,
+              84.13592529296875
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_35",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.31013488769531,
+              -0.05500000715255737,
+              93.92575073242188
+            ],
+            [
+              -120.37525939941406,
+              1.2450000047683716,
+              98.56855010986328
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_36",
+          "ActualRawBoundsXYZ": [
+            [
+              120.43243408203125,
+              -0.054999999701976776,
+              -91.13550567626953
+            ],
+            [
+              123.19329833984375,
+              1.2450000047683716,
+              -88.03187561035156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_37",
+          "ActualRawBoundsXYZ": [
+            [
+              122.42082214355469,
+              -0.054999999701976776,
+              -58.65647506713867
+            ],
+            [
+              125.55362701416016,
+              1.2450000047683716,
+              -55.49739074707031
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_38",
+          "ActualRawBoundsXYZ": [
+            [
+              122.28607177734375,
+              -0.054999999701976776,
+              -47.49762725830078
+            ],
+            [
+              125.59661102294922,
+              1.2450000047683716,
+              -43.70900344848633
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_39",
+          "ActualRawBoundsXYZ": [
+            [
+              122.60355377197266,
+              -0.05499999225139618,
+              -27.753931045532227
+            ],
+            [
+              125.44258117675781,
+              1.5513062477111816,
+              -23.160066604614258
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_40",
+          "ActualRawBoundsXYZ": [
+            [
+              122.57942199707031,
+              -0.054999999701976776,
+              26.67852783203125
+            ],
+            [
+              125.47881317138672,
+              1.2450000047683716,
+              29.49382209777832
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_41",
+          "ActualRawBoundsXYZ": [
+            [
+              120.93340301513672,
+              -0.05500000715255737,
+              50.32204818725586
+            ],
+            [
+              124.25621795654297,
+              1.392630934715271,
+              53.68826675415039
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_42",
+          "ActualRawBoundsXYZ": [
+            [
+              120.44364166259766,
+              -0.05500001460313797,
+              82.46734619140625
+            ],
+            [
+              123.1662826538086,
+              1.2450000047683716,
+              86.18168640136719
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_43",
+          "ActualRawBoundsXYZ": [
+            [
+              120.24879455566406,
+              -0.05500000715255737,
+              92.88980865478516
+            ],
+            [
+              123.33920288085938,
+              1.2450000047683716,
+              97.21525573730469
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_44",
+          "ActualRawBoundsXYZ": [
+            [
+              -57.25960922241211,
+              -0.05499999225139618,
+              -102.80718231201172
+            ],
+            [
+              -54.698692321777344,
+              0.9661779999732971,
+              -101.16873168945312
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_45",
+          "ActualRawBoundsXYZ": [
+            [
+              -18.17186737060547,
+              -0.054999999701976776,
+              -102.79915618896484
+            ],
+            [
+              -15.629803657531738,
+              0.9019085168838501,
+              -101.2701187133789
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_46",
+          "ActualRawBoundsXYZ": [
+            [
+              16.624435424804688,
+              -0.054999999701976776,
+              -102.85749816894531
+            ],
+            [
+              19.132484436035156,
+              0.7497887015342712,
+              -101.21703338623047
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_47",
+          "ActualRawBoundsXYZ": [
+            [
+              55.80852127075195,
+              -0.05500000715255737,
+              -102.21546173095703
+            ],
+            [
+              58.41401290893555,
+              1.5327808856964111,
+              -100.64741516113281
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_48",
+          "ActualRawBoundsXYZ": [
+            [
+              -57.31854248046875,
+              -0.054999999701976776,
+              101.16792297363281
+            ],
+            [
+              -54.645538330078125,
+              1.1775717735290527,
+              102.87348937988281
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_49",
+          "ActualRawBoundsXYZ": [
+            [
+              -18.062145233154297,
+              -0.05500000715255737,
+              101.25741577148438
+            ],
+            [
+              -15.510285377502441,
+              1.3007360696792603,
+              102.8162612915039
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_50",
+          "ActualRawBoundsXYZ": [
+            [
+              16.479324340820312,
+              -0.05500000715255737,
+              101.23863983154297
+            ],
+            [
+              18.954090118408203,
+              0.9087754487991333,
+              102.71775817871094
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_51",
+          "ActualRawBoundsXYZ": [
+            [
+              55.76457214355469,
+              -0.05500000715255737,
+              101.1087875366211
+            ],
+            [
+              58.318058013916016,
+              1.1759973764419556,
+              102.7939453125
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 180,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        }
+      ]
+    },
+    {
+      "Family": "IslandOrganicGardenAccents",
+      "Tier": "Near",
+      "ActualRawSHA256": "07628efa36c07f73704abea7731fa96210fff2fd2b1bfc3291f2f6ffc69b14fd",
+      "ActualTriangleCount": 55220,
+      "MaximumMeshTriangles": 2550,
+      "ActualMeshLeaves": 52,
+      "ActualXZVertexMinimumLandEdgeMargin": 1.0698480149313538,
+      "ActualRows": [
+        {
+          "Id": "SideOrganicGarden_52",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.73404693603516,
+              -0.03500000014901161,
+              -88.43925476074219
+            ],
+            [
+              -117.14205169677734,
+              6.086233615875244,
+              -82.96990203857422
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 687,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_53",
+          "ActualRawBoundsXYZ": [
+            [
+              -122.02616119384766,
+              -0.03500000759959221,
+              -56.620567321777344
+            ],
+            [
+              -117.01786041259766,
+              1.3037641048431396,
+              -51.618568420410156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_54",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.12163543701172,
+              -0.03500000759959221,
+              -32.38199234008789
+            ],
+            [
+              -116.11634826660156,
+              1.320081353187561,
+              -27.37999153137207
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_55",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.18894958496094,
+              -0.03500000759959221,
+              25.322656631469727
+            ],
+            [
+              -116.2392578125,
+              6.121942043304443,
+              30.40406036376953
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 687,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_56",
+          "ActualRawBoundsXYZ": [
+            [
+              -122.08610534667969,
+              -0.03500000014901161,
+              58.11676788330078
+            ],
+            [
+              -117.08745574951172,
+              1.2683329582214355,
+              63.11973190307617
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_57",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.68252563476562,
+              -0.03500000014901161,
+              87.74596405029297
+            ],
+            [
+              -117.3735122680664,
+              1.3005266189575195,
+              92.04768371582031
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_58",
+          "ActualRawBoundsXYZ": [
+            [
+              117.01554107666016,
+              -0.03500000759959221,
+              -85.90191650390625
+            ],
+            [
+              121.93034362792969,
+              1.2564127445220947,
+              -80.75499725341797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_59",
+          "ActualRawBoundsXYZ": [
+            [
+              116.13903045654297,
+              -0.03500000014901161,
+              -57.479000091552734
+            ],
+            [
+              121.16036987304688,
+              1.2638992071151733,
+              -52.47700119018555
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_60",
+          "ActualRawBoundsXYZ": [
+            [
+              116.52294921875,
+              -0.03500000759959221,
+              -29.739580154418945
+            ],
+            [
+              120.56965637207031,
+              6.134927272796631,
+              -25.12394142150879
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 687,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_61",
+          "ActualRawBoundsXYZ": [
+            [
+              116.14668273925781,
+              -0.03500000759959221,
+              24.350566864013672
+            ],
+            [
+              120.93928527832031,
+              1.2765294313430786,
+              29.649009704589844
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_62",
+          "ActualRawBoundsXYZ": [
+            [
+              117.04690551757812,
+              -0.03500000014901161,
+              58.05082702636719
+            ],
+            [
+              121.83879852294922,
+              1.123918056488037,
+              63.34992980957031
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_63",
+          "ActualRawBoundsXYZ": [
+            [
+              -52.72034454345703,
+              -0.03500000759959221,
+              -101.93746948242188
+            ],
+            [
+              -49.326595306396484,
+              1.3345094919204712,
+              -99.96946716308594
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_64",
+          "ActualRawBoundsXYZ": [
+            [
+              -22.719690322875977,
+              -0.03500000759959221,
+              -103.16329956054688
+            ],
+            [
+              -19.385358810424805,
+              1.323461890220642,
+              -101.13758850097656
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_65",
+          "ActualRawBoundsXYZ": [
+            [
+              23.290414810180664,
+              -0.03500000759959221,
+              -102.03189086914062
+            ],
+            [
+              26.696748733520508,
+              1.3011506795883179,
+              -100.06388854980469
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_66",
+          "ActualRawBoundsXYZ": [
+            [
+              60.515464782714844,
+              -0.03500000014901161,
+              -102.0867919921875
+            ],
+            [
+              63.63146209716797,
+              1.2698173522949219,
+              -99.94414520263672
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_67",
+          "ActualRawBoundsXYZ": [
+            [
+              -51.4827766418457,
+              -0.03500000014901161,
+              100.04412078857422
+            ],
+            [
+              -48.36677551269531,
+              1.2463325262069702,
+              102.1932601928711
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_68",
+          "ActualRawBoundsXYZ": [
+            [
+              -24.706811904907227,
+              -0.03500000014901161,
+              101.08782958984375
+            ],
+            [
+              -21.29973793029785,
+              1.3196927309036255,
+              103.05583190917969
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_69",
+          "ActualRawBoundsXYZ": [
+            [
+              25.349140167236328,
+              -0.03500000759959221,
+              99.84915924072266
+            ],
+            [
+              28.72334098815918,
+              1.3122217655181885,
+              101.83358001708984
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_70",
+          "ActualRawBoundsXYZ": [
+            [
+              49.49363327026367,
+              -0.03500000014901161,
+              99.83696746826172
+            ],
+            [
+              52.673336029052734,
+              1.273213505744934,
+              101.95345306396484
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_71",
+          "ActualRawBoundsXYZ": [
+            [
+              -107.38737487792969,
+              -0.03500000759959221,
+              -13.901350021362305
+            ],
+            [
+              -104.6813735961914,
+              0.7954401969909668,
+              -12.109336853027344
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_72",
+          "ActualRawBoundsXYZ": [
+            [
+              -59.69306564331055,
+              -0.03500000759959221,
+              -14.006026268005371
+            ],
+            [
+              -56.3232307434082,
+              0.811777651309967,
+              -12.087225914001465
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_73",
+          "ActualRawBoundsXYZ": [
+            [
+              -9.445816040039062,
+              -0.03500000014901161,
+              -13.897615432739258
+            ],
+            [
+              -5.985415458679199,
+              0.704865574836731,
+              -12.104324340820312
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_74",
+          "ActualRawBoundsXYZ": [
+            [
+              18.515974044799805,
+              -0.03500000759959221,
+              -13.912679672241211
+            ],
+            [
+              21.474315643310547,
+              0.7755193710327148,
+              -11.993880271911621
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_75",
+          "ActualRawBoundsXYZ": [
+            [
+              57.53359603881836,
+              -0.03500000759959221,
+              -13.896186828613281
+            ],
+            [
+              60.616798400878906,
+              0.8039364218711853,
+              -12.102863311767578
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_76",
+          "ActualRawBoundsXYZ": [
+            [
+              96.20222473144531,
+              -0.03500000759959221,
+              -12.63526725769043
+            ],
+            [
+              99.91068267822266,
+              0.820481538772583,
+              -10.665031433105469
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_77",
+          "ActualRawBoundsXYZ": [
+            [
+              -93.45301818847656,
+              -0.03500000759959221,
+              12.141240119934082
+            ],
+            [
+              -90.50596618652344,
+              0.761161744594574,
+              13.78123950958252
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_78",
+          "ActualRawBoundsXYZ": [
+            [
+              -62.45738220214844,
+              -0.03500000014901161,
+              12.325119972229004
+            ],
+            [
+              -59.30675506591797,
+              0.8365544676780701,
+              14.387151718139648
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_79",
+          "ActualRawBoundsXYZ": [
+            [
+              -16.912328720092773,
+              -0.03500000759959221,
+              11.112770080566406
+            ],
+            [
+              -13.191983222961426,
+              0.8284428715705872,
+              12.787271499633789
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_80",
+          "ActualRawBoundsXYZ": [
+            [
+              19.51228904724121,
+              -0.03500000759959221,
+              11.811994552612305
+            ],
+            [
+              22.468774795532227,
+              0.7922535538673401,
+              13.730794906616211
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_81",
+          "ActualRawBoundsXYZ": [
+            [
+              57.2990837097168,
+              -0.03500000014901161,
+              11.787531852722168
+            ],
+            [
+              60.66032409667969,
+              0.8282559514045715,
+              13.427532196044922
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_82",
+          "ActualRawBoundsXYZ": [
+            [
+              96.1844253540039,
+              -0.03500000759959221,
+              10.803107261657715
+            ],
+            [
+              99.78187561035156,
+              0.8340809345245361,
+              12.842079162597656
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 1041,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        }
+      ]
+    },
+    {
+      "Family": "IslandOrganicShoreSand",
+      "Tier": "_LOD1",
+      "ActualRawSHA256": "b88bf6a41bf9616971f0fc01d55c4f449f76340c83a9b67de2139a420d56000a",
+      "ActualTriangleCount": 1620,
+      "MaximumMeshTriangles": 168,
+      "ActualMeshLeaves": 16,
+      "ActualXZVertexMinimumLandEdgeMargin": 0.4521734878966011,
+      "ActualRows": [
+        {
+          "Id": "SideScallop_01",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.33804321289062,
+              0.006499992683529854,
+              -96.54443359375
+            ],
+            [
+              -120.238037109375,
+              0.006500007584691048,
+              -89.492431640625
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_02",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.52224731445312,
+              0.006499985232949257,
+              -84.70323944091797
+            ],
+            [
+              -117.84784698486328,
+              0.006500015035271645,
+              -73.91204071044922
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_03",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.81608581542969,
+              0.006499992683529854,
+              -61.05804443359375
+            ],
+            [
+              -119.6664810180664,
+              0.006500007584691048,
+              -52.759647369384766
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_04",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.5888442993164,
+              0.006499992683529854,
+              -37.90291213989258
+            ],
+            [
+              -119.96405029296875,
+              0.03149999678134918,
+              -25.865310668945312
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_05",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.3421630859375,
+              0.006499992683529854,
+              20.037269592285156
+            ],
+            [
+              -120.2421646118164,
+              0.006500007584691048,
+              29.582069396972656
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_06",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.95600128173828,
+              0.006499992683529854,
+              45.51328659057617
+            ],
+            [
+              -119.28160095214844,
+              0.006500007584691048,
+              52.56528854370117
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_07",
+          "ActualRawBoundsXYZ": [
+            [
+              -124.0939712524414,
+              0.006499992683529854,
+              69.42129516601562
+            ],
+            [
+              -118.94437408447266,
+              0.03150000423192978,
+              80.21249389648438
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_08",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.7155532836914,
+              0.006499985232949257,
+              87.54847717285156
+            ],
+            [
+              -119.09075927734375,
+              0.006500015035271645,
+              95.84687805175781
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_09",
+          "ActualRawBoundsXYZ": [
+            [
+              118.98898315429688,
+              0.006499992683529854,
+              -94.80949401855469
+            ],
+            [
+              123.61378479003906,
+              0.006500007584691048,
+              -87.75749969482422
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_10",
+          "ActualRawBoundsXYZ": [
+            [
+              120.06459045410156,
+              0.006499992683529854,
+              -82.45870208740234
+            ],
+            [
+              124.16458892822266,
+              0.03149999678134918,
+              -71.6675033569336
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_11",
+          "ActualRawBoundsXYZ": [
+            [
+              119.29268646240234,
+              0.006499992683529854,
+              -59.52370834350586
+            ],
+            [
+              124.96708679199219,
+              0.006500007584691048,
+              -51.22530746459961
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_12",
+          "ActualRawBoundsXYZ": [
+            [
+              119.7389144897461,
+              0.006499985232949257,
+              -36.34348678588867
+            ],
+            [
+              124.88851165771484,
+              0.03150000423192978,
+              -24.30588722229004
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_13",
+          "ActualRawBoundsXYZ": [
+            [
+              119.97099304199219,
+              0.006499985232949257,
+              21.870838165283203
+            ],
+            [
+              124.59579467773438,
+              0.006500007584691048,
+              31.415637969970703
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "SideScallop_14",
+          "ActualRawBoundsXYZ": [
+            [
+              120.05022430419922,
+              0.006499992683529854,
+              47.26249313354492
+            ],
+            [
+              124.15022277832031,
+              0.006500015035271645,
+              54.31449508666992
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "SideScallop_15",
+          "ActualRawBoundsXYZ": [
+            [
+              117.90032196044922,
+              0.006499992683529854,
+              71.43401336669922
+            ],
+            [
+              123.57472229003906,
+              0.03149999678134918,
+              82.22521209716797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000089406967165
+        },
+        {
+          "Id": "SideScallop_16",
+          "ActualRawBoundsXYZ": [
+            [
+              118.79862213134766,
+              0.006499992683529854,
+              89.84861755371094
+            ],
+            [
+              123.9482192993164,
+              0.006500007584691048,
+              98.14701843261719
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_17",
+          "ActualRawBoundsXYZ": [
+            [
+              -77.94401550292969,
+              0.006499992683529854,
+              -101.72640991210938
+            ],
+            [
+              -69.95721435546875,
+              0.006500015035271645,
+              -99.47960662841797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_18",
+          "ActualRawBoundsXYZ": [
+            [
+              -59.54216766357422,
+              0.006499985232949257,
+              -103.410400390625
+            ],
+            [
+              -50.456565856933594,
+              0.006500015035271645,
+              -100.7208023071289
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_19",
+          "ActualRawBoundsXYZ": [
+            [
+              -29.081350326538086,
+              0.006499985232949257,
+              -102.94596099853516
+            ],
+            [
+              -18.896949768066406,
+              0.006500007584691048,
+              -101.14196014404297
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_20",
+          "ActualRawBoundsXYZ": [
+            [
+              1.6905854940414429,
+              0.006499985232949257,
+              -103.0905990600586
+            ],
+            [
+              8.578585624694824,
+              0.006500007584691048,
+              -100.84380340576172
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_21",
+          "ActualRawBoundsXYZ": [
+            [
+              26.188936233520508,
+              0.006499992683529854,
+              -102.52171325683594
+            ],
+            [
+              34.17573547363281,
+              0.006500007584691048,
+              -99.83210754394531
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_22",
+          "ActualRawBoundsXYZ": [
+            [
+              56.617801666259766,
+              0.006499992683529854,
+              -102.8716812133789
+            ],
+            [
+              65.70339965820312,
+              0.006500015035271645,
+              -101.06768035888672
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_23",
+          "ActualRawBoundsXYZ": [
+            [
+              -59.70250701904297,
+              0.006499992683529854,
+              100.70067596435547
+            ],
+            [
+              -50.61690902709961,
+              0.006500007584691048,
+              103.39027404785156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_24",
+          "ActualRawBoundsXYZ": [
+            [
+              -29.079622268676758,
+              0.006499992683529854,
+              101.1419448852539
+            ],
+            [
+              -18.895221710205078,
+              0.006500007584691048,
+              102.9459457397461
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_25",
+          "ActualRawBoundsXYZ": [
+            [
+              1.7103623151779175,
+              0.006499985232949257,
+              100.89823150634766
+            ],
+            [
+              8.59836196899414,
+              0.006500007584691048,
+              103.14502716064453
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.0065000149011611935
+        },
+        {
+          "Id": "NorthSouthSandyLobe_26",
+          "ActualRawBoundsXYZ": [
+            [
+              25.993574142456055,
+              0.006499992683529854,
+              100.72064971923828
+            ],
+            [
+              33.98037338256836,
+              0.006500015035271645,
+              103.4102554321289
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        },
+        {
+          "Id": "NorthSouthSandyLobe_27",
+          "ActualRawBoundsXYZ": [
+            [
+              56.29719924926758,
+              0.006499985232949257,
+              100.2675552368164
+            ],
+            [
+              65.38279724121094,
+              0.006500015035271645,
+              102.0715560913086
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 37,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0.006500007450580597
+        }
+      ]
+    },
+    {
+      "Family": "IslandCoastalRockEdgeArt",
+      "Tier": "_LOD1",
+      "ActualRawSHA256": "01776a65ad9fcf79cd81709f387284833c043483c85e6c5f283630bf0d5f2462",
+      "ActualTriangleCount": 2880,
+      "MaximumMeshTriangles": 210,
+      "ActualMeshLeaves": 20,
+      "ActualXZVertexMinimumLandEdgeMargin": 0.8944774729327982,
+      "ActualRows": [
+        {
+          "Id": "SideCoastalRock_28",
+          "ActualRawBoundsXYZ": [
+            [
+              -122.79866790771484,
+              -0.054999999701976776,
+              -93.20039367675781
+            ],
+            [
+              -120.46501922607422,
+              1.3542624711990356,
+              -90.41401672363281
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_29",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.44435119628906,
+              -0.054999999701976776,
+              -64.34524536132812
+            ],
+            [
+              -122.60872650146484,
+              1.326888084411621,
+              -61.212459564208984
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_30",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.4426040649414,
+              -0.054999999701976776,
+              -49.18300247192383
+            ],
+            [
+              -122.54621124267578,
+              1.2566896677017212,
+              -45.656246185302734
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_31",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.26937103271484,
+              -0.054999999701976776,
+              -29.644861221313477
+            ],
+            [
+              -122.7064208984375,
+              1.2450000047683716,
+              -25.681156158447266
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_32",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.22151947021484,
+              -0.05499999225139618,
+              28.107177734375
+            ],
+            [
+              -122.5018081665039,
+              1.2450000047683716,
+              30.666194915771484
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_33",
+          "ActualRawBoundsXYZ": [
+            [
+              -125.45299530029297,
+              -0.05499999225139618,
+              51.7069091796875
+            ],
+            [
+              -122.46842956542969,
+              1.4509124755859375,
+              54.76176452636719
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_34",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.01042938232422,
+              -0.054999999701976776,
+              80.8102035522461
+            ],
+            [
+              -120.4260025024414,
+              1.2978720664978027,
+              84.0749282836914
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_35",
+          "ActualRawBoundsXYZ": [
+            [
+              -123.29195404052734,
+              -0.05500000715255737,
+              94.0994644165039
+            ],
+            [
+              -120.69293975830078,
+              1.2450000047683716,
+              98.17542266845703
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_36",
+          "ActualRawBoundsXYZ": [
+            [
+              120.38510131835938,
+              -0.054999999701976776,
+              -91.04601287841797
+            ],
+            [
+              122.83366394042969,
+              1.2450000047683716,
+              -88.20125579833984
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_37",
+          "ActualRawBoundsXYZ": [
+            [
+              122.57561492919922,
+              -0.054999999701976776,
+              -58.593971252441406
+            ],
+            [
+              125.18609619140625,
+              1.2450000047683716,
+              -55.44252014160156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_38",
+          "ActualRawBoundsXYZ": [
+            [
+              122.68146514892578,
+              -0.054999999701976776,
+              -47.60570526123047
+            ],
+            [
+              125.577880859375,
+              1.2450000047683716,
+              -44.14051055908203
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_39",
+          "ActualRawBoundsXYZ": [
+            [
+              122.50340270996094,
+              -0.05499999225139618,
+              -27.561946868896484
+            ],
+            [
+              125.07317352294922,
+              1.5513062477111816,
+              -23.258085250854492
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_40",
+          "ActualRawBoundsXYZ": [
+            [
+              122.49385833740234,
+              -0.054999999701976776,
+              26.71798324584961
+            ],
+            [
+              125.06855773925781,
+              1.2450000047683716,
+              29.23343276977539
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_41",
+          "ActualRawBoundsXYZ": [
+            [
+              121.5353012084961,
+              -0.05500000715255737,
+              50.30403518676758
+            ],
+            [
+              124.49434661865234,
+              1.392630934715271,
+              53.452571868896484
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_42",
+          "ActualRawBoundsXYZ": [
+            [
+              120.58209228515625,
+              -0.05500001460313797,
+              82.83753204345703
+            ],
+            [
+              123.11592102050781,
+              1.2450000047683716,
+              86.39934539794922
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideCoastalRock_43",
+          "ActualRawBoundsXYZ": [
+            [
+              120.53589630126953,
+              -0.05500000715255737,
+              93.40645599365234
+            ],
+            [
+              123.30155944824219,
+              1.2450000047683716,
+              97.22028350830078
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_44",
+          "ActualRawBoundsXYZ": [
+            [
+              -57.36963653564453,
+              -0.05499999225139618,
+              -102.80061340332031
+            ],
+            [
+              -54.95757293701172,
+              0.962559700012207,
+              -101.30265045166016
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_45",
+          "ActualRawBoundsXYZ": [
+            [
+              -17.74673080444336,
+              -0.054999999701976776,
+              -102.81906127929688
+            ],
+            [
+              -15.592860221862793,
+              0.9019085168838501,
+              -101.35255432128906
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_46",
+          "ActualRawBoundsXYZ": [
+            [
+              16.717802047729492,
+              -0.054999999701976776,
+              -102.6708984375
+            ],
+            [
+              19.137279510498047,
+              0.7497887015342712,
+              -101.1913070678711
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_47",
+          "ActualRawBoundsXYZ": [
+            [
+              55.918426513671875,
+              -0.05500000715255737,
+              -102.23286437988281
+            ],
+            [
+              58.21625518798828,
+              1.5327808856964111,
+              -100.79242706298828
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_48",
+          "ActualRawBoundsXYZ": [
+            [
+              -57.34041976928711,
+              -0.054999999701976776,
+              101.25529479980469
+            ],
+            [
+              -54.8004150390625,
+              1.1775717735290527,
+              102.6614990234375
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_49",
+          "ActualRawBoundsXYZ": [
+            [
+              -17.89056396484375,
+              -0.05500000715255737,
+              101.24044799804688
+            ],
+            [
+              -15.542981147766113,
+              1.3007360696792603,
+              102.59071350097656
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_50",
+          "ActualRawBoundsXYZ": [
+            [
+              16.813562393188477,
+              -0.05500000715255737,
+              101.2140884399414
+            ],
+            [
+              19.009124755859375,
+              0.625,
+              102.6968002319336
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackCoastalRock_51",
+          "ActualRawBoundsXYZ": [
+            [
+              55.723506927490234,
+              -0.05500000715255737,
+              101.11085510253906
+            ],
+            [
+              58.349178314208984,
+              1.1759973764419556,
+              102.68492126464844
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 68,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        }
+      ]
+    },
+    {
+      "Family": "IslandOrganicGardenAccents",
+      "Tier": "_LOD1",
+      "ActualRawSHA256": "0eb4db1b499d2ef403540c3571b2d7f94bd7c95726a455f4917ef1f922fe407b",
+      "ActualTriangleCount": 27768,
+      "MaximumMeshTriangles": 1350,
+      "ActualMeshLeaves": 52,
+      "ActualXZVertexMinimumLandEdgeMargin": 1.1194990891365122,
+      "ActualRows": [
+        {
+          "Id": "SideOrganicGarden_52",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.73404693603516,
+              -0.03500000759959221,
+              -88.20463562011719
+            ],
+            [
+              -117.14205169677734,
+              6.086233615875244,
+              -83.20263671875
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 317,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_53",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.82374572753906,
+              -0.03500000014901161,
+              -56.620567321777344
+            ],
+            [
+              -117.23175048828125,
+              1.3037641048431396,
+              -51.618568420410156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_54",
+          "ActualRawBoundsXYZ": [
+            [
+              -120.92134857177734,
+              -0.03500000014901161,
+              -32.38199234008789
+            ],
+            [
+              -116.329345703125,
+              1.320081353187561,
+              -27.37999153137207
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_55",
+          "ActualRawBoundsXYZ": [
+            [
+              -120.99696350097656,
+              -0.03500000759959221,
+              25.390363693237305
+            ],
+            [
+              -116.40496826171875,
+              6.110697269439697,
+              30.392362594604492
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 317,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_56",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.875244140625,
+              -0.03500000014901161,
+              58.11676788330078
+            ],
+            [
+              -117.28324127197266,
+              1.218267798423767,
+              63.11876678466797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_57",
+          "ActualRawBoundsXYZ": [
+            [
+              -121.50708770751953,
+              -0.035000015050172806,
+              87.74596405029297
+            ],
+            [
+              -117.55796813964844,
+              1.3005266189575195,
+              92.04768371582031
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_58",
+          "ActualRawBoundsXYZ": [
+            [
+              117.19273376464844,
+              -0.03500000759959221,
+              -85.80313110351562
+            ],
+            [
+              121.78473663330078,
+              1.2564127445220947,
+              -80.80113220214844
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_59",
+          "ActualRawBoundsXYZ": [
+            [
+              116.353759765625,
+              -0.03500000014901161,
+              -57.479000091552734
+            ],
+            [
+              120.94576263427734,
+              1.1845988035202026,
+              -52.47700119018555
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_60",
+          "ActualRawBoundsXYZ": [
+            [
+              116.5929946899414,
+              -0.035000015050172806,
+              -29.596607208251953
+            ],
+            [
+              120.5421142578125,
+              6.134927272796631,
+              -25.29488754272461
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 317,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_61",
+          "ActualRawBoundsXYZ": [
+            [
+              116.26891326904297,
+              -0.03500000759959221,
+              24.478336334228516
+            ],
+            [
+              120.86091613769531,
+              1.2629570960998535,
+              29.480337142944336
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "SideOrganicGarden_62",
+          "ActualRawBoundsXYZ": [
+            [
+              117.16881561279297,
+              -0.03500000014901161,
+              58.21979522705078
+            ],
+            [
+              121.76081085205078,
+              1.0909889936447144,
+              63.22179412841797
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_63",
+          "ActualRawBoundsXYZ": [
+            [
+              -52.57666015625,
+              -0.03500000014901161,
+              -101.93746948242188
+            ],
+            [
+              -49.46065902709961,
+              1.3345094919204712,
+              -99.96946716308594
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_64",
+          "ActualRawBoundsXYZ": [
+            [
+              -22.59975814819336,
+              -0.03500000759959221,
+              -103.12410736083984
+            ],
+            [
+              -19.4837589263916,
+              1.323461890220642,
+              -101.1561050415039
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_65",
+          "ActualRawBoundsXYZ": [
+            [
+              23.43689727783203,
+              -0.03500000759959221,
+              -102.03189086914062
+            ],
+            [
+              26.55289649963379,
+              1.3011506795883179,
+              -100.06388854980469
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_66",
+          "ActualRawBoundsXYZ": [
+            [
+              60.515464782714844,
+              -0.03500000759959221,
+              -101.99629974365234
+            ],
+            [
+              63.63146209716797,
+              1.2698173522949219,
+              -100.0282974243164
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_67",
+          "ActualRawBoundsXYZ": [
+            [
+              -51.4827766418457,
+              -0.03500000014901161,
+              100.1364517211914
+            ],
+            [
+              -48.36677551269531,
+              1.1656686067581177,
+              102.10445404052734
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_68",
+          "ActualRawBoundsXYZ": [
+            [
+              -24.560604095458984,
+              -0.03500000014901161,
+              101.08782958984375
+            ],
+            [
+              -21.444602966308594,
+              1.3196927309036255,
+              103.05583190917969
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_69",
+          "ActualRawBoundsXYZ": [
+            [
+              25.47081184387207,
+              -0.03500000759959221,
+              99.86558532714844
+            ],
+            [
+              28.58681297302246,
+              1.3122217655181885,
+              101.83358001708984
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "BackMixedLowGarden_70",
+          "ActualRawBoundsXYZ": [
+            [
+              49.50837326049805,
+              -0.03500000014901161,
+              99.90518188476562
+            ],
+            [
+              52.62437438964844,
+              1.273213505744934,
+              101.87318420410156
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_71",
+          "ActualRawBoundsXYZ": [
+            [
+              -107.38737487792969,
+              -0.03500000759959221,
+              -13.824248313903809
+            ],
+            [
+              -104.6813735961914,
+              0.7954401969909668,
+              -12.184247970581055
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_72",
+          "ActualRawBoundsXYZ": [
+            [
+              -59.54807662963867,
+              -0.03500000759959221,
+              -14.006026268005371
+            ],
+            [
+              -56.46487808227539,
+              0.811777651309967,
+              -12.087225914001465
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_73",
+          "ActualRawBoundsXYZ": [
+            [
+              -9.445816040039062,
+              -0.03500000759959221,
+              -13.820771217346191
+            ],
+            [
+              -5.985415458679199,
+              0.704865574836731,
+              -12.180770874023438
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_74",
+          "ActualRawBoundsXYZ": [
+            [
+              18.643138885498047,
+              -0.03500000759959221,
+              -13.912679672241211
+            ],
+            [
+              21.349140167236328,
+              0.7136597633361816,
+              -11.993880271911621
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_75",
+          "ActualRawBoundsXYZ": [
+            [
+              57.53359603881836,
+              -0.03500000759959221,
+              -13.819622993469238
+            ],
+            [
+              60.616798400878906,
+              0.7171520590782166,
+              -12.179622650146484
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_76",
+          "ActualRawBoundsXYZ": [
+            [
+              96.31468200683594,
+              -0.03500000759959221,
+              -12.619766235351562
+            ],
+            [
+              99.77508544921875,
+              0.8175450563430786,
+              -10.700966835021973
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_77",
+          "ActualRawBoundsXYZ": [
+            [
+              -93.3366928100586,
+              -0.03500000759959221,
+              12.141240119934082
+            ],
+            [
+              -90.63069915771484,
+              0.761161744594574,
+              13.78123950958252
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_78",
+          "ActualRawBoundsXYZ": [
+            [
+              -62.4068489074707,
+              -0.03500000014901161,
+              12.40273380279541
+            ],
+            [
+              -59.32365036010742,
+              0.8365544676780701,
+              14.321533203125
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_79",
+          "ActualRawBoundsXYZ": [
+            [
+              -16.771665573120117,
+              -0.03500000759959221,
+              11.121039390563965
+            ],
+            [
+              -13.31126594543457,
+              0.8284428715705872,
+              12.761039733886719
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_80",
+          "ActualRawBoundsXYZ": [
+            [
+              19.63947296142578,
+              -0.03500000014901161,
+              11.811994552612305
+            ],
+            [
+              22.34547233581543,
+              0.7919827103614807,
+              13.730794906616211
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_81",
+          "ActualRawBoundsXYZ": [
+            [
+              57.442264556884766,
+              -0.03500000014901161,
+              11.787531852722168
+            ],
+            [
+              60.52546310424805,
+              0.7368038892745972,
+              13.427532196044922
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        },
+        {
+          "Id": "PublicLayeredFlowerPocket_82",
+          "ActualRawBoundsXYZ": [
+            [
+              96.23590850830078,
+              -0.03500000759959221,
+              10.855692863464355
+            ],
+            [
+              99.6963119506836,
+              0.8340809345245361,
+              12.774493217468262
+            ]
+          ],
+          "ActualGroundSupportVertexTests": 534,
+          "ActualContinuousRouteSweeps": 24,
+          "ActualMaxSandGradeOffset": 0
+        }
+      ]
+    }
+  ]
+}

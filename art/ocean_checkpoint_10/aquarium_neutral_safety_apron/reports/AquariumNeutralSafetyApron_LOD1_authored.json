@@ -1,0 +1,75 @@
+{
+  "ExactNativeSourceWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactNativeSourceWorldBuilderSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+  "ExactUnifiedBuildingPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "PlotSafetyFoundationNativeLocalCenter": [
+    0,
+    -0.13,
+    0
+  ],
+  "PlotSafetyFoundationExactNativeSize": [
+    72,
+    0.34,
+    82
+  ],
+  "ActualNewNeutralUnpaidArtOnly": true,
+  "VisualGroundFootingOnlyLocalY": [
+    -0.345,
+    -0.29
+  ],
+  "NativePhysicalProxyExactDimensionsUnchanged": true,
+  "VisualUnbuiltInteriorSubstrateTopLocalY": 0.017,
+  "ActualPaidFoundationTopSourceY": 0.04,
+  "ActualPaidFoundationVisibleYMargin": 0.023,
+  "ExteriorNeutralSafetyApronTopUnchangedLocalY": 0.049,
+  "NativeStudioVerified": false,
+  "NoNewGameplayOrCollisionAuthority": true,
+  "NoFreePaidInteriorOrDecor": true,
+  "SourceArtistRootLocalDatum": [
+    0,
+    0,
+    0
+  ],
+  "ActualSourceArtBoundsBlender": [
+    [
+      -36.0,
+      -41.0,
+      -0.3449999988079071
+    ],
+    [
+      36.0,
+      41.0,
+      0.04899999871850014
+    ]
+  ],
+  "ExactBlendSHA256": "0aa5555946611b7e5afeaa9e3a1b96fec34ba98026982ec4414639829bd1b2a8",
+  "ExactGLBSHA256": "340e795157b8d1e54eaed4e07441356c4556cfe3e918becd12676dc327c2142b",
+  "TotalTriangles": 228,
+  "MaxIndividualMeshTriangles": 72,
+  "Meshes": [
+    {
+      "Name": "Hall_NeutralEdgeSand",
+      "Triangles": 36
+    },
+    {
+      "Name": "Hall_NeutralFoundation",
+      "Triangles": 72
+    },
+    {
+      "Name": "Hall_NeutralFrontApproach",
+      "Triangles": 12
+    },
+    {
+      "Name": "Hall_NeutralFrontApron",
+      "Triangles": 12
+    },
+    {
+      "Name": "Hall_NeutralSideGrass",
+      "Triangles": 36
+    },
+    {
+      "Name": "Hall_NeutralUnbuiltGround",
+      "Triangles": 60
+    }
+  ]
+}

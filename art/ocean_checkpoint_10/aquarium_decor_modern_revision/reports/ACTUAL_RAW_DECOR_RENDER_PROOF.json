@@ -1,0 +1,42 @@
+{
+  "ActualFreshImportedSourceModels": [
+    {
+      "ModelKey": "Decor_RiverPlant",
+      "ActualRawSHA256": "70673162d0e99b1b65d1febdd31a4ca0afe4fa1c1b2d42697b4fac4f5b10aa82",
+      "SourceStudScale": 1,
+      "PreviewPlacementX": -4.35,
+      "NearTriangles": 3736
+    },
+    {
+      "ModelKey": "Decor_ReefCoral",
+      "ActualRawSHA256": "bf2c497710c0a35c8158c84cd797f048a329a5e0340f534ab273f8eb26512c88",
+      "SourceStudScale": 1,
+      "PreviewPlacementX": -1.45,
+      "NearTriangles": 2366
+    },
+    {
+      "ModelKey": "Decor_ViewingBench",
+      "ActualRawSHA256": "9f31f4216281d375a5ba16fa8ddb87bc44c994af0c44712a7d49feaa12abf2b0",
+      "SourceStudScale": 1,
+      "PreviewPlacementX": 1.45,
+      "NearTriangles": 284
+    },
+    {
+      "ModelKey": "Decor_GlowLamp",
+      "ActualRawSHA256": "087cd7ab59deb06fcb9c8b8a780aa49a5e7cc5b218d268d176609c1030207dd1",
+      "SourceStudScale": 1,
+      "PreviewPlacementX": 4.35,
+      "NearTriangles": 1188
+    }
+  ],
+  "NoStudioScreenshot": true,
+  "NoNewModelOrScaleModification": true,
+  "ActualRawRenderedPNG_SHA256": "0e8b3a1e1c307b79f71b1aff56cfd4af151c5fd44839e204df1e5909a24ed8b1",
+  "GroupedContactSHA256": "c109ea7c1ce27f2a3b992f82f87e2241a6aa490c3700abe338f66d8265db7ede",
+  "GroupedContactActualOrderLeftToRight": [
+    "Decor_GlowLamp",
+    "Decor_ViewingBench",
+    "Decor_ReefCoral",
+    "Decor_RiverPlant"
+  ]
+}

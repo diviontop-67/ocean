@@ -1,0 +1,4055 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "NoLiveActivation": true,
+  "TankId": "TankApexA",
+  "GeneratorSHA256": "a8a9df37ab42e3ad26e3eace39abab22b0ffc3aac3798d202ed4651797644a50",
+  "PriorActualApexGeometryGeneratorSHA256": "1b082a3361e881b489ae62668cba74fdd9077b378d6bfeb78c25bb00fcde6a0f",
+  "PriorSourceGeometryVerifiedRawHashes": [
+    "eb2af09e6bd9eec3a771204c34ab375c5760beed159d0bdb01444349747dfef4",
+    "9e296576a67da891e95bedd48f04d36b8bc893faaa2c298d8157d5e12fd1bee5"
+  ],
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactGranularKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "TankOriginPlotXYZ": [
+    0,
+    0.12,
+    13
+  ],
+  "TankYaw": 0,
+  "OuterHalfBlenderXY": [
+    11.14,
+    16
+  ],
+  "MaxArtHeight": 17.73,
+  "WetBoundsBlenderLo": [
+    -9.45,
+    -13.7,
+    7.55
+  ],
+  "WetBoundsBlenderHi": [
+    9.45,
+    13.7,
+    17.05
+  ],
+  "TrueDryArchClearWidth": 5.6,
+  "TrueDryArchClearHeight": 6.4,
+  "IndependentPieceIds": [
+    "Exhibit:TankApexA:LowerRecessedPlinth",
+    "Exhibit:TankApexA:GlassSupportDeckTrim",
+    "Exhibit:TankApexA:ElevatedClearWetDeck",
+    "Exhibit:TankApexA:UpperCrown",
+    "Exhibit:TankApexA:LifeSupportUnit",
+    "Exhibit:TankApexA:WaterFill",
+    "Exhibit:TankApexA:CornerPillar:01",
+    "Exhibit:TankApexA:CornerPillar:02",
+    "Exhibit:TankApexA:CornerPillar:03",
+    "Exhibit:TankApexA:CornerPillar:04",
+    "Exhibit:TankApexA:PortalCheek:01",
+    "Exhibit:TankApexA:PortalCheek:02",
+    "Exhibit:TankApexA:PortalCheek:03",
+    "Exhibit:TankApexA:PortalCheek:04",
+    "Exhibit:TankApexA:DryFloorSection:01",
+    "Exhibit:TankApexA:DryFloorSection:02",
+    "Exhibit:TankApexA:DryFloorSection:03",
+    "Exhibit:TankApexA:DryFloorSection:04",
+    "Exhibit:TankApexA:ArchFrame:01",
+    "Exhibit:TankApexA:ArchFrame:02",
+    "Exhibit:TankApexA:ArchFrame:03",
+    "Exhibit:TankApexA:ArchFrame:04",
+    "Exhibit:TankApexA:ArchFrame:05",
+    "Exhibit:TankApexA:DryArchGlass:01",
+    "Exhibit:TankApexA:DryArchGlass:02",
+    "Exhibit:TankApexA:DryArchGlass:03",
+    "Exhibit:TankApexA:DryArchGlass:04",
+    "Exhibit:TankApexA:LowerReservoirGlass:01",
+    "Exhibit:TankApexA:LowerReservoirGlass:02",
+    "Exhibit:TankApexA:LowerReservoirGlass:03",
+    "Exhibit:TankApexA:LowerReservoirGlass:04",
+    "Exhibit:TankApexA:LowerReservoirGlass:05",
+    "Exhibit:TankApexA:LowerReservoirGlass:06",
+    "Exhibit:TankApexA:LowerReservoirGlass:07",
+    "Exhibit:TankApexA:LowerReservoirGlass:08",
+    "Exhibit:TankApexA:UpperReservoirGlass:01",
+    "Exhibit:TankApexA:UpperReservoirGlass:02",
+    "Exhibit:TankApexA:UpperReservoirGlass:03",
+    "Exhibit:TankApexA:UpperReservoirGlass:04",
+    "Exhibit:TankApexA:UpperReservoirGlass:05",
+    "Exhibit:TankApexA:UpperReservoirGlass:06",
+    "Exhibit:TankApexA:UpperReservoirGlass:07",
+    "Exhibit:TankApexA:UpperReservoirGlass:08",
+    "Exhibit:TankApexA:LowerPearlInlay",
+    "Exhibit:TankApexA:UpperPearlLip",
+    "Exhibit:TankApexA:UpperSlimAccent",
+    "Exhibit:TankApexA:IdentityPlaque",
+    "Exhibit:TankApexA:SideSubstrate:01",
+    "Exhibit:TankApexA:SideSubstrate:02",
+    "Exhibit:TankApexA:TunnelRimLight:01",
+    "Exhibit:TankApexA:TunnelRimLight:02",
+    "Exhibit:TankApexA:FloorGuide:01",
+    "Exhibit:TankApexA:FloorGuide:02",
+    "Exhibit:TankApexA:SideGuideLight:01",
+    "Exhibit:TankApexA:SideGuideLight:02",
+    "Exhibit:TankApexA:SideGuideLight:03",
+    "Exhibit:TankApexA:SideGuideLight:04",
+    "Exhibit:TankApexA:SideGuideLight:05",
+    "Exhibit:TankApexA:SideGuideLight:06",
+    "Exhibit:TankApexA:SideGuideLight:07",
+    "Exhibit:TankApexA:SideGuideLight:08",
+    "Exhibit:TankApexA:WetPerimeterLight:01",
+    "Exhibit:TankApexA:WetPerimeterLight:02",
+    "Exhibit:TankApexA:WetPerimeterLight:03",
+    "Exhibit:TankApexA:WetPerimeterLight:04",
+    "Exhibit:TankApexA:WetPerimeterLight:05",
+    "Exhibit:TankApexA:WetPerimeterLight:06",
+    "Exhibit:TankApexA:WetPerimeterLight:07",
+    "Exhibit:TankApexA:WetPerimeterLight:08",
+    "Exhibit:TankApexA:SideRock:01:01",
+    "Exhibit:TankApexA:SideRock:01:02",
+    "Exhibit:TankApexA:SideRock:01:03",
+    "Exhibit:TankApexA:SideRock:01:04",
+    "Exhibit:TankApexA:SideRock:01:05",
+    "Exhibit:TankApexA:SideRock:02:01",
+    "Exhibit:TankApexA:SideRock:02:02",
+    "Exhibit:TankApexA:SideRock:02:03",
+    "Exhibit:TankApexA:SideRock:02:04",
+    "Exhibit:TankApexA:SideRock:02:05"
+  ],
+  "PrivateFunctionalWetRequiredPieceIds": [
+    "Exhibit:TankApexA:LowerRecessedPlinth",
+    "Exhibit:TankApexA:GlassSupportDeckTrim",
+    "Exhibit:TankApexA:ElevatedClearWetDeck",
+    "Exhibit:TankApexA:UpperCrown",
+    "Exhibit:TankApexA:LifeSupportUnit",
+    "Exhibit:TankApexA:WaterFill",
+    "Exhibit:TankApexA:CornerPillar:01",
+    "Exhibit:TankApexA:CornerPillar:02",
+    "Exhibit:TankApexA:CornerPillar:03",
+    "Exhibit:TankApexA:CornerPillar:04",
+    "Exhibit:TankApexA:PortalCheek:01",
+    "Exhibit:TankApexA:PortalCheek:02",
+    "Exhibit:TankApexA:PortalCheek:03",
+    "Exhibit:TankApexA:PortalCheek:04",
+    "Exhibit:TankApexA:DryFloorSection:01",
+    "Exhibit:TankApexA:DryFloorSection:02",
+    "Exhibit:TankApexA:DryFloorSection:03",
+    "Exhibit:TankApexA:DryFloorSection:04",
+    "Exhibit:TankApexA:ArchFrame:01",
+    "Exhibit:TankApexA:ArchFrame:02",
+    "Exhibit:TankApexA:ArchFrame:03",
+    "Exhibit:TankApexA:ArchFrame:04",
+    "Exhibit:TankApexA:ArchFrame:05",
+    "Exhibit:TankApexA:DryArchGlass:01",
+    "Exhibit:TankApexA:DryArchGlass:02",
+    "Exhibit:TankApexA:DryArchGlass:03",
+    "Exhibit:TankApexA:DryArchGlass:04",
+    "Exhibit:TankApexA:LowerReservoirGlass:01",
+    "Exhibit:TankApexA:LowerReservoirGlass:02",
+    "Exhibit:TankApexA:LowerReservoirGlass:03",
+    "Exhibit:TankApexA:LowerReservoirGlass:04",
+    "Exhibit:TankApexA:LowerReservoirGlass:05",
+    "Exhibit:TankApexA:LowerReservoirGlass:06",
+    "Exhibit:TankApexA:LowerReservoirGlass:07",
+    "Exhibit:TankApexA:LowerReservoirGlass:08",
+    "Exhibit:TankApexA:UpperReservoirGlass:01",
+    "Exhibit:TankApexA:UpperReservoirGlass:02",
+    "Exhibit:TankApexA:UpperReservoirGlass:03",
+    "Exhibit:TankApexA:UpperReservoirGlass:04",
+    "Exhibit:TankApexA:UpperReservoirGlass:05",
+    "Exhibit:TankApexA:UpperReservoirGlass:06",
+    "Exhibit:TankApexA:UpperReservoirGlass:07",
+    "Exhibit:TankApexA:UpperReservoirGlass:08"
+  ],
+  "ClearGlassAlpha": 0.022,
+  "ClearElevatedDeckAlpha": 0.025,
+  "ClosedInvisibleSeamCapAlpha": 0,
+  "NoOpaqueMiddleReservoirOrTunnelFrames": true,
+  "InvisibleClearSeatFlange": {
+    "OuterHalf": [
+      10.73,
+      15.84
+    ],
+    "OuterRadius": 1.61,
+    "ZSpan": [
+      7.35,
+      7.4
+    ],
+    "EndSaddleCenterY": [
+      -15.69,
+      15.69
+    ],
+    "EndSaddleSize": [
+      0.24,
+      0.22,
+      0.23
+    ],
+    "EndSaddleZSpan": [
+      7.12,
+      7.35
+    ],
+    "ExistingVisibleDeckGeometryUnchanged": true
+  },
+  "WaterVolumeAlpha": 0.048,
+  "WaterSurfaceAlpha": 0.112,
+  "Near": {
+    "Pieces": {
+      "Exhibit:TankApexA:LowerRecessedPlinth": {
+        "PieceId": "Exhibit:TankApexA:LowerRecessedPlinth",
+        "Role": "LowerRecessedPlinth",
+        "Triangles": 312,
+        "BoundsBlender": [
+          [
+            -11.119999885559082,
+            -15.979999542236328,
+            -0.019999999552965164
+          ],
+          [
+            11.119999885559082,
+            15.979999542236328,
+            0.3100000023841858
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerRecessedPlinth",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerRecessedPlinth.glb",
+        "SHA256": "62f02e78c692a1a9a249a5a5c285fdeb06ad7312029009dce14f2ad9c6534501",
+        "Bytes": 14704
+      },
+      "Exhibit:TankApexA:GlassSupportDeckTrim": {
+        "PieceId": "Exhibit:TankApexA:GlassSupportDeckTrim",
+        "Role": "GlassSupportDeckTrim",
+        "Triangles": 320,
+        "BoundsBlender": [
+          [
+            -11.0,
+            -15.979999542236328,
+            17.18000030517578
+          ],
+          [
+            11.0,
+            15.979999542236328,
+            17.3700008392334
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_GlassSupportDeckTrim",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_GlassSupportDeckTrim.glb",
+        "SHA256": "abcd4648cd86e887b8abc2242de5bc48e83a650a67cbaa3bdfa1a03dbc730a6e",
+        "Bytes": 14336
+      },
+      "Exhibit:TankApexA:ElevatedClearWetDeck": {
+        "PieceId": "Exhibit:TankApexA:ElevatedClearWetDeck",
+        "Role": "ElevatedClearWetDeck",
+        "Triangles": 500,
+        "BoundsBlender": [
+          [
+            -10.729999542236328,
+            -15.84000015258789,
+            7.12000036239624
+          ],
+          [
+            10.729999542236328,
+            15.84000015258789,
+            7.409999847412109
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ElevatedClearWetDeck",
+        "Materials": [
+          "ElevatedClearWetDeck",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ElevatedClearWetDeck.glb",
+        "SHA256": "dcb4533f5abc908742822d180b41a7a032ce6bb2398582c5ec7203fcd570407e",
+        "Bytes": 29268
+      },
+      "Exhibit:TankApexA:UpperCrown": {
+        "PieceId": "Exhibit:TankApexA:UpperCrown",
+        "Role": "UpperCrown",
+        "Triangles": 320,
+        "BoundsBlender": [
+          [
+            -11.140000343322754,
+            -15.989999771118164,
+            17.40999984741211
+          ],
+          [
+            11.140000343322754,
+            15.989999771118164,
+            17.719999313354492
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperCrown",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperCrown.glb",
+        "SHA256": "462e811ad0edaa00bc786663d4cfc30bc1a30d7a8924fed25a14549a684e4e52",
+        "Bytes": 14328
+      },
+      "Exhibit:TankApexA:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankApexA:LifeSupportUnit",
+        "Role": "VisiblePrivateLifeSupport",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            9.899999618530273,
+            -11.425000190734863,
+            0.01500004529953003
+          ],
+          [
+            10.479999542236328,
+            -10.175000190734863,
+            1.4449999332427979
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LifeSupportUnit",
+        "Materials": [
+          "Graphite_Foundation"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LifeSupportUnit.glb",
+        "SHA256": "2429212131fbebefb4c002fe3a875139df195784a4ddd6b3a46d789dcfd9ebaf",
+        "Bytes": 9028
+      },
+      "Exhibit:TankApexA:WaterFill": {
+        "PieceId": "Exhibit:TankApexA:WaterFill",
+        "Role": "SingleActualClearWaterVolumeOutsideDryArch",
+        "Triangles": 264,
+        "BoundsBlender": [
+          [
+            -10.600000381469727,
+            -15.649999618530273,
+            0.07999999821186066
+          ],
+          [
+            10.600000381469727,
+            15.649999618530273,
+            17.389999389648438
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WaterFill",
+        "Materials": [
+          "WaterSurface_TranslucentAqua",
+          "ApexVisibleWaterSurface"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WaterFill.glb",
+        "SHA256": "253f90a032c16a061c8592bce55e73f420f1ada4364c1cdf0673c0b0032de162",
+        "Bytes": 13200
+      },
+      "Exhibit:TankApexA:CornerPillar:01": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:01",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -10.640000343322754,
+            -15.25,
+            0.08000001311302185
+          ],
+          [
+            -10.119999885559082,
+            -14.629999160766602,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_01",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_01.glb",
+        "SHA256": "52e159e9268805877a4fc1e7b4dfd00f4f46b0dae921ac6b0b79992f5e33332f",
+        "Bytes": 9076
+      },
+      "Exhibit:TankApexA:CornerPillar:02": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:02",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -10.640000343322754,
+            14.629999160766602,
+            0.08000001311302185
+          ],
+          [
+            -10.119999885559082,
+            15.25,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_02",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_02.glb",
+        "SHA256": "d9fcd38a29fd1f8daa32166700ccc5f701456cc183192acfdeee0d12e70bddd3",
+        "Bytes": 9076
+      },
+      "Exhibit:TankApexA:CornerPillar:03": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:03",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            10.119999885559082,
+            -15.25,
+            0.08000001311302185
+          ],
+          [
+            10.640000343322754,
+            -14.629999160766602,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_03",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_03.glb",
+        "SHA256": "3811f2d6d79296b36cfb22e1d2301e6be884428245f05220a25db83d2cd9a4de",
+        "Bytes": 9076
+      },
+      "Exhibit:TankApexA:CornerPillar:04": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:04",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            10.119999885559082,
+            14.629999160766602,
+            0.08000001311302185
+          ],
+          [
+            10.640000343322754,
+            15.25,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_04",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_CornerPillar_04.glb",
+        "SHA256": "3d8968facfa2d1b8f009864c2860267de8616ce61fbf692c560bb6f17c7ff523",
+        "Bytes": 9076
+      },
+      "Exhibit:TankApexA:PortalCheek:01": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:01",
+        "Role": "PortalCheekSupport",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -4.085000038146973,
+            -15.335000038146973,
+            0.029999971389770508
+          ],
+          [
+            -3.6549999713897705,
+            -15.02500057220459,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_01",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_01.glb",
+        "SHA256": "ddbfb9d8eb9fcfb16ff2f4c5474134e8a4795eb10bcda5b61d8903369ae06703",
+        "Bytes": 9036
+      },
+      "Exhibit:TankApexA:PortalCheek:02": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:02",
+        "Role": "PortalCheekSupport",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -4.085000038146973,
+            15.02500057220459,
+            0.029999971389770508
+          ],
+          [
+            -3.6549999713897705,
+            15.335000038146973,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_02",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_02.glb",
+        "SHA256": "95051f38fae664965a8b7fa3c99a557b5a8ea6df3d5c16c9ed09ada83d03be27",
+        "Bytes": 9040
+      },
+      "Exhibit:TankApexA:PortalCheek:03": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:03",
+        "Role": "PortalCheekSupport",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            3.6549999713897705,
+            -15.335000038146973,
+            0.029999971389770508
+          ],
+          [
+            4.085000038146973,
+            -15.02500057220459,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_03",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_03.glb",
+        "SHA256": "13af2b696e6320decbf4a449d04d57275165353fdcb28fd77e60577d1840328b",
+        "Bytes": 9036
+      },
+      "Exhibit:TankApexA:PortalCheek:04": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:04",
+        "Role": "PortalCheekSupport",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            3.6549999713897705,
+            15.02500057220459,
+            0.029999971389770508
+          ],
+          [
+            4.085000038146973,
+            15.335000038146973,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_04",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_PortalCheek_04.glb",
+        "SHA256": "8ef004667ef0a4822d2f8431b7d34af33c36e328ad385aea5e6b2376e2b172c1",
+        "Bytes": 9036
+      },
+      "Exhibit:TankApexA:DryFloorSection:01": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:01",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            -16.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            -8.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_01",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_01.glb",
+        "SHA256": "7f297d807fdab3848abc7eb9d8f4b59bd7598e9ad3f0a2eb1ff56a7f03fa750d",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:DryFloorSection:02": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:02",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            -8.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            0.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_02",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_02.glb",
+        "SHA256": "0fea23749fa2781e7d90224ec26bc6e0c1fcaae7f7de54a0af05ce33cebd005e",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:DryFloorSection:03": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:03",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            0.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            8.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_03",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_03.glb",
+        "SHA256": "1a38a33a8770243d8d8f57446923767914fc2a414831d221f6a59f8f38ed8b5f",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:DryFloorSection:04": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:04",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            8.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            16.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_04",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryFloorSection_04.glb",
+        "SHA256": "8e5f5efffc902cca888b2f22d684defc199a5288cc8b19effeae0e9d56726d03",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:ArchFrame:01": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:01",
+        "Role": "DryTunnelStructuralArch",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            -15.960000038146973,
+            -0.019999999552965164
+          ],
+          [
+            3.700000047683716,
+            -15.520000457763672,
+            7.139999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_01",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_01.glb",
+        "SHA256": "5453bdb9928a5ef29266e605b2e64cd7b25749469584ddd92c821b5bdda27583",
+        "Bytes": 10340
+      },
+      "Exhibit:TankApexA:ArchFrame:02": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:02",
+        "Role": "DryUnderfloorPerimeterBracket",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            -8.100000381469727,
+            -0.054999999701976776
+          ],
+          [
+            3.700000047683716,
+            -7.900000095367432,
+            0.23999999463558197
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_02",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_02.glb",
+        "SHA256": "e1be2019332c65a2f88a02f9b622773b2589a016a05b87ebf417442313cf417e",
+        "Bytes": 3236
+      },
+      "Exhibit:TankApexA:ArchFrame:03": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:03",
+        "Role": "DryUnderfloorPerimeterBracket",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            -0.10000000149011612,
+            -0.054999999701976776
+          ],
+          [
+            3.700000047683716,
+            0.10000000149011612,
+            0.23999999463558197
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_03",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_03.glb",
+        "SHA256": "b75459a63189dd1fe78b309547bdacbba280fc3d1adb7adf8a02610b95723132",
+        "Bytes": 3240
+      },
+      "Exhibit:TankApexA:ArchFrame:04": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:04",
+        "Role": "DryUnderfloorPerimeterBracket",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            7.900000095367432,
+            -0.054999999701976776
+          ],
+          [
+            3.700000047683716,
+            8.100000381469727,
+            0.23999999463558197
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_04",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_04.glb",
+        "SHA256": "f29c8030ed44752930bef973d434a40471d0a6ac39d1291bc00a9538b2b6e8d3",
+        "Bytes": 3236
+      },
+      "Exhibit:TankApexA:ArchFrame:05": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:05",
+        "Role": "DryTunnelStructuralArch",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            15.520000457763672,
+            -0.019999999552965164
+          ],
+          [
+            3.700000047683716,
+            15.960000038146973,
+            7.139999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_05",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_ArchFrame_05.glb",
+        "SHA256": "619e578511890cff2251a458d8157071d7144d3cb282f34933b40ae55d0430c3",
+        "Bytes": 10340
+      },
+      "Exhibit:TankApexA:DryArchGlass:01": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:01",
+        "Role": "DryArchClearGlass",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            -16.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            -8.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_01",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_01.glb",
+        "SHA256": "9dce9e1f1cab58f162911c8f4175ea1b8a09e162f33afd0381cacb2d614aa1e3",
+        "Bytes": 11080
+      },
+      "Exhibit:TankApexA:DryArchGlass:02": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:02",
+        "Role": "DryArchClearGlass",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            -8.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            0.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_02",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_02.glb",
+        "SHA256": "4d994eca56f28026ceb52a51a91d1917758a4421a78b547b4ce732e1770b2cf2",
+        "Bytes": 11080
+      },
+      "Exhibit:TankApexA:DryArchGlass:03": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:03",
+        "Role": "DryArchClearGlass",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            0.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            8.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_03",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_03.glb",
+        "SHA256": "9c9c64528fb77599eb185cde38933f73da9aa3739e534690495f31c0df7c8cab",
+        "Bytes": 11080
+      },
+      "Exhibit:TankApexA:DryArchGlass:04": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:04",
+        "Role": "DryArchClearGlass",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            8.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            16.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_04",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_DryArchGlass_04.glb",
+        "SHA256": "d53cf847a923e506a05b40e6c6623e4afd3a39c6706fa67d64b1f1cfe41db522",
+        "Bytes": 11084
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:01": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:01",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            3.7799999713897705,
+            14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            15.930000305175781,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_01",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_01.glb",
+        "SHA256": "f6d9220be92dd057e9c87f3ae328be058fc00a365a1b4552c2f28d4a1cceaf22",
+        "Bytes": 5492
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:02": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:02",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            0.0,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_02",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_02.glb",
+        "SHA256": "e58c36cb948c4b4b821371f3e63abbe1ef8cbd761547f05ce68f64555cbdeba9",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:03": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:03",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            -14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            0.0,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_03",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_03.glb",
+        "SHA256": "032f25ae879c95e588f9772479cb59fe1bc76472b612a959782f51dfea5ba07f",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:04": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:04",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            3.7799999713897705,
+            -15.930000305175781,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            -14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_04",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_04.glb",
+        "SHA256": "afcac3e106a89feda57e8cc8e3a92bd97a8e1e5be48fee03a7008702a8c1690f",
+        "Bytes": 5488
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:05": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:05",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -15.930000305175781,
+            0.23000000417232513
+          ],
+          [
+            -3.7799999713897705,
+            -14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_05",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_05.glb",
+        "SHA256": "8746b8f2c31eb8dc65fa6d992f4e38af9df6a0ed6e9fd4ccd591fcad6cab5e19",
+        "Bytes": 5492
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:06": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:06",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            -10.6899995803833,
+            0.0,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_06",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_06.glb",
+        "SHA256": "09d04ab70a8ecfb73f7ed3876753fd64b4fef5a40eeb197b6706e5f9c9e998d2",
+        "Bytes": 2752
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:07": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:07",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            0.0,
+            0.23000000417232513
+          ],
+          [
+            -10.6899995803833,
+            14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_07",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_07.glb",
+        "SHA256": "fd47f558990d5e239019691c22c19ffd8a3884526c3c9bbb803c1992a46f88eb",
+        "Bytes": 2752
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:08": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:08",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            -3.7799999713897705,
+            15.930000305175781,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_08",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerReservoirGlass_08.glb",
+        "SHA256": "8dae9dc2d665222146f26c9fa136592910fafb8643e57e31ed79e8d40cc1cf47",
+        "Bytes": 5496
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:01": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:01",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            0.0,
+            14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            15.930000305175781,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_01",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_01.glb",
+        "SHA256": "c7fb4f50f9807722194840d895333f5785f58980f9e3c8402423406ef081e211",
+        "Bytes": 5452
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:02": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:02",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_02",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_02.glb",
+        "SHA256": "8500301a0ece2d5ce041722d10dc8a8b1b395fd3a6312f6dbd1d881fe5b74a6c",
+        "Bytes": 2744
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:03": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:03",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            -14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            0.0,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_03",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_03.glb",
+        "SHA256": "457f552fd9e9787b7daeb9c830725eaeb596108b140938fe1af296b182943185",
+        "Bytes": 2744
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:04": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:04",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            0.0,
+            -15.930000305175781,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            -14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_04",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_04.glb",
+        "SHA256": "9ca7187521543ab381f126fcb3935c268cbfe30ba4c0f537dd316ad58cdb1aa2",
+        "Bytes": 5448
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:05": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:05",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -15.930000305175781,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            -14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_05",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_05.glb",
+        "SHA256": "b5943bf037f6d33ad6e5afc36abfc5add447e617343a0d3e1087673565f60e66",
+        "Bytes": 5452
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:06": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:06",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            -10.6899995803833,
+            0.0,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_06",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_06.glb",
+        "SHA256": "78abd8808c92cb6f4387c5615c5e92c79c22dfadc4610ddbfa76455f115d3ab4",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:07": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:07",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            -10.6899995803833,
+            14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_07",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_07.glb",
+        "SHA256": "5b7ecd5b0c8ec16511131735b5d82b4866545a3e9b1983ee3609db3800d5987d",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:08": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:08",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            15.930000305175781,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_08",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperReservoirGlass_08.glb",
+        "SHA256": "98892f02eb1a95fe79ea40dd66521d0b62339c469cd9e8bc1ef767ad44c5955d",
+        "Bytes": 5456
+      },
+      "Exhibit:TankApexA:LowerPearlInlay": {
+        "PieceId": "Exhibit:TankApexA:LowerPearlInlay",
+        "Role": "LowerPearlInlay",
+        "Triangles": 312,
+        "BoundsBlender": [
+          [
+            -11.079999923706055,
+            -15.970000267028809,
+            0.3199999928474426
+          ],
+          [
+            11.079999923706055,
+            15.970000267028809,
+            0.4000000059604645
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerPearlInlay",
+        "Materials": [
+          "Ivory_BrightArmor"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_LowerPearlInlay.glb",
+        "SHA256": "19ad1d7bf907a9e9786dd35acb3fbcdb25f81c905bb366d193b290f9fad2ac75",
+        "Bytes": 14676
+      },
+      "Exhibit:TankApexA:UpperPearlLip": {
+        "PieceId": "Exhibit:TankApexA:UpperPearlLip",
+        "Role": "UpperPearlLip",
+        "Triangles": 320,
+        "BoundsBlender": [
+          [
+            -11.130000114440918,
+            -15.989999771118164,
+            17.639999389648438
+          ],
+          [
+            11.130000114440918,
+            15.989999771118164,
+            17.729999542236328
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperPearlLip",
+        "Materials": [
+          "Ivory_BrightArmor"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperPearlLip.glb",
+        "SHA256": "a454daada23f65c0a3582a49f968db6346a87dc1b7984177aef6d024b8af5403",
+        "Bytes": 14332
+      },
+      "Exhibit:TankApexA:UpperSlimAccent": {
+        "PieceId": "Exhibit:TankApexA:UpperSlimAccent",
+        "Role": "UpperSlimAccent",
+        "Triangles": 320,
+        "BoundsBlender": [
+          [
+            -11.039999961853027,
+            -15.989999771118164,
+            17.3799991607666
+          ],
+          [
+            11.039999961853027,
+            15.989999771118164,
+            17.450000762939453
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperSlimAccent",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_UpperSlimAccent.glb",
+        "SHA256": "db041c593d7f1acc6b9af9f98788bfdff4b4dc13531617df4a15b4178fbf66cd",
+        "Bytes": 14412
+      },
+      "Exhibit:TankApexA:IdentityPlaque": {
+        "PieceId": "Exhibit:TankApexA:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            3.825000047683716,
+            15.700000762939453,
+            2.3299999237060547
+          ],
+          [
+            4.675000190734863,
+            15.920000076293945,
+            2.7699999809265137
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_IdentityPlaque",
+        "Materials": [
+          "Ivory_BrightArmor"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_IdentityPlaque.glb",
+        "SHA256": "ad5f3d71b22a73e12f950de687986b34c181efa5f505f64e817c83de2de32e92",
+        "Bytes": 9056
+      },
+      "Exhibit:TankApexA:SideSubstrate:01": {
+        "PieceId": "Exhibit:TankApexA:SideSubstrate:01",
+        "Role": "SideSubstrate",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.210000038146973,
+            -15.300000190734863,
+            -0.019999999552965164
+          ],
+          [
+            -3.7899999618530273,
+            15.300000190734863,
+            0.05000000074505806
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideSubstrate_01",
+        "Materials": [
+          "PaleSubstrate_MarineSand"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideSubstrate_01.glb",
+        "SHA256": "50012c55f687b803955eb754877569797a6d799fe8c3c34a6834facf8278ce36",
+        "Bytes": 4792
+      },
+      "Exhibit:TankApexA:SideSubstrate:02": {
+        "PieceId": "Exhibit:TankApexA:SideSubstrate:02",
+        "Role": "SideSubstrate",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.7899999618530273,
+            -15.300000190734863,
+            -0.019999999552965164
+          ],
+          [
+            10.210000038146973,
+            15.300000190734863,
+            0.05000000074505806
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideSubstrate_02",
+        "Materials": [
+          "PaleSubstrate_MarineSand"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideSubstrate_02.glb",
+        "SHA256": "7a222c699a2d222fbcd5d22a2d2641ce63fee58318e870acea2ed6b96bbddb88",
+        "Bytes": 4792
+      },
+      "Exhibit:TankApexA:TunnelRimLight:01": {
+        "PieceId": "Exhibit:TankApexA:TunnelRimLight:01",
+        "Role": "TunnelRimLight",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.640000104904175,
+            -15.789999961853027,
+            -0.019999999552965164
+          ],
+          [
+            3.640000104904175,
+            -15.6899995803833,
+            7.110000133514404
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_TunnelRimLight_01",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_TunnelRimLight_01.glb",
+        "SHA256": "c9060b8e575da4904d9bee0f67b349531a78cc2c11f24d8cde0b4e512c8b48f8",
+        "Bytes": 10404
+      },
+      "Exhibit:TankApexA:TunnelRimLight:02": {
+        "PieceId": "Exhibit:TankApexA:TunnelRimLight:02",
+        "Role": "TunnelRimLight",
+        "Triangles": 212,
+        "BoundsBlender": [
+          [
+            -3.640000104904175,
+            15.6899995803833,
+            -0.019999999552965164
+          ],
+          [
+            3.640000104904175,
+            15.789999961853027,
+            7.110000133514404
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_TunnelRimLight_02",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_TunnelRimLight_02.glb",
+        "SHA256": "1e5e355b03f055731c092fd2e6f248a751806eadc19a970d3cff72556064a1fd",
+        "Bytes": 10408
+      },
+      "Exhibit:TankApexA:FloorGuide:01": {
+        "PieceId": "Exhibit:TankApexA:FloorGuide:01",
+        "Role": "NonraisedDryFloorGuide",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.115000009536743,
+            -15.875,
+            -0.003000000026077032
+          ],
+          [
+            -3.044999837875366,
+            15.875,
+            0.005000000353902578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_FloorGuide_01",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_FloorGuide_01.glb",
+        "SHA256": "598caae8640720639a581b0a0dfffd2c736dda482ca9a9982c0ad11200139941",
+        "Bytes": 2368
+      },
+      "Exhibit:TankApexA:FloorGuide:02": {
+        "PieceId": "Exhibit:TankApexA:FloorGuide:02",
+        "Role": "NonraisedDryFloorGuide",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            3.044999837875366,
+            -15.875,
+            -0.003000000026077032
+          ],
+          [
+            3.115000009536743,
+            15.875,
+            0.005000000353902578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_FloorGuide_02",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_FloorGuide_02.glb",
+        "SHA256": "3a5b7a6fa0009f478cbab32a698fdde2f48dc77b0a7eb382066484d8a5cbe817",
+        "Bytes": 2368
+      },
+      "Exhibit:TankApexA:SideGuideLight:01": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:01",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            -12.680000305175781,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            -11.319999694824219,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_01",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_01.glb",
+        "SHA256": "07ef573375fa5cec4f92b485730f5febbc26335c5417e9c668c6f8e1951521da",
+        "Bytes": 4892
+      },
+      "Exhibit:TankApexA:SideGuideLight:02": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:02",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            -4.480000019073486,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            -3.119999885559082,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_02",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_02.glb",
+        "SHA256": "6f465d8cfcf09af68fd8383e539c9ee185c2331118bdbdbe5803c8a5604e2d19",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:03": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:03",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            3.7200000286102295,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            5.079999923706055,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_03",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_03.glb",
+        "SHA256": "ba80025c40b6eaa554c923a4a45b7eaa77273f7e9f0b74514b027a3e13e6b45b",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:04": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:04",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            11.920000076293945,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            13.280000686645508,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_04",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_04.glb",
+        "SHA256": "bf2262d3fb3f38b6d2c8c64112dda97fd4e23aa793582e2fa7ba4707372acf2e",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:05": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:05",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            -12.680000305175781,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            -11.319999694824219,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_05",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_05.glb",
+        "SHA256": "34ad605604350fa10bab86d94202569184340b70b9d6f36a9517f2477e1f8614",
+        "Bytes": 4892
+      },
+      "Exhibit:TankApexA:SideGuideLight:06": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:06",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            -4.480000019073486,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            -3.119999885559082,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_06",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_06.glb",
+        "SHA256": "6e4e71b82c385104090dff82e8d740d2723263ece6eb2d21d84fc1c0d9556ed6",
+        "Bytes": 4904
+      },
+      "Exhibit:TankApexA:SideGuideLight:07": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:07",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            3.7200000286102295,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            5.079999923706055,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_07",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_07.glb",
+        "SHA256": "c25bc2c115620ac4f436a3387440163cf7af7aeca482b23adf07dbab608025f2",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:08": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:08",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            11.920000076293945,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            13.280000686645508,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_08",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideGuideLight_08.glb",
+        "SHA256": "67ae520b93113e48f2764ada87e84ef28561af97fa7a156cd43e7430ab43e0d8",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:01": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:01",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            -11.899999618530273,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            -10.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_01",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_01.glb",
+        "SHA256": "4876a61f37d97d5db223886ce89e18618bf053dabda388dd163282a3fa438e7b",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:02": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:02",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            -2.9000000953674316,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            -1.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_02",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_02.glb",
+        "SHA256": "4b3a9ab9bcdfe1ad3ac5633ec5d9129e8d5f9b239e5fc81b87a7750e714f4486",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:03": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:03",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            6.5,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            7.899999618530273,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_03",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_03.glb",
+        "SHA256": "df32fcd64a5526088d49355f36350e15ff16d885ae5dfcff98131b8b218efba9",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:04": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:04",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            11.90000057220459,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            13.300000190734863,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_04",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_04.glb",
+        "SHA256": "f11a3687a454aadd2a97eeba8f05ce54ceb99be9074e864192e72d7470e8a47f",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:05": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:05",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            -11.899999618530273,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            -10.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_05",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_05.glb",
+        "SHA256": "efcf2af7b9a22acfdeb3c948ce6cbecf5c58e6ff8ee7796fd90d425bbd23c2d3",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:06": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:06",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            -2.9000000953674316,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            -1.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_06",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_06.glb",
+        "SHA256": "b78806268d3f1fe68534e64526b2375251893628d556270ca1788afb09a04930",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:07": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:07",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            6.5,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            7.899999618530273,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_07",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_07.glb",
+        "SHA256": "64d36e43f04ed4b140f4cde80796420114fd8584df5cc2c2541330b73c9905a2",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:08": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:08",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            11.90000057220459,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            13.300000190734863,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_08",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_WetPerimeterLight_08.glb",
+        "SHA256": "f8a6439e0f3a5a55d6a6366523e4b31fbdb42502575c5e9878e0074a6af99452",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:SideRock:01:01": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:01",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            -6.05269193649292,
+            -10.823080062866211,
+            -0.013999998569488525
+          ],
+          [
+            -4.3473076820373535,
+            -9.176919937133789,
+            0.8095999956130981
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_01",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_01.glb",
+        "SHA256": "3d5f2bae0b032724f1f41daf9174beb6ab209fe184af04f43532c6194724bb3e",
+        "Bytes": 9636
+      },
+      "Exhibit:TankApexA:SideRock:01:02": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:02",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            -9.465865135192871,
+            -5.812250137329102,
+            -0.013999998569488525
+          ],
+          [
+            -7.334134101867676,
+            -4.187749862670898,
+            1.0911999940872192
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_02",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_02.glb",
+        "SHA256": "e326d5183bc99233f7293e02ac235b9a0421dcedc5fd50cbc895bf7be79fbc79",
+        "Bytes": 9632
+      },
+      "Exhibit:TankApexA:SideRock:01:03": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:03",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            -7.568968296051025,
+            2.2960500717163086,
+            -0.013999998569488525
+          ],
+          [
+            -5.631031513214111,
+            3.7039499282836914,
+            0.968000054359436
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_03",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_03.glb",
+        "SHA256": "4549d858efd2761bfd3a664ce995270af6cf4e7441304860ec1819c6e236bcac",
+        "Bytes": 9632
+      },
+      "Exhibit:TankApexA:SideRock:01:04": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:04",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            -9.343382835388184,
+            8.079449653625488,
+            -0.013999998569488525
+          ],
+          [
+            -7.05661678314209,
+            9.920550346374512,
+            1.2848000526428223
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_04",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_04.glb",
+        "SHA256": "5395e81af2bfb82ca781d6f93f6e4f5298864a67ab43e74c7fda1d1548766b26",
+        "Bytes": 9636
+      },
+      "Exhibit:TankApexA:SideRock:01:05": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:05",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            -5.571691513061523,
+            11.37186050415039,
+            -0.013999998569488525
+          ],
+          [
+            -4.428308486938477,
+            12.62813949584961,
+            0.527999997138977
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_05",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_01_05.glb",
+        "SHA256": "f488b31731ca584052dbabab2a7548a37b17a4b7695f4f6cd8b4cc7769056e43",
+        "Bytes": 9620
+      },
+      "Exhibit:TankApexA:SideRock:02:01": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:01",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            4.3473076820373535,
+            -10.823080062866211,
+            -0.013999998569488525
+          ],
+          [
+            6.05269193649292,
+            -9.176919937133789,
+            0.8095999956130981
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_01",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_01.glb",
+        "SHA256": "ceaa3f00236e5cc3707b25d0d74fbe235ea34b655c9f6d3839410b2d207eca4a",
+        "Bytes": 9636
+      },
+      "Exhibit:TankApexA:SideRock:02:02": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:02",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            7.334134101867676,
+            -5.812250137329102,
+            -0.013999998569488525
+          ],
+          [
+            9.465865135192871,
+            -4.187749862670898,
+            1.0911999940872192
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_02",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_02.glb",
+        "SHA256": "1d7ddecda4520b00d801b9a54d52d7f25af740d7e7150102a87a144161f9d39a",
+        "Bytes": 9632
+      },
+      "Exhibit:TankApexA:SideRock:02:03": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:03",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            5.631031513214111,
+            2.2960500717163086,
+            -0.013999998569488525
+          ],
+          [
+            7.568968296051025,
+            3.7039499282836914,
+            0.968000054359436
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_03",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_03.glb",
+        "SHA256": "d32a9475ab12778ee2e3793698f1ef8a1e208d66c40df0121524a9ed5ebbc251",
+        "Bytes": 9632
+      },
+      "Exhibit:TankApexA:SideRock:02:04": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:04",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            7.05661678314209,
+            8.079449653625488,
+            -0.013999998569488525
+          ],
+          [
+            9.343382835388184,
+            9.920550346374512,
+            1.2848000526428223
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_04",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_04.glb",
+        "SHA256": "3f812ef030ce51eba57b679c5f577482a22ca3b5f6a6e81cfcb2c86257c1fc6a",
+        "Bytes": 9636
+      },
+      "Exhibit:TankApexA:SideRock:02:05": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:05",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 80,
+        "BoundsBlender": [
+          [
+            4.428308486938477,
+            11.37186050415039,
+            -0.013999998569488525
+          ],
+          [
+            5.571691513061523,
+            12.62813949584961,
+            0.527999997138977
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_05",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/Near/Exhibit_TankApexA_SideRock_02_05.glb",
+        "SHA256": "3ac0e03fa02584bb7725b3cbd3eb2f705bf50765d10a05fc9bad697362baf0e6",
+        "Bytes": 9620
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankApexA/Near/TankApexA_Assembled_ProofOnly.glb",
+      "SHA256": "850fdf4ecd6973301a2bb864300358b7b91e7d0a69fd9661dfc4e41c88b93330",
+      "Bytes": 497944
+    },
+    "Triangles": 7920,
+    "MaxLeafTriangles": 500
+  },
+  "LOD1": {
+    "Pieces": {
+      "Exhibit:TankApexA:LowerRecessedPlinth": {
+        "PieceId": "Exhibit:TankApexA:LowerRecessedPlinth",
+        "Role": "LowerRecessedPlinth",
+        "Triangles": 184,
+        "BoundsBlender": [
+          [
+            -11.119999885559082,
+            -15.979999542236328,
+            -0.019999999552965164
+          ],
+          [
+            11.119999885559082,
+            15.979999542236328,
+            0.3100000023841858
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerRecessedPlinth",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerRecessedPlinth_LOD1.glb",
+        "SHA256": "fb772aba8d3d19d312913f3c17d292b86be84a05b4128e2df2a5613f2646d8aa",
+        "Bytes": 9328
+      },
+      "Exhibit:TankApexA:GlassSupportDeckTrim": {
+        "PieceId": "Exhibit:TankApexA:GlassSupportDeckTrim",
+        "Role": "GlassSupportDeckTrim",
+        "Triangles": 192,
+        "BoundsBlender": [
+          [
+            -11.0,
+            -15.979999542236328,
+            17.18000030517578
+          ],
+          [
+            11.0,
+            15.979999542236328,
+            17.3700008392334
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_GlassSupportDeckTrim",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_GlassSupportDeckTrim_LOD1.glb",
+        "SHA256": "6c94fdb5811dac157719688c2fe918798fe861b42d87e4bcdb8e56d8ef8bfc15",
+        "Bytes": 8956
+      },
+      "Exhibit:TankApexA:ElevatedClearWetDeck": {
+        "PieceId": "Exhibit:TankApexA:ElevatedClearWetDeck",
+        "Role": "ElevatedClearWetDeck",
+        "Triangles": 308,
+        "BoundsBlender": [
+          [
+            -10.729999542236328,
+            -15.84000015258789,
+            7.12000036239624
+          ],
+          [
+            10.729999542236328,
+            15.84000015258789,
+            7.409999847412109
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ElevatedClearWetDeck",
+        "Materials": [
+          "ElevatedClearWetDeck",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ElevatedClearWetDeck_LOD1.glb",
+        "SHA256": "287588c3b81100d65fa69932ab16a96bc80c134721f6f29494970dd44948a192",
+        "Bytes": 18900
+      },
+      "Exhibit:TankApexA:UpperCrown": {
+        "PieceId": "Exhibit:TankApexA:UpperCrown",
+        "Role": "UpperCrown",
+        "Triangles": 192,
+        "BoundsBlender": [
+          [
+            -11.140000343322754,
+            -15.989999771118164,
+            17.40999984741211
+          ],
+          [
+            11.140000343322754,
+            15.989999771118164,
+            17.719999313354492
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperCrown",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperCrown_LOD1.glb",
+        "SHA256": "08bacbcf723c29ef158fcf4e2ad7dbd1c9106abc80b365fabcf26416c2d352fe",
+        "Bytes": 8952
+      },
+      "Exhibit:TankApexA:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankApexA:LifeSupportUnit",
+        "Role": "VisiblePrivateLifeSupport",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.899999618530273,
+            -11.425000190734863,
+            0.01500004529953003
+          ],
+          [
+            10.479999542236328,
+            -10.175000190734863,
+            1.4449999332427979
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LifeSupportUnit",
+        "Materials": [
+          "Graphite_Foundation"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LifeSupportUnit_LOD1.glb",
+        "SHA256": "6dc01ed6e2ed21568839da36736b5e79ae413d80c3c74721d4ef05ea67e8d7fc",
+        "Bytes": 4800
+      },
+      "Exhibit:TankApexA:WaterFill": {
+        "PieceId": "Exhibit:TankApexA:WaterFill",
+        "Role": "SingleActualClearWaterVolumeOutsideDryArch",
+        "Triangles": 152,
+        "BoundsBlender": [
+          [
+            -10.600000381469727,
+            -15.649999618530273,
+            0.07999999821186066
+          ],
+          [
+            10.600000381469727,
+            15.649999618530273,
+            17.389999389648438
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WaterFill",
+        "Materials": [
+          "WaterSurface_TranslucentAqua",
+          "ApexVisibleWaterSurface"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WaterFill_LOD1.glb",
+        "SHA256": "3a207fc1b89ac96f5b8d4f6ddff6bbb925c9b3da176fdccedafbc8b25033fa1c",
+        "Bytes": 8492
+      },
+      "Exhibit:TankApexA:CornerPillar:01": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:01",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.640000343322754,
+            -15.25,
+            0.08000001311302185
+          ],
+          [
+            -10.119999885559082,
+            -14.629999160766602,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_01",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_01_LOD1.glb",
+        "SHA256": "4fe1692707abf5f7e7df6865e6e8e9688121587bb54372150a603c3cba36dfe0",
+        "Bytes": 4848
+      },
+      "Exhibit:TankApexA:CornerPillar:02": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:02",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.640000343322754,
+            14.629999160766602,
+            0.08000001311302185
+          ],
+          [
+            -10.119999885559082,
+            15.25,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_02",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_02_LOD1.glb",
+        "SHA256": "e9dc02e00432042711f9e8e0b111a34158310baaede5c42952a8b1e9ef953072",
+        "Bytes": 4848
+      },
+      "Exhibit:TankApexA:CornerPillar:03": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:03",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            10.119999885559082,
+            -15.25,
+            0.08000001311302185
+          ],
+          [
+            10.640000343322754,
+            -14.629999160766602,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_03",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_03_LOD1.glb",
+        "SHA256": "c8824c1e2e74d12818a5bc8368590231df10a18866e6073049acdbcd28317f64",
+        "Bytes": 4848
+      },
+      "Exhibit:TankApexA:CornerPillar:04": {
+        "PieceId": "Exhibit:TankApexA:CornerPillar:04",
+        "Role": "LowSeatedCornerClamp",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            10.119999885559082,
+            14.629999160766602,
+            0.08000001311302185
+          ],
+          [
+            10.640000343322754,
+            15.25,
+            0.6599999666213989
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_CornerPillar_04",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_CornerPillar_04_LOD1.glb",
+        "SHA256": "d30795626512cec8e157f0f9620172778b42d1de4bca791ce7f45e13fa8d9489",
+        "Bytes": 4848
+      },
+      "Exhibit:TankApexA:PortalCheek:01": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:01",
+        "Role": "PortalCheekSupport",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -4.085000038146973,
+            -15.335000038146973,
+            0.029999971389770508
+          ],
+          [
+            -3.6549999713897705,
+            -15.02500057220459,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_01",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_01_LOD1.glb",
+        "SHA256": "05b283102e1fd99bc9d5808f131f1a35ea1567b176436d2868861f94211a154d",
+        "Bytes": 4808
+      },
+      "Exhibit:TankApexA:PortalCheek:02": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:02",
+        "Role": "PortalCheekSupport",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -4.085000038146973,
+            15.02500057220459,
+            0.029999971389770508
+          ],
+          [
+            -3.6549999713897705,
+            15.335000038146973,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_02",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_02_LOD1.glb",
+        "SHA256": "d2a2c3f509b9e010868e61d3ea04ffaac65a9d3cc81c245c7101652a34d72813",
+        "Bytes": 4812
+      },
+      "Exhibit:TankApexA:PortalCheek:03": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:03",
+        "Role": "PortalCheekSupport",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.6549999713897705,
+            -15.335000038146973,
+            0.029999971389770508
+          ],
+          [
+            4.085000038146973,
+            -15.02500057220459,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_03",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_03_LOD1.glb",
+        "SHA256": "0e9371f29406af71cd8cfdfa38f8fffec94405c01351dc023251d3621d6bac87",
+        "Bytes": 4808
+      },
+      "Exhibit:TankApexA:PortalCheek:04": {
+        "PieceId": "Exhibit:TankApexA:PortalCheek:04",
+        "Role": "PortalCheekSupport",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.6549999713897705,
+            15.02500057220459,
+            0.029999971389770508
+          ],
+          [
+            4.085000038146973,
+            15.335000038146973,
+            7.029999732971191
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_PortalCheek_04",
+        "Materials": [
+          "OceanBlue_CeramicAccent"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_PortalCheek_04_LOD1.glb",
+        "SHA256": "a51076deb73aadc71c0f3f11b774ee4e04f8c1fca1257bac0c9aaf236872aa77",
+        "Bytes": 4808
+      },
+      "Exhibit:TankApexA:DryFloorSection:01": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:01",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            -16.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            -8.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_01",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_01_LOD1.glb",
+        "SHA256": "7f297d807fdab3848abc7eb9d8f4b59bd7598e9ad3f0a2eb1ff56a7f03fa750d",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:DryFloorSection:02": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:02",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            -8.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            0.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_02",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_02_LOD1.glb",
+        "SHA256": "0fea23749fa2781e7d90224ec26bc6e0c1fcaae7f7de54a0af05ce33cebd005e",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:DryFloorSection:03": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:03",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            0.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            8.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_03",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_03_LOD1.glb",
+        "SHA256": "1a38a33a8770243d8d8f57446923767914fc2a414831d221f6a59f8f38ed8b5f",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:DryFloorSection:04": {
+        "PieceId": "Exhibit:TankApexA:DryFloorSection:04",
+        "Role": "DryFloorSection",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.3299999237060547,
+            8.0,
+            -0.04100000113248825
+          ],
+          [
+            3.3299999237060547,
+            16.0,
+            0.005000000819563866
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryFloorSection_04",
+        "Materials": [
+          "WarmSlate_DryWalkway"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryFloorSection_04_LOD1.glb",
+        "SHA256": "8e5f5efffc902cca888b2f22d684defc199a5288cc8b19effeae0e9d56726d03",
+        "Bytes": 2264
+      },
+      "Exhibit:TankApexA:ArchFrame:01": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:01",
+        "Role": "DryTunnelStructuralArch",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            -15.960000038146973,
+            -0.019999999552965164
+          ],
+          [
+            3.700000047683716,
+            -15.520000457763672,
+            7.139999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_01",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_01_LOD1.glb",
+        "SHA256": "99e9fa6a78617a7fdb1439ed63c10f383bc86b69bf62ea3b45a06cf0853828e3",
+        "Bytes": 6304
+      },
+      "Exhibit:TankApexA:ArchFrame:02": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:02",
+        "Role": "DryUnderfloorPerimeterBracket",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            -8.100000381469727,
+            -0.054999999701976776
+          ],
+          [
+            3.700000047683716,
+            -7.900000095367432,
+            0.23999999463558197
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_02",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_02_LOD1.glb",
+        "SHA256": "e1be2019332c65a2f88a02f9b622773b2589a016a05b87ebf417442313cf417e",
+        "Bytes": 3236
+      },
+      "Exhibit:TankApexA:ArchFrame:03": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:03",
+        "Role": "DryUnderfloorPerimeterBracket",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            -0.10000000149011612,
+            -0.054999999701976776
+          ],
+          [
+            3.700000047683716,
+            0.10000000149011612,
+            0.23999999463558197
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_03",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_03_LOD1.glb",
+        "SHA256": "b75459a63189dd1fe78b309547bdacbba280fc3d1adb7adf8a02610b95723132",
+        "Bytes": 3240
+      },
+      "Exhibit:TankApexA:ArchFrame:04": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:04",
+        "Role": "DryUnderfloorPerimeterBracket",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            7.900000095367432,
+            -0.054999999701976776
+          ],
+          [
+            3.700000047683716,
+            8.100000381469727,
+            0.23999999463558197
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_04",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_04_LOD1.glb",
+        "SHA256": "f29c8030ed44752930bef973d434a40471d0a6ac39d1291bc00a9538b2b6e8d3",
+        "Bytes": 3236
+      },
+      "Exhibit:TankApexA:ArchFrame:05": {
+        "PieceId": "Exhibit:TankApexA:ArchFrame:05",
+        "Role": "DryTunnelStructuralArch",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.700000047683716,
+            15.520000457763672,
+            -0.019999999552965164
+          ],
+          [
+            3.700000047683716,
+            15.960000038146973,
+            7.139999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_ArchFrame_05",
+        "Materials": [
+          "Deep_Navy_SatinStructural"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_ArchFrame_05_LOD1.glb",
+        "SHA256": "6251224342d850de6428f7035742d82cde4e2045b6de72147dfe9cc65bc905d4",
+        "Bytes": 6308
+      },
+      "Exhibit:TankApexA:DryArchGlass:01": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:01",
+        "Role": "DryArchClearGlass",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            -16.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            -8.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_01",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_01_LOD1.glb",
+        "SHA256": "2895e8f99060c23d875f501e15f2aad2db099600a06663fea098bb34ea68e65f",
+        "Bytes": 7044
+      },
+      "Exhibit:TankApexA:DryArchGlass:02": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:02",
+        "Role": "DryArchClearGlass",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            -8.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            0.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_02",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_02_LOD1.glb",
+        "SHA256": "98391553869aff398db34c3353e79e47b802e7eebd67c6d663891b79620f640f",
+        "Bytes": 7044
+      },
+      "Exhibit:TankApexA:DryArchGlass:03": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:03",
+        "Role": "DryArchClearGlass",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            0.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            8.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_03",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_03_LOD1.glb",
+        "SHA256": "9e4ac1ddff5e6f325222738f4d63f7d4e804fe57c943a476bfc14251b4c1fed6",
+        "Bytes": 7044
+      },
+      "Exhibit:TankApexA:DryArchGlass:04": {
+        "PieceId": "Exhibit:TankApexA:DryArchGlass:04",
+        "Role": "DryArchClearGlass",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.509999990463257,
+            8.0,
+            -0.019999999552965164
+          ],
+          [
+            3.509999990463257,
+            16.0,
+            7.0
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_DryArchGlass_04",
+        "Materials": [
+          "ClearTunnel_ArchedGlass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_DryArchGlass_04_LOD1.glb",
+        "SHA256": "a9758d7c300110708196cd2df051b3729c09b33f74f1ed993a6f6fb6222a3507",
+        "Bytes": 7048
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:01": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:01",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.7799999713897705,
+            14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            15.930000305175781,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_01",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_01_LOD1.glb",
+        "SHA256": "fe2c7ed6e4c4fc2f1d158c1a59b478badfa4607735eeac30b01cdfb755230642",
+        "Bytes": 4144
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:02": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:02",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            0.0,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_02",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_02_LOD1.glb",
+        "SHA256": "e58c36cb948c4b4b821371f3e63abbe1ef8cbd761547f05ce68f64555cbdeba9",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:03": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:03",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            -14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            0.0,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_03",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_03_LOD1.glb",
+        "SHA256": "032f25ae879c95e588f9772479cb59fe1bc76472b612a959782f51dfea5ba07f",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:04": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:04",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.7799999713897705,
+            -15.930000305175781,
+            0.23000000417232513
+          ],
+          [
+            10.819999694824219,
+            -14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_04",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_04_LOD1.glb",
+        "SHA256": "80693e2811bd111511d2ef9d6a63d80a90ea170a3193ff9f9c3e4ea8add009a2",
+        "Bytes": 4140
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:05": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:05",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -15.930000305175781,
+            0.23000000417232513
+          ],
+          [
+            -3.7799999713897705,
+            -14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_05",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_05_LOD1.glb",
+        "SHA256": "058d23df0cf1f8aa62e6ade275d3869a3e2edfb7ea06b7a1a2b4eb657c17e9ed",
+        "Bytes": 4144
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:06": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:06",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            -10.6899995803833,
+            0.0,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_06",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_06_LOD1.glb",
+        "SHA256": "09d04ab70a8ecfb73f7ed3876753fd64b4fef5a40eeb197b6706e5f9c9e998d2",
+        "Bytes": 2752
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:07": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:07",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            0.0,
+            0.23000000417232513
+          ],
+          [
+            -10.6899995803833,
+            14.229999542236328,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_07",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_07_LOD1.glb",
+        "SHA256": "fd47f558990d5e239019691c22c19ffd8a3884526c3c9bbb803c1992a46f88eb",
+        "Bytes": 2752
+      },
+      "Exhibit:TankApexA:LowerReservoirGlass:08": {
+        "PieceId": "Exhibit:TankApexA:LowerReservoirGlass:08",
+        "Role": "ReservoirClearGlassLower",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            14.229999542236328,
+            0.23000000417232513
+          ],
+          [
+            -3.7799999713897705,
+            15.930000305175781,
+            7.389999866485596
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerReservoirGlass_08",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerReservoirGlass_08_LOD1.glb",
+        "SHA256": "c1474a7f16a854db5cdbb3388f4dc3e89f696db06a7215b2bb6c8091d8c3e8e1",
+        "Bytes": 4148
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:01": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:01",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            0.0,
+            14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            15.930000305175781,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_01",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_01_LOD1.glb",
+        "SHA256": "8e76e1dd41f8729a10d9bd98111aec3b0319829557c29df4b34c403992c0c72d",
+        "Bytes": 4104
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:02": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:02",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_02",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_02_LOD1.glb",
+        "SHA256": "8500301a0ece2d5ce041722d10dc8a8b1b395fd3a6312f6dbd1d881fe5b74a6c",
+        "Bytes": 2744
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:03": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:03",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            10.6899995803833,
+            -14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            0.0,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_03",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_03_LOD1.glb",
+        "SHA256": "457f552fd9e9787b7daeb9c830725eaeb596108b140938fe1af296b182943185",
+        "Bytes": 2744
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:04": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:04",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            0.0,
+            -15.930000305175781,
+            7.389999866485596
+          ],
+          [
+            10.819999694824219,
+            -14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_04",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_04_LOD1.glb",
+        "SHA256": "f5bc6d7691f499acfb43729173ba6826e28cf32218638752823454efa1a06323",
+        "Bytes": 4100
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:05": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:05",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -15.930000305175781,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            -14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_05",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_05_LOD1.glb",
+        "SHA256": "ae8fdeb74b149e9e8429fa61c031409ebbcebbf06f8db374e503f54aa10e5346",
+        "Bytes": 4104
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:06": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:06",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            -14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            -10.6899995803833,
+            0.0,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_06",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_06_LOD1.glb",
+        "SHA256": "78abd8808c92cb6f4387c5615c5e92c79c22dfadc4610ddbfa76455f115d3ab4",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:07": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:07",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            0.0,
+            7.389999866485596
+          ],
+          [
+            -10.6899995803833,
+            14.229999542236328,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_07",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_07_LOD1.glb",
+        "SHA256": "5b7ecd5b0c8ec16511131735b5d82b4866545a3e9b1983ee3609db3800d5987d",
+        "Bytes": 2748
+      },
+      "Exhibit:TankApexA:UpperReservoirGlass:08": {
+        "PieceId": "Exhibit:TankApexA:UpperReservoirGlass:08",
+        "Role": "ReservoirClearGlassUpper",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.819999694824219,
+            14.229999542236328,
+            7.389999866485596
+          ],
+          [
+            0.0,
+            15.930000305175781,
+            17.43000030517578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperReservoirGlass_08",
+        "Materials": [
+          "Actual_AquaReservoir_Glass",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperReservoirGlass_08_LOD1.glb",
+        "SHA256": "d725db6ddd2eadeb8348e5fac7496a6a61639ca001e8fb4d254a85c62ea556c8",
+        "Bytes": 4108
+      },
+      "Exhibit:TankApexA:LowerPearlInlay": {
+        "PieceId": "Exhibit:TankApexA:LowerPearlInlay",
+        "Role": "LowerPearlInlay",
+        "Triangles": 184,
+        "BoundsBlender": [
+          [
+            -11.079999923706055,
+            -15.970000267028809,
+            0.3199999928474426
+          ],
+          [
+            11.079999923706055,
+            15.970000267028809,
+            0.4000000059604645
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_LowerPearlInlay",
+        "Materials": [
+          "Ivory_BrightArmor"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_LowerPearlInlay_LOD1.glb",
+        "SHA256": "d0b0dc5d82cc3cc12fa297885caa554faed604a6e957a43f479baecb56ef7142",
+        "Bytes": 9300
+      },
+      "Exhibit:TankApexA:UpperPearlLip": {
+        "PieceId": "Exhibit:TankApexA:UpperPearlLip",
+        "Role": "UpperPearlLip",
+        "Triangles": 192,
+        "BoundsBlender": [
+          [
+            -11.130000114440918,
+            -15.989999771118164,
+            17.639999389648438
+          ],
+          [
+            11.130000114440918,
+            15.989999771118164,
+            17.729999542236328
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperPearlLip",
+        "Materials": [
+          "Ivory_BrightArmor"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperPearlLip_LOD1.glb",
+        "SHA256": "91ad065df1a9a81cceebeab2fa85033f3e1c942aaf7fcf9bde4e6ea9795cb72d",
+        "Bytes": 8956
+      },
+      "Exhibit:TankApexA:UpperSlimAccent": {
+        "PieceId": "Exhibit:TankApexA:UpperSlimAccent",
+        "Role": "UpperSlimAccent",
+        "Triangles": 192,
+        "BoundsBlender": [
+          [
+            -11.039999961853027,
+            -15.989999771118164,
+            17.3799991607666
+          ],
+          [
+            11.039999961853027,
+            15.989999771118164,
+            17.450000762939453
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_UpperSlimAccent",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_UpperSlimAccent_LOD1.glb",
+        "SHA256": "f15bd42222519933a0475e97713dcf5b1415ac9c327161d93e1acb32f5642124",
+        "Bytes": 9032
+      },
+      "Exhibit:TankApexA:IdentityPlaque": {
+        "PieceId": "Exhibit:TankApexA:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.825000047683716,
+            15.700000762939453,
+            2.3299999237060547
+          ],
+          [
+            4.675000190734863,
+            15.920000076293945,
+            2.7699999809265137
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_IdentityPlaque",
+        "Materials": [
+          "Ivory_BrightArmor"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_IdentityPlaque_LOD1.glb",
+        "SHA256": "4b9f1700e5f655301cb367ee5a929c72e85a8e1727acb38fd9557511d150c2f1",
+        "Bytes": 4828
+      },
+      "Exhibit:TankApexA:SideSubstrate:01": {
+        "PieceId": "Exhibit:TankApexA:SideSubstrate:01",
+        "Role": "SideSubstrate",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -10.210000038146973,
+            -15.300000190734863,
+            -0.019999999552965164
+          ],
+          [
+            -3.7899999618530273,
+            15.300000190734863,
+            0.05000000074505806
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideSubstrate_01",
+        "Materials": [
+          "PaleSubstrate_MarineSand"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideSubstrate_01_LOD1.glb",
+        "SHA256": "50012c55f687b803955eb754877569797a6d799fe8c3c34a6834facf8278ce36",
+        "Bytes": 4792
+      },
+      "Exhibit:TankApexA:SideSubstrate:02": {
+        "PieceId": "Exhibit:TankApexA:SideSubstrate:02",
+        "Role": "SideSubstrate",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.7899999618530273,
+            -15.300000190734863,
+            -0.019999999552965164
+          ],
+          [
+            10.210000038146973,
+            15.300000190734863,
+            0.05000000074505806
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideSubstrate_02",
+        "Materials": [
+          "PaleSubstrate_MarineSand"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideSubstrate_02_LOD1.glb",
+        "SHA256": "7a222c699a2d222fbcd5d22a2d2641ce63fee58318e870acea2ed6b96bbddb88",
+        "Bytes": 4792
+      },
+      "Exhibit:TankApexA:TunnelRimLight:01": {
+        "PieceId": "Exhibit:TankApexA:TunnelRimLight:01",
+        "Role": "TunnelRimLight",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.640000104904175,
+            -15.789999961853027,
+            -0.019999999552965164
+          ],
+          [
+            3.640000104904175,
+            -15.6899995803833,
+            7.110000133514404
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_TunnelRimLight_01",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_TunnelRimLight_01_LOD1.glb",
+        "SHA256": "366244409468a0c5a0ce63495dc3a6a699d47723ec8a087a2ec5b0a245f6273b",
+        "Bytes": 6372
+      },
+      "Exhibit:TankApexA:TunnelRimLight:02": {
+        "PieceId": "Exhibit:TankApexA:TunnelRimLight:02",
+        "Role": "TunnelRimLight",
+        "Triangles": 116,
+        "BoundsBlender": [
+          [
+            -3.640000104904175,
+            15.6899995803833,
+            -0.019999999552965164
+          ],
+          [
+            3.640000104904175,
+            15.789999961853027,
+            7.110000133514404
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_TunnelRimLight_02",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_TunnelRimLight_02_LOD1.glb",
+        "SHA256": "8cb0e537ae823945799e3e04927ac56937bd0cff1dce980c42c3fa0112e8c856",
+        "Bytes": 6376
+      },
+      "Exhibit:TankApexA:FloorGuide:01": {
+        "PieceId": "Exhibit:TankApexA:FloorGuide:01",
+        "Role": "NonraisedDryFloorGuide",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -3.115000009536743,
+            -15.875,
+            -0.003000000026077032
+          ],
+          [
+            -3.044999837875366,
+            15.875,
+            0.005000000353902578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_FloorGuide_01",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_FloorGuide_01_LOD1.glb",
+        "SHA256": "598caae8640720639a581b0a0dfffd2c736dda482ca9a9982c0ad11200139941",
+        "Bytes": 2368
+      },
+      "Exhibit:TankApexA:FloorGuide:02": {
+        "PieceId": "Exhibit:TankApexA:FloorGuide:02",
+        "Role": "NonraisedDryFloorGuide",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            3.044999837875366,
+            -15.875,
+            -0.003000000026077032
+          ],
+          [
+            3.115000009536743,
+            15.875,
+            0.005000000353902578
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_FloorGuide_02",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_FloorGuide_02_LOD1.glb",
+        "SHA256": "3a5b7a6fa0009f478cbab32a698fdde2f48dc77b0a7eb382066484d8a5cbe817",
+        "Bytes": 2368
+      },
+      "Exhibit:TankApexA:SideGuideLight:01": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:01",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            -12.680000305175781,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            -11.319999694824219,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_01",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_01_LOD1.glb",
+        "SHA256": "07ef573375fa5cec4f92b485730f5febbc26335c5417e9c668c6f8e1951521da",
+        "Bytes": 4892
+      },
+      "Exhibit:TankApexA:SideGuideLight:02": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:02",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            -4.480000019073486,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            -3.119999885559082,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_02",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_02_LOD1.glb",
+        "SHA256": "6f465d8cfcf09af68fd8383e539c9ee185c2331118bdbdbe5803c8a5604e2d19",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:03": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:03",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            3.7200000286102295,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            5.079999923706055,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_03",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_03_LOD1.glb",
+        "SHA256": "ba80025c40b6eaa554c923a4a45b7eaa77273f7e9f0b74514b027a3e13e6b45b",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:04": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:04",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -3.6399998664855957,
+            11.920000076293945,
+            0.17000000178813934
+          ],
+          [
+            -3.5399999618530273,
+            13.280000686645508,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_04",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_04_LOD1.glb",
+        "SHA256": "bf2262d3fb3f38b6d2c8c64112dda97fd4e23aa793582e2fa7ba4707372acf2e",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:05": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:05",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            -12.680000305175781,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            -11.319999694824219,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_05",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_05_LOD1.glb",
+        "SHA256": "34ad605604350fa10bab86d94202569184340b70b9d6f36a9517f2477e1f8614",
+        "Bytes": 4892
+      },
+      "Exhibit:TankApexA:SideGuideLight:06": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:06",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            -4.480000019073486,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            -3.119999885559082,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_06",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_06_LOD1.glb",
+        "SHA256": "6e4e71b82c385104090dff82e8d740d2723263ece6eb2d21d84fc1c0d9556ed6",
+        "Bytes": 4904
+      },
+      "Exhibit:TankApexA:SideGuideLight:07": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:07",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            3.7200000286102295,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            5.079999923706055,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_07",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_07_LOD1.glb",
+        "SHA256": "c25bc2c115620ac4f436a3387440163cf7af7aeca482b23adf07dbab608025f2",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:SideGuideLight:08": {
+        "PieceId": "Exhibit:TankApexA:SideGuideLight:08",
+        "Role": "SideGuideLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            3.5399999618530273,
+            11.920000076293945,
+            0.17000000178813934
+          ],
+          [
+            3.6399998664855957,
+            13.280000686645508,
+            0.27000001072883606
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideGuideLight_08",
+        "Materials": [
+          "SoftWarm_InteriorGuide"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideGuideLight_08_LOD1.glb",
+        "SHA256": "67ae520b93113e48f2764ada87e84ef28561af97fa7a156cd43e7430ab43e0d8",
+        "Bytes": 4908
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:01": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:01",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            -11.899999618530273,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            -10.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_01",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_01_LOD1.glb",
+        "SHA256": "4876a61f37d97d5db223886ce89e18618bf053dabda388dd163282a3fa438e7b",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:02": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:02",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            -2.9000000953674316,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            -1.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_02",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_02_LOD1.glb",
+        "SHA256": "4b3a9ab9bcdfe1ad3ac5633ec5d9129e8d5f9b239e5fc81b87a7750e714f4486",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:03": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:03",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            6.5,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            7.899999618530273,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_03",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_03_LOD1.glb",
+        "SHA256": "df32fcd64a5526088d49355f36350e15ff16d885ae5dfcff98131b8b218efba9",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:04": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:04",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -9.845000267028809,
+            11.90000057220459,
+            0.3050000071525574
+          ],
+          [
+            -9.654999732971191,
+            13.300000190734863,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_04",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_04_LOD1.glb",
+        "SHA256": "f11a3687a454aadd2a97eeba8f05ce54ceb99be9074e864192e72d7470e8a47f",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:05": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:05",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            -11.899999618530273,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            -10.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_05",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_05_LOD1.glb",
+        "SHA256": "efcf2af7b9a22acfdeb3c948ce6cbecf5c58e6ff8ee7796fd90d425bbd23c2d3",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:06": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:06",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            -2.9000000953674316,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            -1.5,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_06",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_06_LOD1.glb",
+        "SHA256": "b78806268d3f1fe68534e64526b2375251893628d556270ca1788afb09a04930",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:07": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:07",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            6.5,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            7.899999618530273,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_07",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_07_LOD1.glb",
+        "SHA256": "64d36e43f04ed4b140f4cde80796420114fd8584df5cc2c2541330b73c9905a2",
+        "Bytes": 4912
+      },
+      "Exhibit:TankApexA:WetPerimeterLight:08": {
+        "PieceId": "Exhibit:TankApexA:WetPerimeterLight:08",
+        "Role": "ActualSideReservoirLight",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            9.654999732971191,
+            11.90000057220459,
+            0.3050000071525574
+          ],
+          [
+            9.845000267028809,
+            13.300000190734863,
+            0.45499998331069946
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_WetPerimeterLight_08",
+        "Materials": [
+          "Luminous_AquaSafetyInlay"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_WetPerimeterLight_08_LOD1.glb",
+        "SHA256": "f8a6439e0f3a5a55d6a6366523e4b31fbdb42502575c5e9878e0074a6af99452",
+        "Bytes": 4916
+      },
+      "Exhibit:TankApexA:SideRock:01:01": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:01",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            -5.987093925476074,
+            -10.61685562133789,
+            -0.013999998569488525
+          ],
+          [
+            -4.412905693054199,
+            -9.38314437866211,
+            0.8095999956130981
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_01",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_01_LOD1.glb",
+        "SHA256": "9083f2b373da02d872abca84673f3020d1ea7c55b2650b708a3fe5e6d71eb93f",
+        "Bytes": 3504
+      },
+      "Exhibit:TankApexA:SideRock:01:02": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:02",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            -9.383867263793945,
+            -5.608739376068115,
+            -0.013999998569488525
+          ],
+          [
+            -7.416131973266602,
+            -4.391260623931885,
+            1.0911999940872192
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_02",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_02_LOD1.glb",
+        "SHA256": "9cdb71f636be146705462cb2cf405cdfb1cbe654d831688b633948436e4f0b6e",
+        "Bytes": 3504
+      },
+      "Exhibit:TankApexA:SideRock:01:03": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:03",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            -7.494424819946289,
+            2.472425937652588,
+            -0.013999998569488525
+          ],
+          [
+            -5.705574989318848,
+            3.527574062347412,
+            0.968000054359436
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_03",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_03_LOD1.glb",
+        "SHA256": "07c9498841c92ef77659b0e60242127b98f4f1417d6af05e275df287645bc258",
+        "Bytes": 3504
+      },
+      "Exhibit:TankApexA:SideRock:01:04": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:04",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            -9.25542163848877,
+            8.310094833374023,
+            -0.013999998569488525
+          ],
+          [
+            -7.144578456878662,
+            9.689905166625977,
+            1.2848000526428223
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_04",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_04_LOD1.glb",
+        "SHA256": "fc49d22c07d58d51cc8f3cf8a55d660c567138e0cc686ce6cdbd4aa29a9af7f4",
+        "Bytes": 3508
+      },
+      "Exhibit:TankApexA:SideRock:01:05": {
+        "PieceId": "Exhibit:TankApexA:SideRock:01:05",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            -5.527710914611816,
+            11.529241561889648,
+            -0.013999998569488525
+          ],
+          [
+            -4.472289085388184,
+            12.470758438110352,
+            0.527999997138977
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_01_05",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_01_05_LOD1.glb",
+        "SHA256": "2f27b9197a14d7658d346cb977c2203b37b651223dc8710efee04b15da64d4fc",
+        "Bytes": 3496
+      },
+      "Exhibit:TankApexA:SideRock:02:01": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:01",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            4.412905693054199,
+            -10.61685562133789,
+            -0.013999998569488525
+          ],
+          [
+            5.987093925476074,
+            -9.38314437866211,
+            0.8095999956130981
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_01",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_01_LOD1.glb",
+        "SHA256": "72270e59a347eb470e94572ffd9793e8117223b08b301212732ec652c28b043f",
+        "Bytes": 3504
+      },
+      "Exhibit:TankApexA:SideRock:02:02": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:02",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            7.416131973266602,
+            -5.608739376068115,
+            -0.013999998569488525
+          ],
+          [
+            9.383867263793945,
+            -4.391260623931885,
+            1.0911999940872192
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_02",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_02_LOD1.glb",
+        "SHA256": "cb1642b1b5d5d068ed96d4a3b64705c23f3db9615757f4718b8dac72ebabb2c7",
+        "Bytes": 3504
+      },
+      "Exhibit:TankApexA:SideRock:02:03": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:03",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            5.705574989318848,
+            2.472425937652588,
+            -0.013999998569488525
+          ],
+          [
+            7.494424819946289,
+            3.527574062347412,
+            0.968000054359436
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_03",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_03_LOD1.glb",
+        "SHA256": "a3904f43464a4f0c56e474cff4ecb18ff0b01507c0e1e5cc5d9bb53ded74e672",
+        "Bytes": 3504
+      },
+      "Exhibit:TankApexA:SideRock:02:04": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:04",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            7.144578456878662,
+            8.310094833374023,
+            -0.013999998569488525
+          ],
+          [
+            9.25542163848877,
+            9.689905166625977,
+            1.2848000526428223
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_04",
+        "Materials": [
+          "MarineBasalt_Jade"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_04_LOD1.glb",
+        "SHA256": "debe325161f648a10c3aa76a30e9a1f74fbd173e4ffcd2b0ac33bf0da137aa33",
+        "Bytes": 3508
+      },
+      "Exhibit:TankApexA:SideRock:02:05": {
+        "PieceId": "Exhibit:TankApexA:SideRock:02:05",
+        "Role": "IndividualSideHabitatStone",
+        "Triangles": 20,
+        "BoundsBlender": [
+          [
+            4.472289085388184,
+            11.529241561889648,
+            -0.013999998569488525
+          ],
+          [
+            5.527710914611816,
+            12.470758438110352,
+            0.527999997138977
+          ]
+        ],
+        "ActualObject": "Exhibit_TankApexA_SideRock_02_05",
+        "Materials": [
+          "NaturalDarkStone"
+        ],
+        "File": "models/TankApexA/LOD1/Exhibit_TankApexA_SideRock_02_05_LOD1.glb",
+        "SHA256": "46febcacda374ee0a0f1ca67195a3d245b9a7cf4dacb8443da4777d7501c02e3",
+        "Bytes": 3496
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankApexA/LOD1/TankApexA_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "637587210a023d28006fa69c20e421c3767d8d493e0fd53c51df40b9597a26e7",
+      "Bytes": 316384
+    },
+    "Triangles": 4584,
+    "MaxLeafTriangles": 308
+  },
+  "NoBakedFishOrPrices": true,
+  "SeparateAssembledProofNotPurchaseAsset": true
+}

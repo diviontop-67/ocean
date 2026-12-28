@@ -1,0 +1,379 @@
+{
+  "Schema": "TempestTideInheritedSixPalmVisualReseatCandidateV1",
+  "ExactOldCommonArtistAssemblyManifestSHA256": "929b06a8e6d867ca10e1c405f36bf2aa39ff6219fe5fbb65bcb2978bfd17025b",
+  "ExactOrganicPlanSHA256": "da7fa90996f1c77db10753edc9de7867a056cffaf65261ec9fb3ddec2850e511",
+  "ExactPriorWorldBuilderSourceSHA256": "8021a462faac7a2bb8281056223c872f485659d7daddc4517f91ba45a37d2f24",
+  "OriginalSupportAuditSHA256": "31dbc27425d1aa57ceebd759c01a6a6019133e70b13c5065e683efc28663e871",
+  "SixCandidateRows": [
+    {
+      "ExactOriginalNativePositionNormalizedRobloxXYZ": [
+        -112,
+        0,
+        -102
+      ],
+      "ProposedArtistOnlyPositionNormalizedRobloxXYZ": [
+        -120.0,
+        0,
+        -100.0
+      ],
+      "ExactYawDegreesUnchanged": 37.24225668350351,
+      "ExactUniformScaleUnchanged": 1.0,
+      "VerifiedActualBothTierSupport": [
+        {
+          "Tier": "Near",
+          "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+          "WholeBaseRadialSupportSamples": 53,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.509999993331568,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              -123.30887113360356,
+              0.0,
+              -105.31119133889399
+            ],
+            [
+              -114.46708204221868,
+              9.444457054138184,
+              -96.56047213079613
+            ]
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "RawSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+          "WholeBaseRadialSupportSamples": 41,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.510000005601649,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              -123.30887113360356,
+              0.0,
+              -105.31119133889399
+            ],
+            [
+              -114.46708204221868,
+              9.453554153442383,
+              -96.56047213079613
+            ]
+          ]
+        }
+      ],
+      "ExactNoPrivateReserveOrRouteOverlap": true
+    },
+    {
+      "ExactOriginalNativePositionNormalizedRobloxXYZ": [
+        -112,
+        0,
+        102
+      ],
+      "ProposedArtistOnlyPositionNormalizedRobloxXYZ": [
+        -120.0,
+        0,
+        100.0
+      ],
+      "ExactYawDegreesUnchanged": 37.24225668350351,
+      "ExactUniformScaleUnchanged": 1.0,
+      "VerifiedActualBothTierSupport": [
+        {
+          "Tier": "Near",
+          "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+          "WholeBaseRadialSupportSamples": 53,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.509999993331568,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              -123.30887113360356,
+              0.0,
+              94.68880866110601
+            ],
+            [
+              -114.46708204221868,
+              9.444457054138184,
+              103.43952786920387
+            ]
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "RawSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+          "WholeBaseRadialSupportSamples": 41,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            0.0
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.510000005601649,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              -123.30887113360356,
+              0.0,
+              94.68880866110601
+            ],
+            [
+              -114.46708204221868,
+              9.453554153442383,
+              103.43952786920387
+            ]
+          ]
+        }
+      ],
+      "ExactNoPrivateReserveOrRouteOverlap": true
+    },
+    {
+      "ExactOriginalNativePositionNormalizedRobloxXYZ": [
+        -78,
+        0,
+        102
+      ],
+      "ProposedArtistOnlyPositionNormalizedRobloxXYZ": [
+        -50.0,
+        0,
+        105.5
+      ],
+      "ExactYawDegreesUnchanged": 74.48451336700703,
+      "ExactUniformScaleUnchanged": 1.1,
+      "VerifiedActualBothTierSupport": [
+        {
+          "Tier": "Near",
+          "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+          "WholeBaseRadialSupportSamples": 53,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.5609999926647328,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              -54.78418438290617,
+              0.0,
+              99.58159581242973
+            ],
+            [
+              -44.89228008892143,
+              10.388902759552003,
+              109.33972746527174
+            ]
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "RawSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+          "WholeBaseRadialSupportSamples": 41,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.5610000061618131,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              -54.78418438290617,
+              0.0,
+              99.58159581242973
+            ],
+            [
+              -44.89228008892143,
+              10.398909568786621,
+              109.33972746527174
+            ]
+          ]
+        }
+      ],
+      "ExactNoPrivateReserveOrRouteOverlap": true
+    },
+    {
+      "ExactOriginalNativePositionNormalizedRobloxXYZ": [
+        78,
+        0,
+        102
+      ],
+      "ProposedArtistOnlyPositionNormalizedRobloxXYZ": [
+        66.0,
+        0,
+        102.5
+      ],
+      "ExactYawDegreesUnchanged": 223.45354010102108,
+      "ExactUniformScaleUnchanged": 0.9,
+      "VerifiedActualBothTierSupport": [
+        {
+          "Tier": "Near",
+          "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+          "WholeBaseRadialSupportSamples": 53,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.4589999939984211,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              61.160227819232645,
+              0.0,
+              99.30373537269425
+            ],
+            [
+              69.1475660755314,
+              8.500011348724366,
+              107.37301957650564
+            ]
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "RawSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+          "WholeBaseRadialSupportSamples": 41,
+          "RootTopGroundMinMax": [
+            -7.450580596923828e-09,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.4590000050414902,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              61.160227819232645,
+              0.0,
+              99.30373537269425
+            ],
+            [
+              69.1475660755314,
+              8.508198738098145,
+              107.37301957650564
+            ]
+          ]
+        }
+      ],
+      "ExactNoPrivateReserveOrRouteOverlap": true
+    },
+    {
+      "ExactOriginalNativePositionNormalizedRobloxXYZ": [
+        112,
+        0,
+        -102
+      ],
+      "ProposedArtistOnlyPositionNormalizedRobloxXYZ": [
+        119.0,
+        0,
+        -100.0
+      ],
+      "ExactYawDegreesUnchanged": 260.69579678452453,
+      "ExactUniformScaleUnchanged": 1.0,
+      "VerifiedActualBothTierSupport": [
+        {
+          "Tier": "Near",
+          "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+          "WholeBaseRadialSupportSamples": 53,
+          "RootTopGroundMinMax": [
+            0.0,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.5099999933315704,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              114.51645670978051,
+              0.0,
+              -103.3575186545831
+            ],
+            [
+              123.60851917996119,
+              9.444457054138184,
+              -94.56999727939912
+            ]
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "RawSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+          "WholeBaseRadialSupportSamples": 41,
+          "RootTopGroundMinMax": [
+            0.0,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.5100000056016509,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              114.51645670978051,
+              0.0,
+              -103.3575186545831
+            ],
+            [
+              123.60851917996119,
+              9.453554153442383,
+              -94.56999727939912
+            ]
+          ]
+        }
+      ],
+      "ExactNoPrivateReserveOrRouteOverlap": true
+    },
+    {
+      "ExactOriginalNativePositionNormalizedRobloxXYZ": [
+        112,
+        0,
+        102
+      ],
+      "ProposedArtistOnlyPositionNormalizedRobloxXYZ": [
+        119.0,
+        0,
+        100.0
+      ],
+      "ExactYawDegreesUnchanged": 260.69579678452453,
+      "ExactUniformScaleUnchanged": 1.0,
+      "VerifiedActualBothTierSupport": [
+        {
+          "Tier": "Near",
+          "RawSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+          "WholeBaseRadialSupportSamples": 53,
+          "RootTopGroundMinMax": [
+            -1.4901161193847656e-08,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.5099999933315704,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              114.51645670978051,
+              0.0,
+              96.6424813454169
+            ],
+            [
+              123.60851917996119,
+              9.444457054138184,
+              105.43000272060088
+            ]
+          ]
+        },
+        {
+          "Tier": "LOD1",
+          "RawSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+          "WholeBaseRadialSupportSamples": 41,
+          "RootTopGroundMinMax": [
+            -1.4901161193847656e-08,
+            7.450580596923828e-09
+          ],
+          "ActualPalmRawFootprintXZRadius": 0.5100000056016509,
+          "ActualRawWorldBoundsXYZ": [
+            [
+              114.51645670978051,
+              0.0,
+              96.6424813454169
+            ],
+            [
+              123.60851917996119,
+              9.453554153442383,
+              105.43000272060088
+            ]
+          ]
+        }
+      ],
+      "ExactNoPrivateReserveOrRouteOverlap": true
+    }
+  ],
+  "ActualGroundSupportCheckCount": 80647,
+  "OriginalWorldBuilderUnchanged": true,
+  "NoNewNativeColliderOrLandFootprint": true,
+  "NativeActivation": false
+}

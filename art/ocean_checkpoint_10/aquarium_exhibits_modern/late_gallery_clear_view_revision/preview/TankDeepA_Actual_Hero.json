@@ -1,0 +1,42 @@
+{
+  "SourceOnly": true,
+  "ActualFreshAssembledRawGLB": true,
+  "NativeStudioVerified": false,
+  "TankId": "TankDeepA",
+  "ActualSourceGLBSHA256": "a456fe57d1544b4868afce2b52c003181a18e17aa4c9996012bb7e0a4debed04",
+  "ActualRenderSHA256": "3f414d5d8b63575c36edbe5385abbfe5f7de5d67f37e7118afffedb54b72f7b5",
+  "ActualIndependentPieceCount": 37,
+  "SeparateWeightedActualFish": [
+    {
+      "ActualApprovedSourceFishKey": "Fish_Glowgill_A",
+      "SourceSHA256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+      "ActualFitReferenceTank": "TankDeepA",
+      "SizeClass": "Large",
+      "ActualWeightedSourceSampleIndex": 96,
+      "ActualOrbitPhase": 4.53238898038469,
+      "Scale": 1.3817975119906052,
+      "BoundsBlender": [
+        [
+          -3.2296606486681863,
+          0.15408662854385724,
+          3.973838309107066
+        ],
+        [
+          1.988789536793032,
+          1.792270453816999,
+          6.329809371869246
+        ]
+      ],
+      "SeparateActualFishPreviewNoBakedStock": true,
+      "ActualSchoolDisplayIndex": 1,
+      "IllustrativeLegalSchoolCount": 1
+    }
+  ],
+  "IllustrativeSchoolUsesActualRulesSampleIndexPhases": false,
+  "ActualClearGlassAlpha": 0.022,
+  "ActualWaterVolumeAlpha": 0.048,
+  "ActualWaterSurfaceAlpha": 0.112,
+  "RenderOnlyLightingAndBackdrop": true,
+  "ActualRenderEngine": "Blender Cycles CPU exact raw source, no Eevee fallback fake",
+  "ActualPreviewRevision": "Seamless actual individual pane caps, upper/lower clamps and dense distinct habitat; no opaque tall mullions"
+}

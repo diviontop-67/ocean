@@ -1,0 +1,47 @@
+{
+  "Name": "IslandPublicPathInlays_LOD1",
+  "SourcePlanSHA256": "89c8740884e3935ca37bab5f546a7af74acaa54ad77033ef1c64496bc81c0428",
+  "ExactBlendSHA256": "471879b470538a0aa74508ad627febb158ae7e0c600b12a1c461bd40bc7d6eec",
+  "ExactGLBSHA256": "0972b32d29b8451f3857e9dd0e1aaf25aa8f28dc440420130aff0927efa206fb",
+  "TotalTriangles": 1504,
+  "MaximumMeshTriangles": 320,
+  "ActualArtistBounds": [
+    [
+      -80.30000305175781,
+      -13.100000381469727,
+      0.03200000151991844
+    ],
+    [
+      80.30000305175781,
+      13.100000381469727,
+      0.06400001049041748
+    ]
+  ],
+  "Meshes": [
+    {
+      "Mesh": "Hall_OceanNavy",
+      "Triangles": 176
+    },
+    {
+      "Mesh": "Hall_PaveCream",
+      "Triangles": 320
+    },
+    {
+      "Mesh": "Hall_PaveEdge",
+      "Triangles": 320
+    },
+    {
+      "Mesh": "Hall_PaveLight",
+      "Triangles": 160
+    },
+    {
+      "Mesh": "Hall_SeaTeal",
+      "Triangles": 264
+    },
+    {
+      "Mesh": "Hall_WarmGold",
+      "Triangles": 264
+    }
+  ],
+  "NoRuntimeOrNativeActivation": true
+}

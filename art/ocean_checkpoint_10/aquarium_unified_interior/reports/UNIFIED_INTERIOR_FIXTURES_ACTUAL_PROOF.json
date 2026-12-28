@@ -1,0 +1,2720 @@
+{
+  "Schema": "TempestTideUnifiedInteriorActualFixtureProofV1",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "BindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+  "ExactKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "Checks": 443770,
+  "RawActualFreshMeshes": {
+    "InteriorGalleryPlaque_ApexHall": {
+      "SHA256": "1cdaf27269bfb3c7de986d6e7e313471c68d85158728ad94d5849cad81da86fd",
+      "Bounds": [
+        [
+          -0.6600000262260437,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          0.6600000262260437,
+          3.299999952316284,
+          0.2094999998807907
+        ]
+      ],
+      "Triangles": 716,
+      "MaxMeshTriangles": 228,
+      "Connected": 12,
+      "Leaves": 12,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_ApexHall_LOD1": {
+      "SHA256": "a7b85bd3c96acb69ce17762471980b2d07d83364e62780cc3494a3277ff879c7",
+      "Bounds": [
+        [
+          -0.6600000262260437,
+          0.0,
+          -0.17000000178813934
+        ],
+        [
+          0.6600000262260437,
+          3.299999952316284,
+          0.2094999998807907
+        ]
+      ],
+      "Triangles": 628,
+      "MaxMeshTriangles": 228,
+      "Connected": 10,
+      "Leaves": 10,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_BrineGallery": {
+      "SHA256": "bd4829faea34be79cf32781339119d2a28cf118b40bf0e1403394c98c3f4e48d",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "Triangles": 1204,
+      "MaxMeshTriangles": 448,
+      "Connected": 12,
+      "Leaves": 12,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_BrineGallery_LOD1": {
+      "SHA256": "431ebd9424fd1a954b47baab52280b5ae361e5f843cfb2b7586cc6d725fd5fee",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "Triangles": 1116,
+      "MaxMeshTriangles": 448,
+      "Connected": 10,
+      "Leaves": 10,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_DeepDome": {
+      "SHA256": "9a91223ee0922b7e6b7bace7c05f7411d73552dbd02bf517ebd64424a7a28e47",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "Triangles": 1016,
+      "MaxMeshTriangles": 340,
+      "Connected": 13,
+      "Leaves": 13,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_DeepDome_LOD1": {
+      "SHA256": "f5e2c960897e141f9bd001e482152cc192e8f136eca5a14b97e060d4c252452a",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "Triangles": 928,
+      "MaxMeshTriangles": 340,
+      "Connected": 11,
+      "Leaves": 11,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_ReefWing": {
+      "SHA256": "c6d26971ef4059535bc2f9dcc3f0628cbe6d437edc6973eaf66cc0266d94f1aa",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "Triangles": 884,
+      "MaxMeshTriangles": 264,
+      "Connected": 12,
+      "Leaves": 12,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_ReefWing_LOD1": {
+      "SHA256": "ff952ed724991f988206782d9b254c9798a5b90aa9d3ed280ad2a0113252565f",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2150000035762787
+        ]
+      ],
+      "Triangles": 796,
+      "MaxMeshTriangles": 264,
+      "Connected": 10,
+      "Leaves": 10,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_RiverGallery": {
+      "SHA256": "57b526debf8241b747031f7e1122808f5777dbeded48083cda0a9f36ed8ab668",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.21899999678134918
+        ]
+      ],
+      "Triangles": 1180,
+      "MaxMeshTriangles": 448,
+      "Connected": 13,
+      "Leaves": 13,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_RiverGallery_LOD1": {
+      "SHA256": "569f192d2bedf33a51fb9d5f57fc95905a77f0edf63824d2f9c9f6c0a9f1be65",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.21899999678134918
+        ]
+      ],
+      "Triangles": 1092,
+      "MaxMeshTriangles": 448,
+      "Connected": 11,
+      "Leaves": 11,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_StarterHall": {
+      "SHA256": "3d855a6b1e2313b516980bb82565521e900566ba33d903e01301c1c896b3c489",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "Triangles": 1164,
+      "MaxMeshTriangles": 628,
+      "Connected": 13,
+      "Leaves": 13,
+      "EmissiveMaterials": []
+    },
+    "InteriorGalleryPlaque_StarterHall_LOD1": {
+      "SHA256": "0d8d756df4b559ab69b8b2e352ce0a4297dd357438dcac50b0915aa78e37150d",
+      "Bounds": [
+        [
+          -0.9300000071525574,
+          0.0,
+          -0.2150000035762787
+        ],
+        [
+          0.9300000071525574,
+          3.299999952316284,
+          0.2199999988079071
+        ]
+      ],
+      "Triangles": 1076,
+      "MaxMeshTriangles": 628,
+      "Connected": 11,
+      "Leaves": 11,
+      "EmissiveMaterials": []
+    },
+    "InteriorLight_ApexHall": {
+      "SHA256": "fa159d25f19ff5057249f081b89c5ccdf54bb152cc70c7d5e3365fb9985dca2d",
+      "Bounds": [
+        [
+          -1.1200000047683716,
+          -1.0420000553131104,
+          -1.75
+        ],
+        [
+          1.1200000047683716,
+          0.10500000417232513,
+          1.75
+        ]
+      ],
+      "Triangles": 1136,
+      "MaxMeshTriangles": 192,
+      "Connected": 12,
+      "Leaves": 12,
+      "EmissiveMaterials": [
+        "Interior_WhiteLight",
+        "Interior_CyanGlow"
+      ]
+    },
+    "InteriorLight_ApexHall_LOD1": {
+      "SHA256": "b1f6baefbd0b1684724457eaf937ed1670b81ac375f9a55b9b2bd73a9651dea5",
+      "Bounds": [
+        [
+          -1.1200000047683716,
+          -1.0420000553131104,
+          -1.75
+        ],
+        [
+          1.1200000047683716,
+          0.10500000417232513,
+          1.75
+        ]
+      ],
+      "Triangles": 1000,
+      "MaxMeshTriangles": 192,
+      "Connected": 10,
+      "Leaves": 10,
+      "EmissiveMaterials": [
+        "Interior_WhiteLight",
+        "Interior_CyanGlow"
+      ]
+    },
+    "InteriorLight_BrineGallery": {
+      "SHA256": "8240a0b4c0a8f8fb5ae295b53ced725f554ead617e7f48b74cf4d4db27cf1fa0",
+      "Bounds": [
+        [
+          -0.6425094604492188,
+          -1.125,
+          -1.317720890045166
+        ],
+        [
+          0.6425094604492188,
+          0.10500000417232513,
+          1.317720890045166
+        ]
+      ],
+      "Triangles": 496,
+      "MaxMeshTriangles": 60,
+      "Connected": 12,
+      "Leaves": 12,
+      "EmissiveMaterials": [
+        "Interior_AmberGlow",
+        "Interior_MintGlow"
+      ]
+    },
+    "InteriorLight_BrineGallery_LOD1": {
+      "SHA256": "a6ca2d626250d06a82743fd921c088e5d0c5fadf8b239876ddf9d36ba4e1ad69",
+      "Bounds": [
+        [
+          -0.6425094604492188,
+          -1.125,
+          -1.317720890045166
+        ],
+        [
+          0.6425094604492188,
+          0.10500000417232513,
+          1.317720890045166
+        ]
+      ],
+      "Triangles": 404,
+      "MaxMeshTriangles": 60,
+      "Connected": 11,
+      "Leaves": 11,
+      "EmissiveMaterials": [
+        "Interior_AmberGlow",
+        "Interior_MintGlow"
+      ]
+    },
+    "InteriorLight_DeepDome": {
+      "SHA256": "d5770e7b1a48f96fa779e9246ecfafeb498dece4c294db55b670ac09c4c843a0",
+      "Bounds": [
+        [
+          -1.0,
+          -1.0549999475479126,
+          -1.1200000047683716
+        ],
+        [
+          1.0,
+          0.10500000417232513,
+          1.1200000047683716
+        ]
+      ],
+      "Triangles": 452,
+      "MaxMeshTriangles": 64,
+      "Connected": 9,
+      "Leaves": 9,
+      "EmissiveMaterials": [
+        "Interior_CyanGlow",
+        "Interior_VioletGlow"
+      ]
+    },
+    "InteriorLight_DeepDome_LOD1": {
+      "SHA256": "5d31e53f6b658cff4f9e45d9842d3e5df5818908723642837ab99345bcf3f9ba",
+      "Bounds": [
+        [
+          -1.0,
+          -1.0549999475479126,
+          -1.1200000047683716
+        ],
+        [
+          1.0,
+          0.10500000417232513,
+          1.1200000047683716
+        ]
+      ],
+      "Triangles": 404,
+      "MaxMeshTriangles": 64,
+      "Connected": 9,
+      "Leaves": 9,
+      "EmissiveMaterials": [
+        "Interior_CyanGlow",
+        "Interior_VioletGlow"
+      ]
+    },
+    "InteriorLight_ReefWing": {
+      "SHA256": "97cb544c11c4fc0308a335d781ae358ef0ab5a309ea4eac72b9f2c897f244782",
+      "Bounds": [
+        [
+          -0.9179869294166565,
+          -1.1699999570846558,
+          -0.5970322489738464
+        ],
+        [
+          0.9179869294166565,
+          0.10500000417232513,
+          1.059999942779541
+        ]
+      ],
+      "Triangles": 636,
+      "MaxMeshTriangles": 60,
+      "Connected": 15,
+      "Leaves": 15,
+      "EmissiveMaterials": [
+        "Interior_CoralGlow",
+        "Interior_MintGlow"
+      ]
+    },
+    "InteriorLight_ReefWing_LOD1": {
+      "SHA256": "6a60cf773c22153c6bf0bd027d691b219fc00e76c35c67addc838210ce73f6aa",
+      "Bounds": [
+        [
+          -0.9179869294166565,
+          -1.1699999570846558,
+          -0.5970322489738464
+        ],
+        [
+          0.9179869294166565,
+          0.10500000417232513,
+          1.059999942779541
+        ]
+      ],
+      "Triangles": 588,
+      "MaxMeshTriangles": 60,
+      "Connected": 15,
+      "Leaves": 15,
+      "EmissiveMaterials": [
+        "Interior_CoralGlow",
+        "Interior_MintGlow"
+      ]
+    },
+    "InteriorLight_RiverGallery": {
+      "SHA256": "6037b81fb0ae60270fd55893d29997fb58c5ea8216bb21dd026c25ee9121725f",
+      "Bounds": [
+        [
+          -0.9025209546089172,
+          -1.0449999570846558,
+          -1.153054118156433
+        ],
+        [
+          0.6340311765670776,
+          0.10500000417232513,
+          1.265477180480957
+        ]
+      ],
+      "Triangles": 692,
+      "MaxMeshTriangles": 132,
+      "Connected": 15,
+      "Leaves": 15,
+      "EmissiveMaterials": [
+        "Interior_WarmLight"
+      ]
+    },
+    "InteriorLight_RiverGallery_LOD1": {
+      "SHA256": "fe7f11a2fc4c8b56a22aa0a83daabe7b1b849c52466f6369d9049ddcb5914bd3",
+      "Bounds": [
+        [
+          -0.9025209546089172,
+          -1.0449999570846558,
+          -1.153054118156433
+        ],
+        [
+          0.6340311765670776,
+          0.10500000417232513,
+          1.265477180480957
+        ]
+      ],
+      "Triangles": 512,
+      "MaxMeshTriangles": 60,
+      "Connected": 14,
+      "Leaves": 14,
+      "EmissiveMaterials": [
+        "Interior_WarmLight"
+      ]
+    },
+    "InteriorLight_StarterHall": {
+      "SHA256": "7231a96a34337013c67ba917859ee962e9327bf0aeb5a5fe3ab0e38c3e349427",
+      "Bounds": [
+        [
+          -0.7749999761581421,
+          -1.1295000314712524,
+          -1.4129315614700317
+        ],
+        [
+          0.7749999761581421,
+          0.10500000417232513,
+          1.4129315614700317
+        ]
+      ],
+      "Triangles": 1028,
+      "MaxMeshTriangles": 132,
+      "Connected": 11,
+      "Leaves": 11,
+      "EmissiveMaterials": [
+        "Interior_WhiteLight"
+      ]
+    },
+    "InteriorLight_StarterHall_LOD1": {
+      "SHA256": "998f329968a8f10f28120210fa3759d184bcb282886037147b7afa1115c482ba",
+      "Bounds": [
+        [
+          -0.7749999761581421,
+          -1.1295000314712524,
+          -1.4129315614700317
+        ],
+        [
+          0.7749999761581421,
+          0.10500000417232513,
+          1.4129315614700317
+        ]
+      ],
+      "Triangles": 716,
+      "MaxMeshTriangles": 132,
+      "Connected": 9,
+      "Leaves": 9,
+      "EmissiveMaterials": [
+        "Interior_WhiteLight"
+      ]
+    },
+    "InteriorService_BuildCounterBase": {
+      "SHA256": "703b8d682631b5d60645baea49ea8fdf34bf0851c86c96a7d0bd66399ab5f26d",
+      "Bounds": [
+        [
+          -1.125,
+          -0.8999999761581421,
+          -0.574999988079071
+        ],
+        [
+          1.125,
+          0.9399999976158142,
+          0.574999988079071
+        ]
+      ],
+      "Triangles": 396,
+      "MaxMeshTriangles": 192,
+      "Connected": 4,
+      "Leaves": 4,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_BuildCounterBase_LOD1": {
+      "SHA256": "faf4fbcecc9770916bba1b1f76229947d2ddfb3178c1d06657d8df60e5358974",
+      "Bounds": [
+        [
+          -1.125,
+          -0.8999999761581421,
+          -0.574999988079071
+        ],
+        [
+          1.125,
+          0.9399999976158142,
+          0.574999988079071
+        ]
+      ],
+      "Triangles": 292,
+      "MaxMeshTriangles": 136,
+      "Connected": 4,
+      "Leaves": 4,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_BuildDisplay": {
+      "SHA256": "23b724b08083d4ffe0c416b51d5081119c926a6a75364fac09ef3c28d6717c10",
+      "Bounds": [
+        [
+          -0.7649999856948853,
+          0.0,
+          -0.4000000059604645
+        ],
+        [
+          0.7649999856948853,
+          0.6499999761581421,
+          0.4000000059604645
+        ]
+      ],
+      "Triangles": 128,
+      "MaxMeshTriangles": 80,
+      "Connected": 5,
+      "Leaves": 5,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_BuildDisplay_LOD1": {
+      "SHA256": "620f439fd7f98fc726841c1275acd794856c5cb5afa14b421c427cfae37705e4",
+      "Bounds": [
+        [
+          -0.7649999856948853,
+          0.0,
+          -0.4000000059604645
+        ],
+        [
+          0.7649999856948853,
+          0.6499999761581421,
+          0.4000000059604645
+        ]
+      ],
+      "Triangles": 104,
+      "MaxMeshTriangles": 56,
+      "Connected": 5,
+      "Leaves": 5,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_BuildPlaque": {
+      "SHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+      "Bounds": [
+        [
+          -0.675000011920929,
+          -0.18000000715255737,
+          -0.05000000074505806
+        ],
+        [
+          0.675000011920929,
+          0.18000000715255737,
+          0.060000017285346985
+        ]
+      ],
+      "Triangles": 308,
+      "MaxMeshTriangles": 264,
+      "Connected": 2,
+      "Leaves": 2,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_BuildPlaque_LOD1": {
+      "SHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+      "Bounds": [
+        [
+          -0.675000011920929,
+          -0.18000000715255737,
+          -0.05000000074505806
+        ],
+        [
+          0.675000011920929,
+          0.18000000715255737,
+          0.060000017285346985
+        ]
+      ],
+      "Triangles": 308,
+      "MaxMeshTriangles": 264,
+      "Connected": 2,
+      "Leaves": 2,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_OwnerBadgeFrame": {
+      "SHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "Bounds": [
+        [
+          -6.300000190734863,
+          -0.699999988079071,
+          -0.2370000034570694
+        ],
+        [
+          6.300000190734863,
+          0.699999988079071,
+          0.14000000059604645
+        ]
+      ],
+      "Triangles": 760,
+      "MaxMeshTriangles": 496,
+      "Connected": 7,
+      "Leaves": 7,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_OwnerBadgeFrame_LOD1": {
+      "SHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "Bounds": [
+        [
+          -6.300000190734863,
+          -0.699999988079071,
+          -0.2370000034570694
+        ],
+        [
+          6.300000190734863,
+          0.699999988079071,
+          0.14000000059604645
+        ]
+      ],
+      "Triangles": 760,
+      "MaxMeshTriangles": 496,
+      "Connected": 7,
+      "Leaves": 7,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_OwnerBadgePlate": {
+      "SHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "Bounds": [
+        [
+          -4.409999847412109,
+          -0.5750000476837158,
+          -0.06499999761581421
+        ],
+        [
+          4.409999847412109,
+          -0.14500001072883606,
+          0.06499999761581421
+        ]
+      ],
+      "Triangles": 44,
+      "MaxMeshTriangles": 44,
+      "Connected": 1,
+      "Leaves": 1,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_OwnerBadgePlate_LOD1": {
+      "SHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "Bounds": [
+        [
+          -4.409999847412109,
+          -0.5750000476837158,
+          -0.06499999761581421
+        ],
+        [
+          4.409999847412109,
+          -0.14500001072883606,
+          0.06499999761581421
+        ]
+      ],
+      "Triangles": 44,
+      "MaxMeshTriangles": 44,
+      "Connected": 1,
+      "Leaves": 1,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_ReceptionBase": {
+      "SHA256": "6e1a15c283d78b1700b7fea7bcf4931606feb187ddc63b75fee75c065c3185dc",
+      "Bounds": [
+        [
+          -2.5850000381469727,
+          -0.6499999761581421,
+          -0.8600000143051147
+        ],
+        [
+          2.5850000381469727,
+          0.6100000143051147,
+          0.9039999842643738
+        ]
+      ],
+      "Triangles": 772,
+      "MaxMeshTriangles": 456,
+      "Connected": 4,
+      "Leaves": 4,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_ReceptionBase_LOD1": {
+      "SHA256": "c4e6ade8ac23d56fd7ca6f28ec9954f5e609c50a5a5fe3e49ec9b1088e40a57d",
+      "Bounds": [
+        [
+          -2.5850000381469727,
+          -0.6499999761581421,
+          -0.8600000143051147
+        ],
+        [
+          2.5850000381469727,
+          0.6100000143051147,
+          0.9039999842643738
+        ]
+      ],
+      "Triangles": 692,
+      "MaxMeshTriangles": 456,
+      "Connected": 4,
+      "Leaves": 4,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_ReceptionCounterTop": {
+      "SHA256": "f741b8aca97f8bbb8ff48caee941f6f2cd5238b1c24858d5454e9824e961b476",
+      "Bounds": [
+        [
+          -2.625,
+          -0.017999999225139618,
+          -0.9100000262260437
+        ],
+        [
+          2.625,
+          0.14000000059604645,
+          0.9100000262260437
+        ]
+      ],
+      "Triangles": 80,
+      "MaxMeshTriangles": 80,
+      "Connected": 1,
+      "Leaves": 1,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_ReceptionCounterTop_LOD1": {
+      "SHA256": "ba76a886834abb4d04a602e911bf6d28129b463e963c3f922b3cca8e4dd5729a",
+      "Bounds": [
+        [
+          -2.625,
+          -0.017999999225139618,
+          -0.9100000262260437
+        ],
+        [
+          2.625,
+          0.14000000059604645,
+          0.9100000262260437
+        ]
+      ],
+      "Triangles": 56,
+      "MaxMeshTriangles": 56,
+      "Connected": 1,
+      "Leaves": 1,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_RegisterDevice": {
+      "SHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+      "Bounds": [
+        [
+          -0.625,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.625,
+          0.6800000071525574,
+          0.22499999403953552
+        ]
+      ],
+      "Triangles": 176,
+      "MaxMeshTriangles": 44,
+      "Connected": 4,
+      "Leaves": 4,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_RegisterDevice_LOD1": {
+      "SHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+      "Bounds": [
+        [
+          -0.625,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.625,
+          0.6800000071525574,
+          0.22499999403953552
+        ]
+      ],
+      "Triangles": 176,
+      "MaxMeshTriangles": 44,
+      "Connected": 4,
+      "Leaves": 4,
+      "EmissiveMaterials": []
+    },
+    "InteriorService_RegisterLight": {
+      "SHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+      "Bounds": [
+        [
+          -0.17000000178813934,
+          0.0,
+          -0.10000000149011612
+        ],
+        [
+          0.17000000178813934,
+          0.10500000417232513,
+          0.10000000149011612
+        ]
+      ],
+      "Triangles": 88,
+      "MaxMeshTriangles": 44,
+      "Connected": 2,
+      "Leaves": 2,
+      "EmissiveMaterials": [
+        "Interior_BlueLight"
+      ]
+    },
+    "InteriorService_RegisterLight_LOD1": {
+      "SHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+      "Bounds": [
+        [
+          -0.17000000178813934,
+          0.0,
+          -0.10000000149011612
+        ],
+        [
+          0.17000000178813934,
+          0.10500000417232513,
+          0.10000000149011612
+        ]
+      ],
+      "Triangles": 88,
+      "MaxMeshTriangles": 44,
+      "Connected": 2,
+      "Leaves": 2,
+      "EmissiveMaterials": [
+        "Interior_BlueLight"
+      ]
+    }
+  },
+  "ExactFit": [
+    {
+      "PieceId": "StarterHall:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -10.774999976158142,
+          15.220327807848545,
+          -28.16293156147003
+        ],
+        [
+          -9.225000023841858,
+          16.454827843492122,
+          -25.33706843852997
+        ]
+      ],
+      "RoofAnalyticSamples": 10280,
+      "SmallIntentionalContactMax": 0.007642660262355605,
+      "NonContactMinimumRoofGap": 0.11285457856276082
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -10.774999976158142,
+          15.220327807848545,
+          -28.16293156147003
+        ],
+        [
+          -9.225000023841858,
+          16.454827843492122,
+          -25.33706843852997
+        ]
+      ],
+      "RoofAnalyticSamples": 7160,
+      "SmallIntentionalContactMax": 0.0075740051122608065,
+      "NonContactMinimumRoofGap": 0.11328879740611697
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -0.7749999761581421,
+          16.051749968528746,
+          -28.16293156147003
+        ],
+        [
+          0.7749999761581421,
+          17.286250004172324,
+          -25.33706843852997
+        ]
+      ],
+      "RoofAnalyticSamples": 10280,
+      "SmallIntentionalContactMax": 0.00755917123147043,
+      "NonContactMinimumRoofGap": 0.1134076370376107
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -0.7749999761581421,
+          16.051749968528746,
+          -28.16293156147003
+        ],
+        [
+          0.7749999761581421,
+          17.286250004172324,
+          -25.33706843852997
+        ]
+      ],
+      "RoofAnalyticSamples": 7160,
+      "SmallIntentionalContactMax": 0.00755917123147043,
+      "NonContactMinimumRoofGap": 0.1134076370376107
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          9.225000023841858,
+          15.220327807848545,
+          -28.16293156147003
+        ],
+        [
+          10.774999976158142,
+          16.454827843492122,
+          -25.33706843852997
+        ]
+      ],
+      "RoofAnalyticSamples": 10280,
+      "SmallIntentionalContactMax": 0.007642660262355605,
+      "NonContactMinimumRoofGap": 0.11285457856276082
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          9.225000023841858,
+          15.220327807848545,
+          -28.16293156147003
+        ],
+        [
+          10.774999976158142,
+          16.454827843492122,
+          -25.33706843852997
+        ]
+      ],
+      "RoofAnalyticSamples": 7160,
+      "SmallIntentionalContactMax": 0.0075740051122608065,
+      "NonContactMinimumRoofGap": 0.11328879740611697
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -10.774999976158142,
+          19.205423696575274,
+          -13.662931561470032
+        ],
+        [
+          -9.225000023841858,
+          20.43992373221885,
+          -10.837068438529968
+        ]
+      ],
+      "RoofAnalyticSamples": 10280,
+      "SmallIntentionalContactMax": 0.008131846526886477,
+      "NonContactMinimumRoofGap": 0.10962183968369033
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -10.774999976158142,
+          19.205423696575274,
+          -13.662931561470032
+        ],
+        [
+          -9.225000023841858,
+          20.43992373221885,
+          -10.837068438529968
+        ]
+      ],
+      "RoofAnalyticSamples": 7160,
+      "SmallIntentionalContactMax": 0.008229313950845807,
+      "NonContactMinimumRoofGap": 0.10898703371859142
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -0.7749999761581421,
+          20.589249968528748,
+          -13.662931561470032
+        ],
+        [
+          0.7749999761581421,
+          21.823750004172325,
+          -10.837068438529968
+        ]
+      ],
+      "RoofAnalyticSamples": 10280,
+      "SmallIntentionalContactMax": 0.007561525571439631,
+      "NonContactMinimumRoofGap": 0.11330816617689266
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -0.7749999761581421,
+          20.589249968528748,
+          -13.662931561470032
+        ],
+        [
+          0.7749999761581421,
+          21.823750004172325,
+          -10.837068438529968
+        ]
+      ],
+      "RoofAnalyticSamples": 7160,
+      "SmallIntentionalContactMax": 0.007561525571439631,
+      "NonContactMinimumRoofGap": 0.11330816617689266
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          9.225000023841858,
+          19.205423696575274,
+          -13.662931561470032
+        ],
+        [
+          10.774999976158142,
+          20.43992373221885,
+          -10.837068438529968
+        ]
+      ],
+      "RoofAnalyticSamples": 10280,
+      "SmallIntentionalContactMax": 0.008131846526886477,
+      "NonContactMinimumRoofGap": 0.10962183968369033
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          9.225000023841858,
+          19.205423696575274,
+          -13.662931561470032
+        ],
+        [
+          10.774999976158142,
+          20.43992373221885,
+          -10.837068438529968
+        ]
+      ],
+      "RoofAnalyticSamples": 7160,
+      "SmallIntentionalContactMax": 0.008229313950845807,
+      "NonContactMinimumRoofGap": 0.10898703371859142
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -30.167986929416656,
+          11.375927556576551,
+          -27.347032248973846
+        ],
+        [
+          -28.332013070583344,
+          12.650927517833532,
+          -25.69000005722046
+        ]
+      ],
+      "RoofAnalyticSamples": 6360,
+      "SmallIntentionalContactMax": 0.007307760794695639,
+      "NonContactMinimumRoofGap": 0.11502156347180836
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -30.167986929416656,
+          11.375927556576551,
+          -27.347032248973846
+        ],
+        [
+          -28.332013070583344,
+          12.650927517833532,
+          -25.69000005722046
+        ]
+      ],
+      "RoofAnalyticSamples": 5880,
+      "SmallIntentionalContactMax": 0.00719035955538061,
+      "NonContactMinimumRoofGap": 0.11577058828373588
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -20.667986929416656,
+          13.461040426320407,
+          -27.347032248973846
+        ],
+        [
+          -18.832013070583344,
+          14.736040387577388,
+          -25.69000005722046
+        ]
+      ],
+      "RoofAnalyticSamples": 6360,
+      "SmallIntentionalContactMax": 0.007590589063687148,
+      "NonContactMinimumRoofGap": 0.11317342652631268
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -20.667986929416656,
+          13.461040426320407,
+          -27.347032248973846
+        ],
+        [
+          -18.832013070583344,
+          14.736040387577388,
+          -25.69000005722046
+        ]
+      ],
+      "RoofAnalyticSamples": 5880,
+      "SmallIntentionalContactMax": 0.007594298467788363,
+      "NonContactMinimumRoofGap": 0.11315988187770643
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -30.167986929416656,
+          12.833679000877561,
+          -12.847032248973846
+        ],
+        [
+          -28.332013070583344,
+          14.108678962134542,
+          -11.190000057220459
+        ]
+      ],
+      "RoofAnalyticSamples": 6360,
+      "SmallIntentionalContactMax": 0.008645650713074104,
+      "NonContactMinimumRoofGap": 0.10631644759855341
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -30.167986929416656,
+          12.833679000877561,
+          -12.847032248973846
+        ],
+        [
+          -28.332013070583344,
+          14.108678962134542,
+          -11.190000057220459
+        ]
+      ],
+      "RoofAnalyticSamples": 5880,
+      "SmallIntentionalContactMax": 0.008645650713074104,
+      "NonContactMinimumRoofGap": 0.10631644759855341
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -20.667986929416656,
+          16.30415898757796,
+          -12.847032248973846
+        ],
+        [
+          -18.832013070583344,
+          17.57915894883494,
+          -11.190000057220459
+        ]
+      ],
+      "RoofAnalyticSamples": 6360,
+      "SmallIntentionalContactMax": 0.008779565493661323,
+      "NonContactMinimumRoofGap": 0.1054277211431085
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -20.667986929416656,
+          16.30415898757796,
+          -12.847032248973846
+        ],
+        [
+          -18.832013070583344,
+          17.57915894883494,
+          -11.190000057220459
+        ]
+      ],
+      "RoofAnalyticSamples": 5880,
+      "SmallIntentionalContactMax": 0.008565512268823738,
+      "NonContactMinimumRoofGap": 0.10681787891300232
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          19.10749053955078,
+          13.506040383405063,
+          -28.067720890045166
+        ],
+        [
+          20.39250946044922,
+          14.736040387577388,
+          -25.432279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4960,
+      "SmallIntentionalContactMax": 0.007590589063687148,
+      "NonContactMinimumRoofGap": 0.11317342652631268
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          19.10749053955078,
+          13.506040383405063,
+          -28.067720890045166
+        ],
+        [
+          20.39250946044922,
+          14.736040387577388,
+          -25.432279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.007594298467788363,
+      "NonContactMinimumRoofGap": 0.11315988187770643
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          28.60749053955078,
+          11.420927513661207,
+          -28.067720890045166
+        ],
+        [
+          29.89250946044922,
+          12.650927517833532,
+          -25.432279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4960,
+      "SmallIntentionalContactMax": 0.007307760794695639,
+      "NonContactMinimumRoofGap": 0.11502156347180836
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          28.60749053955078,
+          11.420927513661207,
+          -28.067720890045166
+        ],
+        [
+          29.89250946044922,
+          12.650927517833532,
+          -25.432279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.00719035955538061,
+      "NonContactMinimumRoofGap": 0.11577058828373588
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          19.10749053955078,
+          16.349158944662616,
+          -13.567720890045166
+        ],
+        [
+          20.39250946044922,
+          17.57915894883494,
+          -10.932279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4960,
+      "SmallIntentionalContactMax": 0.008779565493661323,
+      "NonContactMinimumRoofGap": 0.1054277211431085
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          19.10749053955078,
+          16.349158944662616,
+          -13.567720890045166
+        ],
+        [
+          20.39250946044922,
+          17.57915894883494,
+          -10.932279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008565512268823738,
+      "NonContactMinimumRoofGap": 0.10681787891300232
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          28.60749053955078,
+          12.878678957962217,
+          -13.567720890045166
+        ],
+        [
+          29.89250946044922,
+          14.108678962134542,
+          -10.932279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4960,
+      "SmallIntentionalContactMax": 0.008645650713074104,
+      "NonContactMinimumRoofGap": 0.10631644759855341
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          28.60749053955078,
+          12.878678957962217,
+          -13.567720890045166
+        ],
+        [
+          29.89250946044922,
+          14.108678962134542,
+          -10.932279109954834
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008645650713074104,
+      "NonContactMinimumRoofGap": 0.10631644759855341
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -29.402520954608917,
+          13.595611185992983,
+          0.6802792151768999
+        ],
+        [
+          -27.865968823432922,
+          14.745611147249964,
+          3.09881051381429
+        ]
+      ],
+      "RoofAnalyticSamples": 6920,
+      "SmallIntentionalContactMax": 0.009013547822902979,
+      "NonContactMinimumRoofGap": 0.10392139664895161
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -29.402520954608917,
+          13.595611185992983,
+          0.6802792151768999
+        ],
+        [
+          -27.865968823432922,
+          14.745611147249964,
+          3.09881051381429
+        ]
+      ],
+      "RoofAnalyticSamples": 5120,
+      "SmallIntentionalContactMax": 0.009013547822902979,
+      "NonContactMinimumRoofGap": 0.10392139664895161
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -18.402520954608917,
+          17.888268420577425,
+          0.6802792151768999
+        ],
+        [
+          -16.865968823432922,
+          19.038268381834406,
+          3.09881051381429
+        ]
+      ],
+      "RoofAnalyticSamples": 6920,
+      "SmallIntentionalContactMax": 0.008524135643185105,
+      "NonContactMinimumRoofGap": 0.10707441361218173
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -18.402520954608917,
+          17.888268420577425,
+          0.6802792151768999
+        ],
+        [
+          -16.865968823432922,
+          19.038268381834406,
+          3.09881051381429
+        ]
+      ],
+      "RoofAnalyticSamples": 5120,
+      "SmallIntentionalContactMax": 0.008524135643185105,
+      "NonContactMinimumRoofGap": 0.10707441361218173
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -29.402520954608917,
+          13.62669393868876,
+          14.346945881843567
+        ],
+        [
+          -27.865968823432922,
+          14.776693899945741,
+          16.765477180480957
+        ]
+      ],
+      "RoofAnalyticSamples": 6920,
+      "SmallIntentionalContactMax": 0.008945307938249769,
+      "NonContactMinimumRoofGap": 0.10436479545370503
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -29.402520954608917,
+          13.62669393868876,
+          14.346945881843567
+        ],
+        [
+          -27.865968823432922,
+          14.776693899945741,
+          16.765477180480957
+        ]
+      ],
+      "RoofAnalyticSamples": 5120,
+      "SmallIntentionalContactMax": 0.008945307938249769,
+      "NonContactMinimumRoofGap": 0.10436479545370503
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -18.402520954608917,
+          17.846365687118748,
+          14.346945881843567
+        ],
+        [
+          -16.865968823432922,
+          18.99636564837573,
+          16.765477180480957
+        ]
+      ],
+      "RoofAnalyticSamples": 6920,
+      "SmallIntentionalContactMax": 0.008464216941412417,
+      "NonContactMinimumRoofGap": 0.10746420355339481
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -18.402520954608917,
+          17.846365687118748,
+          14.346945881843567
+        ],
+        [
+          -16.865968823432922,
+          18.99636564837573,
+          16.765477180480957
+        ]
+      ],
+      "RoofAnalyticSamples": 5120,
+      "SmallIntentionalContactMax": 0.008464216941412417,
+      "NonContactMinimumRoofGap": 0.10746420355339481
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -29.402520954608917,
+          13.65777669138454,
+          28.01361254851023
+        ],
+        [
+          -27.865968823432922,
+          14.807776652641522,
+          30.43214384714762
+        ]
+      ],
+      "RoofAnalyticSamples": 6920,
+      "SmallIntentionalContactMax": 0.008877068053598336,
+      "NonContactMinimumRoofGap": 0.10480819425845667
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -29.402520954608917,
+          13.65777669138454,
+          28.01361254851023
+        ],
+        [
+          -27.865968823432922,
+          14.807776652641522,
+          30.43214384714762
+        ]
+      ],
+      "RoofAnalyticSamples": 5120,
+      "SmallIntentionalContactMax": 0.008877068053598336,
+      "NonContactMinimumRoofGap": 0.10480819425845667
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -18.402520954608917,
+          17.804462953660067,
+          28.01361254851023
+        ],
+        [
+          -16.865968823432922,
+          18.95446291491705,
+          30.43214384714762
+        ]
+      ],
+      "RoofAnalyticSamples": 6920,
+      "SmallIntentionalContactMax": 0.008404298239629071,
+      "NonContactMinimumRoofGap": 0.10785399349460789
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -18.402520954608917,
+          17.804462953660067,
+          28.01361254851023
+        ],
+        [
+          -16.865968823432922,
+          18.95446291491705,
+          30.43214384714762
+        ]
+      ],
+      "RoofAnalyticSamples": 5120,
+      "SmallIntentionalContactMax": 0.008404298239629071,
+      "NonContactMinimumRoofGap": 0.10785399349460789
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.120000004768372,
+          21.052625992661365,
+          0.08333333333333304
+        ],
+        [
+          -4.879999995231628,
+          22.1996260521468,
+          3.583333333333333
+        ]
+      ],
+      "RoofAnalyticSamples": 11360,
+      "SmallIntentionalContactMax": 0.0067946854604628015,
+      "NonContactMinimumRoofGap": 0.11829832189884826
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.120000004768372,
+          21.052625992661365,
+          0.08333333333333304
+        ],
+        [
+          -4.879999995231628,
+          22.1996260521468,
+          3.583333333333333
+        ]
+      ],
+      "RoofAnalyticSamples": 10000,
+      "SmallIntentionalContactMax": 0.0067946854604628015,
+      "NonContactMinimumRoofGap": 0.11829832189884826
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          4.879999995231628,
+          21.052625992661365,
+          0.08333333333333304
+        ],
+        [
+          7.120000004768372,
+          22.1996260521468,
+          3.583333333333333
+        ]
+      ],
+      "RoofAnalyticSamples": 11360,
+      "SmallIntentionalContactMax": 0.0067946854604628015,
+      "NonContactMinimumRoofGap": 0.11829832189884826
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          4.879999995231628,
+          21.052625992661365,
+          0.08333333333333304
+        ],
+        [
+          7.120000004768372,
+          22.1996260521468,
+          3.583333333333333
+        ]
+      ],
+      "RoofAnalyticSamples": 10000,
+      "SmallIntentionalContactMax": 0.0067946854604628015,
+      "NonContactMinimumRoofGap": 0.11829832189884826
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.120000004768372,
+          20.956972583603218,
+          13.75
+        ],
+        [
+          -4.879999995231628,
+          22.103972643088653,
+          17.25
+        ]
+      ],
+      "RoofAnalyticSamples": 11360,
+      "SmallIntentionalContactMax": 0.006764171566821631,
+      "NonContactMinimumRoofGap": 0.11849727843359403
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.120000004768372,
+          20.956972583603218,
+          13.75
+        ],
+        [
+          -4.879999995231628,
+          22.103972643088653,
+          17.25
+        ]
+      ],
+      "RoofAnalyticSamples": 10000,
+      "SmallIntentionalContactMax": 0.006764171566821631,
+      "NonContactMinimumRoofGap": 0.11849727843359403
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          4.879999995231628,
+          20.956972583603218,
+          13.75
+        ],
+        [
+          7.120000004768372,
+          22.103972643088653,
+          17.25
+        ]
+      ],
+      "RoofAnalyticSamples": 11360,
+      "SmallIntentionalContactMax": 0.006764171566821631,
+      "NonContactMinimumRoofGap": 0.11849727843359403
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          4.879999995231628,
+          20.956972583603218,
+          13.75
+        ],
+        [
+          7.120000004768372,
+          22.103972643088653,
+          17.25
+        ]
+      ],
+      "RoofAnalyticSamples": 10000,
+      "SmallIntentionalContactMax": 0.006764171566821631,
+      "NonContactMinimumRoofGap": 0.11849727843359403
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.120000004768372,
+          20.861319174545066,
+          27.416666666666664
+        ],
+        [
+          -4.879999995231628,
+          22.008319234030502,
+          30.916666666666664
+        ]
+      ],
+      "RoofAnalyticSamples": 11360,
+      "SmallIntentionalContactMax": 0.006733657673173354,
+      "NonContactMinimumRoofGap": 0.11869623496834691
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.120000004768372,
+          20.861319174545066,
+          27.416666666666664
+        ],
+        [
+          -4.879999995231628,
+          22.008319234030502,
+          30.916666666666664
+        ]
+      ],
+      "RoofAnalyticSamples": 10000,
+      "SmallIntentionalContactMax": 0.006733657673173354,
+      "NonContactMinimumRoofGap": 0.11869623496834691
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          4.879999995231628,
+          20.861319174545066,
+          27.416666666666664
+        ],
+        [
+          7.120000004768372,
+          22.008319234030502,
+          30.916666666666664
+        ]
+      ],
+      "RoofAnalyticSamples": 11360,
+      "SmallIntentionalContactMax": 0.006733657673173354,
+      "NonContactMinimumRoofGap": 0.11869623496834691
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          4.879999995231628,
+          20.861319174545066,
+          27.416666666666664
+        ],
+        [
+          7.120000004768372,
+          22.008319234030502,
+          30.916666666666664
+        ]
+      ],
+      "RoofAnalyticSamples": 10000,
+      "SmallIntentionalContactMax": 0.006733657673173354,
+      "NonContactMinimumRoofGap": 0.11869623496834691
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.5,
+          17.87826843011417,
+          0.7133333285649615
+        ],
+        [
+          18.5,
+          19.038268381834406,
+          2.9533333381017046
+        ]
+      ],
+      "RoofAnalyticSamples": 4520,
+      "SmallIntentionalContactMax": 0.008524135643185105,
+      "NonContactMinimumRoofGap": 0.10707441361218173
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.5,
+          17.87826843011417,
+          0.7133333285649615
+        ],
+        [
+          18.5,
+          19.038268381834406,
+          2.9533333381017046
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008524135643185105,
+      "NonContactMinimumRoofGap": 0.10707441361218173
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          27.5,
+          13.585611195529726,
+          0.7133333285649615
+        ],
+        [
+          29.5,
+          14.745611147249964,
+          2.9533333381017046
+        ]
+      ],
+      "RoofAnalyticSamples": 4520,
+      "SmallIntentionalContactMax": 0.009013547822902979,
+      "NonContactMinimumRoofGap": 0.10392139664895161
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          27.5,
+          13.585611195529726,
+          0.7133333285649615
+        ],
+        [
+          29.5,
+          14.745611147249964,
+          2.9533333381017046
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.009013547822902979,
+      "NonContactMinimumRoofGap": 0.10392139664895161
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.5,
+          17.83636569665549,
+          14.379999995231628
+        ],
+        [
+          18.5,
+          18.99636564837573,
+          16.62000000476837
+        ]
+      ],
+      "RoofAnalyticSamples": 4520,
+      "SmallIntentionalContactMax": 0.008464216941412417,
+      "NonContactMinimumRoofGap": 0.10746420355339481
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.5,
+          17.83636569665549,
+          14.379999995231628
+        ],
+        [
+          18.5,
+          18.99636564837573,
+          16.62000000476837
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008464216941412417,
+      "NonContactMinimumRoofGap": 0.10746420355339481
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          27.5,
+          13.616693948225503,
+          14.379999995231628
+        ],
+        [
+          29.5,
+          14.776693899945741,
+          16.62000000476837
+        ]
+      ],
+      "RoofAnalyticSamples": 4520,
+      "SmallIntentionalContactMax": 0.008945307938249769,
+      "NonContactMinimumRoofGap": 0.10436479545370503
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          27.5,
+          13.616693948225503,
+          14.379999995231628
+        ],
+        [
+          29.5,
+          14.776693899945741,
+          16.62000000476837
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008945307938249769,
+      "NonContactMinimumRoofGap": 0.10436479545370503
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_01:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.5,
+          17.79446296319681,
+          28.046666661898293
+        ],
+        [
+          18.5,
+          18.95446291491705,
+          30.286666671435036
+        ]
+      ],
+      "RoofAnalyticSamples": 4520,
+      "SmallIntentionalContactMax": 0.008404298239629071,
+      "NonContactMinimumRoofGap": 0.10785399349460789
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.5,
+          17.79446296319681,
+          28.046666661898293
+        ],
+        [
+          18.5,
+          18.95446291491705,
+          30.286666671435036
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008404298239629071,
+      "NonContactMinimumRoofGap": 0.10785399349460789
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_02:LightFixture",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          27.5,
+          13.647776700921284,
+          28.046666661898293
+        ],
+        [
+          29.5,
+          14.807776652641522,
+          30.286666671435036
+        ]
+      ],
+      "RoofAnalyticSamples": 4520,
+      "SmallIntentionalContactMax": 0.008877068053598336,
+      "NonContactMinimumRoofGap": 0.10480819425845667
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          27.5,
+          13.647776700921284,
+          28.046666661898293
+        ],
+        [
+          29.5,
+          14.807776652641522,
+          30.286666671435036
+        ]
+      ],
+      "RoofAnalyticSamples": 4040,
+      "SmallIntentionalContactMax": 0.008877068053598336,
+      "NonContactMinimumRoofGap": 0.10480819425845667
+    },
+    {
+      "PieceId": "Service:BuildCounterBase",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.125,
+          0.10000002384185791,
+          -32.07499998807907
+        ],
+        [
+          -4.875,
+          1.9399999976158142,
+          -30.92500001192093
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:BuildCounterBase",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -7.125,
+          0.10000002384185791,
+          -32.07499998807907
+        ],
+        [
+          -4.875,
+          1.9399999976158142,
+          -30.92500001192093
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:BuildDisplay",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -6.764999985694885,
+          1.94,
+          -31.900000005960464
+        ],
+        [
+          -5.235000014305115,
+          2.589999976158142,
+          -31.099999994039536
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:BuildDisplay",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -6.764999985694885,
+          1.94,
+          -31.900000005960464
+        ],
+        [
+          -5.235000014305115,
+          2.589999976158142,
+          -31.099999994039536
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:BuildPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -6.675000011920929,
+          0.8599999928474427,
+          -31.040000000745056
+        ],
+        [
+          -5.324999988079071,
+          1.2200000071525574,
+          -30.92999998271465
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:BuildPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -6.675000011920929,
+          0.8599999928474427,
+          -31.040000000745056
+        ],
+        [
+          -5.324999988079071,
+          1.2200000071525574,
+          -30.92999998271465
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:ReceptionBase",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          7.814999961853028,
+          0.10000002384185791,
+          -29.960000014305116
+        ],
+        [
+          12.985000038146973,
+          1.3600000143051147,
+          -28.196000015735628
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:ReceptionBase",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          7.814999961853028,
+          0.10000002384185791,
+          -29.960000014305116
+        ],
+        [
+          12.985000038146973,
+          1.3600000143051147,
+          -28.196000015735628
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:ReceptionCounterTop",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          7.775,
+          1.3420000007748605,
+          -30.010000026226045
+        ],
+        [
+          13.025,
+          1.5000000005960465,
+          -28.189999973773958
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:ReceptionCounterTop",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          7.775,
+          1.3420000007748605,
+          -30.010000026226045
+        ],
+        [
+          13.025,
+          1.5000000005960465,
+          -28.189999973773958
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:RegisterDevice",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          9.775,
+          1.5,
+          -29.624999976158144
+        ],
+        [
+          11.025,
+          2.1800000071525574,
+          -28.875000005960466
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:RegisterDevice",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          9.775,
+          1.5,
+          -29.624999976158144
+        ],
+        [
+          11.025,
+          2.1800000071525574,
+          -28.875000005960466
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:RegisterLight",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          10.229999998211861,
+          2.14,
+          -29.430000001490114
+        ],
+        [
+          10.57000000178814,
+          2.2450000041723253,
+          -29.229999998509882
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:RegisterLight",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          10.229999998211861,
+          2.14,
+          -29.430000001490114
+        ],
+        [
+          10.57000000178814,
+          2.2450000041723253,
+          -29.229999998509882
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:OwnerBadgeFrame",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -6.300000190734863,
+          8.300000011920929,
+          -34.11700000345707
+        ],
+        [
+          6.300000190734863,
+          9.699999988079071,
+          -33.739999999403956
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:OwnerBadgeFrame",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -6.300000190734863,
+          8.300000011920929,
+          -34.11700000345707
+        ],
+        [
+          6.300000190734863,
+          9.699999988079071,
+          -33.739999999403956
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:OwnerBadgePlate",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -4.409999847412109,
+          8.424999952316284,
+          -34.10499999761581
+        ],
+        [
+          4.409999847412109,
+          8.854999989271164,
+          -33.975000002384185
+        ]
+      ]
+    },
+    {
+      "PieceId": "Service:OwnerBadgePlate",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -4.409999847412109,
+          8.424999952316284,
+          -34.10499999761581
+        ],
+        [
+          4.409999847412109,
+          8.854999989271164,
+          -33.975000002384185
+        ]
+      ]
+    },
+    {
+      "PieceId": "Sign:ReefWing:GalleryPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -27.21500000357628,
+          0.04,
+          -21.430000007152557
+        ],
+        [
+          -26.78499999642372,
+          3.339999952316284,
+          -19.569999992847443
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.5,
+      "MinObstacleDistance": 2.5,
+      "AvatarPaddedResidual": 0.2886370567292438
+    },
+    {
+      "PieceId": "Sign:ReefWing:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -27.21500000357628,
+          0.04,
+          -21.430000007152557
+        ],
+        [
+          -26.78499999642372,
+          3.339999952316284,
+          -19.569999992847443
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.5,
+      "MinObstacleDistance": 2.5,
+      "AvatarPaddedResidual": 0.2886370567292438
+    },
+    {
+      "PieceId": "Sign:StarterHall:GalleryPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -14.430000007152557,
+          0.04,
+          -21.96500000357628
+        ],
+        [
+          -12.569999992847443,
+          3.339999952316284,
+          -21.530000001192093
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.5500000000000007,
+      "MinObstacleDistance": 1.3005658172716732,
+      "AvatarPaddedResidual": 0.3386370567292445
+    },
+    {
+      "PieceId": "Sign:StarterHall:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -14.430000007152557,
+          0.04,
+          -21.96500000357628
+        ],
+        [
+          -12.569999992847443,
+          3.339999952316284,
+          -21.530000001192093
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.5500000000000007,
+      "MinObstacleDistance": 1.3005658172716732,
+      "AvatarPaddedResidual": 0.3386370567292445
+    },
+    {
+      "PieceId": "Sign:BrineGallery:GalleryPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.319999992847443,
+          0.04,
+          -21.96500000357628
+        ],
+        [
+          18.180000007152557,
+          3.339999952316284,
+          -21.53499999642372
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.5500000000000007,
+      "MinObstacleDistance": 2.0107523467597885,
+      "AvatarPaddedResidual": 0.3386370567292445
+    },
+    {
+      "PieceId": "Sign:BrineGallery:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          16.319999992847443,
+          0.04,
+          -21.96500000357628
+        ],
+        [
+          18.180000007152557,
+          3.339999952316284,
+          -21.53499999642372
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.5500000000000007,
+      "MinObstacleDistance": 2.0107523467597885,
+      "AvatarPaddedResidual": 0.3386370567292445
+    },
+    {
+      "PieceId": "Sign:RiverGallery:GalleryPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -25.810857137979035,
+          0.04,
+          -1.6236991490058659
+        ],
+        [
+          -24.685010123429333,
+          3.339999952316284,
+          0.12369914900586584
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.57390753524675,
+      "MinObstacleDistance": 4.383206588788624,
+      "AvatarPaddedResidual": 0.362544591975994
+    },
+    {
+      "PieceId": "Sign:RiverGallery:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -25.810857137979035,
+          0.04,
+          -1.6236991490058659
+        ],
+        [
+          -24.685010123429333,
+          3.339999952316284,
+          0.12369914900586584
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707564,
+      "MinRouteCenterDistance": 2.57390753524675,
+      "MinObstacleDistance": 4.383206588788624,
+      "AvatarPaddedResidual": 0.362544591975994
+    },
+    {
+      "PieceId": "Sign:ApexHall:GalleryPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -3.8868678606661917,
+          0.04,
+          -4.652578261973614
+        ],
+        [
+          -3.1042271393766416,
+          3.339999952316284,
+          -3.347421738026386
+        ]
+      ],
+      "ActualConservativeRadius": 0.6717328595642604,
+      "MinRouteCenterDistance": 2.4166091947189146,
+      "MinObstacleDistance": 0.8499999999999996,
+      "AvatarPaddedResidual": 0.4718763351546542
+    },
+    {
+      "PieceId": "Sign:ApexHall:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          -3.8868678606661917,
+          0.04,
+          -4.652578261973614
+        ],
+        [
+          -3.1042271393766416,
+          3.339999952316284,
+          -3.347421738026386
+        ]
+      ],
+      "ActualConservativeRadius": 0.6717328595642604,
+      "MinRouteCenterDistance": 2.4166091947189146,
+      "MinObstacleDistance": 0.8499999999999996,
+      "AvatarPaddedResidual": 0.4718763351546542
+    },
+    {
+      "PieceId": "Sign:DeepDome:GalleryPlaque",
+      "Tier": "Near",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          17.38297065527191,
+          0.04,
+          3.171932979888104
+        ],
+        [
+          19.11702934472809,
+          3.339999952316284,
+          4.325066721955172
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707589,
+      "MinRouteCenterDistance": 2.587882594038045,
+      "MinObstacleDistance": 6.1,
+      "AvatarPaddedResidual": 0.3765196507672861
+    },
+    {
+      "PieceId": "Sign:DeepDome:GalleryPlaque",
+      "Tier": "LOD1",
+      "ActualWorldPlotBoundsXYZ": [
+        [
+          17.38297065527191,
+          0.04,
+          3.171932979888104
+        ],
+        [
+          19.11702934472809,
+          3.339999952316284,
+          4.325066721955172
+        ]
+      ],
+      "ActualConservativeRadius": 0.9383629432707589,
+      "MinRouteCenterDistance": 2.587882594038045,
+      "MinObstacleDistance": 6.1,
+      "AvatarPaddedResidual": 0.3765196507672861
+    }
+  ],
+  "DependencyPhysicalAttachment": [
+    {
+      "Part": "BuildDisplay",
+      "PaidParent": "BuildCounterBase",
+      "Tier": "Near",
+      "MinimumActualVertexSurfaceDistance": 0.0,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "BuildDisplay",
+      "PaidParent": "BuildCounterBase",
+      "Tier": "LOD1",
+      "MinimumActualVertexSurfaceDistance": 0.0,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "BuildPlaque",
+      "PaidParent": "BuildCounterBase",
+      "Tier": "Near",
+      "MinimumActualVertexSurfaceDistance": 0.0049991607666015625,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "BuildPlaque",
+      "PaidParent": "BuildCounterBase",
+      "Tier": "LOD1",
+      "MinimumActualVertexSurfaceDistance": 0.0049991607666015625,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "ReceptionCounterTop",
+      "PaidParent": "ReceptionBase",
+      "Tier": "Near",
+      "MinimumActualVertexSurfaceDistance": 0.007477460894733667,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "ReceptionCounterTop",
+      "PaidParent": "ReceptionBase",
+      "Tier": "LOD1",
+      "MinimumActualVertexSurfaceDistance": 0.007477460894733667,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "RegisterDevice",
+      "PaidParent": "ReceptionCounterTop",
+      "Tier": "Near",
+      "MinimumActualVertexSurfaceDistance": 0.0,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "RegisterDevice",
+      "PaidParent": "ReceptionCounterTop",
+      "Tier": "LOD1",
+      "MinimumActualVertexSurfaceDistance": 0.0,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "RegisterLight",
+      "PaidParent": "RegisterDevice",
+      "Tier": "Near",
+      "MinimumActualVertexSurfaceDistance": 4.76837158203125e-07,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "RegisterLight",
+      "PaidParent": "RegisterDevice",
+      "Tier": "LOD1",
+      "MinimumActualVertexSurfaceDistance": 4.76837158203125e-07,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "OwnerBadgePlate",
+      "PaidParent": "OwnerBadgeFrame",
+      "Tier": "Near",
+      "MinimumActualVertexSurfaceDistance": 0.0045013427734375,
+      "ActualTriangleIntersection": true
+    },
+    {
+      "Part": "OwnerBadgePlate",
+      "PaidParent": "OwnerBadgeFrame",
+      "Tier": "LOD1",
+      "MinimumActualVertexSurfaceDistance": 0.0045013427734375,
+      "ActualTriangleIntersection": true
+    }
+  ],
+  "NoNativeActivation": true
+}

@@ -1,0 +1,67 @@
+{
+  "ModelKey": "Decor_ReefCoral",
+  "Tier": "Near",
+  "RawGLB": "models/Decor_ReefCoral/Decor_ReefCoral.glb",
+  "RawSHA256": "bf2c497710c0a35c8158c84cd797f048a329a5e0340f534ab273f8eb26512c88",
+  "Blend": "models/Decor_ReefCoral/Decor_ReefCoral.blend",
+  "BlendSHA256": "404d69799aaf1bc61ad08592307f82936719d52d16e8696fb54557ea6ebe3365",
+  "SourceTriangles": 2366,
+  "MaximumMeshTriangles": 260,
+  "ActualMeshLeaves": {
+    "ReefSculpturalLayeredStoneBase": 260,
+    "ReefMainLivingSculptureBranch_0": 96,
+    "ReefSeatedChildBranch_0_0": 44,
+    "ReefSeatedChildBranch_0_1": 44,
+    "ReefNearNaturalBud_0_1": 24,
+    "ReefSeatedChildBranch_0_2": 44,
+    "ReefMainLivingSculptureBranch_1": 96,
+    "ReefSeatedChildBranch_1_0": 44,
+    "ReefSeatedChildBranch_1_1": 44,
+    "ReefNearNaturalBud_1_1": 24,
+    "ReefSeatedChildBranch_1_2": 44,
+    "ReefMainLivingSculptureBranch_2": 96,
+    "ReefSeatedChildBranch_2_0": 44,
+    "ReefSeatedChildBranch_2_1": 44,
+    "ReefNearNaturalBud_2_1": 24,
+    "ReefSeatedChildBranch_2_2": 44,
+    "ReefPlateStalk_0": 50,
+    "ReefDistinctPlateCoral_0": 236,
+    "ReefPlateStalk_1": 50,
+    "ReefDistinctPlateCoral_1": 236,
+    "ReefPlateStalk_2": 50,
+    "ReefDistinctPlateCoral_2": 236,
+    "ReefSmallSpongeTube_0": 164,
+    "ReefSmallSpongeTube_1": 164,
+    "ReefSmallSpongeTube_2": 164
+  },
+  "ArtistBoundsXYZ": [
+    [
+      -0.7412000298500061,
+      -0.6416845321655273,
+      -0.019999999552965164
+    ],
+    [
+      0.7412000298500061,
+      0.6416845321655273,
+      1.8441649675369263
+    ]
+  ],
+  "ActualHorizontalRadius": 0.7437321871945093,
+  "RobloxSourceBoundsXYZ": [
+    [
+      -0.7412000298500061,
+      -0.019999999552965164,
+      -0.6416845321655273
+    ],
+    [
+      0.7412000298500061,
+      1.8441649675369263,
+      0.6416845321655273
+    ]
+  ],
+  "ArtistFloorSocketBaseY": -0.02,
+  "OptionalPaidVisualOnly": true,
+  "NativeVerified": false,
+  "NativeAssetId": null,
+  "NoRuntimeOrPriceChange": true
+}

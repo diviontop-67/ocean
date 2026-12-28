@@ -1,0 +1,209 @@
+{
+  "Schema": "ExactSelectedUnifiedExteriorCampusFitProofV1",
+  "SourceOnlyNotNativeActivation": true,
+  "ActualShellRawSHA256": "3a77c80ae201bdb6e5f700994dbd8037327bb2e844402acd4211f15c2c68d2c6",
+  "ActualNeutralPadRawSHA256": "c6ed69ae7fe1ab5bbca70d64bb6bb741b2089e9a2b03f019ca4066ae6e746d51",
+  "ExactNeutralPadSourceProofSHA256": "e925cb3aa71605c359f6eed897a161c786fff854b59f970c03039a8424f5559d",
+  "ActualShellTriangleCount": 61972,
+  "ActualLargestIndividualShellMeshTriangles": 920,
+  "ActualShellLocalRuntimeBounds": [
+    [
+      -34.0,
+      0.10000000149011612,
+      -34.0
+    ],
+    [
+      34.0,
+      26.36492156982422,
+      36.0
+    ]
+  ],
+  "ActualPadMaxVisualY": 0.04899999871850014,
+  "ExpectedPhysicalSeatingPairCountAtGroundOnly": 0,
+  "ActualLocalOpenPortalAndExteriorContractorSweeps": 4,
+  "ActualAllSixTransformedSweeps": 24,
+  "AllSixCanonicalPlotFits": [
+    {
+      "PlotId": "Plot01",
+      "CanonicalOriginalPlotCenter": [
+        -78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "ActualShellWorldBoundsNormalized": [
+        [
+          -112.0,
+          0.43999991565942764,
+          24.0
+        ],
+        [
+          -44.0,
+          26.70492148399353,
+          94.0
+        ]
+      ],
+      "OriginalPlotReserveXZ": [
+        -114,
+        17,
+        -42,
+        99
+      ],
+      "ActualTrueLocalRoutesInWorldFrame": 4,
+      "NativeSourcePlotStepAboveCommonGrade": 0.3799999141693115
+    },
+    {
+      "PlotId": "Plot02",
+      "CanonicalOriginalPlotCenter": [
+        0,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "ActualShellWorldBoundsNormalized": [
+        [
+          -34.0,
+          0.43999991565942764,
+          24.0
+        ],
+        [
+          34.0,
+          26.70492148399353,
+          94.0
+        ]
+      ],
+      "OriginalPlotReserveXZ": [
+        -36,
+        17,
+        36,
+        99
+      ],
+      "ActualTrueLocalRoutesInWorldFrame": 4,
+      "NativeSourcePlotStepAboveCommonGrade": 0.3799999141693115
+    },
+    {
+      "PlotId": "Plot03",
+      "CanonicalOriginalPlotCenter": [
+        78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "ActualShellWorldBoundsNormalized": [
+        [
+          44.0,
+          0.43999991565942764,
+          24.0
+        ],
+        [
+          112.0,
+          26.70492148399353,
+          94.0
+        ]
+      ],
+      "OriginalPlotReserveXZ": [
+        42,
+        17,
+        114,
+        99
+      ],
+      "ActualTrueLocalRoutesInWorldFrame": 4,
+      "NativeSourcePlotStepAboveCommonGrade": 0.3799999141693115
+    },
+    {
+      "PlotId": "Plot04",
+      "CanonicalOriginalPlotCenter": [
+        -78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "ActualShellWorldBoundsNormalized": [
+        [
+          -112.0,
+          0.43999991565942764,
+          -94.0
+        ],
+        [
+          -44.0,
+          26.70492148399353,
+          -24.0
+        ]
+      ],
+      "OriginalPlotReserveXZ": [
+        -114,
+        -99,
+        -42,
+        -17
+      ],
+      "ActualTrueLocalRoutesInWorldFrame": 4,
+      "NativeSourcePlotStepAboveCommonGrade": 0.3799999141693115
+    },
+    {
+      "PlotId": "Plot05",
+      "CanonicalOriginalPlotCenter": [
+        0,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "ActualShellWorldBoundsNormalized": [
+        [
+          -34.0,
+          0.43999991565942764,
+          -94.0
+        ],
+        [
+          34.0,
+          26.70492148399353,
+          -24.0
+        ]
+      ],
+      "OriginalPlotReserveXZ": [
+        -36,
+        -99,
+        36,
+        -17
+      ],
+      "ActualTrueLocalRoutesInWorldFrame": 4,
+      "NativeSourcePlotStepAboveCommonGrade": 0.3799999141693115
+    },
+    {
+      "PlotId": "Plot06",
+      "CanonicalOriginalPlotCenter": [
+        78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "ActualShellWorldBoundsNormalized": [
+        [
+          44.0,
+          0.43999991565942764,
+          -94.0
+        ],
+        [
+          112.0,
+          26.70492148399353,
+          -24.0
+        ]
+      ],
+      "OriginalPlotReserveXZ": [
+        42,
+        -99,
+        114,
+        -17
+      ],
+      "ActualTrueLocalRoutesInWorldFrame": 4,
+      "NativeSourcePlotStepAboveCommonGrade": 0.3799999141693115
+    }
+  ],
+  "MinimumActualInterbuildingHorizontalReserve": 10.0,
+  "NearestPair": [
+    "Plot01",
+    "Plot02"
+  ],
+  "NativeStudioOrAvatarMovementVerified": false,
+  "NoNativeOrGameplayAuthorityChange": true,
+  "NoPaidFloorTankFixtureInvented": true
+}

@@ -1,0 +1,2081 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "NoLiveActivation": true,
+  "NativeAssetIds": null,
+  "GeneratorSHA256": "4059a14bf213becf45db6e0447c092f2707a2f4c3ac3e0a4e5bf49dccf56df0f",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactGranularKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "TankId": "TankDeepA",
+  "Shape": "DeepCircle",
+  "DesignLabel": "Tall violet deep-water oculus",
+  "TankOriginPlotXYZ": [
+    25,
+    0.12,
+    18.2
+  ],
+  "TankYaw": 0,
+  "OuterHalfBlenderXY": [
+    8.2,
+    8.2
+  ],
+  "Height": 8.9,
+  "WetBoundsBlenderLo": [
+    -6.65,
+    -4.1,
+    1.45
+  ],
+  "WetBoundsBlenderHi": [
+    6.65,
+    4.1,
+    8.65
+  ],
+  "IndependentPieceIds": [
+    "Exhibit:TankDeepA:TankBase",
+    "Exhibit:TankDeepA:BaseFrame",
+    "Exhibit:TankDeepA:CrownFrame",
+    "Exhibit:TankDeepA:Mullion:01",
+    "Exhibit:TankDeepA:Mullion:02",
+    "Exhibit:TankDeepA:Mullion:03",
+    "Exhibit:TankDeepA:Mullion:04",
+    "Exhibit:TankDeepA:Mullion:05",
+    "Exhibit:TankDeepA:Mullion:06",
+    "Exhibit:TankDeepA:Mullion:07",
+    "Exhibit:TankDeepA:Mullion:08",
+    "Exhibit:TankDeepA:Mullion:09",
+    "Exhibit:TankDeepA:Mullion:10",
+    "Exhibit:TankDeepA:Mullion:11",
+    "Exhibit:TankDeepA:Mullion:12",
+    "Exhibit:TankDeepA:GlassPanel:01",
+    "Exhibit:TankDeepA:GlassPanel:02",
+    "Exhibit:TankDeepA:GlassPanel:03",
+    "Exhibit:TankDeepA:GlassPanel:04",
+    "Exhibit:TankDeepA:GlassPanel:05",
+    "Exhibit:TankDeepA:GlassPanel:06",
+    "Exhibit:TankDeepA:GlassPanel:07",
+    "Exhibit:TankDeepA:GlassPanel:08",
+    "Exhibit:TankDeepA:GlassPanel:09",
+    "Exhibit:TankDeepA:GlassPanel:10",
+    "Exhibit:TankDeepA:GlassPanel:11",
+    "Exhibit:TankDeepA:GlassPanel:12",
+    "Exhibit:TankDeepA:LifeSupportUnit",
+    "Exhibit:TankDeepA:WaterFill",
+    "Exhibit:TankDeepA:SubstratePanel:01",
+    "Exhibit:TankDeepA:SubstratePanel:02",
+    "Exhibit:TankDeepA:TankLight",
+    "Exhibit:TankDeepA:IdentityPlaque",
+    "Exhibit:TankDeepA:HabitatRock:01",
+    "Exhibit:TankDeepA:HabitatRock:02",
+    "Exhibit:TankDeepA:HabitatPlant:01",
+    "Exhibit:TankDeepA:HabitatPlant:02"
+  ],
+  "PrivateFunctionalWetRequiredPieceIds": [
+    "Exhibit:TankDeepA:TankBase",
+    "Exhibit:TankDeepA:BaseFrame",
+    "Exhibit:TankDeepA:CrownFrame",
+    "Exhibit:TankDeepA:Mullion:01",
+    "Exhibit:TankDeepA:Mullion:02",
+    "Exhibit:TankDeepA:Mullion:03",
+    "Exhibit:TankDeepA:Mullion:04",
+    "Exhibit:TankDeepA:Mullion:05",
+    "Exhibit:TankDeepA:Mullion:06",
+    "Exhibit:TankDeepA:Mullion:07",
+    "Exhibit:TankDeepA:Mullion:08",
+    "Exhibit:TankDeepA:Mullion:09",
+    "Exhibit:TankDeepA:Mullion:10",
+    "Exhibit:TankDeepA:Mullion:11",
+    "Exhibit:TankDeepA:Mullion:12",
+    "Exhibit:TankDeepA:GlassPanel:01",
+    "Exhibit:TankDeepA:GlassPanel:02",
+    "Exhibit:TankDeepA:GlassPanel:03",
+    "Exhibit:TankDeepA:GlassPanel:04",
+    "Exhibit:TankDeepA:GlassPanel:05",
+    "Exhibit:TankDeepA:GlassPanel:06",
+    "Exhibit:TankDeepA:GlassPanel:07",
+    "Exhibit:TankDeepA:GlassPanel:08",
+    "Exhibit:TankDeepA:GlassPanel:09",
+    "Exhibit:TankDeepA:GlassPanel:10",
+    "Exhibit:TankDeepA:GlassPanel:11",
+    "Exhibit:TankDeepA:GlassPanel:12",
+    "Exhibit:TankDeepA:LifeSupportUnit",
+    "Exhibit:TankDeepA:WaterFill"
+  ],
+  "ClearGlassAlpha": 0.022,
+  "ClosedInvisibleSeamCapAlpha": 0,
+  "NoOpaqueFullHeightMullions": true,
+  "ClearWaterVolumeAlpha": 0.048,
+  "WaterSurfaceAlpha": 0.112,
+  "Near": {
+    "Pieces": {
+      "Exhibit:TankDeepA:TankBase": {
+        "PieceId": "Exhibit:TankDeepA:TankBase",
+        "Role": "DistinctIntegratedAquariumPlinth",
+        "Triangles": 2396,
+        "BoundsBlender": [
+          [
+            -8.199999809265137,
+            -8.199999809265137,
+            -0.019999999552965164
+          ],
+          [
+            8.199999809265137,
+            8.199999809265137,
+            1.159999966621399
+          ]
+        ],
+        "MaxHorizontalRadius": 8.200000407130982,
+        "ActualObject": "Exhibit_TankDeepA_TankBase",
+        "Materials": [
+          "ArchitecturalBodyCeramic",
+          "ArchitecturalDeepSkirting",
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_TankBase.glb",
+        "SHA256": "1ecc4715dcc94ef1a14f5944a5c2effff3cdf45278ca06a2d5f4b27fe4a42b39",
+        "Bytes": 121544
+      },
+      "Exhibit:TankDeepA:BaseFrame": {
+        "PieceId": "Exhibit:TankDeepA:BaseFrame",
+        "Role": "DistinctSeatedLowerGlazingFrame",
+        "Triangles": 1440,
+        "BoundsBlender": [
+          [
+            -8.17300033569336,
+            -8.17300033569336,
+            1.1449999809265137
+          ],
+          [
+            8.17300033569336,
+            8.17300033569336,
+            1.444000005722046
+          ]
+        ],
+        "MaxHorizontalRadius": 8.173000401638374,
+        "ActualObject": "Exhibit_TankDeepA_BaseFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim",
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_BaseFrame.glb",
+        "SHA256": "0f069295abdb8971bd590a2c92ddc01f2e13a1e50d58c73967fc112533849b22",
+        "Bytes": 80668
+      },
+      "Exhibit:TankDeepA:CrownFrame": {
+        "PieceId": "Exhibit:TankDeepA:CrownFrame",
+        "Role": "DistinctSculptedGlazingCrown",
+        "Triangles": 1920,
+        "BoundsBlender": [
+          [
+            -8.182000160217285,
+            -8.182000160217285,
+            8.085000038146973
+          ],
+          [
+            8.182000160217285,
+            8.182000160217285,
+            8.899999618530273
+          ]
+        ],
+        "MaxHorizontalRadius": 8.182000397253097,
+        "ActualObject": "Exhibit_TankDeepA_CrownFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim",
+          "ArchitecturalDeepSkirting"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_CrownFrame.glb",
+        "SHA256": "2abdd57b427e324b5d32fde928211f1d342831e1cd17f7887f36dca83c8e1b45",
+        "Bytes": 101656
+      },
+      "Exhibit:TankDeepA:Mullion:01": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:01",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            8.05199909210205,
+            -0.20999999344348907,
+            1.350000023841858
+          ],
+          [
+            8.157999992370605,
+            0.20999999344348907,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702412952274,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_01",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_01.glb",
+        "SHA256": "31e95ac07c1157385c261885bf2fad733cc26a51e00895e9c6b23f033e0ca04c",
+        "Bytes": 3592
+      },
+      "Exhibit:TankDeepA:Mullion:02": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:02",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            6.869102478027344,
+            3.844634532928467,
+            8.40999984741211
+          ],
+          [
+            7.1691694259643555,
+            4.260365009307861,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_02",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_02.glb",
+        "SHA256": "99cf3a4f5858ee0ab9b8513b91b17311efb213d57e812eaa536a50ad286ea478",
+        "Bytes": 3572
+      },
+      "Exhibit:TankDeepA:Mullion:03": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:03",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            3.8441343307495117,
+            6.868236541748047,
+            1.350000023841858
+          ],
+          [
+            4.260865211486816,
+            7.170035362243652,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_03",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_03.glb",
+        "SHA256": "31c68b617ad54e54d2db675371a67e9a499710d1a94d07c54768f1e15c10f2a0",
+        "Bytes": 3588
+      },
+      "Exhibit:TankDeepA:Mullion:04": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:04",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -0.20999999344348907,
+            8.052999496459961,
+            8.40999984741211
+          ],
+          [
+            0.20999999344348907,
+            8.156999588012695,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702339919365,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_04",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_04.glb",
+        "SHA256": "5fdd3da54d338dfa66015986728255961d3c8e6d14f5c071aba42df22b966bee",
+        "Bytes": 3580
+      },
+      "Exhibit:TankDeepA:Mullion:05": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:05",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -4.260865211486816,
+            6.868236541748047,
+            1.350000023841858
+          ],
+          [
+            -3.8441343307495117,
+            7.170035362243652,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_05",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_05.glb",
+        "SHA256": "29f161dd8f59b4da7f8bfb500d6f26abf8df4179e5a93b557bf0b59a39d9dec6",
+        "Bytes": 3592
+      },
+      "Exhibit:TankDeepA:Mullion:06": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:06",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -7.1691694259643555,
+            3.844634532928467,
+            8.40999984741211
+          ],
+          [
+            -6.869102478027344,
+            4.260365009307861,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_06",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_06.glb",
+        "SHA256": "f29ae8e3ba931eb025026714f91e6eea6706b22d2eb0e3807c281b85febce9aa",
+        "Bytes": 3576
+      },
+      "Exhibit:TankDeepA:Mullion:07": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:07",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -8.157999992370605,
+            -0.20999999344348907,
+            1.350000023841858
+          ],
+          [
+            -8.05199909210205,
+            0.20999999344348907,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702412952274,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_07",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_07.glb",
+        "SHA256": "048da868286422d873ca740957b8b79b4b5dcecffd080cf6f02b29c59ebf9bb3",
+        "Bytes": 3596
+      },
+      "Exhibit:TankDeepA:Mullion:08": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:08",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -7.1691694259643555,
+            -4.260365009307861,
+            8.40999984741211
+          ],
+          [
+            -6.869102478027344,
+            -3.844634532928467,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_08",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_08.glb",
+        "SHA256": "d7affc79c505aacdc255d54f4ef89a33281af84601a0b75f327fd867e2753146",
+        "Bytes": 3572
+      },
+      "Exhibit:TankDeepA:Mullion:09": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:09",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -4.260865211486816,
+            -7.170035362243652,
+            1.350000023841858
+          ],
+          [
+            -3.8441343307495117,
+            -6.868236541748047,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_09",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_09.glb",
+        "SHA256": "bdf58f146e5dfded91851404d096440dbfb227f4143014f440b8a3d55c2b2160",
+        "Bytes": 3588
+      },
+      "Exhibit:TankDeepA:Mullion:10": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:10",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -0.20999999344348907,
+            -8.156999588012695,
+            8.40999984741211
+          ],
+          [
+            0.20999999344348907,
+            -8.052999496459961,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702339919365,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_10",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_10.glb",
+        "SHA256": "6704b233070c1544f0a1c06b7aca012870a25a1b972776f4b643fcd8d8d105b7",
+        "Bytes": 3576
+      },
+      "Exhibit:TankDeepA:Mullion:11": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:11",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            3.8441343307495117,
+            -7.170035362243652,
+            1.350000023841858
+          ],
+          [
+            4.260865211486816,
+            -6.868236541748047,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_11",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_11.glb",
+        "SHA256": "4954792c260c6e924b34cf15cdfe48051428a59ea46b63eb1ee8e3ec4713193d",
+        "Bytes": 3584
+      },
+      "Exhibit:TankDeepA:Mullion:12": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:12",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            6.869102478027344,
+            -4.260365009307861,
+            8.40999984741211
+          ],
+          [
+            7.1691694259643555,
+            -3.844634532928467,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_12",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_Mullion_12.glb",
+        "SHA256": "9e1470ec979575c9a30146fbba664a1a4adfc507893e4a8018dff92da346b95f",
+        "Bytes": 3568
+      },
+      "Exhibit:TankDeepA:GlassPanel:01": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:01",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            6.9715046882629395,
+            0.0,
+            1.3960000276565552
+          ],
+          [
+            8.145000457763672,
+            4.072500228881836,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_01",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_01.glb",
+        "SHA256": "00853d9b7fe09a41160a2d6b30d24ac244160c0e53c7492e7188dc2204cedf4c",
+        "Bytes": 5796
+      },
+      "Exhibit:TankDeepA:GlassPanel:02": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:02",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            4.025000095367432,
+            4.025000095367432,
+            1.3960000276565552
+          ],
+          [
+            7.053776741027832,
+            7.053776741027832,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_02",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_02.glb",
+        "SHA256": "3f3e961191c920ae7e9994b99666f857c5928cadbc3e8110b3b8a14cdab506bd",
+        "Bytes": 5828
+      },
+      "Exhibit:TankDeepA:GlassPanel:03": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:03",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            4.929203416219178e-16,
+            6.9715046882629395,
+            1.3960000276565552
+          ],
+          [
+            4.072500228881836,
+            8.145000457763672,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_03",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_03.glb",
+        "SHA256": "c9d21409b2b2f0ec77f69f94e1c60e080c435a47102c5ff12df2034367327d31",
+        "Bytes": 5836
+      },
+      "Exhibit:TankDeepA:GlassPanel:04": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:04",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -4.072500228881836,
+            6.9715046882629395,
+            1.3960000276565552
+          ],
+          [
+            4.987373933267459e-16,
+            8.145000457763672,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_04",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_04.glb",
+        "SHA256": "14537c47e718da4888ace9860a08b6e4b436d6db218c87cdbcfc9a4415d23a81",
+        "Bytes": 5840
+      },
+      "Exhibit:TankDeepA:GlassPanel:05": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:05",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -7.053776741027832,
+            4.025000095367432,
+            1.3960000276565552
+          ],
+          [
+            -4.025000095367432,
+            7.053776741027832,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_05",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_05.glb",
+        "SHA256": "25b8492f1fc6133decc86123ea584c092c2ba2908ae4dc6d5d3881809c5edcbb",
+        "Bytes": 5832
+      },
+      "Exhibit:TankDeepA:GlassPanel:06": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:06",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -8.145000457763672,
+            9.858406832438356e-16,
+            1.3960000276565552
+          ],
+          [
+            -6.9715046882629395,
+            4.072500228881836,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_06",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_06.glb",
+        "SHA256": "8d3beeef8cda4dd47c46a7766d2762579d08e0af0851c1a2edcbf33494416be4",
+        "Bytes": 5840
+      },
+      "Exhibit:TankDeepA:GlassPanel:07": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:07",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -8.145000457763672,
+            -4.072500228881836,
+            1.3960000276565552
+          ],
+          [
+            -6.9715046882629395,
+            9.974747866534918e-16,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_07",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_07.glb",
+        "SHA256": "c738feb098eb1c3fda4db7e27bfd1d86fd8b719af5955d35f2f02a2214ad7dd7",
+        "Bytes": 5840
+      },
+      "Exhibit:TankDeepA:GlassPanel:08": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:08",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -7.053776741027832,
+            -7.053776741027832,
+            1.3960000276565552
+          ],
+          [
+            -4.025000095367432,
+            -4.025000095367432,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_08",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_08.glb",
+        "SHA256": "0e3a5955aa2dd92ca51aab0c30f8df34a09260315d8d286da7c0acb6d37d03ba",
+        "Bytes": 5828
+      },
+      "Exhibit:TankDeepA:GlassPanel:09": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:09",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -4.072500228881836,
+            -8.145000457763672,
+            1.3960000276565552
+          ],
+          [
+            -1.4787610248657534e-15,
+            -6.9715046882629395,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_09",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_09.glb",
+        "SHA256": "fb495daf4d73a78e0e64b169b31082088c20c16c275600987916549672376e9c",
+        "Bytes": 5840
+      },
+      "Exhibit:TankDeepA:GlassPanel:10": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:10",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            -1.496212232919797e-15,
+            -8.145000457763672,
+            1.3960000276565552
+          ],
+          [
+            4.072500228881836,
+            -6.9715046882629395,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_10",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_10.glb",
+        "SHA256": "8dd1d0688e5596e5b9a4d05c2999ee95b5a008d3eb863eb56c9aae8f2045b0cb",
+        "Bytes": 5836
+      },
+      "Exhibit:TankDeepA:GlassPanel:11": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:11",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            4.025000095367432,
+            -7.053776741027832,
+            1.3960000276565552
+          ],
+          [
+            7.053776741027832,
+            -4.025000095367432,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_11",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_11.glb",
+        "SHA256": "18c6ee110b4e174c95e0af2873d5b6e8696ff96afac8e47876cad14fde91d2ef",
+        "Bytes": 5824
+      },
+      "Exhibit:TankDeepA:GlassPanel:12": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:12",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 84,
+        "BoundsBlender": [
+          [
+            6.9715046882629395,
+            -4.072500228881836,
+            1.3960000276565552
+          ],
+          [
+            8.145000457763672,
+            -1.9716813664876712e-15,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_12",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_GlassPanel_12.glb",
+        "SHA256": "746ee46031eba6b09c8ea89010acc733b1a1d079b524a0e1987fe4037bb0ab22",
+        "Bytes": 5836
+      },
+      "Exhibit:TankDeepA:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankDeepA:LifeSupportUnit",
+        "Role": "RealIndividuallyBoughtLifeSupportHousing",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -0.6100000143051147,
+            -8.005000114440918,
+            0.35999998450279236
+          ],
+          [
+            0.6100000143051147,
+            -7.675000190734863,
+            1.0199999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.024216587314829,
+        "ActualObject": "Exhibit_TankDeepA_LifeSupportUnit",
+        "Materials": [
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_LifeSupportUnit.glb",
+        "SHA256": "fa39685d404cbdd5254b561813ceb9b7a524566c78c419f7fcd9783d70441708",
+        "Bytes": 9076
+      },
+      "Exhibit:TankDeepA:WaterFill": {
+        "PieceId": "Exhibit:TankDeepA:WaterFill",
+        "Role": "SeparateWatertightWaterFillVolume",
+        "Triangles": 1196,
+        "BoundsBlender": [
+          [
+            -8.036999702453613,
+            -8.036999702453613,
+            1.1510000228881836
+          ],
+          [
+            8.036999702453613,
+            8.036999702453613,
+            8.704000473022461
+          ]
+        ],
+        "MaxHorizontalRadius": 8.03700021410521,
+        "ActualObject": "Exhibit_TankDeepA_WaterFill",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_WaterFill.glb",
+        "SHA256": "ad23f9b14efe49fdb04f363a3e49febf5e2f08a1ae9bfaf59e3fb6cd7186f5ed",
+        "Bytes": 55636
+      },
+      "Exhibit:TankDeepA:SubstratePanel:01": {
+        "PieceId": "Exhibit:TankDeepA:SubstratePanel:01",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 486,
+        "BoundsBlender": [
+          [
+            -7.960000038146973,
+            -7.960000038146973,
+            1.1399999856948853
+          ],
+          [
+            0.0,
+            7.960000038146973,
+            1.400879979133606
+          ]
+        ],
+        "MaxHorizontalRadius": 7.9600001871847486,
+        "ActualObject": "Exhibit_TankDeepA_SubstratePanel_01",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_SubstratePanel_01.glb",
+        "SHA256": "2e18887b1a3afe8fcb589fb3feb60063d936abd971ce7b9c3e18968d919d90b1",
+        "Bytes": 30060
+      },
+      "Exhibit:TankDeepA:SubstratePanel:02": {
+        "PieceId": "Exhibit:TankDeepA:SubstratePanel:02",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 486,
+        "BoundsBlender": [
+          [
+            0.0,
+            -7.960000038146973,
+            1.1399999856948853
+          ],
+          [
+            7.960000038146973,
+            7.960000038146973,
+            1.4000872373580933
+          ]
+        ],
+        "MaxHorizontalRadius": 7.9600001871847486,
+        "ActualObject": "Exhibit_TankDeepA_SubstratePanel_02",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_SubstratePanel_02.glb",
+        "SHA256": "2bc23dcfa3cec7f6443d03ce6bcebbdc78165cd6048b27d09cf247a979efcf99",
+        "Bytes": 30060
+      },
+      "Exhibit:TankDeepA:TankLight": {
+        "PieceId": "Exhibit:TankDeepA:TankLight",
+        "Role": "SeparatelyBoughtPerimeterGlowLight",
+        "Triangles": 960,
+        "BoundsBlender": [
+          [
+            -8.03499984741211,
+            -8.03499984741211,
+            8.6850004196167
+          ],
+          [
+            8.03499984741211,
+            8.03499984741211,
+            8.765000343322754
+          ]
+        ],
+        "MaxHorizontalRadius": 8.035000411602201,
+        "ActualObject": "Exhibit_TankDeepA_TankLight",
+        "Materials": [
+          "ActualSeparateBoughtTankLight"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_TankLight.glb",
+        "SHA256": "b944bb54b88430c518e2459b7c2deaf662b7ad64b3121b2fe305614f5a9bc1c1",
+        "Bytes": 41812
+      },
+      "Exhibit:TankDeepA:IdentityPlaque": {
+        "PieceId": "Exhibit:TankDeepA:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -0.7799999713897705,
+            7.730000019073486,
+            0.48000001907348633
+          ],
+          [
+            0.7799999713897705,
+            7.990000247955322,
+            0.9600000381469727
+          ]
+        ],
+        "MaxHorizontalRadius": 8.023735345569158,
+        "ActualObject": "Exhibit_TankDeepA_IdentityPlaque",
+        "Materials": [
+          "SoftIvoryIdentityPlaque"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_IdentityPlaque.glb",
+        "SHA256": "4d42ab8c5d48a4e76ede4e948f45ef70d63128afdf89d4d333c49aa0dc016aa2",
+        "Bytes": 9048
+      },
+      "Exhibit:TankDeepA:HabitatRock:01": {
+        "PieceId": "Exhibit:TankDeepA:HabitatRock:01",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 272,
+        "BoundsBlender": [
+          [
+            -5.880000114440918,
+            -5.072719097137451,
+            1.3899999856948853
+          ],
+          [
+            -0.2199999988079071,
+            -4.322315692901611,
+            4.452549934387207
+          ]
+        ],
+        "MaxHorizontalRadius": 7.692705866997668,
+        "ActualObject": "Exhibit_TankDeepA_HabitatRock_01",
+        "Materials": [
+          "HabitatSlate",
+          "WarmRiverStone",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatRock_01.glb",
+        "SHA256": "8bf10462423348d70e5fa739e80fc40dd814681f8db65ab6a96036d22388178c",
+        "Bytes": 16480
+      },
+      "Exhibit:TankDeepA:HabitatRock:02": {
+        "PieceId": "Exhibit:TankDeepA:HabitatRock:02",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 272,
+        "BoundsBlender": [
+          [
+            0.36149999499320984,
+            -5.084309101104736,
+            1.3899999856948853
+          ],
+          [
+            5.738500118255615,
+            -4.310997486114502,
+            5.569934368133545
+          ]
+        ],
+        "MaxHorizontalRadius": 7.559170525226142,
+        "ActualObject": "Exhibit_TankDeepA_HabitatRock_02",
+        "Materials": [
+          "WarmRiverStone",
+          "HabitatSlate",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatRock_02.glb",
+        "SHA256": "84441f1003679708af29d05b244d05f4e9e1514c0b54b85da961bf0065d25dba",
+        "Bytes": 16476
+      },
+      "Exhibit:TankDeepA:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankDeepA:HabitatPlant:01",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 3268,
+        "BoundsBlender": [
+          [
+            -7.288954734802246,
+            -2.42617130279541,
+            1.3836055994033813
+          ],
+          [
+            -6.9810051918029785,
+            2.4200010299682617,
+            5.293080806732178
+          ]
+        ],
+        "MaxHorizontalRadius": 7.563825197015188,
+        "ActualObject": "Exhibit_TankDeepA_HabitatPlant_01",
+        "Materials": [
+          "UnderwaterLivingPlant",
+          "DistinctHabitatPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatPlant_01.glb",
+        "SHA256": "4b16449502982475e168687a91ae0f4c53ebf37a11b2a9f3165244c4ff21d9fd",
+        "Bytes": 179524
+      },
+      "Exhibit:TankDeepA:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankDeepA:HabitatPlant:02",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 3268,
+        "BoundsBlender": [
+          [
+            6.983612060546875,
+            -2.4179091453552246,
+            1.382658839225769
+          ],
+          [
+            7.285917282104492,
+            2.425201177597046,
+            5.654247760772705
+          ]
+        ],
+        "MaxHorizontalRadius": 7.573923785359716,
+        "ActualObject": "Exhibit_TankDeepA_HabitatPlant_02",
+        "Materials": [
+          "DistinctHabitatPlant",
+          "UnderwaterLivingPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankDeepA/Near/Exhibit_TankDeepA_HabitatPlant_02.glb",
+        "SHA256": "9e2a10c6e9fdc074a5757178a01a3ca3b5e16e952b4f21e1505f881aca6a11a8",
+        "Bytes": 179512
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankDeepA/Near/TankDeepA_Assembled_ProofOnly.glb",
+      "SHA256": "a456fe57d1544b4868afce2b52c003181a18e17aa4c9996012bb7e0a4debed04",
+      "Bytes": 937980
+    },
+    "Triangles": 17524,
+    "MaxLeafTriangles": 3268
+  },
+  "LOD1": {
+    "Pieces": {
+      "Exhibit:TankDeepA:TankBase": {
+        "PieceId": "Exhibit:TankDeepA:TankBase",
+        "Role": "DistinctIntegratedAquariumPlinth",
+        "Triangles": 1196,
+        "BoundsBlender": [
+          [
+            -8.199999809265137,
+            -8.199999809265137,
+            -0.019999999552965164
+          ],
+          [
+            8.199999809265137,
+            8.199999809265137,
+            1.159999966621399
+          ]
+        ],
+        "MaxHorizontalRadius": 8.200000296878642,
+        "ActualObject": "Exhibit_TankDeepA_TankBase",
+        "Materials": [
+          "ArchitecturalBodyCeramic",
+          "ArchitecturalDeepSkirting",
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_TankBase_LOD1.glb",
+        "SHA256": "daf9d372208dbf2d6b69071e6839032188e4321a9d94bb4c01563f34b7348e88",
+        "Bytes": 62496
+      },
+      "Exhibit:TankDeepA:BaseFrame": {
+        "PieceId": "Exhibit:TankDeepA:BaseFrame",
+        "Role": "DistinctSeatedLowerGlazingFrame",
+        "Triangles": 720,
+        "BoundsBlender": [
+          [
+            -8.17300033569336,
+            -8.17300033569336,
+            1.1449999809265137
+          ],
+          [
+            8.17300033569336,
+            8.17300033569336,
+            1.444000005722046
+          ]
+        ],
+        "MaxHorizontalRadius": 8.17300033569336,
+        "ActualObject": "Exhibit_TankDeepA_BaseFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim",
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_BaseFrame_LOD1.glb",
+        "SHA256": "bd33aeb32dd5aff12fe0068c0597882451151c0d7680519e87bb38a38097dbc1",
+        "Bytes": 41780
+      },
+      "Exhibit:TankDeepA:CrownFrame": {
+        "PieceId": "Exhibit:TankDeepA:CrownFrame",
+        "Role": "DistinctSculptedGlazingCrown",
+        "Triangles": 960,
+        "BoundsBlender": [
+          [
+            -8.182000160217285,
+            -8.182000160217285,
+            8.085000038146973
+          ],
+          [
+            8.182000160217285,
+            8.182000160217285,
+            8.899999618530273
+          ]
+        ],
+        "MaxHorizontalRadius": 8.182000273904697,
+        "ActualObject": "Exhibit_TankDeepA_CrownFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim",
+          "ArchitecturalDeepSkirting"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_CrownFrame_LOD1.glb",
+        "SHA256": "11f8f1bf3943cb02e1dd001b0221960c75b1e0a5c2335956eee337309f938069",
+        "Bytes": 52684
+      },
+      "Exhibit:TankDeepA:Mullion:01": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:01",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            8.05199909210205,
+            -0.20999999344348907,
+            1.350000023841858
+          ],
+          [
+            8.157999992370605,
+            0.20999999344348907,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702412952274,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_01",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_01_LOD1.glb",
+        "SHA256": "31e95ac07c1157385c261885bf2fad733cc26a51e00895e9c6b23f033e0ca04c",
+        "Bytes": 3592
+      },
+      "Exhibit:TankDeepA:Mullion:02": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:02",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            6.869102478027344,
+            3.844634532928467,
+            8.40999984741211
+          ],
+          [
+            7.1691694259643555,
+            4.260365009307861,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_02",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_02_LOD1.glb",
+        "SHA256": "99cf3a4f5858ee0ab9b8513b91b17311efb213d57e812eaa536a50ad286ea478",
+        "Bytes": 3572
+      },
+      "Exhibit:TankDeepA:Mullion:03": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:03",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            3.8441343307495117,
+            6.868236541748047,
+            1.350000023841858
+          ],
+          [
+            4.260865211486816,
+            7.170035362243652,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_03",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_03_LOD1.glb",
+        "SHA256": "31c68b617ad54e54d2db675371a67e9a499710d1a94d07c54768f1e15c10f2a0",
+        "Bytes": 3588
+      },
+      "Exhibit:TankDeepA:Mullion:04": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:04",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -0.20999999344348907,
+            8.052999496459961,
+            8.40999984741211
+          ],
+          [
+            0.20999999344348907,
+            8.156999588012695,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702339919365,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_04",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_04_LOD1.glb",
+        "SHA256": "5fdd3da54d338dfa66015986728255961d3c8e6d14f5c071aba42df22b966bee",
+        "Bytes": 3580
+      },
+      "Exhibit:TankDeepA:Mullion:05": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:05",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -4.260865211486816,
+            6.868236541748047,
+            1.350000023841858
+          ],
+          [
+            -3.8441343307495117,
+            7.170035362243652,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_05",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_05_LOD1.glb",
+        "SHA256": "29f161dd8f59b4da7f8bfb500d6f26abf8df4179e5a93b557bf0b59a39d9dec6",
+        "Bytes": 3592
+      },
+      "Exhibit:TankDeepA:Mullion:06": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:06",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -7.1691694259643555,
+            3.844634532928467,
+            8.40999984741211
+          ],
+          [
+            -6.869102478027344,
+            4.260365009307861,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_06",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_06_LOD1.glb",
+        "SHA256": "f29ae8e3ba931eb025026714f91e6eea6706b22d2eb0e3807c281b85febce9aa",
+        "Bytes": 3576
+      },
+      "Exhibit:TankDeepA:Mullion:07": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:07",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -8.157999992370605,
+            -0.20999999344348907,
+            1.350000023841858
+          ],
+          [
+            -8.05199909210205,
+            0.20999999344348907,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702412952274,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_07",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_07_LOD1.glb",
+        "SHA256": "048da868286422d873ca740957b8b79b4b5dcecffd080cf6f02b29c59ebf9bb3",
+        "Bytes": 3596
+      },
+      "Exhibit:TankDeepA:Mullion:08": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:08",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -7.1691694259643555,
+            -4.260365009307861,
+            8.40999984741211
+          ],
+          [
+            -6.869102478027344,
+            -3.844634532928467,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_08",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_08_LOD1.glb",
+        "SHA256": "d7affc79c505aacdc255d54f4ef89a33281af84601a0b75f327fd867e2753146",
+        "Bytes": 3572
+      },
+      "Exhibit:TankDeepA:Mullion:09": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:09",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -4.260865211486816,
+            -7.170035362243652,
+            1.350000023841858
+          ],
+          [
+            -3.8441343307495117,
+            -6.868236541748047,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_09",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_09_LOD1.glb",
+        "SHA256": "bdf58f146e5dfded91851404d096440dbfb227f4143014f440b8a3d55c2b2160",
+        "Bytes": 3588
+      },
+      "Exhibit:TankDeepA:Mullion:10": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:10",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -0.20999999344348907,
+            -8.156999588012695,
+            8.40999984741211
+          ],
+          [
+            0.20999999344348907,
+            -8.052999496459961,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702339919365,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_10",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_10_LOD1.glb",
+        "SHA256": "6704b233070c1544f0a1c06b7aca012870a25a1b972776f4b643fcd8d8d105b7",
+        "Bytes": 3576
+      },
+      "Exhibit:TankDeepA:Mullion:11": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:11",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            3.8441343307495117,
+            -7.170035362243652,
+            1.350000023841858
+          ],
+          [
+            4.260865211486816,
+            -6.868236541748047,
+            1.6399999856948853
+          ]
+        ],
+        "MaxHorizontalRadius": 8.160702579814963,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_11",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_11_LOD1.glb",
+        "SHA256": "4954792c260c6e924b34cf15cdfe48051428a59ea46b63eb1ee8e3ec4713193d",
+        "Bytes": 3584
+      },
+      "Exhibit:TankDeepA:Mullion:12": {
+        "PieceId": "Exhibit:TankDeepA:Mullion:12",
+        "Role": "IndependentPerimeterSeatedGlassClamp",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            6.869102478027344,
+            -4.260365009307861,
+            8.40999984741211
+          ],
+          [
+            7.1691694259643555,
+            -3.844634532928467,
+            8.75
+          ]
+        ],
+        "MaxHorizontalRadius": 8.159702892761494,
+        "ActualObject": "Exhibit_TankDeepA_Mullion_12",
+        "Materials": [
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_Mullion_12_LOD1.glb",
+        "SHA256": "9e1470ec979575c9a30146fbba664a1a4adfc507893e4a8018dff92da346b95f",
+        "Bytes": 3568
+      },
+      "Exhibit:TankDeepA:GlassPanel:01": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:01",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            6.9715046882629395,
+            0.0,
+            1.3960000276565552
+          ],
+          [
+            8.145000457763672,
+            4.072500228881836,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_01",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_01_LOD1.glb",
+        "SHA256": "880b20ff656821677390ef91504a15ef8dc970f02001f2e686884e2c1aa30e98",
+        "Bytes": 4112
+      },
+      "Exhibit:TankDeepA:GlassPanel:02": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:02",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            4.025000095367432,
+            4.025000095367432,
+            1.3960000276565552
+          ],
+          [
+            7.053776741027832,
+            7.053776741027832,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_02",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_02_LOD1.glb",
+        "SHA256": "2bd56f7145eb688c5dcc641ea1a832daf28a2f46dfaf4d9678909f2a1152b3be",
+        "Bytes": 4144
+      },
+      "Exhibit:TankDeepA:GlassPanel:03": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:03",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            4.929203416219178e-16,
+            6.9715046882629395,
+            1.3960000276565552
+          ],
+          [
+            4.072500228881836,
+            8.145000457763672,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_03",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_03_LOD1.glb",
+        "SHA256": "cc163afc2e6225e75280c18f217213bb1894ec45011845fd5413173f6f904503",
+        "Bytes": 4156
+      },
+      "Exhibit:TankDeepA:GlassPanel:04": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:04",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -4.072500228881836,
+            6.9715046882629395,
+            1.3960000276565552
+          ],
+          [
+            4.987373933267459e-16,
+            8.145000457763672,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_04",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_04_LOD1.glb",
+        "SHA256": "2128d66d8667d28eb0f49b0b362b523bd302ad860ce6c1cb0b348cb84106d309",
+        "Bytes": 4156
+      },
+      "Exhibit:TankDeepA:GlassPanel:05": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:05",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -7.053776741027832,
+            4.025000095367432,
+            1.3960000276565552
+          ],
+          [
+            -4.025000095367432,
+            7.053776741027832,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_05",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_05_LOD1.glb",
+        "SHA256": "af03e717c3ef5efe0356baf901be5b35d08148b47ab970798ee75d52070e2d45",
+        "Bytes": 4148
+      },
+      "Exhibit:TankDeepA:GlassPanel:06": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:06",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -8.145000457763672,
+            9.858406832438356e-16,
+            1.3960000276565552
+          ],
+          [
+            -6.9715046882629395,
+            4.072500228881836,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_06",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_06_LOD1.glb",
+        "SHA256": "dced0ea4fc1ab4adea80680d17ae5c35a3b442fddfa7944da88a89aec322dc72",
+        "Bytes": 4160
+      },
+      "Exhibit:TankDeepA:GlassPanel:07": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:07",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -8.145000457763672,
+            -4.072500228881836,
+            1.3960000276565552
+          ],
+          [
+            -6.9715046882629395,
+            9.974747866534918e-16,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_07",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_07_LOD1.glb",
+        "SHA256": "4a85f2e155a2613f7712f3632bc6d25e148f1b9048c494aafb44dd052fe6428a",
+        "Bytes": 4156
+      },
+      "Exhibit:TankDeepA:GlassPanel:08": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:08",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -7.053776741027832,
+            -7.053776741027832,
+            1.3960000276565552
+          ],
+          [
+            -4.025000095367432,
+            -4.025000095367432,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_08",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_08_LOD1.glb",
+        "SHA256": "c6c533bd3f12202f9622f01f244a32e0c82d377576c009537ac1a2cba6e89421",
+        "Bytes": 4144
+      },
+      "Exhibit:TankDeepA:GlassPanel:09": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:09",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -4.072500228881836,
+            -8.145000457763672,
+            1.3960000276565552
+          ],
+          [
+            -1.4787610248657534e-15,
+            -6.9715046882629395,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_09",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_09_LOD1.glb",
+        "SHA256": "080f2e0d6299067899fb7b8e9580cbb417dadb3f90f32725e34f77a7e0ce0bd8",
+        "Bytes": 4156
+      },
+      "Exhibit:TankDeepA:GlassPanel:10": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:10",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -1.496212232919797e-15,
+            -8.145000457763672,
+            1.3960000276565552
+          ],
+          [
+            4.072500228881836,
+            -6.9715046882629395,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_10",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_10_LOD1.glb",
+        "SHA256": "db4322358157a77ee7009c90f3c11f1fae0e1487829bb59badd5db1376452f13",
+        "Bytes": 4152
+      },
+      "Exhibit:TankDeepA:GlassPanel:11": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:11",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            4.025000095367432,
+            -7.053776741027832,
+            1.3960000276565552
+          ],
+          [
+            7.053776741027832,
+            -4.025000095367432,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000120145697,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_11",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_11_LOD1.glb",
+        "SHA256": "1e3c6643976319069ad0274f89cdb1479e0652d5c2e61092dd97fd277ccd7413",
+        "Bytes": 4140
+      },
+      "Exhibit:TankDeepA:GlassPanel:12": {
+        "PieceId": "Exhibit:TankDeepA:GlassPanel:12",
+        "Role": "IndividuallyBoughtClearGlazing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            6.9715046882629395,
+            -4.072500228881836,
+            1.3960000276565552
+          ],
+          [
+            8.145000457763672,
+            -1.9716813664876712e-15,
+            8.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.145000457763672,
+        "ActualObject": "Exhibit_TankDeepA_GlassPanel_12",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleClosedGlassJointCap"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_GlassPanel_12_LOD1.glb",
+        "SHA256": "bda3581fc1ff780dcc934b5721137ec5f65fe569efbfa088f6e2403d063ae805",
+        "Bytes": 4152
+      },
+      "Exhibit:TankDeepA:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankDeepA:LifeSupportUnit",
+        "Role": "RealIndividuallyBoughtLifeSupportHousing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -0.6100000143051147,
+            -8.005000114440918,
+            0.35999998450279236
+          ],
+          [
+            0.6100000143051147,
+            -7.675000190734863,
+            1.0199999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 8.024216587314829,
+        "ActualObject": "Exhibit_TankDeepA_LifeSupportUnit",
+        "Materials": [
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_LifeSupportUnit_LOD1.glb",
+        "SHA256": "e4689472f6d1d322fe814a187bcddd534a995ae549815cc313077bb417fd9dfb",
+        "Bytes": 4848
+      },
+      "Exhibit:TankDeepA:WaterFill": {
+        "PieceId": "Exhibit:TankDeepA:WaterFill",
+        "Role": "SeparateWatertightWaterFillVolume",
+        "Triangles": 596,
+        "BoundsBlender": [
+          [
+            -8.036999702453613,
+            -8.036999702453613,
+            1.1510000228881836
+          ],
+          [
+            8.036999702453613,
+            8.036999702453613,
+            8.704000473022461
+          ]
+        ],
+        "MaxHorizontalRadius": 8.037000206716332,
+        "ActualObject": "Exhibit_TankDeepA_WaterFill",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_WaterFill_LOD1.glb",
+        "SHA256": "c6039add50a9ba5b9d53be0d2d09f7d74d90cb54ef599f840d3481c5586903a2",
+        "Bytes": 28992
+      },
+      "Exhibit:TankDeepA:SubstratePanel:01": {
+        "PieceId": "Exhibit:TankDeepA:SubstratePanel:01",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 184,
+        "BoundsBlender": [
+          [
+            -7.960000038146973,
+            -7.960000038146973,
+            1.1399999856948853
+          ],
+          [
+            0.0,
+            7.960000038146973,
+            1.4007116556167603
+          ]
+        ],
+        "MaxHorizontalRadius": 7.9600001871847486,
+        "ActualObject": "Exhibit_TankDeepA_SubstratePanel_01",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_SubstratePanel_01_LOD1.glb",
+        "SHA256": "9e8710381d1b226b062c966aa6201f5f7eb25e87b847965a15af5590cfded927",
+        "Bytes": 13728
+      },
+      "Exhibit:TankDeepA:SubstratePanel:02": {
+        "PieceId": "Exhibit:TankDeepA:SubstratePanel:02",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 184,
+        "BoundsBlender": [
+          [
+            0.0,
+            -7.960000038146973,
+            1.1399999856948853
+          ],
+          [
+            7.960000038146973,
+            7.960000038146973,
+            1.3960000276565552
+          ]
+        ],
+        "MaxHorizontalRadius": 7.9600001871847486,
+        "ActualObject": "Exhibit_TankDeepA_SubstratePanel_02",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_SubstratePanel_02_LOD1.glb",
+        "SHA256": "76f0ec6f1b72759150b456442f2509f8311d3ab4c190023fef1c34a8eee1b8d9",
+        "Bytes": 13728
+      },
+      "Exhibit:TankDeepA:TankLight": {
+        "PieceId": "Exhibit:TankDeepA:TankLight",
+        "Role": "SeparatelyBoughtPerimeterGlowLight",
+        "Triangles": 480,
+        "BoundsBlender": [
+          [
+            -8.03499984741211,
+            -8.03499984741211,
+            8.6850004196167
+          ],
+          [
+            8.03499984741211,
+            8.03499984741211,
+            8.765000343322754
+          ]
+        ],
+        "MaxHorizontalRadius": 8.035000078007574,
+        "ActualObject": "Exhibit_TankDeepA_TankLight",
+        "Materials": [
+          "ActualSeparateBoughtTankLight"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_TankLight_LOD1.glb",
+        "SHA256": "6a5840eaa5494a4dfb2c1b22781221a9de54db70135a447fa36b7978c2997025",
+        "Bytes": 21648
+      },
+      "Exhibit:TankDeepA:IdentityPlaque": {
+        "PieceId": "Exhibit:TankDeepA:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -0.7799999713897705,
+            7.730000019073486,
+            0.48000001907348633
+          ],
+          [
+            0.7799999713897705,
+            7.990000247955322,
+            0.9600000381469727
+          ]
+        ],
+        "MaxHorizontalRadius": 8.023735345569158,
+        "ActualObject": "Exhibit_TankDeepA_IdentityPlaque",
+        "Materials": [
+          "SoftIvoryIdentityPlaque"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_IdentityPlaque_LOD1.glb",
+        "SHA256": "17c7fa1f51798f129323d7f4508cc56aead109b70c755bd5ac922ad5de9ea985",
+        "Bytes": 4820
+      },
+      "Exhibit:TankDeepA:HabitatRock:01": {
+        "PieceId": "Exhibit:TankDeepA:HabitatRock:01",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 128,
+        "BoundsBlender": [
+          [
+            -5.880000114440918,
+            -5.044961929321289,
+            1.3899999856948853
+          ],
+          [
+            -0.2199999988079071,
+            -4.319667339324951,
+            4.215637683868408
+          ]
+        ],
+        "MaxHorizontalRadius": 7.6906330606417495,
+        "ActualObject": "Exhibit_TankDeepA_HabitatRock_01",
+        "Materials": [
+          "HabitatSlate",
+          "WarmRiverStone",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatRock_01_LOD1.glb",
+        "SHA256": "a22ad23e8b1619f9aa5a04aeb467a0ff08bbe7a7b66bcd410caf8404cb5e4f96",
+        "Bytes": 9264
+      },
+      "Exhibit:TankDeepA:HabitatRock:02": {
+        "PieceId": "Exhibit:TankDeepA:HabitatRock:02",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 128,
+        "BoundsBlender": [
+          [
+            0.36149999499320984,
+            -5.074021339416504,
+            1.3899999856948853
+          ],
+          [
+            5.738500118255615,
+            -4.353448867797852,
+            5.5805816650390625
+          ]
+        ],
+        "MaxHorizontalRadius": 7.5696409195524845,
+        "ActualObject": "Exhibit_TankDeepA_HabitatRock_02",
+        "Materials": [
+          "WarmRiverStone",
+          "HabitatSlate",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatRock_02_LOD1.glb",
+        "SHA256": "623a182aebd4a5d93aac9c72cbf1f27beb2e294adc7224832661701369671ee2",
+        "Bytes": 9264
+      },
+      "Exhibit:TankDeepA:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankDeepA:HabitatPlant:01",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 932,
+        "BoundsBlender": [
+          [
+            -7.2774248123168945,
+            -2.42617130279541,
+            1.3823661804199219
+          ],
+          [
+            -6.9810051918029785,
+            2.399974822998047,
+            5.293080806732178
+          ]
+        ],
+        "MaxHorizontalRadius": 7.556209188774775,
+        "ActualObject": "Exhibit_TankDeepA_HabitatPlant_01",
+        "Materials": [
+          "UnderwaterLivingPlant",
+          "DistinctHabitatPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatPlant_01_LOD1.glb",
+        "SHA256": "e4f870759e5c3ae9ebadfc471ac287f46753cbf30c246defb69f587c167be6b8",
+        "Bytes": 53744
+      },
+      "Exhibit:TankDeepA:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankDeepA:HabitatPlant:02",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 932,
+        "BoundsBlender": [
+          [
+            7.007016658782959,
+            -2.4179091453552246,
+            1.3858718872070312
+          ],
+          [
+            7.285917282104492,
+            2.4269912242889404,
+            4.837920188903809
+          ]
+        ],
+        "MaxHorizontalRadius": 7.57746311879523,
+        "ActualObject": "Exhibit_TankDeepA_HabitatPlant_02",
+        "Materials": [
+          "DistinctHabitatPlant",
+          "UnderwaterLivingPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankDeepA/LOD1/Exhibit_TankDeepA_HabitatPlant_02_LOD1.glb",
+        "SHA256": "1340c8fb550047fc18e13dd96326330473164f31c5222eee2899adbb1de5e30b",
+        "Bytes": 53732
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankDeepA/LOD1/TankDeepA_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "451968f5ded3b54269e1f788d35412ab0c232a85e269841e399f041226f1553e",
+      "Bytes": 429136
+    },
+    "Triangles": 7392,
+    "MaxLeafTriangles": 1196
+  },
+  "NoBakedSpecimensOrPrices": true,
+  "SeparateAssembledProofNotPurchaseAsset": true
+}

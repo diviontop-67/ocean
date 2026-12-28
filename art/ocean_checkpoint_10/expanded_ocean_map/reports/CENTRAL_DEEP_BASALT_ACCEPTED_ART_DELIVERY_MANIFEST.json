@@ -1,0 +1,70 @@
+{
+  "ModelFamilyCount": 1,
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "UserVisualApprovalViaRoot": "V2 actual source hero visually accepted by root; no further art geometry changes",
+  "DisplayName": "Jointed Basalt Escarpment",
+  "ExactAssets": [
+    {
+      "PathRelativeExpandedOceanMap": "models/Terrain_JointedBasaltEscarpment_A.glb",
+      "Bytes": 455960,
+      "SHA256": "10bf7c4c536ddcb238097fb582cb58e6bb63ec1053728dc0e90c1d8037e34f4c"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "models/Terrain_JointedBasaltEscarpment_A_LOD1.glb",
+      "Bytes": 216684,
+      "SHA256": "80a8b0c96b41d919db4b7a7f9bbf5ac718bca31429a42078f911e4c3587ab5f1"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "models/Terrain_JointedBasaltEscarpment_A.blend",
+      "Bytes": 230373,
+      "SHA256": "d33e075bdd995a16221ea7ac848d8b872c8d6cf8598c3429116581e9e622340d"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "models/Terrain_JointedBasaltEscarpment_A_LOD1.blend",
+      "Bytes": 166681,
+      "SHA256": "ef42a25558dfe9a6eb3284fc7cc5ade9c57b70ed4c04ae12c599771c514f47f8"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "source/build_central_deep_basalt.py",
+      "Bytes": 17158,
+      "SHA256": "ef433339a2bebc373aea45ff31c7534987787c289f7b09db05de39bc14d4e490"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "reports/CENTRAL_DEEP_BASALT_ART_ACTUAL_MANIFEST.json",
+      "Bytes": 4014,
+      "SHA256": "6a99379097768fe8ceace56887b7f6fa028c203272a37dfa1a89853c06b8288e"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "reports/Terrain_JointedBasaltEscarpment_A_ActualComponentGrounding.json",
+      "Bytes": 40610,
+      "SHA256": "44c419e035f76da81f5ab7f68849d4435216203c745626c37b2d6a73ce7ef160"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "reports/Terrain_JointedBasaltEscarpment_A_LOD1_ActualComponentGrounding.json",
+      "Bytes": 22367,
+      "SHA256": "a0a027f4c1e5b20cc175245b129be23f29aac263de59763b7c8cc23ab4ce17fb"
+    },
+    {
+      "PathRelativeExpandedOceanMap": "previews/Terrain_JointedBasaltEscarpment_A_Actual.png",
+      "Bytes": 1374503,
+      "SHA256": "f1d31b2895f07132d666b6546f02b3f6d04abab2987a07f7300124885b8c6169"
+    }
+  ],
+  "TotalBytes": 2528350,
+  "SourceDependenciesAlreadyInEarlierAcceptedOrCommittedArt": [
+    {
+      "PathRelativeOceanArtWork": "expanded_ocean_map/source/build_expanded_focal_assets.py",
+      "SHA256": "d069a3ee79949edaa205b41a14e0aff8de0f25247df4e482f8ab980654734d5e"
+    },
+    {
+      "PathRelativeOceanArtWork": "expanded_ocean_map/source/verify_actual_grounded_components.py",
+      "SHA256": "d2dc9c0ffd3ef93972960fbe12c54062400b14cf50de695ef2997058c587c4c2"
+    },
+    {
+      "PathRelativeOceanArtWork": "majestic_environment/source/build_majestic_environment.py",
+      "SHA256": "9e8363027c39adda42225ff7e82114933ab9365cf67a78c0cb59ad59a68e745c"
+    }
+  ],
+  "Exclude": "Superseded drafts, previews/placement proposals of unapproved source composition, all reused earlier family models, no duplicated geometry packaging"
+}

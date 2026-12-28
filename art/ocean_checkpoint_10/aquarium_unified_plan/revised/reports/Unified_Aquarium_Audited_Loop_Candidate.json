@@ -1,0 +1,2832 @@
+{
+  "CandidateDesignOnly": true,
+  "NoRuntimeChanges": true,
+  "NativeVerified": false,
+  "ProposedWidthDepth": [
+    68,
+    70
+  ],
+  "OriginalWidthDepth": [
+    66,
+    68
+  ],
+  "AreaIncreaseStudSquared": 272,
+  "AreaIncreasePercent": 6.060606060606055,
+  "PlotSize": [
+    72,
+    82
+  ],
+  "BuildingRectXZ": [
+    -34,
+    -34,
+    34,
+    36
+  ],
+  "PlotReserves": {
+    "Left": 2,
+    "Right": 2,
+    "Front": 7,
+    "Rear": 5
+  },
+  "Rooms": {
+    "ReefWing": {
+      "Rect": [
+        -34,
+        -34,
+        -15,
+        -5
+      ],
+      "Center": [
+        -24.5,
+        -19.5
+      ],
+      "Size": [
+        19,
+        29
+      ],
+      "RoofUndersideMin": 10.5
+    },
+    "StarterHall": {
+      "Rect": [
+        -15,
+        -34,
+        15,
+        -5
+      ],
+      "Center": [
+        0.0,
+        -19.5
+      ],
+      "Size": [
+        30,
+        29
+      ],
+      "RoofUndersideMin": 13.0
+    },
+    "BrineGallery": {
+      "Rect": [
+        15,
+        -34,
+        34,
+        -5
+      ],
+      "Center": [
+        24.5,
+        -19.5
+      ],
+      "Size": [
+        19,
+        29
+      ],
+      "RoofUndersideMin": 10.5
+    },
+    "RiverGallery": {
+      "Rect": [
+        -34,
+        -5,
+        -12,
+        36
+      ],
+      "Center": [
+        -23.0,
+        15.5
+      ],
+      "Size": [
+        22,
+        41
+      ],
+      "RoofUndersideMin": 11.5
+    },
+    "ApexHall": {
+      "Rect": [
+        -12,
+        -5,
+        12,
+        36
+      ],
+      "Center": [
+        0.0,
+        15.5
+      ],
+      "Size": [
+        24,
+        41
+      ],
+      "RoofUndersideMin": 18.5
+    },
+    "DeepDome": {
+      "Rect": [
+        12,
+        -5,
+        34,
+        36
+      ],
+      "Center": [
+        23.0,
+        15.5
+      ],
+      "Size": [
+        22,
+        41
+      ],
+      "RoofUndersideMin": 12.2
+    }
+  },
+  "TankPlans": {
+    "TankStarterA": {
+      "Room": "StarterHall",
+      "Center": [
+        -8.8,
+        -12.8
+      ],
+      "Shape": "Circle",
+      "Diameter": 9.2,
+      "WetXZ": [
+        7.2,
+        4.2
+      ],
+      "Yaw": -90,
+      "Inspect": [
+        -2.4,
+        -12.8
+      ]
+    },
+    "TankStarterB": {
+      "Room": "StarterHall",
+      "Center": [
+        8.8,
+        -12.8
+      ],
+      "Shape": "Circle",
+      "Diameter": 9.2,
+      "WetXZ": [
+        7.2,
+        4.2
+      ],
+      "Yaw": 90,
+      "Inspect": [
+        2.4,
+        -12.8
+      ]
+    },
+    "TankStarterC": {
+      "Room": "StarterHall",
+      "Center": [
+        -8.8,
+        -25.6
+      ],
+      "Shape": "Circle",
+      "Diameter": 9.2,
+      "WetXZ": [
+        7.2,
+        4.2
+      ],
+      "Yaw": -90,
+      "Inspect": [
+        -2.4,
+        -25.6
+      ],
+      "Optional": true
+    },
+    "TankReefA": {
+      "Room": "ReefWing",
+      "Center": [
+        -24.5,
+        -12.25
+      ],
+      "Shape": "BowedPanoramic",
+      "OuterXZ": [
+        11,
+        7.2
+      ],
+      "WetXZ": [
+        9.6,
+        5.2
+      ],
+      "Yaw": 0,
+      "Inspect": [
+        -24.5,
+        -17.7
+      ]
+    },
+    "TankReefB": {
+      "Room": "ReefWing",
+      "Center": [
+        -24.5,
+        -26.75
+      ],
+      "Shape": "BowedPanoramic",
+      "OuterXZ": [
+        11,
+        7.2
+      ],
+      "WetXZ": [
+        9.6,
+        5.2
+      ],
+      "Yaw": 180,
+      "Inspect": [
+        -24.5,
+        -21.3
+      ]
+    },
+    "TankBrineA": {
+      "Room": "BrineGallery",
+      "Center": [
+        24.5,
+        -12.25
+      ],
+      "Shape": "FacetedLagoon",
+      "OuterXZ": [
+        11,
+        7.2
+      ],
+      "WetXZ": [
+        9.6,
+        5.2
+      ],
+      "Yaw": 0,
+      "Inspect": [
+        24.5,
+        -17.7
+      ]
+    },
+    "TankBrineB": {
+      "Room": "BrineGallery",
+      "Center": [
+        24.5,
+        -26.75
+      ],
+      "Shape": "FacetedLagoon",
+      "OuterXZ": [
+        11,
+        7.2
+      ],
+      "WetXZ": [
+        9.6,
+        5.2
+      ],
+      "Yaw": 180,
+      "Inspect": [
+        24.5,
+        -21.3
+      ]
+    },
+    "TankRiverA": {
+      "Room": "RiverGallery",
+      "Center": [
+        -23,
+        18.2
+      ],
+      "Shape": "LongCapsuleAxisZ",
+      "OuterXZ": [
+        9.3,
+        18.1
+      ],
+      "WetXZ": [
+        7.7,
+        12.9
+      ],
+      "Yaw": 90,
+      "Radius": 4.65,
+      "HalfStraight": 4.4,
+      "Inspect": [
+        -16.5,
+        18.2
+      ]
+    },
+    "TankDeepA": {
+      "Room": "DeepDome",
+      "Center": [
+        25,
+        18.2
+      ],
+      "Shape": "Circle",
+      "Diameter": 16.4,
+      "WetXZ": [
+        13.3,
+        8.2
+      ],
+      "Yaw": 0,
+      "Inspect": [
+        25,
+        8.0
+      ]
+    },
+    "TankApexA": {
+      "Room": "ApexHall",
+      "Center": [
+        0,
+        13
+      ],
+      "Shape": "ActualApexTunnel",
+      "OuterXZ": [
+        22.280000686645508,
+        32
+      ],
+      "WetXZ": [
+        18.9,
+        27.4
+      ],
+      "Yaw": 0,
+      "Inspect": [
+        0,
+        -1
+      ],
+      "RawSHA256": "eb2af09e6bd9eec3a771204c34ab375c5760beed159d0bdb01444349747dfef4",
+      "RawActualNearAndLOD": true,
+      "ActualTankOriginRoomY": 0.12,
+      "WetLocalY": [
+        7.55,
+        17.05
+      ],
+      "DryInnerWidth": 6.7,
+      "DryPortalWidth": 5.6,
+      "DryClearHeight": 6.4
+    }
+  },
+  "TankProxyFit": {
+    "TankStarterA": {
+      "ProxyBoundsXZ": [
+        -13.575,
+        -17.575,
+        -4.025000000000001,
+        -8.025000000000002
+      ],
+      "MinimumWallReserve": 1.2750000000000004,
+      "AnalyticInnerWetCornerReserve": 0.2822668031650579,
+      "NoActualNewRawArtifact": true
+    },
+    "TankStarterB": {
+      "ProxyBoundsXZ": [
+        4.025000000000001,
+        -17.575,
+        13.575,
+        -8.025000000000002
+      ],
+      "MinimumWallReserve": 1.2750000000000004,
+      "AnalyticInnerWetCornerReserve": 0.2822668031650579,
+      "NoActualNewRawArtifact": true
+    },
+    "TankStarterC": {
+      "ProxyBoundsXZ": [
+        -13.575,
+        -30.375,
+        -4.025000000000001,
+        -20.825000000000003
+      ],
+      "MinimumWallReserve": 1.2750000000000004,
+      "AnalyticInnerWetCornerReserve": 0.2822668031650579,
+      "NoActualNewRawArtifact": true
+    },
+    "TankReefA": {
+      "ProxyBoundsXZ": [
+        -30.175,
+        -16.0,
+        -18.825,
+        -8.5
+      ],
+      "MinimumWallReserve": 3.3499999999999996,
+      "AnalyticInnerWetCornerReserve": 0.5499999999999998,
+      "NoActualNewRawArtifact": true
+    },
+    "TankReefB": {
+      "ProxyBoundsXZ": [
+        -30.175,
+        -30.5,
+        -18.825,
+        -23.0
+      ],
+      "MinimumWallReserve": 3.200000000000003,
+      "AnalyticInnerWetCornerReserve": 0.5499999999999998,
+      "NoActualNewRawArtifact": true
+    },
+    "TankBrineA": {
+      "ProxyBoundsXZ": [
+        18.825,
+        -16.0,
+        30.175,
+        -8.5
+      ],
+      "MinimumWallReserve": 3.3499999999999996,
+      "AnalyticInnerWetCornerReserve": 0.5499999999999998,
+      "NoActualNewRawArtifact": true
+    },
+    "TankBrineB": {
+      "ProxyBoundsXZ": [
+        18.825,
+        -30.5,
+        30.175,
+        -23.0
+      ],
+      "MinimumWallReserve": 3.200000000000003,
+      "AnalyticInnerWetCornerReserve": 0.5499999999999998,
+      "NoActualNewRawArtifact": true
+    },
+    "TankRiverA": {
+      "ProxyBoundsXZ": [
+        -27.825,
+        8.974999999999998,
+        -18.175,
+        27.425
+      ],
+      "MinimumWallReserve": 5.8750000000000036,
+      "AnalyticInnerWetCornerReserve": 0.1382343024871222,
+      "NoActualNewRawArtifact": true
+    },
+    "TankDeepA": {
+      "ProxyBoundsXZ": [
+        16.625,
+        9.825,
+        33.375,
+        26.575
+      ],
+      "MinimumWallReserve": 0.32500000000000284,
+      "AnalyticInnerWetCornerReserve": 0.23767000184963916,
+      "NoActualNewRawArtifact": true
+    },
+    "TankApexA": {
+      "ProxyBoundsXZ": [
+        -11.315000343322755,
+        -3.1499999999999986,
+        11.315000343322755,
+        29.15
+      ],
+      "MinimumWallReserve": 0.534999656677245,
+      "AnalyticInnerWetCornerReserve": null,
+      "NoActualNewRawArtifact": false
+    }
+  },
+  "BuildCounterToOptionalTankReserve": 0.807226258402646,
+  "MerchantReachAndProposedApronLOS": {
+    "ProposedPlayerHRPPlotXYZ": [
+      4,
+      3.16,
+      -37.2
+    ],
+    "ActualCurrentContractorMarkerPlotXYZ": [
+      10,
+      3,
+      -36
+    ],
+    "CurrentContextMerchantRange": 12,
+    "Distance3D": 6.120914964284344,
+    "AnalyticMinDistanceToProposedStaticCollisionRay": 2.0,
+    "SourceContext": "SubmarineInteractionContext.luau MerchantRange=12; SubmarineBootstrap.server.luau Workspace:Raycast(pos,delta,RespectCanCollide=true,FilterDescendantsInstances={world}). Native authoritative ray pending."
+  },
+  "Portals": [
+    {
+      "Id": "Entry",
+      "Center": [
+        0,
+        -34
+      ],
+      "Axis": "h",
+      "Width": 8.0,
+      "Original": false,
+      "ReplacesExistingEntry": true,
+      "Height": 8.0,
+      "Between": [
+        "PlotApron",
+        "StarterHall"
+      ]
+    },
+    {
+      "Id": "Starter_Reef",
+      "Center": [
+        -15,
+        -19
+      ],
+      "Axis": "v",
+      "Width": 5.6,
+      "Original": true,
+      "Between": [
+        "StarterHall",
+        "ReefWing"
+      ]
+    },
+    {
+      "Id": "Starter_Brine",
+      "Center": [
+        15,
+        -19
+      ],
+      "Axis": "v",
+      "Width": 5.6,
+      "Original": true,
+      "Between": [
+        "StarterHall",
+        "BrineGallery"
+      ]
+    },
+    {
+      "Id": "Starter_Apex",
+      "Center": [
+        0,
+        -5
+      ],
+      "Axis": "h",
+      "Width": 5.6,
+      "Original": true,
+      "Between": [
+        "StarterHall",
+        "ApexHall"
+      ]
+    },
+    {
+      "Id": "Reef_River",
+      "Center": [
+        -24,
+        -5
+      ],
+      "Axis": "h",
+      "Width": 5.6,
+      "Original": true,
+      "Between": [
+        "ReefWing",
+        "RiverGallery"
+      ]
+    },
+    {
+      "Id": "Brine_Deep",
+      "Center": [
+        24,
+        -5
+      ],
+      "Axis": "h",
+      "Width": 5.6,
+      "Original": true,
+      "Between": [
+        "BrineGallery",
+        "DeepDome"
+      ]
+    },
+    {
+      "Id": "River_Apex_Rear",
+      "Center": [
+        -12,
+        32
+      ],
+      "Axis": "v",
+      "Width": 5.6,
+      "Original": false,
+      "Between": [
+        "RiverGallery",
+        "ApexHall"
+      ],
+      "RequiresBothWalkReady": true
+    },
+    {
+      "Id": "Apex_Deep_Rear",
+      "Center": [
+        12,
+        32
+      ],
+      "Axis": "v",
+      "Width": 5.6,
+      "Original": false,
+      "Between": [
+        "ApexHall",
+        "DeepDome"
+      ],
+      "RequiresBothWalkReady": true
+    }
+  ],
+  "ConservativeHorizontalObstacles": [
+    {
+      "Name": "SouthExterior0",
+      "Type": "Rect",
+      "Box": [
+        -34,
+        -34,
+        -4.0,
+        -33.7
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "SouthExterior1",
+      "Type": "Rect",
+      "Box": [
+        4.0,
+        -34,
+        34,
+        -33.7
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "NorthExterior0",
+      "Type": "Rect",
+      "Box": [
+        -34,
+        35.7,
+        34,
+        36
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "WestExterior0",
+      "Type": "Rect",
+      "Box": [
+        -34,
+        -34,
+        -33.7,
+        36
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "EastExterior0",
+      "Type": "Rect",
+      "Box": [
+        33.7,
+        -34,
+        34,
+        36
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "MidWall0",
+      "Type": "Rect",
+      "Box": [
+        -34,
+        -5.15,
+        -26.8,
+        -4.85
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "MidWall1",
+      "Type": "Rect",
+      "Box": [
+        -21.2,
+        -5.15,
+        -2.8,
+        -4.85
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "MidWall2",
+      "Type": "Rect",
+      "Box": [
+        2.8,
+        -5.15,
+        21.2,
+        -4.85
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "MidWall3",
+      "Type": "Rect",
+      "Box": [
+        26.8,
+        -5.15,
+        34,
+        -4.85
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "FrontWest0",
+      "Type": "Rect",
+      "Box": [
+        -15.15,
+        -34,
+        -14.85,
+        -21.8
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "FrontWest1",
+      "Type": "Rect",
+      "Box": [
+        -15.15,
+        -16.2,
+        -14.85,
+        -5
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "FrontEast0",
+      "Type": "Rect",
+      "Box": [
+        14.85,
+        -34,
+        15.15,
+        -21.8
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "FrontEast1",
+      "Type": "Rect",
+      "Box": [
+        14.85,
+        -16.2,
+        15.15,
+        -5
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "RearWest0",
+      "Type": "Rect",
+      "Box": [
+        -12.15,
+        -5,
+        -11.85,
+        29.2
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "RearWest1",
+      "Type": "Rect",
+      "Box": [
+        -12.15,
+        34.8,
+        -11.85,
+        36
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "RearEast0",
+      "Type": "Rect",
+      "Box": [
+        11.85,
+        -5,
+        12.15,
+        29.2
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "RearEast1",
+      "Type": "Rect",
+      "Box": [
+        11.85,
+        34.8,
+        12.15,
+        36
+      ],
+      "Role": "Wall"
+    },
+    {
+      "Name": "TankStarterA",
+      "Type": "Circle",
+      "Center": [
+        -8.8,
+        -12.8
+      ],
+      "Radius": 4.7749999999999995
+    },
+    {
+      "Name": "TankStarterB",
+      "Type": "Circle",
+      "Center": [
+        8.8,
+        -12.8
+      ],
+      "Radius": 4.7749999999999995
+    },
+    {
+      "Name": "TankStarterC",
+      "Type": "Circle",
+      "Center": [
+        -8.8,
+        -25.6
+      ],
+      "Radius": 4.7749999999999995
+    },
+    {
+      "Name": "TankReefA",
+      "Type": "Rect",
+      "Box": [
+        -30.175,
+        -16.0,
+        -18.825,
+        -8.5
+      ],
+      "Role": "solid"
+    },
+    {
+      "Name": "TankReefB",
+      "Type": "Rect",
+      "Box": [
+        -30.175,
+        -30.5,
+        -18.825,
+        -23.0
+      ],
+      "Role": "solid"
+    },
+    {
+      "Name": "TankBrineA",
+      "Type": "Rect",
+      "Box": [
+        18.825,
+        -16.0,
+        30.175,
+        -8.5
+      ],
+      "Role": "solid"
+    },
+    {
+      "Name": "TankBrineB",
+      "Type": "Rect",
+      "Box": [
+        18.825,
+        -30.5,
+        30.175,
+        -23.0
+      ],
+      "Role": "solid"
+    },
+    {
+      "Name": "TankRiverA",
+      "Type": "Capsule",
+      "A": [
+        -23,
+        13.799999999999999
+      ],
+      "B": [
+        -23,
+        22.6
+      ],
+      "Radius": 4.825
+    },
+    {
+      "Name": "TankDeepA",
+      "Type": "Circle",
+      "Center": [
+        25,
+        18.2
+      ],
+      "Radius": 8.375
+    },
+    {
+      "Name": "TankApexAWestSide",
+      "Type": "Rect",
+      "Box": [
+        -11.315000343322755,
+        -3.1499999999999986,
+        -2.8,
+        29.15
+      ],
+      "Role": "ApexDrySideReserve"
+    },
+    {
+      "Name": "TankApexAEastSide",
+      "Type": "Rect",
+      "Box": [
+        2.8,
+        -3.1499999999999986,
+        11.315000343322755,
+        29.15
+      ],
+      "Role": "ApexDrySideReserve"
+    },
+    {
+      "Name": "ReceptionCounter",
+      "Type": "Rect",
+      "Box": [
+        7.775,
+        -30.01,
+        13.025,
+        -28.19
+      ],
+      "Role": "PurchasedFurniture"
+    },
+    {
+      "Name": "BuildCounterProposed",
+      "Type": "Rect",
+      "Box": [
+        -7.125,
+        -32.075,
+        -4.875,
+        -30.925
+      ],
+      "Role": "PurchasedFurniture"
+    }
+  ],
+  "FullLoopPlotXZ": [
+    [
+      0,
+      -40.2
+    ],
+    [
+      0,
+      -34
+    ],
+    [
+      0,
+      -29.5
+    ],
+    [
+      0,
+      -19.2
+    ],
+    [
+      -15,
+      -19.2
+    ],
+    [
+      -17.0,
+      -19.2
+    ],
+    [
+      -17.0,
+      -6.825
+    ],
+    [
+      -24,
+      -6.825
+    ],
+    [
+      -24,
+      -5
+    ],
+    [
+      -23,
+      -2
+    ],
+    [
+      -15.25,
+      3
+    ],
+    [
+      -15.25,
+      32
+    ],
+    [
+      -12,
+      32
+    ],
+    [
+      0,
+      32
+    ],
+    [
+      12,
+      32
+    ],
+    [
+      14.3875,
+      32
+    ],
+    [
+      14.3875,
+      3
+    ],
+    [
+      23,
+      -2
+    ],
+    [
+      24,
+      -5
+    ],
+    [
+      24,
+      -6.825
+    ],
+    [
+      17,
+      -6.825
+    ],
+    [
+      17,
+      -19.2
+    ],
+    [
+      15,
+      -19.2
+    ],
+    [
+      0,
+      -19.2
+    ],
+    [
+      0,
+      -29.5
+    ],
+    [
+      0,
+      -34
+    ],
+    [
+      0,
+      -40.2
+    ]
+  ],
+  "Routes": {
+    "MainArrival": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ]
+    ],
+    "FullLoop": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        -15,
+        -19.2
+      ],
+      [
+        -17.0,
+        -19.2
+      ],
+      [
+        -17.0,
+        -6.825
+      ],
+      [
+        -24,
+        -6.825
+      ],
+      [
+        -24,
+        -5
+      ],
+      [
+        -23,
+        -2
+      ],
+      [
+        -15.25,
+        3
+      ],
+      [
+        -15.25,
+        32
+      ],
+      [
+        -12,
+        32
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        12,
+        32
+      ],
+      [
+        14.3875,
+        32
+      ],
+      [
+        14.3875,
+        3
+      ],
+      [
+        23,
+        -2
+      ],
+      [
+        24,
+        -5
+      ],
+      [
+        24,
+        -6.825
+      ],
+      [
+        17,
+        -6.825
+      ],
+      [
+        17,
+        -19.2
+      ],
+      [
+        15,
+        -19.2
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -40.2
+      ]
+    ],
+    "ApexOnlyOutAndBack": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -5
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -40.2
+      ]
+    ],
+    "SignatureTunnelThenDeepLoop": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -5
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        12,
+        32
+      ],
+      [
+        14.3875,
+        32
+      ],
+      [
+        14.3875,
+        3
+      ],
+      [
+        23,
+        -2
+      ],
+      [
+        24,
+        -5
+      ],
+      [
+        24,
+        -6.825
+      ],
+      [
+        17,
+        -6.825
+      ],
+      [
+        17,
+        -19.2
+      ],
+      [
+        15,
+        -19.2
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -40.2
+      ]
+    ],
+    "RiverLoopThenSignatureTunnel": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        -15,
+        -19.2
+      ],
+      [
+        -17.0,
+        -19.2
+      ],
+      [
+        -17.0,
+        -6.825
+      ],
+      [
+        -24,
+        -6.825
+      ],
+      [
+        -24,
+        -5
+      ],
+      [
+        -23,
+        -2
+      ],
+      [
+        -15.25,
+        3
+      ],
+      [
+        -15.25,
+        32
+      ],
+      [
+        -12,
+        32
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        -5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -40.2
+      ]
+    ],
+    "ApexTwoLaneTurn": [
+      [
+        0,
+        -5
+      ],
+      [
+        -1.3,
+        -3
+      ],
+      [
+        -1.3,
+        29
+      ],
+      [
+        -1.3,
+        32
+      ],
+      [
+        1.3,
+        32
+      ],
+      [
+        1.3,
+        29
+      ],
+      [
+        1.3,
+        -3
+      ],
+      [
+        0,
+        -5
+      ]
+    ],
+    "BuildFromSafeApron": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        4.0,
+        -37.2
+      ]
+    ],
+    "BuildCounterWhenPurchased": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        -3.7,
+        -29.6
+      ]
+    ],
+    "ReceptionWhenPurchased": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        4,
+        -26.3
+      ],
+      [
+        10.4,
+        -26.6
+      ]
+    ],
+    "StarterA": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -12.8
+      ],
+      [
+        -2.4,
+        -12.8
+      ]
+    ],
+    "StarterB": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -12.8
+      ],
+      [
+        2.4,
+        -12.8
+      ]
+    ],
+    "StarterC": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        0,
+        -25.6
+      ],
+      [
+        -2.4,
+        -25.6
+      ]
+    ],
+    "ReefA": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        -15,
+        -19.2
+      ],
+      [
+        -17,
+        -19.2
+      ],
+      [
+        -24.5,
+        -19.2
+      ],
+      [
+        -24.5,
+        -17.7
+      ]
+    ],
+    "ReefB": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        -15,
+        -19.2
+      ],
+      [
+        -17,
+        -19.2
+      ],
+      [
+        -24.5,
+        -19.2
+      ],
+      [
+        -24.5,
+        -21.3
+      ]
+    ],
+    "BrineA": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        15,
+        -19.2
+      ],
+      [
+        17,
+        -19.2
+      ],
+      [
+        24.5,
+        -19.2
+      ],
+      [
+        24.5,
+        -17.7
+      ]
+    ],
+    "BrineB": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        15,
+        -19.2
+      ],
+      [
+        17,
+        -19.2
+      ],
+      [
+        24.5,
+        -19.2
+      ],
+      [
+        24.5,
+        -21.3
+      ]
+    ],
+    "RiverView": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        -15,
+        -19.2
+      ],
+      [
+        -17.0,
+        -19.2
+      ],
+      [
+        -17.0,
+        -6.825
+      ],
+      [
+        -24,
+        -6.825
+      ],
+      [
+        -24,
+        -5
+      ],
+      [
+        -23,
+        -2
+      ],
+      [
+        -15.25,
+        3
+      ],
+      [
+        -15.25,
+        18.2
+      ],
+      [
+        -16.5,
+        18.2
+      ]
+    ],
+    "DeepView": [
+      [
+        0,
+        -40.2
+      ],
+      [
+        0,
+        -34
+      ],
+      [
+        0,
+        -29.5
+      ],
+      [
+        0,
+        -19.2
+      ],
+      [
+        15,
+        -19.2
+      ],
+      [
+        17,
+        -19.2
+      ],
+      [
+        17,
+        -6.825
+      ],
+      [
+        24,
+        -6.825
+      ],
+      [
+        24,
+        -5
+      ],
+      [
+        23,
+        -2
+      ],
+      [
+        25,
+        3
+      ],
+      [
+        25,
+        8.0
+      ]
+    ],
+    "RiverToApexRear": [
+      [
+        -15.25,
+        3
+      ],
+      [
+        -15.25,
+        32
+      ],
+      [
+        -12,
+        32
+      ],
+      [
+        0,
+        32
+      ]
+    ],
+    "DeepToApexRear": [
+      [
+        14.3875,
+        3
+      ],
+      [
+        14.3875,
+        32
+      ],
+      [
+        12,
+        32
+      ],
+      [
+        0,
+        32
+      ]
+    ]
+  },
+  "RouteClearance": {
+    "MainArrival": {
+      "Clearance": 4.0,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 2.727208,
+      "LimitingObstacle": "SouthExterior0 @segment 0",
+      "Length": 21.000000000000004
+    },
+    "FullLoop": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterA @segment 3",
+      "Length": 231.54366110721702
+    },
+    "ApexOnlyOutAndBack": {
+      "Clearance": 2.8,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 1.527208,
+      "LimitingObstacle": "MidWall1 @segment 3",
+      "Length": 144.4
+    },
+    "SignatureTunnelThenDeepLoop": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterB @segment 17",
+      "Length": 187.9084500742003
+    },
+    "RiverLoopThenSignatureTunnel": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterA @segment 3",
+      "Length": 188.03521103301674
+    },
+    "ApexTwoLaneTurn": {
+      "Clearance": 1.5,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.227208,
+      "LimitingObstacle": "TankApexAWestSide @segment 0",
+      "Length": 77.37074417675062
+    },
+    "BuildFromSafeApron": {
+      "Clearance": 3.2,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 1.927208,
+      "LimitingObstacle": "SouthExterior1 @segment 0",
+      "Length": 5.0
+    },
+    "BuildCounterWhenPurchased": {
+      "Clearance": 1.706512,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.43372,
+      "LimitingObstacle": "TankStarterC @segment 2",
+      "Length": 14.401351104664352
+    },
+    "ReceptionWhenPurchased": {
+      "Clearance": 1.59,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.317208,
+      "LimitingObstacle": "ReceptionCounter @segment 3",
+      "Length": 22.22952678180282
+    },
+    "StarterA": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterA @segment 4",
+      "Length": 29.8
+    },
+    "StarterB": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterB @segment 4",
+      "Length": 29.8
+    },
+    "StarterC": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterC @segment 4",
+      "Length": 29.800000000000004
+    },
+    "ReefA": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterA @segment 3",
+      "Length": 47.0
+    },
+    "ReefB": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterA @segment 3",
+      "Length": 47.60000000000001
+    },
+    "BrineA": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterB @segment 3",
+      "Length": 47.0
+    },
+    "BrineB": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterB @segment 3",
+      "Length": 47.60000000000001
+    },
+    "RiverView": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterA @segment 3",
+      "Length": 88.03521103301674
+    },
+    "DeepView": {
+      "Clearance": 1.625,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.352208,
+      "LimitingObstacle": "TankStarterB @segment 3",
+      "Length": 72.74744246730289
+    },
+    "RiverToApexRear": {
+      "Clearance": 2.8,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 1.527208,
+      "LimitingObstacle": "RearWest1 @segment 1",
+      "Length": 44.25
+    },
+    "DeepToApexRear": {
+      "Clearance": 2.2375,
+      "ConservativeAvatarRadius": 1.2727922061357857,
+      "Residual": 0.964708,
+      "LimitingObstacle": "RearEast0 @segment 0",
+      "Length": 43.3875
+    }
+  },
+  "ContinuousChecks": 5220,
+  "SixPlotBounds": [
+    {
+      "Id": "Plot01",
+      "WorldBuildingAABB": [
+        -112.0,
+        24.0,
+        -44.0,
+        94.0
+      ],
+      "OriginalPlotAABB": [
+        -114,
+        17,
+        -42,
+        99
+      ],
+      "PriorCertifiedMaxEnvelopeAABB": [
+        -112.0,
+        24.0,
+        -44.0,
+        94.2
+      ],
+      "NewEntryWorldXZ": [
+        -78.0,
+        24.0
+      ]
+    },
+    {
+      "Id": "Plot02",
+      "WorldBuildingAABB": [
+        -34.0,
+        24.0,
+        34.0,
+        94.0
+      ],
+      "OriginalPlotAABB": [
+        -36,
+        17,
+        36,
+        99
+      ],
+      "PriorCertifiedMaxEnvelopeAABB": [
+        -34.0,
+        24.0,
+        34.0,
+        94.2
+      ],
+      "NewEntryWorldXZ": [
+        0.0,
+        24.0
+      ]
+    },
+    {
+      "Id": "Plot03",
+      "WorldBuildingAABB": [
+        44.0,
+        24.0,
+        112.0,
+        94.0
+      ],
+      "OriginalPlotAABB": [
+        42,
+        17,
+        114,
+        99
+      ],
+      "PriorCertifiedMaxEnvelopeAABB": [
+        44.0,
+        24.0,
+        112.0,
+        94.2
+      ],
+      "NewEntryWorldXZ": [
+        78.0,
+        24.0
+      ]
+    },
+    {
+      "Id": "Plot04",
+      "WorldBuildingAABB": [
+        -112.0,
+        -94.0,
+        -44.0,
+        -24.0
+      ],
+      "OriginalPlotAABB": [
+        -114,
+        -99,
+        -42,
+        -17
+      ],
+      "PriorCertifiedMaxEnvelopeAABB": [
+        -112.0,
+        -94.2,
+        -44.0,
+        -24.0
+      ],
+      "NewEntryWorldXZ": [
+        -78.0,
+        -24.0
+      ]
+    },
+    {
+      "Id": "Plot05",
+      "WorldBuildingAABB": [
+        -34.0,
+        -94.0,
+        34.0,
+        -24.0
+      ],
+      "OriginalPlotAABB": [
+        -36,
+        -99,
+        36,
+        -17
+      ],
+      "PriorCertifiedMaxEnvelopeAABB": [
+        -34.0,
+        -94.2,
+        34.0,
+        -24.0
+      ],
+      "NewEntryWorldXZ": [
+        0.0,
+        -24.0
+      ]
+    },
+    {
+      "Id": "Plot06",
+      "WorldBuildingAABB": [
+        44.0,
+        -94.0,
+        112.0,
+        -24.0
+      ],
+      "OriginalPlotAABB": [
+        42,
+        -99,
+        114,
+        -17
+      ],
+      "PriorCertifiedMaxEnvelopeAABB": [
+        44.0,
+        -94.2,
+        112.0,
+        -24.0
+      ],
+      "NewEntryWorldXZ": [
+        78.0,
+        -24.0
+      ]
+    }
+  ],
+  "PairwiseBroadClearance": [
+    {
+      "A": "Plot01",
+      "B": "Plot02",
+      "BroadAABBClearance": 10.0
+    },
+    {
+      "A": "Plot01",
+      "B": "Plot03",
+      "BroadAABBClearance": 88.0
+    },
+    {
+      "A": "Plot01",
+      "B": "Plot04",
+      "BroadAABBClearance": 48.0
+    },
+    {
+      "A": "Plot01",
+      "B": "Plot05",
+      "BroadAABBClearance": 49.03060268852505
+    },
+    {
+      "A": "Plot01",
+      "B": "Plot06",
+      "BroadAABBClearance": 100.23971268913334
+    },
+    {
+      "A": "Plot02",
+      "B": "Plot03",
+      "BroadAABBClearance": 10.0
+    },
+    {
+      "A": "Plot02",
+      "B": "Plot04",
+      "BroadAABBClearance": 49.03060268852505
+    },
+    {
+      "A": "Plot02",
+      "B": "Plot05",
+      "BroadAABBClearance": 48.0
+    },
+    {
+      "A": "Plot02",
+      "B": "Plot06",
+      "BroadAABBClearance": 49.03060268852505
+    },
+    {
+      "A": "Plot03",
+      "B": "Plot04",
+      "BroadAABBClearance": 100.23971268913334
+    },
+    {
+      "A": "Plot03",
+      "B": "Plot05",
+      "BroadAABBClearance": 49.03060268852505
+    },
+    {
+      "A": "Plot03",
+      "B": "Plot06",
+      "BroadAABBClearance": 48.0
+    },
+    {
+      "A": "Plot04",
+      "B": "Plot05",
+      "BroadAABBClearance": 10.0
+    },
+    {
+      "A": "Plot04",
+      "B": "Plot06",
+      "BroadAABBClearance": 88.0
+    },
+    {
+      "A": "Plot05",
+      "B": "Plot06",
+      "BroadAABBClearance": 10.0
+    }
+  ],
+  "CirculationWidths": {
+    "StarterCenterRaw": 8.400000000000002,
+    "StarterCenterProxy": 8.05,
+    "ReefBrineInnerProxy": 3.674999999999999,
+    "ReefBrineRearProxy": 3.3499999999999996,
+    "RiverInnerProxy": 6.025,
+    "RiverOuterProxy": 5.8750000000000036,
+    "DeepInnerProxy": 4.475,
+    "ApexRearProxy": 6.550000000000004,
+    "ApexFrontRaw": 2,
+    "ApexDryMin": 5.6,
+    "RearPortalClear": 5.6,
+    "MainEntrance": 8.0
+  },
+  "BuildTerminal": {
+    "OutsideBeforePurchase": [
+      4.0,
+      0.18,
+      -37.2
+    ],
+    "InsideAfterBuild": [
+      -3.7,
+      0.18,
+      -29.6
+    ],
+    "CounterCenter": [
+      -6,
+      1,
+      -31.5
+    ],
+    "PurchasedCounterSize": [
+      2.25,
+      2,
+      1.15
+    ]
+  },
+  "Reception": {
+    "CounterCenter": [
+      10.4,
+      0.75,
+      -29.1
+    ],
+    "CounterSize": [
+      5.25,
+      1.5,
+      1.82
+    ],
+    "ProposedInspect": [
+      10.4,
+      0.18,
+      -26.6
+    ]
+  },
+  "DynamicOwnerBadgeProposedY": 9.0,
+  "ConstructionBays": [
+    {
+      "BayId": "StarterHall:Bay:01_01",
+      "Room": "StarterHall",
+      "Rect": [
+        -15.0,
+        -34.0,
+        -5.0,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "StarterHall:Bay:01_01:Foundation",
+        "StarterHall:Bay:01_01:FloorTiles",
+        "StarterHall:Bay:01_01:RoofSection",
+        "StarterHall:Bay:01_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "StarterHall:Bay:01_02",
+      "Room": "StarterHall",
+      "Rect": [
+        -5.0,
+        -34.0,
+        5.0,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "StarterHall:Bay:01_02:Foundation",
+        "StarterHall:Bay:01_02:FloorTiles",
+        "StarterHall:Bay:01_02:RoofSection",
+        "StarterHall:Bay:01_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "StarterHall:Bay:01_03",
+      "Room": "StarterHall",
+      "Rect": [
+        5.0,
+        -34.0,
+        15.0,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "StarterHall:Bay:01_03:Foundation",
+        "StarterHall:Bay:01_03:FloorTiles",
+        "StarterHall:Bay:01_03:RoofSection",
+        "StarterHall:Bay:01_03:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "StarterHall:Bay:02_01",
+      "Room": "StarterHall",
+      "Rect": [
+        -15.0,
+        -19.5,
+        -5.0,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "StarterHall:Bay:02_01:Foundation",
+        "StarterHall:Bay:02_01:FloorTiles",
+        "StarterHall:Bay:02_01:RoofSection",
+        "StarterHall:Bay:02_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "StarterHall:Bay:02_02",
+      "Room": "StarterHall",
+      "Rect": [
+        -5.0,
+        -19.5,
+        5.0,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "StarterHall:Bay:02_02:Foundation",
+        "StarterHall:Bay:02_02:FloorTiles",
+        "StarterHall:Bay:02_02:RoofSection",
+        "StarterHall:Bay:02_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "StarterHall:Bay:02_03",
+      "Room": "StarterHall",
+      "Rect": [
+        5.0,
+        -19.5,
+        15.0,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "StarterHall:Bay:02_03:Foundation",
+        "StarterHall:Bay:02_03:FloorTiles",
+        "StarterHall:Bay:02_03:RoofSection",
+        "StarterHall:Bay:02_03:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ReefWing:Bay:01_01",
+      "Room": "ReefWing",
+      "Rect": [
+        -34.0,
+        -34.0,
+        -24.5,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "ReefWing:Bay:01_01:Foundation",
+        "ReefWing:Bay:01_01:FloorTiles",
+        "ReefWing:Bay:01_01:RoofSection",
+        "ReefWing:Bay:01_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ReefWing:Bay:01_02",
+      "Room": "ReefWing",
+      "Rect": [
+        -24.5,
+        -34.0,
+        -15.0,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "ReefWing:Bay:01_02:Foundation",
+        "ReefWing:Bay:01_02:FloorTiles",
+        "ReefWing:Bay:01_02:RoofSection",
+        "ReefWing:Bay:01_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ReefWing:Bay:02_01",
+      "Room": "ReefWing",
+      "Rect": [
+        -34.0,
+        -19.5,
+        -24.5,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "ReefWing:Bay:02_01:Foundation",
+        "ReefWing:Bay:02_01:FloorTiles",
+        "ReefWing:Bay:02_01:RoofSection",
+        "ReefWing:Bay:02_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ReefWing:Bay:02_02",
+      "Room": "ReefWing",
+      "Rect": [
+        -24.5,
+        -19.5,
+        -15.0,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "ReefWing:Bay:02_02:Foundation",
+        "ReefWing:Bay:02_02:FloorTiles",
+        "ReefWing:Bay:02_02:RoofSection",
+        "ReefWing:Bay:02_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "BrineGallery:Bay:01_01",
+      "Room": "BrineGallery",
+      "Rect": [
+        15.0,
+        -34.0,
+        24.5,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "BrineGallery:Bay:01_01:Foundation",
+        "BrineGallery:Bay:01_01:FloorTiles",
+        "BrineGallery:Bay:01_01:RoofSection",
+        "BrineGallery:Bay:01_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "BrineGallery:Bay:01_02",
+      "Room": "BrineGallery",
+      "Rect": [
+        24.5,
+        -34.0,
+        34.0,
+        -19.5
+      ],
+      "IndividualPurchases": [
+        "BrineGallery:Bay:01_02:Foundation",
+        "BrineGallery:Bay:01_02:FloorTiles",
+        "BrineGallery:Bay:01_02:RoofSection",
+        "BrineGallery:Bay:01_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "BrineGallery:Bay:02_01",
+      "Room": "BrineGallery",
+      "Rect": [
+        15.0,
+        -19.5,
+        24.5,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "BrineGallery:Bay:02_01:Foundation",
+        "BrineGallery:Bay:02_01:FloorTiles",
+        "BrineGallery:Bay:02_01:RoofSection",
+        "BrineGallery:Bay:02_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "BrineGallery:Bay:02_02",
+      "Room": "BrineGallery",
+      "Rect": [
+        24.5,
+        -19.5,
+        34.0,
+        -5.0
+      ],
+      "IndividualPurchases": [
+        "BrineGallery:Bay:02_02:Foundation",
+        "BrineGallery:Bay:02_02:FloorTiles",
+        "BrineGallery:Bay:02_02:RoofSection",
+        "BrineGallery:Bay:02_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "RiverGallery:Bay:01_01",
+      "Room": "RiverGallery",
+      "Rect": [
+        -34.0,
+        -5.0,
+        -23.0,
+        8.666666666666666
+      ],
+      "IndividualPurchases": [
+        "RiverGallery:Bay:01_01:Foundation",
+        "RiverGallery:Bay:01_01:FloorTiles",
+        "RiverGallery:Bay:01_01:RoofSection",
+        "RiverGallery:Bay:01_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "RiverGallery:Bay:01_02",
+      "Room": "RiverGallery",
+      "Rect": [
+        -23.0,
+        -5.0,
+        -12.0,
+        8.666666666666666
+      ],
+      "IndividualPurchases": [
+        "RiverGallery:Bay:01_02:Foundation",
+        "RiverGallery:Bay:01_02:FloorTiles",
+        "RiverGallery:Bay:01_02:RoofSection",
+        "RiverGallery:Bay:01_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "RiverGallery:Bay:02_01",
+      "Room": "RiverGallery",
+      "Rect": [
+        -34.0,
+        8.666666666666666,
+        -23.0,
+        22.333333333333332
+      ],
+      "IndividualPurchases": [
+        "RiverGallery:Bay:02_01:Foundation",
+        "RiverGallery:Bay:02_01:FloorTiles",
+        "RiverGallery:Bay:02_01:RoofSection",
+        "RiverGallery:Bay:02_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "RiverGallery:Bay:02_02",
+      "Room": "RiverGallery",
+      "Rect": [
+        -23.0,
+        8.666666666666666,
+        -12.0,
+        22.333333333333332
+      ],
+      "IndividualPurchases": [
+        "RiverGallery:Bay:02_02:Foundation",
+        "RiverGallery:Bay:02_02:FloorTiles",
+        "RiverGallery:Bay:02_02:RoofSection",
+        "RiverGallery:Bay:02_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "RiverGallery:Bay:03_01",
+      "Room": "RiverGallery",
+      "Rect": [
+        -34.0,
+        22.333333333333332,
+        -23.0,
+        36.0
+      ],
+      "IndividualPurchases": [
+        "RiverGallery:Bay:03_01:Foundation",
+        "RiverGallery:Bay:03_01:FloorTiles",
+        "RiverGallery:Bay:03_01:RoofSection",
+        "RiverGallery:Bay:03_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "RiverGallery:Bay:03_02",
+      "Room": "RiverGallery",
+      "Rect": [
+        -23.0,
+        22.333333333333332,
+        -12.0,
+        36.0
+      ],
+      "IndividualPurchases": [
+        "RiverGallery:Bay:03_02:Foundation",
+        "RiverGallery:Bay:03_02:FloorTiles",
+        "RiverGallery:Bay:03_02:RoofSection",
+        "RiverGallery:Bay:03_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ApexHall:Bay:01_01",
+      "Room": "ApexHall",
+      "Rect": [
+        -12.0,
+        -5.0,
+        0.0,
+        8.666666666666666
+      ],
+      "IndividualPurchases": [
+        "ApexHall:Bay:01_01:Foundation",
+        "ApexHall:Bay:01_01:FloorTiles",
+        "ApexHall:Bay:01_01:RoofSection",
+        "ApexHall:Bay:01_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ApexHall:Bay:01_02",
+      "Room": "ApexHall",
+      "Rect": [
+        0.0,
+        -5.0,
+        12.0,
+        8.666666666666666
+      ],
+      "IndividualPurchases": [
+        "ApexHall:Bay:01_02:Foundation",
+        "ApexHall:Bay:01_02:FloorTiles",
+        "ApexHall:Bay:01_02:RoofSection",
+        "ApexHall:Bay:01_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ApexHall:Bay:02_01",
+      "Room": "ApexHall",
+      "Rect": [
+        -12.0,
+        8.666666666666666,
+        0.0,
+        22.333333333333332
+      ],
+      "IndividualPurchases": [
+        "ApexHall:Bay:02_01:Foundation",
+        "ApexHall:Bay:02_01:FloorTiles",
+        "ApexHall:Bay:02_01:RoofSection",
+        "ApexHall:Bay:02_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ApexHall:Bay:02_02",
+      "Room": "ApexHall",
+      "Rect": [
+        0.0,
+        8.666666666666666,
+        12.0,
+        22.333333333333332
+      ],
+      "IndividualPurchases": [
+        "ApexHall:Bay:02_02:Foundation",
+        "ApexHall:Bay:02_02:FloorTiles",
+        "ApexHall:Bay:02_02:RoofSection",
+        "ApexHall:Bay:02_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ApexHall:Bay:03_01",
+      "Room": "ApexHall",
+      "Rect": [
+        -12.0,
+        22.333333333333332,
+        0.0,
+        36.0
+      ],
+      "IndividualPurchases": [
+        "ApexHall:Bay:03_01:Foundation",
+        "ApexHall:Bay:03_01:FloorTiles",
+        "ApexHall:Bay:03_01:RoofSection",
+        "ApexHall:Bay:03_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "ApexHall:Bay:03_02",
+      "Room": "ApexHall",
+      "Rect": [
+        0.0,
+        22.333333333333332,
+        12.0,
+        36.0
+      ],
+      "IndividualPurchases": [
+        "ApexHall:Bay:03_02:Foundation",
+        "ApexHall:Bay:03_02:FloorTiles",
+        "ApexHall:Bay:03_02:RoofSection",
+        "ApexHall:Bay:03_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "DeepDome:Bay:01_01",
+      "Room": "DeepDome",
+      "Rect": [
+        12.0,
+        -5.0,
+        23.0,
+        8.666666666666666
+      ],
+      "IndividualPurchases": [
+        "DeepDome:Bay:01_01:Foundation",
+        "DeepDome:Bay:01_01:FloorTiles",
+        "DeepDome:Bay:01_01:RoofSection",
+        "DeepDome:Bay:01_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "DeepDome:Bay:01_02",
+      "Room": "DeepDome",
+      "Rect": [
+        23.0,
+        -5.0,
+        34.0,
+        8.666666666666666
+      ],
+      "IndividualPurchases": [
+        "DeepDome:Bay:01_02:Foundation",
+        "DeepDome:Bay:01_02:FloorTiles",
+        "DeepDome:Bay:01_02:RoofSection",
+        "DeepDome:Bay:01_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "DeepDome:Bay:02_01",
+      "Room": "DeepDome",
+      "Rect": [
+        12.0,
+        8.666666666666666,
+        23.0,
+        22.333333333333332
+      ],
+      "IndividualPurchases": [
+        "DeepDome:Bay:02_01:Foundation",
+        "DeepDome:Bay:02_01:FloorTiles",
+        "DeepDome:Bay:02_01:RoofSection",
+        "DeepDome:Bay:02_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "DeepDome:Bay:02_02",
+      "Room": "DeepDome",
+      "Rect": [
+        23.0,
+        8.666666666666666,
+        34.0,
+        22.333333333333332
+      ],
+      "IndividualPurchases": [
+        "DeepDome:Bay:02_02:Foundation",
+        "DeepDome:Bay:02_02:FloorTiles",
+        "DeepDome:Bay:02_02:RoofSection",
+        "DeepDome:Bay:02_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "DeepDome:Bay:03_01",
+      "Room": "DeepDome",
+      "Rect": [
+        12.0,
+        22.333333333333332,
+        23.0,
+        36.0
+      ],
+      "IndividualPurchases": [
+        "DeepDome:Bay:03_01:Foundation",
+        "DeepDome:Bay:03_01:FloorTiles",
+        "DeepDome:Bay:03_01:RoofSection",
+        "DeepDome:Bay:03_01:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    },
+    {
+      "BayId": "DeepDome:Bay:03_02",
+      "Room": "DeepDome",
+      "Rect": [
+        23.0,
+        22.333333333333332,
+        34.0,
+        36.0
+      ],
+      "IndividualPurchases": [
+        "DeepDome:Bay:03_02:Foundation",
+        "DeepDome:Bay:03_02:FloorTiles",
+        "DeepDome:Bay:03_02:RoofSection",
+        "DeepDome:Bay:03_02:LightFixture"
+      ],
+      "Note": "One separately purchased visible modular section per category (tiles can group repeated instances). Named mesh grouping later; no price or source edit."
+    }
+  ],
+  "MandatorySourceChanges": [
+    "New room shell dimensions and derived local transforms; no profile/tank ID changes.",
+    "Widen main entry to 8 and move facade from -33 to -34; update markers/door collision/roof envelope.",
+    "New both-ready rear internal portals; only real owned/built safe galleries connect.",
+    "Ordinary changed tank collider shapes and dry inspect points; Apex actual unchanged tank moved to z13 with split dry-tunnel collision successor.",
+    "Relocate same-ID decor sockets off continuous visitor routes; certify actual art per final mesh and all allowed decorations.",
+    "Atomic staged piece purchase, legacy migration and explicit readiness gates required."
+  ],
+  "RawApexSourceSHA256": "eb2af09e6bd9eec3a771204c34ab375c5760beed159d0bdb01444349747dfef4",
+  "PriorExactSourcePlanSHA256": "0cd4833ae791489c0287e02f8ef344a961c4e88b33c518e65e9db1c67d3f95ed",
+  "Limitations": "Conservative analytical 2D planned envelopes and source raw Apex dimensions, no native shape/Studio or final ordinary tank art. All current optional furniture/decor except tested Build/Reception blockers remain pending actual clearance. Existing prior certified campus envelope preserved; broad island bounds are not exact shoreline. No actual price/model/authority changes."
+}

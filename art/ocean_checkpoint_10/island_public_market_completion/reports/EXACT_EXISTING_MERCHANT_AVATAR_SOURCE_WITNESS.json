@@ -1,0 +1,227 @@
+{
+  "Schema": "PublicIslandActualNativeMerchantAvatarSourceWitnessV1",
+  "NoNativeAvatarCreatedOffline": true,
+  "NoFakeR6OrR15PlaceholderInOfficialAssembly": true,
+  "CurrentGenuineSourceAvatarFactoryR15": true,
+  "CurrentMerchantReadinessAuthenticatesActualInstance": true,
+  "ExistingActualSourceHashes": {
+    "src/overhaul_world/VisitorAvatarFactory.luau": "04c7fbedaf6c7c5ba14ac2a82275306c72788da23ac0a2c3e56b0e553b4aabad",
+    "src/submarine/SubmarineInteractionContext.luau": "d5c424c8fa8a118c138861b8921eb099ec487ca5c4789fddf0f37a1e5134ec63",
+    "src/overhaul_world/WorldConfig.luau": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+    "src/aquarium/MerchantCatalog.luau": "aa6f5e47d50304e6314cc444f6b93e3890dd8c55d340d5ff8810ce5b9038d88a"
+  },
+  "ActualPublicMerchantOutfits": [
+    {
+      "MerchantId": "FrameDealer",
+      "ExistingExactOutfitKey": "Visitor_Collector_A",
+      "ConfiguredNativeAppearanceRGB": {
+        "Skin": [
+          167,
+          112,
+          77
+        ],
+        "Shirt": [
+          112,
+          105,
+          163
+        ],
+        "Pants": [
+          30,
+          55,
+          72
+        ],
+        "Shoes": [
+          206,
+          194,
+          172
+        ]
+      },
+      "OriginalCosmeticAccessory": "Camera",
+      "ExactSourceStandWorldXYZ": [
+        -88,
+        3.15,
+        -10
+      ],
+      "ExactInteractXZ": [
+        -88,
+        -6
+      ],
+      "ActualGenuineHumanRigRequired": "R15",
+      "NoNewAvatarAssetIds": true
+    },
+    {
+      "MerchantId": "FrameEngineer",
+      "ExistingExactOutfitKey": "Visitor_Explorer_B",
+      "ConfiguredNativeAppearanceRGB": {
+        "Skin": [
+          94,
+          59,
+          48
+        ],
+        "Shirt": [
+          71,
+          143,
+          141
+        ],
+        "Pants": [
+          39,
+          67,
+          77
+        ],
+        "Shoes": [
+          226,
+          209,
+          164
+        ]
+      },
+      "OriginalCosmeticAccessory": "Vest",
+      "ExactSourceStandWorldXYZ": [
+        -29,
+        3.15,
+        10
+      ],
+      "ExactInteractXZ": [
+        -29,
+        6
+      ],
+      "ActualGenuineHumanRigRequired": "R15",
+      "NoNewAvatarAssetIds": true
+    },
+    {
+      "MerchantId": "UtilityDealer",
+      "ExistingExactOutfitKey": "Visitor_Casual_A",
+      "ConfiguredNativeAppearanceRGB": {
+        "Skin": [
+          239,
+          196,
+          158
+        ],
+        "Shirt": [
+          59,
+          149,
+          152
+        ],
+        "Pants": [
+          43,
+          66,
+          82
+        ],
+        "Shoes": [
+          232,
+          225,
+          207
+        ]
+      },
+      "OriginalCosmeticAccessory": "Cap",
+      "ExactSourceStandWorldXYZ": [
+        29,
+        3.15,
+        -10
+      ],
+      "ExactInteractXZ": [
+        29,
+        -6
+      ],
+      "ActualGenuineHumanRigRequired": "R15",
+      "NoNewAvatarAssetIds": true
+    },
+    {
+      "MerchantId": "GearDealer",
+      "ExistingExactOutfitKey": "Visitor_Explorer_A",
+      "ConfiguredNativeAppearanceRGB": {
+        "Skin": [
+          205,
+          152,
+          105
+        ],
+        "Shirt": [
+          76,
+          139,
+          185
+        ],
+        "Pants": [
+          52,
+          73,
+          85
+        ],
+        "Shoes": [
+          232,
+          226,
+          207
+        ]
+      },
+      "OriginalCosmeticAccessory": "Backpack",
+      "ExactSourceStandWorldXYZ": [
+        88,
+        3.15,
+        10
+      ],
+      "ExactInteractXZ": [
+        88,
+        6
+      ],
+      "ActualGenuineHumanRigRequired": "R15",
+      "NoNewAvatarAssetIds": true
+    }
+  ],
+  "ExistingResearchServicesActualShopStaffEnvelopeWitness": [
+    {
+      "Shop": "IslandResearchKiosk",
+      "ExistingCanonicalStationMarkerWorldXYZ": [
+        -119,
+        6.5,
+        -9
+      ],
+      "ActualPreviouslyVerifiedStaffVolume": {
+        "Samples": 361,
+        "Bounds": [
+          [
+            -2.2,
+            2.2
+          ],
+          [
+            -0.67,
+            1.33
+          ],
+          [
+            0.18,
+            5.53
+          ]
+        ]
+      },
+      "ActualRoofClearance": 7.069377899169922,
+      "ExistingSourceStationNotNewGenuineMerchantId": true,
+      "NoNewReadinessOrNPCPlacementClaim": true
+    },
+    {
+      "Shop": "IslandServiceKiosk",
+      "ExistingCanonicalStationMarkerWorldXYZ": [
+        -119,
+        6.5,
+        9
+      ],
+      "ActualPreviouslyVerifiedStaffVolume": {
+        "Samples": 361,
+        "Bounds": [
+          [
+            -2.2,
+            2.2
+          ],
+          [
+            -0.67,
+            1.33
+          ],
+          [
+            0.18,
+            5.53
+          ]
+        ]
+      },
+      "ActualRoofClearance": 6.674871921539307,
+      "ExistingSourceStationNotNewGenuineMerchantId": true,
+      "NoNewReadinessOrNPCPlacementClaim": true
+    }
+  ],
+  "ExactApprovedPriorCompactShopStaffProofSHA256": "f9120ef3636c875327693d8787b081442c5aa2d3a34e34a0ae2c096a32a813d6",
+  "SeparateNativeAvatarAndInteractionTestRequired": true
+}

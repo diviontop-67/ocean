@@ -1,0 +1,1649 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "NoLiveActivation": true,
+  "NativeAssetIds": null,
+  "GeneratorSHA256": "bf08a09715b99d56660f7535bf9790a77125624fa3269b3d3f986598ef52c70a",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactGranularKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "TankId": "TankReefB",
+  "Shape": "WingedPanorama",
+  "DesignLabel": "Broad three-plane river lens",
+  "TankOriginPlotXYZ": [
+    -24.5,
+    0.12,
+    -26.75
+  ],
+  "TankYaw": 180,
+  "OuterHalfBlenderXY": [
+    5.5,
+    3.6
+  ],
+  "Height": 6.8,
+  "WetBoundsBlenderLo": [
+    -4.8,
+    -2.6,
+    1.45
+  ],
+  "WetBoundsBlenderHi": [
+    4.8,
+    2.6,
+    6.55
+  ],
+  "IndependentPieceIds": [
+    "Exhibit:TankReefB:TankBase",
+    "Exhibit:TankReefB:BaseFrame",
+    "Exhibit:TankReefB:CrownFrame",
+    "Exhibit:TankReefB:Mullion:01",
+    "Exhibit:TankReefB:Mullion:02",
+    "Exhibit:TankReefB:Mullion:03",
+    "Exhibit:TankReefB:Mullion:04",
+    "Exhibit:TankReefB:Mullion:05",
+    "Exhibit:TankReefB:Mullion:06",
+    "Exhibit:TankReefB:Mullion:07",
+    "Exhibit:TankReefB:Mullion:08",
+    "Exhibit:TankReefB:GlassPanel:01",
+    "Exhibit:TankReefB:GlassPanel:02",
+    "Exhibit:TankReefB:GlassPanel:03",
+    "Exhibit:TankReefB:GlassPanel:04",
+    "Exhibit:TankReefB:GlassPanel:05",
+    "Exhibit:TankReefB:GlassPanel:06",
+    "Exhibit:TankReefB:GlassPanel:07",
+    "Exhibit:TankReefB:GlassPanel:08",
+    "Exhibit:TankReefB:LifeSupportUnit",
+    "Exhibit:TankReefB:WaterFill",
+    "Exhibit:TankReefB:SubstratePanel:01",
+    "Exhibit:TankReefB:SubstratePanel:02",
+    "Exhibit:TankReefB:TankLight",
+    "Exhibit:TankReefB:IdentityPlaque",
+    "Exhibit:TankReefB:HabitatRock:01",
+    "Exhibit:TankReefB:HabitatRock:02",
+    "Exhibit:TankReefB:HabitatPlant:01",
+    "Exhibit:TankReefB:HabitatPlant:02"
+  ],
+  "PrivateFunctionalWetRequiredPieceIds": [
+    "Exhibit:TankReefB:TankBase",
+    "Exhibit:TankReefB:BaseFrame",
+    "Exhibit:TankReefB:CrownFrame",
+    "Exhibit:TankReefB:Mullion:01",
+    "Exhibit:TankReefB:Mullion:02",
+    "Exhibit:TankReefB:Mullion:03",
+    "Exhibit:TankReefB:Mullion:04",
+    "Exhibit:TankReefB:Mullion:05",
+    "Exhibit:TankReefB:Mullion:06",
+    "Exhibit:TankReefB:Mullion:07",
+    "Exhibit:TankReefB:Mullion:08",
+    "Exhibit:TankReefB:GlassPanel:01",
+    "Exhibit:TankReefB:GlassPanel:02",
+    "Exhibit:TankReefB:GlassPanel:03",
+    "Exhibit:TankReefB:GlassPanel:04",
+    "Exhibit:TankReefB:GlassPanel:05",
+    "Exhibit:TankReefB:GlassPanel:06",
+    "Exhibit:TankReefB:GlassPanel:07",
+    "Exhibit:TankReefB:GlassPanel:08",
+    "Exhibit:TankReefB:LifeSupportUnit",
+    "Exhibit:TankReefB:WaterFill"
+  ],
+  "ClearGlassAlpha": 0.022,
+  "InvisibleFlushPaneCapAlpha": 0.0,
+  "NoOpaqueMiddleViewingFaceSupports": true,
+  "ClearWaterVolumeAlpha": 0.048,
+  "WaterSurfaceAlpha": 0.112,
+  "Near": {
+    "Pieces": {
+      "Exhibit:TankReefB:TankBase": {
+        "PieceId": "Exhibit:TankReefB:TankBase",
+        "Role": "DistinctIntegratedAquariumPlinth",
+        "Triangles": 996,
+        "BoundsBlender": [
+          [
+            -5.5,
+            -3.511728286743164,
+            -0.019999999552965164
+          ],
+          [
+            5.5,
+            3.5999999046325684,
+            1.159999966621399
+          ]
+        ],
+        "MaxHorizontalRadius": 6.135536358946928,
+        "ActualObject": "Exhibit_TankReefB_TankBase",
+        "Materials": [
+          "ArchitecturalBodyCeramic",
+          "ArchitecturalDeepSkirting",
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_TankBase.glb",
+        "SHA256": "ee1a914f688342a02ecaffa95c3d8269b3bad09d8dc80e062f26482819daa5eb",
+        "Bytes": 53936
+      },
+      "Exhibit:TankReefB:BaseFrame": {
+        "PieceId": "Exhibit:TankReefB:BaseFrame",
+        "Role": "DistinctSeatedLowerGlazingFrame",
+        "Triangles": 600,
+        "BoundsBlender": [
+          [
+            -5.4730000495910645,
+            -3.4853904247283936,
+            1.1449999809265137
+          ],
+          [
+            5.4730000495910645,
+            3.572999954223633,
+            1.444000005722046
+          ]
+        ],
+        "MaxHorizontalRadius": 6.101973699480832,
+        "ActualObject": "Exhibit_TankReefB_BaseFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim",
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_BaseFrame.glb",
+        "SHA256": "afea020292a8a432b4c6e3b4aa1107e5343e5434675115d00a0d9583fd4f6a6f",
+        "Bytes": 35312
+      },
+      "Exhibit:TankReefB:CrownFrame": {
+        "PieceId": "Exhibit:TankReefB:CrownFrame",
+        "Role": "DistinctSculptedGlazingCrown",
+        "Triangles": 800,
+        "BoundsBlender": [
+          [
+            -5.48199987411499,
+            -3.4941697120666504,
+            6.114978790283203
+          ],
+          [
+            5.48199987411499,
+            3.5820000171661377,
+            6.800000190734863
+          ]
+        ],
+        "MaxHorizontalRadius": 6.113160646121217,
+        "ActualObject": "Exhibit_TankReefB_CrownFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim",
+          "ArchitecturalDeepSkirting"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_CrownFrame.glb",
+        "SHA256": "389cb1096b3a13735f33e2e04dcd5e7fadc6472d97908e005b806792dfffa96c",
+        "Bytes": 44532
+      },
+      "Exhibit:TankReefB:Mullion:01": {
+        "PieceId": "Exhibit:TankReefB:Mullion:01",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.442249774932861,
+            -3.2336175441741943,
+            1.190000057220459
+          ],
+          [
+            -4.127131938934326,
+            -3.0948545932769775,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 5.477357344479006,
+        "ActualObject": "Exhibit_TankReefB_Mullion_01",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_01.glb",
+        "SHA256": "06325b9f8fcc70c903dc330d8ea35229638607725ce136c18575863dac30684f",
+        "Bytes": 4020
+      },
+      "Exhibit:TankReefB:Mullion:02": {
+        "PieceId": "Exhibit:TankReefB:Mullion:02",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            4.127227783203125,
+            -3.2326221466064453,
+            5.980000019073486
+          ],
+          [
+            4.4421539306640625,
+            -3.0958499908447266,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 5.476697339263976,
+        "ActualObject": "Exhibit_TankReefB_Mullion_02",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_02.glb",
+        "SHA256": "9d25e7ed5d2b83e6ea1eee3200be4d850c088a59a76c2ff39e3f078f77b7c720",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:03": {
+        "PieceId": "Exhibit:TankReefB:Mullion:03",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            5.348028182983398,
+            -2.685086727142334,
+            1.190000057220459
+          ],
+          [
+            5.461972236633301,
+            -2.3776912689208984,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 6.082734988276474,
+        "ActualObject": "Exhibit_TankReefB_Mullion_03",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_03.glb",
+        "SHA256": "8f47959a02ac486c3b460558a0621b63e8e1980e907634e320b40f4c6a485a7b",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:04": {
+        "PieceId": "Exhibit:TankReefB:Mullion:04",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            5.348551273345947,
+            2.3872780799865723,
+            5.980000019073486
+          ],
+          [
+            5.461449146270752,
+            2.694972038269043,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 6.0857767142313755,
+        "ActualObject": "Exhibit_TankReefB_Mullion_04",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_04.glb",
+        "SHA256": "f1cfb243329da4ec01a868a6b7128e4833443f2c99e588f2071b7bd916a01a01",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:05": {
+        "PieceId": "Exhibit:TankReefB:Mullion:05",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            4.1153740882873535,
+            3.096778154373169,
+            1.190000057220459
+          ],
+          [
+            4.434353351593018,
+            3.2511661052703857,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 5.471657340243802,
+        "ActualObject": "Exhibit_TankReefB_Mullion_05",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_05.glb",
+        "SHA256": "000b580a7cbc8f76815cc51903a224763a1ba10251b87e737aeaa11f5e370d9d",
+        "Bytes": 4020
+      },
+      "Exhibit:TankReefB:Mullion:06": {
+        "PieceId": "Exhibit:TankReefB:Mullion:06",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.4342041015625,
+            3.097766876220703,
+            5.980000019073486
+          ],
+          [
+            -4.115523338317871,
+            3.2501773834228516,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 5.470957192437316,
+        "ActualObject": "Exhibit_TankReefB_Mullion_06",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_06.glb",
+        "SHA256": "dd6fe7361a06b02e6d3ac9a0b5a50f8faaec4c7840cd2257c46753c7723db6b0",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:07": {
+        "PieceId": "Exhibit:TankReefB:Mullion:07",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -5.462449073791504,
+            2.3872618675231934,
+            1.190000057220459
+          ],
+          [
+            -5.347551345825195,
+            2.694988250732422,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 6.086680448680156,
+        "ActualObject": "Exhibit_TankReefB_Mullion_07",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_07.glb",
+        "SHA256": "b9476e935b4c8ef69f5deb00018744057568cb2f16a74989f1e70dbf0cac5be5",
+        "Bytes": 4024
+      },
+      "Exhibit:TankReefB:Mullion:08": {
+        "PieceId": "Exhibit:TankReefB:Mullion:08",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -5.460972309112549,
+            -2.6850738525390625,
+            5.980000019073486
+          ],
+          [
+            -5.34902811050415,
+            -2.37770414352417,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 6.081832088396058,
+        "ActualObject": "Exhibit_TankReefB_Mullion_08",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_Mullion_08.glb",
+        "SHA256": "554175fdb05739d7d9de352845749fdf592116ed799d164eaea85c8ef505e4a7",
+        "Bytes": 4012
+      },
+      "Exhibit:TankReefB:GlassPanel:01": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:01",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -4.316400051116943,
+            -3.4580769538879395,
+            1.3960000276565552
+          ],
+          [
+            4.316400051116943,
+            -3.1145832538604736,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 5.3734096723294,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_01",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_01.glb",
+        "SHA256": "2b300d6617189ee6bc7128deae07635a20b6cccbacc394996a22e0c99d4d9335",
+        "Bytes": 5492
+      },
+      "Exhibit:TankReefB:GlassPanel:02": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:02",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            4.241090774536133,
+            -3.2003471851348877,
+            1.3960000276565552
+          ],
+          [
+            5.445000171661377,
+            -2.491666555404663,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.067175706829234,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_02",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_02.glb",
+        "SHA256": "7333fbfb90b5e1ad83cb83fdb8d52f94d96ae42298b2ba4f587c858ee49a168f",
+        "Bytes": 5488
+      },
+      "Exhibit:TankReefB:GlassPanel:03": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:03",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            5.349999904632568,
+            -2.5602777004241943,
+            1.3960000276565552
+          ],
+          [
+            5.445000171661377,
+            2.570125102996826,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.02109374735578,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_03",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_03.glb",
+        "SHA256": "6136be16c95af1dad591b184964781a8572efea677173a19c47738d8c5df3219",
+        "Bytes": 2788
+      },
+      "Exhibit:TankReefB:GlassPanel:04": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:04",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            4.231363773345947,
+            2.5012500286102295,
+            1.3960000276565552
+          ],
+          [
+            5.445000171661377,
+            3.2101943492889404,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.06670227021231,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_04",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_04.glb",
+        "SHA256": "41f36498bd42de24162d1a275104862963db94797441caa99d0d79a339aa96e4",
+        "Bytes": 5496
+      },
+      "Exhibit:TankReefB:GlassPanel:05": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:05",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -4.30649995803833,
+            3.12416672706604,
+            1.3960000276565552
+          ],
+          [
+            4.30649995803833,
+            3.5450000762939453,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 5.371339651222103,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_05",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_05.glb",
+        "SHA256": "f6881662d96be39a476f0a3ea11f0fc6e7760e29a2f9a6ede04195c34796e4ad",
+        "Bytes": 3468
+      },
+      "Exhibit:TankReefB:GlassPanel:06": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:06",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -5.445000171661377,
+            2.5012500286102295,
+            1.3960000276565552
+          ],
+          [
+            -4.231363773345947,
+            3.2101943492889404,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.06670227021231,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_06",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_06.glb",
+        "SHA256": "8acb84efb189e1da0a152751d8dd4a82ae8117d46a97b290b9e7eef6069e2548",
+        "Bytes": 5500
+      },
+      "Exhibit:TankReefB:GlassPanel:07": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:07",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -5.445000171661377,
+            -2.5602777004241943,
+            1.3960000276565552
+          ],
+          [
+            -5.349999904632568,
+            2.570125102996826,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.02109374735578,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_07",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_07.glb",
+        "SHA256": "4bfbec6e030955143a05c3f7747e5e63e254c35fbe65fa221356d2228bcd0b81",
+        "Bytes": 2792
+      },
+      "Exhibit:TankReefB:GlassPanel:08": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:08",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 76,
+        "BoundsBlender": [
+          [
+            -5.445000171661377,
+            -3.2003471851348877,
+            1.3960000276565552
+          ],
+          [
+            -4.241090774536133,
+            -2.491666555404663,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.067175706829234,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_08",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_GlassPanel_08.glb",
+        "SHA256": "d3a4c4f39417b75bc4ddc4d6fd69ed7137bebc34b904f91d2996d8b09e2717d8",
+        "Bytes": 5492
+      },
+      "Exhibit:TankReefB:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankReefB:LifeSupportUnit",
+        "Role": "RealIndividuallyBoughtLifeSupportHousing",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -0.6943461894989014,
+            -3.3211419582366943,
+            0.35999998450279236
+          ],
+          [
+            0.5256538391113281,
+            -2.9911420345306396,
+            1.0199999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 3.3821217375548605,
+        "ActualObject": "Exhibit_TankReefB_LifeSupportUnit",
+        "Materials": [
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_LifeSupportUnit.glb",
+        "SHA256": "26c2ae01d7aca07840895ac89a002bbdbaa9707f2b6fed0410be2f1d71e9c611",
+        "Bytes": 9096
+      },
+      "Exhibit:TankReefB:WaterFill": {
+        "PieceId": "Exhibit:TankReefB:WaterFill",
+        "Role": "SeparateWatertightWaterFillVolume",
+        "Triangles": 496,
+        "BoundsBlender": [
+          [
+            -5.336999893188477,
+            -3.352725028991699,
+            1.1510000228881836
+          ],
+          [
+            5.336999893188477,
+            3.437000036239624,
+            6.604000091552734
+          ]
+        ],
+        "MaxHorizontalRadius": 5.933027810667433,
+        "ActualObject": "Exhibit_TankReefB_WaterFill",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_WaterFill.glb",
+        "SHA256": "61f3288c0c4756fe8baff4e452b05202485ab3e4e93de1453004da6dbc1fafdb",
+        "Bytes": 24356
+      },
+      "Exhibit:TankReefB:SubstratePanel:01": {
+        "PieceId": "Exhibit:TankReefB:SubstratePanel:01",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 214,
+        "BoundsBlender": [
+          [
+            -5.260000228881836,
+            -3.2776131629943848,
+            1.1399999856948853
+          ],
+          [
+            0.0,
+            3.359999895095825,
+            1.4008896350860596
+          ]
+        ],
+        "MaxHorizontalRadius": 5.837460430508703,
+        "ActualObject": "Exhibit_TankReefB_SubstratePanel_01",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_SubstratePanel_01.glb",
+        "SHA256": "5fb627a41a293f40cfe900f3bfce6260ec5f4c97d0d8218cbff1b850869a1c06",
+        "Bytes": 15344
+      },
+      "Exhibit:TankReefB:SubstratePanel:02": {
+        "PieceId": "Exhibit:TankReefB:SubstratePanel:02",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 214,
+        "BoundsBlender": [
+          [
+            0.0,
+            -3.2776131629943848,
+            1.1399999856948853
+          ],
+          [
+            5.260000228881836,
+            3.359999895095825,
+            1.400347352027893
+          ]
+        ],
+        "MaxHorizontalRadius": 5.837460430508703,
+        "ActualObject": "Exhibit_TankReefB_SubstratePanel_02",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_SubstratePanel_02.glb",
+        "SHA256": "d2e3a73cb460861815a7bd7db062c4e28c40d39d15db06441c360fdf61cadc26",
+        "Bytes": 15352
+      },
+      "Exhibit:TankReefB:TankLight": {
+        "PieceId": "Exhibit:TankReefB:TankLight",
+        "Role": "SeparatelyBoughtPerimeterGlowLight",
+        "Triangles": 400,
+        "BoundsBlender": [
+          [
+            -5.335000038146973,
+            -3.3507742881774902,
+            6.585000038146973
+          ],
+          [
+            5.335000038146973,
+            3.434999942779541,
+            6.664999961853027
+          ]
+        ],
+        "MaxHorizontalRadius": 5.930544639148941,
+        "ActualObject": "Exhibit_TankReefB_TankLight",
+        "Materials": [
+          "ActualSeparateBoughtTankLight"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_TankLight.glb",
+        "SHA256": "7bf60f8284f5dc660fd980a5a4f63c7f295023d81d0a6f66f14ce4462b8f1de7",
+        "Bytes": 18296
+      },
+      "Exhibit:TankReefB:IdentityPlaque": {
+        "PieceId": "Exhibit:TankReefB:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 108,
+        "BoundsBlender": [
+          [
+            -0.2924945056438446,
+            3.130000114440918,
+            0.48000001907348633
+          ],
+          [
+            1.267505407333374,
+            3.3899998664855957,
+            0.9600000381469727
+          ]
+        ],
+        "MaxHorizontalRadius": 3.603695141193297,
+        "ActualObject": "Exhibit_TankReefB_IdentityPlaque",
+        "Materials": [
+          "SoftIvoryIdentityPlaque"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_IdentityPlaque.glb",
+        "SHA256": "074e9edb4a35df843cfe3fe21c2edcc5810b3e7a54806185cb3fb08cd93215a3",
+        "Bytes": 9064
+      },
+      "Exhibit:TankReefB:HabitatRock:01": {
+        "PieceId": "Exhibit:TankReefB:HabitatRock:01",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 272,
+        "BoundsBlender": [
+          [
+            -4.190000057220459,
+            -3.000001907348633,
+            1.3899999856948853
+          ],
+          [
+            -0.10999999940395355,
+            -2.672531843185425,
+            2.865651845932007
+          ]
+        ],
+        "MaxHorizontalRadius": 5.109974108159161,
+        "ActualObject": "Exhibit_TankReefB_HabitatRock_01",
+        "Materials": [
+          "HabitatSlate",
+          "WarmRiverStone",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_HabitatRock_01.glb",
+        "SHA256": "74cfb8430c0cb0fac8f2d3b8556aef83c6b22a04f19a05806be7f2e0e7497f40",
+        "Bytes": 16504
+      },
+      "Exhibit:TankReefB:HabitatRock:02": {
+        "PieceId": "Exhibit:TankReefB:HabitatRock:02",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 272,
+        "BoundsBlender": [
+          [
+            0.21199999749660492,
+            -2.9995687007904053,
+            1.3899999856948853
+          ],
+          [
+            4.0879998207092285,
+            -2.672727584838867,
+            3.106696367263794
+          ]
+        ],
+        "MaxHorizontalRadius": 5.031894982447265,
+        "ActualObject": "Exhibit_TankReefB_HabitatRock_02",
+        "Materials": [
+          "WarmRiverStone",
+          "HabitatSlate",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_HabitatRock_02.glb",
+        "SHA256": "4bdaafbedfbe9585eeb5423494ab0b09814add15dee1c13d650d4c2bdec930cb",
+        "Bytes": 16500
+      },
+      "Exhibit:TankReefB:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankReefB:HabitatPlant:01",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 10948,
+        "BoundsBlender": [
+          [
+            -4.065700531005859,
+            -2.8838183879852295,
+            1.3899999856948853
+          ],
+          [
+            -0.12478042393922806,
+            -2.8000810146331787,
+            4.212878227233887
+          ]
+        ],
+        "MaxHorizontalRadius": 4.971304735991952,
+        "ActualObject": "Exhibit_TankReefB_HabitatPlant_01",
+        "Materials": [
+          "UnderwaterLivingPlant",
+          "DistinctHabitatPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_HabitatPlant_01.glb",
+        "SHA256": "fc7d390efd6056ba34b006bae95a3b8a39171c1970c2a861ba6b430c5304a421",
+        "Bytes": 550652
+      },
+      "Exhibit:TankReefB:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankReefB:HabitatPlant:02",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 10948,
+        "BoundsBlender": [
+          [
+            0.14995288848876953,
+            -2.8838183879852295,
+            1.3899999856948853
+          ],
+          [
+            4.012303829193115,
+            -2.8000810146331787,
+            4.138473033905029
+          ]
+        ],
+        "MaxHorizontalRadius": 4.923402262870498,
+        "ActualObject": "Exhibit_TankReefB_HabitatPlant_02",
+        "Materials": [
+          "DistinctHabitatPlant",
+          "UnderwaterLivingPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankReefB/Near/Exhibit_TankReefB_HabitatPlant_02.glb",
+        "SHA256": "7602d2e32eca1e7cc109969ecaa0e7dcde324faadd48b35e72cb059b5196668b",
+        "Bytes": 550644
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankReefB/Near/TankReefB_Assembled_ProofOnly.glb",
+      "SHA256": "383cf19ee505c04bd8d9752a675e18d85ae10f07ff5683cf46440df2574a8031",
+      "Bytes": 1381000
+    },
+    "Triangles": 27096,
+    "MaxLeafTriangles": 10948
+  },
+  "LOD1": {
+    "Pieces": {
+      "Exhibit:TankReefB:TankBase": {
+        "PieceId": "Exhibit:TankReefB:TankBase",
+        "Role": "DistinctIntegratedAquariumPlinth",
+        "Triangles": 496,
+        "BoundsBlender": [
+          [
+            -5.5,
+            -3.515000104904175,
+            -0.019999999552965164
+          ],
+          [
+            5.5,
+            3.5999999046325684,
+            1.159999966621399
+          ]
+        ],
+        "MaxHorizontalRadius": 6.134191928195553,
+        "ActualObject": "Exhibit_TankReefB_TankBase",
+        "Materials": [
+          "ArchitecturalBodyCeramic",
+          "ArchitecturalDeepSkirting",
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_TankBase_LOD1.glb",
+        "SHA256": "8ed519d27056d9e6d9d7763a31e85626ed9c63779735702237b2d0a8faf7de90",
+        "Bytes": 28728
+      },
+      "Exhibit:TankReefB:BaseFrame": {
+        "PieceId": "Exhibit:TankReefB:BaseFrame",
+        "Role": "DistinctSeatedLowerGlazingFrame",
+        "Triangles": 300,
+        "BoundsBlender": [
+          [
+            -5.4730000495910645,
+            -3.4886374473571777,
+            1.1449999809265137
+          ],
+          [
+            5.4730000495910645,
+            3.572999954223633,
+            1.444000005722046
+          ]
+        ],
+        "MaxHorizontalRadius": 6.100567813520118,
+        "ActualObject": "Exhibit_TankReefB_BaseFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim",
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_BaseFrame_LOD1.glb",
+        "SHA256": "ed53b37901c69f33291bd0a3d326e3f4c805762a2761fad88d36b1dae8c88fef",
+        "Bytes": 19108
+      },
+      "Exhibit:TankReefB:CrownFrame": {
+        "PieceId": "Exhibit:TankReefB:CrownFrame",
+        "Role": "DistinctSculptedGlazingCrown",
+        "Triangles": 400,
+        "BoundsBlender": [
+          [
+            -5.48199987411499,
+            -3.497425079345703,
+            6.114978790283203
+          ],
+          [
+            5.48199987411499,
+            3.5820000171661377,
+            6.800000190734863
+          ]
+        ],
+        "MaxHorizontalRadius": 6.111775196919731,
+        "ActualObject": "Exhibit_TankReefB_CrownFrame",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "NarrowGraphiteMullion",
+          "SubtleCaseTrim",
+          "ArchitecturalDeepSkirting"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_CrownFrame_LOD1.glb",
+        "SHA256": "dbef0a60fa7e796b3759bcdaaa75313edca7e14a37c3132ff9150451de11d31b",
+        "Bytes": 24124
+      },
+      "Exhibit:TankReefB:Mullion:01": {
+        "PieceId": "Exhibit:TankReefB:Mullion:01",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.442249774932861,
+            -3.2336175441741943,
+            1.190000057220459
+          ],
+          [
+            -4.127131938934326,
+            -3.0948545932769775,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 5.477357344479006,
+        "ActualObject": "Exhibit_TankReefB_Mullion_01",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_01_LOD1.glb",
+        "SHA256": "06325b9f8fcc70c903dc330d8ea35229638607725ce136c18575863dac30684f",
+        "Bytes": 4020
+      },
+      "Exhibit:TankReefB:Mullion:02": {
+        "PieceId": "Exhibit:TankReefB:Mullion:02",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            4.127227783203125,
+            -3.2326221466064453,
+            5.980000019073486
+          ],
+          [
+            4.4421539306640625,
+            -3.0958499908447266,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 5.476697339263976,
+        "ActualObject": "Exhibit_TankReefB_Mullion_02",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_02_LOD1.glb",
+        "SHA256": "9d25e7ed5d2b83e6ea1eee3200be4d850c088a59a76c2ff39e3f078f77b7c720",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:03": {
+        "PieceId": "Exhibit:TankReefB:Mullion:03",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            5.348028182983398,
+            -2.685086727142334,
+            1.190000057220459
+          ],
+          [
+            5.461972236633301,
+            -2.3776912689208984,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 6.082734988276474,
+        "ActualObject": "Exhibit_TankReefB_Mullion_03",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_03_LOD1.glb",
+        "SHA256": "8f47959a02ac486c3b460558a0621b63e8e1980e907634e320b40f4c6a485a7b",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:04": {
+        "PieceId": "Exhibit:TankReefB:Mullion:04",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            5.348551273345947,
+            2.3872780799865723,
+            5.980000019073486
+          ],
+          [
+            5.461449146270752,
+            2.694972038269043,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 6.0857767142313755,
+        "ActualObject": "Exhibit_TankReefB_Mullion_04",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_04_LOD1.glb",
+        "SHA256": "f1cfb243329da4ec01a868a6b7128e4833443f2c99e588f2071b7bd916a01a01",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:05": {
+        "PieceId": "Exhibit:TankReefB:Mullion:05",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            4.1153740882873535,
+            3.096778154373169,
+            1.190000057220459
+          ],
+          [
+            4.434353351593018,
+            3.2511661052703857,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 5.471657340243802,
+        "ActualObject": "Exhibit_TankReefB_Mullion_05",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_05_LOD1.glb",
+        "SHA256": "000b580a7cbc8f76815cc51903a224763a1ba10251b87e737aeaa11f5e370d9d",
+        "Bytes": 4020
+      },
+      "Exhibit:TankReefB:Mullion:06": {
+        "PieceId": "Exhibit:TankReefB:Mullion:06",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.4342041015625,
+            3.097766876220703,
+            5.980000019073486
+          ],
+          [
+            -4.115523338317871,
+            3.2501773834228516,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 5.470957192437316,
+        "ActualObject": "Exhibit_TankReefB_Mullion_06",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_06_LOD1.glb",
+        "SHA256": "dd6fe7361a06b02e6d3ac9a0b5a50f8faaec4c7840cd2257c46753c7723db6b0",
+        "Bytes": 4016
+      },
+      "Exhibit:TankReefB:Mullion:07": {
+        "PieceId": "Exhibit:TankReefB:Mullion:07",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -5.462449073791504,
+            2.3872618675231934,
+            1.190000057220459
+          ],
+          [
+            -5.347551345825195,
+            2.694988250732422,
+            1.6299999952316284
+          ]
+        ],
+        "MaxHorizontalRadius": 6.086680448680156,
+        "ActualObject": "Exhibit_TankReefB_Mullion_07",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_07_LOD1.glb",
+        "SHA256": "b9476e935b4c8ef69f5deb00018744057568cb2f16a74989f1e70dbf0cac5be5",
+        "Bytes": 4024
+      },
+      "Exhibit:TankReefB:Mullion:08": {
+        "PieceId": "Exhibit:TankReefB:Mullion:08",
+        "Role": "IndependentSeatedPerimeterClamp",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -5.460972309112549,
+            -2.6850738525390625,
+            5.980000019073486
+          ],
+          [
+            -5.34902811050415,
+            -2.37770414352417,
+            6.699999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 6.081832088396058,
+        "ActualObject": "Exhibit_TankReefB_Mullion_08",
+        "Materials": [
+          "PearlCastGlazingSupport",
+          "SubtleCaseTrim"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_Mullion_08_LOD1.glb",
+        "SHA256": "554175fdb05739d7d9de352845749fdf592116ed799d164eaea85c8ef505e4a7",
+        "Bytes": 4012
+      },
+      "Exhibit:TankReefB:GlassPanel:01": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:01",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -4.316400051116943,
+            -3.461298704147339,
+            1.3960000276565552
+          ],
+          [
+            4.316400051116943,
+            -3.1145832538604736,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 5.3734096723294,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_01",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_01_LOD1.glb",
+        "SHA256": "9f058eb7f66c797de90e8cf43ad738bb45165d97f625e3cf1d6bb094ebaddf8f",
+        "Bytes": 3808
+      },
+      "Exhibit:TankReefB:GlassPanel:02": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:02",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            4.241090774536133,
+            -3.2003471851348877,
+            1.3960000276565552
+          ],
+          [
+            5.445000171661377,
+            -2.491666555404663,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.065706585773047,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_02",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_02_LOD1.glb",
+        "SHA256": "b0c0191373150381cadd3bb09deec3a02d8a3d286cc21800267f40974dc448c8",
+        "Bytes": 3804
+      },
+      "Exhibit:TankReefB:GlassPanel:03": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:03",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            5.349999904632568,
+            -2.5602777004241943,
+            1.3960000276565552
+          ],
+          [
+            5.445000171661377,
+            2.570125102996826,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.02109374735578,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_03",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_03_LOD1.glb",
+        "SHA256": "6136be16c95af1dad591b184964781a8572efea677173a19c47738d8c5df3219",
+        "Bytes": 2788
+      },
+      "Exhibit:TankReefB:GlassPanel:04": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:04",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            4.231363773345947,
+            2.5012500286102295,
+            1.3960000276565552
+          ],
+          [
+            5.445000171661377,
+            3.2101943492889404,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.064766147481605,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_04",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_04_LOD1.glb",
+        "SHA256": "9e3ba1be5a9b8c49f9753956269ac1a0e69a98b3706bbb2b0472f015f1655b76",
+        "Bytes": 3812
+      },
+      "Exhibit:TankReefB:GlassPanel:05": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:05",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 28,
+        "BoundsBlender": [
+          [
+            -4.30649995803833,
+            3.12416672706604,
+            1.3960000276565552
+          ],
+          [
+            4.30649995803833,
+            3.5450000762939453,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 5.371339651222103,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_05",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_05_LOD1.glb",
+        "SHA256": "f6881662d96be39a476f0a3ea11f0fc6e7760e29a2f9a6ede04195c34796e4ad",
+        "Bytes": 3468
+      },
+      "Exhibit:TankReefB:GlassPanel:06": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:06",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -5.445000171661377,
+            2.5012500286102295,
+            1.3960000276565552
+          ],
+          [
+            -4.231363773345947,
+            3.2101943492889404,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.064766147481605,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_06",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_06_LOD1.glb",
+        "SHA256": "2c21e0674b6749a83300553ffdedce25612634083f4ab9ce96c4498b604ad338",
+        "Bytes": 3816
+      },
+      "Exhibit:TankReefB:GlassPanel:07": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:07",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 12,
+        "BoundsBlender": [
+          [
+            -5.445000171661377,
+            -2.5602777004241943,
+            1.3960000276565552
+          ],
+          [
+            -5.349999904632568,
+            2.570125102996826,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.02109374735578,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_07",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_07_LOD1.glb",
+        "SHA256": "4bfbec6e030955143a05c3f7747e5e63e254c35fbe65fa221356d2228bcd0b81",
+        "Bytes": 2792
+      },
+      "Exhibit:TankReefB:GlassPanel:08": {
+        "PieceId": "Exhibit:TankReefB:GlassPanel:08",
+        "Role": "IndependentFlushSeamlessClearGlazing",
+        "Triangles": 36,
+        "BoundsBlender": [
+          [
+            -5.445000171661377,
+            -3.2003471851348877,
+            1.3960000276565552
+          ],
+          [
+            -4.241090774536133,
+            -2.491666555404663,
+            6.599999904632568
+          ]
+        ],
+        "MaxHorizontalRadius": 6.065706585773047,
+        "ActualObject": "Exhibit_TankReefB_GlassPanel_08",
+        "Materials": [
+          "ClearAqua_GlassPanel",
+          "InvisibleFlushPaneCaps"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_GlassPanel_08_LOD1.glb",
+        "SHA256": "4a34801a1b86dd3834ce90c895f83a3aebc6deaf004761be0543f85751a979b5",
+        "Bytes": 3808
+      },
+      "Exhibit:TankReefB:LifeSupportUnit": {
+        "PieceId": "Exhibit:TankReefB:LifeSupportUnit",
+        "Role": "RealIndividuallyBoughtLifeSupportHousing",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -0.6100000143051147,
+            -3.3242499828338623,
+            0.35999998450279236
+          ],
+          [
+            0.6100000143051147,
+            -2.9942500591278076,
+            1.0199999809265137
+          ]
+        ],
+        "MaxHorizontalRadius": 3.3702615560680558,
+        "ActualObject": "Exhibit_TankReefB_LifeSupportUnit",
+        "Materials": [
+          "NarrowGraphiteMullion"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_LifeSupportUnit_LOD1.glb",
+        "SHA256": "69c65c383d962831c232e48d3829bd8cbc9bb8bfe528e52fc51dc6e340691dd1",
+        "Bytes": 4848
+      },
+      "Exhibit:TankReefB:WaterFill": {
+        "PieceId": "Exhibit:TankReefB:WaterFill",
+        "Role": "SeparateWatertightWaterFillVolume",
+        "Triangles": 246,
+        "BoundsBlender": [
+          [
+            -5.336999893188477,
+            -3.355848550796509,
+            1.1510000228881836
+          ],
+          [
+            5.336999893188477,
+            3.437000036239624,
+            6.604000091552734
+          ]
+        ],
+        "MaxHorizontalRadius": 5.9313161204231095,
+        "ActualObject": "Exhibit_TankReefB_WaterFill",
+        "Materials": [
+          "ClearBlueWaterVolume",
+          "VisibleClearTintedWaterSurface"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_WaterFill_LOD1.glb",
+        "SHA256": "48234885545411e5b1d6738e4f330b9d8b0102e56416aaabc8897ea43f6778ab",
+        "Bytes": 13256
+      },
+      "Exhibit:TankReefB:SubstratePanel:01": {
+        "PieceId": "Exhibit:TankReefB:SubstratePanel:01",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 82,
+        "BoundsBlender": [
+          [
+            -5.260000228881836,
+            -3.2806665897369385,
+            1.1399999856948853
+          ],
+          [
+            0.0,
+            3.359999895095825,
+            1.4008896350860596
+          ]
+        ],
+        "MaxHorizontalRadius": 5.835577082214364,
+        "ActualObject": "Exhibit_TankReefB_SubstratePanel_01",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_SubstratePanel_01_LOD1.glb",
+        "SHA256": "38a809c660ba1534f5cf7fa188c3b0568c1e70df038f79e327eff3dec1309df3",
+        "Bytes": 8208
+      },
+      "Exhibit:TankReefB:SubstratePanel:02": {
+        "PieceId": "Exhibit:TankReefB:SubstratePanel:02",
+        "Role": "IntegralVariedShallowHabitatBed",
+        "Triangles": 82,
+        "BoundsBlender": [
+          [
+            0.0,
+            -3.2806665897369385,
+            1.1399999856948853
+          ],
+          [
+            5.260000228881836,
+            3.359999895095825,
+            1.3997868299484253
+          ]
+        ],
+        "MaxHorizontalRadius": 5.835577082214364,
+        "ActualObject": "Exhibit_TankReefB_SubstratePanel_02",
+        "Materials": [
+          "HabitatBedMain",
+          "HabitatBedSecondary",
+          "HabitatBedWarmPatch",
+          "HabitatBedSlatePatch"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_SubstratePanel_02_LOD1.glb",
+        "SHA256": "a03afef21f1e2834d34ab214ca2a3d14dcbdaec81962b400c5ebc1f06807774d",
+        "Bytes": 8216
+      },
+      "Exhibit:TankReefB:TankLight": {
+        "PieceId": "Exhibit:TankReefB:TankLight",
+        "Role": "SeparatelyBoughtPerimeterGlowLight",
+        "Triangles": 200,
+        "BoundsBlender": [
+          [
+            -5.335000038146973,
+            -3.353895902633667,
+            6.585000038146973
+          ],
+          [
+            5.335000038146973,
+            3.434999942779541,
+            6.664999961853027
+          ]
+        ],
+        "MaxHorizontalRadius": 5.928828690325664,
+        "ActualObject": "Exhibit_TankReefB_TankLight",
+        "Materials": [
+          "ActualSeparateBoughtTankLight"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_TankLight_LOD1.glb",
+        "SHA256": "12a7a594dda92d02f696f940598b62962185b7a549350488c2ce3538601c9adf",
+        "Bytes": 9892
+      },
+      "Exhibit:TankReefB:IdentityPlaque": {
+        "PieceId": "Exhibit:TankReefB:IdentityPlaque",
+        "Role": "BlankDynamicIdentityPlaque",
+        "Triangles": 44,
+        "BoundsBlender": [
+          [
+            -0.2924945056438446,
+            3.130000114440918,
+            0.48000001907348633
+          ],
+          [
+            1.267505407333374,
+            3.3899998664855957,
+            0.9600000381469727
+          ]
+        ],
+        "MaxHorizontalRadius": 3.603695141193297,
+        "ActualObject": "Exhibit_TankReefB_IdentityPlaque",
+        "Materials": [
+          "SoftIvoryIdentityPlaque"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_IdentityPlaque_LOD1.glb",
+        "SHA256": "b1ffdb76c98cfa0b55c3dbff607ea2f30b2ed6d6dd82cae6723351586355ad3a",
+        "Bytes": 4836
+      },
+      "Exhibit:TankReefB:HabitatRock:01": {
+        "PieceId": "Exhibit:TankReefB:HabitatRock:01",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 128,
+        "BoundsBlender": [
+          [
+            -4.190000057220459,
+            -3.0005977153778076,
+            1.3899999856948853
+          ],
+          [
+            -0.10999999940395355,
+            -2.67038893699646,
+            2.9350805282592773
+          ]
+        ],
+        "MaxHorizontalRadius": 5.109199056264233,
+        "ActualObject": "Exhibit_TankReefB_HabitatRock_01",
+        "Materials": [
+          "HabitatSlate",
+          "WarmRiverStone",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_HabitatRock_01_LOD1.glb",
+        "SHA256": "025b4525813e44510d0fa9153e23f20f4060f451612c6f5bbbe2871ad19f22ef",
+        "Bytes": 9284
+      },
+      "Exhibit:TankReefB:HabitatRock:02": {
+        "PieceId": "Exhibit:TankReefB:HabitatRock:02",
+        "Role": "IndividualLongSculptedHabitatRockTerrace",
+        "Triangles": 128,
+        "BoundsBlender": [
+          [
+            0.21199999749660492,
+            -2.992893934249878,
+            1.3899999856948853
+          ],
+          [
+            4.0879998207092285,
+            -2.666004180908203,
+            2.7013542652130127
+          ]
+        ],
+        "MaxHorizontalRadius": 5.032424966256993,
+        "ActualObject": "Exhibit_TankReefB_HabitatRock_02",
+        "Materials": [
+          "WarmRiverStone",
+          "HabitatSlate",
+          "HabitatMineralRidge"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_HabitatRock_02_LOD1.glb",
+        "SHA256": "e4b210f92c5dd53d8d2823aff439bffff92827401aac59eacddceb6e5694c315",
+        "Bytes": 9292
+      },
+      "Exhibit:TankReefB:HabitatPlant:01": {
+        "PieceId": "Exhibit:TankReefB:HabitatPlant:01",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 2440,
+        "BoundsBlender": [
+          [
+            -4.065273284912109,
+            -2.882673501968384,
+            1.3899999856948853
+          ],
+          [
+            -0.12092438340187073,
+            -2.7992098331451416,
+            4.258423328399658
+          ]
+        ],
+        "MaxHorizontalRadius": 4.970275314782749,
+        "ActualObject": "Exhibit_TankReefB_HabitatPlant_01",
+        "Materials": [
+          "UnderwaterLivingPlant",
+          "DistinctHabitatPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_HabitatPlant_01_LOD1.glb",
+        "SHA256": "b54072c7c279d4476c490bc7ca9944424ac25f6f0c5fd40fc0f328f3bd0de021",
+        "Bytes": 130080
+      },
+      "Exhibit:TankReefB:HabitatPlant:02": {
+        "PieceId": "Exhibit:TankReefB:HabitatPlant:02",
+        "Role": "IndividualDenseRootedHabitatColony",
+        "Triangles": 2440,
+        "BoundsBlender": [
+          [
+            0.15038011968135834,
+            -2.882673501968384,
+            1.3899999856948853
+          ],
+          [
+            3.9685006141662598,
+            -2.7992098331451416,
+            4.226790428161621
+          ]
+        ],
+        "MaxHorizontalRadius": 4.887191480744414,
+        "ActualObject": "Exhibit_TankReefB_HabitatPlant_02",
+        "Materials": [
+          "DistinctHabitatPlant",
+          "UnderwaterLivingPlant",
+          "HabitatNewGrowthAccent",
+          "HabitatRootShadow"
+        ],
+        "File": "models/TankReefB/LOD1/Exhibit_TankReefB_HabitatPlant_02_LOD1.glb",
+        "SHA256": "079a21b56e8f0dc7bc7807c31dd068fcda7ada01e6baef28d006e09abc378441",
+        "Bytes": 130072
+      }
+    },
+    "AssembledProofOnly": {
+      "File": "models/TankReefB/LOD1/TankReefB_Assembled_ProofOnly_LOD1.glb",
+      "SHA256": "a4505ebda27957c86ff4b19a1217513adb8f31dd73561f86913b33fd3b38d1d8",
+      "Bytes": 428332
+    },
+    "Triangles": 7550,
+    "MaxLeafTriangles": 2440
+  },
+  "NoBakedSpecimensOrPrices": true,
+  "SeparateAssembledProofNotPurchaseAsset": true
+}

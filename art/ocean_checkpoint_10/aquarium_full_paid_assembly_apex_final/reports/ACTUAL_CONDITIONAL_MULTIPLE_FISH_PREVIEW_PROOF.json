@@ -1,0 +1,680 @@
+{
+  "PreviewOnlyNoPaidMasterOrAuthorityMutation": true,
+  "CountsByTankIllustrativeNotOwnership": {
+    "TankStarterA": 2,
+    "TankStarterB": 2,
+    "TankStarterC": 2,
+    "TankReefA": 2,
+    "TankReefB": 3,
+    "TankBrineA": 2,
+    "TankBrineB": 2,
+    "TankRiverA": 3,
+    "TankDeepA": 3,
+    "TankApexA": 1
+  },
+  "AdditionalActualCompatibleExamples": [
+    {
+      "ConditionalSpecimenExampleId": "TankStarterA_PEBBLEFIN_ExtraPreview2",
+      "TankId": "TankStarterA",
+      "SpeciesId": "PEBBLEFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1.glb",
+      "ActualRawSHA256": "95356113ebcefe365b9065cf0cce72af7c1cd935e128a688a4119ca0626526b6",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          2.0838847160339355,
+          -1.6334633827209473,
+          1.6299999952316284
+        ],
+        [
+          3.419999599456787,
+          0.2962975800037384,
+          2.973475456237793
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -3.6,
+          -2.1,
+          1.4500000000000002
+        ],
+        [
+          3.6,
+          2.1,
+          5.45
+        ]
+      ],
+      "ActualMinimumWetClearance": 0.17999999523162824,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.8690654039382935,
+      "CanonicalExhibitFitSmallScale": 0.6717377404246301,
+      "ActualConditionalExampleGroupMatrix": [
+        -0.5817419290542603,
+        0.3358688950538635,
+        0.0,
+        -9.509930610656738,
+        -0.3358688950538635,
+        -0.5817419290542603,
+        0.0,
+        10.04805850982666,
+        0.0,
+        0.0,
+        0.6717377305030823,
+        2.4217376708984375,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3344,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankStarterB_DARTFIN_ExtraPreview2",
+      "TankId": "TankStarterB",
+      "SpeciesId": "DARTFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1.glb",
+      "ActualRawSHA256": "53e68e8cfcc869aec4aac1067c8821902b2fb303651e35cf6fd9790e3ac21198",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          -2.562174081802368,
+          -0.9250413179397583,
+          2.8863325119018555
+        ],
+        [
+          -1.4410154819488525,
+          0.9250414967536926,
+          4.013667583465576
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -3.6,
+          -2.1,
+          1.45
+        ],
+        [
+          3.6,
+          2.1,
+          5.45
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.037825918197632,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.43984687328338623,
+      "CanonicalExhibitFitSmallScale": 0.563667437136868,
+      "ActualConditionalExampleGroupMatrix": [
+        -0.48815035820007324,
+        0.28183361887931824,
+        0.0,
+        8.75751781463623,
+        -0.28183361887931824,
+        -0.48815035820007324,
+        0.0,
+        10.798405647277832,
+        0.0,
+        0.0,
+        0.5636674165725708,
+        3.569999933242798,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3620,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankStarterC_BRISTLEBACK_ExtraPreview2",
+      "TankId": "TankStarterC",
+      "SpeciesId": "BRISTLEBACK",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Bristleback_A/Fish_Bristleback_A_LOD1.glb",
+      "ActualRawSHA256": "ee2ee3e0c9458f2fd3b28f1513d00f3af942fd48c0943acd9fcae12de28a02b0",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          1.5453780889511108,
+          -0.9828005433082581,
+          2.9013376235961914
+        ],
+        [
+          2.5437588691711426,
+          0.9827999472618103,
+          3.9986624717712402
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -3.6,
+          -2.1,
+          1.45
+        ],
+        [
+          3.6,
+          2.1,
+          5.45
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.0562411308288575,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.7475928664207458,
+      "CanonicalExhibitFitSmallScale": 0.48830937355460863,
+      "ActualConditionalExampleGroupMatrix": [
+        0.488309383392334,
+        5.8211014675180195e-08,
+        0.0,
+        -8.81823444366455,
+        -5.8211014675180195e-08,
+        0.488309383392334,
+        0.0,
+        23.544551849365234,
+        0.0,
+        0.0,
+        0.488309383392334,
+        3.5312373638153076,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 5468,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankReefA_ANCHORJAW_ExtraPreview2",
+      "TankId": "TankReefA",
+      "SpeciesId": "ANCHORJAW",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1.glb",
+      "ActualRawSHA256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          2.2438526153564453,
+          -1.2167997360229492,
+          3.4125795364379883
+        ],
+        [
+          3.408733367919922,
+          1.2167997360229492,
+          4.58742094039917
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.3832002639770509,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.6668014526367188,
+      "CanonicalExhibitFitSmallScale": 0.5754981024829801,
+      "ActualConditionalExampleGroupMatrix": [
+        1.120536126109073e-07,
+        -0.575498104095459,
+        0.0,
+        -21.666765213012695,
+        0.575498104095459,
+        1.120536126109073e-07,
+        0.0,
+        12.171929359436035,
+        0.0,
+        0.0,
+        0.575498104095459,
+        4.108077526092529,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 6458,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankReefB_PEBBLEFIN_ExtraPreview2",
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1.glb",
+      "ActualRawSHA256": "95356113ebcefe365b9065cf0cce72af7c1cd935e128a688a4119ca0626526b6",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          1.8278965950012207,
+          -1.1946120262145996,
+          3.1683247089385986
+        ],
+        [
+          3.4821362495422363,
+          1.1946148872375488,
+          4.8316755294799805
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.3178637504577635,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.2945842742919922,
+      "CanonicalExhibitFitSmallScale": 0.8316752976685897,
+      "ActualConditionalExampleGroupMatrix": [
+        0.41583743691444397,
+        0.7202520370483398,
+        0.0,
+        -27.15501594543457,
+        -0.7202520370483398,
+        0.41583743691444397,
+        0.0,
+        26.698808670043945,
+        0.0,
+        0.0,
+        0.8316752910614014,
+        4.119999885559082,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3344,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankReefB_PEBBLEFIN_ExtraPreview3",
+      "TankId": "TankReefB",
+      "SpeciesId": "PEBBLEFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1.glb",
+      "ActualRawSHA256": "95356113ebcefe365b9065cf0cce72af7c1cd935e128a688a4119ca0626526b6",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          -4.62000036239624,
+          -2.0523834228515625,
+          2.0914974212646484
+        ],
+        [
+          -2.9657607078552246,
+          0.336843341588974,
+          3.754848003387451
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ],
+      "ActualMinimumWetClearance": 0.1799996376037596,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 1.3682708740234375,
+      "CanonicalExhibitFitSmallScale": 0.8316752976685897,
+      "ActualConditionalExampleGroupMatrix": [
+        0.41583743691444397,
+        0.7202520370483398,
+        0.0,
+        -20.70711898803711,
+        -0.7202520370483398,
+        0.41583743691444397,
+        0.0,
+        27.55657958984375,
+        0.0,
+        0.0,
+        0.8316752910614014,
+        3.043172597885132,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3344,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankBrineA_NEEDLEFIN_ExtraPreview2",
+      "TankId": "TankBrineA",
+      "SpeciesId": "NEEDLEFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Needlefin_A/Fish_Needlefin_A_LOD1.glb",
+      "ActualRawSHA256": "fb75b8cc62cb15666f741d8e373aba50d5e1eec0067c9a562a769147825888a8",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          2.339387893676758,
+          -1.2167987823486328,
+          2.8468799591064453
+        ],
+        [
+          3.391874313354492,
+          1.2167997360229492,
+          3.899364948272705
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.3832002639770509,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.8115558624267578,
+      "CanonicalExhibitFitSmallScale": 0.5262423797782858,
+      "ActualConditionalExampleGroupMatrix": [
+        1.024631686163957e-07,
+        -0.5262423753738403,
+        0.0,
+        27.365631103515625,
+        0.5262423753738403,
+        1.024631686163957e-07,
+        0.0,
+        12.203818321228027,
+        0.0,
+        0.0,
+        0.5262423753738403,
+        3.4931223392486572,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3548,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankBrineB_GLOWGILL_ExtraPreview2",
+      "TankId": "TankBrineB",
+      "SpeciesId": "GLOWGILL",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Glowgill_A/Fish_Glowgill_A_LOD1.glb",
+      "ActualRawSHA256": "976d42a4963c497e367f5076cfaaf1d43c8df552c217a4e6af3122b14d6417d2",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          2.091665744781494,
+          -1.1717510223388672,
+          3.3243370056152344
+        ],
+        [
+          3.4355874061584473,
+          1.1717510223388672,
+          4.675662994384766
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -4.8,
+          -2.6,
+          1.45
+        ],
+        [
+          4.8,
+          2.6,
+          6.55
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.3644125938415526,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.5614719390869141,
+      "CanonicalExhibitFitSmallScale": 0.6756629358245008,
+      "ActualConditionalExampleGroupMatrix": [
+        0.3378313183784485,
+        0.5851413607597351,
+        0.0,
+        21.736373901367188,
+        -0.5851413607597351,
+        0.3378313183784485,
+        0.0,
+        26.697359085083008,
+        0.0,
+        0.0,
+        0.6756629347801208,
+        4.119999885559082,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3558,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankRiverA_DARTFIN_ExtraPreview2",
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1.glb",
+      "ActualRawSHA256": "53e68e8cfcc869aec4aac1067c8821902b2fb303651e35cf6fd9790e3ac21198",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          -4.697319030761719,
+          -1.6959091424942017,
+          3.2666099071502686
+        ],
+        [
+          -2.6418607234954834,
+          1.6959078311920166,
+          5.333390235900879
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -6.45,
+          -3.85,
+          1.45
+        ],
+        [
+          6.45,
+          3.85,
+          7.15
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.7526809692382814,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.460437536239624,
+      "CanonicalExhibitFitSmallScale": 1.0333903014175911,
+      "ActualConditionalExampleGroupMatrix": [
+        0.8949422836303711,
+        -0.5166950225830078,
+        0.0,
+        -22.922115325927734,
+        0.5166950225830078,
+        0.8949422836303711,
+        0.0,
+        -21.869590759277344,
+        0.0,
+        0.0,
+        1.0333902835845947,
+        4.420000076293945,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3620,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankRiverA_DARTFIN_ExtraPreview3",
+      "TankId": "TankRiverA",
+      "SpeciesId": "DARTFIN",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1.glb",
+      "ActualRawSHA256": "53e68e8cfcc869aec4aac1067c8821902b2fb303651e35cf6fd9790e3ac21198",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          2.6418612003326416,
+          -1.6959086656570435,
+          3.2666099071502686
+        ],
+        [
+          4.697319030761719,
+          1.6959084272384644,
+          5.333390235900879
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -6.45,
+          -3.85,
+          1.45
+        ],
+        [
+          6.45,
+          3.85,
+          7.15
+        ]
+      ],
+      "ActualMinimumWetClearance": 1.7526809692382814,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 0.3386068344116211,
+      "CanonicalExhibitFitSmallScale": 1.0333903014175911,
+      "ActualConditionalExampleGroupMatrix": [
+        0.8949422836303711,
+        -0.5166950225830078,
+        0.0,
+        -22.922115325927734,
+        0.5166950225830078,
+        0.8949422836303711,
+        0.0,
+        -14.530410766601562,
+        0.0,
+        0.0,
+        1.0333902835845947,
+        4.420000076293945,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 3620,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankDeepA_ANCHORJAW_ExtraPreview2",
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1.glb",
+      "ActualRawSHA256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          4.633073806762695,
+          -3.9200000762939453,
+          1.6299997568130493
+        ],
+        [
+          6.470001220703125,
+          -0.08239936828613281,
+          3.4826340675354004
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -6.65,
+          -4.1,
+          1.45
+        ],
+        [
+          6.65,
+          4.1,
+          8.65
+        ]
+      ],
+      "ActualMinimumWetClearance": 0.17999877929687536,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 1.9922714233398438,
+      "CanonicalExhibitFitSmallScale": 0.907516238530853,
+      "ActualConditionalExampleGroupMatrix": [
+        1.7669992757873842e-07,
+        -0.9075162410736084,
+        0.0,
+        30.562484741210938,
+        0.9075162410736084,
+        1.7669992757873842e-07,
+        0.0,
+        -20.324312210083008,
+        0.0,
+        0.0,
+        0.9075162410736084,
+        2.6575160026550293,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 6458,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    },
+    {
+      "ConditionalSpecimenExampleId": "TankDeepA_ANCHORJAW_ExtraPreview3",
+      "TankId": "TankDeepA",
+      "SpeciesId": "ANCHORJAW",
+      "SizeClass": "Small",
+      "ExactApprovedRawSourcePath": "creatures/models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1.glb",
+      "ActualRawSHA256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+      "ActualEvaluatedWetLocalBoundsBlender": [
+        [
+          4.633073806762695,
+          -3.9200000762939453,
+          5.869260787963867
+        ],
+        [
+          6.470001220703125,
+          -0.08239936828613281,
+          7.721895217895508
+        ]
+      ],
+      "ExactWetLocalVolumeBlender": [
+        [
+          -6.65,
+          -4.1,
+          1.45
+        ],
+        [
+          6.65,
+          4.1,
+          8.65
+        ]
+      ],
+      "ActualMinimumWetClearance": 0.17999877929687536,
+      "ActualConservativeAABBSeparationFromExistingSpecimen": 1.9922714233398438,
+      "CanonicalExhibitFitSmallScale": 0.907516238530853,
+      "ActualConditionalExampleGroupMatrix": [
+        1.7669992757873842e-07,
+        -0.9075162410736084,
+        0.0,
+        30.562484741210938,
+        0.9075162410736084,
+        1.7669992757873842e-07,
+        0.0,
+        -20.324312210083008,
+        0.0,
+        0.0,
+        0.9075162410736084,
+        6.896777153015137,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ActualEvaluatedVertexCount": 6458,
+      "PreviewOnlyNoOwnedOrNativeSpawn": true
+    }
+  ],
+  "MinimumAdditionalActualWetClearance": 0.17999877929687536,
+  "MinimumAdditionalActualConservativeAABBSeparation": 0.2945842742919922,
+  "OriginalPaidMasterSHA256": "66c6b11ee7f2d0f5f34583c2c44988ae9a74cb402b0169bc5354fb6438333d5e"
+}

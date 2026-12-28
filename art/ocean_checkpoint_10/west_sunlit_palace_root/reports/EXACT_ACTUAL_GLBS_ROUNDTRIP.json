@@ -1,0 +1,686 @@
+{
+  "near": {
+    "original": {
+      "triangles": 5636,
+      "max_mesh": 2464,
+      "radius": 7.522896672937891,
+      "min_z": -0.04,
+      "max_z": 13.44813,
+      "min_triangle_area": 0.0012249962892383337,
+      "meshes": [
+        {
+          "name": "SunlitNaturalBedrock",
+          "tris": 92,
+          "vertex_count": 48,
+          "materials": [
+            "Sandy_Silt",
+            "Shadow_Stone",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "TerraceStoneCourt",
+          "tris": 92,
+          "vertex_count": 48,
+          "materials": [
+            "Sandstone_Pale",
+            "Sandy_Silt",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CourtyardWornSlabs",
+          "tris": 308,
+          "vertex_count": 176,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "SunkenStairApproach",
+          "tris": 84,
+          "vertex_count": 48,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "WeatheredSunMosaic",
+          "tris": 144,
+          "vertex_count": 96,
+          "materials": [
+            "Moss_Stone",
+            "Ochre_Worn"
+          ]
+        },
+        {
+          "name": "LowMasonryWall",
+          "tris": 336,
+          "vertex_count": 192,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "ReliefPanels",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "RuinedPalaceColonnade",
+          "tris": 544,
+          "vertex_count": 280,
+          "materials": [
+            "Relief_Worn",
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "ColumnPedestal",
+          "tris": 112,
+          "vertex_count": 64,
+          "materials": [
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CarvedColumnBands",
+          "tris": 448,
+          "vertex_count": 240,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CarvedColumnCapital",
+          "tris": 112,
+          "vertex_count": 64,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "CollapsedEntablature",
+          "tris": 36,
+          "vertex_count": 24,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenColumn",
+          "tris": 24,
+          "vertex_count": 16,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenRubble",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "LushFreshwaterRibbonBeds",
+          "tris": 2464,
+          "vertex_count": 1344,
+          "materials": [
+            "Reed_Deep",
+            "Ribbon_Gold",
+            "Ribbon_Green",
+            "Waterleaf_Teal"
+          ]
+        },
+        {
+          "name": "ColorfulPlantStems",
+          "tris": 112,
+          "vertex_count": 70,
+          "materials": [
+            "Reed_Deep",
+            "Root_Brown"
+          ]
+        },
+        {
+          "name": "ColorfulFreshwaterLeaves",
+          "tris": 392,
+          "vertex_count": 294,
+          "materials": [
+            "Pink_Freshwater_Plant",
+            "Red_Freshwater_Plant"
+          ]
+        }
+      ]
+    },
+    "reimport": {
+      "triangles": 5636,
+      "max_mesh": 2464,
+      "radius": 7.522896672937891,
+      "min_z": -0.04,
+      "max_z": 13.44813,
+      "min_triangle_area": 0.0012249962892383337,
+      "meshes": [
+        {
+          "name": "CarvedColumnBands",
+          "tris": 448,
+          "vertex_count": 800,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CarvedColumnCapital",
+          "tris": 112,
+          "vertex_count": 192,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "CollapsedEntablature",
+          "tris": 36,
+          "vertex_count": 72,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "ColorfulFreshwaterLeaves",
+          "tris": 392,
+          "vertex_count": 1176,
+          "materials": [
+            "Pink_Freshwater_Plant",
+            "Red_Freshwater_Plant"
+          ]
+        },
+        {
+          "name": "ColorfulPlantStems",
+          "tris": 112,
+          "vertex_count": 210,
+          "materials": [
+            "Reed_Deep",
+            "Root_Brown"
+          ]
+        },
+        {
+          "name": "ColumnPedestal",
+          "tris": 112,
+          "vertex_count": 192,
+          "materials": [
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CourtyardWornSlabs",
+          "tris": 308,
+          "vertex_count": 528,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenColumn",
+          "tris": 24,
+          "vertex_count": 48,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenRubble",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "LowMasonryWall",
+          "tris": 336,
+          "vertex_count": 576,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "LushFreshwaterRibbonBeds",
+          "tris": 2464,
+          "vertex_count": 4928,
+          "materials": [
+            "Reed_Deep",
+            "Ribbon_Gold",
+            "Ribbon_Green",
+            "Waterleaf_Teal"
+          ]
+        },
+        {
+          "name": "ReliefPanels",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "RuinedPalaceColonnade",
+          "tris": 544,
+          "vertex_count": 1040,
+          "materials": [
+            "Relief_Worn",
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "SunkenStairApproach",
+          "tris": 84,
+          "vertex_count": 144,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "SunlitNaturalBedrock",
+          "tris": 92,
+          "vertex_count": 160,
+          "materials": [
+            "Sandy_Silt",
+            "Shadow_Stone",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "TerraceStoneCourt",
+          "tris": 92,
+          "vertex_count": 160,
+          "materials": [
+            "Sandstone_Pale",
+            "Sandy_Silt",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "WeatheredSunMosaic",
+          "tris": 144,
+          "vertex_count": 288,
+          "materials": [
+            "Moss_Stone",
+            "Ochre_Worn"
+          ]
+        }
+      ]
+    },
+    "max_position_delta": 0.0,
+    "source_unique_positions": 3196,
+    "reimport_unique_positions": 3196,
+    "raw_sha256": "77114736a7c083b2da46f032952fec0154c44b00b95e70b698ce688175bad08f",
+    "blend_sha256": "d9332ec1d0066d31c4a460725c7040b1f6713fab76b2b49361842141d883eb77"
+  },
+  "lod1": {
+    "original": {
+      "triangles": 2804,
+      "max_mesh": 672,
+      "radius": 7.460030693784041,
+      "min_z": -0.04,
+      "max_z": 13.44813,
+      "min_triangle_area": 0.0012249962892383337,
+      "meshes": [
+        {
+          "name": "SunlitNaturalBedrock",
+          "tris": 56,
+          "vertex_count": 30,
+          "materials": [
+            "Sandy_Silt",
+            "Shadow_Stone",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "TerraceStoneCourt",
+          "tris": 56,
+          "vertex_count": 30,
+          "materials": [
+            "Sandstone_Pale",
+            "Sandy_Silt",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CourtyardWornSlabs",
+          "tris": 196,
+          "vertex_count": 112,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "SunkenStairApproach",
+          "tris": 84,
+          "vertex_count": 48,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "WeatheredSunMosaic",
+          "tris": 96,
+          "vertex_count": 64,
+          "materials": [
+            "Moss_Stone",
+            "Ochre_Worn"
+          ]
+        },
+        {
+          "name": "LowMasonryWall",
+          "tris": 336,
+          "vertex_count": 192,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "ReliefPanels",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "RuinedPalaceColonnade",
+          "tris": 224,
+          "vertex_count": 120,
+          "materials": [
+            "Relief_Worn",
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "ColumnPedestal",
+          "tris": 112,
+          "vertex_count": 64,
+          "materials": [
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CarvedColumnBands",
+          "tris": 128,
+          "vertex_count": 72,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CarvedColumnCapital",
+          "tris": 112,
+          "vertex_count": 64,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "CollapsedEntablature",
+          "tris": 36,
+          "vertex_count": 24,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenColumn",
+          "tris": 24,
+          "vertex_count": 16,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenRubble",
+          "tris": 168,
+          "vertex_count": 96,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "LushFreshwaterRibbonBeds",
+          "tris": 672,
+          "vertex_count": 384,
+          "materials": [
+            "Reed_Deep",
+            "Ribbon_Gold",
+            "Ribbon_Green",
+            "Waterleaf_Teal"
+          ]
+        },
+        {
+          "name": "ColorfulPlantStems",
+          "tris": 112,
+          "vertex_count": 70,
+          "materials": [
+            "Reed_Deep",
+            "Root_Brown"
+          ]
+        },
+        {
+          "name": "ColorfulFreshwaterLeaves",
+          "tris": 224,
+          "vertex_count": 168,
+          "materials": [
+            "Pink_Freshwater_Plant",
+            "Red_Freshwater_Plant"
+          ]
+        }
+      ]
+    },
+    "reimport": {
+      "triangles": 2804,
+      "max_mesh": 672,
+      "radius": 7.460030693784041,
+      "min_z": -0.04,
+      "max_z": 13.44813,
+      "min_triangle_area": 0.0012249962892383337,
+      "meshes": [
+        {
+          "name": "CarvedColumnBands",
+          "tris": 128,
+          "vertex_count": 240,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CarvedColumnCapital",
+          "tris": 112,
+          "vertex_count": 192,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "CollapsedEntablature",
+          "tris": 36,
+          "vertex_count": 72,
+          "materials": [
+            "Ochre_Worn",
+            "Relief_Worn",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "ColorfulFreshwaterLeaves",
+          "tris": 224,
+          "vertex_count": 672,
+          "materials": [
+            "Pink_Freshwater_Plant",
+            "Red_Freshwater_Plant"
+          ]
+        },
+        {
+          "name": "ColorfulPlantStems",
+          "tris": 112,
+          "vertex_count": 210,
+          "materials": [
+            "Reed_Deep",
+            "Root_Brown"
+          ]
+        },
+        {
+          "name": "ColumnPedestal",
+          "tris": 112,
+          "vertex_count": 192,
+          "materials": [
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "CourtyardWornSlabs",
+          "tris": 196,
+          "vertex_count": 336,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenColumn",
+          "tris": 24,
+          "vertex_count": 48,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "FallenRubble",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "LowMasonryWall",
+          "tris": 336,
+          "vertex_count": 576,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "LushFreshwaterRibbonBeds",
+          "tris": 672,
+          "vertex_count": 1344,
+          "materials": [
+            "Reed_Deep",
+            "Ribbon_Gold",
+            "Ribbon_Green",
+            "Waterleaf_Teal"
+          ]
+        },
+        {
+          "name": "ReliefPanels",
+          "tris": 168,
+          "vertex_count": 288,
+          "materials": [
+            "Relief_Worn"
+          ]
+        },
+        {
+          "name": "RuinedPalaceColonnade",
+          "tris": 224,
+          "vertex_count": 432,
+          "materials": [
+            "Relief_Worn",
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "SunkenStairApproach",
+          "tris": 84,
+          "vertex_count": 144,
+          "materials": [
+            "Sandstone_Pale",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "SunlitNaturalBedrock",
+          "tris": 56,
+          "vertex_count": 100,
+          "materials": [
+            "Sandy_Silt",
+            "Shadow_Stone",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "TerraceStoneCourt",
+          "tris": 56,
+          "vertex_count": 100,
+          "materials": [
+            "Sandstone_Pale",
+            "Sandy_Silt",
+            "Warm_Stone"
+          ]
+        },
+        {
+          "name": "WeatheredSunMosaic",
+          "tris": 96,
+          "vertex_count": 192,
+          "materials": [
+            "Moss_Stone",
+            "Ochre_Worn"
+          ]
+        }
+      ]
+    },
+    "max_position_delta": 0.0,
+    "source_unique_positions": 1650,
+    "reimport_unique_positions": 1650,
+    "raw_sha256": "564cb3490aeadc72b14ba838317de810613d06daf15b37affd0b2dea5751463d",
+    "blend_sha256": "fe4f9c37607191fe94473ec26098bb5c1cf144e06147ef300d97957cee26fefa"
+  },
+  "actual_LOD_triangle_reduction": 0.5024840312278211,
+  "source_only": true
+}

@@ -1,0 +1,16 @@
+{
+  "near": {
+    "components": 189,
+    "base_components": 1,
+    "base_connected": 189,
+    "contact_edges": 616,
+    "isolated": []
+  },
+  "lod1": {
+    "components": 124,
+    "base_components": 1,
+    "base_connected": 124,
+    "contact_edges": 289,
+    "isolated": []
+  }
+}

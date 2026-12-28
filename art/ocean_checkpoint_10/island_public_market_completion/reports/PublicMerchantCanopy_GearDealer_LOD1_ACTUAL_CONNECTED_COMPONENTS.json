@@ -1,0 +1,1276 @@
+{
+  "File": "PublicMerchantCanopy_GearDealer_LOD1.blend",
+  "ExactSourceSHA256": "5a40cbaecc55b0c0592ceeec0c98c807163a920fa2b12f94f290d9c218707173",
+  "VisibleStaticMeshLeaves": 27,
+  "ActualWeldedTriangleComponents": 146,
+  "BroadphaseCandidatePairs": 500,
+  "ActualContactEdges": 480,
+  "ConnectedFromActualGroundSeatedSupports": 146,
+  "ActualGradeSupportComponents": [
+    "Hall_CreamStone#0",
+    "Hall_CreamStone#1",
+    "Hall_CreamStone#2",
+    "Hall_CreamStone#3",
+    "Hall_DarkOak#13",
+    "Hall_DarkOakShade#1",
+    "Hall_DarkOakShade#2",
+    "Hall_DarkOakShade#3",
+    "Hall_Terracotta#0",
+    "Hall_Terracotta#1"
+  ],
+  "UnseatedMeshes": [],
+  "ConnectedGraph": {
+    "Fixtures_DarkOak#0": [
+      "Fixtures_DenimBlue#0",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#0",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#1",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#10",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#11",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#2",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#3",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#4",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#5",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#6",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#7",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#8",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#9",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#3",
+      "Roof_DenimBlue#2",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#1"
+    ],
+    "Fixtures_DenimBlue#0": [
+      "Fixtures_DarkOak#0",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#3"
+    ],
+    "Hall_CreamStone#0": [
+      "Hall_DarkOak#4"
+    ],
+    "Hall_CreamStone#1": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#2",
+      "Hall_Terracotta#0"
+    ],
+    "Hall_CreamStone#2": [
+      "Hall_DarkOak#6"
+    ],
+    "Hall_CreamStone#3": [
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#3",
+      "Hall_Terracotta#1"
+    ],
+    "Hall_DarkOak#0": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#3",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#1"
+    ],
+    "Hall_DarkOak#1": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#3",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0"
+    ],
+    "Hall_DarkOak#2": [
+      "Hall_DarkOak#0",
+      "Hall_DarkOak#1",
+      "Hall_DarkOak#8",
+      "Hall_DarkOak#9",
+      "Hall_TimberDark#0",
+      "Hall_TimberDark#1",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#0",
+      "Roof_WoodShade#1",
+      "Roof_WoodWarm#0"
+    ],
+    "Hall_DarkOak#3": [
+      "Hall_DarkOak#0",
+      "Hall_DarkOak#1",
+      "Hall_DarkOak#10",
+      "Hall_DarkOak#11",
+      "Hall_TimberDark#2",
+      "Hall_TimberDark#3",
+      "Roof_WoodPlank#0",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0",
+      "Roof_WoodWarm#0"
+    ],
+    "Hall_DarkOak#4": [
+      "Hall_CreamStone#0",
+      "Hall_DarkOak#8",
+      "Hall_TimberDark#0",
+      "Hall_TimberDark#4"
+    ],
+    "Hall_DarkOak#5": [
+      "Hall_CreamStone#1",
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOak#15",
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#9",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#2",
+      "Hall_DenimBlue#4",
+      "Hall_DenimBlue#5",
+      "Hall_LeafDark#0",
+      "Hall_LeafGreen#1",
+      "Hall_LeafLight#1",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#5",
+      "Hall_PetalRose#6",
+      "Hall_Terracotta#0",
+      "Hall_TimberDark#1",
+      "Hall_TimberDark#5",
+      "Hall_TimberDark#8",
+      "Hall_WarmGold#1",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_DarkOak#6": [
+      "Hall_CreamStone#2",
+      "Hall_DarkOak#10",
+      "Hall_TimberDark#2",
+      "Hall_TimberDark#6"
+    ],
+    "Hall_DarkOak#7": [
+      "Hall_CreamStone#3",
+      "Hall_DarkOak#11",
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOak#16",
+      "Hall_DarkOak#21",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#3",
+      "Hall_DenimBlue#4",
+      "Hall_DenimBlue#6",
+      "Hall_LeafDark#1",
+      "Hall_LeafDark#6",
+      "Hall_LeafGreen#4",
+      "Hall_LeafLight#4",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#6",
+      "Hall_Terracotta#1",
+      "Hall_TimberDark#3",
+      "Hall_TimberDark#7",
+      "Hall_TimberDark#8",
+      "Hall_WarmGold#4",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_DarkOak#8": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#4"
+    ],
+    "Hall_DarkOak#9": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#5"
+    ],
+    "Hall_DarkOak#10": [
+      "Hall_DarkOak#3",
+      "Hall_DarkOak#6"
+    ],
+    "Hall_DarkOak#11": [
+      "Hall_DarkOak#3",
+      "Hall_DarkOak#7"
+    ],
+    "Hall_DarkOak#12": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#5",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#1",
+      "Hall_DenimBlue#0",
+      "Hall_DenimBlue#1",
+      "Hall_TextileCream#0",
+      "Hall_TextileRust#0",
+      "Hall_TextileTeal#0"
+    ],
+    "Hall_DarkOak#13": [
+      "Hall_DarkOakShade#0",
+      "Hall_DenimBlue#3",
+      "Hall_DenimBlue#4",
+      "Hall_LeafDark#0",
+      "Hall_LeafDark#1",
+      "Hall_LeafGreen#0",
+      "Hall_LeafLight#4",
+      "Hall_LeafLight#5",
+      "Hall_PetalAmber#10",
+      "Hall_PetalAmber#6",
+      "Hall_PetalRose#0",
+      "Hall_PetalRose#1",
+      "Hall_PetalRose#3",
+      "Hall_Terracotta#0",
+      "Hall_Terracotta#1",
+      "Hall_WoodShade#0",
+      "Hall_WoodShade#1",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_DarkOak#14": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#5",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#1"
+    ],
+    "Hall_DarkOak#15": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#2"
+    ],
+    "Hall_DarkOak#16": [
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#3"
+    ],
+    "Hall_DarkOak#17": [
+      "Hall_CreamStone#1",
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOak#15",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#2",
+      "Hall_DenimBlue#5",
+      "Hall_TextileCream#0",
+      "Hall_TextileCream#1",
+      "Hall_TimberDark#5",
+      "Hall_TimberDark#8",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_DarkOak#18": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DenimBlue#1",
+      "Hall_DenimBlue#2",
+      "Hall_TextileCream#0",
+      "Hall_TextileCream#1",
+      "Hall_TimberDark#8",
+      "Hall_WoodWarm#1"
+    ],
+    "Hall_DarkOak#19": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DenimBlue#1",
+      "Hall_DenimBlue#2",
+      "Hall_TextileRust#0",
+      "Hall_TextileRust#1",
+      "Hall_TimberDark#8",
+      "Hall_WoodWarm#1"
+    ],
+    "Hall_DarkOak#20": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_TextileRust#0",
+      "Hall_TextileRust#1",
+      "Hall_TextileTeal#0",
+      "Hall_TextileTeal#1",
+      "Hall_TimberDark#8",
+      "Hall_WoodWarm#1"
+    ],
+    "Hall_DarkOak#21": [
+      "Hall_CreamStone#3",
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOak#16",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#3",
+      "Hall_DenimBlue#6",
+      "Hall_PetalAmber#5",
+      "Hall_Terracotta#1",
+      "Hall_TextileTeal#0",
+      "Hall_TextileTeal#1",
+      "Hall_TimberDark#7",
+      "Hall_TimberDark#8",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_DarkOakShade#0": [
+      "Hall_CreamStone#1",
+      "Hall_CreamStone#3",
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#5",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#2",
+      "Hall_DarkOakShade#3",
+      "Hall_DenimBlue#4",
+      "Hall_LeafDark#0",
+      "Hall_LeafDark#1",
+      "Hall_LeafGreen#4",
+      "Hall_LeafLight#4",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#6",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#5",
+      "Hall_Terracotta#0",
+      "Hall_Terracotta#1",
+      "Hall_TimberDark#5",
+      "Hall_TimberDark#7",
+      "Hall_WarmGold#4",
+      "Hall_WoodShade#0",
+      "Hall_WoodShade#1",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_DarkOakShade#1": [
+      "Hall_CreamStone#1",
+      "Hall_CreamStone#3",
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#14",
+      "Hall_DarkOak#15",
+      "Hall_DarkOak#16",
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#5",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#2",
+      "Hall_DarkOakShade#3",
+      "Hall_TimberDark#5",
+      "Hall_TimberDark#7",
+      "Hall_TimberDark#8"
+    ],
+    "Hall_DarkOakShade#2": [
+      "Hall_CreamStone#1",
+      "Hall_DarkOak#15",
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DenimBlue#4",
+      "Hall_DenimBlue#5",
+      "Hall_LeafDark#0",
+      "Hall_LeafDark#3",
+      "Hall_LeafDark#4",
+      "Hall_LeafGreen#1",
+      "Hall_LeafGreen#2",
+      "Hall_LeafLight#0",
+      "Hall_LeafLight#1",
+      "Hall_LeafLight#2",
+      "Hall_PetalRose#10",
+      "Hall_PetalRose#11",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#5",
+      "Hall_PetalRose#6",
+      "Hall_PetalRose#7",
+      "Hall_PetalRose#8",
+      "Hall_PetalRose#9",
+      "Hall_Terracotta#0",
+      "Hall_TimberDark#5",
+      "Hall_WarmGold#1",
+      "Hall_WarmGold#2",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_DarkOakShade#3": [
+      "Hall_CreamStone#3",
+      "Hall_DarkOak#16",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DenimBlue#4",
+      "Hall_DenimBlue#6",
+      "Hall_LeafDark#1",
+      "Hall_LeafDark#5",
+      "Hall_LeafGreen#3",
+      "Hall_LeafGreen#4",
+      "Hall_LeafGreen#5",
+      "Hall_LeafLight#3",
+      "Hall_PetalAmber#0",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#11",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#3",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#7",
+      "Hall_PetalAmber#8",
+      "Hall_PetalAmber#9",
+      "Hall_Terracotta#1",
+      "Hall_TimberDark#7",
+      "Hall_WarmGold#3",
+      "Hall_WarmGold#4",
+      "Hall_WarmGold#5",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_DenimBlue#0": [
+      "Hall_DarkOak#12"
+    ],
+    "Hall_DenimBlue#1": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DenimBlue#2"
+    ],
+    "Hall_DenimBlue#2": [
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DenimBlue#1"
+    ],
+    "Hall_DenimBlue#3": [
+      "Hall_DarkOak#13"
+    ],
+    "Hall_DenimBlue#4": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#5",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#2",
+      "Hall_DarkOakShade#3",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_DenimBlue#5": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#2"
+    ],
+    "Hall_DenimBlue#6": [
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#3"
+    ],
+    "Hall_LeafDark#0": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#2",
+      "Hall_LeafDark#3",
+      "Hall_LeafDark#4",
+      "Hall_TimberDark#5",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_LeafDark#1": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_LeafDark#6",
+      "Hall_LeafDark#7",
+      "Hall_TimberDark#7",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_LeafDark#2": [
+      "Hall_LeafDark#0",
+      "Hall_LeafGreen#0",
+      "Hall_LeafLight#0",
+      "Hall_PetalRose#0",
+      "Hall_PetalRose#1",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#3",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_LeafDark#3": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#0",
+      "Hall_LeafGreen#1",
+      "Hall_LeafLight#1",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#5",
+      "Hall_PetalRose#6",
+      "Hall_PetalRose#7",
+      "Hall_TimberDark#5",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_LeafDark#4": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#0",
+      "Hall_LeafGreen#2",
+      "Hall_LeafLight#2",
+      "Hall_PetalRose#10",
+      "Hall_PetalRose#11",
+      "Hall_PetalRose#8",
+      "Hall_PetalRose#9",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_LeafDark#5": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#1",
+      "Hall_LeafGreen#3",
+      "Hall_LeafLight#3",
+      "Hall_PetalAmber#0",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#3",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_LeafDark#6": [
+      "Hall_DarkOak#7",
+      "Hall_LeafDark#1",
+      "Hall_LeafGreen#4",
+      "Hall_LeafLight#4",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#6",
+      "Hall_PetalAmber#7",
+      "Hall_TimberDark#7",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_LeafDark#7": [
+      "Hall_LeafDark#1",
+      "Hall_LeafGreen#5",
+      "Hall_LeafLight#5",
+      "Hall_PetalAmber#10",
+      "Hall_PetalAmber#11",
+      "Hall_PetalAmber#8",
+      "Hall_PetalAmber#9",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_LeafGreen#0": [
+      "Hall_DarkOak#13",
+      "Hall_LeafDark#2",
+      "Hall_LeafGreen#1",
+      "Hall_LeafGreen#2",
+      "Hall_LeafLight#0"
+    ],
+    "Hall_LeafGreen#1": [
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#3",
+      "Hall_LeafGreen#0",
+      "Hall_LeafLight#0",
+      "Hall_LeafLight#1"
+    ],
+    "Hall_LeafGreen#2": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#4",
+      "Hall_LeafGreen#0",
+      "Hall_LeafLight#2"
+    ],
+    "Hall_LeafGreen#3": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_LeafGreen#4",
+      "Hall_LeafGreen#5",
+      "Hall_LeafLight#3"
+    ],
+    "Hall_LeafGreen#4": [
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#6",
+      "Hall_LeafGreen#3",
+      "Hall_LeafLight#3",
+      "Hall_LeafLight#4"
+    ],
+    "Hall_LeafGreen#5": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#7",
+      "Hall_LeafGreen#3",
+      "Hall_LeafLight#5"
+    ],
+    "Hall_LeafLight#0": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#2",
+      "Hall_LeafGreen#0",
+      "Hall_LeafGreen#1",
+      "Hall_LeafLight#1",
+      "Hall_LeafLight#2"
+    ],
+    "Hall_LeafLight#1": [
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#3",
+      "Hall_LeafGreen#1",
+      "Hall_LeafLight#0"
+    ],
+    "Hall_LeafLight#2": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#4",
+      "Hall_LeafGreen#2",
+      "Hall_LeafLight#0"
+    ],
+    "Hall_LeafLight#3": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_LeafGreen#3",
+      "Hall_LeafGreen#4",
+      "Hall_LeafLight#4",
+      "Hall_LeafLight#5"
+    ],
+    "Hall_LeafLight#4": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_LeafDark#6",
+      "Hall_LeafGreen#4",
+      "Hall_LeafLight#3"
+    ],
+    "Hall_LeafLight#5": [
+      "Hall_DarkOak#13",
+      "Hall_LeafDark#7",
+      "Hall_LeafGreen#5",
+      "Hall_LeafLight#3"
+    ],
+    "Hall_MarineBlue#0": [
+      "Hall_MarineBlue#1",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_MarineBlue#1": [
+      "Hall_MarineBlue#0"
+    ],
+    "Hall_PetalAmber#0": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#3",
+      "Hall_WarmGold#3"
+    ],
+    "Hall_PetalAmber#1": [
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_PetalAmber#0",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#4",
+      "Hall_WarmGold#3"
+    ],
+    "Hall_PetalAmber#2": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#3",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#7",
+      "Hall_PetalAmber#8",
+      "Hall_PetalAmber#9",
+      "Hall_WarmGold#3"
+    ],
+    "Hall_PetalAmber#3": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#5",
+      "Hall_PetalAmber#0",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#8",
+      "Hall_WarmGold#3"
+    ],
+    "Hall_PetalAmber#4": [
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#6",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#7",
+      "Hall_WarmGold#4"
+    ],
+    "Hall_PetalAmber#5": [
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#6",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#6",
+      "Hall_WarmGold#4"
+    ],
+    "Hall_PetalAmber#6": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_LeafDark#6",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#7",
+      "Hall_WarmGold#4"
+    ],
+    "Hall_PetalAmber#7": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#6",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#6",
+      "Hall_PetalAmber#9",
+      "Hall_WarmGold#4"
+    ],
+    "Hall_PetalAmber#8": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#7",
+      "Hall_PetalAmber#11",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#3",
+      "Hall_PetalAmber#9",
+      "Hall_WarmGold#5"
+    ],
+    "Hall_PetalAmber#9": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#7",
+      "Hall_PetalAmber#10",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#7",
+      "Hall_PetalAmber#8",
+      "Hall_WarmGold#5"
+    ],
+    "Hall_PetalAmber#10": [
+      "Hall_DarkOak#13",
+      "Hall_LeafDark#7",
+      "Hall_PetalAmber#11",
+      "Hall_PetalAmber#9",
+      "Hall_WarmGold#5"
+    ],
+    "Hall_PetalAmber#11": [
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#7",
+      "Hall_PetalAmber#10",
+      "Hall_PetalAmber#8",
+      "Hall_WarmGold#5"
+    ],
+    "Hall_PetalRose#0": [
+      "Hall_DarkOak#13",
+      "Hall_LeafDark#2",
+      "Hall_PetalRose#1",
+      "Hall_PetalRose#3",
+      "Hall_WarmGold#0"
+    ],
+    "Hall_PetalRose#1": [
+      "Hall_DarkOak#13",
+      "Hall_LeafDark#2",
+      "Hall_PetalRose#0",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#4",
+      "Hall_WarmGold#0"
+    ],
+    "Hall_PetalRose#2": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#2",
+      "Hall_PetalRose#1",
+      "Hall_PetalRose#3",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#7",
+      "Hall_PetalRose#8",
+      "Hall_PetalRose#9",
+      "Hall_WarmGold#0"
+    ],
+    "Hall_PetalRose#3": [
+      "Hall_DarkOak#13",
+      "Hall_LeafDark#2",
+      "Hall_PetalRose#0",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#8",
+      "Hall_WarmGold#0"
+    ],
+    "Hall_PetalRose#4": [
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#3",
+      "Hall_PetalRose#1",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#5",
+      "Hall_PetalRose#7",
+      "Hall_WarmGold#1"
+    ],
+    "Hall_PetalRose#5": [
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#3",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#6",
+      "Hall_WarmGold#1"
+    ],
+    "Hall_PetalRose#6": [
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#3",
+      "Hall_PetalRose#5",
+      "Hall_PetalRose#7",
+      "Hall_WarmGold#1"
+    ],
+    "Hall_PetalRose#7": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#3",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#6",
+      "Hall_PetalRose#9",
+      "Hall_WarmGold#1"
+    ],
+    "Hall_PetalRose#8": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#4",
+      "Hall_PetalRose#11",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#3",
+      "Hall_PetalRose#9",
+      "Hall_WarmGold#2"
+    ],
+    "Hall_PetalRose#9": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#4",
+      "Hall_PetalRose#10",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#7",
+      "Hall_PetalRose#8",
+      "Hall_WarmGold#2"
+    ],
+    "Hall_PetalRose#10": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#4",
+      "Hall_PetalRose#11",
+      "Hall_PetalRose#9",
+      "Hall_WarmGold#2"
+    ],
+    "Hall_PetalRose#11": [
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#4",
+      "Hall_PetalRose#10",
+      "Hall_PetalRose#8",
+      "Hall_WarmGold#2"
+    ],
+    "Hall_Terracotta#0": [
+      "Hall_CreamStone#1",
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#2",
+      "Hall_TimberDark#5",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_Terracotta#1": [
+      "Hall_CreamStone#3",
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_TimberDark#7",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_TextileCream#0": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_TextileCream#1"
+    ],
+    "Hall_TextileCream#1": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_TextileCream#0"
+    ],
+    "Hall_TextileCream#2": [
+      "Hall_TextileCream#3",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_TextileCream#3": [
+      "Hall_TextileCream#2"
+    ],
+    "Hall_TextileRust#0": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_TextileRust#1"
+    ],
+    "Hall_TextileRust#1": [
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_TextileRust#0"
+    ],
+    "Hall_TextileRust#2": [
+      "Hall_TextileRust#3",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_TextileRust#3": [
+      "Hall_TextileRust#2"
+    ],
+    "Hall_TextileTeal#0": [
+      "Hall_DarkOak#12",
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_TextileTeal#1"
+    ],
+    "Hall_TextileTeal#1": [
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_TextileTeal#0"
+    ],
+    "Hall_TextileTeal#2": [
+      "Hall_TextileTeal#3",
+      "Hall_WoodWarm#0"
+    ],
+    "Hall_TextileTeal#3": [
+      "Hall_TextileTeal#2"
+    ],
+    "Hall_TimberDark#0": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#4"
+    ],
+    "Hall_TimberDark#1": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#5"
+    ],
+    "Hall_TimberDark#2": [
+      "Hall_DarkOak#3",
+      "Hall_DarkOak#6"
+    ],
+    "Hall_TimberDark#3": [
+      "Hall_DarkOak#3",
+      "Hall_DarkOak#7"
+    ],
+    "Hall_TimberDark#4": [
+      "Hall_DarkOak#4"
+    ],
+    "Hall_TimberDark#5": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#0",
+      "Hall_LeafDark#3",
+      "Hall_Terracotta#0",
+      "Hall_WoodShade#0"
+    ],
+    "Hall_TimberDark#6": [
+      "Hall_DarkOak#6"
+    ],
+    "Hall_TimberDark#7": [
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#1",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#1",
+      "Hall_LeafDark#6",
+      "Hall_Terracotta#1",
+      "Hall_WoodShade#1"
+    ],
+    "Hall_TimberDark#8": [
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#5",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#1",
+      "Hall_WoodWarm#1"
+    ],
+    "Hall_WarmGold#0": [
+      "Hall_PetalRose#0",
+      "Hall_PetalRose#1",
+      "Hall_PetalRose#2",
+      "Hall_PetalRose#3"
+    ],
+    "Hall_WarmGold#1": [
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#2",
+      "Hall_PetalRose#4",
+      "Hall_PetalRose#5",
+      "Hall_PetalRose#6",
+      "Hall_PetalRose#7"
+    ],
+    "Hall_WarmGold#2": [
+      "Hall_DarkOakShade#2",
+      "Hall_PetalRose#10",
+      "Hall_PetalRose#11",
+      "Hall_PetalRose#8",
+      "Hall_PetalRose#9"
+    ],
+    "Hall_WarmGold#3": [
+      "Hall_DarkOakShade#3",
+      "Hall_PetalAmber#0",
+      "Hall_PetalAmber#1",
+      "Hall_PetalAmber#2",
+      "Hall_PetalAmber#3"
+    ],
+    "Hall_WarmGold#4": [
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_PetalAmber#4",
+      "Hall_PetalAmber#5",
+      "Hall_PetalAmber#6",
+      "Hall_PetalAmber#7"
+    ],
+    "Hall_WarmGold#5": [
+      "Hall_DarkOakShade#3",
+      "Hall_PetalAmber#10",
+      "Hall_PetalAmber#11",
+      "Hall_PetalAmber#8",
+      "Hall_PetalAmber#9"
+    ],
+    "Hall_WoodShade#0": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#17",
+      "Hall_DarkOak#5",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#2",
+      "Hall_LeafDark#0",
+      "Hall_LeafDark#2",
+      "Hall_LeafDark#3",
+      "Hall_LeafDark#4",
+      "Hall_Terracotta#0",
+      "Hall_TimberDark#5"
+    ],
+    "Hall_WoodShade#1": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOak#21",
+      "Hall_DarkOak#7",
+      "Hall_DarkOakShade#0",
+      "Hall_DarkOakShade#3",
+      "Hall_LeafDark#1",
+      "Hall_LeafDark#5",
+      "Hall_LeafDark#6",
+      "Hall_LeafDark#7",
+      "Hall_Terracotta#1",
+      "Hall_TimberDark#7"
+    ],
+    "Hall_WoodWarm#0": [
+      "Hall_DarkOak#13",
+      "Hall_DarkOakShade#0",
+      "Hall_DenimBlue#4",
+      "Hall_MarineBlue#0",
+      "Hall_TextileCream#2",
+      "Hall_TextileRust#2",
+      "Hall_TextileTeal#2"
+    ],
+    "Hall_WoodWarm#1": [
+      "Hall_DarkOak#18",
+      "Hall_DarkOak#19",
+      "Hall_DarkOak#20",
+      "Hall_TimberDark#8"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#0": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#1": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#2": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#3": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#4": [
+      "Fixtures_DarkOak#0",
+      "Roof_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#5": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#6": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#7": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#8": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#9": [
+      "Fixtures_DarkOak#0"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#10": [
+      "Fixtures_DarkOak#0",
+      "Roof_DarkOak#3"
+    ],
+    "PublicMerchantCanopy_GearDealer_ActualSignText#11": [
+      "Fixtures_DarkOak#0"
+    ],
+    "Roof_DarkOak#0": [
+      "Fixtures_DarkOak#0",
+      "Fixtures_DenimBlue#0",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#4",
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#3",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#2",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#1"
+    ],
+    "Roof_DarkOak#1": [
+      "Roof_DarkOak#4",
+      "Roof_DarkOak#5",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#3",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0"
+    ],
+    "Roof_DarkOak#2": [
+      "Fixtures_DarkOak#0",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#3",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#2",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#1"
+    ],
+    "Roof_DarkOak#3": [
+      "Fixtures_DarkOak#0",
+      "Fixtures_DenimBlue#0",
+      "PublicMerchantCanopy_GearDealer_ActualSignText#10",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#2",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#2",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#1"
+    ],
+    "Roof_DarkOak#4": [
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#5",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#3",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0"
+    ],
+    "Roof_DarkOak#5": [
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#4",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#3",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0"
+    ],
+    "Roof_DenimBlue#0": [
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#4",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#0",
+      "Roof_WoodShade#1",
+      "Roof_WoodWarm#0"
+    ],
+    "Roof_DenimBlue#1": [
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#3",
+      "Roof_DarkOak#5",
+      "Roof_WoodPlank#0",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0",
+      "Roof_WoodWarm#0"
+    ],
+    "Roof_DenimBlue#2": [
+      "Fixtures_DarkOak#0",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#3",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#1"
+    ],
+    "Roof_DenimBlue#3": [
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#4",
+      "Roof_DarkOak#5",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0"
+    ],
+    "Roof_TimberDark#0": [
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#3",
+      "Roof_DarkOak#4",
+      "Roof_DarkOak#5",
+      "Roof_WoodPlank#0",
+      "Roof_WoodPlank#1",
+      "Roof_WoodShade#0",
+      "Roof_WoodShade#1",
+      "Roof_WoodWarm#0"
+    ],
+    "Roof_WoodPlank#0": [
+      "Fixtures_DarkOak#0",
+      "Hall_DarkOak#0",
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#3",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#3",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#2",
+      "Roof_TimberDark#0",
+      "Roof_WoodShade#1",
+      "Roof_WoodWarm#0"
+    ],
+    "Roof_WoodPlank#1": [
+      "Hall_DarkOak#1",
+      "Hall_DarkOak#3",
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#4",
+      "Roof_DarkOak#5",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#3",
+      "Roof_TimberDark#0",
+      "Roof_WoodShade#0"
+    ],
+    "Roof_WoodShade#0": [
+      "Hall_DarkOak#1",
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#3",
+      "Roof_DarkOak#1",
+      "Roof_DarkOak#4",
+      "Roof_DarkOak#5",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#1",
+      "Roof_DenimBlue#3",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#1",
+      "Roof_WoodWarm#0"
+    ],
+    "Roof_WoodShade#1": [
+      "Fixtures_DarkOak#0",
+      "Hall_DarkOak#0",
+      "Hall_DarkOak#2",
+      "Roof_DarkOak#0",
+      "Roof_DarkOak#2",
+      "Roof_DarkOak#3",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#2",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#0"
+    ],
+    "Roof_WoodWarm#0": [
+      "Hall_DarkOak#2",
+      "Hall_DarkOak#3",
+      "Roof_DenimBlue#0",
+      "Roof_DenimBlue#1",
+      "Roof_TimberDark#0",
+      "Roof_WoodPlank#0",
+      "Roof_WoodShade#0"
+    ]
+  }
+}

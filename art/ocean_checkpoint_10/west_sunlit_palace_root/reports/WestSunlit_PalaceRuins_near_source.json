@@ -1,0 +1,86 @@
+{
+  "tier": "near",
+  "source_radius": 7.5228979428638665,
+  "source_z_min": -0.04,
+  "source_z_max": 13.448125839233398,
+  "triangles": 5636,
+  "max_mesh_triangle": 2464,
+  "meshes": {
+    "SunlitNaturalBedrock": {
+      "tris": 92,
+      "verts": 48
+    },
+    "TerraceStoneCourt": {
+      "tris": 92,
+      "verts": 48
+    },
+    "CourtyardWornSlabs": {
+      "tris": 308,
+      "verts": 176
+    },
+    "SunkenStairApproach": {
+      "tris": 84,
+      "verts": 48
+    },
+    "WeatheredSunMosaic": {
+      "tris": 144,
+      "verts": 96
+    },
+    "LowMasonryWall": {
+      "tris": 336,
+      "verts": 192
+    },
+    "ReliefPanels": {
+      "tris": 168,
+      "verts": 96
+    },
+    "RuinedPalaceColonnade": {
+      "tris": 544,
+      "verts": 280
+    },
+    "ColumnPedestal": {
+      "tris": 112,
+      "verts": 64
+    },
+    "CarvedColumnBands": {
+      "tris": 448,
+      "verts": 240
+    },
+    "CarvedColumnCapital": {
+      "tris": 112,
+      "verts": 64
+    },
+    "CollapsedEntablature": {
+      "tris": 36,
+      "verts": 24
+    },
+    "FallenColumn": {
+      "tris": 24,
+      "verts": 16
+    },
+    "FallenRubble": {
+      "tris": 168,
+      "verts": 96
+    },
+    "LushFreshwaterRibbonBeds": {
+      "tris": 2464,
+      "verts": 1344
+    },
+    "ColorfulPlantStems": {
+      "tris": 112,
+      "verts": 70
+    },
+    "ColorfulFreshwaterLeaves": {
+      "tris": 392,
+      "verts": 294
+    }
+  },
+  "source_only": true,
+  "native_verified": false,
+  "candidate_world": [
+    -170,
+    -26.96,
+    88
+  ],
+  "yaw_degrees": 33
+}

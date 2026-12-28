@@ -1,0 +1,52 @@
+{
+  "SourceOnly": true,
+  "NoSharedRepoStage": true,
+  "NoRawArtistFilesChanged": true,
+  "Method": "Original PNG chunks preserved byte-for-byte including all IDAT; only specifically approved source scene path tEXt removed with decoded RGBA identical pixel witness.",
+  "Files": [
+    {
+      "OriginalRelative": "aquarium_unified_shell_entrance_final/previews/UnifiedAquarium_Approach_Actual.png",
+      "OriginalSHA256": "2dab0594b176ec67a6d6fedac27aa1871b676bbeec57ffe98090d291ba1ae393",
+      "OriginalBytes": 2075304,
+      "DerivativeRelative": "checkpoint10_inventory/approved_lossless_shell_png_derivatives/UnifiedAquarium_Approach_Actual.png",
+      "DerivativeSHA256": "444f8f861d023ab1609456a9949aa187132a63963f1f8b5d272cd01722ca67f6",
+      "DerivativeBytes": 2075161,
+      "DecodedPixelSHA256_RGBA": "6f22800a155a4f4f553e4a17407f84396d294991a42cf76d8fba33b3ff87cba5",
+      "PixelDimensions": [
+        1000,
+        750
+      ],
+      "ExactIDATChunksByteIdentical": true,
+      "OnlyRemovedChunks": [
+        {
+          "ChunkType": "tEXt",
+          "ChunkContentSHA256": "b2c14edbbb52fa969df5e0093688a84a10bd4926a21041441c97e20246300c5d",
+          "Bytes": 131,
+          "Reason": "Embedded absolute local Blender scene path; metadata only"
+        }
+      ]
+    },
+    {
+      "OriginalRelative": "aquarium_unified_shell_entrance_final/previews/UnifiedAquarium_Exterior_Actual.png",
+      "OriginalSHA256": "859fc45cba83fe7b5b433d74d4a044b5a7925007534d2dc8259ea1436ff78a56",
+      "OriginalBytes": 1795054,
+      "DerivativeRelative": "checkpoint10_inventory/approved_lossless_shell_png_derivatives/UnifiedAquarium_Exterior_Actual.png",
+      "DerivativeSHA256": "dabf2f2187da199a63ac18a0dcd05e6fcc8ca107f75e68ac08a6a1f46723c860",
+      "DerivativeBytes": 1794911,
+      "DecodedPixelSHA256_RGBA": "37bc2c2b420e05733701dd7322c63d6ca274d9d5fdcb09786871b314f2a24ad5",
+      "PixelDimensions": [
+        1100,
+        830
+      ],
+      "ExactIDATChunksByteIdentical": true,
+      "OnlyRemovedChunks": [
+        {
+          "ChunkType": "tEXt",
+          "ChunkContentSHA256": "b2c14edbbb52fa969df5e0093688a84a10bd4926a21041441c97e20246300c5d",
+          "Bytes": 131,
+          "Reason": "Embedded absolute local Blender scene path; metadata only"
+        }
+      ]
+    }
+  ]
+}

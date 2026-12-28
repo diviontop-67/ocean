@@ -1,0 +1,12 @@
+{
+  "ApprovedExteriorActualPNGSource": "aquarium_unified_shell_entrance_final/previews/UnifiedAquarium_Exterior_Actual.png",
+  "ApprovedExteriorActualPNGSHA256": "859fc45cba83fe7b5b433d74d4a044b5a7925007534d2dc8259ea1436ff78a56",
+  "ExactExteriorPreInteriorPaletteSourceMasterSHA256": "af47211faf34f4e8054d1b87baa943013751ecfd14aeb39be0fc3bef2638b6ce",
+  "ActualFullColorCutawaySource": "aquarium_full_paid_assembly_apex_final/previews/Unified884_Actual_Section.png",
+  "ActualFullColorCutawayPNGSHA256": "39ed160b9e833de4629693542f4add9ef38e66b60e176b9cca27c3532d32ebd7",
+  "ExactCompletePaidAssemblyMasterSHA256": "66c6b11ee7f2d0f5f34583c2c44988ae9a74cb402b0169bc5354fb6438333d5e",
+  "ActualFinalContactSHA256": "b21809605c3afdda216b606abf55321ff592e27deccc8433081826683bcbbbe0",
+  "ConditionalSpecimenExamplesSeparate": true,
+  "OptionalPaidExamplesSeparateCount": 15,
+  "NoNativeOrSyntheticScreenshot": true
+}

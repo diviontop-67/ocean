@@ -1,0 +1,131 @@
+{
+  "Name": "PublicMerchantCanopy_FrameDealer_LOD1",
+  "SourcePlanSHA256": "89c8740884e3935ca37bab5f546a7af74acaa54ad77033ef1c64496bc81c0428",
+  "ExactBlendSHA256": "bb82727ca62841eb0f6d363fdee9cf4276b5c6f5367610966344edea567ab109",
+  "ExactGLBSHA256": "74a3dd910ceac7f9497730c691c2b05348c4ede2316e77c316b9b99a6dd61d92",
+  "TotalTriangles": 6388,
+  "MaximumMeshTriangles": 880,
+  "ActualArtistBounds": [
+    [
+      -2.634999990463257,
+      -4.715000152587891,
+      -0.030000030994415283
+    ],
+    [
+      2.634999990463257,
+      1.7250001430511475,
+      7.894999980926514
+    ]
+  ],
+  "Meshes": [
+    {
+      "Mesh": "Fixtures_DarkOak",
+      "Triangles": 44
+    },
+    {
+      "Mesh": "Fixtures_MarineBlue",
+      "Triangles": 44
+    },
+    {
+      "Mesh": "Hall_CreamLetter",
+      "Triangles": 660
+    },
+    {
+      "Mesh": "Hall_CreamStone",
+      "Triangles": 176
+    },
+    {
+      "Mesh": "Hall_DarkOak",
+      "Triangles": 44
+    },
+    {
+      "Mesh": "Hall_HoneyOak",
+      "Triangles": 880
+    },
+    {
+      "Mesh": "Hall_LeafDark",
+      "Triangles": 192
+    },
+    {
+      "Mesh": "Hall_LeafGreen",
+      "Triangles": 264
+    },
+    {
+      "Mesh": "Hall_LeafLight",
+      "Triangles": 264
+    },
+    {
+      "Mesh": "Hall_MarineBlue",
+      "Triangles": 396
+    },
+    {
+      "Mesh": "Hall_PetalAmber",
+      "Triangles": 528
+    },
+    {
+      "Mesh": "Hall_PetalWhite",
+      "Triangles": 528
+    },
+    {
+      "Mesh": "Hall_SeaTeal",
+      "Triangles": 44
+    },
+    {
+      "Mesh": "Hall_Terracotta",
+      "Triangles": 72
+    },
+    {
+      "Mesh": "Hall_TextileCream",
+      "Triangles": 88
+    },
+    {
+      "Mesh": "Hall_TimberDark",
+      "Triangles": 572
+    },
+    {
+      "Mesh": "Hall_WarmGold",
+      "Triangles": 212
+    },
+    {
+      "Mesh": "Hall_WoodPlank",
+      "Triangles": 88
+    },
+    {
+      "Mesh": "Hall_WoodShade",
+      "Triangles": 72
+    },
+    {
+      "Mesh": "Hall_WoodWarm",
+      "Triangles": 88
+    },
+    {
+      "Mesh": "PublicMerchantCanopy_FrameDealer_ActualSignText",
+      "Triangles": 624
+    },
+    {
+      "Mesh": "Roof_HoneyOak",
+      "Triangles": 264
+    },
+    {
+      "Mesh": "Roof_MarineBlue",
+      "Triangles": 104
+    },
+    {
+      "Mesh": "Roof_TimberDark",
+      "Triangles": 44
+    },
+    {
+      "Mesh": "Roof_WoodPlank",
+      "Triangles": 36
+    },
+    {
+      "Mesh": "Roof_WoodShade",
+      "Triangles": 36
+    },
+    {
+      "Mesh": "Roof_WoodWarm",
+      "Triangles": 24
+    }
+  ],
+  "NoRuntimeOrNativeActivation": true
+}

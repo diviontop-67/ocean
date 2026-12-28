@@ -1,0 +1,1304 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ExactImmutableParentSeamProofSHA256": "dd7b652c9d6a671f73a05b69fdd5681fb3d23a7eb38f9f3ff888d53fde85e69e",
+  "Scope": "Unmodified exact River/Deep near/far rows only; old Apex excluded",
+  "Rows": [
+    {
+      "TankId": "TankRiverA",
+      "Tier": "Near",
+      "ExactManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+      "ActualRawTransparentPieces": 8,
+      "SharedInvisibleClosedVerticalSeamCount": 8,
+      "ExactDryArchSharedInvisibleSections": 0,
+      "NoVisibleActualSeamCapTriangles": true,
+      "ActualRawVisiblePaneAlpha": 0.022,
+      "ActualRawInvisibleCapAlpha": 0,
+      "RawMaskPositiveCutoffVerified": true,
+      "Rows": {
+        "Exhibit:TankRiverA:GlassPanel:01": {
+          "RawSHA256": "99de17217dc865ca0a7f1f9f2300a15eaaee7ea4fe7880ed9a1d937634587ded",
+          "InvisibleActualTriangleCount": 36,
+          "VisibleActualTriangleCount": 32,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.4,
+                4.5
+              ],
+              [
+                4.4,
+                4.595
+              ]
+            ],
+            [
+              [
+                8.29711,
+                2.25
+              ],
+              [
+                8.37939,
+                2.2975
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:02": {
+          "RawSHA256": "5e7b1671631d6e56224909f02f04251c7dc99a4fae3dab629f94ee664b650027",
+          "InvisibleActualTriangleCount": 36,
+          "VisibleActualTriangleCount": 32,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                8.29711,
+                -2.25
+              ],
+              [
+                8.37939,
+                -2.2975
+              ]
+            ],
+            [
+              [
+                8.29711,
+                2.25
+              ],
+              [
+                8.37939,
+                2.2975
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:03": {
+          "RawSHA256": "df09aa8b5db221f519ab268187fbac08d6adfdea1e692d0528d180d07dc29163",
+          "InvisibleActualTriangleCount": 36,
+          "VisibleActualTriangleCount": 32,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.4,
+                -4.595
+              ],
+              [
+                4.4,
+                -4.5
+              ]
+            ],
+            [
+              [
+                8.29711,
+                -2.25
+              ],
+              [
+                8.37939,
+                -2.2975
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:04": {
+          "RawSHA256": "c98c5851efed5486a97554fdb1935375c2a7c520d3b3f2a6b7e175aa14872993",
+          "InvisibleActualTriangleCount": 8,
+          "VisibleActualTriangleCount": 4,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.4,
+                -4.595
+              ],
+              [
+                -4.4,
+                -4.5
+              ]
+            ],
+            [
+              [
+                4.4,
+                -4.595
+              ],
+              [
+                4.4,
+                -4.5
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:05": {
+          "RawSHA256": "9488e358eba82d3512a10b93273f33392ab65b5570dbc487adaa1fcd18556355",
+          "InvisibleActualTriangleCount": 36,
+          "VisibleActualTriangleCount": 32,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.37939,
+                -2.2975
+              ],
+              [
+                -8.29711,
+                -2.25
+              ]
+            ],
+            [
+              [
+                -4.4,
+                -4.595
+              ],
+              [
+                -4.4,
+                -4.5
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:06": {
+          "RawSHA256": "626b93279d78d85741e5462c98b7183823796e50adb2926af310d1eb47f0b181",
+          "InvisibleActualTriangleCount": 36,
+          "VisibleActualTriangleCount": 32,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.37939,
+                -2.2975
+              ],
+              [
+                -8.29711,
+                -2.25
+              ]
+            ],
+            [
+              [
+                -8.37939,
+                2.2975
+              ],
+              [
+                -8.29711,
+                2.25
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:07": {
+          "RawSHA256": "27820ca24ffbea3a0430298b83c64b71cb4c73fb62fedaf007a3f32a37554633",
+          "InvisibleActualTriangleCount": 36,
+          "VisibleActualTriangleCount": 32,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.37939,
+                2.2975
+              ],
+              [
+                -8.29711,
+                2.25
+              ]
+            ],
+            [
+              [
+                -4.4,
+                4.5
+              ],
+              [
+                -4.4,
+                4.595
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:08": {
+          "RawSHA256": "16bef03a726634e6102858cee72d55de78747757e8d3239759191c19499a5d73",
+          "InvisibleActualTriangleCount": 8,
+          "VisibleActualTriangleCount": 4,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.4,
+                4.5
+              ],
+              [
+                -4.4,
+                4.595
+              ]
+            ],
+            [
+              [
+                4.4,
+                4.5
+              ],
+              [
+                4.4,
+                4.595
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        }
+      }
+    },
+    {
+      "TankId": "TankRiverA",
+      "Tier": "LOD1",
+      "ExactManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+      "ActualRawTransparentPieces": 8,
+      "SharedInvisibleClosedVerticalSeamCount": 8,
+      "ExactDryArchSharedInvisibleSections": 0,
+      "NoVisibleActualSeamCapTriangles": true,
+      "ActualRawVisiblePaneAlpha": 0.022,
+      "ActualRawInvisibleCapAlpha": 0,
+      "RawMaskPositiveCutoffVerified": true,
+      "Rows": {
+        "Exhibit:TankRiverA:GlassPanel:01": {
+          "RawSHA256": "ab76a506d14afdae44c85798cb333dd55144a629f56aba38e64d7172a5109839",
+          "InvisibleActualTriangleCount": 20,
+          "VisibleActualTriangleCount": 16,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.4,
+                4.5
+              ],
+              [
+                4.4,
+                4.595
+              ]
+            ],
+            [
+              [
+                8.29711,
+                2.25
+              ],
+              [
+                8.37939,
+                2.2975
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:02": {
+          "RawSHA256": "39dd7f52b421870000cb37a14d429d0868e8085306fec75f72b489681f39f88b",
+          "InvisibleActualTriangleCount": 20,
+          "VisibleActualTriangleCount": 16,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                8.29711,
+                -2.25
+              ],
+              [
+                8.37939,
+                -2.2975
+              ]
+            ],
+            [
+              [
+                8.29711,
+                2.25
+              ],
+              [
+                8.37939,
+                2.2975
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:03": {
+          "RawSHA256": "5c24361eb5ccd591a3ba6d3a533e31fd328d495e3cadf14483dc4adf02772cb6",
+          "InvisibleActualTriangleCount": 20,
+          "VisibleActualTriangleCount": 16,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.4,
+                -4.595
+              ],
+              [
+                4.4,
+                -4.5
+              ]
+            ],
+            [
+              [
+                8.29711,
+                -2.25
+              ],
+              [
+                8.37939,
+                -2.2975
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:04": {
+          "RawSHA256": "c98c5851efed5486a97554fdb1935375c2a7c520d3b3f2a6b7e175aa14872993",
+          "InvisibleActualTriangleCount": 8,
+          "VisibleActualTriangleCount": 4,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.4,
+                -4.595
+              ],
+              [
+                -4.4,
+                -4.5
+              ]
+            ],
+            [
+              [
+                4.4,
+                -4.595
+              ],
+              [
+                4.4,
+                -4.5
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:05": {
+          "RawSHA256": "d87c5b3c8d1d889af91d11b09b537900b10eadc8757c1f563c0607f075a3c8f5",
+          "InvisibleActualTriangleCount": 20,
+          "VisibleActualTriangleCount": 16,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.37939,
+                -2.2975
+              ],
+              [
+                -8.29711,
+                -2.25
+              ]
+            ],
+            [
+              [
+                -4.4,
+                -4.595
+              ],
+              [
+                -4.4,
+                -4.5
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:06": {
+          "RawSHA256": "cdad5ea304db7944fbe490f4b046f6c89488754c2b1491f028268607a3b45b55",
+          "InvisibleActualTriangleCount": 20,
+          "VisibleActualTriangleCount": 16,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.37939,
+                -2.2975
+              ],
+              [
+                -8.29711,
+                -2.25
+              ]
+            ],
+            [
+              [
+                -8.37939,
+                2.2975
+              ],
+              [
+                -8.29711,
+                2.25
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:07": {
+          "RawSHA256": "029be4de1a9c3ee2800c995c307756380d6397bb08275a0eccb415a00e523e2a",
+          "InvisibleActualTriangleCount": 20,
+          "VisibleActualTriangleCount": 16,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.37939,
+                2.2975
+              ],
+              [
+                -8.29711,
+                2.25
+              ]
+            ],
+            [
+              [
+                -4.4,
+                4.5
+              ],
+              [
+                -4.4,
+                4.595
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        },
+        "Exhibit:TankRiverA:GlassPanel:08": {
+          "RawSHA256": "16bef03a726634e6102858cee72d55de78747757e8d3239759191c19499a5d73",
+          "InvisibleActualTriangleCount": 8,
+          "VisibleActualTriangleCount": 4,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.4,
+                4.5
+              ],
+              [
+                -4.4,
+                4.595
+              ]
+            ],
+            [
+              [
+                4.4,
+                4.5
+              ],
+              [
+                4.4,
+                4.595
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            7.2
+          ]
+        }
+      }
+    },
+    {
+      "TankId": "TankDeepA",
+      "Tier": "Near",
+      "ExactManifestSHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e",
+      "ActualRawTransparentPieces": 12,
+      "SharedInvisibleClosedVerticalSeamCount": 12,
+      "ExactDryArchSharedInvisibleSections": 0,
+      "NoVisibleActualSeamCapTriangles": true,
+      "ActualRawVisiblePaneAlpha": 0.022,
+      "ActualRawInvisibleCapAlpha": 0,
+      "RawMaskPositiveCutoffVerified": true,
+      "Rows": {
+        "Exhibit:TankDeepA:GlassPanel:01": {
+          "RawSHA256": "00853d9b7fe09a41160a2d6b30d24ac244160c0e53c7492e7188dc2204cedf4c",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                6.9715,
+                -4.025
+              ],
+              [
+                7.05378,
+                -4.0725
+              ]
+            ],
+            [
+              [
+                8.05,
+                0.0
+              ],
+              [
+                8.145,
+                0.0
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:02": {
+          "RawSHA256": "3f3e961191c920ae7e9994b99666f857c5928cadbc3e8110b3b8a14cdab506bd",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.025,
+                -6.9715
+              ],
+              [
+                4.0725,
+                -7.05378
+              ]
+            ],
+            [
+              [
+                6.9715,
+                -4.025
+              ],
+              [
+                7.05378,
+                -4.0725
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:03": {
+          "RawSHA256": "c9d21409b2b2f0ec77f69f94e1c60e080c435a47102c5ff12df2034367327d31",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                0.0,
+                -8.145
+              ],
+              [
+                0.0,
+                -8.05
+              ]
+            ],
+            [
+              [
+                4.025,
+                -6.9715
+              ],
+              [
+                4.0725,
+                -7.05378
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:04": {
+          "RawSHA256": "14537c47e718da4888ace9860a08b6e4b436d6db218c87cdbcfc9a4415d23a81",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.0725,
+                -7.05378
+              ],
+              [
+                -4.025,
+                -6.9715
+              ]
+            ],
+            [
+              [
+                0.0,
+                -8.145
+              ],
+              [
+                0.0,
+                -8.05
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:05": {
+          "RawSHA256": "25b8492f1fc6133decc86123ea584c092c2ba2908ae4dc6d5d3881809c5edcbb",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -7.05378,
+                -4.0725
+              ],
+              [
+                -6.9715,
+                -4.025
+              ]
+            ],
+            [
+              [
+                -4.0725,
+                -7.05378
+              ],
+              [
+                -4.025,
+                -6.9715
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:06": {
+          "RawSHA256": "8d3beeef8cda4dd47c46a7766d2762579d08e0af0851c1a2edcbf33494416be4",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.145,
+                -0.0
+              ],
+              [
+                -8.05,
+                -0.0
+              ]
+            ],
+            [
+              [
+                -7.05378,
+                -4.0725
+              ],
+              [
+                -6.9715,
+                -4.025
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:07": {
+          "RawSHA256": "c738feb098eb1c3fda4db7e27bfd1d86fd8b719af5955d35f2f02a2214ad7dd7",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.145,
+                -0.0
+              ],
+              [
+                -8.05,
+                -0.0
+              ]
+            ],
+            [
+              [
+                -7.05378,
+                4.0725
+              ],
+              [
+                -6.9715,
+                4.025
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:08": {
+          "RawSHA256": "0e3a5955aa2dd92ca51aab0c30f8df34a09260315d8d286da7c0acb6d37d03ba",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -7.05378,
+                4.0725
+              ],
+              [
+                -6.9715,
+                4.025
+              ]
+            ],
+            [
+              [
+                -4.0725,
+                7.05378
+              ],
+              [
+                -4.025,
+                6.9715
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:09": {
+          "RawSHA256": "fb495daf4d73a78e0e64b169b31082088c20c16c275600987916549672376e9c",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.0725,
+                7.05378
+              ],
+              [
+                -4.025,
+                6.9715
+              ]
+            ],
+            [
+              [
+                -0.0,
+                8.05
+              ],
+              [
+                -0.0,
+                8.145
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:10": {
+          "RawSHA256": "8dd1d0688e5596e5b9a4d05c2999ee95b5a008d3eb863eb56c9aae8f2045b0cb",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -0.0,
+                8.05
+              ],
+              [
+                -0.0,
+                8.145
+              ]
+            ],
+            [
+              [
+                4.025,
+                6.9715
+              ],
+              [
+                4.0725,
+                7.05378
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:11": {
+          "RawSHA256": "18c6ee110b4e174c95e0af2873d5b6e8696ff96afac8e47876cad14fde91d2ef",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.025,
+                6.9715
+              ],
+              [
+                4.0725,
+                7.05378
+              ]
+            ],
+            [
+              [
+                6.9715,
+                4.025
+              ],
+              [
+                7.05378,
+                4.0725
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:12": {
+          "RawSHA256": "746ee46031eba6b09c8ea89010acc733b1a1d079b524a0e1987fe4037bb0ab22",
+          "InvisibleActualTriangleCount": 44,
+          "VisibleActualTriangleCount": 40,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                6.9715,
+                4.025
+              ],
+              [
+                7.05378,
+                4.0725
+              ]
+            ],
+            [
+              [
+                8.05,
+                0.0
+              ],
+              [
+                8.145,
+                0.0
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        }
+      }
+    },
+    {
+      "TankId": "TankDeepA",
+      "Tier": "LOD1",
+      "ExactManifestSHA256": "62527d763757d5da1941e82b148234388d66ac75580f738bfb774dbadce9d70e",
+      "ActualRawTransparentPieces": 12,
+      "SharedInvisibleClosedVerticalSeamCount": 12,
+      "ExactDryArchSharedInvisibleSections": 0,
+      "NoVisibleActualSeamCapTriangles": true,
+      "ActualRawVisiblePaneAlpha": 0.022,
+      "ActualRawInvisibleCapAlpha": 0,
+      "RawMaskPositiveCutoffVerified": true,
+      "Rows": {
+        "Exhibit:TankDeepA:GlassPanel:01": {
+          "RawSHA256": "880b20ff656821677390ef91504a15ef8dc970f02001f2e686884e2c1aa30e98",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                6.9715,
+                -4.025
+              ],
+              [
+                7.05378,
+                -4.0725
+              ]
+            ],
+            [
+              [
+                8.05,
+                0.0
+              ],
+              [
+                8.145,
+                0.0
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:02": {
+          "RawSHA256": "2bd56f7145eb688c5dcc641ea1a832daf28a2f46dfaf4d9678909f2a1152b3be",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.025,
+                -6.9715
+              ],
+              [
+                4.0725,
+                -7.05378
+              ]
+            ],
+            [
+              [
+                6.9715,
+                -4.025
+              ],
+              [
+                7.05378,
+                -4.0725
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:03": {
+          "RawSHA256": "cc163afc2e6225e75280c18f217213bb1894ec45011845fd5413173f6f904503",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                0.0,
+                -8.145
+              ],
+              [
+                0.0,
+                -8.05
+              ]
+            ],
+            [
+              [
+                4.025,
+                -6.9715
+              ],
+              [
+                4.0725,
+                -7.05378
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:04": {
+          "RawSHA256": "2128d66d8667d28eb0f49b0b362b523bd302ad860ce6c1cb0b348cb84106d309",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.0725,
+                -7.05378
+              ],
+              [
+                -4.025,
+                -6.9715
+              ]
+            ],
+            [
+              [
+                0.0,
+                -8.145
+              ],
+              [
+                0.0,
+                -8.05
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:05": {
+          "RawSHA256": "af03e717c3ef5efe0356baf901be5b35d08148b47ab970798ee75d52070e2d45",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -7.05378,
+                -4.0725
+              ],
+              [
+                -6.9715,
+                -4.025
+              ]
+            ],
+            [
+              [
+                -4.0725,
+                -7.05378
+              ],
+              [
+                -4.025,
+                -6.9715
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:06": {
+          "RawSHA256": "dced0ea4fc1ab4adea80680d17ae5c35a3b442fddfa7944da88a89aec322dc72",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.145,
+                -0.0
+              ],
+              [
+                -8.05,
+                -0.0
+              ]
+            ],
+            [
+              [
+                -7.05378,
+                -4.0725
+              ],
+              [
+                -6.9715,
+                -4.025
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:07": {
+          "RawSHA256": "4a85f2e155a2613f7712f3632bc6d25e148f1b9048c494aafb44dd052fe6428a",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -8.145,
+                -0.0
+              ],
+              [
+                -8.05,
+                -0.0
+              ]
+            ],
+            [
+              [
+                -7.05378,
+                4.0725
+              ],
+              [
+                -6.9715,
+                4.025
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:08": {
+          "RawSHA256": "c6c533bd3f12202f9622f01f244a32e0c82d377576c009537ac1a2cba6e89421",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -7.05378,
+                4.0725
+              ],
+              [
+                -6.9715,
+                4.025
+              ]
+            ],
+            [
+              [
+                -4.0725,
+                7.05378
+              ],
+              [
+                -4.025,
+                6.9715
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:09": {
+          "RawSHA256": "080f2e0d6299067899fb7b8e9580cbb417dadb3f90f32725e34f77a7e0ce0bd8",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -4.0725,
+                7.05378
+              ],
+              [
+                -4.025,
+                6.9715
+              ]
+            ],
+            [
+              [
+                -0.0,
+                8.05
+              ],
+              [
+                -0.0,
+                8.145
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:10": {
+          "RawSHA256": "db4322358157a77ee7009c90f3c11f1fae0e1487829bb59badd5db1376452f13",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                -0.0,
+                8.05
+              ],
+              [
+                -0.0,
+                8.145
+              ]
+            ],
+            [
+              [
+                4.025,
+                6.9715
+              ],
+              [
+                4.0725,
+                7.05378
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:11": {
+          "RawSHA256": "1e3c6643976319069ad0274f89cdb1479e0652d5c2e61092dd97fd277ccd7413",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                4.025,
+                6.9715
+              ],
+              [
+                4.0725,
+                7.05378
+              ]
+            ],
+            [
+              [
+                6.9715,
+                4.025
+              ],
+              [
+                7.05378,
+                4.0725
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        },
+        "Exhibit:TankDeepA:GlassPanel:12": {
+          "RawSHA256": "bda3581fc1ff780dcc934b5721137ec5f65fe569efbfa088f6e2403d063ae805",
+          "InvisibleActualTriangleCount": 24,
+          "VisibleActualTriangleCount": 20,
+          "ExactInvisibleVerticalSeamsXZ": [
+            [
+              [
+                6.9715,
+                4.025
+              ],
+              [
+                7.05378,
+                4.0725
+              ]
+            ],
+            [
+              [
+                8.05,
+                0.0
+              ],
+              [
+                8.145,
+                0.0
+              ]
+            ]
+          ],
+          "ExactInvisibleHorizontalCapPlanesY": [
+            1.396,
+            8.7
+          ]
+        }
+      }
+    }
+  ]
+}

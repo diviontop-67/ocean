@@ -1,0 +1,128 @@
+[
+  {
+    "OldExactNativeArtRoot": [
+      -112,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": null,
+    "ExistingRootHasActualGroundSupport": false
+  },
+  {
+    "OldExactNativeArtRoot": [
+      -112,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": null,
+    "ExistingRootHasActualGroundSupport": false
+  },
+  {
+    "OldExactNativeArtRoot": [
+      -78,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": -7.450580596923828e-09,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      -78,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": null,
+    "ExistingRootHasActualGroundSupport": false
+  },
+  {
+    "OldExactNativeArtRoot": [
+      -39,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": 7.450580596923828e-09,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      -39,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": 0.0,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      0,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": 0.0,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      0,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": 0.0,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      39,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": -7.450580596923828e-09,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      39,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": -7.450580596923828e-09,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      78,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": 7.450580596923828e-09,
+    "ExistingRootHasActualGroundSupport": true
+  },
+  {
+    "OldExactNativeArtRoot": [
+      78,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": null,
+    "ExistingRootHasActualGroundSupport": false
+  },
+  {
+    "OldExactNativeArtRoot": [
+      112,
+      0,
+      -102
+    ],
+    "PreviousActualGroundYAtRoot": null,
+    "ExistingRootHasActualGroundSupport": false
+  },
+  {
+    "OldExactNativeArtRoot": [
+      112,
+      0,
+      102
+    ],
+    "PreviousActualGroundYAtRoot": null,
+    "ExistingRootHasActualGroundSupport": false
+  }
+]

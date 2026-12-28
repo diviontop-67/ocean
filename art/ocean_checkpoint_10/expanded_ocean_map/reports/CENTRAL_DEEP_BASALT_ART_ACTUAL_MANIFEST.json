@@ -1,0 +1,121 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoCanonicalOrGameplayChange": true,
+  "Assets": [
+    {
+      "Key": "Terrain_JointedBasaltEscarpment_A",
+      "Tier": "Near",
+      "GLB": "models/Terrain_JointedBasaltEscarpment_A.glb",
+      "GLBSHA256": "10bf7c4c536ddcb238097fb582cb58e6bb63ec1053728dc0e90c1d8037e34f4c",
+      "GLBBytes": 455960,
+      "EditableBlend": "models/Terrain_JointedBasaltEscarpment_A.blend",
+      "EditableBlendSHA256": "d33e075bdd995a16221ea7ac848d8b872c8d6cf8598c3429116581e9e622340d",
+      "Triangles": 6552,
+      "MaxMeshTriangles": 4112,
+      "GameMeshTriangles": {
+        "Terrain_JointedBasaltEscarpment_A_Rock": 2440,
+        "Terrain_JointedBasaltEscarpment_A_Life": 4112
+      },
+      "EditableLeaves": 112,
+      "ActualBoundsBlender": [
+        [
+          -15.751959800720215,
+          -4.57339334487915,
+          -0.03999999910593033
+        ],
+        [
+          15.606499671936035,
+          4.317325115203857,
+          29.899999618530273
+        ]
+      ],
+      "HorizontalRadius": 15.781390458339143,
+      "HeightAboveBed": 29.899999618530273,
+      "MinY": -0.03999999910593033,
+      "DegenerateTriangles": 0,
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActualMaterialCount": 15,
+      "ActualProposedPlacementMeta": {
+        "SourceCandidatePositionRoblox": [
+          10,
+          -124.96,
+          530
+        ],
+        "SourceCandidateYawDeg": 60,
+        "SourceCandidateScale": 1,
+        "OrientedLocalHalfXZ": [
+          16,
+          4.8
+        ],
+        "ReservedHeight": 32,
+        "NoGameplayAuthority": true,
+        "EcologyVisualOnly": "Stylized fictional coldwater benthic colonies on basalt hard substrate",
+        "Research": [
+          "https://oceanexplorer.noaa.gov/expedition-feature/19deepsearch-background-canyons/",
+          "https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-coral-habitat"
+        ]
+      },
+      "FreshGLTFReimportPASS": true,
+      "ActualFreshReimportBoundsError": 0.0
+    },
+    {
+      "Key": "Terrain_JointedBasaltEscarpment_A_LOD1",
+      "Tier": "LOD1",
+      "GLB": "models/Terrain_JointedBasaltEscarpment_A_LOD1.glb",
+      "GLBSHA256": "80a8b0c96b41d919db4b7a7f9bbf5ac718bca31429a42078f911e4c3587ab5f1",
+      "GLBBytes": 216684,
+      "EditableBlend": "models/Terrain_JointedBasaltEscarpment_A_LOD1.blend",
+      "EditableBlendSHA256": "ef42a25558dfe9a6eb3284fc7cc5ade9c57b70ed4c04ae12c599771c514f47f8",
+      "Triangles": 2988,
+      "MaxMeshTriangles": 1596,
+      "GameMeshTriangles": {
+        "Terrain_JointedBasaltEscarpment_A_LOD1_Rock": 1596,
+        "Terrain_JointedBasaltEscarpment_A_LOD1_Life": 1392
+      },
+      "EditableLeaves": 58,
+      "ActualBoundsBlender": [
+        [
+          -15.686631202697754,
+          -4.447892665863037,
+          -0.03999999910593033
+        ],
+        [
+          15.594456672668457,
+          4.399969577789307,
+          29.899999618530273
+        ]
+      ],
+      "HorizontalRadius": 15.709914812631624,
+      "HeightAboveBed": 29.899999618530273,
+      "MinY": -0.03999999910593033,
+      "DegenerateTriangles": 0,
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActualMaterialCount": 15,
+      "ActualProposedPlacementMeta": {
+        "SourceCandidatePositionRoblox": [
+          10,
+          -124.96,
+          530
+        ],
+        "SourceCandidateYawDeg": 60,
+        "SourceCandidateScale": 1,
+        "OrientedLocalHalfXZ": [
+          16,
+          4.8
+        ],
+        "ReservedHeight": 32,
+        "NoGameplayAuthority": true,
+        "EcologyVisualOnly": "Stylized fictional coldwater benthic colonies on basalt hard substrate",
+        "Research": [
+          "https://oceanexplorer.noaa.gov/expedition-feature/19deepsearch-background-canyons/",
+          "https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-coral-habitat"
+        ]
+      },
+      "FreshGLTFReimportPASS": true,
+      "ActualFreshReimportBoundsError": 0.0
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "Schema": "ActualCommonIslandPublicMarketAssemblyV1",
+  "ActualPredecessorCommonAssemblyManifestSHA256": "de39258114624ea81751b6d00d95654239c99d16ff560b0a957b8d226507a188",
+  "ExactCurrentPublicPlanSHA256": "89c8740884e3935ca37bab5f546a7af74acaa54ad77033ef1c64496bc81c0428",
+  "ActualGLBPlacements": [
+    {
+      "ExactRelativeGLBPath": "island_village_refit/models/StormglassIslandBase.glb",
+      "SHA256": "7ceb7cb06456b5bb09fc360c76dfd127ee19f80c4d9f85669f9cf9d7c8ea0378",
+      "PositionNormalizedRobloxXYZ": [
+        0,
+        0,
+        0
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "OriginalHomelyIsland"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shop_compact_revision/assets/IslandResearchKiosk.glb",
+      "SHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "PositionNormalizedRobloxXYZ": [
+        -120,
+        0,
+        -9
+      ],
+      "YawDegrees": -90,
+      "Scale": 1,
+      "Tag": "IslandResearchKiosk"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shop_compact_revision/assets/IslandServiceKiosk.glb",
+      "SHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "PositionNormalizedRobloxXYZ": [
+        -120,
+        0,
+        9
+      ],
+      "YawDegrees": -90,
+      "Scale": 1,
+      "Tag": "IslandServiceKiosk"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/AquaForgeHangar.glb",
+      "SHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "PositionNormalizedRobloxXYZ": [
+        146,
+        0,
+        0
+      ],
+      "YawDegrees": 90,
+      "Scale": 1,
+      "Tag": "ApprovedAquaPort"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/LaunchDockSegment.glb",
+      "SHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "PositionNormalizedRobloxXYZ": [
+        172,
+        0,
+        0
+      ],
+      "YawDegrees": 90,
+      "Scale": 1,
+      "Tag": "LaunchDock0"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/LaunchDockSegment.glb",
+      "SHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "PositionNormalizedRobloxXYZ": [
+        184,
+        0,
+        0
+      ],
+      "YawDegrees": 90,
+      "Scale": 1,
+      "Tag": "LaunchDock1"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/LaunchDockSegment.glb",
+      "SHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "PositionNormalizedRobloxXYZ": [
+        196,
+        0,
+        0
+      ],
+      "YawDegrees": 90,
+      "Scale": 1,
+      "Tag": "LaunchDock2"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/LaunchDockSegment.glb",
+      "SHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "PositionNormalizedRobloxXYZ": [
+        208,
+        0,
+        0
+      ],
+      "YawDegrees": 90,
+      "Scale": 1,
+      "Tag": "LaunchDock3"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        -112,
+        0,
+        -102
+      ],
+      "YawDegrees": 37.24225668350351,
+      "Scale": 1.0,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        -109,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        -112,
+        0,
+        102
+      ],
+      "YawDegrees": 37.24225668350351,
+      "Scale": 1.0,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        -109,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        -78,
+        0,
+        -102
+      ],
+      "YawDegrees": 74.48451336700703,
+      "Scale": 1.1,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        -75,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        -78,
+        0,
+        102
+      ],
+      "YawDegrees": 74.48451336700703,
+      "Scale": 1.1,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        -75,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        -39,
+        0,
+        -102
+      ],
+      "YawDegrees": 111.72677005051054,
+      "Scale": 0.9,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        -36,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        -39,
+        0,
+        102
+      ],
+      "YawDegrees": 111.72677005051054,
+      "Scale": 0.9,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        -36,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        0,
+        0,
+        -102
+      ],
+      "YawDegrees": 148.96902673401405,
+      "Scale": 1.0,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        3,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        0,
+        0,
+        102
+      ],
+      "YawDegrees": 148.96902673401405,
+      "Scale": 1.0,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        3,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        39,
+        0,
+        -102
+      ],
+      "YawDegrees": 186.21128341751756,
+      "Scale": 1.1,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        42,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        39,
+        0,
+        102
+      ],
+      "YawDegrees": 186.21128341751756,
+      "Scale": 1.1,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        42,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        78,
+        0,
+        -102
+      ],
+      "YawDegrees": 223.45354010102108,
+      "Scale": 0.9,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        81,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        78,
+        0,
+        102
+      ],
+      "YawDegrees": 223.45354010102108,
+      "Scale": 0.9,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        81,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        112,
+        0,
+        -102
+      ],
+      "YawDegrees": 260.69579678452453,
+      "Scale": 1.0,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        115,
+        0,
+        -100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "PositionNormalizedRobloxXYZ": [
+        112,
+        0,
+        102
+      ],
+      "YawDegrees": 260.69579678452453,
+      "Scale": 1.0,
+      "Tag": "NativePalm"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "PositionNormalizedRobloxXYZ": [
+        115,
+        0,
+        100
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.2,
+      "Tag": "NativeShrub"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        -102,
+        0,
+        -11.8
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        -102,
+        0,
+        11.8
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        -64,
+        0,
+        -11.8
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        -64,
+        0,
+        11.8
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        -25,
+        0,
+        -11.8
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        -25,
+        0,
+        11.8
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        25,
+        0,
+        -11.8
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        25,
+        0,
+        11.8
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        64,
+        0,
+        -11.8
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        64,
+        0,
+        11.8
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        102,
+        0,
+        -11.8
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "PositionNormalizedRobloxXYZ": [
+        102,
+        0,
+        11.8
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeLamp"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandBench_A.glb",
+      "SHA256": "0273bbe32825458100433eb5f32520b5b67ff96bb3fc63fd4b450e29c2d2e027",
+      "PositionNormalizedRobloxXYZ": [
+        -104,
+        0,
+        -8.4
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeBench"
+    },
+    {
+      "ExactRelativeGLBPath": "island_shared/models/IslandBench_A.glb",
+      "SHA256": "0273bbe32825458100433eb5f32520b5b67ff96bb3fc63fd4b450e29c2d2e027",
+      "PositionNormalizedRobloxXYZ": [
+        -104,
+        0,
+        8.4
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "NativeBench"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/HarborBuoy_A.glb",
+      "SHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "PositionNormalizedRobloxXYZ": [
+        182,
+        -3,
+        -12
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeHarborBuoy"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/HarborBuoy_A.glb",
+      "SHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "PositionNormalizedRobloxXYZ": [
+        182,
+        -3,
+        12
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeHarborBuoy"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/HarborBuoy_A.glb",
+      "SHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "PositionNormalizedRobloxXYZ": [
+        202,
+        -3,
+        -12
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeHarborBuoy"
+    },
+    {
+      "ExactRelativeGLBPath": "landmarks_and_capture/assets/HarborBuoy_A.glb",
+      "SHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "PositionNormalizedRobloxXYZ": [
+        202,
+        -3,
+        12
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "NativeHarborBuoy"
+    },
+    {
+      "ExactRelativeGLBPath": "island_public_market_completion/models/PublicMerchantCanopy_FrameDealer.glb",
+      "SHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "PositionNormalizedRobloxXYZ": [
+        -88,
+        0,
+        -10
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "PublicMerchantCanopy_FrameDealer"
+    },
+    {
+      "ExactRelativeGLBPath": "island_public_market_completion/models/PublicMerchantCanopy_FrameEngineer.glb",
+      "SHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "PositionNormalizedRobloxXYZ": [
+        -29,
+        0,
+        10
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "PublicMerchantCanopy_FrameEngineer"
+    },
+    {
+      "ExactRelativeGLBPath": "island_public_market_completion/models/PublicMerchantCanopy_UtilityDealer.glb",
+      "SHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "PositionNormalizedRobloxXYZ": [
+        29,
+        0,
+        -10
+      ],
+      "YawDegrees": 180,
+      "Scale": 1,
+      "Tag": "PublicMerchantCanopy_UtilityDealer"
+    },
+    {
+      "ExactRelativeGLBPath": "island_public_market_completion/models/PublicMerchantCanopy_GearDealer.glb",
+      "SHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "PositionNormalizedRobloxXYZ": [
+        88,
+        0,
+        10
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "PublicMerchantCanopy_GearDealer"
+    },
+    {
+      "ExactRelativeGLBPath": "island_public_market_completion/models/IslandPublicPathInlays.glb",
+      "SHA256": "74fc01f4411aed16bb9988f00d4b1bcde694e8abce91fb48dd005e197344afdc",
+      "PositionNormalizedRobloxXYZ": [
+        0,
+        0,
+        0
+      ],
+      "YawDegrees": 0,
+      "Scale": 1,
+      "Tag": "IslandPublicPathInlays"
+    }
+  ],
+  "ActualModelPlacementCount": 59,
+  "NativeGroundPrimitivesSource": [
+    {
+      "Name": "HangarPeninsula",
+      "Position": [
+        149,
+        -0.15,
+        0
+      ],
+      "Size": [
+        40,
+        0.5,
+        36
+      ]
+    },
+    {
+      "Name": "LaunchApproach",
+      "Position": [
+        132,
+        0.12,
+        0
+      ],
+      "Size": [
+        26,
+        0.26,
+        19
+      ]
+    }
+  ],
+  "PrivatePlotReservesUnmodified": [
+    {
+      "Id": "Plot01",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -114,
+        17,
+        -42,
+        99
+      ],
+      "Entrance": [
+        -78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot02",
+      "Center": [
+        0,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -36,
+        17,
+        36,
+        99
+      ],
+      "Entrance": [
+        0,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot03",
+      "Center": [
+        78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        42,
+        17,
+        114,
+        99
+      ],
+      "Entrance": [
+        78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot04",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -114,
+        -99,
+        -42,
+        -17
+      ],
+      "Entrance": [
+        -78,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot05",
+      "Center": [
+        0,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -36,
+        -99,
+        36,
+        -17
+      ],
+      "Entrance": [
+        0,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot06",
+      "Center": [
+        78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        42,
+        -99,
+        114,
+        -17
+      ],
+      "Entrance": [
+        78,
+        -17.799999999999997
+      ]
+    }
+  ],
+  "UnifiedPrivateShellNotYetAuthoredInThisScene": true,
+  "NativeStudioTested": false,
+  "NoFabricatedNativeAvatar": true,
+  "NativeActualAvatarFactorySource": {
+    "ActualRuntimeFactory": "VisitorAvatarFactory genuine R15 required by current source MerchantAvatarReady",
+    "FactorySourceSHA256": "04c7fbedaf6c7c5ba14ac2a82275306c72788da23ac0a2c3e56b0e553b4aabad",
+    "InteractionContextSourceSHA256": "d5c424c8fa8a118c138861b8921eb099ec487ca5c4789fddf0f37a1e5134ec63",
+    "NoFabricatedNPCVisualReadiness": true,
+    "NoR6NativeClaim": true,
+    "ResearchServicesPreserveExactApprovedCompactShopAssets": true
+  },
+  "ArtistSceneSHA256": "f9ad74781b9541d037aa05efb930764cc82cda19cd3c658a374909711d96dd35"
+}

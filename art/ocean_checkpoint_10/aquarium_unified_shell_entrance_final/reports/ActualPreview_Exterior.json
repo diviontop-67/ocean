@@ -1,0 +1,2450 @@
+{
+  "ShellSourceSHA256": "af47211faf34f4e8054d1b87baa943013751ecfd14aeb39be0fc3bef2638b6ce",
+  "Stage": "Exterior",
+  "ActualVisibleShellPieces": [
+    "StarterHall:Bay:01_01:RoofSection",
+    "StarterHall:Bay:01_01:RoofFrame",
+    "StarterHall:Bay:01_02:RoofSection",
+    "StarterHall:Bay:01_02:RoofFrame",
+    "StarterHall:Bay:01_03:RoofSection",
+    "StarterHall:Bay:01_03:RoofFrame",
+    "StarterHall:Bay:02_01:RoofSection",
+    "StarterHall:Bay:02_01:RoofFrame",
+    "StarterHall:Bay:02_02:RoofSection",
+    "StarterHall:Bay:02_02:RoofFrame",
+    "StarterHall:Bay:02_03:RoofSection",
+    "StarterHall:Bay:02_03:RoofFrame",
+    "ReefWing:Bay:01_01:RoofSection",
+    "ReefWing:Bay:01_01:RoofFrame",
+    "ReefWing:Bay:01_02:RoofSection",
+    "ReefWing:Bay:01_02:RoofFrame",
+    "ReefWing:Bay:02_01:RoofSection",
+    "ReefWing:Bay:02_01:RoofFrame",
+    "ReefWing:Bay:02_02:RoofSection",
+    "ReefWing:Bay:02_02:RoofFrame",
+    "BrineGallery:Bay:01_01:RoofSection",
+    "BrineGallery:Bay:01_01:RoofFrame",
+    "BrineGallery:Bay:01_02:RoofSection",
+    "BrineGallery:Bay:01_02:RoofFrame",
+    "BrineGallery:Bay:02_01:RoofSection",
+    "BrineGallery:Bay:02_01:RoofFrame",
+    "BrineGallery:Bay:02_02:RoofSection",
+    "BrineGallery:Bay:02_02:RoofFrame",
+    "RiverGallery:Bay:01_01:RoofSection",
+    "RiverGallery:Bay:01_01:RoofFrame",
+    "RiverGallery:Bay:01_02:RoofSection",
+    "RiverGallery:Bay:01_02:RoofFrame",
+    "RiverGallery:Bay:02_01:RoofSection",
+    "RiverGallery:Bay:02_01:RoofFrame",
+    "RiverGallery:Bay:02_02:RoofSection",
+    "RiverGallery:Bay:02_02:RoofFrame",
+    "RiverGallery:Bay:03_01:RoofSection",
+    "RiverGallery:Bay:03_01:RoofFrame",
+    "RiverGallery:Bay:03_02:RoofSection",
+    "RiverGallery:Bay:03_02:RoofFrame",
+    "ApexHall:Bay:01_01:RoofSection",
+    "ApexHall:Bay:01_01:RoofFrame",
+    "ApexHall:Bay:01_02:RoofSection",
+    "ApexHall:Bay:01_02:RoofFrame",
+    "ApexHall:Bay:02_01:RoofSection",
+    "ApexHall:Bay:02_01:RoofFrame",
+    "ApexHall:Bay:02_02:RoofSection",
+    "ApexHall:Bay:02_02:RoofFrame",
+    "ApexHall:Bay:03_01:RoofSection",
+    "ApexHall:Bay:03_01:RoofFrame",
+    "ApexHall:Bay:03_02:RoofSection",
+    "ApexHall:Bay:03_02:RoofFrame",
+    "DeepDome:Bay:01_01:RoofSection",
+    "DeepDome:Bay:01_01:RoofFrame",
+    "DeepDome:Bay:01_02:RoofSection",
+    "DeepDome:Bay:01_02:RoofFrame",
+    "DeepDome:Bay:02_01:RoofSection",
+    "DeepDome:Bay:02_01:RoofFrame",
+    "DeepDome:Bay:02_02:RoofSection",
+    "DeepDome:Bay:02_02:RoofFrame",
+    "DeepDome:Bay:03_01:RoofSection",
+    "DeepDome:Bay:03_01:RoofFrame",
+    "DeepDome:Bay:03_02:RoofSection",
+    "DeepDome:Bay:03_02:RoofFrame",
+    "Shell:Post:h:-33.8900:-33.8500",
+    "Shell:Post:h:-24.5000:-33.8500",
+    "Shell:Post:h:-23.0000:-33.8500",
+    "Shell:Post:h:-15.0000:-33.8500",
+    "Shell:Post:h:-12.0000:-33.8500",
+    "Shell:Post:h:-5.0000:-33.8500",
+    "Shell:Post:h:-4.1100:-33.8500",
+    "Shell:Post:h:4.1100:-33.8500",
+    "Shell:Post:h:5.0000:-33.8500",
+    "Shell:Post:h:12.0000:-33.8500",
+    "Shell:Post:h:15.0000:-33.8500",
+    "Shell:Post:h:23.0000:-33.8500",
+    "Shell:Post:h:24.5000:-33.8500",
+    "Shell:Post:h:33.8900:-33.8500",
+    "Shell:Post:h:-33.8900:35.8500",
+    "Shell:Post:h:-24.5000:35.8500",
+    "Shell:Post:h:-23.0000:35.8500",
+    "Shell:Post:h:-15.0000:35.8500",
+    "Shell:Post:h:-12.0000:35.8500",
+    "Shell:Post:h:-5.0000:35.8500",
+    "Shell:Post:h:0.0000:35.8500",
+    "Shell:Post:h:5.0000:35.8500",
+    "Shell:Post:h:12.0000:35.8500",
+    "Shell:Post:h:15.0000:35.8500",
+    "Shell:Post:h:23.0000:35.8500",
+    "Shell:Post:h:24.5000:35.8500",
+    "Shell:Post:h:33.8900:35.8500",
+    "Shell:Post:v:-33.8500:-33.8900",
+    "Shell:Post:v:-33.8500:-26.7500",
+    "Shell:Post:v:-33.8500:-19.5000",
+    "Shell:Post:v:-33.8500:-12.2500",
+    "Shell:Post:v:-33.8500:-5.0000",
+    "Shell:Post:v:-33.8500:1.8333",
+    "Shell:Post:v:-33.8500:8.6667",
+    "Shell:Post:v:-33.8500:15.5000",
+    "Shell:Post:v:-33.8500:22.3333",
+    "Shell:Post:v:-33.8500:29.1667",
+    "Shell:Post:v:-33.8500:35.8900",
+    "Shell:Post:v:33.8500:-33.8900",
+    "Shell:Post:v:33.8500:-26.7500",
+    "Shell:Post:v:33.8500:-19.5000",
+    "Shell:Post:v:33.8500:-12.2500",
+    "Shell:Post:v:33.8500:-5.0000",
+    "Shell:Post:v:33.8500:1.8333",
+    "Shell:Post:v:33.8500:8.6667",
+    "Shell:Post:v:33.8500:15.5000",
+    "Shell:Post:v:33.8500:22.3333",
+    "Shell:Post:v:33.8500:29.1667",
+    "Shell:Post:v:33.8500:35.8900",
+    "Shell:Post:h:-33.8900:-5.0000",
+    "Shell:Post:h:-26.9100:-5.0000",
+    "Shell:Post:h:-21.0900:-5.0000",
+    "Shell:Post:h:-15.0000:-5.0000",
+    "Shell:Post:h:-12.0000:-5.0000",
+    "Shell:Post:h:-5.0000:-5.0000",
+    "Shell:Post:h:-2.9100:-5.0000",
+    "Shell:Post:h:2.9100:-5.0000",
+    "Shell:Post:h:5.0000:-5.0000",
+    "Shell:Post:h:12.0000:-5.0000",
+    "Shell:Post:h:15.0000:-5.0000",
+    "Shell:Post:h:21.0900:-5.0000",
+    "Shell:Post:h:26.9100:-5.0000",
+    "Shell:Post:h:33.8900:-5.0000",
+    "Shell:Post:v:-15.0000:-33.8900",
+    "Shell:Post:v:-15.0000:-27.9000",
+    "Shell:Post:v:-15.0000:-21.9100",
+    "Shell:Post:v:-15.0000:-16.0900",
+    "Shell:Post:v:-15.0000:-10.6000",
+    "Shell:Post:v:-15.0000:-5.1100",
+    "Shell:Post:v:15.0000:-33.8900",
+    "Shell:Post:v:15.0000:-27.9000",
+    "Shell:Post:v:15.0000:-21.9100",
+    "Shell:Post:v:15.0000:-16.0900",
+    "Shell:Post:v:15.0000:-10.6000",
+    "Shell:Post:v:15.0000:-5.1100",
+    "Shell:Post:v:-12.0000:-4.8900",
+    "Shell:Post:v:-12.0000:1.8333",
+    "Shell:Post:v:-12.0000:8.6667",
+    "Shell:Post:v:-12.0000:15.5000",
+    "Shell:Post:v:-12.0000:22.3333",
+    "Shell:Post:v:-12.0000:29.0900",
+    "Shell:Post:v:-12.0000:34.9100",
+    "Shell:Post:v:-12.0000:35.8900",
+    "Shell:Post:v:12.0000:-4.8900",
+    "Shell:Post:v:12.0000:1.8333",
+    "Shell:Post:v:12.0000:8.6667",
+    "Shell:Post:v:12.0000:15.5000",
+    "Shell:Post:v:12.0000:22.3333",
+    "Shell:Post:v:12.0000:29.0900",
+    "Shell:Post:v:12.0000:34.9100",
+    "Shell:Post:v:12.0000:35.8900",
+    "Shell:Span:001:HeaderBeam",
+    "Shell:Span:001:GlassPane",
+    "Shell:Span:002:HeaderBeam",
+    "Shell:Span:002:WallPanel",
+    "Shell:Span:003:HeaderBeam",
+    "Shell:Span:003:GlassPane",
+    "Shell:Span:004:HeaderBeam",
+    "Shell:Span:004:GlassPane",
+    "Shell:Span:005:HeaderBeam",
+    "Shell:Span:005:GlassPane",
+    "Shell:Span:006:HeaderBeam",
+    "Shell:Span:006:WallPanel",
+    "Shell:Span:007:HeaderBeam",
+    "Shell:Span:007:WallPanel",
+    "Shell:Span:008:HeaderBeam",
+    "Shell:Span:008:GlassPane",
+    "Shell:Span:009:HeaderBeam",
+    "Shell:Span:009:GlassPane",
+    "Shell:Span:010:HeaderBeam",
+    "Shell:Span:010:GlassPane",
+    "Shell:Span:011:HeaderBeam",
+    "Shell:Span:011:WallPanel",
+    "Shell:Span:012:HeaderBeam",
+    "Shell:Span:012:GlassPane",
+    "Shell:Span:013:HeaderBeam",
+    "Shell:Span:013:WallPanel",
+    "Shell:Span:014:HeaderBeam",
+    "Shell:Span:014:WallPanel",
+    "Shell:Span:015:HeaderBeam",
+    "Shell:Span:015:WallPanel",
+    "Shell:Span:016:HeaderBeam",
+    "Shell:Span:016:WallPanel",
+    "Shell:Span:017:HeaderBeam",
+    "Shell:Span:017:WallPanel",
+    "Shell:Span:018:HeaderBeam",
+    "Shell:Span:018:WallPanel",
+    "Shell:Span:019:HeaderBeam",
+    "Shell:Span:019:WallPanel",
+    "Shell:Span:020:HeaderBeam",
+    "Shell:Span:020:WallPanel",
+    "Shell:Span:021:HeaderBeam",
+    "Shell:Span:021:WallPanel",
+    "Shell:Span:022:HeaderBeam",
+    "Shell:Span:022:WallPanel",
+    "Shell:Span:023:HeaderBeam",
+    "Shell:Span:023:WallPanel",
+    "Shell:Span:024:HeaderBeam",
+    "Shell:Span:024:WallPanel",
+    "Shell:Span:025:HeaderBeam",
+    "Shell:Span:025:GlassPane",
+    "Shell:Span:026:HeaderBeam",
+    "Shell:Span:026:GlassPane",
+    "Shell:Span:027:HeaderBeam",
+    "Shell:Span:027:GlassPane",
+    "Shell:Span:028:HeaderBeam",
+    "Shell:Span:028:GlassPane",
+    "Shell:Span:029:HeaderBeam",
+    "Shell:Span:029:GlassPane",
+    "Shell:Span:030:HeaderBeam",
+    "Shell:Span:030:GlassPane",
+    "Shell:Span:031:HeaderBeam",
+    "Shell:Span:031:GlassPane",
+    "Shell:Span:032:HeaderBeam",
+    "Shell:Span:032:GlassPane",
+    "Shell:Span:033:HeaderBeam",
+    "Shell:Span:033:GlassPane",
+    "Shell:Span:034:HeaderBeam",
+    "Shell:Span:034:GlassPane",
+    "Shell:Span:035:HeaderBeam",
+    "Shell:Span:035:GlassPane",
+    "Shell:Span:036:HeaderBeam",
+    "Shell:Span:036:GlassPane",
+    "Shell:Span:037:HeaderBeam",
+    "Shell:Span:037:GlassPane",
+    "Shell:Span:038:HeaderBeam",
+    "Shell:Span:038:GlassPane",
+    "Shell:Span:039:HeaderBeam",
+    "Shell:Span:039:GlassPane",
+    "Shell:Span:040:HeaderBeam",
+    "Shell:Span:040:GlassPane",
+    "Shell:Span:041:HeaderBeam",
+    "Shell:Span:041:GlassPane",
+    "Shell:Span:042:HeaderBeam",
+    "Shell:Span:042:GlassPane",
+    "Shell:Span:043:HeaderBeam",
+    "Shell:Span:043:GlassPane",
+    "Shell:Span:044:HeaderBeam",
+    "Shell:Span:044:GlassPane",
+    "Shell:Span:045:HeaderBeam",
+    "Shell:Span:045:WallPanel",
+    "Shell:Span:046:HeaderBeam",
+    "Shell:Span:046:WallPanel",
+    "Shell:Span:047:HeaderBeam",
+    "Shell:Span:047:WallPanel",
+    "Shell:Span:048:HeaderBeam",
+    "Shell:Span:048:WallPanel",
+    "Shell:Span:049:HeaderBeam",
+    "Shell:Span:049:WallPanel",
+    "Shell:Span:050:HeaderBeam",
+    "Shell:Span:050:WallPanel",
+    "Shell:Span:051:HeaderBeam",
+    "Shell:Span:051:WallPanel",
+    "Shell:Span:052:HeaderBeam",
+    "Shell:Span:052:WallPanel",
+    "Shell:Span:053:HeaderBeam",
+    "Shell:Span:053:WallPanel",
+    "Shell:Span:054:HeaderBeam",
+    "Shell:Span:054:WallPanel",
+    "Shell:Span:055:HeaderBeam",
+    "Shell:Span:055:WallPanel",
+    "Shell:Span:056:HeaderBeam",
+    "Shell:Span:056:WallPanel",
+    "Shell:Span:057:HeaderBeam",
+    "Shell:Span:057:WallPanel",
+    "Shell:Span:058:HeaderBeam",
+    "Shell:Span:058:WallPanel",
+    "Shell:Span:059:HeaderBeam",
+    "Shell:Span:059:WallPanel",
+    "Shell:Span:060:HeaderBeam",
+    "Shell:Span:060:WallPanel",
+    "Shell:Span:061:HeaderBeam",
+    "Shell:Span:061:WallPanel",
+    "Shell:Span:062:HeaderBeam",
+    "Shell:Span:062:WallPanel",
+    "Shell:Span:063:HeaderBeam",
+    "Shell:Span:063:WallPanel",
+    "Shell:Span:064:HeaderBeam",
+    "Shell:Span:064:WallPanel",
+    "Shell:Span:065:HeaderBeam",
+    "Shell:Span:065:WallPanel",
+    "Shell:Span:066:HeaderBeam",
+    "Shell:Span:066:WallPanel",
+    "Shell:Span:067:HeaderBeam",
+    "Shell:Span:067:WallPanel",
+    "Shell:Span:068:HeaderBeam",
+    "Shell:Span:068:WallPanel",
+    "Shell:Span:069:HeaderBeam",
+    "Shell:Span:069:WallPanel",
+    "Shell:Span:070:HeaderBeam",
+    "Shell:Span:070:WallPanel",
+    "Shell:Span:071:HeaderBeam",
+    "Shell:Span:071:WallPanel",
+    "Shell:Span:072:HeaderBeam",
+    "Shell:Span:072:WallPanel",
+    "Shell:Span:073:HeaderBeam",
+    "Shell:Span:073:WallPanel",
+    "Shell:Span:074:HeaderBeam",
+    "Shell:Span:074:WallPanel",
+    "Portal:Entry:Frame",
+    "Portal:Entry:LeftDoorLeaf",
+    "Portal:Entry:RightDoorLeaf",
+    "Portal:Starter_Reef:Frame",
+    "Portal:Starter_Reef:LeftDoorLeaf",
+    "Portal:Starter_Reef:RightDoorLeaf",
+    "Portal:Starter_Brine:Frame",
+    "Portal:Starter_Brine:LeftDoorLeaf",
+    "Portal:Starter_Brine:RightDoorLeaf",
+    "Portal:Starter_Apex:Frame",
+    "Portal:Starter_Apex:LeftDoorLeaf",
+    "Portal:Starter_Apex:RightDoorLeaf",
+    "Portal:Reef_River:Frame",
+    "Portal:Reef_River:LeftDoorLeaf",
+    "Portal:Reef_River:RightDoorLeaf",
+    "Portal:Brine_Deep:Frame",
+    "Portal:Brine_Deep:LeftDoorLeaf",
+    "Portal:Brine_Deep:RightDoorLeaf",
+    "Portal:River_Apex_Rear:Frame",
+    "Portal:River_Apex_Rear:LeftDoorLeaf",
+    "Portal:River_Apex_Rear:RightDoorLeaf",
+    "Portal:Apex_Deep_Rear:Frame",
+    "Portal:Apex_Deep_Rear:LeftDoorLeaf",
+    "Portal:Apex_Deep_Rear:RightDoorLeaf"
+  ],
+  "ActualContextArt": [
+    {
+      "label": "ApexHall:Bay:01_01:FloorTile:01",
+      "RawSHA256": "12ddd71c0d91f634b3c2967a190e751f1946b9910bad60dd5d6cf10f6be9224f",
+      "PlotOrigin": [
+        -9.0,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_01:FloorTile:02",
+      "RawSHA256": "66b4e5a2bc5b97b7a721bbce1d18b65323cb8551221b95177eb57395e7536515",
+      "PlotOrigin": [
+        -3.0,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_01:FloorTile:03",
+      "RawSHA256": "16d6c31daad7955890ae2864733f532c53b1b7341ef3869a966025c7ffbed079",
+      "PlotOrigin": [
+        -9.0,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_01:FloorTile:04",
+      "RawSHA256": "e000452e4509c4d57b13ccf05dcf9d22f97a82ae04d7815877a6ff05d8c79df0",
+      "PlotOrigin": [
+        -3.0,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_01:Foundation",
+      "RawSHA256": "5407b139b333bf7ad2ca69b6470f967e00a8d3b71312d6a07cfd315c5f85b4cd",
+      "PlotOrigin": [
+        -6.0,
+        0,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_02:FloorTile:01",
+      "RawSHA256": "8d650b77aae274870713a72f3947acac27a51a06ea99e63bd66fb53a5f2fc976",
+      "PlotOrigin": [
+        3.0,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_02:FloorTile:02",
+      "RawSHA256": "12ddd71c0d91f634b3c2967a190e751f1946b9910bad60dd5d6cf10f6be9224f",
+      "PlotOrigin": [
+        9.0,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_02:FloorTile:03",
+      "RawSHA256": "8516b9c90c83be0449d9a19d8c833152ac285fa0ec2f5df998078ffde2ed49a4",
+      "PlotOrigin": [
+        3.0,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_02:FloorTile:04",
+      "RawSHA256": "16d6c31daad7955890ae2864733f532c53b1b7341ef3869a966025c7ffbed079",
+      "PlotOrigin": [
+        9.0,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_02:Foundation",
+      "RawSHA256": "5407b139b333bf7ad2ca69b6470f967e00a8d3b71312d6a07cfd315c5f85b4cd",
+      "PlotOrigin": [
+        6.0,
+        0,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_01:FloorTile:01",
+      "RawSHA256": "3678d7c97144ea8a78e0e7527034edc9aff12cb5811f10968da6be1047fc2b7c",
+      "PlotOrigin": [
+        -9.0,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_01:FloorTile:02",
+      "RawSHA256": "1a1771be2e4ea474352c1583b438866915dd623d42a54ce7b62fcd671807c64d",
+      "PlotOrigin": [
+        -3.0,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_01:FloorTile:03",
+      "RawSHA256": "12ddd71c0d91f634b3c2967a190e751f1946b9910bad60dd5d6cf10f6be9224f",
+      "PlotOrigin": [
+        -9.0,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_01:FloorTile:04",
+      "RawSHA256": "66b4e5a2bc5b97b7a721bbce1d18b65323cb8551221b95177eb57395e7536515",
+      "PlotOrigin": [
+        -3.0,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_01:Foundation",
+      "RawSHA256": "5407b139b333bf7ad2ca69b6470f967e00a8d3b71312d6a07cfd315c5f85b4cd",
+      "PlotOrigin": [
+        -6.0,
+        0,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_02:FloorTile:01",
+      "RawSHA256": "3f89651bef7137085c1729b76d53feadf903a9574fbf2e335ab4a7758e30f15f",
+      "PlotOrigin": [
+        3.0,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_02:FloorTile:02",
+      "RawSHA256": "3678d7c97144ea8a78e0e7527034edc9aff12cb5811f10968da6be1047fc2b7c",
+      "PlotOrigin": [
+        9.0,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_02:FloorTile:03",
+      "RawSHA256": "8d650b77aae274870713a72f3947acac27a51a06ea99e63bd66fb53a5f2fc976",
+      "PlotOrigin": [
+        3.0,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_02:FloorTile:04",
+      "RawSHA256": "12ddd71c0d91f634b3c2967a190e751f1946b9910bad60dd5d6cf10f6be9224f",
+      "PlotOrigin": [
+        9.0,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_02:Foundation",
+      "RawSHA256": "5407b139b333bf7ad2ca69b6470f967e00a8d3b71312d6a07cfd315c5f85b4cd",
+      "PlotOrigin": [
+        6.0,
+        0,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_01:FloorTile:01",
+      "RawSHA256": "16d6c31daad7955890ae2864733f532c53b1b7341ef3869a966025c7ffbed079",
+      "PlotOrigin": [
+        -9.0,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_01:FloorTile:02",
+      "RawSHA256": "e000452e4509c4d57b13ccf05dcf9d22f97a82ae04d7815877a6ff05d8c79df0",
+      "PlotOrigin": [
+        -3.0,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_01:FloorTile:03",
+      "RawSHA256": "0780f97b83fdfb4aac1fdbeafaff115a079d9021843c033a1a97a37dd98a2213",
+      "PlotOrigin": [
+        -9.0,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_01:FloorTile:04",
+      "RawSHA256": "43460e9ac1c6360587c0fa5ec5997c182471941ec95dabd0215840c940c255e4",
+      "PlotOrigin": [
+        -3.0,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_01:Foundation",
+      "RawSHA256": "5407b139b333bf7ad2ca69b6470f967e00a8d3b71312d6a07cfd315c5f85b4cd",
+      "PlotOrigin": [
+        -6.0,
+        0,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_02:FloorTile:01",
+      "RawSHA256": "8516b9c90c83be0449d9a19d8c833152ac285fa0ec2f5df998078ffde2ed49a4",
+      "PlotOrigin": [
+        3.0,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_02:FloorTile:02",
+      "RawSHA256": "16d6c31daad7955890ae2864733f532c53b1b7341ef3869a966025c7ffbed079",
+      "PlotOrigin": [
+        9.0,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_02:FloorTile:03",
+      "RawSHA256": "7d7333bda7112a004151fcb7358a21194f1ad6b488fb5a4393eec4da0a01b775",
+      "PlotOrigin": [
+        3.0,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_02:FloorTile:04",
+      "RawSHA256": "0780f97b83fdfb4aac1fdbeafaff115a079d9021843c033a1a97a37dd98a2213",
+      "PlotOrigin": [
+        9.0,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_02:Foundation",
+      "RawSHA256": "5407b139b333bf7ad2ca69b6470f967e00a8d3b71312d6a07cfd315c5f85b4cd",
+      "PlotOrigin": [
+        6.0,
+        0,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_01:FloorTile:01",
+      "RawSHA256": "dfbedf790f19c2e65d9f432a4a125a745dd25a80f3dd7c497bd060488fd37d61",
+      "PlotOrigin": [
+        17.375,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_01:FloorTile:02",
+      "RawSHA256": "70bb4b08cd4051bff6638f592ce00342e5c5831169ffdf89d27148525f404ac5",
+      "PlotOrigin": [
+        22.125,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_01:FloorTile:03",
+      "RawSHA256": "2053e2db83238f3f2a01e5ee45e079501393fae35141e80f5d266d85cfc33514",
+      "PlotOrigin": [
+        17.375,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_01:FloorTile:04",
+      "RawSHA256": "6cd537e8b5e02f34bd0b41bfc0285297013d8b138756408d0446a67b14196b75",
+      "PlotOrigin": [
+        22.125,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_01:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        19.75,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_02:FloorTile:01",
+      "RawSHA256": "a81510ae68067eb8ea5845c28912495ab3b5eafd6af4a2ec5028b305cab19cee",
+      "PlotOrigin": [
+        26.875,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_02:FloorTile:02",
+      "RawSHA256": "6a67c78f9e4f55628b1d811f3a32e3eb7d09d79b8cd6e2f76382ab01f4a08c38",
+      "PlotOrigin": [
+        31.625,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_02:FloorTile:03",
+      "RawSHA256": "06716e452e7acd5164cefb21db63aaf30de331f84d7c9df24d0397c453db13ad",
+      "PlotOrigin": [
+        26.875,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_02:FloorTile:04",
+      "RawSHA256": "51aeb3af637185a06d53917a6b2cabca3f35ec813f48f0c9898c42ca648e22cf",
+      "PlotOrigin": [
+        31.625,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_02:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        29.25,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_01:FloorTile:01",
+      "RawSHA256": "3213657c1e5141cdb11dd77a2d2d2262f3090022dd288e3b3fee7fa045718348",
+      "PlotOrigin": [
+        17.375,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_01:FloorTile:02",
+      "RawSHA256": "6f25bb7109c3e63f21792504b95db233b1ab510e008fef6ccaa39039e97b6b0f",
+      "PlotOrigin": [
+        22.125,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_01:FloorTile:03",
+      "RawSHA256": "dfbedf790f19c2e65d9f432a4a125a745dd25a80f3dd7c497bd060488fd37d61",
+      "PlotOrigin": [
+        17.375,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_01:FloorTile:04",
+      "RawSHA256": "70bb4b08cd4051bff6638f592ce00342e5c5831169ffdf89d27148525f404ac5",
+      "PlotOrigin": [
+        22.125,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_01:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        19.75,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_02:FloorTile:01",
+      "RawSHA256": "749fc55f6f029732b3eb96e836efe9975379642ff9422457eae18d8acc4befc3",
+      "PlotOrigin": [
+        26.875,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_02:FloorTile:02",
+      "RawSHA256": "542b0ae51b707eb24aa3834b41d37297313a5d717524763412a79d7f456eecbf",
+      "PlotOrigin": [
+        31.625,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_02:FloorTile:03",
+      "RawSHA256": "a81510ae68067eb8ea5845c28912495ab3b5eafd6af4a2ec5028b305cab19cee",
+      "PlotOrigin": [
+        26.875,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_02:FloorTile:04",
+      "RawSHA256": "6a67c78f9e4f55628b1d811f3a32e3eb7d09d79b8cd6e2f76382ab01f4a08c38",
+      "PlotOrigin": [
+        31.625,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_02:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        29.25,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_01:FloorTile:01",
+      "RawSHA256": "7e169b2a04b9802ccebac9f715b0282137a939eb9cf8a2c42e44c547428387bf",
+      "PlotOrigin": [
+        14.75,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_01:FloorTile:02",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        20.25,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_01:FloorTile:03",
+      "RawSHA256": "478cf1b098037f14d3727d27b2f65690ac1925e6b50c58d7b1b563e97f3d9df2",
+      "PlotOrigin": [
+        14.75,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_01:FloorTile:04",
+      "RawSHA256": "379fee9ec206b3a51fbe70f14a8af8eff09017ebfe4a7566ebbf65bfce9ac864",
+      "PlotOrigin": [
+        20.25,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_01:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        17.5,
+        0,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_02:FloorTile:01",
+      "RawSHA256": "73e5754aa086e24613af611fab6e30b9e5e460559d6762d47b0fa1222b14fb73",
+      "PlotOrigin": [
+        25.75,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_02:FloorTile:02",
+      "RawSHA256": "379fee9ec206b3a51fbe70f14a8af8eff09017ebfe4a7566ebbf65bfce9ac864",
+      "PlotOrigin": [
+        31.25,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_02:FloorTile:03",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        25.75,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_02:FloorTile:04",
+      "RawSHA256": "73e5754aa086e24613af611fab6e30b9e5e460559d6762d47b0fa1222b14fb73",
+      "PlotOrigin": [
+        31.25,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_02:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        28.5,
+        0,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_01:FloorTile:01",
+      "RawSHA256": "80194f7e776b6fc3a147baafbb3ef878364da1562dbbda439136887c433cda0b",
+      "PlotOrigin": [
+        14.75,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_01:FloorTile:02",
+      "RawSHA256": "73e5754aa086e24613af611fab6e30b9e5e460559d6762d47b0fa1222b14fb73",
+      "PlotOrigin": [
+        20.25,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_01:FloorTile:03",
+      "RawSHA256": "7e169b2a04b9802ccebac9f715b0282137a939eb9cf8a2c42e44c547428387bf",
+      "PlotOrigin": [
+        14.75,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_01:FloorTile:04",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        20.25,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_01:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        17.5,
+        0,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_02:FloorTile:01",
+      "RawSHA256": "379fee9ec206b3a51fbe70f14a8af8eff09017ebfe4a7566ebbf65bfce9ac864",
+      "PlotOrigin": [
+        25.75,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_02:FloorTile:02",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        31.25,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_02:FloorTile:03",
+      "RawSHA256": "73e5754aa086e24613af611fab6e30b9e5e460559d6762d47b0fa1222b14fb73",
+      "PlotOrigin": [
+        25.75,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_02:FloorTile:04",
+      "RawSHA256": "379fee9ec206b3a51fbe70f14a8af8eff09017ebfe4a7566ebbf65bfce9ac864",
+      "PlotOrigin": [
+        31.25,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_02:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        28.5,
+        0,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_01:FloorTile:01",
+      "RawSHA256": "478cf1b098037f14d3727d27b2f65690ac1925e6b50c58d7b1b563e97f3d9df2",
+      "PlotOrigin": [
+        14.75,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_01:FloorTile:02",
+      "RawSHA256": "379fee9ec206b3a51fbe70f14a8af8eff09017ebfe4a7566ebbf65bfce9ac864",
+      "PlotOrigin": [
+        20.25,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_01:FloorTile:03",
+      "RawSHA256": "2e5d355a35309221e310cd4cbe886fed213934fdf27bbc20bdee057174f7e339",
+      "PlotOrigin": [
+        14.75,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_01:FloorTile:04",
+      "RawSHA256": "66cd937a7d47e45ca0ca29fc7e93789d36c2db53051550a5184aba3dec68d55b",
+      "PlotOrigin": [
+        20.25,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_01:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        17.5,
+        0,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_02:FloorTile:01",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        25.75,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_02:FloorTile:02",
+      "RawSHA256": "73e5754aa086e24613af611fab6e30b9e5e460559d6762d47b0fa1222b14fb73",
+      "PlotOrigin": [
+        31.25,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_02:FloorTile:03",
+      "RawSHA256": "d0fb4f37ec18f97fbafcb5f30a86eb3cce6d27e7bfb5a9ae247e6e08713ed1d0",
+      "PlotOrigin": [
+        25.75,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_02:FloorTile:04",
+      "RawSHA256": "d7acb81a07212f6be93c9937459020696a1cf3a0b20da7319d725681e2148ff0",
+      "PlotOrigin": [
+        31.25,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_02:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        28.5,
+        0,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_01:FloorTile:01",
+      "RawSHA256": "430fe3fad7331d5f50b2c79d869e40613f76d7be36b17d4ca0170268ebda89ee",
+      "PlotOrigin": [
+        -31.625,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_01:FloorTile:02",
+      "RawSHA256": "70bb4b08cd4051bff6638f592ce00342e5c5831169ffdf89d27148525f404ac5",
+      "PlotOrigin": [
+        -26.875,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_01:FloorTile:03",
+      "RawSHA256": "ec7c74516644420fe167914f4f8a22844532b6039cfaba36390d86457d3572ec",
+      "PlotOrigin": [
+        -31.625,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_01:FloorTile:04",
+      "RawSHA256": "6252fa025c232adfbbc6f8d9d2463f9cb50f30a0029754c243fdbccc7ae70587",
+      "PlotOrigin": [
+        -26.875,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_01:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        -29.25,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_02:FloorTile:01",
+      "RawSHA256": "e970861a0f44591df7ebf49f6b362433fd48b75c17bd2ff71330ba4f2ef22963",
+      "PlotOrigin": [
+        -22.125,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_02:FloorTile:02",
+      "RawSHA256": "f383189896458ab67d117128ace4914b4882d6d4c19cc8b0e180c84e984f271b",
+      "PlotOrigin": [
+        -17.375,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_02:FloorTile:03",
+      "RawSHA256": "06716e452e7acd5164cefb21db63aaf30de331f84d7c9df24d0397c453db13ad",
+      "PlotOrigin": [
+        -22.125,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_02:FloorTile:04",
+      "RawSHA256": "65be892fb864562bb5e1adb432b9f985ce007ffccf4c9c5a95ed27687126d441",
+      "PlotOrigin": [
+        -17.375,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_02:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        -19.75,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_01:FloorTile:01",
+      "RawSHA256": "542b0ae51b707eb24aa3834b41d37297313a5d717524763412a79d7f456eecbf",
+      "PlotOrigin": [
+        -31.625,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_01:FloorTile:02",
+      "RawSHA256": "bbda0163068f44c4378a0af070e7a18344eed7530c82f1e312eb86794cdfa06a",
+      "PlotOrigin": [
+        -26.875,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_01:FloorTile:03",
+      "RawSHA256": "430fe3fad7331d5f50b2c79d869e40613f76d7be36b17d4ca0170268ebda89ee",
+      "PlotOrigin": [
+        -31.625,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_01:FloorTile:04",
+      "RawSHA256": "70bb4b08cd4051bff6638f592ce00342e5c5831169ffdf89d27148525f404ac5",
+      "PlotOrigin": [
+        -26.875,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_01:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        -29.25,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_02:FloorTile:01",
+      "RawSHA256": "85e1e4681ed11009f18d1d72649b434ef1e65bcaee1d0e02541fd7b27ae91eb0",
+      "PlotOrigin": [
+        -22.125,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_02:FloorTile:02",
+      "RawSHA256": "e6aba012d0e138f4915fda16a6da1f70f7f6831d0b1d5f73aa2de18e6be614fb",
+      "PlotOrigin": [
+        -17.375,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_02:FloorTile:03",
+      "RawSHA256": "e970861a0f44591df7ebf49f6b362433fd48b75c17bd2ff71330ba4f2ef22963",
+      "PlotOrigin": [
+        -22.125,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_02:FloorTile:04",
+      "RawSHA256": "f383189896458ab67d117128ace4914b4882d6d4c19cc8b0e180c84e984f271b",
+      "PlotOrigin": [
+        -17.375,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_02:Foundation",
+      "RawSHA256": "ea2673d2193d7e89bbd53f688f46ecf891a0abedde03f601893fa5eda7ec7130",
+      "PlotOrigin": [
+        -19.75,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_01:FloorTile:01",
+      "RawSHA256": "7116c9a69514c1181c7d93f47bf13feb9ac286b650491dccb924528887e62499",
+      "PlotOrigin": [
+        -31.25,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_01:FloorTile:02",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        -25.75,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_01:FloorTile:03",
+      "RawSHA256": "c9f91a36fadff79a3ec09af9647963ebef0afd7138a5197e8de3c70b9ac56134",
+      "PlotOrigin": [
+        -31.25,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_01:FloorTile:04",
+      "RawSHA256": "7116c9a69514c1181c7d93f47bf13feb9ac286b650491dccb924528887e62499",
+      "PlotOrigin": [
+        -25.75,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_01:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        -28.5,
+        0,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_02:FloorTile:01",
+      "RawSHA256": "c9f91a36fadff79a3ec09af9647963ebef0afd7138a5197e8de3c70b9ac56134",
+      "PlotOrigin": [
+        -20.25,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_02:FloorTile:02",
+      "RawSHA256": "1257473104ad5075e1bfdcb27be088f776f21a70f5b9aabf401b6f853d86fff1",
+      "PlotOrigin": [
+        -14.75,
+        0,
+        -1.5833333333333335
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_02:FloorTile:03",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        -20.25,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_02:FloorTile:04",
+      "RawSHA256": "ae5d1060a35605b3ef91612c7dec1388e79913d6c6ddfb0a00525499a4d04ccb",
+      "PlotOrigin": [
+        -14.75,
+        0,
+        5.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_02:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        -17.5,
+        0,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_01:FloorTile:01",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        -31.25,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_01:FloorTile:02",
+      "RawSHA256": "c9f91a36fadff79a3ec09af9647963ebef0afd7138a5197e8de3c70b9ac56134",
+      "PlotOrigin": [
+        -25.75,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_01:FloorTile:03",
+      "RawSHA256": "7116c9a69514c1181c7d93f47bf13feb9ac286b650491dccb924528887e62499",
+      "PlotOrigin": [
+        -31.25,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_01:FloorTile:04",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        -25.75,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_01:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        -28.5,
+        0,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_02:FloorTile:01",
+      "RawSHA256": "7116c9a69514c1181c7d93f47bf13feb9ac286b650491dccb924528887e62499",
+      "PlotOrigin": [
+        -20.25,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_02:FloorTile:02",
+      "RawSHA256": "b3f0f7560b26bbd4d3acbba762bdcf687059187094a93bf922b0beb196ee7e1f",
+      "PlotOrigin": [
+        -14.75,
+        0,
+        12.083333333333332
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_02:FloorTile:03",
+      "RawSHA256": "c9f91a36fadff79a3ec09af9647963ebef0afd7138a5197e8de3c70b9ac56134",
+      "PlotOrigin": [
+        -20.25,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_02:FloorTile:04",
+      "RawSHA256": "1257473104ad5075e1bfdcb27be088f776f21a70f5b9aabf401b6f853d86fff1",
+      "PlotOrigin": [
+        -14.75,
+        0,
+        18.916666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_02:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        -17.5,
+        0,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_01:FloorTile:01",
+      "RawSHA256": "c9f91a36fadff79a3ec09af9647963ebef0afd7138a5197e8de3c70b9ac56134",
+      "PlotOrigin": [
+        -31.25,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_01:FloorTile:02",
+      "RawSHA256": "7116c9a69514c1181c7d93f47bf13feb9ac286b650491dccb924528887e62499",
+      "PlotOrigin": [
+        -25.75,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_01:FloorTile:03",
+      "RawSHA256": "7ad105bc5db001846a2c6c7cd55d413a46ae814397a798264a3a8708a28f0cfb",
+      "PlotOrigin": [
+        -31.25,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_01:FloorTile:04",
+      "RawSHA256": "c88490b7fe9fb5d6d891b735ff54b04559a8c58b56eb85d1ebf4d3c5d0d3db32",
+      "PlotOrigin": [
+        -25.75,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_01:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        -28.5,
+        0,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_02:FloorTile:01",
+      "RawSHA256": "67c9c963245f38eac4bcb045ad8480bfa6fb8764e232bc4366d42e108404bf90",
+      "PlotOrigin": [
+        -20.25,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_02:FloorTile:02",
+      "RawSHA256": "ae5d1060a35605b3ef91612c7dec1388e79913d6c6ddfb0a00525499a4d04ccb",
+      "PlotOrigin": [
+        -14.75,
+        0,
+        25.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_02:FloorTile:03",
+      "RawSHA256": "1232aae7b8c1b02734b6a757bafaa6cee1f47394fabd5672af8d343a49908951",
+      "PlotOrigin": [
+        -20.25,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_02:FloorTile:04",
+      "RawSHA256": "d11c6085e962ca603c99cb275969a9089c9c558d5cf4872098ca2f380d80a1d9",
+      "PlotOrigin": [
+        -14.75,
+        0,
+        32.58333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_02:Foundation",
+      "RawSHA256": "6437f62392b05737f74c4933b984aee8a3bac4dd16a8972bf55506679a946707",
+      "PlotOrigin": [
+        -17.5,
+        0,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_01:FloorTile:01",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        -12.5,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_01:FloorTile:02",
+      "RawSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "PlotOrigin": [
+        -7.5,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_01:FloorTile:03",
+      "RawSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "PlotOrigin": [
+        -12.5,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_01:FloorTile:04",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        -7.5,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_01:Foundation",
+      "RawSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "PlotOrigin": [
+        -10.0,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_02:FloorTile:01",
+      "RawSHA256": "937e68d60ecb8567f246cd113be448be50b4dba90e34a80c3bdb1af8095cd2cb",
+      "PlotOrigin": [
+        -2.5,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_02:FloorTile:02",
+      "RawSHA256": "466dbd4629b06349095686bde6b377da700e6d3de7c26e5f15883b32053a7a1c",
+      "PlotOrigin": [
+        2.5,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_02:FloorTile:03",
+      "RawSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "PlotOrigin": [
+        -2.5,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_02:FloorTile:04",
+      "RawSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "PlotOrigin": [
+        2.5,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_02:Foundation",
+      "RawSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "PlotOrigin": [
+        0.0,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_03:FloorTile:01",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        7.5,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_03:FloorTile:02",
+      "RawSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "PlotOrigin": [
+        12.5,
+        0,
+        -30.375
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_03:FloorTile:03",
+      "RawSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "PlotOrigin": [
+        7.5,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_03:FloorTile:04",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        12.5,
+        0,
+        -23.125
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_03:Foundation",
+      "RawSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "PlotOrigin": [
+        10.0,
+        0,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_01:FloorTile:01",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        -12.5,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_01:FloorTile:02",
+      "RawSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "PlotOrigin": [
+        -7.5,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_01:FloorTile:03",
+      "RawSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "PlotOrigin": [
+        -12.5,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_01:FloorTile:04",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        -7.5,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_01:Foundation",
+      "RawSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "PlotOrigin": [
+        -10.0,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_02:FloorTile:01",
+      "RawSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "PlotOrigin": [
+        -2.5,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_02:FloorTile:02",
+      "RawSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "PlotOrigin": [
+        2.5,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_02:FloorTile:03",
+      "RawSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "PlotOrigin": [
+        -2.5,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_02:FloorTile:04",
+      "RawSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "PlotOrigin": [
+        2.5,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_02:Foundation",
+      "RawSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "PlotOrigin": [
+        0.0,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_03:FloorTile:01",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        7.5,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_03:FloorTile:02",
+      "RawSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "PlotOrigin": [
+        12.5,
+        0,
+        -15.875
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_03:FloorTile:03",
+      "RawSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "PlotOrigin": [
+        7.5,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_03:FloorTile:04",
+      "RawSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "PlotOrigin": [
+        12.5,
+        0,
+        -8.625
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_03:Foundation",
+      "RawSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "PlotOrigin": [
+        10.0,
+        0,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_01:LightFixture",
+      "RawSHA256": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "PlotOrigin": [
+        -10.0,
+        16.349827839319797,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_02:LightFixture",
+      "RawSHA256": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "PlotOrigin": [
+        0.0,
+        17.18125,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:01_03:LightFixture",
+      "RawSHA256": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "PlotOrigin": [
+        10.0,
+        16.349827839319797,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_01:LightFixture",
+      "RawSHA256": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "PlotOrigin": [
+        -10.0,
+        20.334923728046526,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_02:LightFixture",
+      "RawSHA256": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "PlotOrigin": [
+        0.0,
+        21.71875,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "StarterHall:Bay:02_03:LightFixture",
+      "RawSHA256": "652ae09af3387c4bfa958132d5d06f97b62b6c5043ff376054b56c38636d2dc2",
+      "PlotOrigin": [
+        10.0,
+        20.334923728046526,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_01:LightFixture",
+      "RawSHA256": "d60633da897b7834dca39c82176f557e4d25a07439d6a020fa061ca81bef5179",
+      "PlotOrigin": [
+        -29.25,
+        12.545927513661207,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:01_02:LightFixture",
+      "RawSHA256": "d60633da897b7834dca39c82176f557e4d25a07439d6a020fa061ca81bef5179",
+      "PlotOrigin": [
+        -19.75,
+        14.631040383405063,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_01:LightFixture",
+      "RawSHA256": "d60633da897b7834dca39c82176f557e4d25a07439d6a020fa061ca81bef5179",
+      "PlotOrigin": [
+        -29.25,
+        14.003678957962217,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ReefWing:Bay:02_02:LightFixture",
+      "RawSHA256": "d60633da897b7834dca39c82176f557e4d25a07439d6a020fa061ca81bef5179",
+      "PlotOrigin": [
+        -19.75,
+        17.474158944662616,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_01:LightFixture",
+      "RawSHA256": "5be941bae3ac52c4e7af152c7bdffa9a1a75cda00f58e83aace10735387819d1",
+      "PlotOrigin": [
+        19.75,
+        14.631040383405063,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:01_02:LightFixture",
+      "RawSHA256": "5be941bae3ac52c4e7af152c7bdffa9a1a75cda00f58e83aace10735387819d1",
+      "PlotOrigin": [
+        29.25,
+        12.545927513661207,
+        -26.75
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_01:LightFixture",
+      "RawSHA256": "5be941bae3ac52c4e7af152c7bdffa9a1a75cda00f58e83aace10735387819d1",
+      "PlotOrigin": [
+        19.75,
+        17.474158944662616,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "BrineGallery:Bay:02_02:LightFixture",
+      "RawSHA256": "5be941bae3ac52c4e7af152c7bdffa9a1a75cda00f58e83aace10735387819d1",
+      "PlotOrigin": [
+        29.25,
+        14.003678957962217,
+        -12.25
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_01:LightFixture",
+      "RawSHA256": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "PlotOrigin": [
+        -28.5,
+        14.640611143077638,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:01_02:LightFixture",
+      "RawSHA256": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "PlotOrigin": [
+        -17.5,
+        18.93326837766208,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_01:LightFixture",
+      "RawSHA256": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "PlotOrigin": [
+        -28.5,
+        14.671693895773416,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:02_02:LightFixture",
+      "RawSHA256": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "PlotOrigin": [
+        -17.5,
+        18.891365644203404,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_01:LightFixture",
+      "RawSHA256": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "PlotOrigin": [
+        -28.5,
+        14.702776648469197,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "RiverGallery:Bay:03_02:LightFixture",
+      "RawSHA256": "9726b97c95ce9225c8c17b351f40a3265a37ffb46ef34702c7e5d06e2ad202bc",
+      "PlotOrigin": [
+        -17.5,
+        18.849462910744723,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_01:LightFixture",
+      "RawSHA256": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "PlotOrigin": [
+        -6.0,
+        22.094626047974476,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:01_02:LightFixture",
+      "RawSHA256": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "PlotOrigin": [
+        6.0,
+        22.094626047974476,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_01:LightFixture",
+      "RawSHA256": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "PlotOrigin": [
+        -6.0,
+        21.998972638916328,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:02_02:LightFixture",
+      "RawSHA256": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "PlotOrigin": [
+        6.0,
+        21.998972638916328,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_01:LightFixture",
+      "RawSHA256": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "PlotOrigin": [
+        -6.0,
+        21.903319229858177,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "ApexHall:Bay:03_02:LightFixture",
+      "RawSHA256": "bbc8470c70dfe1ec962ae7a00b51468849dd115e08e4ba1b3f5902f7f7a7fd44",
+      "PlotOrigin": [
+        6.0,
+        21.903319229858177,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_01:LightFixture",
+      "RawSHA256": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "PlotOrigin": [
+        17.5,
+        18.93326837766208,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:01_02:LightFixture",
+      "RawSHA256": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "PlotOrigin": [
+        28.5,
+        14.640611143077638,
+        1.833333333333333
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_01:LightFixture",
+      "RawSHA256": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "PlotOrigin": [
+        17.5,
+        18.891365644203404,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:02_02:LightFixture",
+      "RawSHA256": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "PlotOrigin": [
+        28.5,
+        14.671693895773416,
+        15.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_01:LightFixture",
+      "RawSHA256": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "PlotOrigin": [
+        17.5,
+        18.849462910744723,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "DeepDome:Bay:03_02:LightFixture",
+      "RawSHA256": "e48cb2eeb6bcddb3389421328c15596a9e637a18be258e0c7187d2ecafd05c50",
+      "PlotOrigin": [
+        28.5,
+        14.702776648469197,
+        29.166666666666664
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:BuildCounterBase",
+      "RawSHA256": "703b8d682631b5d60645baea49ea8fdf34bf0851c86c96a7d0bd66399ab5f26d",
+      "PlotOrigin": [
+        -6,
+        1,
+        -31.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:BuildDisplay",
+      "RawSHA256": "23b724b08083d4ffe0c416b51d5081119c926a6a75364fac09ef3c28d6717c10",
+      "PlotOrigin": [
+        -6,
+        1.94,
+        -31.5
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:BuildPlaque",
+      "RawSHA256": "672f892606714a69f2928f4cb5be8e9bea7950fec144d46108262f9fc0397521",
+      "PlotOrigin": [
+        -6,
+        1.04,
+        -30.99
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:ReceptionBase",
+      "RawSHA256": "6e1a15c283d78b1700b7fea7bcf4931606feb187ddc63b75fee75c065c3185dc",
+      "PlotOrigin": [
+        10.4,
+        0.75,
+        -29.1
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:ReceptionCounterTop",
+      "RawSHA256": "f741b8aca97f8bbb8ff48caee941f6f2cd5238b1c24858d5454e9824e961b476",
+      "PlotOrigin": [
+        10.4,
+        1.36,
+        -29.1
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:RegisterDevice",
+      "RawSHA256": "c5096db809c5d3b8bcaff80e8401e86d95f1360c22776080df950362ddf5f152",
+      "PlotOrigin": [
+        10.4,
+        1.5,
+        -29.1
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:RegisterLight",
+      "RawSHA256": "9aced0e6b6cd8ac663fe0a00ede9d8371a97abdc1c0a38c7ace613a8dc1d99dd",
+      "PlotOrigin": [
+        10.4,
+        2.14,
+        -29.33
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:OwnerBadgeFrame",
+      "RawSHA256": "6e832e42e2779fa640aff6bd6c19095ed44e11b664e054e0f859e9321bc90985",
+      "PlotOrigin": [
+        0,
+        9,
+        -33.88
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Service:OwnerBadgePlate",
+      "RawSHA256": "03457ecba7f0ee5db42dc21ead7d87cd0fa01c2e72999f557b5d6c2bbfad5628",
+      "PlotOrigin": [
+        0,
+        9,
+        -34.04
+      ],
+      "Yaw": 0
+    },
+    {
+      "label": "Sign:ReefWing:GalleryPlaque",
+      "RawSHA256": "6eb2551553233c884c4203c2915b56147770ad3a3217a87a7373888d6030d23e",
+      "PlotOrigin": [
+        -27.0,
+        0.04,
+        -20.5
+      ],
+      "Yaw": 90.0
+    },
+    {
+      "label": "Sign:StarterHall:GalleryPlaque",
+      "RawSHA256": "c0499e852a00091404f890770cc7bbef4ab0298c91ce95f3d59bb3cd1714c7d9",
+      "PlotOrigin": [
+        -13.5,
+        0.04,
+        -21.75
+      ],
+      "Yaw": 0.0
+    },
+    {
+      "label": "Sign:BrineGallery:GalleryPlaque",
+      "RawSHA256": "1f96e7ba83ae36d45d8307b2681a0e8b0de4724f36c22f97369674c2c613ac96",
+      "PlotOrigin": [
+        17.25,
+        0.04,
+        -21.75
+      ],
+      "Yaw": 0.0
+    },
+    {
+      "label": "Sign:RiverGallery:GalleryPlaque",
+      "RawSHA256": "eaa80d872a29e9233f5cab6e73b8bd8859f789f86fbe2c812a06bc57aacd8ead",
+      "PlotOrigin": [
+        -25.25,
+        0.04,
+        -0.75
+      ],
+      "Yaw": 119.05
+    },
+    {
+      "label": "Sign:ApexHall:GalleryPlaque",
+      "RawSHA256": "ee6f7184b3d0d66b78ea541a6752eef62c3de894f8d951a67fdf5c5c939e12e0",
+      "PlotOrigin": [
+        -3.5,
+        0.04,
+        -4.0
+      ],
+      "Yaw": 65.56
+    },
+    {
+      "label": "Sign:DeepDome:GalleryPlaque",
+      "RawSHA256": "04992e45009ebc3ff9c78aa68fe2eddbaab429a35dbed2f4741ef8e77d7dd07b",
+      "PlotOrigin": [
+        18.25,
+        0.04,
+        3.75
+      ],
+      "Yaw": -149.86
+    },
+    {
+      "label": "Actual finished Starter A assembly proof",
+      "RawSHA256": "0a25a630a810af216c2a0207eb8d4d3c80f333c100c9fa03b277c0ee01373590",
+      "PlotOrigin": [
+        -8.8,
+        0.12,
+        -12.8
+      ],
+      "Yaw": -90
+    },
+    {
+      "label": "Actual TankStarterB assembled context",
+      "RawSHA256": "19a5025b32db8537153dbeb2c5d7b0c4f3cfa597bc2645030b38ed4823e5e97e",
+      "PlotOrigin": [
+        8.8,
+        0.12,
+        -12.8
+      ],
+      "Yaw": 90
+    },
+    {
+      "label": "Actual TankStarterC assembled context",
+      "RawSHA256": "b10f4e37e0443952a965c64f10c212e1210b77d0aa13831fa494815f1c172c42",
+      "PlotOrigin": [
+        -8.8,
+        0.12,
+        -25.6
+      ],
+      "Yaw": -90
+    },
+    {
+      "label": "Actual TankApexA assembled context",
+      "RawSHA256": "3b21083d0ac4d8895aab1ca294f6c6efdd204eb0733c8a468b984e742f85ff21",
+      "PlotOrigin": [
+        0,
+        0.12,
+        13
+      ],
+      "Yaw": 0
+    }
+  ],
+  "NativeStudioScreenshot": false,
+  "PreviewOnlyCutaway": false,
+  "RenderedPNGRelative": "previews/UnifiedAquarium_Exterior_Actual.png",
+  "RenderedPNGSHA256": "859fc45cba83fe7b5b433d74d4a044b5a7925007534d2dc8259ea1436ff78a56",
+  "ContextPadIsNotPaidArt": true
+}

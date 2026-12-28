@@ -1,0 +1,5882 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPurchaseKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ActualFreshRawGLBCount": 160,
+  "PriorAcceptedApexManifestSHA256": "e11c56e1567f8c6eaf08408429ea112ab730943dd6613861aef3e6f60abe9509",
+  "SameExact79PaidIdsAndOriginalMinimumWetPrism": true,
+  "ActualNewPhysicalUpperWetPrism": [
+    [
+      -10.0,
+      -14.4,
+      7.55
+    ],
+    [
+      10.0,
+      14.4,
+      18.55
+    ]
+  ],
+  "ActualOldGuaranteedWetPrism": [
+    [
+      -9.45,
+      -13.7,
+      7.55
+    ],
+    [
+      9.45,
+      13.7,
+      17.05
+    ]
+  ],
+  "PhysicalUpperWetVolumeIncreasePercent": 28.789126,
+  "NativeAuthorityUnchanged": true,
+  "Rows": {
+    "Near": {
+      "ActualIndividualRawGLBs": 79,
+      "AssembledRawGLB": 1,
+      "ActualTriangleCount": 9844,
+      "MaximumSingleActualMeshTriangles": 404,
+      "AllIndividualExactAssembledTriangleAndMaterialUnion": true,
+      "ActualWetInteriorTriangleHits": 0,
+      "ActualDryPrismTriangleHits": 0,
+      "ActualExpandedWideDryPrismTriangleHits": 0,
+      "ActualOldCanonicalWetPrismTriangleHits": 0,
+      "ActualExpandedSideWetPrismTriangleHits": [
+        0,
+        0
+      ],
+      "ActualCircleProfileRaySamples": 55,
+      "ActualWideWalkThroughWaterExclusionWitnesses": 75,
+      "ActualExpandedDryMinimumRoofReserveAt4Stud": 0.5996590256690979,
+      "ActualConnectedSideInteriorWitnesses": 108,
+      "ActualConnectedSideSixDirectionRays": 648,
+      "ActualContinuousWaterBoxUnion": true,
+      "ActualPaidDeckRingToAll16GlazingBVHContacts": {
+        "Exhibit:TankApexA:LowerReservoirGlass:01": 120,
+        "Exhibit:TankApexA:UpperReservoirGlass:01": 87,
+        "Exhibit:TankApexA:LowerReservoirGlass:02": 10,
+        "Exhibit:TankApexA:UpperReservoirGlass:02": 13,
+        "Exhibit:TankApexA:LowerReservoirGlass:03": 12,
+        "Exhibit:TankApexA:UpperReservoirGlass:03": 15,
+        "Exhibit:TankApexA:LowerReservoirGlass:04": 119,
+        "Exhibit:TankApexA:UpperReservoirGlass:04": 81,
+        "Exhibit:TankApexA:LowerReservoirGlass:05": 120,
+        "Exhibit:TankApexA:UpperReservoirGlass:05": 87,
+        "Exhibit:TankApexA:LowerReservoirGlass:06": 10,
+        "Exhibit:TankApexA:UpperReservoirGlass:06": 13,
+        "Exhibit:TankApexA:LowerReservoirGlass:07": 12,
+        "Exhibit:TankApexA:UpperReservoirGlass:07": 15,
+        "Exhibit:TankApexA:LowerReservoirGlass:08": 119,
+        "Exhibit:TankApexA:UpperReservoirGlass:08": 81
+      },
+      "ActualClearEndSaddleToBothEndFramesBVHContacts": {
+        "Exhibit:TankApexA:ArchFrame:01": 16,
+        "Exhibit:TankApexA:ArchFrame:05": 16
+      },
+      "ActualCurvedPortalSpandrelToDryArchBVHContacts": {
+        "Exhibit:TankApexA:LowerReservoirGlass:01": 154,
+        "Exhibit:TankApexA:LowerReservoirGlass:08": 156,
+        "Exhibit:TankApexA:LowerReservoirGlass:04": 156,
+        "Exhibit:TankApexA:LowerReservoirGlass:05": 154
+      },
+      "ActualLowerPlinthToLowerPaneAndTrimCrownToUpperPaneBVHContacts": {
+        "1": [
+          85,
+          156,
+          78
+        ],
+        "2": [
+          12,
+          24,
+          12
+        ],
+        "3": [
+          10,
+          24,
+          12
+        ],
+        "4": [
+          85,
+          152,
+          76
+        ],
+        "5": [
+          85,
+          156,
+          78
+        ],
+        "6": [
+          12,
+          24,
+          12
+        ],
+        "7": [
+          10,
+          24,
+          12
+        ],
+        "8": [
+          85,
+          152,
+          76
+        ]
+      },
+      "ActualDryVisitorSweptTriangleHits": 0,
+      "AllTransparentClosedMeshEdges": 5208,
+      "ActualWaterVolumeWatertight": true,
+      "ClosedInvisibleGlassSeamCapMaterials": true,
+      "NoOpaqueMiddleReservoirDeckTrimOrDryArchFrames": true,
+      "WetEnvelopeSixDirectionChecks": 162,
+      "WetInteriorWaterVolumeSamples": 27,
+      "DryTubeSamplesOutsideActualWater": 125,
+      "LowerVisibleSideWaterSamplesInside": 210,
+      "DryArchActualRoofAndSideRayChecks": 78,
+      "MinimumDryRoofClearanceBeyond6Point4": 0.04310949891805649,
+      "ActualWetEnclosureRayMinDistance": 0.08500003814697266,
+      "ActualFinalTankPlotTop": 19.34999954223633,
+      "ExactActualShellModelLedgerSHA256": "96ca188a28dfbec70dd53c4b4b16bfc1f733eeecae3defb5b096512fad67db6c",
+      "ActualFinalRoomOverheadMinimumPlotY": 20.314952850341797,
+      "ActualRoomRoofClearance": 0.9649533081054678,
+      "ExactActualFixtureBindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+      "ActualFixtureMinimumPlotY": 20.861319174545066,
+      "ActualFixtureClearance": 1.5113196323087372,
+      "ActualGeometryBoundsBlender": [
+        [
+          -11.140000343322754,
+          -16.0,
+          -0.054999999701976776
+        ],
+        [
+          11.140000343322754,
+          16.0,
+          19.229999542236328
+        ]
+      ],
+      "ActualDryOuterRoofMax": 7.599999904632568,
+      "PrivateFunctionalActualPaidComponentCount": 43,
+      "Rows": {
+        "Exhibit:TankApexA:LowerReservoirGlass:01": {
+          "BoundsBlender": [
+            [
+              0.0,
+              14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              15.930000305175781,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 188,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:01": {
+          "BoundsBlender": [
+            [
+              0.0,
+              14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              15.930000305175781,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 76,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:02": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              0.0,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:02": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              0.0,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:03": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              -14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              0.0,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:03": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              -14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              0.0,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:04": {
+          "BoundsBlender": [
+            [
+              0.0,
+              -15.930000305175781,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              -14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 188,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:04": {
+          "BoundsBlender": [
+            [
+              0.0,
+              -15.930000305175781,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              -14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 76,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:05": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -15.930000305175781,
+              0.23000000417232513
+            ],
+            [
+              0.0,
+              -14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 188,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:05": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -15.930000305175781,
+              7.46999979019165
+            ],
+            [
+              0.0,
+              -14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 76,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:06": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              -10.6899995803833,
+              0.0,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:06": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              -10.6899995803833,
+              0.0,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:07": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              0.0,
+              0.23000000417232513
+            ],
+            [
+              -10.6899995803833,
+              14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:07": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              0.0,
+              7.46999979019165
+            ],
+            [
+              -10.6899995803833,
+              14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:08": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              0.0,
+              15.930000305175781,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 188,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:08": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              0.0,
+              15.930000305175781,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 76,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ElevatedClearWetDeck": {
+          "BoundsBlender": [
+            [
+              -10.729999542236328,
+              -15.84000015258789,
+              7.380000114440918
+            ],
+            [
+              10.729999542236328,
+              15.84000015258789,
+              7.539999961853027
+            ]
+          ],
+          "Raw": {
+            "Triangles": 344,
+            "Materials": [
+              [
+                "ElevatedClearWetDeck",
+                "BLEND",
+                0.025
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ElevatedClearWetDeck"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerRecessedPlinth": {
+          "BoundsBlender": [
+            [
+              -11.119999885559082,
+              -15.979999542236328,
+              -0.019999999552965164
+            ],
+            [
+              11.119999885559082,
+              15.979999542236328,
+              0.3100000023841858
+            ]
+          ],
+          "Raw": {
+            "Triangles": 312,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerRecessedPlinth"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerPearlInlay": {
+          "BoundsBlender": [
+            [
+              -11.079999923706055,
+              -15.970000267028809,
+              0.3199999928474426
+            ],
+            [
+              11.079999923706055,
+              15.970000267028809,
+              0.4000000059604645
+            ]
+          ],
+          "Raw": {
+            "Triangles": 312,
+            "Materials": [
+              [
+                "Ivory_BrightArmor",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerPearlInlay"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:GlassSupportDeckTrim": {
+          "BoundsBlender": [
+            [
+              -11.0,
+              -15.979999542236328,
+              18.68000030517578
+            ],
+            [
+              11.0,
+              15.979999542236328,
+              18.8700008392334
+            ]
+          ],
+          "Raw": {
+            "Triangles": 320,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_GlassSupportDeckTrim"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperSlimAccent": {
+          "BoundsBlender": [
+            [
+              -11.039999961853027,
+              -15.989999771118164,
+              18.8799991607666
+            ],
+            [
+              11.039999961853027,
+              15.989999771118164,
+              18.950000762939453
+            ]
+          ],
+          "Raw": {
+            "Triangles": 320,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperSlimAccent"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperCrown": {
+          "BoundsBlender": [
+            [
+              -11.140000343322754,
+              -15.989999771118164,
+              18.90999984741211
+            ],
+            [
+              11.140000343322754,
+              15.989999771118164,
+              19.219999313354492
+            ]
+          ],
+          "Raw": {
+            "Triangles": 320,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperCrown"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperPearlLip": {
+          "BoundsBlender": [
+            [
+              -11.130000114440918,
+              -15.989999771118164,
+              19.139999389648438
+            ],
+            [
+              11.130000114440918,
+              15.989999771118164,
+              19.229999542236328
+            ]
+          ],
+          "Raw": {
+            "Triangles": 320,
+            "Materials": [
+              [
+                "Ivory_BrightArmor",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperPearlLip"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:01": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              -16.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              -8.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:01": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              -16.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              -8.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:02": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              -8.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              0.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:02": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              -8.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              0.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:03": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              0.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              8.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:03": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              0.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              8.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:04": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              8.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              16.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:04": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              8.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              16.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:01": {
+          "BoundsBlender": [
+            [
+              -5.199999809265137,
+              -15.960000038146973,
+              -0.019999999552965164
+            ],
+            [
+              5.199999809265137,
+              -15.520000457763672,
+              7.599999904632568
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:TunnelRimLight:01": {
+          "BoundsBlender": [
+            [
+              -5.159999847412109,
+              -15.789999961853027,
+              -0.019999999552965164
+            ],
+            [
+              5.159999847412109,
+              -15.6899995803833,
+              7.559999942779541
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_TunnelRimLight_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:02": {
+          "BoundsBlender": [
+            [
+              -5.28000020980835,
+              -8.100000381469727,
+              -0.054999999701976776
+            ],
+            [
+              5.28000020980835,
+              -7.900000095367432,
+              0.23999999463558197
+            ]
+          ],
+          "Raw": {
+            "Triangles": 36,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:03": {
+          "BoundsBlender": [
+            [
+              -5.28000020980835,
+              -0.10000000149011612,
+              -0.054999999701976776
+            ],
+            [
+              5.28000020980835,
+              0.10000000149011612,
+              0.23999999463558197
+            ]
+          ],
+          "Raw": {
+            "Triangles": 36,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:04": {
+          "BoundsBlender": [
+            [
+              -5.28000020980835,
+              7.900000095367432,
+              -0.054999999701976776
+            ],
+            [
+              5.28000020980835,
+              8.100000381469727,
+              0.23999999463558197
+            ]
+          ],
+          "Raw": {
+            "Triangles": 36,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:05": {
+          "BoundsBlender": [
+            [
+              -5.199999809265137,
+              15.520000457763672,
+              -0.019999999552965164
+            ],
+            [
+              5.199999809265137,
+              15.960000038146973,
+              7.599999904632568
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:TunnelRimLight:02": {
+          "BoundsBlender": [
+            [
+              -5.159999847412109,
+              15.6899995803833,
+              -0.019999999552965164
+            ],
+            [
+              5.159999847412109,
+              15.789999961853027,
+              7.559999942779541
+            ]
+          ],
+          "Raw": {
+            "Triangles": 404,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_TunnelRimLight_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:FloorGuide:01": {
+          "BoundsBlender": [
+            [
+              -4.565000057220459,
+              -15.875,
+              -0.003000000026077032
+            ],
+            [
+              -4.49500036239624,
+              15.875,
+              0.005000000353902578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_FloorGuide_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:01": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              -12.680000305175781,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              -11.319999694824219,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:02": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              -4.480000019073486,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              -3.119999885559082,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:03": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              3.7200000286102295,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              5.079999923706055,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:04": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              11.920000076293945,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              13.280000686645508,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:01": {
+          "BoundsBlender": [
+            [
+              -5.565000057220459,
+              -15.769999504089355,
+              0.009999990463256836
+            ],
+            [
+              -5.134999752044678,
+              -15.369999885559082,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:02": {
+          "BoundsBlender": [
+            [
+              -5.565000057220459,
+              15.369999885559082,
+              0.009999990463256836
+            ],
+            [
+              -5.134999752044678,
+              15.769999504089355,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:01": {
+          "BoundsBlender": [
+            [
+              -10.640000343322754,
+              -15.25,
+              0.08000001311302185
+            ],
+            [
+              -10.119999885559082,
+              -14.629999160766602,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:02": {
+          "BoundsBlender": [
+            [
+              -10.640000343322754,
+              14.629999160766602,
+              0.08000001311302185
+            ],
+            [
+              -10.119999885559082,
+              15.25,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideSubstrate:01": {
+          "BoundsBlender": [
+            [
+              -10.479999542236328,
+              -15.300000190734863,
+              -0.019999999552965164
+            ],
+            [
+              -5.240000247955322,
+              15.300000190734863,
+              0.05000000074505806
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "PaleSubstrate_MarineSand",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideSubstrate_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:01": {
+          "BoundsBlender": [
+            [
+              -6.992691993713379,
+              -10.823080062866211,
+              -0.013999998569488525
+            ],
+            [
+              -5.2873077392578125,
+              -9.176919937133789,
+              0.8095999956130981
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:02": {
+          "BoundsBlender": [
+            [
+              -9.465865135192871,
+              -5.812250137329102,
+              -0.013999998569488525
+            ],
+            [
+              -7.334134101867676,
+              -4.187749862670898,
+              1.0911999940872192
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:03": {
+          "BoundsBlender": [
+            [
+              -7.968968391418457,
+              2.2960500717163086,
+              -0.013999998569488525
+            ],
+            [
+              -6.031031608581543,
+              3.7039499282836914,
+              0.968000054359436
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:04": {
+          "BoundsBlender": [
+            [
+              -9.343382835388184,
+              8.079449653625488,
+              -0.013999998569488525
+            ],
+            [
+              -7.05661678314209,
+              9.920550346374512,
+              1.2848000526428223
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:05": {
+          "BoundsBlender": [
+            [
+              -6.451691627502441,
+              11.37186050415039,
+              -0.013999998569488525
+            ],
+            [
+              -5.3083086013793945,
+              12.62813949584961,
+              0.527999997138977
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:01": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              -11.899999618530273,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              -10.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:02": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              -2.9000000953674316,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              -1.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:03": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              6.5,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              7.899999618530273,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:04": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              11.90000057220459,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              13.300000190734863,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:FloorGuide:02": {
+          "BoundsBlender": [
+            [
+              4.49500036239624,
+              -15.875,
+              -0.003000000026077032
+            ],
+            [
+              4.565000057220459,
+              15.875,
+              0.005000000353902578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_FloorGuide_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:05": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              -12.680000305175781,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              -11.319999694824219,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:06": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              -4.480000019073486,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              -3.119999885559082,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:07": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              3.7200000286102295,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              5.079999923706055,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:08": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              11.920000076293945,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              13.280000686645508,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:03": {
+          "BoundsBlender": [
+            [
+              5.134999752044678,
+              -15.769999504089355,
+              0.009999990463256836
+            ],
+            [
+              5.565000057220459,
+              -15.369999885559082,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:04": {
+          "BoundsBlender": [
+            [
+              5.134999752044678,
+              15.369999885559082,
+              0.009999990463256836
+            ],
+            [
+              5.565000057220459,
+              15.769999504089355,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:03": {
+          "BoundsBlender": [
+            [
+              10.119999885559082,
+              -15.25,
+              0.08000001311302185
+            ],
+            [
+              10.640000343322754,
+              -14.629999160766602,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:04": {
+          "BoundsBlender": [
+            [
+              10.119999885559082,
+              14.629999160766602,
+              0.08000001311302185
+            ],
+            [
+              10.640000343322754,
+              15.25,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideSubstrate:02": {
+          "BoundsBlender": [
+            [
+              5.240000247955322,
+              -15.300000190734863,
+              -0.019999999552965164
+            ],
+            [
+              10.479999542236328,
+              15.300000190734863,
+              0.05000000074505806
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "PaleSubstrate_MarineSand",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideSubstrate_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:01": {
+          "BoundsBlender": [
+            [
+              5.2873077392578125,
+              -10.823080062866211,
+              -0.013999998569488525
+            ],
+            [
+              6.992691993713379,
+              -9.176919937133789,
+              0.8095999956130981
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:02": {
+          "BoundsBlender": [
+            [
+              7.334134101867676,
+              -5.812250137329102,
+              -0.013999998569488525
+            ],
+            [
+              9.465865135192871,
+              -4.187749862670898,
+              1.0911999940872192
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:03": {
+          "BoundsBlender": [
+            [
+              6.031031608581543,
+              2.2960500717163086,
+              -0.013999998569488525
+            ],
+            [
+              7.968968391418457,
+              3.7039499282836914,
+              0.968000054359436
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:04": {
+          "BoundsBlender": [
+            [
+              7.05661678314209,
+              8.079449653625488,
+              -0.013999998569488525
+            ],
+            [
+              9.343382835388184,
+              9.920550346374512,
+              1.2848000526428223
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:05": {
+          "BoundsBlender": [
+            [
+              5.3083086013793945,
+              11.37186050415039,
+              -0.013999998569488525
+            ],
+            [
+              6.451691627502441,
+              12.62813949584961,
+              0.527999997138977
+            ]
+          ],
+          "Raw": {
+            "Triangles": 80,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:05": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              -11.899999618530273,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              -10.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:06": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              -2.9000000953674316,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              -1.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:07": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              6.5,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              7.899999618530273,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:08": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              11.90000057220459,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              13.300000190734863,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LifeSupportUnit": {
+          "BoundsBlender": [
+            [
+              9.899999618530273,
+              -11.425000190734863,
+              0.01500004529953003
+            ],
+            [
+              10.479999542236328,
+              -10.175000190734863,
+              1.4449999332427979
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "Graphite_Foundation",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LifeSupportUnit"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:IdentityPlaque": {
+          "BoundsBlender": [
+            [
+              5.294999599456787,
+              15.700000762939453,
+              2.3299999237060547
+            ],
+            [
+              6.144999980926514,
+              15.920000076293945,
+              2.7699999809265137
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "Ivory_BrightArmor",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_IdentityPlaque"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WaterFill": {
+          "BoundsBlender": [
+            [
+              -10.600000381469727,
+              -15.649999618530273,
+              0.07999999821186066
+            ],
+            [
+              10.600000381469727,
+              15.649999618530273,
+              18.889999389648438
+            ]
+          ],
+          "Raw": {
+            "Triangles": 360,
+            "Materials": [
+              [
+                "ApexVisibleWaterSurface",
+                "BLEND",
+                0.112
+              ],
+              [
+                "WaterSurface_TranslucentAqua",
+                "BLEND",
+                0.048
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WaterFill"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        }
+      }
+    },
+    "LOD1": {
+      "ActualIndividualRawGLBs": 79,
+      "AssembledRawGLB": 1,
+      "ActualTriangleCount": 5564,
+      "MaximumSingleActualMeshTriangles": 216,
+      "AllIndividualExactAssembledTriangleAndMaterialUnion": true,
+      "ActualWetInteriorTriangleHits": 0,
+      "ActualDryPrismTriangleHits": 0,
+      "ActualExpandedWideDryPrismTriangleHits": 0,
+      "ActualOldCanonicalWetPrismTriangleHits": 0,
+      "ActualExpandedSideWetPrismTriangleHits": [
+        0,
+        0
+      ],
+      "ActualCircleProfileRaySamples": 55,
+      "ActualWideWalkThroughWaterExclusionWitnesses": 75,
+      "ActualExpandedDryMinimumRoofReserveAt4Stud": 0.5778217911720276,
+      "ActualConnectedSideInteriorWitnesses": 108,
+      "ActualConnectedSideSixDirectionRays": 648,
+      "ActualContinuousWaterBoxUnion": true,
+      "ActualPaidDeckRingToAll16GlazingBVHContacts": {
+        "Exhibit:TankApexA:LowerReservoirGlass:01": 79,
+        "Exhibit:TankApexA:UpperReservoirGlass:01": 59,
+        "Exhibit:TankApexA:LowerReservoirGlass:02": 10,
+        "Exhibit:TankApexA:UpperReservoirGlass:02": 13,
+        "Exhibit:TankApexA:LowerReservoirGlass:03": 12,
+        "Exhibit:TankApexA:UpperReservoirGlass:03": 15,
+        "Exhibit:TankApexA:LowerReservoirGlass:04": 77,
+        "Exhibit:TankApexA:UpperReservoirGlass:04": 53,
+        "Exhibit:TankApexA:LowerReservoirGlass:05": 79,
+        "Exhibit:TankApexA:UpperReservoirGlass:05": 59,
+        "Exhibit:TankApexA:LowerReservoirGlass:06": 10,
+        "Exhibit:TankApexA:UpperReservoirGlass:06": 13,
+        "Exhibit:TankApexA:LowerReservoirGlass:07": 12,
+        "Exhibit:TankApexA:UpperReservoirGlass:07": 15,
+        "Exhibit:TankApexA:LowerReservoirGlass:08": 77,
+        "Exhibit:TankApexA:UpperReservoirGlass:08": 53
+      },
+      "ActualClearEndSaddleToBothEndFramesBVHContacts": {
+        "Exhibit:TankApexA:ArchFrame:01": 16,
+        "Exhibit:TankApexA:ArchFrame:05": 16
+      },
+      "ActualCurvedPortalSpandrelToDryArchBVHContacts": {
+        "Exhibit:TankApexA:LowerReservoirGlass:01": 82,
+        "Exhibit:TankApexA:LowerReservoirGlass:08": 84,
+        "Exhibit:TankApexA:LowerReservoirGlass:04": 84,
+        "Exhibit:TankApexA:LowerReservoirGlass:05": 82
+      },
+      "ActualLowerPlinthToLowerPaneAndTrimCrownToUpperPaneBVHContacts": {
+        "1": [
+          53,
+          92,
+          46
+        ],
+        "2": [
+          12,
+          24,
+          12
+        ],
+        "3": [
+          10,
+          24,
+          10
+        ],
+        "4": [
+          53,
+          88,
+          44
+        ],
+        "5": [
+          53,
+          92,
+          46
+        ],
+        "6": [
+          12,
+          24,
+          12
+        ],
+        "7": [
+          10,
+          24,
+          10
+        ],
+        "8": [
+          53,
+          88,
+          44
+        ]
+      },
+      "ActualDryVisitorSweptTriangleHits": 0,
+      "AllTransparentClosedMeshEdges": 2952,
+      "ActualWaterVolumeWatertight": true,
+      "ClosedInvisibleGlassSeamCapMaterials": true,
+      "NoOpaqueMiddleReservoirDeckTrimOrDryArchFrames": true,
+      "WetEnvelopeSixDirectionChecks": 162,
+      "WetInteriorWaterVolumeSamples": 27,
+      "DryTubeSamplesOutsideActualWater": 125,
+      "LowerVisibleSideWaterSamplesInside": 210,
+      "DryArchActualRoofAndSideRayChecks": 78,
+      "MinimumDryRoofClearanceBeyond6Point4": 0.033664144575595856,
+      "ActualWetEnclosureRayMinDistance": 0.08500003814697266,
+      "ActualFinalTankPlotTop": 19.34999954223633,
+      "ExactActualShellModelLedgerSHA256": "8d27389e87eca601e6a6cff2125cd1901114425613cce311375ca10e8259c533",
+      "ActualFinalRoomOverheadMinimumPlotY": 20.314952850341797,
+      "ActualRoomRoofClearance": 0.9649533081054678,
+      "ExactActualFixtureBindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+      "ActualFixtureMinimumPlotY": 20.861319174545066,
+      "ActualFixtureClearance": 1.5113196323087372,
+      "ActualGeometryBoundsBlender": [
+        [
+          -11.140000343322754,
+          -16.0,
+          -0.054999999701976776
+        ],
+        [
+          11.140000343322754,
+          16.0,
+          19.229999542236328
+        ]
+      ],
+      "ActualDryOuterRoofMax": 7.599999904632568,
+      "PrivateFunctionalActualPaidComponentCount": 43,
+      "Rows": {
+        "Exhibit:TankApexA:LowerReservoirGlass:01": {
+          "BoundsBlender": [
+            [
+              0.0,
+              14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              15.930000305175781,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:01": {
+          "BoundsBlender": [
+            [
+              0.0,
+              14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              15.930000305175781,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:02": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              0.0,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:02": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              0.0,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:03": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              -14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              0.0,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:03": {
+          "BoundsBlender": [
+            [
+              10.6899995803833,
+              -14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              0.0,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:04": {
+          "BoundsBlender": [
+            [
+              0.0,
+              -15.930000305175781,
+              0.23000000417232513
+            ],
+            [
+              10.819999694824219,
+              -14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:04": {
+          "BoundsBlender": [
+            [
+              0.0,
+              -15.930000305175781,
+              7.46999979019165
+            ],
+            [
+              10.819999694824219,
+              -14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:05": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -15.930000305175781,
+              0.23000000417232513
+            ],
+            [
+              0.0,
+              -14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:05": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -15.930000305175781,
+              7.46999979019165
+            ],
+            [
+              0.0,
+              -14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:06": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              -10.6899995803833,
+              0.0,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:06": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              -14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              -10.6899995803833,
+              0.0,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:07": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              0.0,
+              0.23000000417232513
+            ],
+            [
+              -10.6899995803833,
+              14.229999542236328,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:07": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              0.0,
+              7.46999979019165
+            ],
+            [
+              -10.6899995803833,
+              14.229999542236328,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerReservoirGlass:08": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              14.229999542236328,
+              0.23000000417232513
+            ],
+            [
+              0.0,
+              15.930000305175781,
+              7.46999979019165
+            ]
+          ],
+          "Raw": {
+            "Triangles": 108,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerReservoirGlass_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperReservoirGlass:08": {
+          "BoundsBlender": [
+            [
+              -10.819999694824219,
+              14.229999542236328,
+              7.46999979019165
+            ],
+            [
+              0.0,
+              15.930000305175781,
+              18.93000030517578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Actual_AquaReservoir_Glass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperReservoirGlass_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ElevatedClearWetDeck": {
+          "BoundsBlender": [
+            [
+              -10.729999542236328,
+              -15.84000015258789,
+              7.380000114440918
+            ],
+            [
+              10.729999542236328,
+              15.84000015258789,
+              7.539999961853027
+            ]
+          ],
+          "Raw": {
+            "Triangles": 216,
+            "Materials": [
+              [
+                "ElevatedClearWetDeck",
+                "BLEND",
+                0.025
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ElevatedClearWetDeck"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerRecessedPlinth": {
+          "BoundsBlender": [
+            [
+              -11.119999885559082,
+              -15.979999542236328,
+              -0.019999999552965164
+            ],
+            [
+              11.119999885559082,
+              15.979999542236328,
+              0.3100000023841858
+            ]
+          ],
+          "Raw": {
+            "Triangles": 184,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerRecessedPlinth"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LowerPearlInlay": {
+          "BoundsBlender": [
+            [
+              -11.079999923706055,
+              -15.970000267028809,
+              0.3199999928474426
+            ],
+            [
+              11.079999923706055,
+              15.970000267028809,
+              0.4000000059604645
+            ]
+          ],
+          "Raw": {
+            "Triangles": 184,
+            "Materials": [
+              [
+                "Ivory_BrightArmor",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LowerPearlInlay"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:GlassSupportDeckTrim": {
+          "BoundsBlender": [
+            [
+              -11.0,
+              -15.979999542236328,
+              18.68000030517578
+            ],
+            [
+              11.0,
+              15.979999542236328,
+              18.8700008392334
+            ]
+          ],
+          "Raw": {
+            "Triangles": 192,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_GlassSupportDeckTrim"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperSlimAccent": {
+          "BoundsBlender": [
+            [
+              -11.039999961853027,
+              -15.989999771118164,
+              18.8799991607666
+            ],
+            [
+              11.039999961853027,
+              15.989999771118164,
+              18.950000762939453
+            ]
+          ],
+          "Raw": {
+            "Triangles": 192,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperSlimAccent"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperCrown": {
+          "BoundsBlender": [
+            [
+              -11.140000343322754,
+              -15.989999771118164,
+              18.90999984741211
+            ],
+            [
+              11.140000343322754,
+              15.989999771118164,
+              19.219999313354492
+            ]
+          ],
+          "Raw": {
+            "Triangles": 192,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperCrown"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:UpperPearlLip": {
+          "BoundsBlender": [
+            [
+              -11.130000114440918,
+              -15.989999771118164,
+              19.139999389648438
+            ],
+            [
+              11.130000114440918,
+              15.989999771118164,
+              19.229999542236328
+            ]
+          ],
+          "Raw": {
+            "Triangles": 192,
+            "Materials": [
+              [
+                "Ivory_BrightArmor",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_UpperPearlLip"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:01": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              -16.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              -8.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:01": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              -16.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              -8.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:02": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              -8.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              0.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:02": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              -8.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              0.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:03": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              0.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              8.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:03": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              0.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              8.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryArchGlass:04": {
+          "BoundsBlender": [
+            [
+              -5.03000020980835,
+              8.0,
+              -0.019999999552965164
+            ],
+            [
+              5.03000020980835,
+              16.0,
+              7.429999828338623
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "ClearTunnel_ArchedGlass",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryArchGlass_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:DryFloorSection:04": {
+          "BoundsBlender": [
+            [
+              -4.889999866485596,
+              8.0,
+              -0.04100000113248825
+            ],
+            [
+              4.889999866485596,
+              16.0,
+              0.005000000819563866
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "WarmSlate_DryWalkway",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_DryFloorSection_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:01": {
+          "BoundsBlender": [
+            [
+              -5.199999809265137,
+              -15.960000038146973,
+              -0.019999999552965164
+            ],
+            [
+              5.199999809265137,
+              -15.520000457763672,
+              7.599999904632568
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:TunnelRimLight:01": {
+          "BoundsBlender": [
+            [
+              -5.159999847412109,
+              -15.789999961853027,
+              -0.019999999552965164
+            ],
+            [
+              5.159999847412109,
+              -15.6899995803833,
+              7.559999942779541
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_TunnelRimLight_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:02": {
+          "BoundsBlender": [
+            [
+              -5.28000020980835,
+              -8.100000381469727,
+              -0.054999999701976776
+            ],
+            [
+              5.28000020980835,
+              -7.900000095367432,
+              0.23999999463558197
+            ]
+          ],
+          "Raw": {
+            "Triangles": 36,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:03": {
+          "BoundsBlender": [
+            [
+              -5.28000020980835,
+              -0.10000000149011612,
+              -0.054999999701976776
+            ],
+            [
+              5.28000020980835,
+              0.10000000149011612,
+              0.23999999463558197
+            ]
+          ],
+          "Raw": {
+            "Triangles": 36,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:04": {
+          "BoundsBlender": [
+            [
+              -5.28000020980835,
+              7.900000095367432,
+              -0.054999999701976776
+            ],
+            [
+              5.28000020980835,
+              8.100000381469727,
+              0.23999999463558197
+            ]
+          ],
+          "Raw": {
+            "Triangles": 36,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:ArchFrame:05": {
+          "BoundsBlender": [
+            [
+              -5.199999809265137,
+              15.520000457763672,
+              -0.019999999552965164
+            ],
+            [
+              5.199999809265137,
+              15.960000038146973,
+              7.599999904632568
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "Deep_Navy_SatinStructural",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_ArchFrame_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:TunnelRimLight:02": {
+          "BoundsBlender": [
+            [
+              -5.159999847412109,
+              15.6899995803833,
+              -0.019999999552965164
+            ],
+            [
+              5.159999847412109,
+              15.789999961853027,
+              7.559999942779541
+            ]
+          ],
+          "Raw": {
+            "Triangles": 212,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_TunnelRimLight_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:FloorGuide:01": {
+          "BoundsBlender": [
+            [
+              -4.565000057220459,
+              -15.875,
+              -0.003000000026077032
+            ],
+            [
+              -4.49500036239624,
+              15.875,
+              0.005000000353902578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_FloorGuide_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:01": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              -12.680000305175781,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              -11.319999694824219,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:02": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              -4.480000019073486,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              -3.119999885559082,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:03": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              3.7200000286102295,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              5.079999923706055,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:04": {
+          "BoundsBlender": [
+            [
+              -5.170000076293945,
+              11.920000076293945,
+              0.17000000178813934
+            ],
+            [
+              -5.069999694824219,
+              13.280000686645508,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:01": {
+          "BoundsBlender": [
+            [
+              -5.565000057220459,
+              -15.769999504089355,
+              0.009999990463256836
+            ],
+            [
+              -5.134999752044678,
+              -15.369999885559082,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:02": {
+          "BoundsBlender": [
+            [
+              -5.565000057220459,
+              15.369999885559082,
+              0.009999990463256836
+            ],
+            [
+              -5.134999752044678,
+              15.769999504089355,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:01": {
+          "BoundsBlender": [
+            [
+              -10.640000343322754,
+              -15.25,
+              0.08000001311302185
+            ],
+            [
+              -10.119999885559082,
+              -14.629999160766602,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:02": {
+          "BoundsBlender": [
+            [
+              -10.640000343322754,
+              14.629999160766602,
+              0.08000001311302185
+            ],
+            [
+              -10.119999885559082,
+              15.25,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideSubstrate:01": {
+          "BoundsBlender": [
+            [
+              -10.479999542236328,
+              -15.300000190734863,
+              -0.019999999552965164
+            ],
+            [
+              -5.240000247955322,
+              15.300000190734863,
+              0.05000000074505806
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "PaleSubstrate_MarineSand",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideSubstrate_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:01": {
+          "BoundsBlender": [
+            [
+              -6.927093982696533,
+              -10.61685562133789,
+              -0.013999998569488525
+            ],
+            [
+              -5.352905750274658,
+              -9.38314437866211,
+              0.8095999956130981
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:02": {
+          "BoundsBlender": [
+            [
+              -9.383867263793945,
+              -5.608739376068115,
+              -0.013999998569488525
+            ],
+            [
+              -7.416131973266602,
+              -4.391260623931885,
+              1.0911999940872192
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:03": {
+          "BoundsBlender": [
+            [
+              -7.894424915313721,
+              2.472425937652588,
+              -0.013999998569488525
+            ],
+            [
+              -6.105575084686279,
+              3.527574062347412,
+              0.968000054359436
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:04": {
+          "BoundsBlender": [
+            [
+              -9.25542163848877,
+              8.310094833374023,
+              -0.013999998569488525
+            ],
+            [
+              -7.144578456878662,
+              9.689905166625977,
+              1.2848000526428223
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:01:05": {
+          "BoundsBlender": [
+            [
+              -6.407711029052734,
+              11.529241561889648,
+              -0.013999998569488525
+            ],
+            [
+              -5.352289199829102,
+              12.470758438110352,
+              0.527999997138977
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_01_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:01": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              -11.899999618530273,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              -10.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:02": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              -2.9000000953674316,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              -1.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:03": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              6.5,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              7.899999618530273,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:04": {
+          "BoundsBlender": [
+            [
+              -9.845000267028809,
+              11.90000057220459,
+              0.3050000071525574
+            ],
+            [
+              -9.654999732971191,
+              13.300000190734863,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:FloorGuide:02": {
+          "BoundsBlender": [
+            [
+              4.49500036239624,
+              -15.875,
+              -0.003000000026077032
+            ],
+            [
+              4.565000057220459,
+              15.875,
+              0.005000000353902578
+            ]
+          ],
+          "Raw": {
+            "Triangles": 12,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_FloorGuide_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:05": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              -12.680000305175781,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              -11.319999694824219,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:06": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              -4.480000019073486,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              -3.119999885559082,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:07": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              3.7200000286102295,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              5.079999923706055,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideGuideLight:08": {
+          "BoundsBlender": [
+            [
+              5.069999694824219,
+              11.920000076293945,
+              0.17000000178813934
+            ],
+            [
+              5.170000076293945,
+              13.280000686645508,
+              0.27000001072883606
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "SoftWarm_InteriorGuide",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideGuideLight_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:03": {
+          "BoundsBlender": [
+            [
+              5.134999752044678,
+              -15.769999504089355,
+              0.009999990463256836
+            ],
+            [
+              5.565000057220459,
+              -15.369999885559082,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:PortalCheek:04": {
+          "BoundsBlender": [
+            [
+              5.134999752044678,
+              15.369999885559082,
+              0.009999990463256836
+            ],
+            [
+              5.565000057220459,
+              15.769999504089355,
+              4.829999923706055
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_PortalCheek_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:03": {
+          "BoundsBlender": [
+            [
+              10.119999885559082,
+              -15.25,
+              0.08000001311302185
+            ],
+            [
+              10.640000343322754,
+              -14.629999160766602,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:CornerPillar:04": {
+          "BoundsBlender": [
+            [
+              10.119999885559082,
+              14.629999160766602,
+              0.08000001311302185
+            ],
+            [
+              10.640000343322754,
+              15.25,
+              0.6599999666213989
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "OceanBlue_CeramicAccent",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_CornerPillar_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideSubstrate:02": {
+          "BoundsBlender": [
+            [
+              5.240000247955322,
+              -15.300000190734863,
+              -0.019999999552965164
+            ],
+            [
+              10.479999542236328,
+              15.300000190734863,
+              0.05000000074505806
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "PaleSubstrate_MarineSand",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideSubstrate_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:01": {
+          "BoundsBlender": [
+            [
+              5.352905750274658,
+              -10.61685562133789,
+              -0.013999998569488525
+            ],
+            [
+              6.927093982696533,
+              -9.38314437866211,
+              0.8095999956130981
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_01"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:02": {
+          "BoundsBlender": [
+            [
+              7.416131973266602,
+              -5.608739376068115,
+              -0.013999998569488525
+            ],
+            [
+              9.383867263793945,
+              -4.391260623931885,
+              1.0911999940872192
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_02"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:03": {
+          "BoundsBlender": [
+            [
+              6.105575084686279,
+              2.472425937652588,
+              -0.013999998569488525
+            ],
+            [
+              7.894424915313721,
+              3.527574062347412,
+              0.968000054359436
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_03"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:04": {
+          "BoundsBlender": [
+            [
+              7.144578456878662,
+              8.310094833374023,
+              -0.013999998569488525
+            ],
+            [
+              9.25542163848877,
+              9.689905166625977,
+              1.2848000526428223
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "MarineBasalt_Jade",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_04"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:SideRock:02:05": {
+          "BoundsBlender": [
+            [
+              5.352289199829102,
+              11.529241561889648,
+              -0.013999998569488525
+            ],
+            [
+              6.407711029052734,
+              12.470758438110352,
+              0.527999997138977
+            ]
+          ],
+          "Raw": {
+            "Triangles": 20,
+            "Materials": [
+              [
+                "NaturalDarkStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_SideRock_02_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:05": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              -11.899999618530273,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              -10.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_05"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:06": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              -2.9000000953674316,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              -1.5,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_06"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:07": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              6.5,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              7.899999618530273,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_07"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WetPerimeterLight:08": {
+          "BoundsBlender": [
+            [
+              9.654999732971191,
+              11.90000057220459,
+              0.3050000071525574
+            ],
+            [
+              9.845000267028809,
+              13.300000190734863,
+              0.45499998331069946
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Luminous_AquaSafetyInlay",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WetPerimeterLight_08"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:LifeSupportUnit": {
+          "BoundsBlender": [
+            [
+              9.899999618530273,
+              -11.425000190734863,
+              0.01500004529953003
+            ],
+            [
+              10.479999542236328,
+              -10.175000190734863,
+              1.4449999332427979
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Graphite_Foundation",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_LifeSupportUnit"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:IdentityPlaque": {
+          "BoundsBlender": [
+            [
+              5.294999599456787,
+              15.700000762939453,
+              2.3299999237060547
+            ],
+            [
+              6.144999980926514,
+              15.920000076293945,
+              2.7699999809265137
+            ]
+          ],
+          "Raw": {
+            "Triangles": 44,
+            "Materials": [
+              [
+                "Ivory_BrightArmor",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_IdentityPlaque"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        },
+        "Exhibit:TankApexA:WaterFill": {
+          "BoundsBlender": [
+            [
+              -10.600000381469727,
+              -15.649999618530273,
+              0.07999999821186066
+            ],
+            [
+              10.600000381469727,
+              15.649999618530273,
+              18.889999389648438
+            ]
+          ],
+          "Raw": {
+            "Triangles": 200,
+            "Materials": [
+              [
+                "ApexVisibleWaterSurface",
+                "BLEND",
+                0.112
+              ],
+              [
+                "WaterSurface_TranslucentAqua",
+                "BLEND",
+                0.048
+              ]
+            ],
+            "Name": "Exhibit_TankApexA_WaterFill"
+          },
+          "WetHits": 0,
+          "DryHits": 0,
+          "RouteHits": 0,
+          "ExpandedDryHits": 0,
+          "ConnectedSidePrismHits": [
+            0,
+            0
+          ],
+          "OldCanonicalWetHits": 0
+        }
+      }
+    }
+  }
+}

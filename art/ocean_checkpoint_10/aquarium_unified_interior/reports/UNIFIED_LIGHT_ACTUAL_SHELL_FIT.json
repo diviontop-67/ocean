@@ -1,0 +1,523 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ActualShellSourceSHA256": "c0ab5667112cf36b345aa74a5a844ea70f549a260d2803a8854e8f2463fe7d21",
+  "FixtureBindingSHA256": "fd8bcebb85114e3dad1ba7ddf0eb9ae97ac127fd3ec2c409c2b8162678783ba8",
+  "RoofAndOverheadFrameMeshPieces": 64,
+  "ActualRoofFrameTriangles": 41928,
+  "ActualFixtureTriangleSamples": 441360,
+  "Rows": [
+    {
+      "PieceId": "StarterHall:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 10280,
+      "ActualNonContactRoofGap": 0.11415309619417613,
+      "IntentionalTinyMountContactMax": 0.007438255732150623,
+      "RoofAtCenter": 16.449827194213867
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 7160,
+      "ActualNonContactRoofGap": 0.11422176074495738,
+      "IntentionalTinyMountContactMax": 0.00742871898898656,
+      "RoofAtCenter": 16.449827194213867
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 10280,
+      "ActualNonContactRoofGap": 0.11541259139776372,
+      "IntentionalTinyMountContactMax": 0.007244953513144026,
+      "RoofAtCenter": 17.28125
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 7160,
+      "ActualNonContactRoofGap": 0.11541259139776372,
+      "IntentionalTinyMountContactMax": 0.007243061065672407,
+      "RoofAtCenter": 17.28125
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 10280,
+      "ActualNonContactRoofGap": 0.114530751223473,
+      "IntentionalTinyMountContactMax": 0.007381035273166248,
+      "RoofAtCenter": 16.449827194213867
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 7160,
+      "ActualNonContactRoofGap": 0.11457080554476207,
+      "IntentionalTinyMountContactMax": 0.00737531322726781,
+      "RoofAtCenter": 16.449827194213867
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 10280,
+      "ActualNonContactRoofGap": 0.10818699872721282,
+      "IntentionalTinyMountContactMax": 0.008353694019426428,
+      "RoofAtCenter": 20.43492317199707
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 7160,
+      "ActualNonContactRoofGap": 0.10746220624674407,
+      "IntentionalTinyMountContactMax": 0.008468134937395178,
+      "RoofAtCenter": 20.43492317199707
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 10280,
+      "ActualNonContactRoofGap": 0.11171271651983261,
+      "IntentionalTinyMountContactMax": 0.00781296193599701,
+      "RoofAtCenter": 21.818750381469727
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 7160,
+      "ActualNonContactRoofGap": 0.11171462386846542,
+      "IntentionalTinyMountContactMax": 0.007811069488525391,
+      "RoofAtCenter": 21.818750381469727
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 10280,
+      "ActualNonContactRoofGap": 0.10858563459147064,
+      "IntentionalTinyMountContactMax": 0.00829456621180924,
+      "RoofAtCenter": 20.434921264648438
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 7160,
+      "ActualNonContactRoofGap": 0.10789898908365814,
+      "IntentionalTinyMountContactMax": 0.008399470386613928,
+      "RoofAtCenter": 20.434921264648438
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6360,
+      "ActualNonContactRoofGap": 0.11553839194553994,
+      "IntentionalTinyMountContactMax": 0.0072240720413336845,
+      "RoofAtCenter": 12.645927429199219
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5880,
+      "ActualNonContactRoofGap": 0.11600759970921182,
+      "IntentionalTinyMountContactMax": 0.007153500141919622,
+      "RoofAtCenter": 12.645927429199219
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6360,
+      "ActualNonContactRoofGap": 0.1135973666841057,
+      "IntentionalTinyMountContactMax": 0.0075238238042327765,
+      "RoofAtCenter": 14.731039047241211
+    },
+    {
+      "PieceId": "ReefWing:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5880,
+      "ActualNonContactRoofGap": 0.11387679325881273,
+      "IntentionalTinyMountContactMax": 0.007480908459994495,
+      "RoofAtCenter": 14.731039047241211
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6360,
+      "ActualNonContactRoofGap": 0.1067119659550766,
+      "IntentionalTinyMountContactMax": 0.008583228134336096,
+      "RoofAtCenter": 14.103679656982422
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5880,
+      "ActualNonContactRoofGap": 0.1067119659550766,
+      "IntentionalTinyMountContactMax": 0.008583228134336096,
+      "RoofAtCenter": 14.103679656982422
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6360,
+      "ActualNonContactRoofGap": 0.10457762134452153,
+      "IntentionalTinyMountContactMax": 0.008909406240984907,
+      "RoofAtCenter": 17.574159622192383
+    },
+    {
+      "PieceId": "ReefWing:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5880,
+      "ActualNonContactRoofGap": 0.10581930530448247,
+      "IntentionalTinyMountContactMax": 0.008718671377703657,
+      "RoofAtCenter": 17.574159622192383
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4960,
+      "ActualNonContactRoofGap": 0.11396262394728929,
+      "IntentionalTinyMountContactMax": 0.007468510693881214,
+      "RoofAtCenter": 14.731040000915527
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.11439368473830491,
+      "IntentionalTinyMountContactMax": 0.007402707166049183,
+      "RoofAtCenter": 14.731040000915527
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4960,
+      "ActualNonContactRoofGap": 0.11585501181858682,
+      "IntentionalTinyMountContactMax": 0.007176388325513372,
+      "RoofAtCenter": 12.645926475524902
+    },
+    {
+      "PieceId": "BrineGallery:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.11600759970921182,
+      "IntentionalTinyMountContactMax": 0.007153500141919622,
+      "RoofAtCenter": 12.645926475524902
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4960,
+      "ActualNonContactRoofGap": 0.10503729236502934,
+      "IntentionalTinyMountContactMax": 0.008840741690203657,
+      "RoofAtCenter": 17.57415771484375
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.1064658964910059,
+      "IntentionalTinyMountContactMax": 0.008619489248797407,
+      "RoofAtCenter": 17.57415771484375
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4960,
+      "ActualNonContactRoofGap": 0.1067119659550766,
+      "IntentionalTinyMountContactMax": 0.008583228134336096,
+      "RoofAtCenter": 14.103678703308105
+    },
+    {
+      "PieceId": "BrineGallery:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.1067119659550766,
+      "IntentionalTinyMountContactMax": 0.008583228134336096,
+      "RoofAtCenter": 14.103678703308105
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6920,
+      "ActualNonContactRoofGap": 0.10405807826397151,
+      "IntentionalTinyMountContactMax": 0.008990259135988055,
+      "RoofAtCenter": 14.740612030029297
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5120,
+      "ActualNonContactRoofGap": 0.10405807826397151,
+      "IntentionalTinyMountContactMax": 0.008990259135988055,
+      "RoofAtCenter": 14.740612030029297
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6920,
+      "ActualNonContactRoofGap": 0.10672421556673584,
+      "IntentionalTinyMountContactMax": 0.008580515265840916,
+      "RoofAtCenter": 19.033267974853516
+    },
+    {
+      "PieceId": "RiverGallery:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5120,
+      "ActualNonContactRoofGap": 0.10672421556673584,
+      "IntentionalTinyMountContactMax": 0.008580515265840916,
+      "RoofAtCenter": 19.033267974853516
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6920,
+      "ActualNonContactRoofGap": 0.10449903009700279,
+      "IntentionalTinyMountContactMax": 0.00892219396067162,
+      "RoofAtCenter": 14.77169418334961
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5120,
+      "ActualNonContactRoofGap": 0.10449903009700279,
+      "IntentionalTinyMountContactMax": 0.00892219396067162,
+      "RoofAtCenter": 14.77169418334961
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6920,
+      "ActualNonContactRoofGap": 0.10712113542678026,
+      "IntentionalTinyMountContactMax": 0.008517381416538683,
+      "RoofAtCenter": 18.991365432739258
+    },
+    {
+      "PieceId": "RiverGallery:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5120,
+      "ActualNonContactRoofGap": 0.10712113542678026,
+      "IntentionalTinyMountContactMax": 0.008517381416538683,
+      "RoofAtCenter": 18.991365432739258
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6920,
+      "ActualNonContactRoofGap": 0.1049390282557141,
+      "IntentionalTinyMountContactMax": 0.008856036133991552,
+      "RoofAtCenter": 14.802775382995605
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5120,
+      "ActualNonContactRoofGap": 0.1049390282557141,
+      "IntentionalTinyMountContactMax": 0.008856036133991552,
+      "RoofAtCenter": 14.802775382995605
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 6920,
+      "ActualNonContactRoofGap": 0.10751614793819542,
+      "IntentionalTinyMountContactMax": 0.008458062264498523,
+      "RoofAtCenter": 18.949462890625
+    },
+    {
+      "PieceId": "RiverGallery:Bay:03_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 5120,
+      "ActualNonContactRoofGap": 0.10751614793819542,
+      "IntentionalTinyMountContactMax": 0.008458062264498523,
+      "RoofAtCenter": 18.949462890625
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 11360,
+      "ActualNonContactRoofGap": 0.11769358688031772,
+      "IntentionalTinyMountContactMax": 0.006894209748157465,
+      "RoofAtCenter": 22.194625854492188
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 10000,
+      "ActualNonContactRoofGap": 0.11769358688031772,
+      "IntentionalTinyMountContactMax": 0.006894209748157465,
+      "RoofAtCenter": 22.194625854492188
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 11360,
+      "ActualNonContactRoofGap": 0.11769358688031772,
+      "IntentionalTinyMountContactMax": 0.006894209748157465,
+      "RoofAtCenter": 22.194625854492188
+    },
+    {
+      "PieceId": "ApexHall:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 10000,
+      "ActualNonContactRoofGap": 0.11769358688031772,
+      "IntentionalTinyMountContactMax": 0.006894209748157465,
+      "RoofAtCenter": 22.194625854492188
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 11360,
+      "ActualNonContactRoofGap": 0.11790327035252801,
+      "IntentionalTinyMountContactMax": 0.006860002350165928,
+      "RoofAtCenter": 22.09897232055664
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 10000,
+      "ActualNonContactRoofGap": 0.11790327035252801,
+      "IntentionalTinyMountContactMax": 0.006860002350165928,
+      "RoofAtCenter": 22.09897232055664
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 11360,
+      "ActualNonContactRoofGap": 0.11790327035252801,
+      "IntentionalTinyMountContactMax": 0.006860002350165928,
+      "RoofAtCenter": 22.09897232055664
+    },
+    {
+      "PieceId": "ApexHall:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 10000,
+      "ActualNonContactRoofGap": 0.11790327035252801,
+      "IntentionalTinyMountContactMax": 0.006860002350165928,
+      "RoofAtCenter": 22.09897232055664
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 11360,
+      "ActualNonContactRoofGap": 0.11811104647610904,
+      "IntentionalTinyMountContactMax": 0.006827702300803651,
+      "RoofAtCenter": 22.003320693969727
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 10000,
+      "ActualNonContactRoofGap": 0.11811104647610904,
+      "IntentionalTinyMountContactMax": 0.006827702300803651,
+      "RoofAtCenter": 22.003320693969727
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 11360,
+      "ActualNonContactRoofGap": 0.11811104647610904,
+      "IntentionalTinyMountContactMax": 0.006827702300803651,
+      "RoofAtCenter": 22.003320693969727
+    },
+    {
+      "PieceId": "ApexHall:Bay:03_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 10000,
+      "ActualNonContactRoofGap": 0.11811104647610904,
+      "IntentionalTinyMountContactMax": 0.006827702300803651,
+      "RoofAtCenter": 22.003320693969727
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4520,
+      "ActualNonContactRoofGap": 0.10672421556673584,
+      "IntentionalTinyMountContactMax": 0.008580515265840916,
+      "RoofAtCenter": 19.033267974853516
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.10672421556673584,
+      "IntentionalTinyMountContactMax": 0.008580515265840916,
+      "RoofAtCenter": 19.033267974853516
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4520,
+      "ActualNonContactRoofGap": 0.10405807826397151,
+      "IntentionalTinyMountContactMax": 0.008990259135988055,
+      "RoofAtCenter": 14.74061107635498
+    },
+    {
+      "PieceId": "DeepDome:Bay:01_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.10405807826397151,
+      "IntentionalTinyMountContactMax": 0.008990259135988055,
+      "RoofAtCenter": 14.74061107635498
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4520,
+      "ActualNonContactRoofGap": 0.10712113542678026,
+      "IntentionalTinyMountContactMax": 0.008517381416538683,
+      "RoofAtCenter": 18.99136734008789
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.10712113542678026,
+      "IntentionalTinyMountContactMax": 0.008517381416538683,
+      "RoofAtCenter": 18.99136734008789
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4520,
+      "ActualNonContactRoofGap": 0.10449903009700279,
+      "IntentionalTinyMountContactMax": 0.00892219396067162,
+      "RoofAtCenter": 14.771695137023926
+    },
+    {
+      "PieceId": "DeepDome:Bay:02_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.10449903009700279,
+      "IntentionalTinyMountContactMax": 0.00892219396067162,
+      "RoofAtCenter": 14.771695137023926
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_01:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4520,
+      "ActualNonContactRoofGap": 0.1075142405895626,
+      "IntentionalTinyMountContactMax": 0.008458062264498523,
+      "RoofAtCenter": 18.949462890625
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_01:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.1075142405895626,
+      "IntentionalTinyMountContactMax": 0.008458062264498523,
+      "RoofAtCenter": 18.949462890625
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_02:LightFixture",
+      "Tier": "Near",
+      "ActualTriangleSamples": 4520,
+      "ActualNonContactRoofGap": 0.1049390282557141,
+      "IntentionalTinyMountContactMax": 0.00885412878535874,
+      "RoofAtCenter": 14.802777290344238
+    },
+    {
+      "PieceId": "DeepDome:Bay:03_02:LightFixture",
+      "Tier": "LOD1",
+      "ActualTriangleSamples": 4040,
+      "ActualNonContactRoofGap": 0.1049390282557141,
+      "IntentionalTinyMountContactMax": 0.00885412878535874,
+      "RoofAtCenter": 14.802777290344238
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "Family": "IslandOrganicGardenAccents",
+    "Row": "BackMixedLowGarden_64",
+    "ExactOldTerrainTrianglePairs": 27,
+    "ExactOldCandidateNames": [
+      "Island_CliffLight",
+      "Island_CliffSand"
+    ]
+  },
+  {
+    "Family": "IslandOrganicGardenAccents",
+    "Row": "BackMixedLowGarden_65",
+    "ExactOldTerrainTrianglePairs": 33,
+    "ExactOldCandidateNames": [
+      "Island_CliffLight",
+      "Island_CliffSand"
+    ]
+  },
+  {
+    "Family": "IslandOrganicGardenAccents",
+    "Row": "BackMixedLowGarden_68",
+    "ExactOldTerrainTrianglePairs": 35,
+    "ExactOldCandidateNames": [
+      "Island_CliffLight",
+      "Island_CliffSand"
+    ]
+  },
+  {
+    "Family": "IslandOrganicGardenAccents_LOD1",
+    "Row": "BackMixedLowGarden_65",
+    "ExactOldTerrainTrianglePairs": 7,
+    "ExactOldCandidateNames": [
+      "Island_CliffLight"
+    ]
+  }
+]

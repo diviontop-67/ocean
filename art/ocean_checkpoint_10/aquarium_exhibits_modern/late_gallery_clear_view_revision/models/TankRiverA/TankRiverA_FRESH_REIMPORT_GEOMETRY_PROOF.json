@@ -1,0 +1,2115 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ManifestSHA256": "47646f4be1ef3d5b5c44675f6ec152569dc0cd7faa95fe62efc88efd88b1492a",
+  "ActualFreshRawGLBs": 60,
+  "LogicalTankId": "TankRiverA",
+  "ExactPlanSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPurchaseKitSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ActualExistingWeightedFishPoseWetPrismProofSHA256": "b58b63228169e2fb29366defad751c1f9253350aab3dc9bb04e32b6a7b514b0f",
+  "NoWetOrDryAuthorityChanges": true,
+  "Rows": {
+    "Near": {
+      "IndividualActualGLBs": 29,
+      "ActualAssembledRawGLB": 1,
+      "ActualTriangles": 12296,
+      "ActualMaxMeshTriangles": 3580,
+      "WetInteriorActualTriangleHits": 0,
+      "EveryPieceMatchesAssembledTriangleGeometryAndMaterials": true,
+      "ActualTransparentClosedPanelCapAndSeams": true,
+      "NoOpaqueMiddleViewingMullions": true,
+      "GlassAndWaterClosedActualTriangleEdges": 1392,
+      "GlassDirectionalRayChecks": 384,
+      "WaterEnclosureRayChecks": 162,
+      "PrivateFunctionalEnclosureRayChecks": 162,
+      "BotanicalActualVerticesInsideWater": 15236,
+      "ActualMinPrivateHorizontalRayDistance": 0.14723661541938782,
+      "MaxActualHorizontalRadius": 9.050000190734863,
+      "ActualFloorContactPlotY": 0.10000000044703483,
+      "ActualProofOfPriorProxySubset": true,
+      "ExistingExactOwnRoute": "RiverView",
+      "ActualOwnRouteResidualAfterYawIndependentAvatar": 0.5772077938642157,
+      "ActualRawPlotBoundsXZ": [
+        [
+          -27.65000009536743,
+          9.149999809265136
+        ],
+        [
+          -18.34999990463257,
+          27.250000190734863
+        ]
+      ],
+      "RowCount": 29,
+      "Rows": {
+        "Exhibit:TankRiverA:TankBase": {
+          "Triangles": 996,
+          "Bounds": [
+            [
+              -9.050000190734863,
+              -4.650000095367432,
+              -0.019999999552965164
+            ],
+            [
+              9.050000190734863,
+              4.650000095367432,
+              1.159999966621399
+            ]
+          ],
+          "Radius": 9.050000190734863,
+          "Raw": {
+            "RawTriangles": 996,
+            "Materials": [
+              [
+                "ArchitecturalBodyCeramic",
+                "OPAQUE",
+                1
+              ],
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_TankBase"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:BaseFrame": {
+          "Triangles": 600,
+          "Bounds": [
+            [
+              -9.02299976348877,
+              -4.623000144958496,
+              1.1449999809265137
+            ],
+            [
+              9.02299976348877,
+              4.623000144958496,
+              1.444000005722046
+            ]
+          ],
+          "Radius": 9.02299976348877,
+          "Raw": {
+            "RawTriangles": 600,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_BaseFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:CrownFrame": {
+          "Triangles": 800,
+          "Bounds": [
+            [
+              -9.031999588012695,
+              -4.631999969482422,
+              6.672828674316406
+            ],
+            [
+              9.031999588012695,
+              4.631999969482422,
+              7.400000095367432
+            ]
+          ],
+          "Radius": 9.031999588012695,
+          "Raw": {
+            "RawTriangles": 800,
+            "Materials": [
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_CrownFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:01": {
+          "Triangles": 68,
+          "Bounds": [
+            [
+              4.400000095367432,
+              -4.59499979019165,
+              1.3960000276565552
+            ],
+            [
+              8.379386901855469,
+              -2.25,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 68,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:02": {
+          "Triangles": 68,
+          "Bounds": [
+            [
+              8.297114372253418,
+              -2.297499895095825,
+              1.3960000276565552
+            ],
+            [
+              8.994999885559082,
+              2.297499895095825,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.994999885559082,
+          "Raw": {
+            "RawTriangles": 68,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:03": {
+          "Triangles": 68,
+          "Bounds": [
+            [
+              4.400000095367432,
+              2.25,
+              1.3960000276565552
+            ],
+            [
+              8.379386901855469,
+              4.59499979019165,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 68,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:04": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              -4.400000095367432,
+              4.5,
+              1.3960000276565552
+            ],
+            [
+              4.400000095367432,
+              4.59499979019165,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 6.361919829037043,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:05": {
+          "Triangles": 68,
+          "Bounds": [
+            [
+              -8.379386901855469,
+              2.25,
+              1.3960000276565552
+            ],
+            [
+              -4.400000095367432,
+              4.59499979019165,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 68,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:06": {
+          "Triangles": 68,
+          "Bounds": [
+            [
+              -8.994999885559082,
+              -2.297499895095825,
+              1.3960000276565552
+            ],
+            [
+              -8.297114372253418,
+              2.297499895095825,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.994999885559082,
+          "Raw": {
+            "RawTriangles": 68,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:07": {
+          "Triangles": 68,
+          "Bounds": [
+            [
+              -8.379386901855469,
+              -4.59499979019165,
+              1.3960000276565552
+            ],
+            [
+              -4.400000095367432,
+              -2.25,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 68,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:08": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              -4.400000095367432,
+              -4.59499979019165,
+              1.3960000276565552
+            ],
+            [
+              4.400000095367432,
+              -4.5,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 6.361919829037043,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:01": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              4.265571117401123,
+              -4.608073711395264,
+              1.350000023841858
+            ],
+            [
+              4.53442907333374,
+              -4.501925945281982,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 6.464830086407341,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:02": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              8.2332124710083,
+              -2.4186813831329346,
+              6.909999847412109
+            ],
+            [
+              8.456278800964355,
+              -2.1363184452056885,
+              7.25
+            ]
+          ],
+          "Radius": 8.734837661777872,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:03": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              8.231646537780762,
+              2.134606122970581,
+              1.350000023841858
+            ],
+            [
+              8.457844734191895,
+              2.420393705368042,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 8.736175248936183,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:04": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              4.266971588134766,
+              4.502926349639893,
+              6.909999847412109
+            ],
+            [
+              4.533028602600098,
+              4.6070733070373535,
+              7.25
+            ]
+          ],
+          "Radius": 6.463135426907776,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:05": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.53442907333374,
+              4.501925945281982,
+              1.350000023841858
+            ],
+            [
+              -4.265571117401123,
+              4.608073711395264,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 6.464830086407341,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:06": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -8.456278800964355,
+              2.1363184452056885,
+              6.909999847412109
+            ],
+            [
+              -8.2332124710083,
+              2.4186813831329346,
+              7.25
+            ]
+          ],
+          "Radius": 8.734837661777872,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:07": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -8.457844734191895,
+              -2.420393705368042,
+              1.350000023841858
+            ],
+            [
+              -8.231646537780762,
+              -2.134606122970581,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 8.736175248936183,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:08": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.533028602600098,
+              -4.6070733070373535,
+              6.909999847412109
+            ],
+            [
+              -4.266971588134766,
+              -4.502926349639893,
+              7.25
+            ]
+          ],
+          "Radius": 6.463135426907776,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:TankLight": {
+          "Triangles": 400,
+          "Bounds": [
+            [
+              -8.885000228881836,
+              -4.485000133514404,
+              7.184999942779541
+            ],
+            [
+              8.885000228881836,
+              4.485000133514404,
+              7.264999866485596
+            ]
+          ],
+          "Radius": 8.885000228881836,
+          "Raw": {
+            "RawTriangles": 400,
+            "Materials": [
+              [
+                "ActualSeparateBoughtTankLight",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_TankLight"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:WaterFill": {
+          "Triangles": 496,
+          "Bounds": [
+            [
+              -8.88700008392334,
+              -4.486999988555908,
+              1.1510000228881836
+            ],
+            [
+              8.88700008392334,
+              4.486999988555908,
+              7.203999996185303
+            ]
+          ],
+          "Radius": 8.88700008392334,
+          "Raw": {
+            "RawTriangles": 496,
+            "Materials": [
+              [
+                "ClearBlueWaterVolume",
+                "BLEND",
+                0.048
+              ],
+              [
+                "VisibleClearTintedWaterSurface",
+                "BLEND",
+                0.112
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_WaterFill"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:LifeSupportUnit": {
+          "Triangles": 108,
+          "Bounds": [
+            [
+              0.18199998140335083,
+              -4.454999923706055,
+              0.35999998450279236
+            ],
+            [
+              1.4019999504089355,
+              -4.125,
+              1.0199999809265137
+            ]
+          ],
+          "Radius": 4.654184496550234,
+          "Raw": {
+            "RawTriangles": 108,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_LifeSupportUnit"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:IdentityPlaque": {
+          "Triangles": 108,
+          "Bounds": [
+            [
+              0.012000024318695068,
+              4.179999828338623,
+              0.48000001907348633
+            ],
+            [
+              1.5720000267028809,
+              4.440000057220459,
+              0.9600000381469727
+            ]
+          ],
+          "Radius": 4.695245398982525,
+          "Raw": {
+            "RawTriangles": 108,
+            "Materials": [
+              [
+                "SoftIvoryIdentityPlaque",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_IdentityPlaque"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:SubstratePanel:01": {
+          "Triangles": 214,
+          "Bounds": [
+            [
+              -8.8100004196167,
+              -4.409999847412109,
+              1.1399999856948853
+            ],
+            [
+              0.0,
+              4.409999847412109,
+              1.3992259502410889
+            ]
+          ],
+          "Radius": 8.8100004196167,
+          "Raw": {
+            "RawTriangles": 214,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_SubstratePanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:SubstratePanel:02": {
+          "Triangles": 214,
+          "Bounds": [
+            [
+              0.0,
+              -4.409999847412109,
+              1.1399999856948853
+            ],
+            [
+              8.8100004196167,
+              4.409999847412109,
+              1.397646427154541
+            ]
+          ],
+          "Radius": 8.8100004196167,
+          "Raw": {
+            "RawTriangles": 214,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_SubstratePanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatRock:01": {
+          "Triangles": 272,
+          "Bounds": [
+            [
+              -4.139999866485596,
+              -4.235620975494385,
+              1.3899999856948853
+            ],
+            [
+              4.139999866485596,
+              -3.9227747917175293,
+              2.763376474380493
+            ]
+          ],
+          "Radius": 5.87197341129121,
+          "Raw": {
+            "RawTriangles": 272,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatRock_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatRock:02": {
+          "Triangles": 272,
+          "Bounds": [
+            [
+              6.954265117645264,
+              -2.489000082015991,
+              1.3899999856948853
+            ],
+            [
+              7.279736042022705,
+              2.489000082015991,
+              3.512336015701294
+            ]
+          ],
+          "Radius": 7.628347716180952,
+          "Raw": {
+            "RawTriangles": 272,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatRock_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatPlant:01": {
+          "Triangles": 3580,
+          "Bounds": [
+            [
+              -4.195322513580322,
+              -4.123864650726318,
+              1.3782422542572021
+            ],
+            [
+              4.191654205322266,
+              -4.043978214263916,
+              4.432603359222412
+            ]
+          ],
+          "Radius": 5.86627196076922,
+          "Raw": {
+            "RawTriangles": 3580,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatPlant_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatPlant:02": {
+          "Triangles": 3580,
+          "Bounds": [
+            [
+              7.073641777038574,
+              -2.2546160221099854,
+              1.380022406578064
+            ],
+            [
+              7.218934059143066,
+              2.2507498264312744,
+              4.343216419219971
+            ]
+          ],
+          "Radius": 7.498507777143509,
+          "Raw": {
+            "RawTriangles": 3580,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatPlant_02"
+          },
+          "WetInteriorTriangleHits": 0
+        }
+      }
+    },
+    "LOD1": {
+      "IndividualActualGLBs": 29,
+      "ActualAssembledRawGLB": 1,
+      "ActualTriangles": 4556,
+      "ActualMaxMeshTriangles": 932,
+      "WetInteriorActualTriangleHits": 0,
+      "EveryPieceMatchesAssembledTriangleGeometryAndMaterials": true,
+      "ActualTransparentClosedPanelCapAndSeams": true,
+      "NoOpaqueMiddleViewingMullions": true,
+      "GlassAndWaterClosedActualTriangleEdges": 744,
+      "GlassDirectionalRayChecks": 384,
+      "WaterEnclosureRayChecks": 162,
+      "PrivateFunctionalEnclosureRayChecks": 162,
+      "BotanicalActualVerticesInsideWater": 4148,
+      "ActualMinPrivateHorizontalRayDistance": 0.13137133419513702,
+      "MaxActualHorizontalRadius": 9.050000190734863,
+      "ActualFloorContactPlotY": 0.10000000044703483,
+      "ActualProofOfPriorProxySubset": true,
+      "ExistingExactOwnRoute": "RiverView",
+      "ActualOwnRouteResidualAfterYawIndependentAvatar": 0.5772077938642157,
+      "ActualRawPlotBoundsXZ": [
+        [
+          -27.65000009536743,
+          9.149999809265136
+        ],
+        [
+          -18.34999990463257,
+          27.250000190734863
+        ]
+      ],
+      "RowCount": 29,
+      "Rows": {
+        "Exhibit:TankRiverA:TankBase": {
+          "Triangles": 516,
+          "Bounds": [
+            [
+              -9.050000190734863,
+              -4.650000095367432,
+              -0.019999999552965164
+            ],
+            [
+              9.050000190734863,
+              4.650000095367432,
+              1.159999966621399
+            ]
+          ],
+          "Radius": 9.050000190734863,
+          "Raw": {
+            "RawTriangles": 516,
+            "Materials": [
+              [
+                "ArchitecturalBodyCeramic",
+                "OPAQUE",
+                1
+              ],
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_TankBase"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:BaseFrame": {
+          "Triangles": 312,
+          "Bounds": [
+            [
+              -9.02299976348877,
+              -4.623000144958496,
+              1.1449999809265137
+            ],
+            [
+              9.02299976348877,
+              4.623000144958496,
+              1.444000005722046
+            ]
+          ],
+          "Radius": 9.02299976348877,
+          "Raw": {
+            "RawTriangles": 312,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_BaseFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:CrownFrame": {
+          "Triangles": 416,
+          "Bounds": [
+            [
+              -9.031999588012695,
+              -4.631999969482422,
+              6.672828674316406
+            ],
+            [
+              9.031999588012695,
+              4.631999969482422,
+              7.400000095367432
+            ]
+          ],
+          "Radius": 9.031999588012695,
+          "Raw": {
+            "RawTriangles": 416,
+            "Materials": [
+              [
+                "ArchitecturalDeepSkirting",
+                "OPAQUE",
+                1
+              ],
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "PearlCastGlazingSupport",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_CrownFrame"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:01": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.400000095367432,
+              -4.59499979019165,
+              1.3960000276565552
+            ],
+            [
+              8.379386901855469,
+              -2.25,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:02": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              8.297114372253418,
+              -2.297499895095825,
+              1.3960000276565552
+            ],
+            [
+              8.994999885559082,
+              2.297499895095825,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.994999885559082,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:03": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              4.400000095367432,
+              2.25,
+              1.3960000276565552
+            ],
+            [
+              8.379386901855469,
+              4.59499979019165,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:04": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              -4.400000095367432,
+              4.5,
+              1.3960000276565552
+            ],
+            [
+              4.400000095367432,
+              4.59499979019165,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 6.361919829037043,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:05": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -8.379386901855469,
+              2.25,
+              1.3960000276565552
+            ],
+            [
+              -4.400000095367432,
+              4.59499979019165,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:06": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -8.994999885559082,
+              -2.297499895095825,
+              1.3960000276565552
+            ],
+            [
+              -8.297114372253418,
+              2.297499895095825,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.994999885559082,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:07": {
+          "Triangles": 36,
+          "Bounds": [
+            [
+              -8.379386901855469,
+              -4.59499979019165,
+              1.3960000276565552
+            ],
+            [
+              -4.400000095367432,
+              -2.25,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 8.68864952791585,
+          "Raw": {
+            "RawTriangles": 36,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:GlassPanel:08": {
+          "Triangles": 12,
+          "Bounds": [
+            [
+              -4.400000095367432,
+              -4.59499979019165,
+              1.3960000276565552
+            ],
+            [
+              4.400000095367432,
+              -4.5,
+              7.199999809265137
+            ]
+          ],
+          "Radius": 6.361919829037043,
+          "Raw": {
+            "RawTriangles": 12,
+            "Materials": [
+              [
+                "ClearAqua_GlassPanel",
+                "BLEND",
+                0.022
+              ],
+              [
+                "InvisibleClosedGlassJointCap",
+                "MASK",
+                0
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_GlassPanel_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:01": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              4.265571117401123,
+              -4.608073711395264,
+              1.350000023841858
+            ],
+            [
+              4.53442907333374,
+              -4.501925945281982,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 6.464830086407341,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:02": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              8.2332124710083,
+              -2.4186813831329346,
+              6.909999847412109
+            ],
+            [
+              8.456278800964355,
+              -2.1363184452056885,
+              7.25
+            ]
+          ],
+          "Radius": 8.734837661777872,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:03": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              8.231646537780762,
+              2.134606122970581,
+              1.350000023841858
+            ],
+            [
+              8.457844734191895,
+              2.420393705368042,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 8.736175248936183,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_03"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:04": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              4.266971588134766,
+              4.502926349639893,
+              6.909999847412109
+            ],
+            [
+              4.533028602600098,
+              4.6070733070373535,
+              7.25
+            ]
+          ],
+          "Radius": 6.463135426907776,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_04"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:05": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.53442907333374,
+              4.501925945281982,
+              1.350000023841858
+            ],
+            [
+              -4.265571117401123,
+              4.608073711395264,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 6.464830086407341,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_05"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:06": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -8.456278800964355,
+              2.1363184452056885,
+              6.909999847412109
+            ],
+            [
+              -8.2332124710083,
+              2.4186813831329346,
+              7.25
+            ]
+          ],
+          "Radius": 8.734837661777872,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_06"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:07": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -8.457844734191895,
+              -2.420393705368042,
+              1.350000023841858
+            ],
+            [
+              -8.231646537780762,
+              -2.134606122970581,
+              1.6399999856948853
+            ]
+          ],
+          "Radius": 8.736175248936183,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_07"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:Mullion:08": {
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.533028602600098,
+              -4.6070733070373535,
+              6.909999847412109
+            ],
+            [
+              -4.266971588134766,
+              -4.502926349639893,
+              7.25
+            ]
+          ],
+          "Radius": 6.463135426907776,
+          "Raw": {
+            "RawTriangles": 28,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ],
+              [
+                "SubtleCaseTrim",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_Mullion_08"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:TankLight": {
+          "Triangles": 208,
+          "Bounds": [
+            [
+              -8.885000228881836,
+              -4.485000133514404,
+              7.184999942779541
+            ],
+            [
+              8.885000228881836,
+              4.485000133514404,
+              7.264999866485596
+            ]
+          ],
+          "Radius": 8.885000228881836,
+          "Raw": {
+            "RawTriangles": 208,
+            "Materials": [
+              [
+                "ActualSeparateBoughtTankLight",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_TankLight"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:WaterFill": {
+          "Triangles": 256,
+          "Bounds": [
+            [
+              -8.88700008392334,
+              -4.486999988555908,
+              1.1510000228881836
+            ],
+            [
+              8.88700008392334,
+              4.486999988555908,
+              7.203999996185303
+            ]
+          ],
+          "Radius": 8.88700008392334,
+          "Raw": {
+            "RawTriangles": 256,
+            "Materials": [
+              [
+                "ClearBlueWaterVolume",
+                "BLEND",
+                0.048
+              ],
+              [
+                "VisibleClearTintedWaterSurface",
+                "BLEND",
+                0.112
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_WaterFill"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:LifeSupportUnit": {
+          "Triangles": 44,
+          "Bounds": [
+            [
+              0.18199998140335083,
+              -4.454999923706055,
+              0.35999998450279236
+            ],
+            [
+              1.4019999504089355,
+              -4.125,
+              1.0199999809265137
+            ]
+          ],
+          "Radius": 4.654184496550234,
+          "Raw": {
+            "RawTriangles": 44,
+            "Materials": [
+              [
+                "NarrowGraphiteMullion",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_LifeSupportUnit"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:IdentityPlaque": {
+          "Triangles": 44,
+          "Bounds": [
+            [
+              0.012000024318695068,
+              4.179999828338623,
+              0.48000001907348633
+            ],
+            [
+              1.5720000267028809,
+              4.440000057220459,
+              0.9600000381469727
+            ]
+          ],
+          "Radius": 4.695245398982525,
+          "Raw": {
+            "RawTriangles": 44,
+            "Materials": [
+              [
+                "SoftIvoryIdentityPlaque",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_IdentityPlaque"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:SubstratePanel:01": {
+          "Triangles": 88,
+          "Bounds": [
+            [
+              -8.8100004196167,
+              -4.409999847412109,
+              1.1399999856948853
+            ],
+            [
+              0.0,
+              4.409999847412109,
+              1.3975874185562134
+            ]
+          ],
+          "Radius": 8.8100004196167,
+          "Raw": {
+            "RawTriangles": 88,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_SubstratePanel_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:SubstratePanel:02": {
+          "Triangles": 88,
+          "Bounds": [
+            [
+              0.0,
+              -4.409999847412109,
+              1.1399999856948853
+            ],
+            [
+              8.8100004196167,
+              4.409999847412109,
+              1.397070050239563
+            ]
+          ],
+          "Radius": 8.8100004196167,
+          "Raw": {
+            "RawTriangles": 88,
+            "Materials": [
+              [
+                "HabitatBedMain",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSecondary",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedSlatePatch",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatBedWarmPatch",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_SubstratePanel_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatRock:01": {
+          "Triangles": 128,
+          "Bounds": [
+            [
+              -4.139999866485596,
+              -4.228843688964844,
+              1.3899999856948853
+            ],
+            [
+              4.139999866485596,
+              -3.9187610149383545,
+              3.030421018600464
+            ]
+          ],
+          "Radius": 5.8715889409097715,
+          "Raw": {
+            "RawTriangles": 128,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatRock_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatRock:02": {
+          "Triangles": 128,
+          "Bounds": [
+            [
+              6.967252254486084,
+              -2.489000082015991,
+              1.3899999856948853
+            ],
+            [
+              7.279122829437256,
+              2.489000082015991,
+              3.4402542114257812
+            ]
+          ],
+          "Radius": 7.628199422603395,
+          "Raw": {
+            "RawTriangles": 128,
+            "Materials": [
+              [
+                "HabitatMineralRidge",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatSlate",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatRock_02"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatPlant:01": {
+          "Triangles": 932,
+          "Bounds": [
+            [
+              -4.195322513580322,
+              -4.123392105102539,
+              1.3782625198364258
+            ],
+            [
+              4.171568393707275,
+              -4.043643951416016,
+              4.257935047149658
+            ]
+          ],
+          "Radius": 5.865988337716979,
+          "Raw": {
+            "RawTriangles": 932,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatPlant_01"
+          },
+          "WetInteriorTriangleHits": 0
+        },
+        "Exhibit:TankRiverA:HabitatPlant:02": {
+          "Triangles": 932,
+          "Bounds": [
+            [
+              7.073663234710693,
+              -2.2546160221099854,
+              1.3800395727157593
+            ],
+            [
+              7.218934059143066,
+              2.2259860038757324,
+              4.58541202545166
+            ]
+          ],
+          "Radius": 7.496322955711989,
+          "Raw": {
+            "RawTriangles": 932,
+            "Materials": [
+              [
+                "DistinctHabitatPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "HabitatNewGrowthAccent",
+                "OPAQUE",
+                1
+              ],
+              [
+                "UnderwaterLivingPlant",
+                "OPAQUE",
+                1
+              ],
+              [
+                "WarmRiverStone",
+                "OPAQUE",
+                1
+              ]
+            ],
+            "Object": "Exhibit_TankRiverA_HabitatPlant_02"
+          },
+          "WetInteriorTriangleHits": 0
+        }
+      }
+    }
+  }
+}

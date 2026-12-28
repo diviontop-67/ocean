@@ -1,0 +1,177 @@
+{
+  "ActualGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+  "Cases": [
+    {
+      "ActualThreeApprovedMiremawLODs": [
+        {
+          "ExactContinuousWeightedSourceMarginXYZ": [
+            1.385971623982213,
+            0.30968125633347565,
+            0.7948981117583589
+          ],
+          "Fit": {
+            "Boss": true,
+            "HalfX": 9.45,
+            "HalfY": 4.75,
+            "HalfZ": 13.7,
+            "Height": 7.106358871342808,
+            "Length": 23.016,
+            "RadiusX": 2.8,
+            "RadiusY": 0.33,
+            "RadiusZ": 0.8076013411128595,
+            "Scale": 0.3833443824842138,
+            "Width": 7.850892777795567
+          },
+          "Variant": "Creature_Miremaw_A"
+        },
+        {
+          "ExactContinuousWeightedSourceMarginXYZ": [
+            1.3707475571598708,
+            0.31521662972445963,
+            0.7954193643987928
+          ],
+          "Fit": {
+            "Boss": true,
+            "HalfX": 9.45,
+            "HalfY": 4.75,
+            "HalfZ": 13.7,
+            "Height": 7.095809475703749,
+            "Length": 23.016,
+            "RadiusX": 2.8,
+            "RadiusY": 0.33,
+            "RadiusZ": 0.8076013037641487,
+            "Scale": 0.38334441901842514,
+            "Width": 7.850893526016198
+          },
+          "Variant": "Creature_Miremaw_A_LOD1"
+        },
+        {
+          "ExactContinuousWeightedSourceMarginXYZ": [
+            1.3620518471706102,
+            0.30872412581638553,
+            0.7941000089171606
+          ],
+          "Fit": {
+            "Boss": true,
+            "HalfX": 9.45,
+            "HalfY": 4.75,
+            "HalfZ": 13.7,
+            "Height": 7.106140589630047,
+            "Length": 23.016,
+            "RadiusX": 2.8,
+            "RadiusY": 0.33,
+            "RadiusZ": 0.807030732059119,
+            "Scale": 0.38390254771106413,
+            "Width": 7.862324001385954
+          },
+          "Variant": "Creature_Miremaw_A_LOD2"
+        }
+      ],
+      "CenterPlotXYZ": [
+        0,
+        12.42,
+        13
+      ],
+      "MinAcrossActualThreeLODs": [
+        1.3620518471706102,
+        0.30872412581638553,
+        0.7941000089171606
+      ],
+      "PassAllIndependentContinuousOrbitAndYaw": true,
+      "WetXYZ": [
+        18.9,
+        9.5,
+        27.4
+      ]
+    },
+    {
+      "ActualThreeApprovedMiremawLODs": [
+        {
+          "ExactContinuousWeightedSourceMarginXYZ": [
+            1.7109193159355724,
+            0.8839533434134257,
+            0.9352966140471501
+          ],
+          "Fit": {
+            "Boss": true,
+            "HalfX": 10,
+            "HalfY": 5.5,
+            "HalfZ": 14.4,
+            "Height": 7.4101760910769645,
+            "Length": 24,
+            "RadiusX": 2.8,
+            "RadiusY": 0.33,
+            "RadiusZ": 0.85,
+            "Scale": 0.3997334541024128,
+            "Width": 8.18654095703396
+          },
+          "Variant": "Creature_Miremaw_A"
+        },
+        {
+          "ExactContinuousWeightedSourceMarginXYZ": [
+            1.6950443766004915,
+            0.8897253698899465,
+            0.9358401127872167
+          ],
+          "Fit": {
+            "Boss": true,
+            "HalfX": 10,
+            "HalfY": 5.5,
+            "HalfZ": 14.4,
+            "Height": 7.399175678523201,
+            "Length": 24,
+            "RadiusX": 2.8,
+            "RadiusY": 0.33,
+            "RadiusZ": 0.85,
+            "Scale": 0.3997334921985664,
+            "Width": 8.18654173724317
+          },
+          "Variant": "Creature_Miremaw_A_LOD1"
+        },
+        {
+          "ExactContinuousWeightedSourceMarginXYZ": [
+            1.685976900073629,
+            0.882955292822091,
+            0.9338693857938267
+          ],
+          "Fit": {
+            "Boss": true,
+            "HalfX": 10,
+            "HalfY": 5.5,
+            "HalfZ": 14.4,
+            "Height": 7.409948477195044,
+            "Length": 24,
+            "RadiusX": 2.8,
+            "RadiusY": 0.33,
+            "RadiusZ": 0.85,
+            "Scale": 0.400315482493289,
+            "Width": 8.198460898212675
+          },
+          "Variant": "Creature_Miremaw_A_LOD2"
+        }
+      ],
+      "CenterPlotXYZ": [
+        0,
+        13.17,
+        13
+      ],
+      "MinAcrossActualThreeLODs": [
+        1.685976900073629,
+        0.882955292822091,
+        0.9338693857938267
+      ],
+      "PassAllIndependentContinuousOrbitAndYaw": true,
+      "WetXYZ": [
+        20,
+        11,
+        28.8
+      ]
+    }
+  ],
+  "ManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+  "NativeStudioVerified": false,
+  "NoLiveMarkerOrCapacityChange": true,
+  "RulesSHA256": "6e4550e485d67e91438e00011dab113733ee35794d497306a2c04473d4aff29f",
+  "SourceOnly": true,
+  "WeightedGeometryCertificateSHA256": "f449246b73471276a1bb92010a10ea3c635feb5d4d720c039a2a3596f8018777"
+}

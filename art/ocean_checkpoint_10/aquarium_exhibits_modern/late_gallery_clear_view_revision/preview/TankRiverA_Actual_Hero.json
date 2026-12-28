@@ -1,0 +1,90 @@
+{
+  "SourceOnly": true,
+  "ActualFreshAssembledRawGLB": true,
+  "NativeStudioVerified": false,
+  "TankId": "TankRiverA",
+  "ActualSourceGLBSHA256": "31fdf565438d6366387cded825ed8fed432fdf8f221f58131f084eeb5db8c886",
+  "ActualRenderSHA256": "86641d582dd7b138e76759caf37a84a3c1a84fe9c60a2405b43bb06bfc643f35",
+  "ActualIndependentPieceCount": 29,
+  "SeparateWeightedActualFish": [
+    {
+      "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+      "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+      "ActualFitReferenceTank": "TankRiverA",
+      "SizeClass": "Standard",
+      "ActualWeightedSourceSampleIndex": 96,
+      "ActualOrbitPhase": 4.53238898038469,
+      "Scale": 1.4903224749570134,
+      "BoundsBlender": [
+        [
+          -2.9382232337519114,
+          0.24431998060407478,
+          3.364608296012314
+        ],
+        [
+          1.658791759777611,
+          1.8673492186627194,
+          5.438726720230541
+        ]
+      ],
+      "SeparateActualFishPreviewNoBakedStock": true,
+      "ActualSchoolDisplayIndex": 1,
+      "IllustrativeLegalSchoolCount": 3
+    },
+    {
+      "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+      "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+      "ActualFitReferenceTank": "TankRiverA",
+      "SizeClass": "Standard",
+      "ActualWeightedSourceSampleIndex": 103,
+      "ActualOrbitPhase": 6.626388980384689,
+      "Scale": 1.4903224749570134,
+      "BoundsBlender": [
+        [
+          1.5613831607418227,
+          -1.9261659323237055,
+          2.953793057059677
+        ],
+        [
+          5.436118022428559,
+          0.7927886973319858,
+          5.02788270031207
+        ]
+      ],
+      "SeparateActualFishPreviewNoBakedStock": true,
+      "ActualSchoolDisplayIndex": 2,
+      "IllustrativeLegalSchoolCount": 3
+    },
+    {
+      "ActualApprovedSourceFishKey": "Fish_Pebblefin_A",
+      "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+      "ActualFitReferenceTank": "TankRiverA",
+      "SizeClass": "Standard",
+      "ActualWeightedSourceSampleIndex": 110,
+      "ActualOrbitPhase": 8.72038898038469,
+      "Scale": 1.4903224749570134,
+      "BoundsBlender": [
+        [
+          -4.998107439331928,
+          -1.4279853671919818,
+          3.007421501731308
+        ],
+        [
+          -0.6016925604043939,
+          0.37300115374048204,
+          5.081547298851277
+        ]
+      ],
+      "SeparateActualFishPreviewNoBakedStock": true,
+      "ActualSchoolDisplayIndex": 3,
+      "IllustrativeLegalSchoolCount": 3
+    }
+  ],
+  "IllustrativeSchoolUsesActualRulesSampleIndexPhases": true,
+  "ActualClearGlassAlpha": 0.022,
+  "ActualWaterVolumeAlpha": 0.048,
+  "ActualWaterSurfaceAlpha": 0.112,
+  "RenderOnlyLightingAndBackdrop": true,
+  "ActualRenderEngine": "Blender Cycles CPU exact raw source, no Eevee fallback fake",
+  "ActualPreviewRevision": "Seamless actual individual pane caps, upper/lower clamps and dense distinct habitat; no opaque tall mullions"
+}

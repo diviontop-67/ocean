@@ -1,0 +1,9 @@
+{
+  "ExactPriorSupportGLBSHA256": "9879495c681380b3ed56ec258928bb876dca67b88d6afb032c9572225040d444",
+  "ActualSampledTerrainSurfaceVertices": 3168,
+  "MinMaxOverlayHeightRelativeGrade": [
+    0.03199999988079071,
+    0.06400000721216202
+  ],
+  "NoPhysicalAuthority": true
+}
