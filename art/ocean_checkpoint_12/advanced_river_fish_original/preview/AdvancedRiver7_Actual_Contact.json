@@ -1,0 +1,218 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "RawSourceRenderSHA256": "79ddcb280897ef3be6bbbeec0d65e8707d0655766df55b75ad72ca20d18aaf41",
+  "ExactRawMetadataSHA256": "3fcc392ace104f50dac5d5fb4162d21308f7c88e2843dabb20a26f7aae57ff36",
+  "OnlyLabelAndUnscaledSourceRowPixelComposition": true,
+  "ExactSourceRowCropAndPlacement": [
+    {
+      "ActualUnscaledSourceCropPixels": [
+        0,
+        190,
+        2400,
+        525
+      ],
+      "DestinationOriginPixels": [
+        0,
+        112
+      ]
+    },
+    {
+      "ActualUnscaledSourceCropPixels": [
+        0,
+        732,
+        2400,
+        1070
+      ],
+      "DestinationOriginPixels": [
+        0,
+        519
+      ]
+    }
+  ],
+  "ExactContactSHA256": "e140a46ba53b46e60bc949b1ccbe99a870a89171e298cd5a94d80f2223e22a8d",
+  "ActualSevenModelRows": [
+    {
+      "ProposedSpeciesId": "ARAPAIMA",
+      "DisplayName": "Arapaima",
+      "ExactActualNearGLBSHA256": "1bfe33de333652745f20aafa26987e6ea6ee0b8482e0c9f4004c0ade3d9e04ce",
+      "ActualNeutralRestDimsBlender": [
+        8.200000762939453,
+        3.244466781616211,
+        2.924802303314209
+      ],
+      "ArtistBodyLengthReference": 8.2,
+      "DisplayOnlyFramingScale": 0.6059816029146781,
+      "ActualViewTiltDeg": 12.000000000000002,
+      "ActualViewYawDeg": -9.0,
+      "DisplayCenterBlender": [
+        -8.600000381469727,
+        0.0,
+        2.9600000381469727
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        107,
+        270,
+        594,
+        444
+      ]
+    },
+    {
+      "ProposedSpeciesId": "SILVER_AROWANA",
+      "DisplayName": "Arowana",
+      "ExactActualNearGLBSHA256": "781df89799c6cd9d7d2919112e30628e87b8dcf10fef141a5c3ba60c3f43d6da",
+      "ActualNeutralRestDimsBlender": [
+        5.832218170166016,
+        1.5368001461029053,
+        2.169600009918213
+      ],
+      "ArtistBodyLengthReference": 5.65,
+      "DisplayOnlyFramingScale": 0.8450237484563891,
+      "ActualViewTiltDeg": 5.0,
+      "ActualViewYawDeg": -4.0,
+      "DisplayCenterBlender": [
+        -2.869999885559082,
+        0.0,
+        2.9600000381469727
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        673,
+        267,
+        1160,
+        448
+      ]
+    },
+    {
+      "ProposedSpeciesId": "ALLIGATOR_GAR",
+      "DisplayName": "Alligator Gar",
+      "ExactActualNearGLBSHA256": "0ce575a5ea0a0f9b5e3d25aebf82609eccbd020e459997950cba39b5a0f0112a",
+      "ActualNeutralRestDimsBlender": [
+        7.650000095367432,
+        2.4235901832580566,
+        2.0501999855041504
+      ],
+      "ArtistBodyLengthReference": 7.65,
+      "DisplayOnlyFramingScale": 0.6503709915910015,
+      "ActualViewTiltDeg": 12.000000000000002,
+      "ActualViewYawDeg": -9.0,
+      "DisplayCenterBlender": [
+        2.869999885559082,
+        0.0,
+        2.9600000381469727
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        1239,
+        289,
+        1726,
+        425
+      ]
+    },
+    {
+      "ProposedSpeciesId": "RIVER_STINGRAY",
+      "DisplayName": "River Stingray",
+      "ExactActualNearGLBSHA256": "344ce46f3afd6c7e70dcd584f4d8184d404fd438d46420666b47d113cc9d5d20",
+      "ActualNeutralRestDimsBlender": [
+        7.385200500488281,
+        4.575467109680176,
+        0.8213940858840942
+      ],
+      "ArtistBodyLengthReference": 7.4,
+      "DisplayOnlyFramingScale": 0.6683852291778741,
+      "ActualViewTiltDeg": 70.0,
+      "ActualViewYawDeg": -4.0,
+      "DisplayCenterBlender": [
+        8.600000381469727,
+        0.0,
+        2.9600000381469727
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        1805,
+        215,
+        2292,
+        499
+      ]
+    },
+    {
+      "ProposedSpeciesId": "RED_BELLIED_PIRANHA",
+      "DisplayName": "Piranha",
+      "ExactActualNearGLBSHA256": "24711edbd6d8ce210809390bc89fe7a7e09c37b2c6af8aad807b0f5444d5b57a",
+      "ActualNeutralRestDimsBlender": [
+        3.707622528076172,
+        1.3171838521957397,
+        2.1867001056671143
+      ],
+      "ArtistBodyLengthReference": 3.7,
+      "DisplayOnlyFramingScale": 1.3326875069142539,
+      "ActualViewTiltDeg": 5.0,
+      "ActualViewYawDeg": -4.0,
+      "DisplayCenterBlender": [
+        -5.739999771118164,
+        0.0,
+        -2.5399999618530273
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        389,
+        757,
+        876,
+        1044
+      ]
+    },
+    {
+      "ProposedSpeciesId": "ELECTRIC_EEL",
+      "DisplayName": "Electric Eel",
+      "ExactActualNearGLBSHA256": "a2d986be3bf9e5af651afe3358a609414a9dcb32eb8ebc4e59e7c3763d0e545d",
+      "ActualNeutralRestDimsBlender": [
+        7.992000579833984,
+        1.8901151418685913,
+        1.447357177734375
+      ],
+      "ArtistBodyLengthReference": 8.0,
+      "DisplayOnlyFramingScale": 0.6173542097285708,
+      "ActualViewTiltDeg": 5.0,
+      "ActualViewYawDeg": -4.0,
+      "DisplayCenterBlender": [
+        0.0,
+        0.0,
+        -2.5399999618530273
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        956,
+        857,
+        1443,
+        944
+      ]
+    },
+    {
+      "ProposedSpeciesId": "LAKE_STURGEON",
+      "DisplayName": "Sturgeon",
+      "ExactActualNearGLBSHA256": "0c1ebcbd38157fc559fb127260b78177af06a0d99feee208834adaeecf92eb4e",
+      "ActualNeutralRestDimsBlender": [
+        7.000001430511475,
+        3.030388832092285,
+        2.2120001316070557
+      ],
+      "ArtistBodyLengthReference": 7.0,
+      "DisplayOnlyFramingScale": 0.7121115582000925,
+      "ActualViewTiltDeg": 12.000000000000002,
+      "ActualViewYawDeg": -9.0,
+      "DisplayCenterBlender": [
+        5.739999771118164,
+        0.0,
+        -2.5399999618530273
+      ],
+      "NoLiveStatsOrSpawn": true,
+      "ActualProjectedBoundsPixels": [
+        1523,
+        809,
+        2010,
+        992
+      ]
+    }
+  ]
+}

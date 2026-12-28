@@ -1,0 +1,62 @@
+{
+  "file": "Fish_AlligatorGar_A_LOD2.glb",
+  "sha256": "b08165f493d64fa07cca2ad3aa5b5837330d70968694f8a2a73b2fb04fc3f976",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 224,
+  "sharedSkullEyePositions": 32,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 105,
+          "sampled": 112,
+          "fraction": 0.9375
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 106,
+          "sampled": 112,
+          "fraction": 0.9464285714285714
+        }
+      }
+    }
+  ]
+}

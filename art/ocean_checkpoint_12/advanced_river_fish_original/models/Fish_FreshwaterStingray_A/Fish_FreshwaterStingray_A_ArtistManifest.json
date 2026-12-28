@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "RIVER_STINGRAY",
+  "DisplayName": "River Stingray",
+  "ReferenceTaxon": "Potamotrygon motoro",
+  "Reference": "Toronto Zoo, spotted river stingray Potamotrygon motoro, disk-like fused pectoral fins, golden ocelli above and pale underside, dorsal eyes https://www.torontozoo.com/animals/Spotted%20River%20Stingray",
+  "ArtistLengthStuds": 7.4,
+  "CandidateEnvelopeRadiusNotGameplay": 3.1,
+  "OriginalPigmentSHA256": "e1133cd47614b02df45ced9a04271c70ab7ac91d0bbdd1b44a7aa4b7fa1b4cff",
+  "Variants": [
+    {
+      "triangles": 4148,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 10,
+      "images": 1,
+      "animations": [
+        "Fish_FreshwaterStingray_A_Active",
+        "Fish_FreshwaterStingray_A_Cruise",
+        "Fish_FreshwaterStingray_A_Escape",
+        "Fish_FreshwaterStingray_A_Recovery",
+        "Fish_FreshwaterStingray_A_Restraint",
+        "Fish_FreshwaterStingray_A_Stunned",
+        "Fish_FreshwaterStingray_A_Tell"
+      ],
+      "bytes": 698340,
+      "sha256": "344ce46f3afd6c7e70dcd584f4d8184d404fd438d46420666b47d113cc9d5d20",
+      "variant": "Fish_FreshwaterStingray_A",
+      "restBounds": {
+        "min": [
+          -3.6851999759674072,
+          -2.287733316421509,
+          -0.3034000098705292
+        ],
+        "max": [
+          3.700000047683716,
+          2.287733316421509,
+          0.5179941058158875
+        ],
+        "dimensions": [
+          7.385200023651123,
+          4.575466632843018,
+          0.8213941156864166
+        ]
+      },
+      "periods": {
+        "Fish_FreshwaterStingray_A_Cruise": 1.0333333333333334,
+        "Fish_FreshwaterStingray_A_Tell": 1.7333333333333334,
+        "Fish_FreshwaterStingray_A_Active": 0.9,
+        "Fish_FreshwaterStingray_A_Escape": 0.8333333333333334,
+        "Fish_FreshwaterStingray_A_Recovery": 1.4333333333333333,
+        "Fish_FreshwaterStingray_A_Stunned": 1.7333333333333334,
+        "Fish_FreshwaterStingray_A_Restraint": 1.2666666666666666
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.1875720024108887,
+            1.1962214708328247,
+            0.35171207785606384
+          ],
+          "outwardNormal": [
+            0.134920135140419,
+            0.23819823563098907,
+            0.9617994427680969
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            2.1875720024108887,
+            -1.1962214708328247,
+            0.35171207785606384
+          ],
+          "outwardNormal": [
+            0.134920135140419,
+            -0.23819823563098907,
+            0.9617994427680969
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Toronto Zoo, spotted river stingray Potamotrygon motoro, disk-like fused pectoral fins, golden ocelli above and pale underside, dorsal eyes https://www.torontozoo.com/animals/Spotted%20River%20Stingray",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2612,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 10,
+      "images": 1,
+      "animations": [
+        "Fish_FreshwaterStingray_A_Active",
+        "Fish_FreshwaterStingray_A_Cruise",
+        "Fish_FreshwaterStingray_A_Escape",
+        "Fish_FreshwaterStingray_A_Recovery",
+        "Fish_FreshwaterStingray_A_Restraint",
+        "Fish_FreshwaterStingray_A_Stunned",
+        "Fish_FreshwaterStingray_A_Tell"
+      ],
+      "bytes": 452316,
+      "sha256": "1a6bf250b2b2d1eb532336778be40fef3eff4c860bce477880b3bb432cb3ee0a",
+      "variant": "Fish_FreshwaterStingray_A_LOD1",
+      "restBounds": {
+        "min": [
+          -3.6851999759674072,
+          -2.287531614303589,
+          -0.3034000098705292
+        ],
+        "max": [
+          3.700000047683716,
+          2.287531614303589,
+          0.5179993510246277
+        ],
+        "dimensions": [
+          7.385200023651123,
+          4.575063228607178,
+          0.8213993608951569
+        ]
+      },
+      "periods": {
+        "Fish_FreshwaterStingray_A_Cruise": 1.0333333333333334,
+        "Fish_FreshwaterStingray_A_Tell": 1.7333333333333334,
+        "Fish_FreshwaterStingray_A_Active": 0.9,
+        "Fish_FreshwaterStingray_A_Escape": 0.8333333333333334,
+        "Fish_FreshwaterStingray_A_Recovery": 1.4333333333333333,
+        "Fish_FreshwaterStingray_A_Stunned": 1.7333333333333334,
+        "Fish_FreshwaterStingray_A_Restraint": 1.2666666666666666
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.1875720024108887,
+            1.1962214708328247,
+            0.35171207785606384
+          ],
+          "outwardNormal": [
+            0.134920135140419,
+            0.23819823563098907,
+            0.9617994427680969
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            2.1875720024108887,
+            -1.1962214708328247,
+            0.35171207785606384
+          ],
+          "outwardNormal": [
+            0.134920135140419,
+            -0.23819823563098907,
+            0.9617994427680969
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Toronto Zoo, spotted river stingray Potamotrygon motoro, disk-like fused pectoral fins, golden ocelli above and pale underside, dorsal eyes https://www.torontozoo.com/animals/Spotted%20River%20Stingray",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 1632,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 10,
+      "images": 1,
+      "animations": [
+        "Fish_FreshwaterStingray_A_Active",
+        "Fish_FreshwaterStingray_A_Cruise",
+        "Fish_FreshwaterStingray_A_Escape",
+        "Fish_FreshwaterStingray_A_Recovery",
+        "Fish_FreshwaterStingray_A_Restraint",
+        "Fish_FreshwaterStingray_A_Stunned",
+        "Fish_FreshwaterStingray_A_Tell"
+      ],
+      "bytes": 308428,
+      "sha256": "330b773c7b04aa50b424571d1cdde4d0fd11bad27e51281bfeba56d6c86ac20d",
+      "variant": "Fish_FreshwaterStingray_A_LOD2",
+      "restBounds": {
+        "min": [
+          -3.6851999759674072,
+          -2.287733316421509,
+          -0.3034000098705292
+        ],
+        "max": [
+          3.700000047683716,
+          2.287733316421509,
+          0.5172465443611145
+        ],
+        "dimensions": [
+          7.385200023651123,
+          4.575466632843018,
+          0.8206465542316437
+        ]
+      },
+      "periods": {
+        "Fish_FreshwaterStingray_A_Cruise": 1.0333333333333334,
+        "Fish_FreshwaterStingray_A_Tell": 1.7333333333333334,
+        "Fish_FreshwaterStingray_A_Active": 0.9,
+        "Fish_FreshwaterStingray_A_Escape": 0.8333333333333334,
+        "Fish_FreshwaterStingray_A_Recovery": 1.4333333333333333,
+        "Fish_FreshwaterStingray_A_Stunned": 1.7333333333333334,
+        "Fish_FreshwaterStingray_A_Restraint": 1.2666666666666666
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.1875720024108887,
+            1.1962214708328247,
+            0.35171207785606384
+          ],
+          "outwardNormal": [
+            0.134920135140419,
+            0.23819823563098907,
+            0.9617994427680969
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            2.1875720024108887,
+            -1.1962214708328247,
+            0.35171207785606384
+          ],
+          "outwardNormal": [
+            0.134920135140419,
+            -0.23819823563098907,
+            0.9617994427680969
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ],
+      "originalReference": "Toronto Zoo, spotted river stingray Potamotrygon motoro, disk-like fused pectoral fins, golden ocelli above and pale underside, dorsal eyes https://www.torontozoo.com/animals/Spotted%20River%20Stingray",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

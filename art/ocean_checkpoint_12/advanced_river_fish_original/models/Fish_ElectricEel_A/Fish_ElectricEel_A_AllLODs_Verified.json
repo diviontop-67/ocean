@@ -1,0 +1,442 @@
+{
+  "species": "ELECTRIC_EEL",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_ElectricEel_A.glb",
+      "sha256": "a2d986be3bf9e5af651afe3358a609414a9dcb32eb8ebc4e59e7c3763d0e545d",
+      "triangles": 3796,
+      "largest_mesh": 3796,
+      "mesh_count": 1,
+      "bone_count": 17,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Spine_05",
+        "Spine_06",
+        "Spine_07",
+        "Spine_08",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Tail_04",
+        "Tail_05",
+        "Tail_06",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 15,
+      "weights_vertices": 9474,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 11388,
+      "rest_dims_Blender_X_Y_Z": [
+        7.992000341415405,
+        1.8901151418685913,
+        1.447357177734375
+      ],
+      "rest_min": [
+        -3.9920003414154053,
+        -0.9450575113296509,
+        -0.9359999895095825
+      ],
+      "rest_max": [
+        4.0,
+        0.9450576305389404,
+        0.5113571882247925
+      ],
+      "actual_runtime_normalize": 1.001000958238595,
+      "max_animated_radius": 4.007926982227109,
+      "canonical_radius_limit": 4.205948168962618,
+      "max_animated_vertical_half": 0.936936886410407,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_ElectricEel_A_Active_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.7454152858301268,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Cruise_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            31.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1524522658797869,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Escape_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.879985847454118,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Recovery_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            43.19999694824219
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6153963152938113,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Restraint_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            37.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.452356319350426,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Stunned_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.15421285713057553,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Tell_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9230242696595337,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926982227109,
+          "pose_vertical_half_studs": 0.936936886410407
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_ElectricEel_A_LOD1.glb",
+      "sha256": "7bb5b576f752e3b095e2296a8eb602e5fdbd4a697c0aaa113e8c76fc53e4b6cd",
+      "triangles": 2348,
+      "largest_mesh": 2348,
+      "mesh_count": 1,
+      "bone_count": 17,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Spine_05",
+        "Spine_06",
+        "Spine_07",
+        "Spine_08",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Tail_04",
+        "Tail_05",
+        "Tail_06",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 15,
+      "weights_vertices": 5490,
+      "max_influences": 3,
+      "max_weight_error": 4.237517714500427e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7044,
+      "rest_dims_Blender_X_Y_Z": [
+        7.992000341415405,
+        1.8901151418685913,
+        1.4478935599327087
+      ],
+      "rest_min": [
+        -3.9920003414154053,
+        -0.9450575113296509,
+        -0.9359999895095825
+      ],
+      "rest_max": [
+        4.0,
+        0.9450576305389404,
+        0.5118935704231262
+      ],
+      "actual_runtime_normalize": 1.001000958238595,
+      "max_animated_radius": 4.007926607467436,
+      "canonical_radius_limit": 4.205948168962618,
+      "max_animated_vertical_half": 0.936936886410407,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_ElectricEel_A_Active_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.7462413349600419,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Cruise_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            31.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1529273152608432,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Escape_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.8808859782265066,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Recovery_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            43.19999694824219
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.615626702087903,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Restraint_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            37.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4529987439287948,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Stunned_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.15426710606878147,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Tell_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.923387221350551,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007926607467436,
+          "pose_vertical_half_studs": 0.936936886410407
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_ElectricEel_A_LOD2.glb",
+      "sha256": "9a35a9e8c8828113429876ea462a853821939ed8f6f153eea55807391b638a43",
+      "triangles": 1588,
+      "largest_mesh": 1588,
+      "mesh_count": 1,
+      "bone_count": 17,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Spine_05",
+        "Spine_06",
+        "Spine_07",
+        "Spine_08",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Tail_04",
+        "Tail_05",
+        "Tail_06",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 15,
+      "weights_vertices": 3504,
+      "max_influences": 3,
+      "max_weight_error": 4.330649971961975e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4764,
+      "rest_dims_Blender_X_Y_Z": [
+        7.992000341415405,
+        1.8901151418685913,
+        1.4479811191558838
+      ],
+      "rest_min": [
+        -3.9920003414154053,
+        -0.9450575113296509,
+        -0.9359999895095825
+      ],
+      "rest_max": [
+        4.0,
+        0.9450576305389404,
+        0.5119811296463013
+      ],
+      "actual_runtime_normalize": 1.001000958238595,
+      "max_animated_radius": 4.007923110362486,
+      "canonical_radius_limit": 4.205948168962618,
+      "max_animated_vertical_half": 0.936936886410407,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_ElectricEel_A_Active_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.74465979134736,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Cruise_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            31.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1519678699344094,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Escape_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.8791738468893495,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Recovery_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            43.19999694824219
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6151396325386533,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Restraint_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            37.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.451737641614494,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Stunned_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.15414935641129776,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        },
+        {
+          "clip": "Fish_ElectricEel_A_Tell_Fish_ElectricEel_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9226384547173261,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.007923110362486,
+          "pose_vertical_half_studs": 0.936936886410407
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.012289418512955317,
+      "lod_to_near_p95": 0.007495224475860596,
+      "max_error": 0.02614295296370983,
+      "p95_fraction_length": 0.0015361773141194146
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.023440217506140473,
+      "lod_to_near_p95": 0.007361506577581167,
+      "max_error": 0.049499060958623886,
+      "p95_fraction_length": 0.002930027188267559
+    }
+  ]
+}

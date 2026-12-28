@@ -1,0 +1,154 @@
+{
+  "Source": "True near GLB imports and editor-only uniform scale, not runtime size or native Studio",
+  "Rows": [
+    {
+      "SourceVisualKey": "Fish_HammerheadShark_A",
+      "CommonName": "Hammerhead Shark",
+      "ActualNearSHA256": "ce43c22958edcbfe4166507da7408652e2544916af1026e93e31d48155ee1adc",
+      "ActualSourceRestDimensions": [
+        9.0,
+        3.7663989067077637,
+        3.1769999265670776
+      ],
+      "ScaleForReview": 0.5466666666666666,
+      "AngleXYZ": [
+        0.81,
+        0.1,
+        0.31
+      ],
+      "GridXY": [
+        -3.18,
+        4.63
+      ],
+      "SourceOnly": true
+    },
+    {
+      "SourceVisualKey": "Fish_LeopardShark_A",
+      "CommonName": "Leopard Shark",
+      "ActualNearSHA256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+      "ActualSourceRestDimensions": [
+        6.4979143142700195,
+        2.2807891368865967,
+        1.6150596737861633
+      ],
+      "ScaleForReview": 0.7571660323675284,
+      "AngleXYZ": [
+        0.44,
+        0.1,
+        -0.15
+      ],
+      "GridXY": [
+        3.18,
+        4.63
+      ],
+      "SourceOnly": true
+    },
+    {
+      "SourceVisualKey": "Fish_GiantMantaRay_A",
+      "CommonName": "Manta Ray",
+      "ActualNearSHA256": "ac334912f7dec28007d612c707f1cbd0db2ce17fc6454ea2574efe3461bba77f",
+      "ActualSourceRestDimensions": [
+        9.475942611694336,
+        11.12399959564209,
+        1.4391284584999084
+      ],
+      "ScaleForReview": 0.2562028140594781,
+      "AngleXYZ": [
+        1.12,
+        0.0,
+        0.23
+      ],
+      "GridXY": [
+        -3.18,
+        1.54
+      ],
+      "SourceOnly": true
+    },
+    {
+      "SourceVisualKey": "Fish_BluefinTuna_A",
+      "CommonName": "Bluefin Tuna",
+      "ActualNearSHA256": "78e78a79cb6e83529316c8aee1046830ee030bae94b4f15f6a8362510441ab6c",
+      "ActualSourceRestDimensions": [
+        6.797383069992065,
+        2.5635733604431152,
+        3.0736000537872314
+      ],
+      "ScaleForReview": 0.7238079639383548,
+      "AngleXYZ": [
+        0.26,
+        0.04,
+        -0.15
+      ],
+      "GridXY": [
+        3.18,
+        1.54
+      ],
+      "SourceOnly": true
+    },
+    {
+      "SourceVisualKey": "Fish_GreatBarracuda_A",
+      "CommonName": "Barracuda",
+      "ActualNearSHA256": "123d788f293229949e6801aa1b2a823adb898d4a4a3136a972b6c0871d80e16b",
+      "ActualSourceRestDimensions": [
+        6.900000095367432,
+        1.4213999509811401,
+        1.8147000074386597
+      ],
+      "ScaleForReview": 0.7130434684056342,
+      "AngleXYZ": [
+        0.3,
+        0.08,
+        0.08
+      ],
+      "GridXY": [
+        -3.18,
+        -1.56
+      ],
+      "SourceOnly": true
+    },
+    {
+      "SourceVisualKey": "Fish_NassauGrouper_A",
+      "CommonName": "Nassau Grouper",
+      "ActualNearSHA256": "143e33ad1331e598b920ddbd9f1526c30555528dcc89468363d19d2edc9a9ec2",
+      "ActualSourceRestDimensions": [
+        4.699999809265137,
+        1.6945427656173706,
+        2.1104419231414795
+      ],
+      "ScaleForReview": 1.046808553119763,
+      "AngleXYZ": [
+        0.32,
+        -0.04,
+        -0.2
+      ],
+      "GridXY": [
+        3.18,
+        -1.56
+      ],
+      "SourceOnly": true
+    },
+    {
+      "SourceVisualKey": "Fish_LinedSeahorse_A",
+      "CommonName": "Lined Seahorse",
+      "ActualNearSHA256": "0bb9fd4686ceda64b53245e0e3994bc1f48b187eea0457a5ec9ee8f7f9a1308e",
+      "ActualSourceRestDimensions": [
+        1.4416159689426422,
+        0.5220000147819519,
+        2.976847290992737
+      ],
+      "ScaleForReview": 0.8566109547223736,
+      "AngleXYZ": [
+        0.09,
+        0.05,
+        -0.11
+      ],
+      "GridXY": [
+        0,
+        -4.5
+      ],
+      "SourceOnly": true
+    }
+  ],
+  "RenderSHA256": "43c73a946e88e79a9162572f06bfa7a2ccf915dd32853f8285eff83783f7e873",
+  "NativeVerified": false
+}

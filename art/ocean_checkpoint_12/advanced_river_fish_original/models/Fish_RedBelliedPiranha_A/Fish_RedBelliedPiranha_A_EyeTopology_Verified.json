@@ -1,0 +1,62 @@
+{
+  "file": "Fish_RedBelliedPiranha_A.glb",
+  "sha256": "24711edbd6d8ce210809390bc89fe7a7e09c37b2c6af8aad807b0f5444d5b57a",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 280,
+  "sharedSkullEyePositions": 40,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 129,
+          "sampled": 140,
+          "fraction": 0.9214285714285714
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 130,
+          "sampled": 140,
+          "fraction": 0.9285714285714286
+        }
+      }
+    }
+  ]
+}

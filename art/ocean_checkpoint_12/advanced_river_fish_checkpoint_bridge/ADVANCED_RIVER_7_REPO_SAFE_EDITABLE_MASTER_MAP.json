@@ -1,0 +1,206 @@
+{
+  "Schema": "Exact7AdvancedRiverRepoSafeBlenderMetadataOnlyDerivativeMapV1",
+  "SourceOnly": true,
+  "FrozenOriginalsPreserved": true,
+  "MetadataOnly": true,
+  "NoCanonicalOrGameplayMutation": true,
+  "ActualEditableMasterCount": 7,
+  "Rows": [
+    {
+      "ModelKey": "Fish_AlligatorGar_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A.blend",
+      "FrozenOriginalSHA256": "7fd75e1bc4a3f6ff67576a146705aad53a25fd7557a23dadb7a7645435235896",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A.blend",
+      "RepoSafeDerivativeSHA256": "8d5879b07f132e778cabb0484929166494e78eaffa7962f7d13b593ff53c9da9",
+      "Bytes": 1487764,
+      "NonMetadataByteFingerprintSHA256": "d8d951629e9be95f38f40fa5b470254f83a3719f0c7cb6d73dcd4d51372c4f15",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 669288,
+          "NewValue": "//textures/Fish_AlligatorGar_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 180,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_Arapaima_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A.blend",
+      "FrozenOriginalSHA256": "8262925388833c3abc84c5375b949e72219ed0ce02addb6a35f3bf411dce0918",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A.blend",
+      "RepoSafeDerivativeSHA256": "27d64c22761e27c9caef8fad5bb0448847d42165a3cef8359e92ecc5b23d9ef3",
+      "Bytes": 1536896,
+      "NonMetadataByteFingerprintSHA256": "9956201b33ff6bf986012708e039d8661af369d489d43fc5867cd8185c2920b9",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 675092,
+          "NewValue": "//textures/Fish_Arapaima_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 173,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_ElectricEel_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A.blend",
+      "FrozenOriginalSHA256": "48cabdad6bc9947b816fafa0f2081736de8bb3f1950e8e68090cacf41ca7466c",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A.blend",
+      "RepoSafeDerivativeSHA256": "3cf43ef004a1d662f63103afe72a1ae9f74ccdaeb4fe93bc76ea2f8c06436c57",
+      "Bytes": 1847628,
+      "NonMetadataByteFingerprintSHA256": "6a0178a2d9f0905e4f61d0c31093b283db67bdef42ec8b6603c531dbb62adc76",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 721092,
+          "NewValue": "//textures/Fish_ElectricEel_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 180,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_FreshwaterStingray_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A.blend",
+      "FrozenOriginalSHA256": "702517371081954c8096a855b269d55352bd59b9d6ee5ba9bb90b63a56807927",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A.blend",
+      "RepoSafeDerivativeSHA256": "88effbed27efd3d2ae11fca380af157397248952c12a0c79c0ffb712cb39539d",
+      "Bytes": 1397448,
+      "NonMetadataByteFingerprintSHA256": "4ff0a688efeb8089ce20db7c0b6cb3639982abb19151f3341118ec961c9d3ff5",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 753352,
+          "NewValue": "//textures/Fish_FreshwaterStingray_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 193,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_LakeSturgeon_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A.blend",
+      "FrozenOriginalSHA256": "4da3feef5b4ba2fbac049ed578f8af909ef924e4f48a82da2d4acbb431160a2f",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A.blend",
+      "RepoSafeDerivativeSHA256": "9ebd9ea10f061ea86bdf2f8d67f1b49bdb11139cdb826c496be4c650892e3ec7",
+      "Bytes": 2115680,
+      "NonMetadataByteFingerprintSHA256": "04a7d9fadfe5f8923055623995cac384c447c03467b88a8c29dfbec0681fb221",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 989324,
+          "NewValue": "//textures/Fish_LakeSturgeon_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 180,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_RedBelliedPiranha_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A.blend",
+      "FrozenOriginalSHA256": "db70eb223cd9a071f5e945b44f1ba2254dc95181c0b18a53d336c7994f891a76",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A.blend",
+      "RepoSafeDerivativeSHA256": "23f5a08f07e2c5f6d418674e1fbbce19f28578347002fc9999ffed159eec2777",
+      "Bytes": 1345208,
+      "NonMetadataByteFingerprintSHA256": "f646722902e7a32549c84e883e41667680d6b872813665882b3a7f30f41c0ea4",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 636420,
+          "NewValue": "//textures/Fish_RedBelliedPiranha_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 189,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_SilverArowana_A",
+      "FrozenOriginalArtRootRelativePath": "advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A.blend",
+      "FrozenOriginalSHA256": "5ed6417bf8d41c58706075c228c0fb8a0755ea84a0d1c33fc4b66c4c0735f327",
+      "RepoSafeDerivativeArtRootRelativePath": "advanced_river_fish_checkpoint_bridge/repo_safe_masters/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A.blend",
+      "RepoSafeDerivativeSHA256": "8070c84f06ac0d9a51bdcde7ef9602917cbb919c30a26e09a1fcb3f43e447098",
+      "Bytes": 1441996,
+      "NonMetadataByteFingerprintSHA256": "5eab8f93159645909b9a361422c7a9c861f5fced6ffa781c27c3813bde818cef",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "FileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "FileByteOffset": 693920,
+          "NewValue": "//textures/Fish_SilverArowana_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedBytesWithinThoseFields": 184,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    }
+  ]
+}

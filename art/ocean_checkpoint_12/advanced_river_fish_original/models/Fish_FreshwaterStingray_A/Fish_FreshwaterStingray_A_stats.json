@@ -1,0 +1,76 @@
+{
+  "triangles": 4148,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 10,
+  "images": 1,
+  "animations": [
+    "Fish_FreshwaterStingray_A_Active",
+    "Fish_FreshwaterStingray_A_Cruise",
+    "Fish_FreshwaterStingray_A_Escape",
+    "Fish_FreshwaterStingray_A_Recovery",
+    "Fish_FreshwaterStingray_A_Restraint",
+    "Fish_FreshwaterStingray_A_Stunned",
+    "Fish_FreshwaterStingray_A_Tell"
+  ],
+  "bytes": 698340,
+  "sha256": "344ce46f3afd6c7e70dcd584f4d8184d404fd438d46420666b47d113cc9d5d20",
+  "variant": "Fish_FreshwaterStingray_A",
+  "restBounds": {
+    "min": [
+      -3.6851999759674072,
+      -2.287733316421509,
+      -0.3034000098705292
+    ],
+    "max": [
+      3.700000047683716,
+      2.287733316421509,
+      0.5179941058158875
+    ],
+    "dimensions": [
+      7.385200023651123,
+      4.575466632843018,
+      0.8213941156864166
+    ]
+  },
+  "periods": {
+    "Fish_FreshwaterStingray_A_Cruise": 1.0333333333333334,
+    "Fish_FreshwaterStingray_A_Tell": 1.7333333333333334,
+    "Fish_FreshwaterStingray_A_Active": 0.9,
+    "Fish_FreshwaterStingray_A_Escape": 0.8333333333333334,
+    "Fish_FreshwaterStingray_A_Recovery": 1.4333333333333333,
+    "Fish_FreshwaterStingray_A_Stunned": 1.7333333333333334,
+    "Fish_FreshwaterStingray_A_Restraint": 1.2666666666666666
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        2.1875720024108887,
+        1.1962214708328247,
+        0.35171207785606384
+      ],
+      "outwardNormal": [
+        0.134920135140419,
+        0.23819823563098907,
+        0.9617994427680969
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        2.1875720024108887,
+        -1.1962214708328247,
+        0.35171207785606384
+      ],
+      "outwardNormal": [
+        0.134920135140419,
+        -0.23819823563098907,
+        0.9617994427680969
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "Toronto Zoo, spotted river stingray Potamotrygon motoro, disk-like fused pectoral fins, golden ocelli above and pale underside, dorsal eyes https://www.torontozoo.com/animals/Spotted%20River%20Stingray",
+  "noPBRScaleTexture": true
+}

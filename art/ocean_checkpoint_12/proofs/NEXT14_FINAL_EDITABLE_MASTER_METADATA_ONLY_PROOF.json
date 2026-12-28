@@ -1,0 +1,273 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoCanonicalOrGameplayMutation": true,
+  "FrozenOriginalsUnchanged": true,
+  "Raw42Unchanged": true,
+  "Exact14NonMetadataByteMaskUnchanged": true,
+  "ActualOriginalAndDerivativeFilesReopened": 28,
+  "ActualIdenticalClipPosePairs": 1274,
+  "ActualIdenticalEvaluatedVertexPairs": 3218124,
+  "ExactOwnerMapSHA256s": [
+    "8f6b64f5071d9be3ba424ed3bff0e84628209971540a2ea7109b306803ece892",
+    "fee79b712a6ce5e7338fbaea4aa9bdff7d8425fc695f5fe423da3ea64aa5e5e6"
+  ],
+  "ExactOwnerSemanticProofSHA256s": [
+    "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc",
+    "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+  ],
+  "ExactFourteenRows": [
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_BluefinTuna_A",
+      "OriginalSHA256": "2d6e3301db430e90fe6522216a988a5a19a33ee43b6036ffd19ea8ea7824bd1e",
+      "OriginalBytes": 408780,
+      "DerivativeSHA256": "3e2bc1bbb0df77bd17523671332aac8eef1bd45c6a2133212de350b93cf67cc8",
+      "DerivativeBytes": 406667,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 171,
+      "IndependentMaskedFullDataSHA256": "cbe1704de91385b699d4edf8cee6fe82583c34ce125135340979f55c645f69d5",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_GiantMantaRay_A",
+      "OriginalSHA256": "292d44cc779ad4602a952adc0407fd47088be69a4fa28b5fd97a5b851950994a",
+      "OriginalBytes": 511756,
+      "DerivativeSHA256": "509846a6b9d0d72e3deaea3e8c62e3e72335ec626278e0891545509486278a71",
+      "DerivativeBytes": 507963,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 174,
+      "IndependentMaskedFullDataSHA256": "97e18a3d512bc40cda0071a0067765c887ce129847b10ee1224925f3574f5f54",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_GreatBarracuda_A",
+      "OriginalSHA256": "3bf224a3c2f73b129b8a248cf5ec1273bf4a09c4e61f993e00e7560400debb48",
+      "OriginalBytes": 426559,
+      "DerivativeSHA256": "16deaa222a1fccb0b2a6438ab35c5af1c044fba74f133db2f8cf38ff1e4c2689",
+      "DerivativeBytes": 423490,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 176,
+      "IndependentMaskedFullDataSHA256": "9cb27ef3e86567e71f56926345590c3875e69367f047b29af3f1d0a1fc49bddf",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_HammerheadShark_A",
+      "OriginalSHA256": "a53d449039c00a576e53014d269dbe6fa3818ff65fd547c8d001ea2087c22504",
+      "OriginalBytes": 498654,
+      "DerivativeSHA256": "6d390436b0f59c20ae1e41a39517451fe789ffead46a2a2c2dd8a26b1920b960",
+      "DerivativeBytes": 498286,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 176,
+      "IndependentMaskedFullDataSHA256": "b14468b735cc5b37b15213743c19ee25e7b84db5efe9b2fcef841b9a6e1c071f",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_LeopardShark_A",
+      "OriginalSHA256": "fbb8f1efeef9bf91744e5f7de086cfd5e55c9f9b44d50f42875c20a2cb7b6888",
+      "OriginalBytes": 483319,
+      "DerivativeSHA256": "0f3b02b82dc16223966125c985c87961fde2057b84441e6e4a833366512fa5cd",
+      "DerivativeBytes": 481891,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 173,
+      "IndependentMaskedFullDataSHA256": "f3866980a5034a72f4082483479a3a868c00dca501308ef245c3c8c0b8aa3b0f",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_LinedSeahorse_A",
+      "OriginalSHA256": "2b05dae3cae1fef587e0d5ba816d0c6bff81eb239c94dd5f3412994b4281c116",
+      "OriginalBytes": 746448,
+      "DerivativeSHA256": "cb92e0ef3ab8a896e7e1cdbb7c4d3b450c4ed3f749d6fe2679a81f68daa7cdb6",
+      "DerivativeBytes": 744339,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 174,
+      "IndependentMaskedFullDataSHA256": "aec8a662cb00dea8d53573780170bcc8a2d5c03e45d007f9ab98335a6c819058",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_NassauGrouper_A",
+      "OriginalSHA256": "1334e74175d073807c32309009c93c199fb47826592c01bce5c25284a42e7990",
+      "OriginalBytes": 458045,
+      "DerivativeSHA256": "9bb43a3cc4daf67da06d04ab83fea1b0f3ffe76d88547948bbed309cc0fefd9b",
+      "DerivativeBytes": 456069,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 175,
+      "IndependentMaskedFullDataSHA256": "cbdf0a24798abc657a304702734ec3ce466f674ef36fd4bbef41a62f074577b5",
+      "ActualReopenProofSHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_AlligatorGar_A",
+      "OriginalSHA256": "7fd75e1bc4a3f6ff67576a146705aad53a25fd7557a23dadb7a7645435235896",
+      "OriginalBytes": 1487764,
+      "DerivativeSHA256": "8d5879b07f132e778cabb0484929166494e78eaffa7962f7d13b593ff53c9da9",
+      "DerivativeBytes": 1487764,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 180,
+      "IndependentMaskedFullDataSHA256": "d8d951629e9be95f38f40fa5b470254f83a3719f0c7cb6d73dcd4d51372c4f15",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_Arapaima_A",
+      "OriginalSHA256": "8262925388833c3abc84c5375b949e72219ed0ce02addb6a35f3bf411dce0918",
+      "OriginalBytes": 1536896,
+      "DerivativeSHA256": "27d64c22761e27c9caef8fad5bb0448847d42165a3cef8359e92ecc5b23d9ef3",
+      "DerivativeBytes": 1536896,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 173,
+      "IndependentMaskedFullDataSHA256": "9956201b33ff6bf986012708e039d8661af369d489d43fc5867cd8185c2920b9",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_ElectricEel_A",
+      "OriginalSHA256": "48cabdad6bc9947b816fafa0f2081736de8bb3f1950e8e68090cacf41ca7466c",
+      "OriginalBytes": 1847628,
+      "DerivativeSHA256": "3cf43ef004a1d662f63103afe72a1ae9f74ccdaeb4fe93bc76ea2f8c06436c57",
+      "DerivativeBytes": 1847628,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 180,
+      "IndependentMaskedFullDataSHA256": "6a0178a2d9f0905e4f61d0c31093b283db67bdef42ec8b6603c531dbb62adc76",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_FreshwaterStingray_A",
+      "OriginalSHA256": "702517371081954c8096a855b269d55352bd59b9d6ee5ba9bb90b63a56807927",
+      "OriginalBytes": 1397448,
+      "DerivativeSHA256": "88effbed27efd3d2ae11fca380af157397248952c12a0c79c0ffb712cb39539d",
+      "DerivativeBytes": 1397448,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 193,
+      "IndependentMaskedFullDataSHA256": "4ff0a688efeb8089ce20db7c0b6cb3639982abb19151f3341118ec961c9d3ff5",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_LakeSturgeon_A",
+      "OriginalSHA256": "4da3feef5b4ba2fbac049ed578f8af909ef924e4f48a82da2d4acbb431160a2f",
+      "OriginalBytes": 2115680,
+      "DerivativeSHA256": "9ebd9ea10f061ea86bdf2f8d67f1b49bdb11139cdb826c496be4c650892e3ec7",
+      "DerivativeBytes": 2115680,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 180,
+      "IndependentMaskedFullDataSHA256": "04a7d9fadfe5f8923055623995cac384c447c03467b88a8c29dfbec0681fb221",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_RedBelliedPiranha_A",
+      "OriginalSHA256": "db70eb223cd9a071f5e945b44f1ba2254dc95181c0b18a53d336c7994f891a76",
+      "OriginalBytes": 1345208,
+      "DerivativeSHA256": "23f5a08f07e2c5f6d418674e1fbbce19f28578347002fc9999ffed159eec2777",
+      "DerivativeBytes": 1345208,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 189,
+      "IndependentMaskedFullDataSHA256": "f646722902e7a32549c84e883e41667680d6b872813665882b3a7f30f41c0ea4",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    },
+    {
+      "OriginalSourceRelative": "advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A.blend",
+      "RepoSafeIntendedDestination": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A.blend",
+      "ExactMetadataFields": [
+        "FileSelectParams.dir[1090]",
+        "ImagePackedFile.filepath[1024]"
+      ],
+      "ModelKey": "Fish_SilverArowana_A",
+      "OriginalSHA256": "5ed6417bf8d41c58706075c228c0fb8a0755ea84a0d1c33fc4b66c4c0735f327",
+      "OriginalBytes": 1441996,
+      "DerivativeSHA256": "8070c84f06ac0d9a51bdcde7ef9602917cbb919c30a26e09a1fcb3f43e447098",
+      "DerivativeBytes": 1441996,
+      "AllNonMetadataAuthorDataExact": true,
+      "IndependentActualBlenderReadbackVerified": true,
+      "ExactChangedOnlyMetadataBytesDecoded": 184,
+      "IndependentMaskedFullDataSHA256": "5eab8f93159645909b9a361422c7a9c861f5fced6ffa781c27c3813bde818cef",
+      "ActualReopenProofSHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac"
+    }
+  ]
+}

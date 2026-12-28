@@ -1,0 +1,427 @@
+{
+  "species": "SILVER_AROWANA",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_SilverArowana_A.glb",
+      "sha256": "781df89799c6cd9d7d2919112e30628e87b8dcf10fef141a5c3ba60c3f43d6da",
+      "triangles": 3568,
+      "largest_mesh": 3568,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 8721,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 10704,
+      "rest_dims_Blender_X_Y_Z": [
+        5.832218170166016,
+        1.5368000864982605,
+        2.169600009918213
+      ],
+      "rest_min": [
+        -2.825000524520874,
+        -0.7684000730514526,
+        -1.1639000177383423
+      ],
+      "rest_max": [
+        3.0072176456451416,
+        0.7684000134468079,
+        1.0056999921798706
+      ],
+      "actual_runtime_normalize": 0.9687566265785238,
+      "max_animated_radius": 2.9376543808235134,
+      "canonical_radius_limit": 3.1618072363760574,
+      "max_animated_vertical_half": 1.1275358548588805,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_SilverArowana_A_Active_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            19.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3112778078822138,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9372886562714298,
+          "pose_vertical_half_studs": 1.1275358548588805
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Cruise_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8671613054521227,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9354599980377842,
+          "pose_vertical_half_studs": 1.1275358548588805
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Escape_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.411620892895876,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9376543808235134,
+          "pose_vertical_half_studs": 1.1275358548588805
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Recovery_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4701754487233842,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9338421666495402,
+          "pose_vertical_half_studs": 1.1275358548588805
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Restraint_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            26.400001525878906
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1043657860453782,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9365126931389316,
+          "pose_vertical_half_studs": 1.1275358548588805
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Stunned_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            35.20000076293945
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.11801048948873433,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.932295671008198,
+          "pose_vertical_half_studs": 1.1275358548588805
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Tell_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            35.20000076293945
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7028682914862773,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9348137358512,
+          "pose_vertical_half_studs": 1.1275358548588805
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_SilverArowana_A_LOD1.glb",
+      "sha256": "93c1eb1258544202e9e9b84da35aefcc742419cfe2034d75dc8e7df19423a747",
+      "triangles": 2276,
+      "largest_mesh": 2276,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 5193,
+      "max_influences": 3,
+      "max_weight_error": 4.190951585769653e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 6828,
+      "rest_dims_Blender_X_Y_Z": [
+        5.832036972045898,
+        1.5368000864982605,
+        2.169600009918213
+      ],
+      "rest_min": [
+        -2.825000524520874,
+        -0.7684000730514526,
+        -1.1639000177383423
+      ],
+      "rest_max": [
+        3.0070364475250244,
+        0.7684000134468079,
+        1.0056999921798706
+      ],
+      "actual_runtime_normalize": 0.9687867253039655,
+      "max_animated_radius": 2.9376494695701494,
+      "canonical_radius_limit": 3.1618072363760574,
+      "max_animated_vertical_half": 1.127570886765956,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_SilverArowana_A_Active_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            19.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3113185485487904,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9372849370111322,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Cruise_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8671882476678768,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9354625022213185,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Escape_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.411664751165866,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9376494695701494,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Recovery_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4701900568110631,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9338496564426557,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Restraint_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            26.400001525878906
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1044000980714015,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9365113430034677,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Stunned_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            35.20000076293945
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.11801415600850299,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9323077545301555,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Tell_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            35.20000076293945
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7028901292101665,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9348180021263426,
+          "pose_vertical_half_studs": 1.127570886765956
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_SilverArowana_A_LOD2.glb",
+      "sha256": "cf236398d5c6c17f87e5b42eab81bdc3ec55ac2ef8fe30f1aca20199b8d0e28c",
+      "triangles": 1800,
+      "largest_mesh": 1800,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 4021,
+      "max_influences": 3,
+      "max_weight_error": 4.284083843231201e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5400,
+      "rest_dims_Blender_X_Y_Z": [
+        5.832036972045898,
+        1.5368000864982605,
+        2.169600009918213
+      ],
+      "rest_min": [
+        -2.825000524520874,
+        -0.7684000730514526,
+        -1.1639000177383423
+      ],
+      "rest_max": [
+        3.0070364475250244,
+        0.7684000134468079,
+        1.0056999921798706
+      ],
+      "actual_runtime_normalize": 0.9687867253039655,
+      "max_animated_radius": 2.9376494695701494,
+      "canonical_radius_limit": 3.1618072363760574,
+      "max_animated_vertical_half": 1.127570886765956,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_SilverArowana_A_Active_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            19.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3113185485487904,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9372849370111322,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Cruise_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8671882476678768,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9354625022213185,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Escape_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.411664751165866,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9376494695701494,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Recovery_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4701900568110631,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9338496564426557,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Restraint_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            26.400001525878906
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1044000980714015,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9365113430034677,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Stunned_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            35.20000076293945
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.11801415600850299,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9323077545301555,
+          "pose_vertical_half_studs": 1.127570886765956
+        },
+        {
+          "clip": "Fish_SilverArowana_A_Tell_Fish_SilverArowana_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            35.20000076293945
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7028901292101665,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.9348180021263426,
+          "pose_vertical_half_studs": 1.127570886765956
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.01601303555071354,
+      "lod_to_near_p95": 0.00754128210246563,
+      "max_error": 0.04272492229938507,
+      "p95_fraction_length": 0.0028341655841970866
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.024472109973430634,
+      "lod_to_near_p95": 0.007099443580955267,
+      "max_error": 0.06737968325614929,
+      "p95_fraction_length": 0.004331346897952324
+    }
+  ]
+}

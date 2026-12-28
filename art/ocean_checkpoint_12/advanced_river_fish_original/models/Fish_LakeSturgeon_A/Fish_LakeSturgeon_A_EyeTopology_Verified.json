@@ -1,0 +1,62 @@
+{
+  "file": "Fish_LakeSturgeon_A.glb",
+  "sha256": "0c1ebcbd38157fc559fb127260b78177af06a0d99feee208834adaeecf92eb4e",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 448,
+  "sharedSkullEyePositions": 64,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 32,
+      "visibility": {
+        "outward": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 32,
+      "visibility": {
+        "outward": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        }
+      }
+    }
+  ]
+}

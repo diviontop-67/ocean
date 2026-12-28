@@ -1,0 +1,76 @@
+{
+  "triangles": 3416,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 1,
+  "animations": [
+    "Fish_Arapaima_A_Active",
+    "Fish_Arapaima_A_Cruise",
+    "Fish_Arapaima_A_Escape",
+    "Fish_Arapaima_A_Recovery",
+    "Fish_Arapaima_A_Restraint",
+    "Fish_Arapaima_A_Stunned",
+    "Fish_Arapaima_A_Tell"
+  ],
+  "bytes": 624200,
+  "sha256": "1bfe33de333652745f20aafa26987e6ea6ee0b8482e0c9f4004c0ade3d9e04ce",
+  "variant": "Fish_Arapaima_A",
+  "restBounds": {
+    "min": [
+      -4.099999904632568,
+      -1.622233271598816,
+      -1.4816021919250488
+    ],
+    "max": [
+      4.099999904632568,
+      1.622233271598816,
+      1.4431999921798706
+    ],
+    "dimensions": [
+      8.199999809265137,
+      3.244466543197632,
+      2.9248021841049194
+    ]
+  },
+  "periods": {
+    "Fish_Arapaima_A_Cruise": 1.2666666666666666,
+    "Fish_Arapaima_A_Tell": 2.1,
+    "Fish_Arapaima_A_Active": 1.1,
+    "Fish_Arapaima_A_Escape": 1.0,
+    "Fish_Arapaima_A_Recovery": 1.7666666666666666,
+    "Fish_Arapaima_A_Stunned": 2.1,
+    "Fish_Arapaima_A_Restraint": 1.5333333333333334
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        3.017246723175049,
+        0.8840897083282471,
+        0.43289318680763245
+      ],
+      "outwardNormal": [
+        0.17911985516548157,
+        0.8335598707199097,
+        0.5225839614868164
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        3.017246723175049,
+        -0.8840897083282471,
+        0.43289318680763245
+      ],
+      "outwardNormal": [
+        0.17911985516548157,
+        -0.8335598707199097,
+        0.5225839614868164
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "Smithsonian National Zoo, Arapaima gigas, heavily built fish with broad head and long posterior dorsal and anal fins, dark olive front and red rear https://nationalzoo.si.edu/animals/arapaima",
+  "noPBRScaleTexture": true
+}

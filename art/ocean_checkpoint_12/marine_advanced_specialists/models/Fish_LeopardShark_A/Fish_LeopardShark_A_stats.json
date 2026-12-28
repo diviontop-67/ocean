@@ -1,0 +1,94 @@
+{
+  "triangles": 6080,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 1,
+  "animations": [
+    "Fish_LeopardShark_A_Active",
+    "Fish_LeopardShark_A_Cruise",
+    "Fish_LeopardShark_A_Escape",
+    "Fish_LeopardShark_A_Recovery",
+    "Fish_LeopardShark_A_Restraint",
+    "Fish_LeopardShark_A_Stunned",
+    "Fish_LeopardShark_A_Tell"
+  ],
+  "bytes": 1080196,
+  "sha256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+  "Variant": "Fish_LeopardShark_A",
+  "RestMin": [
+    -3.2479143142700195,
+    -1.1403945684432983,
+    -0.6075596213340759
+  ],
+  "RestMax": [
+    3.25,
+    1.1403945684432983,
+    1.0075000524520874
+  ],
+  "RestDimensions": [
+    6.4979143142700195,
+    2.2807891368865967,
+    1.6150596737861633
+  ],
+  "BodyFaceCount": 2720,
+  "SourceCenterlineUpright": false,
+  "SourceColorSHA256": "db712d1bf956874eee396d6c85d2395591b16046a342a4ae5a77d8266deaa4ef",
+  "IntegratedEyes": [
+    {
+      "SurfacePoint": [
+        2.457805633544922,
+        0.4172731041908264,
+        0.12418973445892334
+      ],
+      "OutwardNormal": [
+        0.034802671521902084,
+        0.8056716918945312,
+        0.5913389325141907
+      ],
+      "BoundarySharedVertices": 24
+    },
+    {
+      "SurfacePoint": [
+        2.457805633544922,
+        -0.4172731041908264,
+        0.12418973445892334
+      ],
+      "OutwardNormal": [
+        0.034802671521902084,
+        -0.8056716918945312,
+        0.5913389325141907
+      ],
+      "BoundarySharedVertices": 24
+    }
+  ],
+  "AuthoredBoneNames": [
+    "Anal",
+    "Dorsal",
+    "DorsalRear",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "AuthoredClipSeconds": {
+    "Fish_LeopardShark_A_Cruise": 1.1333333333333333,
+    "Fish_LeopardShark_A_Tell": 1.8666666666666667,
+    "Fish_LeopardShark_A_Active": 0.9666666666666667,
+    "Fish_LeopardShark_A_Escape": 0.9,
+    "Fish_LeopardShark_A_Recovery": 1.5666666666666667,
+    "Fish_LeopardShark_A_Stunned": 1.8666666666666667,
+    "Fish_LeopardShark_A_Restraint": 1.3666666666666667
+  },
+  "NativeVerified": false,
+  "SourceOnly": true
+}

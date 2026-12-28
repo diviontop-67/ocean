@@ -1,0 +1,137 @@
+{
+  "file": "Fish_AlligatorGar_A_LOD1.glb",
+  "sha256": "2a4681849da7ec790847de67aae2d785ea218d2437382cbbe487cb7b6b47c954",
+  "triangles": 2000,
+  "largest_mesh": 2000,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 4668,
+  "max_influences": 3,
+  "max_weight_error": 4.353933036327362e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 6000,
+  "rest_dims_Blender_X_Y_Z": [
+    7.650000095367432,
+    2.4235901832580566,
+    2.0501999855041504
+  ],
+  "rest_min": [
+    -3.825000047683716,
+    -1.2117952108383179,
+    -0.9486000537872314
+  ],
+  "rest_max": [
+    3.825000047683716,
+    1.2117949724197388,
+    1.101599931716919
+  ],
+  "actual_runtime_normalize": 0.9999999875336693,
+  "max_animated_radius": 3.874358613537545,
+  "canonical_radius_limit": 4.173670446980691,
+  "max_animated_vertical_half": 1.1016667943946141,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_AlligatorGar_A_Active_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        21.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.616341662059952,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.8584354454562604,
+      "pose_vertical_half_studs": 1.1015269618997143
+    },
+    {
+      "clip": "Fish_AlligatorGar_A_Cruise_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.0666384784655105,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.8676581070836193,
+      "pose_vertical_half_studs": 1.1015492540365823
+    },
+    {
+      "clip": "Fish_AlligatorGar_A_Escape_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.7635684119549884,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.854687945369938,
+      "pose_vertical_half_studs": 1.1014499526996244
+    },
+    {
+      "clip": "Fish_AlligatorGar_A_Recovery_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        34.39999771118164
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5744343141513734,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.872596744402062,
+      "pose_vertical_half_studs": 1.101651774024318
+    },
+    {
+      "clip": "Fish_AlligatorGar_A_Restraint_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.3534110877914582,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.863276097138681,
+      "pose_vertical_half_studs": 1.1015148025523316
+    },
+    {
+      "clip": "Fish_AlligatorGar_A_Stunned_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        40.80000305175781
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.14408252393014656,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.874358613537545,
+      "pose_vertical_half_studs": 1.1016667943946141
+    },
+    {
+      "clip": "Fish_AlligatorGar_A_Tell_Fish_AlligatorGar_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        40.80000305175781
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.8611757478061813,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 3.8700871368259846,
+      "pose_vertical_half_studs": 1.1015591484074918
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

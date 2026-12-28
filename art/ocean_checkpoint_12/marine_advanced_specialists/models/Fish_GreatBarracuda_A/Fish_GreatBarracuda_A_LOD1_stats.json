@@ -1,0 +1,94 @@
+{
+  "triangles": 3352,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 1,
+  "animations": [
+    "Fish_GreatBarracuda_A_Active",
+    "Fish_GreatBarracuda_A_Cruise",
+    "Fish_GreatBarracuda_A_Escape",
+    "Fish_GreatBarracuda_A_Recovery",
+    "Fish_GreatBarracuda_A_Restraint",
+    "Fish_GreatBarracuda_A_Stunned",
+    "Fish_GreatBarracuda_A_Tell"
+  ],
+  "bytes": 617936,
+  "sha256": "3ad3712d260c937a7954d12cbe000ab577eca4a180fa1fdcb136c222d7d7e286",
+  "Variant": "Fish_GreatBarracuda_A_LOD1",
+  "RestMin": [
+    -3.4495139122009277,
+    -0.7106999754905701,
+    -0.9039000272750854
+  ],
+  "RestMax": [
+    3.450000047683716,
+    0.7106999754905701,
+    0.9107999801635742
+  ],
+  "RestDimensions": [
+    6.8995139598846436,
+    1.4213999509811401,
+    1.8147000074386597
+  ],
+  "BodyFaceCount": 1684,
+  "SourceCenterlineUpright": false,
+  "SourceColorSHA256": "f2bbb6d242b4fc072747120c2be8c49623a234e24d1f1f0a724323c7777a7999",
+  "IntegratedEyes": [
+    {
+      "SurfacePoint": [
+        2.482029676437378,
+        0.30542293190956116,
+        0.20920078456401825
+      ],
+      "OutwardNormal": [
+        0.15602287650108337,
+        0.8480600714683533,
+        0.5064099431037903
+      ],
+      "BoundarySharedVertices": 24
+    },
+    {
+      "SurfacePoint": [
+        2.482029676437378,
+        -0.30542293190956116,
+        0.20920078456401825
+      ],
+      "OutwardNormal": [
+        0.15602287650108337,
+        -0.8480600714683533,
+        0.5064099431037903
+      ],
+      "BoundarySharedVertices": 24
+    }
+  ],
+  "AuthoredBoneNames": [
+    "Anal",
+    "Dorsal",
+    "DorsalRear",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "AuthoredClipSeconds": {
+    "Fish_GreatBarracuda_A_Cruise": 0.9333333333333333,
+    "Fish_GreatBarracuda_A_Tell": 1.5666666666666667,
+    "Fish_GreatBarracuda_A_Active": 0.8,
+    "Fish_GreatBarracuda_A_Escape": 0.7333333333333333,
+    "Fish_GreatBarracuda_A_Recovery": 1.3,
+    "Fish_GreatBarracuda_A_Stunned": 1.5666666666666667,
+    "Fish_GreatBarracuda_A_Restraint": 1.1333333333333333
+  },
+  "NativeVerified": false,
+  "SourceOnly": true
+}

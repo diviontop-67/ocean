@@ -1,0 +1,93 @@
+{
+  "triangles": 2000,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_NassauGrouper_A_Active",
+    "Fish_NassauGrouper_A_Cruise",
+    "Fish_NassauGrouper_A_Escape",
+    "Fish_NassauGrouper_A_Recovery",
+    "Fish_NassauGrouper_A_Restraint",
+    "Fish_NassauGrouper_A_Stunned",
+    "Fish_NassauGrouper_A_Tell"
+  ],
+  "bytes": 460224,
+  "sha256": "dee6899f2a482c8d62ede99b2afc5f18c2365be8196e1dc383683fff145041a5",
+  "Variant": "Fish_NassauGrouper_A_LOD2",
+  "RestMin": [
+    -2.3499999046325684,
+    -0.84269118309021,
+    -0.9648136496543884
+  ],
+  "RestMax": [
+    2.3499999046325684,
+    0.84269118309021,
+    1.1655999422073364
+  ],
+  "RestDimensions": [
+    4.699999809265137,
+    1.68538236618042,
+    2.130413591861725
+  ],
+  "BodyFaceCount": 984,
+  "SourceCenterlineUpright": false,
+  "SourceColorSHA256": "b4653a359dcb4fc91e1c3deaafb6cbaded2e082cd9030d40f672e836d4e43b4c",
+  "IntegratedEyes": [
+    {
+      "SurfacePoint": [
+        1.7233332395553589,
+        0.495008647441864,
+        0.23344478011131287
+      ],
+      "OutwardNormal": [
+        0.2620526850223541,
+        0.869025468826294,
+        0.4196702241897583
+      ],
+      "BoundarySharedVertices": 16
+    },
+    {
+      "SurfacePoint": [
+        1.7233332395553589,
+        -0.495008647441864,
+        0.23344478011131287
+      ],
+      "OutwardNormal": [
+        0.2620526850223541,
+        -0.869025468826294,
+        0.4196702241897583
+      ],
+      "BoundarySharedVertices": 16
+    }
+  ],
+  "AuthoredBoneNames": [
+    "Anal",
+    "Dorsal",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "AuthoredClipSeconds": {
+    "Fish_NassauGrouper_A_Cruise": 1.2333333333333334,
+    "Fish_NassauGrouper_A_Tell": 2.066666666666667,
+    "Fish_NassauGrouper_A_Active": 1.0666666666666667,
+    "Fish_NassauGrouper_A_Escape": 1.0,
+    "Fish_NassauGrouper_A_Recovery": 1.7333333333333334,
+    "Fish_NassauGrouper_A_Stunned": 2.066666666666667,
+    "Fish_NassauGrouper_A_Restraint": 1.5
+  },
+  "NativeVerified": false,
+  "SourceOnly": true
+}

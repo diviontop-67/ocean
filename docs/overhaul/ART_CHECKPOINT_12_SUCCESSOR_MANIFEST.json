@@ -1,0 +1,1276 @@
+{
+  "BaseCommit": "eb06b9beb0d146544c0599e2c34496b2de4ca4c9",
+  "HistoricalArt11SuccessorSHA256": "590dcaad9105657060d1c7b9aa7b3ed6f95537daf316eed022d980871f3070c9",
+  "Scope": "Fourteen accepted original marine/river fish source-art families, forty-two actual raw variants and verified original geometry/rig/wet source proof, portable editable metadata-only copies; no native activation or gameplay source change.",
+  "BaseSourceTree": {
+    "Files": 171,
+    "Bytes": 6312693,
+    "SHA256": "6fa708bb92c42b2f65c460ac02f63e48cdbb4b8d8f6ff6439be4616c245ba3b0"
+  },
+  "BaseAssetTree": {
+    "Files": 488,
+    "Bytes": 289012964,
+    "SHA256": "0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c"
+  },
+  "BaseArtTree": {
+    "Files": 4258,
+    "Bytes": 1117829309,
+    "SHA256": "d298e2e9b79240ea7be5ac34265935ab0a78a900b10432d04d6ceee956d2c639"
+  },
+  "BaseExtraMediaTree": {
+    "Files": 49,
+    "Bytes": 23928225,
+    "SHA256": "8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d"
+  },
+  "ExactAddedArtWitnessSHA256": "842b2175d74b0b949fa7d5cd2ea45f6297a1c8b0bd1cd30fd9fe2d827ad16570",
+  "ExactAddedFileCount": 245,
+  "ExactAddedBytes": 55139808,
+  "CheckpointManifestSHA256": "0fe1843f14f699e2e2b842c9b27c90e275de7a86ab3b973eeb00ae5372c84d13",
+  "AddedArtFiles": [
+    {
+      "Path": "art/ocean_checkpoint_12/MANIFEST.json",
+      "SHA256": "0fe1843f14f699e2e2b842c9b27c90e275de7a86ab3b973eeb00ae5372c84d13",
+      "Bytes": 172500
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/README.md",
+      "SHA256": "676c5841cb2cf7d6a1cb35899211d44dd0ea4a3cc998de4e833874391b57935f",
+      "Bytes": 1126
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_checkpoint_bridge/ACTUAL_7_RIVER_REPO_SAFE_MASTER_REOPEN_AND_POSE_PROOF.json",
+      "SHA256": "c22de4a87bf320a6027f68dc885a379375956e70b3b457b36a38cd0f15146cac",
+      "Bytes": 24495
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_checkpoint_bridge/ADVANCED_RIVER_7_REPO_SAFE_EDITABLE_MASTER_MAP.json",
+      "SHA256": "fee79b712a6ce5e7338fbaea4aa9bdff7d8425fc695f5fe423da3ea64aa5e5e6",
+      "Bytes": 9773
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_checkpoint_bridge/sanitize_exact_river_blender_metadata.py",
+      "SHA256": "bdff02b22890f06c9280b70a1e5bc8c0c49e59bed3d55326730c4138b484810b",
+      "Bytes": 5435
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_checkpoint_bridge/verify_repo_safe_river_blender_masters.py",
+      "SHA256": "eb4ef4433a9d1df63227540656cb20770e54a4ae0aee1f2bf0fbb6f087a1079c",
+      "Bytes": 7444
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/ACTUAL_CURRENT_RIVER_SOURCE_ANGLE_SAMPLES.json",
+      "SHA256": "b344ca2cdb12dd8ed71885bfec138959aaffff3a1f7cc99c5d8262abedee21a7",
+      "Bytes": 3408864
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/ACTUAL_RIVER_21_CONTINUOUS_RAW_WEIGHTED_FIT_PROOF.json",
+      "SHA256": "307c236706b6f2e04630672405f8c5854c93f73c343a391b4c7637a646b822f5",
+      "Bytes": 71438
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/ADVANCED_RIVER_7_EXACT_SOURCE_ART_MANIFEST.json",
+      "SHA256": "8564b67437087adce81bdb8eef34bffd6cdcd7441fefa4bc13b69f32dacba136",
+      "Bytes": 23312
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/ADVANCED_RIVER_7_EXACT_TRANSFER_ALLOWLIST.json",
+      "SHA256": "5756a477191dd7ab09bf09262018f62fe45935df10bc05d9de1f1984301ad407",
+      "Bytes": 25521
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A.blend",
+      "SHA256": "8d5879b07f132e778cabb0484929166494e78eaffa7962f7d13b593ff53c9da9",
+      "Bytes": 1487764
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A.glb",
+      "SHA256": "0ce575a5ea0a0f9b5e3d25aebf82609eccbd020e459997950cba39b5a0f0112a",
+      "Bytes": 587668
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_AllLODs_Verified.json",
+      "SHA256": "bfc7e1c50d4acef61979b9b634431ed0d70feee300c35468ce30a403b8687efd",
+      "Bytes": 13604
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_ArtistManifest.json",
+      "SHA256": "9e600d50a897dadac6bd47eb32a4ed410abf4edd3ae738749677c997d9bc5cdc",
+      "Bytes": 7602
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_EyeTopology_Verified.json",
+      "SHA256": "8610577aca4db84f0741379746697cfc12f8ec5d3696bf43d96e010b415bfe85",
+      "Bytes": 1352
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD1.glb",
+      "SHA256": "2a4681849da7ec790847de67aae2d785ea218d2437382cbbe487cb7b6b47c954",
+      "Bytes": 406540
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "df4769917360a7cd24773ff713f87f41bb36070187182830b7a7150d1b59b3fb",
+      "Bytes": 1345
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD1_Verification.json",
+      "SHA256": "b106ca3b5118d35e31c571258f34af3a38451ea4ed05ef4b136528551c0834d4",
+      "Bytes": 3807
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD1_stats.json",
+      "SHA256": "62fc3574bf6aab45891b0cb41bd477c5249ae286e058fd398897d8d4fce3ed44",
+      "Bytes": 2025
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD2.glb",
+      "SHA256": "b08165f493d64fa07cca2ad3aa5b5837330d70968694f8a2a73b2fb04fc3f976",
+      "Bytes": 343396
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "efcc7d45988824890ab0439c403a7b5d5baa294ea2bad30113204fb2814ad9a0",
+      "Bytes": 1345
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD2_Verification.json",
+      "SHA256": "527206c7816902529e671c023fd979d82672d3316d4542a8cad5654e03f40862",
+      "Bytes": 3806
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_LOD2_stats.json",
+      "SHA256": "866082dfa120b27131f1dd756743c6c97a7ad3a8abe769f2d98c5830bd769fd3",
+      "Bytes": 2025
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_Verification.json",
+      "SHA256": "eddeba3c825190fd3bdba3708683ce341d86950e7b7635c8c40e2e10303ad281",
+      "Bytes": 3797
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/Fish_AlligatorGar_A_stats.json",
+      "SHA256": "3bf9662d67433269881aa4c192b9dc058b404c761c96fea2423bab12ace11105",
+      "Bytes": 2020
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_AlligatorGar_A/textures/Fish_AlligatorGar_A_BaseColor.png",
+      "SHA256": "e601cdd2c43c04b6b5b23abbf6e10232f8af8c39b2eb495c19880c8eb665b044",
+      "Bytes": 23630
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A.blend",
+      "SHA256": "27d64c22761e27c9caef8fad5bb0448847d42165a3cef8359e92ecc5b23d9ef3",
+      "Bytes": 1536896
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A.glb",
+      "SHA256": "1bfe33de333652745f20aafa26987e6ea6ee0b8482e0c9f4004c0ade3d9e04ce",
+      "Bytes": 624200
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_AllLODs_Verified.json",
+      "SHA256": "f9cd904ec0b5d8dae8bbc5828e98760375f5f5a4d0a0f94f775f50014c458aad",
+      "Bytes": 13349
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_ArtistManifest.json",
+      "SHA256": "9ed24eea732ccceb0b3f12e1c209992e2eafc092bce1b66df855b2a732d681cf",
+      "Bytes": 7399
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_EyeTopology_Verified.json",
+      "SHA256": "e616fee71f6e3ca8e32c6f5a1715aaeaff686690e9f0fc1bbeb591fa308c0da8",
+      "Bytes": 1348
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD1.glb",
+      "SHA256": "2471a6ae8f6f4053b541ce9a2014312010e80bf9f6e83eb1157baae79bdd6e7a",
+      "Bytes": 436756
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "941f98bc29c8a8badd3781c914c58fda2d03494ed9742002feb50a0bb7034647",
+      "Bytes": 1351
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD1_Verification.json",
+      "SHA256": "a5c8920968a5d652e63cd8d86eb493664eb959c4f3890364e1faca70edfb1eea",
+      "Bytes": 3731
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD1_stats.json",
+      "SHA256": "04309ce1e93743b2fa77a747a2a4f0d0ccc4495863bcdbd32d352e677c3c6675",
+      "Bytes": 1960
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD2.glb",
+      "SHA256": "947d1db12a106203d787dc4c2ee5511ce6361919de45a1b82a9538b4ba8af71a",
+      "Bytes": 372748
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "6d65d5d330b6ce06b14777a056959878732bfb8a603710e1f2a3566d05fd78a2",
+      "Bytes": 1337
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD2_Verification.json",
+      "SHA256": "81972708c983af27a41a67e6b722af72a222f773f78f3fa4ef5a102fcd99006b",
+      "Bytes": 3729
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_LOD2_stats.json",
+      "SHA256": "c07738a114aec04d1c0b8916af6b5e7ecb4718f1e8287fd47f0e3b09948b0f86",
+      "Bytes": 1960
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_Verification.json",
+      "SHA256": "dcb883cf88ca6eae9d1b999c7bc6b0123bb6f9107aaef4e66b6c23e91e8b7211",
+      "Bytes": 3724
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/Fish_Arapaima_A_stats.json",
+      "SHA256": "2e1858b7b030639e38a6dec462011655321c91caeca26aa8cbe1c8adb4958ac3",
+      "Bytes": 1956
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_Arapaima_A/textures/Fish_Arapaima_A_BaseColor.png",
+      "SHA256": "8338f7f87d5b55f99bea90288758b41dd255949569d2ec620e9067dc01277aea",
+      "Bytes": 40253
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A.blend",
+      "SHA256": "3cf43ef004a1d662f63103afe72a1ae9f74ccdaeb4fe93bc76ea2f8c06436c57",
+      "Bytes": 1847628
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A.glb",
+      "SHA256": "a2d986be3bf9e5af651afe3358a609414a9dcb32eb8ebc4e59e7c3763d0e545d",
+      "Bytes": 705996
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_AllLODs_Verified.json",
+      "SHA256": "61235e958e35ca3e3f4700ed189699d19712087b11c57741a9d4c1106016bfd7",
+      "Bytes": 13719
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_ArtistManifest.json",
+      "SHA256": "2b9d5a5131d3f79ec0205e1a1e7a55b0af2bf63b0a1019646cd5da95aac991d4",
+      "Bytes": 7536
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_EyeTopology_Verified.json",
+      "SHA256": "83ed8880159965ba44639507171ca96da73403a1bc0587a08b641f0d15ecb5d0",
+      "Bytes": 1351
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD1.glb",
+      "SHA256": "7bb5b576f752e3b095e2296a8eb602e5fdbd4a697c0aaa113e8c76fc53e4b6cd",
+      "Bytes": 490144
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "0a93bf4906dfeb1ea063c416a6af7ccf40a115e8c0b676256f34cd478f5c3cce",
+      "Bytes": 1326
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD1_Verification.json",
+      "SHA256": "97edb001f86b2d7013fbf2b06de690ea6112da2f59ddecf89822e5ab3dcd7a8f",
+      "Bytes": 3831
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD1_stats.json",
+      "SHA256": "e9ca96572caac18adc8d01de28bed724f1320252fbbe4327011e51e6f6aacb3e",
+      "Bytes": 1998
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD2.glb",
+      "SHA256": "9a35a9e8c8828113429876ea462a853821939ed8f6f153eea55807391b638a43",
+      "Bytes": 382312
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "c82787c0b7129be008bdb4f92045b032a6b7be46c6e0ea71279fad2b8d72e513",
+      "Bytes": 1340
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD2_Verification.json",
+      "SHA256": "6daab5d34f8d6223bc418b538f15297cea3d6ca28036fc64f530040ce969b50d",
+      "Bytes": 3830
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_LOD2_stats.json",
+      "SHA256": "106529bfea9d872290b43bdced0252a9695f91ea05323394496238bb414ea870",
+      "Bytes": 1998
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_Verification.json",
+      "SHA256": "5c3a5f8ab1cb416d7a7fc4cccace29e26efb80e5401e85bc315ca8dc08a04a6c",
+      "Bytes": 3826
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/Fish_ElectricEel_A_stats.json",
+      "SHA256": "c6cb5e7f0c89554d76ef95f615621b5e977107ecab661e20f26a89f8d4718c84",
+      "Bytes": 1992
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_ElectricEel_A/textures/Fish_ElectricEel_A_BaseColor.png",
+      "SHA256": "7d046384dc632f14fc5f707c89e6a9cc34d608a950cfe02938a623ac670cca54",
+      "Bytes": 18668
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A.blend",
+      "SHA256": "88effbed27efd3d2ae11fca380af157397248952c12a0c79c0ffb712cb39539d",
+      "Bytes": 1397448
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A.glb",
+      "SHA256": "344ce46f3afd6c7e70dcd584f4d8184d404fd438d46420666b47d113cc9d5d20",
+      "Bytes": 698340
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_AllLODs_Verified.json",
+      "SHA256": "407512cf73d9d406371de087ca3ff3115ddd41331ec47c0441607462d19533ee",
+      "Bytes": 13705
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_ArtistManifest.json",
+      "SHA256": "c65a2f32bf8d525504f650c20cb6147ef893a601dc95e9437a5ecb30de1577a4",
+      "Bytes": 8046
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_EyeTopology_Verified.json",
+      "SHA256": "08bd1ba7260b45425e70895625e424194c1a99e9d17db34bb7cbd8eed48ab5a4",
+      "Bytes": 1358
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD1.glb",
+      "SHA256": "1a6bf250b2b2d1eb532336778be40fef3eff4c860bce477880b3bb432cb3ee0a",
+      "Bytes": 452316
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "c313184ea64dbcb31d4a093c1626508318159711810101ec27224a68980b9182",
+      "Bytes": 1363
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD1_Verification.json",
+      "SHA256": "f8b49b9a0f7c23f34503254d639ac524aa9c11c73ee2280e6e659a0031643fcc",
+      "Bytes": 3856
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD1_stats.json",
+      "SHA256": "f29d5041614697b5ab747a5742440844d5c6b2d2a0de12a5549255621a1e95d2",
+      "Bytes": 2167
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD2.glb",
+      "SHA256": "330b773c7b04aa50b424571d1cdde4d0fd11bad27e51281bfeba56d6c86ac20d",
+      "Bytes": 308428
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "3f7e7932041512d97fc4a2605d28adfd809e5127d47212dcce7a7208c2eaf0f8",
+      "Bytes": 1348
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD2_Verification.json",
+      "SHA256": "d206acfa67ea60c8f1ab14c6a975a153be03d75edda60e6094bc2952dbd70f54",
+      "Bytes": 3851
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_LOD2_stats.json",
+      "SHA256": "518463d82758fa9d3744dde3a7b8ae24997c3e26eb22701f721ddb7fd34ad61e",
+      "Bytes": 2167
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_Verification.json",
+      "SHA256": "043c2de6232fc17d8a4e4164e8fca22e6d8dafebc825925967d385bf34410739",
+      "Bytes": 3852
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/Fish_FreshwaterStingray_A_stats.json",
+      "SHA256": "213d55a6d69f766596afa3871386b02be28a43eac0ea896e0eef70238121ec20",
+      "Bytes": 2162
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_FreshwaterStingray_A/textures/Fish_FreshwaterStingray_A_BaseColor.png",
+      "SHA256": "e1133cd47614b02df45ced9a04271c70ab7ac91d0bbdd1b44a7aa4b7fa1b4cff",
+      "Bytes": 20594
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A.blend",
+      "SHA256": "9ebd9ea10f061ea86bdf2f8d67f1b49bdb11139cdb826c496be4c650892e3ec7",
+      "Bytes": 2115680
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A.glb",
+      "SHA256": "0c1ebcbd38157fc559fb127260b78177af06a0d99feee208834adaeecf92eb4e",
+      "Bytes": 1106680
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_AllLODs_Verified.json",
+      "SHA256": "8be37432be44b0d15626dea224babc3a2053b82f665132eb03783befccb63e53",
+      "Bytes": 13645
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_ArtistManifest.json",
+      "SHA256": "a9cc9adc07cc7ce45499e88369755e81c29cbbab58b494ee5e3b948df586c08e",
+      "Bytes": 7573
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_EyeTopology_Verified.json",
+      "SHA256": "4989efb82f10cc182f1aac4df46918d5f203b5502d11c804737c6345798f9152",
+      "Bytes": 1322
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD1.glb",
+      "SHA256": "b5bf78a52a0aac7ae77c31ffbea8d8f3d3b9dc5fe0d3502fe73cdf71d801ae99",
+      "Bytes": 663108
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "e9c62f74bbd24d93d17a285839d80f6732f680a5658c4c03a47745eae994bc8c",
+      "Bytes": 1327
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD1_Verification.json",
+      "SHA256": "83d8b6a8d8462faee2f8c2edd9b06e7b4cfb758e2397b9909034cec645434eae",
+      "Bytes": 3822
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD1_stats.json",
+      "SHA256": "07a7b337ee53d9e1de3811cec4495e60b66893044778c32852b872001ee997f5",
+      "Bytes": 2028
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD2.glb",
+      "SHA256": "bdc6764c1260e30ea022bec5023e82c8d23222ed925d3d655731daed09a8d099",
+      "Bytes": 497664
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "e462cbadde15333ca62c93706dbd6bfbe2f9570a5ee368d5c382534ff01f97ab",
+      "Bytes": 1327
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD2_Verification.json",
+      "SHA256": "3a8754d3052700555e506e7a6453baf93e9118e6f0d6c0762423dbc5138c5363",
+      "Bytes": 3811
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_LOD2_stats.json",
+      "SHA256": "4119bae06c418e854511dcad5cef2d3013c39f64840bf1fe8db559e14f0387e0",
+      "Bytes": 2028
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_Verification.json",
+      "SHA256": "241430db6ae97c236f730a6234a0a0dbed5e0557ffd3d2b6294a903958dd6aa1",
+      "Bytes": 3822
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/Fish_LakeSturgeon_A_stats.json",
+      "SHA256": "fe2b487e285bd59cba4951bee564f231cd89e3a4ace245b0e2a7a97ced326604",
+      "Bytes": 1995
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_LakeSturgeon_A/textures/Fish_LakeSturgeon_A_BaseColor.png",
+      "SHA256": "9203245dea536a0f58813fb91e7b512a617707d6256b57ff6c64f5168e59e8f8",
+      "Bytes": 33461
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A.blend",
+      "SHA256": "23f5a08f07e2c5f6d418674e1fbbce19f28578347002fc9999ffed159eec2777",
+      "Bytes": 1345208
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A.glb",
+      "SHA256": "24711edbd6d8ce210809390bc89fe7a7e09c37b2c6af8aad807b0f5444d5b57a",
+      "Bytes": 531208
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_AllLODs_Verified.json",
+      "SHA256": "c3b67c746aaa7608b3cb1a1d7fb055bbb48d28cd34c976ca5120040f7bee733e",
+      "Bytes": 13766
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_ArtistManifest.json",
+      "SHA256": "71a91f738aeb74b39976b9ee1153d919bef26bb10bdba9607d4f0698e0dfe521",
+      "Bytes": 7934
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_EyeTopology_Verified.json",
+      "SHA256": "6f06b3913693bd1468b8c9deabb186a9e953de0186ce3de0de604c95e230027b",
+      "Bytes": 1357
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD1.glb",
+      "SHA256": "6dbbbe42233abe9c3d3142d6271dc58d2c0d874b6b0732d486f0e7bc8983e8a8",
+      "Bytes": 371136
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "df52c33a1120651cdf2aeead0be753d7f6bd729ca068a90c75092e7eaf98088a",
+      "Bytes": 1362
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD1_Verification.json",
+      "SHA256": "c478a242740b0f01011af610c9de9b062cb0fd6662164bbfe3009417a274187f",
+      "Bytes": 3858
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD1_stats.json",
+      "SHA256": "64d3a8f6799c089bcb67b511544b4cdb7d91e9f0907078757e9ced0f064d1d15",
+      "Bytes": 2133
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD2.glb",
+      "SHA256": "9bace12e59498d4f38cae85ebe4f0c3f586ec8e094fa9045eb00e89946442ef1",
+      "Bytes": 319432
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "66ef70d10d677fa654a3cecfebe81318580e6dd8548b5a79492b68a7f04057a4",
+      "Bytes": 1346
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD2_Verification.json",
+      "SHA256": "3025c822ac6e73714a360b789247c1f4a4a4d8bd8cf876c64863db108e9da54c",
+      "Bytes": 3852
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_LOD2_stats.json",
+      "SHA256": "19afdee2fcf1af405eab62584a31b0f1cbc90cc2d0ca4d385484889bb32eea85",
+      "Bytes": 2131
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_Verification.json",
+      "SHA256": "1ea1188d5e76967741f32a956c3a1a6290f257e56b338573883dcc8d096df0e1",
+      "Bytes": 3857
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/Fish_RedBelliedPiranha_A_stats.json",
+      "SHA256": "232d32ab099292eef2e510fed1f7360fb6d757c3e47ec3850d8e3b879df1ef11",
+      "Bytes": 2126
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_RedBelliedPiranha_A/textures/Fish_RedBelliedPiranha_A_BaseColor.png",
+      "SHA256": "7057e5ab7bf5b3610eca6f08340a0a53be560f2bd27ad688dc5d356472dfd171",
+      "Bytes": 30869
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A.blend",
+      "SHA256": "8070c84f06ac0d9a51bdcde7ef9602917cbb919c30a26e09a1fcb3f43e447098",
+      "Bytes": 1441996
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A.glb",
+      "SHA256": "781df89799c6cd9d7d2919112e30628e87b8dcf10fef141a5c3ba60c3f43d6da",
+      "Bytes": 613732
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_AllLODs_Verified.json",
+      "SHA256": "c24bc38726e422f2c9b6b746cab4f72ca88df0a09f61ce7cc170cef5e592be37",
+      "Bytes": 13604
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_ArtistManifest.json",
+      "SHA256": "7d1985cf40a797be0761f609022a1235a206fb07a0b27a27fada481a6eb05bbc",
+      "Bytes": 7772
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_EyeTopology_Verified.json",
+      "SHA256": "824ea50c9ee92dcf74cf73d2cad564b6785d533c3d951a53ebe6688820a8fc51",
+      "Bytes": 1353
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD1.glb",
+      "SHA256": "93c1eb1258544202e9e9b84da35aefcc742419cfe2034d75dc8e7df19423a747",
+      "Bytes": 422528
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "1cc88f02cb6ace8a5fb9d854097328554b073fb894455496c0f5dc289fcb75bd",
+      "Bytes": 1356
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD1_Verification.json",
+      "SHA256": "32cb683a89343e3bc6371b769f0248438f69855ea0613699c18b8f6b8a85cb45",
+      "Bytes": 3811
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD1_stats.json",
+      "SHA256": "a054eb79b2272edcd3d7448c0007c145aad4a9f6578c99d6261985f5eaf70389",
+      "Bytes": 2077
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD2.glb",
+      "SHA256": "cf236398d5c6c17f87e5b42eab81bdc3ec55ac2ef8fe30f1aca20199b8d0e28c",
+      "Bytes": 358728
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "cb2f74cb3727c94af1f940f4473ead8c90e93b6acc4ffc7832c2338b14717c97",
+      "Bytes": 1356
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD2_Verification.json",
+      "SHA256": "ab43396aafa9ceb14b03cc105e060b486f8e58c08046a4bcece3bdd09c9e5425",
+      "Bytes": 3811
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_LOD2_stats.json",
+      "SHA256": "2467ffec1dfd2e6290e1dc940490aa708c857453ff5118afe5f6c202a34a8a90",
+      "Bytes": 2077
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_Verification.json",
+      "SHA256": "c7cab1b544a0eeb0efd4b3d5da2e028c3498a9ec57f1367eaf41a65e34e764d4",
+      "Bytes": 3811
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/Fish_SilverArowana_A_stats.json",
+      "SHA256": "5fb9b2c83930161509e7bdcbe8043f768a4b7c7efdb227d013214e434c921802",
+      "Bytes": 2072
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/models/Fish_SilverArowana_A/textures/Fish_SilverArowana_A_BaseColor.png",
+      "SHA256": "afd73a8eb23bfd31b5c6339c484d0772f546ec7ec51a43c7db647c04cea7609c",
+      "Bytes": 17405
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/preview/AdvancedRiver7_Actual_Contact.json",
+      "SHA256": "12c967f7535c740761ba440ed79747d53b9f03659380c004f91ebe0662f2e54d",
+      "Bytes": 5931
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/preview/AdvancedRiver7_Actual_Contact.png",
+      "SHA256": "e140a46ba53b46e60bc949b1ccbe99a870a89171e298cd5a94d80f2223e22a8d",
+      "Bytes": 1573065
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/preview/AdvancedRiver7_Actual_Source_Raw.json",
+      "SHA256": "3fcc392ace104f50dac5d5fb4162d21308f7c88e2843dabb20a26f7aae57ff36",
+      "Bytes": 5492
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/preview/AdvancedRiver7_Actual_Source_Raw.png",
+      "SHA256": "79ddcb280897ef3be6bbbeec0d65e8707d0655766df55b75ad72ca20d18aaf41",
+      "Bytes": 3586099
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/build_advanced_river_fish.py",
+      "SHA256": "94c3c9199884dfaa2bd4f3ecb9317d2b5c28a6f06d2116a502f91fc35efed76f",
+      "Bytes": 23021
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/label_advanced_river_contact.py",
+      "SHA256": "9d840fcba95303c39c00fd619e754b3d25161efc5854405b8da26f842bf29cb7",
+      "Bytes": 2324
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/render_advanced_river_contact.py",
+      "SHA256": "70aec2712c6c7f9f45d1e41dfb5c83eb9f3b6c4c6f4bf17aa94e0e7cc3c9e044",
+      "Bytes": 5397
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/sample_fallback_motion.luau",
+      "SHA256": "44049b44af7f098b57b2a4e5b908f7ed829f17a6e4f6ec342911ce0b89bb001c",
+      "Bytes": 2978
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/seal_verified_advanced_river.py",
+      "SHA256": "9a96a5d35d9761add1b2d295c64f30268619d5a72184d08ac40e690cf98f7996",
+      "Bytes": 5895
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/verify_fresh_reimport.py",
+      "SHA256": "1068d2012a4789dc4218a7f54c22de3feaf23225dfe77ec6551ba974a87b94a5",
+      "Bytes": 9071
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/verify_integrated_eyes.py",
+      "SHA256": "33eb6dcdf5b2dad159e8ebeead0df5a6cf5dd767aa26d410f1acee4e5de3007c",
+      "Bytes": 4362
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/advanced_river_fish_original/source/verify_raw_continuous_weighted.py",
+      "SHA256": "d896e33072117fe7c2c8f581dd53993d4da8b1ea55b7311f76f762d0f0a63a47",
+      "Bytes": 5064
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/MARINE_ADVANCED_ART_DELIVERY_MANIFEST.json",
+      "SHA256": "07227fd3141a78ace81f99d611811fe9335596b3b0054a347bba429222cef6a1",
+      "Bytes": 27445
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/README.md",
+      "SHA256": "540f9e0e376c4a0863c42909855fe1d6019b8a9c4806b7706cdce65305448411",
+      "Bytes": 3078
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.blend",
+      "SHA256": "3e2bc1bbb0df77bd17523671332aac8eef1bd45c6a2133212de350b93cf67cc8",
+      "Bytes": 406667
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.glb",
+      "SHA256": "78e78a79cb6e83529316c8aee1046830ee030bae94b4f15f6a8362510441ab6c",
+      "Bytes": 1169396
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_ActualFreshVerification.json",
+      "SHA256": "3b47e0a36456c12b369f12f14e7c81e715cf64f3ea9e140698311f2f3a29964e",
+      "Bytes": 3624
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_AllThreeActualVerification.json",
+      "SHA256": "479677c4b9bfafd6b1c02b81b625a6adca642ea4d87c062f2208daa318dcc3b6",
+      "Bytes": 13244
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_BaseColor.png",
+      "SHA256": "24ac4d30c3cb7c524a7f12f4aac53de4208b48630677999bf85c5e1df1051c10",
+      "Bytes": 24966
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1.glb",
+      "SHA256": "41f1c0e45c6a8b63dba1ea22b8e07b63def761fdea07ef994c8b8dae17e09c64",
+      "Bytes": 699652
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "9559bf12be15c4a7739214d81205045195001c1d468a3b198e2020a618ca5843",
+      "Bytes": 3626
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1_stats.json",
+      "SHA256": "2df1ca9543b9188c8dca1b160d58af792f7a32ded124483c8c2dbcfab361b245",
+      "Bytes": 2199
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2.glb",
+      "SHA256": "e103dcb14b1fb0db6c03257cf878ef00d8268abcafdca42ba27420b0ed7fbfc9",
+      "Bytes": 510124
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "47d4976bb2948a6c06ca61a2c16e6ffca45296be50fb9d19b09ae9ec94e9dd35",
+      "Bytes": 3622
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2_stats.json",
+      "SHA256": "6849885cffb5e986a53c448eeeff66db5c346108bae9cce44feed116d57a56ff",
+      "Bytes": 2199
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_manifest.json",
+      "SHA256": "263ac14d57a40ce1a27edb9b31546c2b64e7b5501125257d11ff199c7ad4f49a",
+      "Bytes": 8076
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_stats.json",
+      "SHA256": "2c115bfe42d773d2f51a7540500094192cfc6c9e410452362ed2f1f4e0a32445",
+      "Bytes": 2194
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.blend",
+      "SHA256": "509846a6b9d0d72e3deaea3e8c62e3e72335ec626278e0891545509486278a71",
+      "Bytes": 507963
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.glb",
+      "SHA256": "ac334912f7dec28007d612c707f1cbd0db2ce17fc6454ea2574efe3461bba77f",
+      "Bytes": 908600
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_ActualFreshVerification.json",
+      "SHA256": "2292f3dd3244e722552ca14f22478145d0083279ea6ee0c5897ca0fd2c1ae8a4",
+      "Bytes": 3661
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_AllThreeActualVerification.json",
+      "SHA256": "15382c2130affe6e912c6c1e6e2629b62881e42d7089f0c4f9113de6e6a1f036",
+      "Bytes": 13352
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_BaseColor.png",
+      "SHA256": "341b65aebe5c6e8c4eae3ae229f2c1a007d87ae9c1682c6bcbd8afaf0ec33d10",
+      "Bytes": 26141
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1.glb",
+      "SHA256": "250db2587f254ddcc4b8542897fdf27e184df15dc8bca25ee6bd5fcf98b793e2",
+      "Bytes": 586196
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "4ac04e85e0b17dbde89c15a60857787145c513d403460df5e545d7e2ef66426f",
+      "Bytes": 3662
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1_stats.json",
+      "SHA256": "d274d70775a61480b8ed8fac661f68f46cf1fcfd2718fc23bbaa9284e9070732",
+      "Bytes": 2239
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2.glb",
+      "SHA256": "fb0dc47360b906f16f5d98ac8d4bee55aaa4f78834cdb08d990b6eb25d061fa0",
+      "Bytes": 444828
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "22932a6447ea8708686b5e9d75c09b2c8dad74fd1a792df982ef976e59c74007",
+      "Bytes": 3664
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2_stats.json",
+      "SHA256": "06759798eadb790d89df7f56924e99fb09a1ed699646ebf87a435af0ee3eab5e",
+      "Bytes": 2237
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_manifest.json",
+      "SHA256": "44a84b3414bbe34a022a6570ad41518362dd119864c5dd1749ed8e06368b309e",
+      "Bytes": 8179
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_stats.json",
+      "SHA256": "766b810a349c7018dd57e341f3da8a872a621b98e4155f442377c01448e205bd",
+      "Bytes": 2233
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.blend",
+      "SHA256": "16deaa222a1fccb0b2a6438ab35c5af1c044fba74f133db2f8cf38ff1e4c2689",
+      "Bytes": 423490
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.glb",
+      "SHA256": "123d788f293229949e6801aa1b2a823adb898d4a4a3136a972b6c0871d80e16b",
+      "Bytes": 1040632
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_ActualFreshVerification.json",
+      "SHA256": "debb222c34b42f7c2908a23180bf4ac10302ce24fe07924b5b4e440f54c4ebde",
+      "Bytes": 3667
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_AllThreeActualVerification.json",
+      "SHA256": "760fdbca39b468cae25c0086d8e569aa165d3183129f9602ddea3fa59e879af2",
+      "Bytes": 13382
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_BaseColor.png",
+      "SHA256": "f2bbb6d242b4fc072747120c2be8c49623a234e24d1f1f0a724323c7777a7999",
+      "Bytes": 44395
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1.glb",
+      "SHA256": "3ad3712d260c937a7954d12cbe000ab577eca4a180fa1fdcb136c222d7d7e286",
+      "Bytes": 617936
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "3a9dfe246113c2ac18de62efb0727a9380bf28c2b31c1d26a08bab37ac53ca92",
+      "Bytes": 3673
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1_stats.json",
+      "SHA256": "05cb3ec772113673a4e3e65a6c30d2e022418106eca4aecebda27710f4f77a6f",
+      "Bytes": 2261
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2.glb",
+      "SHA256": "d7d17ccfdb64ed1ca8fb37491c2545d0ba1ef58ed595267b9b5cc09ee3debe44",
+      "Bytes": 443592
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "4f0d94494cf7bc8fe5b6098c8da3f281a10f13fd7ca25bc4d55f45a81b680147",
+      "Bytes": 3674
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2_stats.json",
+      "SHA256": "2a829c172275bf6dd15a3a0dc8dba107902b2541166f66cc8a5c5b092e569f36",
+      "Bytes": 2258
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_manifest.json",
+      "SHA256": "e2d93e9c225d9b34f2018cd6c5a54833a2a884220197535ec44ec9dca90d034e",
+      "Bytes": 8275
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_stats.json",
+      "SHA256": "3658421b96706c6279bf8a2d8b8bd154f89a9932a49cd34769b013110af94e4b",
+      "Bytes": 2255
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.blend",
+      "SHA256": "6d390436b0f59c20ae1e41a39517451fe789ffead46a2a2c2dd8a26b1920b960",
+      "Bytes": 498286
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.glb",
+      "SHA256": "ce43c22958edcbfe4166507da7408652e2544916af1026e93e31d48155ee1adc",
+      "Bytes": 1237856
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_ActualFreshVerification.json",
+      "SHA256": "06612260ba3e8ac280bf3a91b5f901a87f5089e79758347172ae6ecd3f98cedb",
+      "Bytes": 3632
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_AllThreeActualVerification.json",
+      "SHA256": "3463011704b4f93c566e2391c8a6bac471e19bb4bc01be99af237c375528614c",
+      "Bytes": 13275
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_BaseColor.png",
+      "SHA256": "c621213c25d69cf02497f4db149d9c466bd7e3d0bf12130ac5c6311776b61a7a",
+      "Bytes": 30412
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1.glb",
+      "SHA256": "53bc7fa9d21c3ea23cda15781be7f6b9913a513bc5fffd6eb9c3e847c8efdafb",
+      "Bytes": 733732
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "55972662807be9a8554a322b1128b1800a78ebc0511d830b20b7e8bfb64c828a",
+      "Bytes": 3635
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1_stats.json",
+      "SHA256": "4d82e87837ccf98bdccf1aee0acfc4c787208c3150a285bbc8e44c228a50cea4",
+      "Bytes": 2202
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2.glb",
+      "SHA256": "1f5cbc691b931c6e9d9a880909ac845942c7a34e990690ddad0fd149e733efb3",
+      "Bytes": 546740
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "68195c51ed762c1b24fa96b39eb537b19e418ff5ee29b789ada04aa0a9a65958",
+      "Bytes": 3631
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2_stats.json",
+      "SHA256": "d3475ee19b8706568b00cbc3d00739cdac2a2fe066070f87bc2a222ad4ea922c",
+      "Bytes": 2203
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_manifest.json",
+      "SHA256": "b4f25ff6d6d2e9c8441ddd00de93fad0a8d3b867fdb1c5bea86bece743e76d4d",
+      "Bytes": 8111
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_stats.json",
+      "SHA256": "2cc76760fa42e5ddbd65a8ed2d2217c16e2fff1297f1ceb07ffa03ac279aa60f",
+      "Bytes": 2199
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A.blend",
+      "SHA256": "0f3b02b82dc16223966125c985c87961fde2057b84441e6e4a833366512fa5cd",
+      "Bytes": 481891
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A.glb",
+      "SHA256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+      "Bytes": 1080196
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_ActualFreshVerification.json",
+      "SHA256": "362fac9faae2c126b5c821bbe3addd0a2985655815657777710a99a6aa2e7728",
+      "Bytes": 3624
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_AllThreeActualVerification.json",
+      "SHA256": "4efbf2533785d76caf3407d980ca7ef853aafda88adc79fbe08962765c931e16",
+      "Bytes": 13253
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_BaseColor.png",
+      "SHA256": "db712d1bf956874eee396d6c85d2395591b16046a342a4ae5a77d8266deaa4ef",
+      "Bytes": 75667
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1.glb",
+      "SHA256": "012638a43eb1c094c2da2ab2bc9683f8c1298f6200991efbdea9709a86cdc765",
+      "Bytes": 653164
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "578ffe400925539a8dbd416934e8ace0868ad3a3c31f2f379cfe62dfcbd6906e",
+      "Bytes": 3628
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1_stats.json",
+      "SHA256": "898df6b3d6be90b03c267e418c675b20e3cef514813572e35f97640a60e09f70",
+      "Bytes": 2204
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2.glb",
+      "SHA256": "e19486142720e917556234bd8155df4f2aa6f6b273b282c2d7227f963c04fe11",
+      "Bytes": 483228
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "878b0bbe76d2d19cb0ee474e46da2bdb5c5a1dd62552b1c10d3514bb0cce58e4",
+      "Bytes": 3629
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2_stats.json",
+      "SHA256": "aa3c241d581b7587b5c565bb2f3250dacf1b4705b01692cd02c45b89f94e08dd",
+      "Bytes": 2203
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_manifest.json",
+      "SHA256": "ea80227046a17a4a564ca21aba0d18334fe96853d381c0e5ceaca8a752b792f2",
+      "Bytes": 8138
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A_stats.json",
+      "SHA256": "f2d8d80456c2ab86e890c9b76b7336161441ebff8290c724149d70bca263f6f4",
+      "Bytes": 2229
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.blend",
+      "SHA256": "cb92e0ef3ab8a896e7e1cdbb7c4d3b450c4ed3f749d6fe2679a81f68daa7cdb6",
+      "Bytes": 744339
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.glb",
+      "SHA256": "0bb9fd4686ceda64b53245e0e3994bc1f48b187eea0457a5ec9ee8f7f9a1308e",
+      "Bytes": 1107092
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_ActualFreshVerification.json",
+      "SHA256": "c1c2588000885fbf3ad52c97f839943de91536627c7b02e3966ce7dee4eed4b7",
+      "Bytes": 3648
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_AllThreeActualVerification.json",
+      "SHA256": "b4ccf1cd81f25d5fce80838ac8cdd483f01f17452c449b4ed8dc5e1d84f3b44f",
+      "Bytes": 13294
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_BaseColor.png",
+      "SHA256": "537353e64aaaea9fa07c768118e2219ec6ed28b5d38242b02fafd365ea911343",
+      "Bytes": 226107
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1.glb",
+      "SHA256": "5154f93929930d5d913c004cf10483d36af26a3a8f7b4b05ea9b64c0fc5455d3",
+      "Bytes": 775808
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "d16d0d0adaa3859f2e94f4d2b9c3ca49accea5a2e0be998ccd80af875f5ef9af",
+      "Bytes": 3654
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1_stats.json",
+      "SHA256": "57978a0bb79d2cb00275068ae62903a355949a3738ad19117d9696c33fb6ec5f",
+      "Bytes": 2200
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2.glb",
+      "SHA256": "b0f1ee18899d2499450ceb6a3e834bd459b52c0579062a197052bbb5e6ad7acf",
+      "Bytes": 606900
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "b9a4eff9c99aaeac02216c9587c8d74be8844c2b0a6cd6ccafadb67012e1cc60",
+      "Bytes": 3655
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2_stats.json",
+      "SHA256": "a3b49bb825df537c1288b5fb441fb5354d7a8282359f31db6e8b398f3fb2c767",
+      "Bytes": 2202
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_manifest.json",
+      "SHA256": "3ec04a8bf67a26038a65cddec618fa22177011133cc5995095a575999b988bde",
+      "Bytes": 8066
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_stats.json",
+      "SHA256": "d65b47e93d69a7ae1318ed61f04188720064221bf63feebca2944e2867c53405",
+      "Bytes": 2196
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.blend",
+      "SHA256": "9bb43a3cc4daf67da06d04ab83fea1b0f3ffe76d88547948bbed309cc0fefd9b",
+      "Bytes": 456069
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.glb",
+      "SHA256": "143e33ad1331e598b920ddbd9f1526c30555528dcc89468363d19d2edc9a9ec2",
+      "Bytes": 1010172
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_ActualFreshVerification.json",
+      "SHA256": "323546751e46f7bc262e62b704c6a2559e23bee589072eb0d5a42d8acef2d01d",
+      "Bytes": 3676
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_AllThreeActualVerification.json",
+      "SHA256": "47d358eb26b4a18f1265fc6edcb4a87c1a43b3c9212697c50ba5d83e906a3ab3",
+      "Bytes": 13389
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_BaseColor.png",
+      "SHA256": "b4653a359dcb4fc91e1c3deaafb6cbaded2e082cd9030d40f672e836d4e43b4c",
+      "Bytes": 66902
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1.glb",
+      "SHA256": "c8125e039d5ff0afe196ba8032467ea832c1ba6d27daf6b5beb48f8d836bdbc3",
+      "Bytes": 618724
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "7ed480e2759715cdd47b6e4f11b3ccbc26bbd0e39bea2cfb94279ddbbfb248d7",
+      "Bytes": 3676
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1_stats.json",
+      "SHA256": "32a2e610b26037c44ecefcf6c5411c330588ae4692456b322a7332c9888ef503",
+      "Bytes": 2219
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2.glb",
+      "SHA256": "dee6899f2a482c8d62ede99b2afc5f18c2365be8196e1dc383683fff145041a5",
+      "Bytes": 460224
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "6ac6b180a12ff776c5274026730973ebd4d7957db8782f94cd7a24e640df1613",
+      "Bytes": 3677
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2_stats.json",
+      "SHA256": "da09da26888a1c22a13f638cdb87ee88b41d952d51e274827e1695450394ff23",
+      "Bytes": 2212
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_manifest.json",
+      "SHA256": "8681a4c012be741d09757de8097ec3ddc2dec5d0258d9d359f2501cf3fe90efa",
+      "Bytes": 8140
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_stats.json",
+      "SHA256": "ffeb60208bd763fb2bcf9b3fca1bad5a4b57c2bfc3bfea344e7a03db8b375914",
+      "Bytes": 2216
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/previews/MarineAdvanced_ActualLabeledContact.png",
+      "SHA256": "73dcc0f32cce4a000bdb5e965acc2966a642cb4814f714b1bad6fb10591b6787",
+      "Bytes": 884556
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/previews/MarineAdvanced_ActualRawContact.png",
+      "SHA256": "43c73a946e88e79a9162572f06bfa7a2ccf915dd32853f8285eff83783f7e873",
+      "Bytes": 2483879
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/reports/MARINE_ADVANCED_ACTUAL_SOURCE_PROOF.json",
+      "SHA256": "42273a668077714d303cdf85fc50670923612cfcf0f181b04f1f507114768603",
+      "Bytes": 106881
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/reports/MarineAdvanced_ActualLabeledContactProof.json",
+      "SHA256": "a44fb75adc3ef12c1fd168ebdd21f9985dd16757fce6a27af58f687f2407f970",
+      "Bytes": 361
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/reports/MarineAdvanced_ActualPreviewSource.json",
+      "SHA256": "ae269d6afd06592ae3674b0496706f8cf1b7555b811ca32c3a66a29bf1a2ddca",
+      "Bytes": 3821
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/build_creatures.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/build_marine_advanced.py",
+      "SHA256": "536b68663f62b97bce91080fef0ce52f457e471e13a51daa7a48aecc14f960d6",
+      "Bytes": 22314
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/label_marine_actual.py",
+      "SHA256": "c06114dc90f1947aefc16a5fbe376a743688465667048d328222e956d37dde93",
+      "Bytes": 1670
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/render_marine_actual.py",
+      "SHA256": "5f475e047dd43377cf01fecce61ba2c6d7d0d21131ae15c9bdda93243923bdef",
+      "Bytes": 4072
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/verify_creatures.py",
+      "SHA256": "47a6df80465b5e5c17b1fc2fd3534e532269027af88ff46482df1171f363eb56",
+      "Bytes": 8986
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/verify_eye_topology.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists/source/verify_marine_advanced.py",
+      "SHA256": "40b72df2ab54b2efed6ac45911f471040bb44c5576b0b5a40f05080b39c11d9d",
+      "Bytes": 8862
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists_repo_safe/ACTUAL_7_HATCH_MARINE_REPO_SAFE_MASTER_REOPEN_AND_POSE_PROOF.json",
+      "SHA256": "e77c5087f07218f5402ea105d73683ab1aea1833577a179c44191c96a7014fcc",
+      "Bytes": 24506
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists_repo_safe/MARINE_7_REPO_SAFE_EDITABLE_MASTER_MAP.json",
+      "SHA256": "8f6b64f5071d9be3ba424ed3bff0e84628209971540a2ea7109b306803ece892",
+      "Bytes": 12017
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists_repo_safe/sanitize_exact_hatch_marine_blender_metadata.py",
+      "SHA256": "8615a22ef0ef4f8247c278ded27a060ab581017395e7bc8bd07ff2f1f2f08965",
+      "Bytes": 5538
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/marine_advanced_specialists_repo_safe/verify_repo_safe_hatch_marine_blender_masters.py",
+      "SHA256": "4e03f3c988d83b7226febb275c291d2d3693302c975c63a4e78fa083ddc0858c",
+      "Bytes": 7435
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/ocean_import_readiness/IndependentMarineAdvancedAndRiver14ExactRawAndCurrentExhibitSourceProof.json",
+      "SHA256": "12fce730dbaeeb07683bd9e455f6cd75513be2b19d1abfe4cec34658f58a4c6c",
+      "Bytes": 91859
+    },
+    {
+      "Path": "art/ocean_checkpoint_12/proofs/NEXT14_FINAL_EDITABLE_MASTER_METADATA_ONLY_PROOF.json",
+      "SHA256": "e82730f451e0dda0c13958b91b7b8f6db63132355ea5cac289f54ad1913fddf0",
+      "Bytes": 15467
+    }
+  ],
+  "VerificationDeltas": [
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "acddc317efa5ec83427c05d2cbc439c8af08141cab5ca80ed79a898ef94250e9",
+      "BaseBytes": 112913,
+      "SHA256": "1e45c1cc85d63a98784e33e24ae3be3e8589b432ff0ecdee720302ab7863cded",
+      "Bytes": 134209,
+      "Reason": "Exact additive 14 model source-art checkpoint with historical art11 and all prior guards preserved; no source activation."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "37baacd40a9151810f56ae315b5b03782560b89fda35d6bde7d90fd00560f81b",
+      "BaseBytes": 181721,
+      "SHA256": "9f9c4ad7892510cdbdea3597252a7190b28995965b9b7b403242d7618306488c",
+      "Bytes": 202854,
+      "Reason": "Exact additive 14 model source-art checkpoint with historical art11 and all prior guards preserved; no source activation."
+    }
+  ],
+  "NativeStudioVerified": false,
+  "GameplayActivated": false
+}

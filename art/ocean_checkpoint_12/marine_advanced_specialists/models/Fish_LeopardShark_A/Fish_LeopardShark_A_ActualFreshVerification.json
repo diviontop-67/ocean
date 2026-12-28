@@ -1,0 +1,154 @@
+{
+  "File": "Fish_LeopardShark_A.glb",
+  "SHA256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+  "Tier": 0,
+  "ActualTriangles": 6080,
+  "MaxSingleMeshTriangles": 6080,
+  "RealSkinCount": 1,
+  "ActualBoneNames": [
+    "Anal",
+    "Dorsal",
+    "DorsalRear",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "UVLoops": 18240,
+  "WeightedVertices": 15844,
+  "MaxInfluences": 3,
+  "MaxWeightError": 6.332993507385254e-08,
+  "ActualRestDimensions": [
+    6.497915029525757,
+    2.2807891368865967,
+    1.615059494972229
+  ],
+  "RawRestMin": [
+    -3.247915029525757,
+    -1.1403945684432983,
+    -0.6075595617294312
+  ],
+  "RawRestMax": [
+    3.25,
+    1.1403945684432983,
+    1.0074999332427979
+  ],
+  "EyeSharedSkullPositions": 48,
+  "EyeTopology": [
+    {
+      "SourceBoundary": 24,
+      "ActualVisibleTriangles": 168,
+      "ActualEyeTriangles": 168,
+      "Center": [
+        2.457805633544922,
+        0.4172731041908264,
+        0.12418973445892334
+      ]
+    },
+    {
+      "SourceBoundary": 24,
+      "ActualVisibleTriangles": 168,
+      "ActualEyeTriangles": 168,
+      "Center": [
+        2.457805633544922,
+        -0.4172731041908264,
+        0.12418973445892334
+      ]
+    }
+  ],
+  "ActualGoldFinletTri": null,
+  "ActualAnimatedMin": [
+    -3.2474446296691895,
+    -1.1920057535171509,
+    -0.6445662975311279
+  ],
+  "ActualAnimatedMax": [
+    3.25,
+    1.1924880743026733,
+    1.0075054168701172
+  ],
+  "ActualWeightedPoseRadius": 3.385654102451764,
+  "Clips": [
+    {
+      "Clip": "Fish_LeopardShark_A_Active_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        24.0
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.615155087770338,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_LeopardShark_A_Cruise_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        28.0
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.0682827477709746,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_LeopardShark_A_Escape_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        22.399999618530273
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.7352999758828196,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_LeopardShark_A_Recovery_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        38.400001525878906
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.5725098325372963,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_LeopardShark_A_Restraint_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        33.599998474121094
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.3444494685029735,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_LeopardShark_A_Stunned_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        45.599998474121094
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.14360429307948472,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_LeopardShark_A_Tell_Fish_LeopardShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        45.599998474121094
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.8571870283158795,
+      "EndpointDelta": 0.0
+    }
+  ],
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoRuntimeFitClaim": true
+}

@@ -1,0 +1,94 @@
+{
+  "triangles": 4080,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 1,
+  "animations": [
+    "Fish_BluefinTuna_A_Active",
+    "Fish_BluefinTuna_A_Cruise",
+    "Fish_BluefinTuna_A_Escape",
+    "Fish_BluefinTuna_A_Recovery",
+    "Fish_BluefinTuna_A_Restraint",
+    "Fish_BluefinTuna_A_Stunned",
+    "Fish_BluefinTuna_A_Tell"
+  ],
+  "bytes": 699652,
+  "sha256": "41f1c0e45c6a8b63dba1ea22b8e07b63def761fdea07ef994c8b8dae17e09c64",
+  "Variant": "Fish_BluefinTuna_A_LOD1",
+  "RestMin": [
+    -3.399038076400757,
+    -1.2751047611236572,
+    -1.4620000123977661
+  ],
+  "RestMax": [
+    3.4000000953674316,
+    1.2751047611236572,
+    1.6116000413894653
+  ],
+  "RestDimensions": [
+    6.7990381717681885,
+    2.5502095222473145,
+    3.0736000537872314
+  ],
+  "BodyFaceCount": 1596,
+  "SourceCenterlineUpright": false,
+  "SourceColorSHA256": "24ac4d30c3cb7c524a7f12f4aac53de4208b48630677999bf85c5e1df1051c10",
+  "IntegratedEyes": [
+    {
+      "SurfacePoint": [
+        2.568814516067505,
+        0.5661911964416504,
+        0.23351463675498962
+      ],
+      "OutwardNormal": [
+        0.3019666373729706,
+        0.8653489947319031,
+        0.39998406171798706
+      ],
+      "BoundarySharedVertices": 20
+    },
+    {
+      "SurfacePoint": [
+        2.568814516067505,
+        -0.5661911964416504,
+        0.23351463675498962
+      ],
+      "OutwardNormal": [
+        0.3019666373729706,
+        -0.8653489947319031,
+        0.39998406171798706
+      ],
+      "BoundarySharedVertices": 20
+    }
+  ],
+  "AuthoredBoneNames": [
+    "Anal",
+    "Dorsal",
+    "DorsalRear",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "AuthoredClipSeconds": {
+    "Fish_BluefinTuna_A_Cruise": 0.8,
+    "Fish_BluefinTuna_A_Tell": 1.3333333333333333,
+    "Fish_BluefinTuna_A_Active": 0.7,
+    "Fish_BluefinTuna_A_Escape": 0.6333333333333333,
+    "Fish_BluefinTuna_A_Recovery": 1.1,
+    "Fish_BluefinTuna_A_Stunned": 1.3333333333333333,
+    "Fish_BluefinTuna_A_Restraint": 0.9666666666666667
+  },
+  "NativeVerified": false,
+  "SourceOnly": true
+}

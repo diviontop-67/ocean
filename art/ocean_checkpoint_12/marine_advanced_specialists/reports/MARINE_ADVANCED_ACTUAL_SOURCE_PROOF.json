@@ -1,0 +1,3392 @@
+{
+  "Species": [
+    {
+      "Key": "Fish_HammerheadShark_A",
+      "Species": "Hammerhead",
+      "CommonName": "Hammerhead Shark",
+      "Variants": [
+        {
+          "File": "Fish_HammerheadShark_A.glb",
+          "SHA256": "ce43c22958edcbfe4166507da7408652e2544916af1026e93e31d48155ee1adc",
+          "Tier": 0,
+          "ActualTriangles": 7148,
+          "MaxSingleMeshTriangles": 7148,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 21444,
+          "WeightedVertices": 19347,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.705522537231445e-08,
+          "ActualRestDimensions": [
+            9.0,
+            3.7663990259170532,
+            3.1769996881484985
+          ],
+          "RawRestMin": [
+            -4.5,
+            -1.883199691772461,
+            -1.034999966621399
+          ],
+          "RawRestMax": [
+            4.5,
+            1.8831993341445923,
+            2.1419997215270996
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                3.982335090637207,
+                1.5888088941574097,
+                0.11406213045120239
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                3.982335090637207,
+                -1.5888088941574097,
+                0.11406213045120239
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -4.499483585357666,
+            -1.9462103843688965,
+            -1.034999966621399
+          ],
+          "ActualAnimatedMax": [
+            4.5,
+            1.9458320140838623,
+            2.1420042514801025
+          ],
+          "ActualWeightedPoseRadius": 4.8219557162052675,
+          "Clips": [
+            {
+              "Clip": "Fish_HammerheadShark_A_Active_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.8647568271013721,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Cruise_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.2236477786857902,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Escape_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                27.200000762939453
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 2.00196600467926,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Recovery_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                47.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6561909436946572,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Restraint_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.546937821673502,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Stunned_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.1642097237099444,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Tell_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9818197114376676,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_HammerheadShark_A_LOD1.glb",
+          "SHA256": "53bc7fa9d21c3ea23cda15781be7f6b9913a513bc5fffd6eb9c3e847c8efdafb",
+          "Tier": 1,
+          "ActualTriangles": 3980,
+          "MaxSingleMeshTriangles": 3980,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 11940,
+          "WeightedVertices": 10024,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.940696716308594e-08,
+          "ActualRestDimensions": [
+            9.0,
+            3.7110971212387085,
+            3.175342082977295
+          ],
+          "RawRestMin": [
+            -4.5,
+            -1.8555487394332886,
+            -1.0333423614501953
+          ],
+          "RawRestMax": [
+            4.5,
+            1.85554838180542,
+            2.1419997215270996
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                3.982335090637207,
+                1.5888088941574097,
+                0.11406213045120239
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                3.982335090637207,
+                -1.5888088941574097,
+                0.11406213045120239
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -4.499483585357666,
+            -1.9188344478607178,
+            -1.0333423614501953
+          ],
+          "ActualAnimatedMax": [
+            4.5,
+            1.9184529781341553,
+            2.1420042514801025
+          ],
+          "ActualWeightedPoseRadius": 4.84900742939124,
+          "Clips": [
+            {
+              "Clip": "Fish_HammerheadShark_A_Active_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.8647568271013721,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Cruise_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.2236477786857902,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Escape_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                27.200000762939453
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 2.00196600467926,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Recovery_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                47.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6561909436946572,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Restraint_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.546937821673502,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Stunned_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.1642097237099444,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Tell_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9818197114376676,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_HammerheadShark_A_LOD2.glb",
+          "SHA256": "1f5cbc691b931c6e9d9a880909ac845942c7a34e990690ddad0fd149e733efb3",
+          "Tier": 2,
+          "ActualTriangles": 2664,
+          "MaxSingleMeshTriangles": 2664,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 7992,
+          "WeightedVertices": 6580,
+          "MaxInfluences": 3,
+          "MaxWeightError": 4.470348358154297e-08,
+          "ActualRestDimensions": [
+            9.0,
+            3.79800021648407,
+            3.1769996881484985
+          ],
+          "RawRestMin": [
+            -4.5,
+            -1.8990002870559692,
+            -1.034999966621399
+          ],
+          "RawRestMax": [
+            4.5,
+            1.8989999294281006,
+            2.1419997215270996
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.982335090637207,
+                1.5888088941574097,
+                0.11406213045120239
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.982335090637207,
+                -1.5888088941574097,
+                0.11406213045120239
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -4.499483585357666,
+            -1.9616907835006714,
+            -1.034999966621399
+          ],
+          "ActualAnimatedMax": [
+            4.5,
+            1.96131432056427,
+            2.1420042514801025
+          ],
+          "ActualWeightedPoseRadius": 4.832467066091037,
+          "Clips": [
+            {
+              "Clip": "Fish_HammerheadShark_A_Active_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                29.600000381469727
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.8647568271013721,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Cruise_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.2236477786857902,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Escape_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                27.200000762939453
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 2.00196600467926,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Recovery_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                47.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6561909436946572,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Restraint_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.546937821673502,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Stunned_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.1642097237099444,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_HammerheadShark_A_Tell_Fish_HammerheadShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9818197114376676,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.010102924890816212,
+          "FarToNearP95": 0.005350020248442888,
+          "MaxError": 0.06514354795217514
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.012070247903466225,
+          "FarToNearP95": 0.0068123698234557346,
+          "MaxError": 0.06514354795217514
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "Key": "Fish_LeopardShark_A",
+      "Species": "LeopardShark",
+      "CommonName": "Leopard Shark",
+      "Variants": [
+        {
+          "File": "Fish_LeopardShark_A.glb",
+          "SHA256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+          "Tier": 0,
+          "ActualTriangles": 6080,
+          "MaxSingleMeshTriangles": 6080,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 18240,
+          "WeightedVertices": 15844,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.332993507385254e-08,
+          "ActualRestDimensions": [
+            6.497915029525757,
+            2.2807891368865967,
+            1.615059494972229
+          ],
+          "RawRestMin": [
+            -3.247915029525757,
+            -1.1403945684432983,
+            -0.6075595617294312
+          ],
+          "RawRestMax": [
+            3.25,
+            1.1403945684432983,
+            1.0074999332427979
+          ],
+          "EyeSharedSkullPositions": 48,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 24,
+              "ActualVisibleTriangles": 168,
+              "ActualEyeTriangles": 168,
+              "Center": [
+                2.457805633544922,
+                0.4172731041908264,
+                0.12418973445892334
+              ]
+            },
+            {
+              "SourceBoundary": 24,
+              "ActualVisibleTriangles": 168,
+              "ActualEyeTriangles": 168,
+              "Center": [
+                2.457805633544922,
+                -0.4172731041908264,
+                0.12418973445892334
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -3.2474446296691895,
+            -1.1920057535171509,
+            -0.6445662975311279
+          ],
+          "ActualAnimatedMax": [
+            3.25,
+            1.1924880743026733,
+            1.0075054168701172
+          ],
+          "ActualWeightedPoseRadius": 3.385654102451764,
+          "Clips": [
+            {
+              "Clip": "Fish_LeopardShark_A_Active_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.615155087770338,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Cruise_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                28.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0682827477709746,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Escape_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                22.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.7352999758828196,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Recovery_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5725098325372963,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Restraint_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.3444494685029735,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Stunned_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.14360429307948472,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Tell_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8571870283158795,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_LeopardShark_A_LOD1.glb",
+          "SHA256": "012638a43eb1c094c2da2ab2bc9683f8c1298f6200991efbdea9709a86cdc765",
+          "Tier": 1,
+          "ActualTriangles": 3172,
+          "MaxSingleMeshTriangles": 3172,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 9516,
+          "WeightedVertices": 7968,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.568167686462402e-08,
+          "ActualRestDimensions": [
+            6.500000715255737,
+            2.2627813816070557,
+            1.6211280226707458
+          ],
+          "RawRestMin": [
+            -3.2500007152557373,
+            -1.1313906908035278,
+            -0.613628089427948
+          ],
+          "RawRestMax": [
+            3.25,
+            1.1313906908035278,
+            1.0074999332427979
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                2.457805633544922,
+                0.4172731041908264,
+                0.12418973445892334
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                2.457805633544922,
+                -0.4172731041908264,
+                0.12418973445892334
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -3.2495288848876953,
+            -1.1824015378952026,
+            -0.6506120562553406
+          ],
+          "ActualAnimatedMax": [
+            3.25,
+            1.182878851890564,
+            1.0075054168701172
+          ],
+          "ActualWeightedPoseRadius": 3.398049397614055,
+          "Clips": [
+            {
+              "Clip": "Fish_LeopardShark_A_Active_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.6162074668912225,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Cruise_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                28.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0689755322710208,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Escape_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                22.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.7364322853397238,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Recovery_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5728800367886864,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Restraint_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.3453230933512055,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Stunned_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.14369708257199965,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Tell_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8577420665394462,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_LeopardShark_A_LOD2.glb",
+          "SHA256": "e19486142720e917556234bd8155df4f2aa6f6b273b282c2d7227f963c04fe11",
+          "Tier": 2,
+          "ActualTriangles": 2080,
+          "MaxSingleMeshTriangles": 2080,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 6240,
+          "WeightedVertices": 4826,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.786446414887905e-08,
+          "ActualRestDimensions": [
+            6.500000715255737,
+            2.3010001182556152,
+            1.6211280226707458
+          ],
+          "RawRestMin": [
+            -3.2500007152557373,
+            -1.1505000591278076,
+            -0.613628089427948
+          ],
+          "RawRestMax": [
+            3.25,
+            1.1505000591278076,
+            1.0074999332427979
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                2.457805633544922,
+                0.4172731041908264,
+                0.12418973445892334
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                2.457805633544922,
+                -0.4172731041908264,
+                0.12418973445892334
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -3.2495288848876953,
+            -1.203122854232788,
+            -0.6506120562553406
+          ],
+          "ActualAnimatedMax": [
+            3.25,
+            1.2036144733428955,
+            1.0075054168701172
+          ],
+          "ActualWeightedPoseRadius": 3.3893554657089218,
+          "Clips": [
+            {
+              "Clip": "Fish_LeopardShark_A_Active_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.6162074668912225,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Cruise_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                28.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0689755322710208,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Escape_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                22.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.7364322853397238,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Recovery_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5728800367886864,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Restraint_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                33.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.3453230933512055,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Stunned_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.14369708257199965,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LeopardShark_A_Tell_Fish_LeopardShark_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8577420665394462,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.006970003247261047,
+          "FarToNearP95": 0.0037917965091764927,
+          "MaxError": 0.03915267810225487
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.01175079308450222,
+          "FarToNearP95": 0.004075986798852682,
+          "MaxError": 0.03915267810225487
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "Key": "Fish_GiantMantaRay_A",
+      "Species": "MantaRay",
+      "CommonName": "Manta Ray",
+      "Variants": [
+        {
+          "File": "Fish_GiantMantaRay_A.glb",
+          "SHA256": "ac334912f7dec28007d612c707f1cbd0db2ce17fc6454ea2574efe3461bba77f",
+          "Tier": 0,
+          "ActualTriangles": 4944,
+          "MaxSingleMeshTriangles": 4944,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Cephalic_L",
+            "Cephalic_R",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 14832,
+          "WeightedVertices": 12865,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.332993507385254e-08,
+          "ActualRestDimensions": [
+            9.475942611694336,
+            11.124000549316406,
+            1.4391286373138428
+          ],
+          "RawRestMin": [
+            -4.5,
+            -5.562000274658203,
+            -0.7736443877220154
+          ],
+          "RawRestMax": [
+            4.975942611694336,
+            5.562000274658203,
+            0.6654842495918274
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.725130796432495,
+                0.9270144104957581,
+                0.2176942229270935
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.725130796432495,
+                -0.9270144104957581,
+                0.2176942229270935
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -4.500033855438232,
+            -5.5636467933654785,
+            -1.837177038192749
+          ],
+          "ActualAnimatedMax": [
+            4.9759440422058105,
+            5.563686847686768,
+            1.8427608013153076
+          ],
+          "ActualWeightedPoseRadius": 5.673524401520201,
+          "Clips": [
+            {
+              "Clip": "Fish_GiantMantaRay_A_Active_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                39.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.7220244262343734,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Cruise_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.127839317762555,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Escape_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                36.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.8545564345521826,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Recovery_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                62.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6024889233667603,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Restraint_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                55.19999694824219
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.4258866978638063,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Stunned_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                74.39999389648438
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.15084080970938263,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Tell_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                74.39999389648438
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9032919462945113,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_GiantMantaRay_A_LOD1.glb",
+          "SHA256": "250db2587f254ddcc4b8542897fdf27e184df15dc8bca25ee6bd5fcf98b793e2",
+          "Tier": 1,
+          "ActualTriangles": 2820,
+          "MaxSingleMeshTriangles": 2820,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Cephalic_L",
+            "Cephalic_R",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 8460,
+          "WeightedVertices": 6910,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.568167686462402e-08,
+          "ActualRestDimensions": [
+            9.475942611694336,
+            11.124000549316406,
+            1.4468660950660706
+          ],
+          "RawRestMin": [
+            -4.5,
+            -5.562000274658203,
+            -0.7822798490524292
+          ],
+          "RawRestMax": [
+            4.975942611694336,
+            5.562000274658203,
+            0.6645862460136414
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.725130796432495,
+                0.9270144104957581,
+                0.2176942229270935
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.725130796432495,
+                -0.9270144104957581,
+                0.2176942229270935
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -4.500035285949707,
+            -5.563252925872803,
+            -1.832955002784729
+          ],
+          "ActualAnimatedMax": [
+            4.9759440422058105,
+            5.563297271728516,
+            1.84778892993927
+          ],
+          "ActualWeightedPoseRadius": 5.679094196111349,
+          "Clips": [
+            {
+              "Clip": "Fish_GiantMantaRay_A_Active_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                39.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.7218616578658685,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Cruise_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.1277312722033526,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Escape_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                36.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.8543818079498737,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Recovery_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                62.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6024304381828051,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Restraint_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                55.19999694824219
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.4257508501183913,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Stunned_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                74.39999389648438
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.15082604144138195,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Tell_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                74.39999389648438
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9032048446973234,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_GiantMantaRay_A_LOD2.glb",
+          "SHA256": "fb0dc47360b906f16f5d98ac8d4bee55aaa4f78834cdb08d990b6eb25d061fa0",
+          "Tier": 2,
+          "ActualTriangles": 1896,
+          "MaxSingleMeshTriangles": 1896,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Cephalic_L",
+            "Cephalic_R",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 5688,
+          "WeightedVertices": 4298,
+          "MaxInfluences": 3,
+          "MaxWeightError": 4.353933036327362e-08,
+          "ActualRestDimensions": [
+            9.475942611694336,
+            11.124000549316406,
+            1.4451251029968262
+          ],
+          "RawRestMin": [
+            -4.5,
+            -5.562000274658203,
+            -0.7822798490524292
+          ],
+          "RawRestMax": [
+            4.975942611694336,
+            5.562000274658203,
+            0.662845253944397
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.725130796432495,
+                0.9270144104957581,
+                0.2176942229270935
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                3.725130796432495,
+                -0.9270144104957581,
+                0.2176942229270935
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -4.500035285949707,
+            -5.563435077667236,
+            -1.8250503540039062
+          ],
+          "ActualAnimatedMax": [
+            4.9759440422058105,
+            5.563477516174316,
+            1.8223289251327515
+          ],
+          "ActualWeightedPoseRadius": 5.668952174882557,
+          "Clips": [
+            {
+              "Clip": "Fish_GiantMantaRay_A_Active_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                39.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.7219343847201498,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Cruise_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                45.599998474121094
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.1277795396519075,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Escape_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                36.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.8544598894316524,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Recovery_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                62.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6024565579671403,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Restraint_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                55.19999694824219
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.4258114491509712,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Stunned_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                74.39999389648438
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.15083261818111948,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GiantMantaRay_A_Tell_Fish_GiantMantaRay_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                74.39999389648438
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9032436369930664,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.012440410442650318,
+          "FarToNearP95": 0.007938164286315441,
+          "MaxError": 0.05281069874763489
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.023907124996185303,
+          "FarToNearP95": 0.008423156198114142,
+          "MaxError": 0.05281069874763489
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "Key": "Fish_BluefinTuna_A",
+      "Species": "BluefinTuna",
+      "CommonName": "Bluefin Tuna",
+      "Variants": [
+        {
+          "File": "Fish_BluefinTuna_A.glb",
+          "SHA256": "78e78a79cb6e83529316c8aee1046830ee030bae94b4f15f6a8362510441ab6c",
+          "Tier": 0,
+          "ActualTriangles": 7272,
+          "MaxSingleMeshTriangles": 7272,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 21816,
+          "WeightedVertices": 18729,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.705522537231445e-08,
+          "ActualRestDimensions": [
+            6.797383069992065,
+            2.563573479652405,
+            3.0735998153686523
+          ],
+          "RawRestMin": [
+            -3.397382974624634,
+            -1.2817866802215576,
+            -1.4620000123977661
+          ],
+          "RawRestMax": [
+            3.4000000953674316,
+            1.2817867994308472,
+            1.6115998029708862
+          ],
+          "EyeSharedSkullPositions": 56,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 28,
+              "ActualVisibleTriangles": 196,
+              "ActualEyeTriangles": 196,
+              "Center": [
+                2.568814516067505,
+                0.5661911964416504,
+                0.23351463675498962
+              ]
+            },
+            {
+              "SourceBoundary": 28,
+              "ActualVisibleTriangles": 196,
+              "ActualEyeTriangles": 196,
+              "Center": [
+                2.568814516067505,
+                -0.5661911964416504,
+                0.23351463675498962
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": 1104,
+          "ActualAnimatedMin": [
+            -3.3971920013427734,
+            -1.3335602283477783,
+            -1.4620000123977661
+          ],
+          "ActualAnimatedMax": [
+            3.4000000953674316,
+            1.3341635465621948,
+            1.6116058826446533
+          ],
+          "ActualWeightedPoseRadius": 3.6985586136415933,
+          "Clips": [
+            {
+              "Clip": "Fish_BluefinTuna_A_Active_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                17.600000381469727
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0058129280224941,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Cruise_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                20.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6594398352377162,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Escape_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                16.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0798270086793467,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Recovery_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                27.200000762939453
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.35363990023814385,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Restraint_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8345065622220664,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Stunned_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.08858300529626474,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Tell_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5299764703945388,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_BluefinTuna_A_LOD1.glb",
+          "SHA256": "41f1c0e45c6a8b63dba1ea22b8e07b63def761fdea07ef994c8b8dae17e09c64",
+          "Tier": 1,
+          "ActualTriangles": 4080,
+          "MaxSingleMeshTriangles": 4080,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 12240,
+          "WeightedVertices": 10070,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.66129994392395e-08,
+          "ActualRestDimensions": [
+            6.7990381717681885,
+            2.550209641456604,
+            3.0735998153686523
+          ],
+          "RawRestMin": [
+            -3.399038076400757,
+            -1.2751047611236572,
+            -1.4620000123977661
+          ],
+          "RawRestMax": [
+            3.4000000953674316,
+            1.2751048803329468,
+            1.6115998029708862
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                2.568814516067505,
+                0.5661911964416504,
+                0.23351463675498962
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                2.568814516067505,
+                -0.5661911964416504,
+                0.23351463675498962
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": 816,
+          "ActualAnimatedMin": [
+            -3.3988468647003174,
+            -1.3256901502609253,
+            -1.4620000123977661
+          ],
+          "ActualAnimatedMax": [
+            3.4000000953674316,
+            1.3262207508087158,
+            1.6116058826446533
+          ],
+          "ActualWeightedPoseRadius": 3.6961263094170773,
+          "Clips": [
+            {
+              "Clip": "Fish_BluefinTuna_A_Active_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                17.600000381469727
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0064774013535014,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Cruise_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                20.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6598749021306769,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Escape_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                16.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.080539850851103,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Recovery_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                27.200000762939453
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.3538733742550215,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Restraint_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8350576620993503,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Stunned_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.08864150011493913,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Tell_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5303265334798893,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_BluefinTuna_A_LOD2.glb",
+          "SHA256": "e103dcb14b1fb0db6c03257cf878ef00d8268abcafdca42ba27420b0ed7fbfc9",
+          "Tier": 2,
+          "ActualTriangles": 2844,
+          "MaxSingleMeshTriangles": 2844,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 8532,
+          "WeightedVertices": 6568,
+          "MaxInfluences": 3,
+          "MaxWeightError": 4.377216100692749e-08,
+          "ActualRestDimensions": [
+            6.791853666305542,
+            2.57040011882782,
+            3.073599696159363
+          ],
+          "RawRestMin": [
+            -3.3918535709381104,
+            -1.2851999998092651,
+            -1.4620000123977661
+          ],
+          "RawRestMax": [
+            3.4000000953674316,
+            1.2852001190185547,
+            1.6115996837615967
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                2.568814516067505,
+                0.5661911964416504,
+                0.23351463675498962
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                2.568814516067505,
+                -0.5661911964416504,
+                0.23351463675498962
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": 672,
+          "ActualAnimatedMin": [
+            -3.391663074493408,
+            -1.3388214111328125,
+            -1.4620000123977661
+          ],
+          "ActualAnimatedMax": [
+            3.4000000953674316,
+            1.3395452499389648,
+            1.6116057634353638
+          ],
+          "ActualWeightedPoseRadius": 3.6803977294907475,
+          "Clips": [
+            {
+              "Clip": "Fish_BluefinTuna_A_Active_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                17.600000381469727
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.003592670117648,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Cruise_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                20.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6579863817348981,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Escape_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                16.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.0774456986161196,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Recovery_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                27.200000762939453
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.3528598623399972,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Restraint_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8326655121419148,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Stunned_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.08838756590551088,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_BluefinTuna_A_Tell_Fish_BluefinTuna_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5288070062621676,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.014605967327952385,
+          "FarToNearP95": 0.007814335636794567,
+          "MaxError": 0.031140636652708054
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.024102002382278442,
+          "FarToNearP95": 0.0075010196305811405,
+          "MaxError": 0.037391532212495804
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "Key": "Fish_GreatBarracuda_A",
+      "Species": "Barracuda",
+      "CommonName": "Barracuda",
+      "Variants": [
+        {
+          "File": "Fish_GreatBarracuda_A.glb",
+          "SHA256": "123d788f293229949e6801aa1b2a823adb898d4a4a3136a972b6c0871d80e16b",
+          "Tier": 0,
+          "ActualTriangles": 6080,
+          "MaxSingleMeshTriangles": 6080,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 18240,
+          "WeightedVertices": 15876,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.705522537231445e-08,
+          "ActualRestDimensions": [
+            6.900001287460327,
+            1.4214001893997192,
+            1.8147000074386597
+          ],
+          "RawRestMin": [
+            -3.4500010013580322,
+            -0.7107000946998596,
+            -0.9039000272750854
+          ],
+          "RawRestMax": [
+            3.450000286102295,
+            0.7107000946998596,
+            0.9107999801635742
+          ],
+          "EyeSharedSkullPositions": 48,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 24,
+              "ActualVisibleTriangles": 168,
+              "ActualEyeTriangles": 168,
+              "Center": [
+                2.482029676437378,
+                0.30542293190956116,
+                0.20920078456401825
+              ]
+            },
+            {
+              "SourceBoundary": 24,
+              "ActualVisibleTriangles": 168,
+              "ActualEyeTriangles": 168,
+              "Center": [
+                2.482029676437378,
+                -0.30542293190956116,
+                0.20920078456401825
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -3.4496071338653564,
+            -0.7844630479812622,
+            -0.9039000272750854
+          ],
+          "ActualAnimatedMax": [
+            3.450000286102295,
+            0.7844632267951965,
+            0.9107999801635742
+          ],
+          "ActualWeightedPoseRadius": 3.568143856846241,
+          "Clips": [
+            {
+              "Clip": "Fish_GreatBarracuda_A_Active_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                20.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.4525472577271523,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Cruise_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                23.19999885559082
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9599571548902271,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Escape_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                18.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.560474727604707,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Recovery_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5161008888882014,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Restraint_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                28.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.21147747004249,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Stunned_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.12921976608094712,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Tell_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.7712772799432299,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_GreatBarracuda_A_LOD1.glb",
+          "SHA256": "3ad3712d260c937a7954d12cbe000ab577eca4a180fa1fdcb136c222d7d7e286",
+          "Tier": 1,
+          "ActualTriangles": 3352,
+          "MaxSingleMeshTriangles": 3352,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 10056,
+          "WeightedVertices": 8062,
+          "MaxInfluences": 3,
+          "MaxWeightError": 1.043081283569336e-07,
+          "ActualRestDimensions": [
+            6.899515151977539,
+            1.4214001893997192,
+            1.8147000074386597
+          ],
+          "RawRestMin": [
+            -3.449514865875244,
+            -0.7107000946998596,
+            -0.9039000272750854
+          ],
+          "RawRestMax": [
+            3.450000286102295,
+            0.7107000946998596,
+            0.9107999801635742
+          ],
+          "EyeSharedSkullPositions": 48,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 24,
+              "ActualVisibleTriangles": 168,
+              "ActualEyeTriangles": 168,
+              "Center": [
+                2.482029676437378,
+                0.30542293190956116,
+                0.20920078456401825
+              ]
+            },
+            {
+              "SourceBoundary": 24,
+              "ActualVisibleTriangles": 168,
+              "ActualEyeTriangles": 168,
+              "Center": [
+                2.482029676437378,
+                -0.30542293190956116,
+                0.20920078456401825
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -3.4491212368011475,
+            -0.7842543125152588,
+            -0.9039000272750854
+          ],
+          "ActualAnimatedMax": [
+            3.450000286102295,
+            0.7842546105384827,
+            0.9107999801635742
+          ],
+          "ActualWeightedPoseRadius": 3.5652474458168526,
+          "Clips": [
+            {
+              "Clip": "Fish_GreatBarracuda_A_Active_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                20.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.452258975914327,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Cruise_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                23.19999885559082
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9597665840156043,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Escape_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                18.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.5601650657219643,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Recovery_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5159983966251922,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Restraint_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                28.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.2112369694873326,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Stunned_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.12919411322553936,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Tell_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.7711241413237361,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_GreatBarracuda_A_LOD2.glb",
+          "SHA256": "d7d17ccfdb64ed1ca8fb37491c2545d0ba1ef58ed595267b9b5cc09ee3debe44",
+          "Tier": 2,
+          "ActualTriangles": 2080,
+          "MaxSingleMeshTriangles": 2080,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "DorsalRear",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 6240,
+          "WeightedVertices": 4856,
+          "MaxInfluences": 3,
+          "MaxWeightError": 5.960464477539063e-08,
+          "ActualRestDimensions": [
+            6.894022703170776,
+            1.4214001893997192,
+            1.8147000074386597
+          ],
+          "RawRestMin": [
+            -3.4440224170684814,
+            -0.7107000946998596,
+            -0.9039000272750854
+          ],
+          "RawRestMax": [
+            3.450000286102295,
+            0.7107000946998596,
+            0.9107999801635742
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                2.482029676437378,
+                0.30542293190956116,
+                0.20920078456401825
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                2.482029676437378,
+                -0.30542293190956116,
+                0.20920078456401825
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -3.4436306953430176,
+            -0.7818968296051025,
+            -0.9039000272750854
+          ],
+          "ActualAnimatedMax": [
+            3.450000286102295,
+            0.7818970084190369,
+            0.9107999801635742
+          ],
+          "ActualWeightedPoseRadius": 3.5623648840888262,
+          "Clips": [
+            {
+              "Clip": "Fish_GreatBarracuda_A_Active_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                20.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.4490022244609861,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Cruise_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                23.19999885559082
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.9576135662912175,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Escape_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                18.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.5566672604801914,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Recovery_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                32.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5148404881061472,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Restraint_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                28.0
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 1.2085184098870343,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Stunned_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.12890430506446962,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_GreatBarracuda_A_Tell_Fish_GreatBarracuda_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                38.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.7693939880629873,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.007037260569632053,
+          "FarToNearP95": 0.0038863434456288815,
+          "MaxError": 0.025148307904601097
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.012447973946109414,
+          "FarToNearP95": 0.0034122618380934,
+          "MaxError": 0.029590439051389694
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "Key": "Fish_NassauGrouper_A",
+      "Species": "ReefGrouper",
+      "CommonName": "Nassau Grouper",
+      "Variants": [
+        {
+          "File": "Fish_NassauGrouper_A.glb",
+          "SHA256": "143e33ad1331e598b920ddbd9f1526c30555528dcc89468363d19d2edc9a9ec2",
+          "Tier": 0,
+          "ActualTriangles": 5612,
+          "MaxSingleMeshTriangles": 5612,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 16836,
+          "WeightedVertices": 14791,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.420304998755455e-08,
+          "ActualRestDimensions": [
+            4.700000524520874,
+            1.6945430636405945,
+            2.1104419827461243
+          ],
+          "RawRestMin": [
+            -2.3500003814697266,
+            -0.8472715616226196,
+            -0.9622270464897156
+          ],
+          "RawRestMax": [
+            2.3500001430511475,
+            0.8472715020179749,
+            1.1482149362564087
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                1.7233332395553589,
+                0.495008647441864,
+                0.23344478011131287
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                1.7233332395553589,
+                -0.495008647441864,
+                0.23344478011131287
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -2.3498694896698,
+            -0.9133892059326172,
+            -0.9995807409286499
+          ],
+          "ActualAnimatedMax": [
+            2.3500003814697266,
+            0.9133461117744446,
+            1.1482200622558594
+          ],
+          "ActualWeightedPoseRadius": 2.3794071188399446,
+          "Clips": [
+            {
+              "Clip": "Fish_NassauGrouper_A_Active_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                26.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.7753989364104871,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Cruise_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5085505879839382,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Escape_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.799999237060547
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8334983115987423,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Recovery_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                42.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.27230544602518375,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Restraint_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                36.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6422690430768219,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Stunned_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                50.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.06819373395033157,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Tell_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                50.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.4079056101031034,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_NassauGrouper_A_LOD1.glb",
+          "SHA256": "c8125e039d5ff0afe196ba8032467ea832c1ba6d27daf6b5beb48f8d836bdbc3",
+          "Tier": 1,
+          "ActualTriangles": 3092,
+          "MaxSingleMeshTriangles": 3092,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 9276,
+          "WeightedVertices": 7554,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.568167686462402e-08,
+          "ActualRestDimensions": [
+            4.700000524520874,
+            1.6908352375030518,
+            2.094934821128845
+          ],
+          "RawRestMin": [
+            -2.3500003814697266,
+            -0.8454176783561707,
+            -0.9648137092590332
+          ],
+          "RawRestMax": [
+            2.3500001430511475,
+            0.8454175591468811,
+            1.130121111869812
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                1.7233332395553589,
+                0.495008647441864,
+                0.23344478011131287
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                1.7233332395553589,
+                -0.495008647441864,
+                0.23344478011131287
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -2.3498694896698,
+            -0.9151840806007385,
+            -0.9968550205230713
+          ],
+          "ActualAnimatedMax": [
+            2.3500003814697266,
+            0.9151428937911987,
+            1.130126714706421
+          ],
+          "ActualWeightedPoseRadius": 2.3782550289944506,
+          "Clips": [
+            {
+              "Clip": "Fish_NassauGrouper_A_Active_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                26.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.7753989364104871,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Cruise_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5085505879839382,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Escape_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.799999237060547
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8334983115987423,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Recovery_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                42.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.27230544602518375,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Restraint_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                36.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6422690430768219,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Stunned_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                50.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.06819373395033157,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Tell_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                50.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.4079056101031034,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_NassauGrouper_A_LOD2.glb",
+          "SHA256": "dee6899f2a482c8d62ede99b2afc5f18c2365be8196e1dc383683fff145041a5",
+          "Tier": 2,
+          "ActualTriangles": 2000,
+          "MaxSingleMeshTriangles": 2000,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 6000,
+          "WeightedVertices": 4632,
+          "MaxInfluences": 3,
+          "MaxWeightError": 8.707866072654724e-08,
+          "ActualRestDimensions": [
+            4.700000524520874,
+            1.6853826642036438,
+            2.1304136514663696
+          ],
+          "RawRestMin": [
+            -2.3500003814697266,
+            -0.8426913619041443,
+            -0.9648137092590332
+          ],
+          "RawRestMax": [
+            2.3500001430511475,
+            0.8426913022994995,
+            1.1655999422073364
+          ],
+          "EyeSharedSkullPositions": 32,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                1.7233332395553589,
+                0.495008647441864,
+                0.23344478011131287
+              ]
+            },
+            {
+              "SourceBoundary": 16,
+              "ActualVisibleTriangles": 112,
+              "ActualEyeTriangles": 112,
+              "Center": [
+                1.7233332395553589,
+                -0.495008647441864,
+                0.23344478011131287
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -2.3498694896698,
+            -0.904909074306488,
+            -0.9968550205230713
+          ],
+          "ActualAnimatedMax": [
+            2.3500003814697266,
+            0.9048615097999573,
+            1.165604591369629
+          ],
+          "ActualWeightedPoseRadius": 2.3797748636201597,
+          "Clips": [
+            {
+              "Clip": "Fish_NassauGrouper_A_Active_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                26.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.7753989364104871,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Cruise_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                30.399999618530273
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.5085505879839382,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Escape_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                24.799999237060547
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.8334983115987423,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Recovery_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                42.400001525878906
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.27230544602518375,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Restraint_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                36.79999923706055
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.6422690430768219,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Stunned_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                50.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.06819373395033157,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_NassauGrouper_A_Tell_Fish_NassauGrouper_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                50.39999771118164
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.4079056101031034,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.012431375682353973,
+          "FarToNearP95": 0.006729137152433395,
+          "MaxError": 0.06394161283969879
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.02122703567147255,
+          "FarToNearP95": 0.006532773841172457,
+          "MaxError": 0.03104577399790287
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    },
+    {
+      "Key": "Fish_LinedSeahorse_A",
+      "Species": "Seahorse",
+      "CommonName": "Lined Seahorse",
+      "Variants": [
+        {
+          "File": "Fish_LinedSeahorse_A.glb",
+          "SHA256": "0bb9fd4686ceda64b53245e0e3994bc1f48b187eea0457a5ec9ee8f7f9a1308e",
+          "Tier": 0,
+          "ActualTriangles": 5248,
+          "MaxSingleMeshTriangles": 5248,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 15744,
+          "WeightedVertices": 13459,
+          "MaxInfluences": 3,
+          "MaxWeightError": 6.332993507385254e-08,
+          "ActualRestDimensions": [
+            1.441616266965866,
+            0.5220001339912415,
+            2.976848006248474
+          ],
+          "RawRestMin": [
+            -0.27430257201194763,
+            -0.2610000669956207,
+            -1.40713632106781
+          ],
+          "RawRestMax": [
+            1.1673136949539185,
+            0.2610000669956207,
+            1.569711685180664
+          ],
+          "EyeSharedSkullPositions": 64,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 32,
+              "ActualVisibleTriangles": 224,
+              "ActualEyeTriangles": 224,
+              "Center": [
+                0.44673752784729004,
+                0.17310400307178497,
+                1.4134743213653564
+              ]
+            },
+            {
+              "SourceBoundary": 32,
+              "ActualVisibleTriangles": 224,
+              "ActualEyeTriangles": 224,
+              "Center": [
+                0.44673752784729004,
+                -0.17310400307178497,
+                1.4134743213653564
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -0.27430689334869385,
+            -0.27526652812957764,
+            -1.4099934101104736
+          ],
+          "ActualAnimatedMax": [
+            1.1673136949539185,
+            0.27530038356781006,
+            1.569711685180664
+          ],
+          "ActualWeightedPoseRadius": 1.6131940198540013,
+          "Clips": [
+            {
+              "Clip": "Fish_LinedSeahorse_A_Active_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.21528776927432808,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Cruise_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                47.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.13998452926420943,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Escape_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                37.60000228881836
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.2322340019174801,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Recovery_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                64.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.07443350912190133,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Restraint_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.79999542236328
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.17766142860342515,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Stunned_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                77.5999984741211
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.018537906172665798,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Tell_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                77.5999984741211
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.1118963019850087,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_LinedSeahorse_A_LOD1.glb",
+          "SHA256": "5154f93929930d5d913c004cf10483d36af26a3a8f7b4b05ea9b64c0fc5455d3",
+          "Tier": 1,
+          "ActualTriangles": 3092,
+          "MaxSingleMeshTriangles": 3092,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 9276,
+          "WeightedVertices": 7339,
+          "MaxInfluences": 3,
+          "MaxWeightError": 1.0395888239145279e-07,
+          "ActualRestDimensions": [
+            1.4412670731544495,
+            0.5220001339912415,
+            2.967044949531555
+          ],
+          "RawRestMin": [
+            -0.273953378200531,
+            -0.2610000669956207,
+            -1.4044804573059082
+          ],
+          "RawRestMax": [
+            1.1673136949539185,
+            0.2610000669956207,
+            1.562564492225647
+          ],
+          "EyeSharedSkullPositions": 56,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 28,
+              "ActualVisibleTriangles": 196,
+              "ActualEyeTriangles": 196,
+              "Center": [
+                0.44673752784729004,
+                0.17310400307178497,
+                1.4134743213653564
+              ]
+            },
+            {
+              "SourceBoundary": 28,
+              "ActualVisibleTriangles": 196,
+              "ActualEyeTriangles": 196,
+              "Center": [
+                0.44673752784729004,
+                -0.17310400307178497,
+                1.4134743213653564
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -0.2739577293395996,
+            -0.2729380428791046,
+            -1.4067835807800293
+          ],
+          "ActualAnimatedMax": [
+            1.1673136949539185,
+            0.27296194434165955,
+            1.5625646114349365
+          ],
+          "ActualWeightedPoseRadius": 1.6157088785914444,
+          "Clips": [
+            {
+              "Clip": "Fish_LinedSeahorse_A_Active_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.21396431836519744,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Cruise_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                47.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.13914786996075806,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Escape_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                37.60000228881836
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.23079787161000656,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Recovery_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                64.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.07400005503215411,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Restraint_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.79999542236328
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.17658376233661424,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Stunned_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                77.5999984741211
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.018432484765356087,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Tell_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                77.5999984741211
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.11123444515781063,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        },
+        {
+          "File": "Fish_LinedSeahorse_A_LOD2.glb",
+          "SHA256": "b0f1ee18899d2499450ceb6a3e834bd459b52c0579062a197052bbb5e6ad7acf",
+          "Tier": 2,
+          "ActualTriangles": 1868,
+          "MaxSingleMeshTriangles": 1868,
+          "RealSkinCount": 1,
+          "ActualBoneNames": [
+            "Anal",
+            "Dorsal",
+            "Head",
+            "Pectoral_L",
+            "Pectoral_R",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03"
+          ],
+          "UVLoops": 5604,
+          "WeightedVertices": 4232,
+          "MaxInfluences": 3,
+          "MaxWeightError": 4.377216100692749e-08,
+          "ActualRestDimensions": [
+            1.4406109750270844,
+            0.5220001339912415,
+            2.950831651687622
+          ],
+          "RawRestMin": [
+            -0.2732972800731659,
+            -0.2610000669956207,
+            -1.3971744775772095
+          ],
+          "RawRestMax": [
+            1.1673136949539185,
+            0.2610000669956207,
+            1.5536571741104126
+          ],
+          "EyeSharedSkullPositions": 40,
+          "EyeTopology": [
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                0.44673752784729004,
+                0.17310400307178497,
+                1.4134743213653564
+              ]
+            },
+            {
+              "SourceBoundary": 20,
+              "ActualVisibleTriangles": 140,
+              "ActualEyeTriangles": 140,
+              "Center": [
+                0.44673752784729004,
+                -0.17310400307178497,
+                1.4134743213653564
+              ]
+            }
+          ],
+          "ActualGoldFinletTri": null,
+          "ActualAnimatedMin": [
+            -0.2733015716075897,
+            -0.27526652812957764,
+            -1.4000567197799683
+          ],
+          "ActualAnimatedMax": [
+            1.1673136949539185,
+            0.27530038356781006,
+            1.5536571741104126
+          ],
+          "ActualWeightedPoseRadius": 1.6037929081414466,
+          "Clips": [
+            {
+              "Clip": "Fish_LinedSeahorse_A_Active_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                40.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.21508146522292912,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Cruise_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                47.20000076293945
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.13984898430777926,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Escape_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                37.60000228881836
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.23201206608306124,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Recovery_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                64.80000305175781
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.07436087530789882,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Restraint_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                56.79999542236328
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.1774901417037707,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Stunned_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                77.5999984741211
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.018519681229570335,
+              "EndpointDelta": 0.0
+            },
+            {
+              "Clip": "Fish_LinedSeahorse_A_Tell_Fish_LinedSeahorse_A_Rig",
+              "FrameRange": [
+                0.8000000715255737,
+                77.5999984741211
+              ],
+              "ActualWeightedSamples": 17,
+              "MaxVertexMotion": 0.11178743104852688,
+              "EndpointDelta": 0.0
+            }
+          ],
+          "SourceOnly": true,
+          "NativeVerified": false,
+          "NoRuntimeFitClaim": true
+        }
+      ],
+      "ActualBidirectionalLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.005685325246304274,
+          "FarToNearP95": 0.0032803716603666544,
+          "MaxError": 0.01955568604171276
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.009618858806788921,
+          "FarToNearP95": 0.0022090813145041466,
+          "MaxError": 0.039518240839242935
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false
+    }
+  ],
+  "ActualRawGLBs": 21,
+  "ActualLoops": 147,
+  "WeightedPoseSamples": 2499,
+  "SourceOnly": true,
+  "NativeVerified": false
+}

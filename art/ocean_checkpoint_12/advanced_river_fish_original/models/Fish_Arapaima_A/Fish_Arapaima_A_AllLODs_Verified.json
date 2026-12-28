@@ -1,0 +1,427 @@
+{
+  "species": "ARAPAIMA",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_Arapaima_A.glb",
+      "sha256": "1bfe33de333652745f20aafa26987e6ea6ee0b8482e0c9f4004c0ade3d9e04ce",
+      "triangles": 3416,
+      "largest_mesh": 3416,
+      "mesh_count": 1,
+      "bone_count": 12,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 8526,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 10248,
+      "rest_dims_Blender_X_Y_Z": [
+        8.200000286102295,
+        3.244466781616211,
+        2.9248021841049194
+      ],
+      "rest_min": [
+        -4.100000381469727,
+        -1.622233271598816,
+        -1.4816021919250488
+      ],
+      "rest_max": [
+        4.099999904632568,
+        1.622233510017395,
+        1.4431999921798706
+      ],
+      "actual_runtime_normalize": 0.9999999651094773,
+      "max_animated_radius": 4.1827586657608435,
+      "canonical_radius_limit": 4.652956049652737,
+      "max_animated_vertical_half": 1.4816021402311739,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_Arapaima_A_Active_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6420747339865547,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.166820072126214,
+          "pose_vertical_half_studs": 1.4816021402311739
+        },
+        {
+          "clip": "Fish_Arapaima_A_Cruise_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            31.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0829780922888157,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.1762525744576,
+          "pose_vertical_half_studs": 1.4816021402311739
+        },
+        {
+          "clip": "Fish_Arapaima_A_Escape_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.759714567100406,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.164494768331724,
+          "pose_vertical_half_studs": 1.4816021402311739
+        },
+        {
+          "clip": "Fish_Arapaima_A_Recovery_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            43.19999694824219
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5804106123508344,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.181055616217309,
+          "pose_vertical_half_studs": 1.4816021402311739
+        },
+        {
+          "clip": "Fish_Arapaima_A_Restraint_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            37.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3653073159156603,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.17202323200202,
+          "pose_vertical_half_studs": 1.4816021402311739
+        },
+        {
+          "clip": "Fish_Arapaima_A_Stunned_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.14552908194597364,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.1827586657608435,
+          "pose_vertical_half_studs": 1.4816021402311739
+        },
+        {
+          "clip": "Fish_Arapaima_A_Tell_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8695323433191924,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.178605387661057,
+          "pose_vertical_half_studs": 1.4816021402311739
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Arapaima_A_LOD1.glb",
+      "sha256": "2471a6ae8f6f4053b541ce9a2014312010e80bf9f6e83eb1157baae79bdd6e7a",
+      "triangles": 2144,
+      "largest_mesh": 2144,
+      "mesh_count": 1,
+      "bone_count": 12,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 5068,
+      "max_influences": 3,
+      "max_weight_error": 4.377216100692749e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 6432,
+      "rest_dims_Blender_X_Y_Z": [
+        8.200000286102295,
+        3.244466781616211,
+        2.9244691133499146
+      ],
+      "rest_min": [
+        -4.100000381469727,
+        -1.622233271598816,
+        -1.481269121170044
+      ],
+      "rest_max": [
+        4.099999904632568,
+        1.622233510017395,
+        1.4431999921798706
+      ],
+      "actual_runtime_normalize": 0.9999999651094773,
+      "max_animated_radius": 4.1790195457421175,
+      "canonical_radius_limit": 4.652956049652737,
+      "max_animated_vertical_half": 1.4812690694877901,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_Arapaima_A_Active_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6420747339865547,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.163066636647932,
+          "pose_vertical_half_studs": 1.4812690694877901
+        },
+        {
+          "clip": "Fish_Arapaima_A_Cruise_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            31.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0829780922888157,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.172507624122567,
+          "pose_vertical_half_studs": 1.4812690694877901
+        },
+        {
+          "clip": "Fish_Arapaima_A_Escape_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.759714567100406,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.160739235179191,
+          "pose_vertical_half_studs": 1.4812690694877901
+        },
+        {
+          "clip": "Fish_Arapaima_A_Recovery_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            43.19999694824219
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5804106123508344,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.177314971797018,
+          "pose_vertical_half_studs": 1.4812690694877901
+        },
+        {
+          "clip": "Fish_Arapaima_A_Restraint_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            37.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3653073159156603,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.1682744818523885,
+          "pose_vertical_half_studs": 1.4812690694877901
+        },
+        {
+          "clip": "Fish_Arapaima_A_Stunned_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.14552908194597364,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.1790195457421175,
+          "pose_vertical_half_studs": 1.4812690694877901
+        },
+        {
+          "clip": "Fish_Arapaima_A_Tell_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8695323433191924,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.174862547855587,
+          "pose_vertical_half_studs": 1.4812690694877901
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Arapaima_A_LOD2.glb",
+      "sha256": "947d1db12a106203d787dc4c2ee5511ce6361919de45a1b82a9538b4ba8af71a",
+      "triangles": 1668,
+      "largest_mesh": 1668,
+      "mesh_count": 1,
+      "bone_count": 12,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 3892,
+      "max_influences": 3,
+      "max_weight_error": 4.377216100692749e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5004,
+      "rest_dims_Blender_X_Y_Z": [
+        8.200000286102295,
+        3.244466781616211,
+        2.922833800315857
+      ],
+      "rest_min": [
+        -4.100000381469727,
+        -1.622233271598816,
+        -1.4796338081359863
+      ],
+      "rest_max": [
+        4.099999904632568,
+        1.622233510017395,
+        1.4431999921798706
+      ],
+      "actual_runtime_normalize": 0.9999999651094773,
+      "max_animated_radius": 4.1848065349203925,
+      "canonical_radius_limit": 4.652956049652737,
+      "max_animated_vertical_half": 1.4796337565107893,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_Arapaima_A_Active_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6420747339865547,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.169059697338112,
+          "pose_vertical_half_studs": 1.4796337565107893
+        },
+        {
+          "clip": "Fish_Arapaima_A_Cruise_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            31.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0829780922888157,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.178380859247522,
+          "pose_vertical_half_studs": 1.4796337565107893
+        },
+        {
+          "clip": "Fish_Arapaima_A_Escape_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.759714567100406,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.166761487141658,
+          "pose_vertical_half_studs": 1.4796337565107893
+        },
+        {
+          "clip": "Fish_Arapaima_A_Recovery_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            43.19999694824219
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5804106123508344,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.183124914018521,
+          "pose_vertical_half_studs": 1.4796337565107893
+        },
+        {
+          "clip": "Fish_Arapaima_A_Restraint_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            37.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3653073159156603,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.174201752955418,
+          "pose_vertical_half_studs": 1.4796337565107893
+        },
+        {
+          "clip": "Fish_Arapaima_A_Stunned_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.14552908194597364,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.1848065349203925,
+          "pose_vertical_half_studs": 1.4796337565107893
+        },
+        {
+          "clip": "Fish_Arapaima_A_Tell_Fish_Arapaima_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            51.20000457763672
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8695323433191924,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 4.18070534969707,
+          "pose_vertical_half_studs": 1.4796337565107893
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.03158976323902607,
+      "lod_to_near_p95": 0.01738942414522171,
+      "max_error": 0.049512773752212524,
+      "p95_fraction_length": 0.0038524101511007405
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.04770759306848049,
+      "lod_to_near_p95": 0.016596900299191475,
+      "max_error": 0.06884921342134476,
+      "p95_fraction_length": 0.005817999154692744
+    }
+  ]
+}

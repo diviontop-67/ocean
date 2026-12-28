@@ -1,0 +1,706 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoGameplayCatalogOrSpawnChange": true,
+  "ActualGenuineFamilies": 7,
+  "ActualRawGLBs": 21,
+  "ActualLoops": 147,
+  "ActualWeightedPoseSamples": 2499,
+  "MaxRawIndividualMeshTriangles": 7272,
+  "ActualRawSpeciesVariants": [
+    {
+      "SourceVisualKey": "Fish_HammerheadShark_A",
+      "Tier": 0,
+      "GLB": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.glb",
+      "SHA256": "ce43c22958edcbfe4166507da7408652e2544916af1026e93e31d48155ee1adc",
+      "ActualTriangles": 7148,
+      "MaxSingleMeshTriangles": 7148
+    },
+    {
+      "SourceVisualKey": "Fish_HammerheadShark_A",
+      "Tier": 1,
+      "GLB": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1.glb",
+      "SHA256": "53bc7fa9d21c3ea23cda15781be7f6b9913a513bc5fffd6eb9c3e847c8efdafb",
+      "ActualTriangles": 3980,
+      "MaxSingleMeshTriangles": 3980
+    },
+    {
+      "SourceVisualKey": "Fish_HammerheadShark_A",
+      "Tier": 2,
+      "GLB": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2.glb",
+      "SHA256": "1f5cbc691b931c6e9d9a880909ac845942c7a34e990690ddad0fd149e733efb3",
+      "ActualTriangles": 2664,
+      "MaxSingleMeshTriangles": 2664
+    },
+    {
+      "SourceVisualKey": "Fish_LeopardShark_A",
+      "Tier": 0,
+      "GLB": "models/Fish_LeopardShark_A/Fish_LeopardShark_A.glb",
+      "SHA256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+      "ActualTriangles": 6080,
+      "MaxSingleMeshTriangles": 6080
+    },
+    {
+      "SourceVisualKey": "Fish_LeopardShark_A",
+      "Tier": 1,
+      "GLB": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1.glb",
+      "SHA256": "012638a43eb1c094c2da2ab2bc9683f8c1298f6200991efbdea9709a86cdc765",
+      "ActualTriangles": 3172,
+      "MaxSingleMeshTriangles": 3172
+    },
+    {
+      "SourceVisualKey": "Fish_LeopardShark_A",
+      "Tier": 2,
+      "GLB": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2.glb",
+      "SHA256": "e19486142720e917556234bd8155df4f2aa6f6b273b282c2d7227f963c04fe11",
+      "ActualTriangles": 2080,
+      "MaxSingleMeshTriangles": 2080
+    },
+    {
+      "SourceVisualKey": "Fish_GiantMantaRay_A",
+      "Tier": 0,
+      "GLB": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.glb",
+      "SHA256": "ac334912f7dec28007d612c707f1cbd0db2ce17fc6454ea2574efe3461bba77f",
+      "ActualTriangles": 4944,
+      "MaxSingleMeshTriangles": 4944
+    },
+    {
+      "SourceVisualKey": "Fish_GiantMantaRay_A",
+      "Tier": 1,
+      "GLB": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1.glb",
+      "SHA256": "250db2587f254ddcc4b8542897fdf27e184df15dc8bca25ee6bd5fcf98b793e2",
+      "ActualTriangles": 2820,
+      "MaxSingleMeshTriangles": 2820
+    },
+    {
+      "SourceVisualKey": "Fish_GiantMantaRay_A",
+      "Tier": 2,
+      "GLB": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2.glb",
+      "SHA256": "fb0dc47360b906f16f5d98ac8d4bee55aaa4f78834cdb08d990b6eb25d061fa0",
+      "ActualTriangles": 1896,
+      "MaxSingleMeshTriangles": 1896
+    },
+    {
+      "SourceVisualKey": "Fish_BluefinTuna_A",
+      "Tier": 0,
+      "GLB": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.glb",
+      "SHA256": "78e78a79cb6e83529316c8aee1046830ee030bae94b4f15f6a8362510441ab6c",
+      "ActualTriangles": 7272,
+      "MaxSingleMeshTriangles": 7272
+    },
+    {
+      "SourceVisualKey": "Fish_BluefinTuna_A",
+      "Tier": 1,
+      "GLB": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1.glb",
+      "SHA256": "41f1c0e45c6a8b63dba1ea22b8e07b63def761fdea07ef994c8b8dae17e09c64",
+      "ActualTriangles": 4080,
+      "MaxSingleMeshTriangles": 4080
+    },
+    {
+      "SourceVisualKey": "Fish_BluefinTuna_A",
+      "Tier": 2,
+      "GLB": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2.glb",
+      "SHA256": "e103dcb14b1fb0db6c03257cf878ef00d8268abcafdca42ba27420b0ed7fbfc9",
+      "ActualTriangles": 2844,
+      "MaxSingleMeshTriangles": 2844
+    },
+    {
+      "SourceVisualKey": "Fish_GreatBarracuda_A",
+      "Tier": 0,
+      "GLB": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.glb",
+      "SHA256": "123d788f293229949e6801aa1b2a823adb898d4a4a3136a972b6c0871d80e16b",
+      "ActualTriangles": 6080,
+      "MaxSingleMeshTriangles": 6080
+    },
+    {
+      "SourceVisualKey": "Fish_GreatBarracuda_A",
+      "Tier": 1,
+      "GLB": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1.glb",
+      "SHA256": "3ad3712d260c937a7954d12cbe000ab577eca4a180fa1fdcb136c222d7d7e286",
+      "ActualTriangles": 3352,
+      "MaxSingleMeshTriangles": 3352
+    },
+    {
+      "SourceVisualKey": "Fish_GreatBarracuda_A",
+      "Tier": 2,
+      "GLB": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2.glb",
+      "SHA256": "d7d17ccfdb64ed1ca8fb37491c2545d0ba1ef58ed595267b9b5cc09ee3debe44",
+      "ActualTriangles": 2080,
+      "MaxSingleMeshTriangles": 2080
+    },
+    {
+      "SourceVisualKey": "Fish_NassauGrouper_A",
+      "Tier": 0,
+      "GLB": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.glb",
+      "SHA256": "143e33ad1331e598b920ddbd9f1526c30555528dcc89468363d19d2edc9a9ec2",
+      "ActualTriangles": 5612,
+      "MaxSingleMeshTriangles": 5612
+    },
+    {
+      "SourceVisualKey": "Fish_NassauGrouper_A",
+      "Tier": 1,
+      "GLB": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1.glb",
+      "SHA256": "c8125e039d5ff0afe196ba8032467ea832c1ba6d27daf6b5beb48f8d836bdbc3",
+      "ActualTriangles": 3092,
+      "MaxSingleMeshTriangles": 3092
+    },
+    {
+      "SourceVisualKey": "Fish_NassauGrouper_A",
+      "Tier": 2,
+      "GLB": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2.glb",
+      "SHA256": "dee6899f2a482c8d62ede99b2afc5f18c2365be8196e1dc383683fff145041a5",
+      "ActualTriangles": 2000,
+      "MaxSingleMeshTriangles": 2000
+    },
+    {
+      "SourceVisualKey": "Fish_LinedSeahorse_A",
+      "Tier": 0,
+      "GLB": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.glb",
+      "SHA256": "0bb9fd4686ceda64b53245e0e3994bc1f48b187eea0457a5ec9ee8f7f9a1308e",
+      "ActualTriangles": 5248,
+      "MaxSingleMeshTriangles": 5248
+    },
+    {
+      "SourceVisualKey": "Fish_LinedSeahorse_A",
+      "Tier": 1,
+      "GLB": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1.glb",
+      "SHA256": "5154f93929930d5d913c004cf10483d36af26a3a8f7b4b05ea9b64c0fc5455d3",
+      "ActualTriangles": 3092,
+      "MaxSingleMeshTriangles": 3092
+    },
+    {
+      "SourceVisualKey": "Fish_LinedSeahorse_A",
+      "Tier": 2,
+      "GLB": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2.glb",
+      "SHA256": "b0f1ee18899d2499450ceb6a3e834bd459b52c0579062a197052bbb5e6ad7acf",
+      "ActualTriangles": 1868,
+      "MaxSingleMeshTriangles": 1868
+    }
+  ],
+  "ExactActualGeometryProofSHA256": "42273a668077714d303cdf85fc50670923612cfcf0f181b04f1f507114768603",
+  "Rows": [
+    {
+      "Path": "README.md",
+      "SHA256": "540f9e0e376c4a0863c42909855fe1d6019b8a9c4806b7706cdce65305448411",
+      "Bytes": 3078
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.blend",
+      "SHA256": "2d6e3301db430e90fe6522216a988a5a19a33ee43b6036ffd19ea8ea7824bd1e",
+      "Bytes": 408780
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.glb",
+      "SHA256": "78e78a79cb6e83529316c8aee1046830ee030bae94b4f15f6a8362510441ab6c",
+      "Bytes": 1169396
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_ActualFreshVerification.json",
+      "SHA256": "3b47e0a36456c12b369f12f14e7c81e715cf64f3ea9e140698311f2f3a29964e",
+      "Bytes": 3624
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_AllThreeActualVerification.json",
+      "SHA256": "479677c4b9bfafd6b1c02b81b625a6adca642ea4d87c062f2208daa318dcc3b6",
+      "Bytes": 13244
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_BaseColor.png",
+      "SHA256": "24ac4d30c3cb7c524a7f12f4aac53de4208b48630677999bf85c5e1df1051c10",
+      "Bytes": 24966
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1.glb",
+      "SHA256": "41f1c0e45c6a8b63dba1ea22b8e07b63def761fdea07ef994c8b8dae17e09c64",
+      "Bytes": 699652
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "9559bf12be15c4a7739214d81205045195001c1d468a3b198e2020a618ca5843",
+      "Bytes": 3626
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD1_stats.json",
+      "SHA256": "2df1ca9543b9188c8dca1b160d58af792f7a32ded124483c8c2dbcfab361b245",
+      "Bytes": 2199
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2.glb",
+      "SHA256": "e103dcb14b1fb0db6c03257cf878ef00d8268abcafdca42ba27420b0ed7fbfc9",
+      "Bytes": 510124
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "47d4976bb2948a6c06ca61a2c16e6ffca45296be50fb9d19b09ae9ec94e9dd35",
+      "Bytes": 3622
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_LOD2_stats.json",
+      "SHA256": "6849885cffb5e986a53c448eeeff66db5c346108bae9cce44feed116d57a56ff",
+      "Bytes": 2199
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_manifest.json",
+      "SHA256": "263ac14d57a40ce1a27edb9b31546c2b64e7b5501125257d11ff199c7ad4f49a",
+      "Bytes": 8076
+    },
+    {
+      "Path": "models/Fish_BluefinTuna_A/Fish_BluefinTuna_A_stats.json",
+      "SHA256": "2c115bfe42d773d2f51a7540500094192cfc6c9e410452362ed2f1f4e0a32445",
+      "Bytes": 2194
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.blend",
+      "SHA256": "292d44cc779ad4602a952adc0407fd47088be69a4fa28b5fd97a5b851950994a",
+      "Bytes": 511756
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.glb",
+      "SHA256": "ac334912f7dec28007d612c707f1cbd0db2ce17fc6454ea2574efe3461bba77f",
+      "Bytes": 908600
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_ActualFreshVerification.json",
+      "SHA256": "2292f3dd3244e722552ca14f22478145d0083279ea6ee0c5897ca0fd2c1ae8a4",
+      "Bytes": 3661
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_AllThreeActualVerification.json",
+      "SHA256": "15382c2130affe6e912c6c1e6e2629b62881e42d7089f0c4f9113de6e6a1f036",
+      "Bytes": 13352
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_BaseColor.png",
+      "SHA256": "341b65aebe5c6e8c4eae3ae229f2c1a007d87ae9c1682c6bcbd8afaf0ec33d10",
+      "Bytes": 26141
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1.glb",
+      "SHA256": "250db2587f254ddcc4b8542897fdf27e184df15dc8bca25ee6bd5fcf98b793e2",
+      "Bytes": 586196
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "4ac04e85e0b17dbde89c15a60857787145c513d403460df5e545d7e2ef66426f",
+      "Bytes": 3662
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD1_stats.json",
+      "SHA256": "d274d70775a61480b8ed8fac661f68f46cf1fcfd2718fc23bbaa9284e9070732",
+      "Bytes": 2239
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2.glb",
+      "SHA256": "fb0dc47360b906f16f5d98ac8d4bee55aaa4f78834cdb08d990b6eb25d061fa0",
+      "Bytes": 444828
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "22932a6447ea8708686b5e9d75c09b2c8dad74fd1a792df982ef976e59c74007",
+      "Bytes": 3664
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_LOD2_stats.json",
+      "SHA256": "06759798eadb790d89df7f56924e99fb09a1ed699646ebf87a435af0ee3eab5e",
+      "Bytes": 2237
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_manifest.json",
+      "SHA256": "44a84b3414bbe34a022a6570ad41518362dd119864c5dd1749ed8e06368b309e",
+      "Bytes": 8179
+    },
+    {
+      "Path": "models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A_stats.json",
+      "SHA256": "766b810a349c7018dd57e341f3da8a872a621b98e4155f442377c01448e205bd",
+      "Bytes": 2233
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.blend",
+      "SHA256": "3bf224a3c2f73b129b8a248cf5ec1273bf4a09c4e61f993e00e7560400debb48",
+      "Bytes": 426559
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.glb",
+      "SHA256": "123d788f293229949e6801aa1b2a823adb898d4a4a3136a972b6c0871d80e16b",
+      "Bytes": 1040632
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_ActualFreshVerification.json",
+      "SHA256": "debb222c34b42f7c2908a23180bf4ac10302ce24fe07924b5b4e440f54c4ebde",
+      "Bytes": 3667
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_AllThreeActualVerification.json",
+      "SHA256": "760fdbca39b468cae25c0086d8e569aa165d3183129f9602ddea3fa59e879af2",
+      "Bytes": 13382
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_BaseColor.png",
+      "SHA256": "f2bbb6d242b4fc072747120c2be8c49623a234e24d1f1f0a724323c7777a7999",
+      "Bytes": 44395
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1.glb",
+      "SHA256": "3ad3712d260c937a7954d12cbe000ab577eca4a180fa1fdcb136c222d7d7e286",
+      "Bytes": 617936
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "3a9dfe246113c2ac18de62efb0727a9380bf28c2b31c1d26a08bab37ac53ca92",
+      "Bytes": 3673
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD1_stats.json",
+      "SHA256": "05cb3ec772113673a4e3e65a6c30d2e022418106eca4aecebda27710f4f77a6f",
+      "Bytes": 2261
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2.glb",
+      "SHA256": "d7d17ccfdb64ed1ca8fb37491c2545d0ba1ef58ed595267b9b5cc09ee3debe44",
+      "Bytes": 443592
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "4f0d94494cf7bc8fe5b6098c8da3f281a10f13fd7ca25bc4d55f45a81b680147",
+      "Bytes": 3674
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_LOD2_stats.json",
+      "SHA256": "2a829c172275bf6dd15a3a0dc8dba107902b2541166f66cc8a5c5b092e569f36",
+      "Bytes": 2258
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_manifest.json",
+      "SHA256": "e2d93e9c225d9b34f2018cd6c5a54833a2a884220197535ec44ec9dca90d034e",
+      "Bytes": 8275
+    },
+    {
+      "Path": "models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A_stats.json",
+      "SHA256": "3658421b96706c6279bf8a2d8b8bd154f89a9932a49cd34769b013110af94e4b",
+      "Bytes": 2255
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.blend",
+      "SHA256": "a53d449039c00a576e53014d269dbe6fa3818ff65fd547c8d001ea2087c22504",
+      "Bytes": 498654
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.glb",
+      "SHA256": "ce43c22958edcbfe4166507da7408652e2544916af1026e93e31d48155ee1adc",
+      "Bytes": 1237856
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_ActualFreshVerification.json",
+      "SHA256": "06612260ba3e8ac280bf3a91b5f901a87f5089e79758347172ae6ecd3f98cedb",
+      "Bytes": 3632
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_AllThreeActualVerification.json",
+      "SHA256": "3463011704b4f93c566e2391c8a6bac471e19bb4bc01be99af237c375528614c",
+      "Bytes": 13275
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_BaseColor.png",
+      "SHA256": "c621213c25d69cf02497f4db149d9c466bd7e3d0bf12130ac5c6311776b61a7a",
+      "Bytes": 30412
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1.glb",
+      "SHA256": "53bc7fa9d21c3ea23cda15781be7f6b9913a513bc5fffd6eb9c3e847c8efdafb",
+      "Bytes": 733732
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "55972662807be9a8554a322b1128b1800a78ebc0511d830b20b7e8bfb64c828a",
+      "Bytes": 3635
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD1_stats.json",
+      "SHA256": "4d82e87837ccf98bdccf1aee0acfc4c787208c3150a285bbc8e44c228a50cea4",
+      "Bytes": 2202
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2.glb",
+      "SHA256": "1f5cbc691b931c6e9d9a880909ac845942c7a34e990690ddad0fd149e733efb3",
+      "Bytes": 546740
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "68195c51ed762c1b24fa96b39eb537b19e418ff5ee29b789ada04aa0a9a65958",
+      "Bytes": 3631
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_LOD2_stats.json",
+      "SHA256": "d3475ee19b8706568b00cbc3d00739cdac2a2fe066070f87bc2a222ad4ea922c",
+      "Bytes": 2203
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_manifest.json",
+      "SHA256": "b4f25ff6d6d2e9c8441ddd00de93fad0a8d3b867fdb1c5bea86bece743e76d4d",
+      "Bytes": 8111
+    },
+    {
+      "Path": "models/Fish_HammerheadShark_A/Fish_HammerheadShark_A_stats.json",
+      "SHA256": "2cc76760fa42e5ddbd65a8ed2d2217c16e2fff1297f1ceb07ffa03ac279aa60f",
+      "Bytes": 2199
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A.blend",
+      "SHA256": "fbb8f1efeef9bf91744e5f7de086cfd5e55c9f9b44d50f42875c20a2cb7b6888",
+      "Bytes": 483319
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A.glb",
+      "SHA256": "a4237c8a1aecb604498632782d01051b3c2331f76f51902d105472ee29d0abf3",
+      "Bytes": 1080196
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_ActualFreshVerification.json",
+      "SHA256": "362fac9faae2c126b5c821bbe3addd0a2985655815657777710a99a6aa2e7728",
+      "Bytes": 3624
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_AllThreeActualVerification.json",
+      "SHA256": "4efbf2533785d76caf3407d980ca7ef853aafda88adc79fbe08962765c931e16",
+      "Bytes": 13253
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_BaseColor.png",
+      "SHA256": "db712d1bf956874eee396d6c85d2395591b16046a342a4ae5a77d8266deaa4ef",
+      "Bytes": 75667
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1.glb",
+      "SHA256": "012638a43eb1c094c2da2ab2bc9683f8c1298f6200991efbdea9709a86cdc765",
+      "Bytes": 653164
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "578ffe400925539a8dbd416934e8ace0868ad3a3c31f2f379cfe62dfcbd6906e",
+      "Bytes": 3628
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD1_stats.json",
+      "SHA256": "898df6b3d6be90b03c267e418c675b20e3cef514813572e35f97640a60e09f70",
+      "Bytes": 2204
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2.glb",
+      "SHA256": "e19486142720e917556234bd8155df4f2aa6f6b273b282c2d7227f963c04fe11",
+      "Bytes": 483228
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "878b0bbe76d2d19cb0ee474e46da2bdb5c5a1dd62552b1c10d3514bb0cce58e4",
+      "Bytes": 3629
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_LOD2_stats.json",
+      "SHA256": "aa3c241d581b7587b5c565bb2f3250dacf1b4705b01692cd02c45b89f94e08dd",
+      "Bytes": 2203
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_manifest.json",
+      "SHA256": "ea80227046a17a4a564ca21aba0d18334fe96853d381c0e5ceaca8a752b792f2",
+      "Bytes": 8138
+    },
+    {
+      "Path": "models/Fish_LeopardShark_A/Fish_LeopardShark_A_stats.json",
+      "SHA256": "f2d8d80456c2ab86e890c9b76b7336161441ebff8290c724149d70bca263f6f4",
+      "Bytes": 2229
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.blend",
+      "SHA256": "2b05dae3cae1fef587e0d5ba816d0c6bff81eb239c94dd5f3412994b4281c116",
+      "Bytes": 746448
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.glb",
+      "SHA256": "0bb9fd4686ceda64b53245e0e3994bc1f48b187eea0457a5ec9ee8f7f9a1308e",
+      "Bytes": 1107092
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_ActualFreshVerification.json",
+      "SHA256": "c1c2588000885fbf3ad52c97f839943de91536627c7b02e3966ce7dee4eed4b7",
+      "Bytes": 3648
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_AllThreeActualVerification.json",
+      "SHA256": "b4ccf1cd81f25d5fce80838ac8cdd483f01f17452c449b4ed8dc5e1d84f3b44f",
+      "Bytes": 13294
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_BaseColor.png",
+      "SHA256": "537353e64aaaea9fa07c768118e2219ec6ed28b5d38242b02fafd365ea911343",
+      "Bytes": 226107
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1.glb",
+      "SHA256": "5154f93929930d5d913c004cf10483d36af26a3a8f7b4b05ea9b64c0fc5455d3",
+      "Bytes": 775808
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "d16d0d0adaa3859f2e94f4d2b9c3ca49accea5a2e0be998ccd80af875f5ef9af",
+      "Bytes": 3654
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD1_stats.json",
+      "SHA256": "57978a0bb79d2cb00275068ae62903a355949a3738ad19117d9696c33fb6ec5f",
+      "Bytes": 2200
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2.glb",
+      "SHA256": "b0f1ee18899d2499450ceb6a3e834bd459b52c0579062a197052bbb5e6ad7acf",
+      "Bytes": 606900
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "b9a4eff9c99aaeac02216c9587c8d74be8844c2b0a6cd6ccafadb67012e1cc60",
+      "Bytes": 3655
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_LOD2_stats.json",
+      "SHA256": "a3b49bb825df537c1288b5fb441fb5354d7a8282359f31db6e8b398f3fb2c767",
+      "Bytes": 2202
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_manifest.json",
+      "SHA256": "3ec04a8bf67a26038a65cddec618fa22177011133cc5995095a575999b988bde",
+      "Bytes": 8066
+    },
+    {
+      "Path": "models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A_stats.json",
+      "SHA256": "d65b47e93d69a7ae1318ed61f04188720064221bf63feebca2944e2867c53405",
+      "Bytes": 2196
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.blend",
+      "SHA256": "1334e74175d073807c32309009c93c199fb47826592c01bce5c25284a42e7990",
+      "Bytes": 458045
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.glb",
+      "SHA256": "143e33ad1331e598b920ddbd9f1526c30555528dcc89468363d19d2edc9a9ec2",
+      "Bytes": 1010172
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_ActualFreshVerification.json",
+      "SHA256": "323546751e46f7bc262e62b704c6a2559e23bee589072eb0d5a42d8acef2d01d",
+      "Bytes": 3676
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_AllThreeActualVerification.json",
+      "SHA256": "47d358eb26b4a18f1265fc6edcb4a87c1a43b3c9212697c50ba5d83e906a3ab3",
+      "Bytes": 13389
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_BaseColor.png",
+      "SHA256": "b4653a359dcb4fc91e1c3deaafb6cbaded2e082cd9030d40f672e836d4e43b4c",
+      "Bytes": 66902
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1.glb",
+      "SHA256": "c8125e039d5ff0afe196ba8032467ea832c1ba6d27daf6b5beb48f8d836bdbc3",
+      "Bytes": 618724
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1_ActualFreshVerification.json",
+      "SHA256": "7ed480e2759715cdd47b6e4f11b3ccbc26bbd0e39bea2cfb94279ddbbfb248d7",
+      "Bytes": 3676
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD1_stats.json",
+      "SHA256": "32a2e610b26037c44ecefcf6c5411c330588ae4692456b322a7332c9888ef503",
+      "Bytes": 2219
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2.glb",
+      "SHA256": "dee6899f2a482c8d62ede99b2afc5f18c2365be8196e1dc383683fff145041a5",
+      "Bytes": 460224
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2_ActualFreshVerification.json",
+      "SHA256": "6ac6b180a12ff776c5274026730973ebd4d7957db8782f94cd7a24e640df1613",
+      "Bytes": 3677
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_LOD2_stats.json",
+      "SHA256": "da09da26888a1c22a13f638cdb87ee88b41d952d51e274827e1695450394ff23",
+      "Bytes": 2212
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_manifest.json",
+      "SHA256": "8681a4c012be741d09757de8097ec3ddc2dec5d0258d9d359f2501cf3fe90efa",
+      "Bytes": 8140
+    },
+    {
+      "Path": "models/Fish_NassauGrouper_A/Fish_NassauGrouper_A_stats.json",
+      "SHA256": "ffeb60208bd763fb2bcf9b3fca1bad5a4b57c2bfc3bfea344e7a03db8b375914",
+      "Bytes": 2216
+    },
+    {
+      "Path": "previews/MarineAdvanced_ActualLabeledContact.png",
+      "SHA256": "73dcc0f32cce4a000bdb5e965acc2966a642cb4814f714b1bad6fb10591b6787",
+      "Bytes": 884556
+    },
+    {
+      "Path": "previews/MarineAdvanced_ActualRawContact.png",
+      "SHA256": "43c73a946e88e79a9162572f06bfa7a2ccf915dd32853f8285eff83783f7e873",
+      "Bytes": 2483879
+    },
+    {
+      "Path": "reports/MARINE_ADVANCED_ACTUAL_SOURCE_PROOF.json",
+      "SHA256": "42273a668077714d303cdf85fc50670923612cfcf0f181b04f1f507114768603",
+      "Bytes": 106881
+    },
+    {
+      "Path": "reports/MarineAdvanced_ActualLabeledContactProof.json",
+      "SHA256": "a44fb75adc3ef12c1fd168ebdd21f9985dd16757fce6a27af58f687f2407f970",
+      "Bytes": 361
+    },
+    {
+      "Path": "reports/MarineAdvanced_ActualPreviewSource.json",
+      "SHA256": "ae269d6afd06592ae3674b0496706f8cf1b7555b811ca32c3a66a29bf1a2ddca",
+      "Bytes": 3821
+    },
+    {
+      "Path": "source/build_creatures.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "Path": "source/build_marine_advanced.py",
+      "SHA256": "536b68663f62b97bce91080fef0ce52f457e471e13a51daa7a48aecc14f960d6",
+      "Bytes": 22314
+    },
+    {
+      "Path": "source/label_marine_actual.py",
+      "SHA256": "c06114dc90f1947aefc16a5fbe376a743688465667048d328222e956d37dde93",
+      "Bytes": 1670
+    },
+    {
+      "Path": "source/render_marine_actual.py",
+      "SHA256": "5f475e047dd43377cf01fecce61ba2c6d7d0d21131ae15c9bdda93243923bdef",
+      "Bytes": 4072
+    },
+    {
+      "Path": "source/verify_creatures.py",
+      "SHA256": "47a6df80465b5e5c17b1fc2fd3534e532269027af88ff46482df1171f363eb56",
+      "Bytes": 8986
+    },
+    {
+      "Path": "source/verify_eye_topology.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    },
+    {
+      "Path": "source/verify_marine_advanced.py",
+      "SHA256": "40b72df2ab54b2efed6ac45911f471040bb44c5576b0b5a40f05080b39c11d9d",
+      "Bytes": 8862
+    }
+  ],
+  "FileCount": 104,
+  "Bytes": 23640514,
+  "Exclude": "Draft backups, logs, bytecode and unrelated aquarium or source work."
+}

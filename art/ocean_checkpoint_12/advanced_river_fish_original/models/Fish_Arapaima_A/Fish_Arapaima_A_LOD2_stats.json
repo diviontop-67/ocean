@@ -1,0 +1,76 @@
+{
+  "triangles": 1668,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 1,
+  "animations": [
+    "Fish_Arapaima_A_Active",
+    "Fish_Arapaima_A_Cruise",
+    "Fish_Arapaima_A_Escape",
+    "Fish_Arapaima_A_Recovery",
+    "Fish_Arapaima_A_Restraint",
+    "Fish_Arapaima_A_Stunned",
+    "Fish_Arapaima_A_Tell"
+  ],
+  "bytes": 372748,
+  "sha256": "947d1db12a106203d787dc4c2ee5511ce6361919de45a1b82a9538b4ba8af71a",
+  "variant": "Fish_Arapaima_A_LOD2",
+  "restBounds": {
+    "min": [
+      -4.099999904632568,
+      -1.622233271598816,
+      -1.4796338081359863
+    ],
+    "max": [
+      4.099999904632568,
+      1.622233271598816,
+      1.4431999921798706
+    ],
+    "dimensions": [
+      8.199999809265137,
+      3.244466543197632,
+      2.922833800315857
+    ]
+  },
+  "periods": {
+    "Fish_Arapaima_A_Cruise": 1.2666666666666666,
+    "Fish_Arapaima_A_Tell": 2.1,
+    "Fish_Arapaima_A_Active": 1.1,
+    "Fish_Arapaima_A_Escape": 1.0,
+    "Fish_Arapaima_A_Recovery": 1.7666666666666666,
+    "Fish_Arapaima_A_Stunned": 2.1,
+    "Fish_Arapaima_A_Restraint": 1.5333333333333334
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        3.017246723175049,
+        0.8840897083282471,
+        0.43289318680763245
+      ],
+      "outwardNormal": [
+        0.17911985516548157,
+        0.8335598707199097,
+        0.5225839614868164
+      ],
+      "sharedBoundaryVertexCount": 12
+    },
+    {
+      "surfacePoint": [
+        3.017246723175049,
+        -0.8840897083282471,
+        0.43289318680763245
+      ],
+      "outwardNormal": [
+        0.17911985516548157,
+        -0.8335598707199097,
+        0.5225839614868164
+      ],
+      "sharedBoundaryVertexCount": 12
+    }
+  ],
+  "originalReference": "Smithsonian National Zoo, Arapaima gigas, heavily built fish with broad head and long posterior dorsal and anal fins, dark olive front and red rear https://nationalzoo.si.edu/animals/arapaima",
+  "noPBRScaleTexture": true
+}

@@ -1,0 +1,485 @@
+{
+  "Key": "Fish_BluefinTuna_A",
+  "Species": "BluefinTuna",
+  "CommonName": "Bluefin Tuna",
+  "Variants": [
+    {
+      "File": "Fish_BluefinTuna_A.glb",
+      "SHA256": "78e78a79cb6e83529316c8aee1046830ee030bae94b4f15f6a8362510441ab6c",
+      "Tier": 0,
+      "ActualTriangles": 7272,
+      "MaxSingleMeshTriangles": 7272,
+      "RealSkinCount": 1,
+      "ActualBoneNames": [
+        "Anal",
+        "Dorsal",
+        "DorsalRear",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "UVLoops": 21816,
+      "WeightedVertices": 18729,
+      "MaxInfluences": 3,
+      "MaxWeightError": 6.705522537231445e-08,
+      "ActualRestDimensions": [
+        6.797383069992065,
+        2.563573479652405,
+        3.0735998153686523
+      ],
+      "RawRestMin": [
+        -3.397382974624634,
+        -1.2817866802215576,
+        -1.4620000123977661
+      ],
+      "RawRestMax": [
+        3.4000000953674316,
+        1.2817867994308472,
+        1.6115998029708862
+      ],
+      "EyeSharedSkullPositions": 56,
+      "EyeTopology": [
+        {
+          "SourceBoundary": 28,
+          "ActualVisibleTriangles": 196,
+          "ActualEyeTriangles": 196,
+          "Center": [
+            2.568814516067505,
+            0.5661911964416504,
+            0.23351463675498962
+          ]
+        },
+        {
+          "SourceBoundary": 28,
+          "ActualVisibleTriangles": 196,
+          "ActualEyeTriangles": 196,
+          "Center": [
+            2.568814516067505,
+            -0.5661911964416504,
+            0.23351463675498962
+          ]
+        }
+      ],
+      "ActualGoldFinletTri": 1104,
+      "ActualAnimatedMin": [
+        -3.3971920013427734,
+        -1.3335602283477783,
+        -1.4620000123977661
+      ],
+      "ActualAnimatedMax": [
+        3.4000000953674316,
+        1.3341635465621948,
+        1.6116058826446533
+      ],
+      "ActualWeightedPoseRadius": 3.6985586136415933,
+      "Clips": [
+        {
+          "Clip": "Fish_BluefinTuna_A_Active_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 1.0058129280224941,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Cruise_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            20.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.6594398352377162,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Escape_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            16.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 1.0798270086793467,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Recovery_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.35363990023814385,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Restraint_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            24.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.8345065622220664,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Stunned_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            32.79999923706055
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.08858300529626474,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Tell_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            32.79999923706055
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.5299764703945388,
+          "EndpointDelta": 0.0
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "NoRuntimeFitClaim": true
+    },
+    {
+      "File": "Fish_BluefinTuna_A_LOD1.glb",
+      "SHA256": "41f1c0e45c6a8b63dba1ea22b8e07b63def761fdea07ef994c8b8dae17e09c64",
+      "Tier": 1,
+      "ActualTriangles": 4080,
+      "MaxSingleMeshTriangles": 4080,
+      "RealSkinCount": 1,
+      "ActualBoneNames": [
+        "Anal",
+        "Dorsal",
+        "DorsalRear",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "UVLoops": 12240,
+      "WeightedVertices": 10070,
+      "MaxInfluences": 3,
+      "MaxWeightError": 8.66129994392395e-08,
+      "ActualRestDimensions": [
+        6.7990381717681885,
+        2.550209641456604,
+        3.0735998153686523
+      ],
+      "RawRestMin": [
+        -3.399038076400757,
+        -1.2751047611236572,
+        -1.4620000123977661
+      ],
+      "RawRestMax": [
+        3.4000000953674316,
+        1.2751048803329468,
+        1.6115998029708862
+      ],
+      "EyeSharedSkullPositions": 40,
+      "EyeTopology": [
+        {
+          "SourceBoundary": 20,
+          "ActualVisibleTriangles": 140,
+          "ActualEyeTriangles": 140,
+          "Center": [
+            2.568814516067505,
+            0.5661911964416504,
+            0.23351463675498962
+          ]
+        },
+        {
+          "SourceBoundary": 20,
+          "ActualVisibleTriangles": 140,
+          "ActualEyeTriangles": 140,
+          "Center": [
+            2.568814516067505,
+            -0.5661911964416504,
+            0.23351463675498962
+          ]
+        }
+      ],
+      "ActualGoldFinletTri": 816,
+      "ActualAnimatedMin": [
+        -3.3988468647003174,
+        -1.3256901502609253,
+        -1.4620000123977661
+      ],
+      "ActualAnimatedMax": [
+        3.4000000953674316,
+        1.3262207508087158,
+        1.6116058826446533
+      ],
+      "ActualWeightedPoseRadius": 3.6961263094170773,
+      "Clips": [
+        {
+          "Clip": "Fish_BluefinTuna_A_Active_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 1.0064774013535014,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Cruise_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            20.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.6598749021306769,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Escape_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            16.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 1.080539850851103,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Recovery_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.3538733742550215,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Restraint_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            24.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.8350576620993503,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Stunned_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            32.79999923706055
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.08864150011493913,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Tell_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            32.79999923706055
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.5303265334798893,
+          "EndpointDelta": 0.0
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "NoRuntimeFitClaim": true
+    },
+    {
+      "File": "Fish_BluefinTuna_A_LOD2.glb",
+      "SHA256": "e103dcb14b1fb0db6c03257cf878ef00d8268abcafdca42ba27420b0ed7fbfc9",
+      "Tier": 2,
+      "ActualTriangles": 2844,
+      "MaxSingleMeshTriangles": 2844,
+      "RealSkinCount": 1,
+      "ActualBoneNames": [
+        "Anal",
+        "Dorsal",
+        "DorsalRear",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "UVLoops": 8532,
+      "WeightedVertices": 6568,
+      "MaxInfluences": 3,
+      "MaxWeightError": 4.377216100692749e-08,
+      "ActualRestDimensions": [
+        6.791853666305542,
+        2.57040011882782,
+        3.073599696159363
+      ],
+      "RawRestMin": [
+        -3.3918535709381104,
+        -1.2851999998092651,
+        -1.4620000123977661
+      ],
+      "RawRestMax": [
+        3.4000000953674316,
+        1.2852001190185547,
+        1.6115996837615967
+      ],
+      "EyeSharedSkullPositions": 40,
+      "EyeTopology": [
+        {
+          "SourceBoundary": 20,
+          "ActualVisibleTriangles": 140,
+          "ActualEyeTriangles": 140,
+          "Center": [
+            2.568814516067505,
+            0.5661911964416504,
+            0.23351463675498962
+          ]
+        },
+        {
+          "SourceBoundary": 20,
+          "ActualVisibleTriangles": 140,
+          "ActualEyeTriangles": 140,
+          "Center": [
+            2.568814516067505,
+            -0.5661911964416504,
+            0.23351463675498962
+          ]
+        }
+      ],
+      "ActualGoldFinletTri": 672,
+      "ActualAnimatedMin": [
+        -3.391663074493408,
+        -1.3388214111328125,
+        -1.4620000123977661
+      ],
+      "ActualAnimatedMax": [
+        3.4000000953674316,
+        1.3395452499389648,
+        1.6116057634353638
+      ],
+      "ActualWeightedPoseRadius": 3.6803977294907475,
+      "Clips": [
+        {
+          "Clip": "Fish_BluefinTuna_A_Active_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 1.003592670117648,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Cruise_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            20.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.6579863817348981,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Escape_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            16.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 1.0774456986161196,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Recovery_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            27.200000762939453
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.3528598623399972,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Restraint_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            24.0
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.8326655121419148,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Stunned_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            32.79999923706055
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.08838756590551088,
+          "EndpointDelta": 0.0
+        },
+        {
+          "Clip": "Fish_BluefinTuna_A_Tell_Fish_BluefinTuna_A_Rig",
+          "FrameRange": [
+            0.8000000715255737,
+            32.79999923706055
+          ],
+          "ActualWeightedSamples": 17,
+          "MaxVertexMotion": 0.5288070062621676,
+          "EndpointDelta": 0.0
+        }
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "NoRuntimeFitClaim": true
+    }
+  ],
+  "ActualBidirectionalLODSurface": [
+    {
+      "Tier": 1,
+      "NearToFarP95": 0.014605967327952385,
+      "FarToNearP95": 0.007814335636794567,
+      "MaxError": 0.031140636652708054
+    },
+    {
+      "Tier": 2,
+      "NearToFarP95": 0.024102002382278442,
+      "FarToNearP95": 0.0075010196305811405,
+      "MaxError": 0.037391532212495804
+    }
+  ],
+  "SourceOnly": true,
+  "NativeVerified": false
+}

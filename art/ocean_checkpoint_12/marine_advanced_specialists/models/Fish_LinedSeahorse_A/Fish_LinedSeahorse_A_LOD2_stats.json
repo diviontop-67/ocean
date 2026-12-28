@@ -1,0 +1,91 @@
+{
+  "triangles": 1868,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 1,
+  "animations": [
+    "Fish_LinedSeahorse_A_Active",
+    "Fish_LinedSeahorse_A_Cruise",
+    "Fish_LinedSeahorse_A_Escape",
+    "Fish_LinedSeahorse_A_Recovery",
+    "Fish_LinedSeahorse_A_Restraint",
+    "Fish_LinedSeahorse_A_Stunned",
+    "Fish_LinedSeahorse_A_Tell"
+  ],
+  "bytes": 606900,
+  "sha256": "b0f1ee18899d2499450ceb6a3e834bd459b52c0579062a197052bbb5e6ad7acf",
+  "Variant": "Fish_LinedSeahorse_A_LOD2",
+  "RestMin": [
+    -0.27329686284065247,
+    -0.26100000739097595,
+    -1.3971736431121826
+  ],
+  "RestMax": [
+    1.167313814163208,
+    0.26100000739097595,
+    1.5536572933197021
+  ],
+  "RestDimensions": [
+    1.4406106770038605,
+    0.5220000147819519,
+    2.9508309364318848
+  ],
+  "BodyFaceCount": 1268,
+  "SourceCenterlineUpright": true,
+  "SourceColorSHA256": "537353e64aaaea9fa07c768118e2219ec6ed28b5d38242b02fafd365ea911343",
+  "IntegratedEyes": [
+    {
+      "SurfacePoint": [
+        0.44673752784729004,
+        0.17310400307178497,
+        1.4134743213653564
+      ],
+      "OutwardNormal": [
+        0.6601294875144958,
+        0.7510808706283569,
+        0.010320725850760937
+      ],
+      "BoundarySharedVertices": 20
+    },
+    {
+      "SurfacePoint": [
+        0.44673752784729004,
+        -0.17310400307178497,
+        1.4134743213653564
+      ],
+      "OutwardNormal": [
+        0.6601294875144958,
+        -0.7510808706283569,
+        0.010320725850760937
+      ],
+      "BoundarySharedVertices": 20
+    }
+  ],
+  "AuthoredBoneNames": [
+    "Anal",
+    "Dorsal",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "AuthoredClipSeconds": {
+    "Fish_LinedSeahorse_A_Cruise": 1.9333333333333333,
+    "Fish_LinedSeahorse_A_Tell": 3.2,
+    "Fish_LinedSeahorse_A_Active": 1.6666666666666667,
+    "Fish_LinedSeahorse_A_Escape": 1.5333333333333334,
+    "Fish_LinedSeahorse_A_Recovery": 2.6666666666666665,
+    "Fish_LinedSeahorse_A_Stunned": 3.2,
+    "Fish_LinedSeahorse_A_Restraint": 2.3333333333333335
+  },
+  "NativeVerified": false,
+  "SourceOnly": true
+}

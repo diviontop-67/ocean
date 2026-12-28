@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "SILVER_AROWANA",
+  "DisplayName": "Arowana",
+  "ReferenceTaxon": "Osteoglossum bicirrhosum",
+  "Reference": "Smithsonian National Zoo, Osteoglossum bicirrhosum, long laterally compressed reflective silver body, upturned mouth/barbels, long rear ribbon fins https://nationalzoo.si.edu/animals/silver-arowana",
+  "ArtistLengthStuds": 5.65,
+  "CandidateEnvelopeRadiusNotGameplay": 1.42,
+  "OriginalPigmentSHA256": "afd73a8eb23bfd31b5c6339c484d0772f546ec7ec51a43c7db647c04cea7609c",
+  "Variants": [
+    {
+      "triangles": 3568,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_SilverArowana_A_Active",
+        "Fish_SilverArowana_A_Cruise",
+        "Fish_SilverArowana_A_Escape",
+        "Fish_SilverArowana_A_Recovery",
+        "Fish_SilverArowana_A_Restraint",
+        "Fish_SilverArowana_A_Stunned",
+        "Fish_SilverArowana_A_Tell"
+      ],
+      "bytes": 613732,
+      "sha256": "781df89799c6cd9d7d2919112e30628e87b8dcf10fef141a5c3ba60c3f43d6da",
+      "variant": "Fish_SilverArowana_A",
+      "restBounds": {
+        "min": [
+          -2.825000047683716,
+          -0.7684000134468079,
+          -1.1639000177383423
+        ],
+        "max": [
+          3.0072174072265625,
+          0.7684000134468079,
+          1.0056999921798706
+        ],
+        "dimensions": [
+          5.832217454910278,
+          1.5368000268936157,
+          2.169600009918213
+        ]
+      },
+      "periods": {
+        "Fish_SilverArowana_A_Cruise": 0.8666666666666667,
+        "Fish_SilverArowana_A_Tell": 1.4333333333333333,
+        "Fish_SilverArowana_A_Active": 0.7666666666666667,
+        "Fish_SilverArowana_A_Escape": 0.7,
+        "Fish_SilverArowana_A_Recovery": 1.2,
+        "Fish_SilverArowana_A_Stunned": 1.4333333333333333,
+        "Fish_SilverArowana_A_Restraint": 1.0666666666666667
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.1009416580200195,
+            0.3351362943649292,
+            0.3895235061645508
+          ],
+          "outwardNormal": [
+            -0.022965556010603905,
+            0.9107609987258911,
+            0.412294864654541
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            2.1009416580200195,
+            -0.3351362943649292,
+            0.3895235061645508
+          ],
+          "outwardNormal": [
+            -0.022965556010603905,
+            -0.9107609987258911,
+            0.412294864654541
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "originalReference": "Smithsonian National Zoo, Osteoglossum bicirrhosum, long laterally compressed reflective silver body, upturned mouth/barbels, long rear ribbon fins https://nationalzoo.si.edu/animals/silver-arowana",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2276,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_SilverArowana_A_Active",
+        "Fish_SilverArowana_A_Cruise",
+        "Fish_SilverArowana_A_Escape",
+        "Fish_SilverArowana_A_Recovery",
+        "Fish_SilverArowana_A_Restraint",
+        "Fish_SilverArowana_A_Stunned",
+        "Fish_SilverArowana_A_Tell"
+      ],
+      "bytes": 422528,
+      "sha256": "93c1eb1258544202e9e9b84da35aefcc742419cfe2034d75dc8e7df19423a747",
+      "variant": "Fish_SilverArowana_A_LOD1",
+      "restBounds": {
+        "min": [
+          -2.825000047683716,
+          -0.7684000134468079,
+          -1.1639000177383423
+        ],
+        "max": [
+          3.0070362091064453,
+          0.7684000134468079,
+          1.0056999921798706
+        ],
+        "dimensions": [
+          5.832036256790161,
+          1.5368000268936157,
+          2.169600009918213
+        ]
+      },
+      "periods": {
+        "Fish_SilverArowana_A_Cruise": 0.8666666666666667,
+        "Fish_SilverArowana_A_Tell": 1.4333333333333333,
+        "Fish_SilverArowana_A_Active": 0.7666666666666667,
+        "Fish_SilverArowana_A_Escape": 0.7,
+        "Fish_SilverArowana_A_Recovery": 1.2,
+        "Fish_SilverArowana_A_Stunned": 1.4333333333333333,
+        "Fish_SilverArowana_A_Restraint": 1.0666666666666667
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.1009416580200195,
+            0.3351362943649292,
+            0.3895235061645508
+          ],
+          "outwardNormal": [
+            -0.022965556010603905,
+            0.9107609987258911,
+            0.412294864654541
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            2.1009416580200195,
+            -0.3351362943649292,
+            0.3895235061645508
+          ],
+          "outwardNormal": [
+            -0.022965556010603905,
+            -0.9107609987258911,
+            0.412294864654541
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Smithsonian National Zoo, Osteoglossum bicirrhosum, long laterally compressed reflective silver body, upturned mouth/barbels, long rear ribbon fins https://nationalzoo.si.edu/animals/silver-arowana",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 1800,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_SilverArowana_A_Active",
+        "Fish_SilverArowana_A_Cruise",
+        "Fish_SilverArowana_A_Escape",
+        "Fish_SilverArowana_A_Recovery",
+        "Fish_SilverArowana_A_Restraint",
+        "Fish_SilverArowana_A_Stunned",
+        "Fish_SilverArowana_A_Tell"
+      ],
+      "bytes": 358728,
+      "sha256": "cf236398d5c6c17f87e5b42eab81bdc3ec55ac2ef8fe30f1aca20199b8d0e28c",
+      "variant": "Fish_SilverArowana_A_LOD2",
+      "restBounds": {
+        "min": [
+          -2.825000047683716,
+          -0.7684000134468079,
+          -1.1639000177383423
+        ],
+        "max": [
+          3.0070362091064453,
+          0.7684000134468079,
+          1.0056999921798706
+        ],
+        "dimensions": [
+          5.832036256790161,
+          1.5368000268936157,
+          2.169600009918213
+        ]
+      },
+      "periods": {
+        "Fish_SilverArowana_A_Cruise": 0.8666666666666667,
+        "Fish_SilverArowana_A_Tell": 1.4333333333333333,
+        "Fish_SilverArowana_A_Active": 0.7666666666666667,
+        "Fish_SilverArowana_A_Escape": 0.7,
+        "Fish_SilverArowana_A_Recovery": 1.2,
+        "Fish_SilverArowana_A_Stunned": 1.4333333333333333,
+        "Fish_SilverArowana_A_Restraint": 1.0666666666666667
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.1009416580200195,
+            0.3351362943649292,
+            0.3895235061645508
+          ],
+          "outwardNormal": [
+            -0.022965556010603905,
+            0.9107609987258911,
+            0.412294864654541
+          ],
+          "sharedBoundaryVertexCount": 16
+        },
+        {
+          "surfacePoint": [
+            2.1009416580200195,
+            -0.3351362943649292,
+            0.3895235061645508
+          ],
+          "outwardNormal": [
+            -0.022965556010603905,
+            -0.9107609987258911,
+            0.412294864654541
+          ],
+          "sharedBoundaryVertexCount": 16
+        }
+      ],
+      "originalReference": "Smithsonian National Zoo, Osteoglossum bicirrhosum, long laterally compressed reflective silver body, upturned mouth/barbels, long rear ribbon fins https://nationalzoo.si.edu/animals/silver-arowana",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

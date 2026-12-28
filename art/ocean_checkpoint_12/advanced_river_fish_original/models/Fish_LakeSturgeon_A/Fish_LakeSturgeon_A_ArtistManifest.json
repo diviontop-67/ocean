@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "LAKE_STURGEON",
+  "DisplayName": "Sturgeon",
+  "ReferenceTaxon": "Acipenser fulvescens",
+  "Reference": "US Fish & Wildlife Service, Acipenser fulvescens, ventral mouth and four barbels, five scute rows, heterocercal tail https://www.fws.gov/species/lake-sturgeon-acipenser-fulvescens",
+  "ArtistLengthStuds": 7.0,
+  "CandidateEnvelopeRadiusNotGameplay": 1.8,
+  "OriginalPigmentSHA256": "9203245dea536a0f58813fb91e7b512a617707d6256b57ff6c64f5168e59e8f8",
+  "Variants": [
+    {
+      "triangles": 6332,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 18,
+      "images": 1,
+      "animations": [
+        "Fish_LakeSturgeon_A_Active",
+        "Fish_LakeSturgeon_A_Cruise",
+        "Fish_LakeSturgeon_A_Escape",
+        "Fish_LakeSturgeon_A_Recovery",
+        "Fish_LakeSturgeon_A_Restraint",
+        "Fish_LakeSturgeon_A_Stunned",
+        "Fish_LakeSturgeon_A_Tell"
+      ],
+      "bytes": 1106680,
+      "sha256": "0c1ebcbd38157fc559fb127260b78177af06a0d99feee208834adaeecf92eb4e",
+      "variant": "Fish_LakeSturgeon_A",
+      "restBounds": {
+        "min": [
+          -3.5,
+          -1.5151941776275635,
+          -0.7839999794960022
+        ],
+        "max": [
+          3.5,
+          1.5151941776275635,
+          1.4279999732971191
+        ],
+        "dimensions": [
+          7.0,
+          3.030388355255127,
+          2.2119999527931213
+        ]
+      },
+      "periods": {
+        "Fish_LakeSturgeon_A_Cruise": 1.1666666666666667,
+        "Fish_LakeSturgeon_A_Tell": 1.9333333333333333,
+        "Fish_LakeSturgeon_A_Active": 1.0,
+        "Fish_LakeSturgeon_A_Escape": 0.9333333333333333,
+        "Fish_LakeSturgeon_A_Recovery": 1.6,
+        "Fish_LakeSturgeon_A_Stunned": 1.9333333333333333,
+        "Fish_LakeSturgeon_A_Restraint": 1.4333333333333333
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.0634472370147705,
+            0.40075573325157166,
+            0.3623574376106262
+          ],
+          "outwardNormal": [
+            0.4748067557811737,
+            0.6003697514533997,
+            0.6435174942016602
+          ],
+          "sharedBoundaryVertexCount": 32
+        },
+        {
+          "surfacePoint": [
+            2.0634472370147705,
+            -0.40075573325157166,
+            0.3623574376106262
+          ],
+          "outwardNormal": [
+            0.4748067557811737,
+            -0.6003697514533997,
+            0.6435174942016602
+          ],
+          "sharedBoundaryVertexCount": 32
+        }
+      ],
+      "originalReference": "US Fish & Wildlife Service, Acipenser fulvescens, ventral mouth and four barbels, five scute rows, heterocercal tail https://www.fws.gov/species/lake-sturgeon-acipenser-fulvescens",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 3390,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 18,
+      "images": 1,
+      "animations": [
+        "Fish_LakeSturgeon_A_Active",
+        "Fish_LakeSturgeon_A_Cruise",
+        "Fish_LakeSturgeon_A_Escape",
+        "Fish_LakeSturgeon_A_Recovery",
+        "Fish_LakeSturgeon_A_Restraint",
+        "Fish_LakeSturgeon_A_Stunned",
+        "Fish_LakeSturgeon_A_Tell"
+      ],
+      "bytes": 663108,
+      "sha256": "b5bf78a52a0aac7ae77c31ffbea8d8f3d3b9dc5fe0d3502fe73cdf71d801ae99",
+      "variant": "Fish_LakeSturgeon_A_LOD1",
+      "restBounds": {
+        "min": [
+          -3.4885168075561523,
+          -1.5151941776275635,
+          -0.7839999794960022
+        ],
+        "max": [
+          3.5,
+          1.5151941776275635,
+          1.4279999732971191
+        ],
+        "dimensions": [
+          6.988516807556152,
+          3.030388355255127,
+          2.2119999527931213
+        ]
+      },
+      "periods": {
+        "Fish_LakeSturgeon_A_Cruise": 1.1666666666666667,
+        "Fish_LakeSturgeon_A_Tell": 1.9333333333333333,
+        "Fish_LakeSturgeon_A_Active": 1.0,
+        "Fish_LakeSturgeon_A_Escape": 0.9333333333333333,
+        "Fish_LakeSturgeon_A_Recovery": 1.6,
+        "Fish_LakeSturgeon_A_Stunned": 1.9333333333333333,
+        "Fish_LakeSturgeon_A_Restraint": 1.4333333333333333
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.0634472370147705,
+            0.40075573325157166,
+            0.3623574376106262
+          ],
+          "outwardNormal": [
+            0.4748067557811737,
+            0.6003697514533997,
+            0.6435174942016602
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            2.0634472370147705,
+            -0.40075573325157166,
+            0.3623574376106262
+          ],
+          "outwardNormal": [
+            0.4748067557811737,
+            -0.6003697514533997,
+            0.6435174942016602
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "originalReference": "US Fish & Wildlife Service, Acipenser fulvescens, ventral mouth and four barbels, five scute rows, heterocercal tail https://www.fws.gov/species/lake-sturgeon-acipenser-fulvescens",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 2276,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 18,
+      "images": 1,
+      "animations": [
+        "Fish_LakeSturgeon_A_Active",
+        "Fish_LakeSturgeon_A_Cruise",
+        "Fish_LakeSturgeon_A_Escape",
+        "Fish_LakeSturgeon_A_Recovery",
+        "Fish_LakeSturgeon_A_Restraint",
+        "Fish_LakeSturgeon_A_Stunned",
+        "Fish_LakeSturgeon_A_Tell"
+      ],
+      "bytes": 497664,
+      "sha256": "bdc6764c1260e30ea022bec5023e82c8d23222ed925d3d655731daed09a8d099",
+      "variant": "Fish_LakeSturgeon_A_LOD2",
+      "restBounds": {
+        "min": [
+          -3.4989514350891113,
+          -1.5151941776275635,
+          -0.7839999794960022
+        ],
+        "max": [
+          3.5,
+          1.5151941776275635,
+          1.3667525053024292
+        ],
+        "dimensions": [
+          6.998951435089111,
+          3.030388355255127,
+          2.1507524847984314
+        ]
+      },
+      "periods": {
+        "Fish_LakeSturgeon_A_Cruise": 1.1666666666666667,
+        "Fish_LakeSturgeon_A_Tell": 1.9333333333333333,
+        "Fish_LakeSturgeon_A_Active": 1.0,
+        "Fish_LakeSturgeon_A_Escape": 0.9333333333333333,
+        "Fish_LakeSturgeon_A_Recovery": 1.6,
+        "Fish_LakeSturgeon_A_Stunned": 1.9333333333333333,
+        "Fish_LakeSturgeon_A_Restraint": 1.4333333333333333
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            2.0634472370147705,
+            0.40075573325157166,
+            0.3623574376106262
+          ],
+          "outwardNormal": [
+            0.4748067557811737,
+            0.6003697514533997,
+            0.6435174942016602
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            2.0634472370147705,
+            -0.40075573325157166,
+            0.3623574376106262
+          ],
+          "outwardNormal": [
+            0.4748067557811737,
+            -0.6003697514533997,
+            0.6435174942016602
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "US Fish & Wildlife Service, Acipenser fulvescens, ventral mouth and four barbels, five scute rows, heterocercal tail https://www.fws.gov/species/lake-sturgeon-acipenser-fulvescens",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

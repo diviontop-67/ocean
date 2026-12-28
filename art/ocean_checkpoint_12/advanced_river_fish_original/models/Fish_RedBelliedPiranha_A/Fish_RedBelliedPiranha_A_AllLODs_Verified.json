@@ -1,0 +1,433 @@
+{
+  "species": "RED_BELLIED_PIRANHA",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_RedBelliedPiranha_A.glb",
+      "sha256": "24711edbd6d8ce210809390bc89fe7a7e09c37b2c6af8aad807b0f5444d5b57a",
+      "triangles": 2992,
+      "largest_mesh": 2992,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 7212,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 8976,
+      "rest_dims_Blender_X_Y_Z": [
+        3.7076226472854614,
+        1.3171838521957397,
+        2.1867001056671143
+      ],
+      "rest_min": [
+        -1.8500001430511475,
+        -0.6585919857025146,
+        -1.0582000017166138
+      ],
+      "rest_max": [
+        1.857622504234314,
+        0.6585918664932251,
+        1.1285001039505005
+      ],
+      "actual_runtime_normalize": 0.997944060652709,
+      "max_animated_radius": 1.9383688731484772,
+      "canonical_radius_limit": 2.290196498119758,
+      "max_animated_vertical_half": 1.1262197102269955,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Active_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.009366077310608,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9265320325391264,
+          "pose_vertical_half_studs": 1.1260970581342369
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Cruise_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6748053477690651,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9334360549948484,
+          "pose_vertical_half_studs": 1.126128226755287
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Escape_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.095319146142332,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9245061108799781,
+          "pose_vertical_half_studs": 1.1260920616377326
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Recovery_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3583434951269056,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9371259897907598,
+          "pose_vertical_half_studs": 1.1261659384074738
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Restraint_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8326557312366331,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9307466550175993,
+          "pose_vertical_half_studs": 1.1261470230992792
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Stunned_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.09011000311035837,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9383688731484772,
+          "pose_vertical_half_studs": 1.1262197102269955
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Tell_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5371778035857168,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9352992857045412,
+          "pose_vertical_half_studs": 1.1261439300300147
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_RedBelliedPiranha_A_LOD1.glb",
+      "sha256": "6dbbbe42233abe9c3d3142d6271dc58d2c0d874b6b0732d486f0e7bc8983e8a8",
+      "triangles": 1956,
+      "largest_mesh": 1956,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 4253,
+      "max_influences": 3,
+      "max_weight_error": 4.284083843231201e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5868,
+      "rest_dims_Blender_X_Y_Z": [
+        3.703466773033142,
+        1.3171838521957397,
+        2.1867001056671143
+      ],
+      "rest_min": [
+        -1.8458442687988281,
+        -0.6585919857025146,
+        -1.0582000017166138
+      ],
+      "rest_max": [
+        1.857622504234314,
+        0.6585918664932251,
+        1.1285001039505005
+      ],
+      "actual_runtime_normalize": 0.9990639113982647,
+      "max_animated_radius": 1.9300211751152334,
+      "canonical_radius_limit": 2.290196498119758,
+      "max_animated_vertical_half": 1.1274825537160398,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Active_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0082251338010846,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9187086898215127,
+          "pose_vertical_half_studs": 1.12736690985022
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Cruise_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6740524276589532,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9253121042350867,
+          "pose_vertical_half_studs": 1.1273965651772941
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Escape_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0940756807833496,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.91677014807867,
+          "pose_vertical_half_studs": 1.1273622650399553
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Recovery_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.357948402901567,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.928837485623546,
+          "pose_vertical_half_studs": 1.1274313417054296
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Restraint_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8317216527066956,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9227399539286831,
+          "pose_vertical_half_studs": 1.1274139534413619
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Stunned_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.09001075004156127,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9300211751152334,
+          "pose_vertical_half_studs": 1.1274825537160398
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Tell_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.536582448337178,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9270930495234742,
+          "pose_vertical_half_studs": 1.1274110950965837
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_RedBelliedPiranha_A_LOD2.glb",
+      "sha256": "9bace12e59498d4f38cae85ebe4f0c3f586ec8e094fa9045eb00e89946442ef1",
+      "triangles": 1460,
+      "largest_mesh": 1460,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3316,
+      "max_influences": 3,
+      "max_weight_error": 4.423782229423523e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4380,
+      "rest_dims_Blender_X_Y_Z": [
+        3.7076226472854614,
+        1.3171838521957397,
+        2.186700224876404
+      ],
+      "rest_min": [
+        -1.8500001430511475,
+        -0.6585919857025146,
+        -1.0582001209259033
+      ],
+      "rest_max": [
+        1.857622504234314,
+        0.6585918664932251,
+        1.1285001039505005
+      ],
+      "actual_runtime_normalize": 0.997944060652709,
+      "max_animated_radius": 1.929879870033258,
+      "canonical_radius_limit": 2.290196498119758,
+      "max_animated_vertical_half": 1.1262117396254294,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Active_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.009366077310608,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.917990640427639,
+          "pose_vertical_half_studs": 1.12609337024396
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Cruise_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6748053477690651,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.924925298062948,
+          "pose_vertical_half_studs": 1.1261256095428325
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Escape_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.095319146142332,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9159556871658243,
+          "pose_vertical_half_studs": 1.1260882547832531
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Recovery_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3583434951269056,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9286315160474585,
+          "pose_vertical_half_studs": 1.126164986693854
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Restraint_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8326557312366331,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9222239906499805,
+          "pose_vertical_half_studs": 1.126145000707837
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Stunned_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.09011000311035837,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.929879870033258,
+          "pose_vertical_half_studs": 1.1262117396254294
+        },
+        {
+          "clip": "Fish_RedBelliedPiranha_A_Tell_Fish_RedBelliedPiranha_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5371778035857168,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9267967587727552,
+          "pose_vertical_half_studs": 1.12614178867437
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.02211606688797474,
+      "lod_to_near_p95": 0.010132157243788242,
+      "max_error": 0.03476850688457489,
+      "p95_fraction_length": 0.005977315375128307
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.03525746613740921,
+      "lod_to_near_p95": 0.008550513535737991,
+      "max_error": 0.06336165964603424,
+      "p95_fraction_length": 0.009529044902002489
+    }
+  ]
+}

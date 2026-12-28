@@ -1,0 +1,242 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "RED_BELLIED_PIRANHA",
+  "DisplayName": "Piranha",
+  "ReferenceTaxon": "Pygocentrus nattereri",
+  "Reference": "Smithsonian National Zoo, Pygocentrus nattereri, deep compressed predator body, conspicuous red lower body and dark-edged caudal morphology https://nationalzoo.si.edu/animals/red-bellied-piranha",
+  "ArtistLengthStuds": 3.7,
+  "CandidateEnvelopeRadiusNotGameplay": 1.35,
+  "OriginalPigmentSHA256": "7057e5ab7bf5b3610eca6f08340a0a53be560f2bd27ad688dc5d356472dfd171",
+  "Variants": [
+    {
+      "triangles": 2992,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_RedBelliedPiranha_A_Active",
+        "Fish_RedBelliedPiranha_A_Cruise",
+        "Fish_RedBelliedPiranha_A_Escape",
+        "Fish_RedBelliedPiranha_A_Recovery",
+        "Fish_RedBelliedPiranha_A_Restraint",
+        "Fish_RedBelliedPiranha_A_Stunned",
+        "Fish_RedBelliedPiranha_A_Tell"
+      ],
+      "bytes": 531208,
+      "sha256": "24711edbd6d8ce210809390bc89fe7a7e09c37b2c6af8aad807b0f5444d5b57a",
+      "variant": "Fish_RedBelliedPiranha_A",
+      "restBounds": {
+        "min": [
+          -1.850000023841858,
+          -0.6585919260978699,
+          -1.0582000017166138
+        ],
+        "max": [
+          1.857622504234314,
+          0.6585919260978699,
+          1.128499984741211
+        ],
+        "dimensions": [
+          3.707622528076172,
+          1.3171838521957397,
+          2.1866999864578247
+        ]
+      },
+      "periods": {
+        "Fish_RedBelliedPiranha_A_Cruise": 0.6,
+        "Fish_RedBelliedPiranha_A_Tell": 0.9666666666666667,
+        "Fish_RedBelliedPiranha_A_Active": 0.5,
+        "Fish_RedBelliedPiranha_A_Escape": 0.4666666666666667,
+        "Fish_RedBelliedPiranha_A_Recovery": 0.8333333333333334,
+        "Fish_RedBelliedPiranha_A_Stunned": 0.9666666666666667,
+        "Fish_RedBelliedPiranha_A_Restraint": 0.7333333333333333
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.4083806276321411,
+            0.3291438817977905,
+            0.24458657205104828
+          ],
+          "outwardNormal": [
+            0.29687997698783875,
+            0.9252027273178101,
+            0.236351877450943
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            1.4083806276321411,
+            -0.3291438817977905,
+            0.24458657205104828
+          ],
+          "outwardNormal": [
+            0.29687997698783875,
+            -0.9252027273178101,
+            0.236351877450943
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Smithsonian National Zoo, Pygocentrus nattereri, deep compressed predator body, conspicuous red lower body and dark-edged caudal morphology https://nationalzoo.si.edu/animals/red-bellied-piranha",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 1956,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_RedBelliedPiranha_A_Active",
+        "Fish_RedBelliedPiranha_A_Cruise",
+        "Fish_RedBelliedPiranha_A_Escape",
+        "Fish_RedBelliedPiranha_A_Recovery",
+        "Fish_RedBelliedPiranha_A_Restraint",
+        "Fish_RedBelliedPiranha_A_Stunned",
+        "Fish_RedBelliedPiranha_A_Tell"
+      ],
+      "bytes": 371136,
+      "sha256": "6dbbbe42233abe9c3d3142d6271dc58d2c0d874b6b0732d486f0e7bc8983e8a8",
+      "variant": "Fish_RedBelliedPiranha_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.8458441495895386,
+          -0.6585919260978699,
+          -1.0582000017166138
+        ],
+        "max": [
+          1.857622504234314,
+          0.6585919260978699,
+          1.128499984741211
+        ],
+        "dimensions": [
+          3.7034666538238525,
+          1.3171838521957397,
+          2.1866999864578247
+        ]
+      },
+      "periods": {
+        "Fish_RedBelliedPiranha_A_Cruise": 0.6,
+        "Fish_RedBelliedPiranha_A_Tell": 0.9666666666666667,
+        "Fish_RedBelliedPiranha_A_Active": 0.5,
+        "Fish_RedBelliedPiranha_A_Escape": 0.4666666666666667,
+        "Fish_RedBelliedPiranha_A_Recovery": 0.8333333333333334,
+        "Fish_RedBelliedPiranha_A_Stunned": 0.9666666666666667,
+        "Fish_RedBelliedPiranha_A_Restraint": 0.7333333333333333
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.4083806276321411,
+            0.3291438817977905,
+            0.24458657205104828
+          ],
+          "outwardNormal": [
+            0.29687997698783875,
+            0.9252027273178101,
+            0.236351877450943
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            1.4083806276321411,
+            -0.3291438817977905,
+            0.24458657205104828
+          ],
+          "outwardNormal": [
+            0.29687997698783875,
+            -0.9252027273178101,
+            0.236351877450943
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "originalReference": "Smithsonian National Zoo, Pygocentrus nattereri, deep compressed predator body, conspicuous red lower body and dark-edged caudal morphology https://nationalzoo.si.edu/animals/red-bellied-piranha",
+      "noPBRScaleTexture": true
+    },
+    {
+      "triangles": 1460,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 1,
+      "animations": [
+        "Fish_RedBelliedPiranha_A_Active",
+        "Fish_RedBelliedPiranha_A_Cruise",
+        "Fish_RedBelliedPiranha_A_Escape",
+        "Fish_RedBelliedPiranha_A_Recovery",
+        "Fish_RedBelliedPiranha_A_Restraint",
+        "Fish_RedBelliedPiranha_A_Stunned",
+        "Fish_RedBelliedPiranha_A_Tell"
+      ],
+      "bytes": 319432,
+      "sha256": "9bace12e59498d4f38cae85ebe4f0c3f586ec8e094fa9045eb00e89946442ef1",
+      "variant": "Fish_RedBelliedPiranha_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.850000023841858,
+          -0.6585919260978699,
+          -1.0582000017166138
+        ],
+        "max": [
+          1.857622504234314,
+          0.6585919260978699,
+          1.128499984741211
+        ],
+        "dimensions": [
+          3.707622528076172,
+          1.3171838521957397,
+          2.1866999864578247
+        ]
+      },
+      "periods": {
+        "Fish_RedBelliedPiranha_A_Cruise": 0.6,
+        "Fish_RedBelliedPiranha_A_Tell": 0.9666666666666667,
+        "Fish_RedBelliedPiranha_A_Active": 0.5,
+        "Fish_RedBelliedPiranha_A_Escape": 0.4666666666666667,
+        "Fish_RedBelliedPiranha_A_Recovery": 0.8333333333333334,
+        "Fish_RedBelliedPiranha_A_Stunned": 0.9666666666666667,
+        "Fish_RedBelliedPiranha_A_Restraint": 0.7333333333333333
+      },
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.4083806276321411,
+            0.3291438817977905,
+            0.24458657205104828
+          ],
+          "outwardNormal": [
+            0.29687997698783875,
+            0.9252027273178101,
+            0.236351877450943
+          ],
+          "sharedBoundaryVertexCount": 12
+        },
+        {
+          "surfacePoint": [
+            1.4083806276321411,
+            -0.3291438817977905,
+            0.24458657205104828
+          ],
+          "outwardNormal": [
+            0.29687997698783875,
+            -0.9252027273178101,
+            0.236351877450943
+          ],
+          "sharedBoundaryVertexCount": 12
+        }
+      ],
+      "originalReference": "Smithsonian National Zoo, Pygocentrus nattereri, deep compressed predator body, conspicuous red lower body and dark-edged caudal morphology https://nationalzoo.si.edu/animals/red-bellied-piranha",
+      "noPBRScaleTexture": true
+    }
+  ],
+  "NoLiveCatalogSpawnLootPriceOrAuthority": true
+}

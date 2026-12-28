@@ -1,0 +1,154 @@
+{
+  "File": "Fish_GiantMantaRay_A_LOD2.glb",
+  "SHA256": "fb0dc47360b906f16f5d98ac8d4bee55aaa4f78834cdb08d990b6eb25d061fa0",
+  "Tier": 2,
+  "ActualTriangles": 1896,
+  "MaxSingleMeshTriangles": 1896,
+  "RealSkinCount": 1,
+  "ActualBoneNames": [
+    "Cephalic_L",
+    "Cephalic_R",
+    "Dorsal",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "UVLoops": 5688,
+  "WeightedVertices": 4298,
+  "MaxInfluences": 3,
+  "MaxWeightError": 4.353933036327362e-08,
+  "ActualRestDimensions": [
+    9.475942611694336,
+    11.124000549316406,
+    1.4451251029968262
+  ],
+  "RawRestMin": [
+    -4.5,
+    -5.562000274658203,
+    -0.7822798490524292
+  ],
+  "RawRestMax": [
+    4.975942611694336,
+    5.562000274658203,
+    0.662845253944397
+  ],
+  "EyeSharedSkullPositions": 32,
+  "EyeTopology": [
+    {
+      "SourceBoundary": 16,
+      "ActualVisibleTriangles": 112,
+      "ActualEyeTriangles": 112,
+      "Center": [
+        3.725130796432495,
+        0.9270144104957581,
+        0.2176942229270935
+      ]
+    },
+    {
+      "SourceBoundary": 16,
+      "ActualVisibleTriangles": 112,
+      "ActualEyeTriangles": 112,
+      "Center": [
+        3.725130796432495,
+        -0.9270144104957581,
+        0.2176942229270935
+      ]
+    }
+  ],
+  "ActualGoldFinletTri": null,
+  "ActualAnimatedMin": [
+    -4.500035285949707,
+    -5.563435077667236,
+    -1.8250503540039062
+  ],
+  "ActualAnimatedMax": [
+    4.9759440422058105,
+    5.563477516174316,
+    1.8223289251327515
+  ],
+  "ActualWeightedPoseRadius": 5.668952174882557,
+  "Clips": [
+    {
+      "Clip": "Fish_GiantMantaRay_A_Active_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        39.20000076293945
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.7219343847201498,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_GiantMantaRay_A_Cruise_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        45.599998474121094
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.1277795396519075,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_GiantMantaRay_A_Escape_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        36.0
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.8544598894316524,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_GiantMantaRay_A_Recovery_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        62.39999771118164
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.6024565579671403,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_GiantMantaRay_A_Restraint_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        55.19999694824219
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.4258114491509712,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_GiantMantaRay_A_Stunned_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        74.39999389648438
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.15083261818111948,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_GiantMantaRay_A_Tell_Fish_GiantMantaRay_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        74.39999389648438
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.9032436369930664,
+      "EndpointDelta": 0.0
+    }
+  ],
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoRuntimeFitClaim": true
+}

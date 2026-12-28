@@ -1,0 +1,76 @@
+{
+  "triangles": 3796,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 17,
+  "images": 1,
+  "animations": [
+    "Fish_ElectricEel_A_Active",
+    "Fish_ElectricEel_A_Cruise",
+    "Fish_ElectricEel_A_Escape",
+    "Fish_ElectricEel_A_Recovery",
+    "Fish_ElectricEel_A_Restraint",
+    "Fish_ElectricEel_A_Stunned",
+    "Fish_ElectricEel_A_Tell"
+  ],
+  "bytes": 705996,
+  "sha256": "a2d986be3bf9e5af651afe3358a609414a9dcb32eb8ebc4e59e7c3763d0e545d",
+  "variant": "Fish_ElectricEel_A",
+  "restBounds": {
+    "min": [
+      -3.992000102996826,
+      -0.9450575709342957,
+      -0.9359999895095825
+    ],
+    "max": [
+      4.0,
+      0.9450575709342957,
+      0.5113571882247925
+    ],
+    "dimensions": [
+      7.992000102996826,
+      1.8901151418685913,
+      1.447357177734375
+    ]
+  },
+  "periods": {
+    "Fish_ElectricEel_A_Cruise": 1.2666666666666666,
+    "Fish_ElectricEel_A_Tell": 2.1,
+    "Fish_ElectricEel_A_Active": 1.1,
+    "Fish_ElectricEel_A_Escape": 1.0,
+    "Fish_ElectricEel_A_Recovery": 1.7666666666666666,
+    "Fish_ElectricEel_A_Stunned": 2.1,
+    "Fish_ElectricEel_A_Restraint": 1.5333333333333334
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        3.2275900840759277,
+        0.4551374018192291,
+        0.2252366542816162
+      ],
+      "outwardNormal": [
+        0.1037626564502716,
+        0.756558895111084,
+        0.6456408500671387
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        3.2275900840759277,
+        -0.4551374018192291,
+        0.2252366542816162
+      ],
+      "outwardNormal": [
+        0.1037626564502716,
+        -0.756558895111084,
+        0.6456408500671387
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ],
+  "originalReference": "Smithsonian National Zoo, Electrophorus electricus, elongate cylindrical form with flattened head, no dorsal/pelvic/caudal fins, elongated anal ribbon https://nationalzoo.si.edu/animals/electric-eel",
+  "noPBRScaleTexture": true
+}

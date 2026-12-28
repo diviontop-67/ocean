@@ -1,0 +1,76 @@
+{
+  "triangles": 3312,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_AlligatorGar_A_Active",
+    "Fish_AlligatorGar_A_Cruise",
+    "Fish_AlligatorGar_A_Escape",
+    "Fish_AlligatorGar_A_Recovery",
+    "Fish_AlligatorGar_A_Restraint",
+    "Fish_AlligatorGar_A_Stunned",
+    "Fish_AlligatorGar_A_Tell"
+  ],
+  "bytes": 587668,
+  "sha256": "0ce575a5ea0a0f9b5e3d25aebf82609eccbd020e459997950cba39b5a0f0112a",
+  "variant": "Fish_AlligatorGar_A",
+  "restBounds": {
+    "min": [
+      -3.825000047683716,
+      -1.2117949724197388,
+      -0.9485999941825867
+    ],
+    "max": [
+      3.825000047683716,
+      1.2117949724197388,
+      1.1016000509262085
+    ],
+    "dimensions": [
+      7.650000095367432,
+      2.4235899448394775,
+      2.050200045108795
+    ]
+  },
+  "periods": {
+    "Fish_AlligatorGar_A_Cruise": 1.0,
+    "Fish_AlligatorGar_A_Tell": 1.6666666666666667,
+    "Fish_AlligatorGar_A_Active": 0.8666666666666667,
+    "Fish_AlligatorGar_A_Escape": 0.8,
+    "Fish_AlligatorGar_A_Recovery": 1.4,
+    "Fish_AlligatorGar_A_Stunned": 1.6666666666666667,
+    "Fish_AlligatorGar_A_Restraint": 1.2333333333333334
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.674622654914856,
+        0.595573902130127,
+        0.34058207273483276
+      ],
+      "outwardNormal": [
+        0.3255590796470642,
+        0.7293807864189148,
+        0.6016768217086792
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.674622654914856,
+        -0.595573902130127,
+        0.34058207273483276
+      ],
+      "outwardNormal": [
+        0.3255590796470642,
+        -0.7293807864189148,
+        0.6016768217086792
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ],
+  "originalReference": "Texas Parks and Wildlife Department, Atractosteus spatula, wide alligator-like snout, elongated body, rear fin placement, dark spots https://tpwd.texas.gov/huntwild/wild/species/alg/",
+  "noPBRScaleTexture": true
+}

@@ -1,0 +1,285 @@
+{
+  "AssetSourceOnly": "Fish_LinedSeahorse_A",
+  "CommonName": "Lined Seahorse",
+  "ScientificReference": "Hippocampus erectus",
+  "MorphologyReferenceURL": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lined-seahorse/",
+  "OriginalProcedural": true,
+  "NativeAssetId": null,
+  "GameplayId": null,
+  "ArtistLengthParameter": 3.0,
+  "Variants": [
+    {
+      "triangles": 5248,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 1,
+      "animations": [
+        "Fish_LinedSeahorse_A_Active",
+        "Fish_LinedSeahorse_A_Cruise",
+        "Fish_LinedSeahorse_A_Escape",
+        "Fish_LinedSeahorse_A_Recovery",
+        "Fish_LinedSeahorse_A_Restraint",
+        "Fish_LinedSeahorse_A_Stunned",
+        "Fish_LinedSeahorse_A_Tell"
+      ],
+      "bytes": 1107092,
+      "sha256": "0bb9fd4686ceda64b53245e0e3994bc1f48b187eea0457a5ec9ee8f7f9a1308e",
+      "Variant": "Fish_LinedSeahorse_A",
+      "RestMin": [
+        -0.2743021547794342,
+        -0.26100000739097595,
+        -1.4071354866027832
+      ],
+      "RestMax": [
+        1.167313814163208,
+        0.26100000739097595,
+        1.5697118043899536
+      ],
+      "RestDimensions": [
+        1.4416159689426422,
+        0.5220000147819519,
+        2.976847290992737
+      ],
+      "BodyFaceCount": 3336,
+      "SourceCenterlineUpright": true,
+      "SourceColorSHA256": "537353e64aaaea9fa07c768118e2219ec6ed28b5d38242b02fafd365ea911343",
+      "IntegratedEyes": [
+        {
+          "SurfacePoint": [
+            0.44673752784729004,
+            0.17310400307178497,
+            1.4134743213653564
+          ],
+          "OutwardNormal": [
+            0.6601294875144958,
+            0.7510808706283569,
+            0.010320725850760937
+          ],
+          "BoundarySharedVertices": 32
+        },
+        {
+          "SurfacePoint": [
+            0.44673752784729004,
+            -0.17310400307178497,
+            1.4134743213653564
+          ],
+          "OutwardNormal": [
+            0.6601294875144958,
+            -0.7510808706283569,
+            0.010320725850760937
+          ],
+          "BoundarySharedVertices": 32
+        }
+      ],
+      "AuthoredBoneNames": [
+        "Anal",
+        "Dorsal",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "AuthoredClipSeconds": {
+        "Fish_LinedSeahorse_A_Cruise": 1.9333333333333333,
+        "Fish_LinedSeahorse_A_Tell": 3.2,
+        "Fish_LinedSeahorse_A_Active": 1.6666666666666667,
+        "Fish_LinedSeahorse_A_Escape": 1.5333333333333334,
+        "Fish_LinedSeahorse_A_Recovery": 2.6666666666666665,
+        "Fish_LinedSeahorse_A_Stunned": 3.2,
+        "Fish_LinedSeahorse_A_Restraint": 2.3333333333333335
+      },
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "triangles": 3092,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 1,
+      "animations": [
+        "Fish_LinedSeahorse_A_Active",
+        "Fish_LinedSeahorse_A_Cruise",
+        "Fish_LinedSeahorse_A_Escape",
+        "Fish_LinedSeahorse_A_Recovery",
+        "Fish_LinedSeahorse_A_Restraint",
+        "Fish_LinedSeahorse_A_Stunned",
+        "Fish_LinedSeahorse_A_Tell"
+      ],
+      "bytes": 775808,
+      "sha256": "5154f93929930d5d913c004cf10483d36af26a3a8f7b4b05ea9b64c0fc5455d3",
+      "Variant": "Fish_LinedSeahorse_A_LOD1",
+      "RestMin": [
+        -0.2739529609680176,
+        -0.26100000739097595,
+        -1.4044796228408813
+      ],
+      "RestMax": [
+        1.167313814163208,
+        0.26100000739097595,
+        1.5625646114349365
+      ],
+      "RestDimensions": [
+        1.4412667751312256,
+        0.5220000147819519,
+        2.967044234275818
+      ],
+      "BodyFaceCount": 2156,
+      "SourceCenterlineUpright": true,
+      "SourceColorSHA256": "537353e64aaaea9fa07c768118e2219ec6ed28b5d38242b02fafd365ea911343",
+      "IntegratedEyes": [
+        {
+          "SurfacePoint": [
+            0.44673752784729004,
+            0.17310400307178497,
+            1.4134743213653564
+          ],
+          "OutwardNormal": [
+            0.6601294875144958,
+            0.7510808706283569,
+            0.010320725850760937
+          ],
+          "BoundarySharedVertices": 28
+        },
+        {
+          "SurfacePoint": [
+            0.44673752784729004,
+            -0.17310400307178497,
+            1.4134743213653564
+          ],
+          "OutwardNormal": [
+            0.6601294875144958,
+            -0.7510808706283569,
+            0.010320725850760937
+          ],
+          "BoundarySharedVertices": 28
+        }
+      ],
+      "AuthoredBoneNames": [
+        "Anal",
+        "Dorsal",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "AuthoredClipSeconds": {
+        "Fish_LinedSeahorse_A_Cruise": 1.9333333333333333,
+        "Fish_LinedSeahorse_A_Tell": 3.2,
+        "Fish_LinedSeahorse_A_Active": 1.6666666666666667,
+        "Fish_LinedSeahorse_A_Escape": 1.5333333333333334,
+        "Fish_LinedSeahorse_A_Recovery": 2.6666666666666665,
+        "Fish_LinedSeahorse_A_Stunned": 3.2,
+        "Fish_LinedSeahorse_A_Restraint": 2.3333333333333335
+      },
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "triangles": 1868,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 12,
+      "images": 1,
+      "animations": [
+        "Fish_LinedSeahorse_A_Active",
+        "Fish_LinedSeahorse_A_Cruise",
+        "Fish_LinedSeahorse_A_Escape",
+        "Fish_LinedSeahorse_A_Recovery",
+        "Fish_LinedSeahorse_A_Restraint",
+        "Fish_LinedSeahorse_A_Stunned",
+        "Fish_LinedSeahorse_A_Tell"
+      ],
+      "bytes": 606900,
+      "sha256": "b0f1ee18899d2499450ceb6a3e834bd459b52c0579062a197052bbb5e6ad7acf",
+      "Variant": "Fish_LinedSeahorse_A_LOD2",
+      "RestMin": [
+        -0.27329686284065247,
+        -0.26100000739097595,
+        -1.3971736431121826
+      ],
+      "RestMax": [
+        1.167313814163208,
+        0.26100000739097595,
+        1.5536572933197021
+      ],
+      "RestDimensions": [
+        1.4406106770038605,
+        0.5220000147819519,
+        2.9508309364318848
+      ],
+      "BodyFaceCount": 1268,
+      "SourceCenterlineUpright": true,
+      "SourceColorSHA256": "537353e64aaaea9fa07c768118e2219ec6ed28b5d38242b02fafd365ea911343",
+      "IntegratedEyes": [
+        {
+          "SurfacePoint": [
+            0.44673752784729004,
+            0.17310400307178497,
+            1.4134743213653564
+          ],
+          "OutwardNormal": [
+            0.6601294875144958,
+            0.7510808706283569,
+            0.010320725850760937
+          ],
+          "BoundarySharedVertices": 20
+        },
+        {
+          "SurfacePoint": [
+            0.44673752784729004,
+            -0.17310400307178497,
+            1.4134743213653564
+          ],
+          "OutwardNormal": [
+            0.6601294875144958,
+            -0.7510808706283569,
+            0.010320725850760937
+          ],
+          "BoundarySharedVertices": 20
+        }
+      ],
+      "AuthoredBoneNames": [
+        "Anal",
+        "Dorsal",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "AuthoredClipSeconds": {
+        "Fish_LinedSeahorse_A_Cruise": 1.9333333333333333,
+        "Fish_LinedSeahorse_A_Tell": 3.2,
+        "Fish_LinedSeahorse_A_Active": 1.6666666666666667,
+        "Fish_LinedSeahorse_A_Escape": 1.5333333333333334,
+        "Fish_LinedSeahorse_A_Recovery": 2.6666666666666665,
+        "Fish_LinedSeahorse_A_Stunned": 3.2,
+        "Fish_LinedSeahorse_A_Restraint": 2.3333333333333335
+      },
+      "NativeVerified": false,
+      "SourceOnly": true
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "AssetSourceOnly": "Fish_HammerheadShark_A",
+  "CommonName": "Hammerhead Shark",
+  "ScientificReference": "Sphyrna mokarran",
+  "MorphologyReferenceURL": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/",
+  "OriginalProcedural": true,
+  "NativeAssetId": null,
+  "GameplayId": null,
+  "ArtistLengthParameter": 9.0,
+  "Variants": [
+    {
+      "triangles": 7148,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 15,
+      "images": 1,
+      "animations": [
+        "Fish_HammerheadShark_A_Active",
+        "Fish_HammerheadShark_A_Cruise",
+        "Fish_HammerheadShark_A_Escape",
+        "Fish_HammerheadShark_A_Recovery",
+        "Fish_HammerheadShark_A_Restraint",
+        "Fish_HammerheadShark_A_Stunned",
+        "Fish_HammerheadShark_A_Tell"
+      ],
+      "bytes": 1237856,
+      "sha256": "ce43c22958edcbfe4166507da7408652e2544916af1026e93e31d48155ee1adc",
+      "Variant": "Fish_HammerheadShark_A",
+      "RestMin": [
+        -4.5,
+        -1.8831994533538818,
+        -1.034999966621399
+      ],
+      "RestMax": [
+        4.5,
+        1.8831994533538818,
+        2.1419999599456787
+      ],
+      "RestDimensions": [
+        9.0,
+        3.7663989067077637,
+        3.1769999265670776
+      ],
+      "BodyFaceCount": 3788,
+      "SourceCenterlineUpright": false,
+      "SourceColorSHA256": "c621213c25d69cf02497f4db149d9c466bd7e3d0bf12130ac5c6311776b61a7a",
+      "IntegratedEyes": [
+        {
+          "SurfacePoint": [
+            3.982335090637207,
+            1.5888088941574097,
+            0.11406213045120239
+          ],
+          "OutwardNormal": [
+            -0.16978652775287628,
+            0.45187246799468994,
+            0.8757760524749756
+          ],
+          "BoundarySharedVertices": 20
+        },
+        {
+          "SurfacePoint": [
+            3.982335090637207,
+            -1.5888088941574097,
+            0.11406213045120239
+          ],
+          "OutwardNormal": [
+            -0.16978652775287628,
+            -0.45187246799468994,
+            0.8757760524749756
+          ],
+          "BoundarySharedVertices": 20
+        }
+      ],
+      "AuthoredBoneNames": [
+        "Anal",
+        "Dorsal",
+        "DorsalRear",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "AuthoredClipSeconds": {
+        "Fish_HammerheadShark_A_Cruise": 1.3666666666666667,
+        "Fish_HammerheadShark_A_Tell": 2.3,
+        "Fish_HammerheadShark_A_Active": 1.2,
+        "Fish_HammerheadShark_A_Escape": 1.1,
+        "Fish_HammerheadShark_A_Recovery": 1.9333333333333333,
+        "Fish_HammerheadShark_A_Stunned": 2.3,
+        "Fish_HammerheadShark_A_Restraint": 1.6666666666666667
+      },
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "triangles": 3980,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 15,
+      "images": 1,
+      "animations": [
+        "Fish_HammerheadShark_A_Active",
+        "Fish_HammerheadShark_A_Cruise",
+        "Fish_HammerheadShark_A_Escape",
+        "Fish_HammerheadShark_A_Recovery",
+        "Fish_HammerheadShark_A_Restraint",
+        "Fish_HammerheadShark_A_Stunned",
+        "Fish_HammerheadShark_A_Tell"
+      ],
+      "bytes": 733732,
+      "sha256": "53bc7fa9d21c3ea23cda15781be7f6b9913a513bc5fffd6eb9c3e847c8efdafb",
+      "Variant": "Fish_HammerheadShark_A_LOD1",
+      "RestMin": [
+        -4.5,
+        -1.8555485010147095,
+        -1.0333423614501953
+      ],
+      "RestMax": [
+        4.5,
+        1.8555485010147095,
+        2.1419999599456787
+      ],
+      "RestDimensions": [
+        9.0,
+        3.711097002029419,
+        3.175342321395874
+      ],
+      "BodyFaceCount": 2312,
+      "SourceCenterlineUpright": false,
+      "SourceColorSHA256": "c621213c25d69cf02497f4db149d9c466bd7e3d0bf12130ac5c6311776b61a7a",
+      "IntegratedEyes": [
+        {
+          "SurfacePoint": [
+            3.982335090637207,
+            1.5888088941574097,
+            0.11406213045120239
+          ],
+          "OutwardNormal": [
+            -0.16978652775287628,
+            0.45187246799468994,
+            0.8757760524749756
+          ],
+          "BoundarySharedVertices": 20
+        },
+        {
+          "SurfacePoint": [
+            3.982335090637207,
+            -1.5888088941574097,
+            0.11406213045120239
+          ],
+          "OutwardNormal": [
+            -0.16978652775287628,
+            -0.45187246799468994,
+            0.8757760524749756
+          ],
+          "BoundarySharedVertices": 20
+        }
+      ],
+      "AuthoredBoneNames": [
+        "Anal",
+        "Dorsal",
+        "DorsalRear",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "AuthoredClipSeconds": {
+        "Fish_HammerheadShark_A_Cruise": 1.3666666666666667,
+        "Fish_HammerheadShark_A_Tell": 2.3,
+        "Fish_HammerheadShark_A_Active": 1.2,
+        "Fish_HammerheadShark_A_Escape": 1.1,
+        "Fish_HammerheadShark_A_Recovery": 1.9333333333333333,
+        "Fish_HammerheadShark_A_Stunned": 2.3,
+        "Fish_HammerheadShark_A_Restraint": 1.6666666666666667
+      },
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "triangles": 2664,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 15,
+      "images": 1,
+      "animations": [
+        "Fish_HammerheadShark_A_Active",
+        "Fish_HammerheadShark_A_Cruise",
+        "Fish_HammerheadShark_A_Escape",
+        "Fish_HammerheadShark_A_Recovery",
+        "Fish_HammerheadShark_A_Restraint",
+        "Fish_HammerheadShark_A_Stunned",
+        "Fish_HammerheadShark_A_Tell"
+      ],
+      "bytes": 546740,
+      "sha256": "1f5cbc691b931c6e9d9a880909ac845942c7a34e990690ddad0fd149e733efb3",
+      "Variant": "Fish_HammerheadShark_A_LOD2",
+      "RestMin": [
+        -4.5,
+        -1.8990000486373901,
+        -1.034999966621399
+      ],
+      "RestMax": [
+        4.5,
+        1.8990000486373901,
+        2.1419999599456787
+      ],
+      "RestDimensions": [
+        9.0,
+        3.7980000972747803,
+        3.1769999265670776
+      ],
+      "BodyFaceCount": 1568,
+      "SourceCenterlineUpright": false,
+      "SourceColorSHA256": "c621213c25d69cf02497f4db149d9c466bd7e3d0bf12130ac5c6311776b61a7a",
+      "IntegratedEyes": [
+        {
+          "SurfacePoint": [
+            3.982335090637207,
+            1.5888088941574097,
+            0.11406213045120239
+          ],
+          "OutwardNormal": [
+            -0.16978652775287628,
+            0.45187246799468994,
+            0.8757760524749756
+          ],
+          "BoundarySharedVertices": 16
+        },
+        {
+          "SurfacePoint": [
+            3.982335090637207,
+            -1.5888088941574097,
+            0.11406213045120239
+          ],
+          "OutwardNormal": [
+            -0.16978652775287628,
+            -0.45187246799468994,
+            0.8757760524749756
+          ],
+          "BoundarySharedVertices": 16
+        }
+      ],
+      "AuthoredBoneNames": [
+        "Anal",
+        "Dorsal",
+        "DorsalRear",
+        "Head",
+        "Pectoral_L",
+        "Pectoral_R",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03"
+      ],
+      "AuthoredClipSeconds": {
+        "Fish_HammerheadShark_A_Cruise": 1.3666666666666667,
+        "Fish_HammerheadShark_A_Tell": 2.3,
+        "Fish_HammerheadShark_A_Active": 1.2,
+        "Fish_HammerheadShark_A_Escape": 1.1,
+        "Fish_HammerheadShark_A_Recovery": 1.9333333333333333,
+        "Fish_HammerheadShark_A_Stunned": 2.3,
+        "Fish_HammerheadShark_A_Restraint": 1.6666666666666667
+      },
+      "NativeVerified": false,
+      "SourceOnly": true
+    }
+  ]
+}

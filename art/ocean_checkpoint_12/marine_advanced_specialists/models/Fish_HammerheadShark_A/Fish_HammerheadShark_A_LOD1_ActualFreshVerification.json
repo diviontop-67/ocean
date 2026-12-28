@@ -1,0 +1,154 @@
+{
+  "File": "Fish_HammerheadShark_A_LOD1.glb",
+  "SHA256": "53bc7fa9d21c3ea23cda15781be7f6b9913a513bc5fffd6eb9c3e847c8efdafb",
+  "Tier": 1,
+  "ActualTriangles": 3980,
+  "MaxSingleMeshTriangles": 3980,
+  "RealSkinCount": 1,
+  "ActualBoneNames": [
+    "Anal",
+    "Dorsal",
+    "DorsalRear",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "UVLoops": 11940,
+  "WeightedVertices": 10024,
+  "MaxInfluences": 3,
+  "MaxWeightError": 8.940696716308594e-08,
+  "ActualRestDimensions": [
+    9.0,
+    3.7110971212387085,
+    3.175342082977295
+  ],
+  "RawRestMin": [
+    -4.5,
+    -1.8555487394332886,
+    -1.0333423614501953
+  ],
+  "RawRestMax": [
+    4.5,
+    1.85554838180542,
+    2.1419997215270996
+  ],
+  "EyeSharedSkullPositions": 40,
+  "EyeTopology": [
+    {
+      "SourceBoundary": 20,
+      "ActualVisibleTriangles": 140,
+      "ActualEyeTriangles": 140,
+      "Center": [
+        3.982335090637207,
+        1.5888088941574097,
+        0.11406213045120239
+      ]
+    },
+    {
+      "SourceBoundary": 20,
+      "ActualVisibleTriangles": 140,
+      "ActualEyeTriangles": 140,
+      "Center": [
+        3.982335090637207,
+        -1.5888088941574097,
+        0.11406213045120239
+      ]
+    }
+  ],
+  "ActualGoldFinletTri": null,
+  "ActualAnimatedMin": [
+    -4.499483585357666,
+    -1.9188344478607178,
+    -1.0333423614501953
+  ],
+  "ActualAnimatedMax": [
+    4.5,
+    1.9184529781341553,
+    2.1420042514801025
+  ],
+  "ActualWeightedPoseRadius": 4.84900742939124,
+  "Clips": [
+    {
+      "Clip": "Fish_HammerheadShark_A_Active_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        29.600000381469727
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.8647568271013721,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_HammerheadShark_A_Cruise_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        33.599998474121094
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.2236477786857902,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_HammerheadShark_A_Escape_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 2.00196600467926,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_HammerheadShark_A_Recovery_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        47.20000076293945
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.6561909436946572,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_HammerheadShark_A_Restraint_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        40.80000305175781
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 1.546937821673502,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_HammerheadShark_A_Stunned_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        56.0
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.1642097237099444,
+      "EndpointDelta": 0.0
+    },
+    {
+      "Clip": "Fish_HammerheadShark_A_Tell_Fish_HammerheadShark_A_Rig",
+      "FrameRange": [
+        0.8000000715255737,
+        56.0
+      ],
+      "ActualWeightedSamples": 17,
+      "MaxVertexMotion": 0.9818197114376676,
+      "EndpointDelta": 0.0
+    }
+  ],
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoRuntimeFitClaim": true
+}

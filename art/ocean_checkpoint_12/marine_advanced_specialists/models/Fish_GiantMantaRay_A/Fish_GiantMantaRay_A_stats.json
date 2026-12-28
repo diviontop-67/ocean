@@ -1,0 +1,94 @@
+{
+  "triangles": 4944,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 15,
+  "images": 1,
+  "animations": [
+    "Fish_GiantMantaRay_A_Active",
+    "Fish_GiantMantaRay_A_Cruise",
+    "Fish_GiantMantaRay_A_Escape",
+    "Fish_GiantMantaRay_A_Recovery",
+    "Fish_GiantMantaRay_A_Restraint",
+    "Fish_GiantMantaRay_A_Stunned",
+    "Fish_GiantMantaRay_A_Tell"
+  ],
+  "bytes": 908600,
+  "sha256": "ac334912f7dec28007d612c707f1cbd0db2ce17fc6454ea2574efe3461bba77f",
+  "Variant": "Fish_GiantMantaRay_A",
+  "RestMin": [
+    -4.5,
+    -5.561999797821045,
+    -0.773644208908081
+  ],
+  "RestMax": [
+    4.975942611694336,
+    5.561999797821045,
+    0.6654842495918274
+  ],
+  "RestDimensions": [
+    9.475942611694336,
+    11.12399959564209,
+    1.4391284584999084
+  ],
+  "BodyFaceCount": 2540,
+  "SourceCenterlineUpright": false,
+  "SourceColorSHA256": "341b65aebe5c6e8c4eae3ae229f2c1a007d87ae9c1682c6bcbd8afaf0ec33d10",
+  "IntegratedEyes": [
+    {
+      "SurfacePoint": [
+        3.725130796432495,
+        0.9270144104957581,
+        0.2176942229270935
+      ],
+      "OutwardNormal": [
+        0.2959326207637787,
+        0.6313650012016296,
+        0.7167998552322388
+      ],
+      "BoundarySharedVertices": 16
+    },
+    {
+      "SurfacePoint": [
+        3.725130796432495,
+        -0.9270144104957581,
+        0.2176942229270935
+      ],
+      "OutwardNormal": [
+        0.2959326207637787,
+        -0.6313650012016296,
+        0.7167998552322388
+      ],
+      "BoundarySharedVertices": 16
+    }
+  ],
+  "AuthoredBoneNames": [
+    "Cephalic_L",
+    "Cephalic_R",
+    "Dorsal",
+    "Head",
+    "Pectoral_L",
+    "Pectoral_R",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "AuthoredClipSeconds": {
+    "Fish_GiantMantaRay_A_Cruise": 1.8666666666666667,
+    "Fish_GiantMantaRay_A_Tell": 3.066666666666667,
+    "Fish_GiantMantaRay_A_Active": 1.6,
+    "Fish_GiantMantaRay_A_Escape": 1.4666666666666666,
+    "Fish_GiantMantaRay_A_Recovery": 2.566666666666667,
+    "Fish_GiantMantaRay_A_Stunned": 3.066666666666667,
+    "Fish_GiantMantaRay_A_Restraint": 2.2666666666666666
+  },
+  "NativeVerified": false,
+  "SourceOnly": true
+}

@@ -1,0 +1,241 @@
+{
+  "Schema": "ExactSevenMarineRepoSafeBlenderMetadataOnlyDerivativeMap",
+  "SourceOnly": true,
+  "FrozenOriginalsPreserved": true,
+  "MetadataOnly": true,
+  "NoCanonicalOrGameplayMutation": true,
+  "ActualEditableMasterCount": 7,
+  "Rows": [
+    {
+      "ModelKey": "Fish_BluefinTuna_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.blend",
+      "FrozenOriginalSHA256": "2d6e3301db430e90fe6522216a988a5a19a33ee43b6036ffd19ea8ea7824bd1e",
+      "FrozenOriginalBytes": 408780,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_BluefinTuna_A/Fish_BluefinTuna_A.blend",
+      "RepoSafeDerivativeSHA256": "3e2bc1bbb0df77bd17523671332aac8eef1bd45c6a2133212de350b93cf67cc8",
+      "DerivativeBytes": 406667,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 2276580,
+      "DecodedOriginalSHA256": "2a5557c94f5c86b1336096453ea7560a843410c8db1b26f26e2849756e0e451e",
+      "DecodedDerivativeSHA256": "8e4de5f695df6b63f1f57925b936733d24795188507e383a45353a206908c210",
+      "NonMetadataByteFingerprintSHA256": "cbe1704de91385b699d4edf8cee6fe82583c34ce125135340979f55c645f69d5",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 1081152,
+          "NewValue": "//Fish_BluefinTuna_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 171,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_GiantMantaRay_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.blend",
+      "FrozenOriginalSHA256": "292d44cc779ad4602a952adc0407fd47088be69a4fa28b5fd97a5b851950994a",
+      "FrozenOriginalBytes": 511756,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_GiantMantaRay_A/Fish_GiantMantaRay_A.blend",
+      "RepoSafeDerivativeSHA256": "509846a6b9d0d72e3deaea3e8c62e3e72335ec626278e0891545509486278a71",
+      "DerivativeBytes": 507963,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 3205300,
+      "DecodedOriginalSHA256": "5dd44768b87adf687b67edda36475d5a3fa3ec4657255a70073a1600e12d1c62",
+      "DecodedDerivativeSHA256": "55d2b74f27d6006dfc25db7a1e5b409fa4d95c90db5af7e42b09955eed6e9d7f",
+      "NonMetadataByteFingerprintSHA256": "97e18a3d512bc40cda0071a0067765c887ce129847b10ee1224925f3574f5f54",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 837752,
+          "NewValue": "//Fish_GiantMantaRay_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 174,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_GreatBarracuda_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.blend",
+      "FrozenOriginalSHA256": "3bf224a3c2f73b129b8a248cf5ec1273bf4a09c4e61f993e00e7560400debb48",
+      "FrozenOriginalBytes": 426559,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_GreatBarracuda_A/Fish_GreatBarracuda_A.blend",
+      "RepoSafeDerivativeSHA256": "16deaa222a1fccb0b2a6438ab35c5af1c044fba74f133db2f8cf38ff1e4c2689",
+      "DerivativeBytes": 423490,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 2323644,
+      "DecodedOriginalSHA256": "eb285afa9a6670986e36a89e2189bdf236f0a3c108639ec3ddcc3d97373e1039",
+      "DecodedDerivativeSHA256": "7a8f601427e69ef176ea2d070a83262e6dde2b671fc8b25ccee8a308f59faa7e",
+      "NonMetadataByteFingerprintSHA256": "9cb27ef3e86567e71f56926345590c3875e69367f047b29af3f1d0a1fc49bddf",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 957588,
+          "NewValue": "//Fish_GreatBarracuda_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 176,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_HammerheadShark_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.blend",
+      "FrozenOriginalSHA256": "a53d449039c00a576e53014d269dbe6fa3818ff65fd547c8d001ea2087c22504",
+      "FrozenOriginalBytes": 498654,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_HammerheadShark_A/Fish_HammerheadShark_A.blend",
+      "RepoSafeDerivativeSHA256": "6d390436b0f59c20ae1e41a39517451fe789ffead46a2a2c2dd8a26b1920b960",
+      "DerivativeBytes": 498286,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 2913452,
+      "DecodedOriginalSHA256": "ef9fc6b4475127e6ba21cea4cb3e9105a2650d0e09e95c060c3e88127577d534",
+      "DecodedDerivativeSHA256": "0d065c6376472bac4bb7fb626ab2e306761abb1ffaef5c63b5232694811f1e55",
+      "NonMetadataByteFingerprintSHA256": "b14468b735cc5b37b15213743c19ee25e7b84db5efe9b2fcef841b9a6e1c071f",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 1064580,
+          "NewValue": "//Fish_HammerheadShark_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 176,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_LeopardShark_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_LeopardShark_A/Fish_LeopardShark_A.blend",
+      "FrozenOriginalSHA256": "fbb8f1efeef9bf91744e5f7de086cfd5e55c9f9b44d50f42875c20a2cb7b6888",
+      "FrozenOriginalBytes": 483319,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_LeopardShark_A/Fish_LeopardShark_A.blend",
+      "RepoSafeDerivativeSHA256": "0f3b02b82dc16223966125c985c87961fde2057b84441e6e4a833366512fa5cd",
+      "DerivativeBytes": 481891,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 2567000,
+      "DecodedOriginalSHA256": "bdd310f941c541f43af1b2cbd2af2b99792bf8d0c651653753712aac915b016f",
+      "DecodedDerivativeSHA256": "2870ca506064860bf0146b87a6a238d52ca4cb952db0edd203b4c11aee41cc3e",
+      "NonMetadataByteFingerprintSHA256": "f3866980a5034a72f4082483479a3a868c00dca501308ef245c3c8c0b8aa3b0f",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 957992,
+          "NewValue": "//Fish_LeopardShark_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 173,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_LinedSeahorse_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.blend",
+      "FrozenOriginalSHA256": "2b05dae3cae1fef587e0d5ba816d0c6bff81eb239c94dd5f3412994b4281c116",
+      "FrozenOriginalBytes": 746448,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_LinedSeahorse_A/Fish_LinedSeahorse_A.blend",
+      "RepoSafeDerivativeSHA256": "cb92e0ef3ab8a896e7e1cdbb7c4d3b450c4ed3f749d6fe2679a81f68daa7cdb6",
+      "DerivativeBytes": 744339,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 3056196,
+      "DecodedOriginalSHA256": "fab6c61044cf5b041590f6d93035398ff9d806ce856e750b9688789a293469e4",
+      "DecodedDerivativeSHA256": "fe1d8da6930cf92a36edbaa3653cd6e9530bb2befc40765914355d2e666c5eae",
+      "NonMetadataByteFingerprintSHA256": "aec8a662cb00dea8d53573780170bcc8a2d5c03e45d007f9ab98335a6c819058",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 864716,
+          "NewValue": "//Fish_LinedSeahorse_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 174,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    },
+    {
+      "ModelKey": "Fish_NassauGrouper_A",
+      "FrozenOriginalArtRootRelativePath": "marine_advanced_specialists/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.blend",
+      "FrozenOriginalSHA256": "1334e74175d073807c32309009c93c199fb47826592c01bce5c25284a42e7990",
+      "FrozenOriginalBytes": 458045,
+      "RepoSafeDerivativeArtRootRelativePath": "marine_advanced_specialists_repo_safe/repo_safe_masters/models/Fish_NassauGrouper_A/Fish_NassauGrouper_A.blend",
+      "RepoSafeDerivativeSHA256": "9bb43a3cc4daf67da06d04ab83fea1b0f3ffe76d88547948bbed309cc0fefd9b",
+      "DerivativeBytes": 456069,
+      "OriginalAndDerivativeStorageCompressed": true,
+      "DecodedOriginalBytes": 2535008,
+      "DecodedOriginalSHA256": "2cba983d93502ece381d8c298c48d08599186e2e4fd8a787f999fd5144485534",
+      "DecodedDerivativeSHA256": "af5b8d86104ac8aa3c1fbf59661c71bf31be19f5c982c060184962d68eb82ad1",
+      "NonMetadataByteFingerprintSHA256": "cbdf0a24798abc657a304702734ec3ce466f674ef36fd4bbef41a62f074577b5",
+      "ExactTouchedDNACharArrays": [
+        {
+          "Field": "FileSelectParams.dir[1090]",
+          "FixedArrayBytes": 1090,
+          "DecodedFileByteOffset": 171624,
+          "NewValue": "//"
+        },
+        {
+          "Field": "ImagePackedFile.filepath[1024]",
+          "FixedArrayBytes": 1024,
+          "DecodedFileByteOffset": 907180,
+          "NewValue": "//Fish_NassauGrouper_A_BaseColor.png"
+        }
+      ],
+      "ActualChangedDecodedBytesWithinThoseFields": 175,
+      "OriginalBlenderBytesUnmodified": true,
+      "DataBlocksAndDNAUntouched": true,
+      "RawGLBsUntouched": true,
+      "NoPrivateAbsoluteMetadataValueDisclosed": true
+    }
+  ]
+}
