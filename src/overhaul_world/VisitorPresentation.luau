@@ -100,6 +100,27 @@ end
 -- Exact inexpensive readiness fingerprint. Capture actual streamed positions,
 -- unlocks and occupied tanks once per scan; build arrays and string signatures
 -- only when inputs really changed. Public revision alone is never sufficient.
+-- New unified hall has a different route geometry, including the dry
+-- Apex tunnel. Never reuse the historical hardcoded wing waypoints.
+function Presentation.ConstructionRoute(plot,target)
+ if plot:GetAttribute("TT_ConstructionInstalled")~=true then return nil end
+ local tank=target.Room and target.Room:FindFirstChild(target.TankId)
+ if not tank or tank:GetAttribute("TT_ConstructionPublicTank")~=true or tank:GetAttribute("TT_ConstructionPublicGeneration")~=plot:GetAttribute("PlotGeneration")or tank:GetAttribute("TT_ConstructionPublicRevision")~=plot:GetAttribute("PlotRevision")then return nil end
+ local route=tank:FindFirstChild("VerifiedVisitorRoute")
+ if not route or not route:IsA("Folder")or route:GetAttribute("TT_ConstructionRouteVerified")~=true or route:GetAttribute("Generation")~=plot:GetAttribute("PlotGeneration")or route:GetAttribute("Revision")~=plot:GetAttribute("PlotRevision")then return nil end
+ local children=route:GetChildren();if #children<2 or #children>32 then return nil end
+ local out={}
+ for i=1,#children do
+  local p=route:FindFirstChild(string.format("Point%02d",i))
+  if not p or not p:IsA("BasePart")or p.CanCollide or not p.Anchored then return nil end
+  out[#out+1]={Position=p.CFrame.Position}
+ end
+ local entry=entryMarker(plot)
+ if not entry or (out[1].Position-entry.CFrame.Position).Magnitude>.05 or(out[#out].Position-target.Position).Magnitude>.05 then return nil end
+ out[#out]={Position=target.Position,Inspect=true,LookAt=target.LookAt,Species=target.Species,InspectKey=target.TankId,Dwell=3.0}
+ for i=#out-1,1,-1 do out[#out+1]={Position=out[i].Position}end
+ return out
+end
 local function routeInputs(plot,targets)
  local entrance=entryMarker(plot);local rooms=plot:FindFirstChild("Rooms")
  local inputs={if entrance and entrance:IsA("BasePart")then entrance.Position else false}
@@ -110,6 +131,10 @@ local function routeInputs(plot,targets)
   inputs[#inputs+1]=roomPoint(room,2)or false
  end
  for _,t in ipairs(targets)do
+  if plot:GetAttribute("TT_GranularConstruction")==true then
+   local rows=Presentation.ConstructionRoute(plot,t);inputs[#inputs+1]=rows~=nil
+   if rows then for _,p in ipairs(rows)do inputs[#inputs+1]=p.Position end end
+  end
   inputs[#inputs+1]=t.RoomId;inputs[#inputs+1]=t.TankId
   inputs[#inputs+1]=t.Position;inputs[#inputs+1]=t.LookAt;inputs[#inputs+1]=t.Species
  end
@@ -121,6 +146,7 @@ local function sameInputs(a,b)
  return true
 end
 local function routePoints(plot,target)
+ if plot:GetAttribute("TT_GranularConstruction")==true then return Presentation.ConstructionRoute(plot,target)end
 	local entrance=entryMarker(plot);local rooms=plot:FindFirstChild("Rooms");local starter=rooms and rooms:FindFirstChild("StarterHall")
 	if not entrance or not entrance:IsA("BasePart") or not starter or starter:GetAttribute("Unlocked")~=true then return nil end
 	local pts={}

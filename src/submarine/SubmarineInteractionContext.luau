@@ -73,6 +73,7 @@ function Context.Resolve(world,config,pos,ownerUid,ownedPlotId,generation,requir
 			if id~=ownedPlotId or p:GetAttribute("OwnerUserId")~=ownerUid or p:GetAttribute("PlotGeneration")~=generation then return out end
 			out.OwnPlot=true
 			consider("AquariumContractor")
+   if p:GetAttribute("TT_GranularConstruction")==true and p:GetAttribute("TT_ConstructionInstalled")~=true then return out end
 			local markers=p:FindFirstChild("Markers")
 			out.NearRegister=markers~=nil and distance(pos,markers:FindFirstChild("Register"))<=12
 			out.NearBuild=markers~=nil and distance(pos,markers:FindFirstChild("BuildTerminal"))<=14
@@ -120,10 +121,10 @@ function Context.Authorize(ctx,action,payload,owner)
 	end
 	if action=="SkipTutorial"or action=="ClaimQuest"or action=="ClaimDailyReward"or action=="UpdatePreferences"or action=="RemapControl"or action=="ResetControls"then return true end
 	if not ctx.OwnPlot then return false end
-	if action=="CollectIncome"then return ctx.NearRegister==true end
+	if action=="CollectIncome"then return ctx.NearRegister==true or (owner and owner.GranularConstruction==true and ctx.ActiveMerchantId=="AquariumContractor"and ctx.NearMerchantId=="AquariumContractor")end
 	-- Former direct purchase gates are not valid routes. If a future catalog
 	-- accidentally loses a required mapping, these actions still fail closed.
-	if action=="BuyAccreditation"or action=="BuyRoom"or action=="BuyTank"or action=="RemoveTank"or action=="BuyDecoration"or action=="RotateDecoration"or action=="RemoveDecoration"
+	if action=="BuyAccreditation"or action=="BuyConstructionPiece"or action=="BuyRoom"or action=="BuyTank"or action=="RemoveTank"or action=="BuyDecoration"or action=="RotateDecoration"or action=="RemoveDecoration"
 		or action=="BuyFrame"or action=="SelectFrame"or action=="LevelFrame"or action=="PromoteFrame"or action=="BuyModule"
 		or action=="EquipModule"or action=="RemoveModule"or action=="BuyWeapon"or action=="EquipWeapon"or action=="RemoveWeapon"or action=="UpgradeWeapon"then return false end
 	if action=="Exhibit"then return ctx.NearTankId~=nil and payload.TankId==ctx.NearTankId end

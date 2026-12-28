@@ -2,6 +2,8 @@
 -- Tempest Tide v1.2: shared, data-only aquarium and non-combat fleet economy.
 local C = {}
 C.SchemaVersion = 3
+-- Granular profiles are admitted only by an explicitly verified server domain.
+C.ConstructionSchemaVersion = 4
 C.StartCoins = 150
 C.MiremawReturnReward=600 -- provisional, banked once only on real unload
 C.MiremawTrophyTitle='Miremaw Keeper'

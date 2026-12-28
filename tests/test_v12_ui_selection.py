@@ -1022,6 +1022,63 @@ ART09_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': '7618831eaf520b
 ART09_OWNER_SHA='33b8a88fb5fc697ba086bb798e561532ab1b146e945d69d53beedb73b9b3b5ae'
 ART09_OWNER_PREFIX='art/ocean_checkpoint_09/east_deep_cathedral_root/'
 ART09_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_09_SUCCESSOR_MANIFEST.json').read_text())
+# Exact reviewed, disabled-by-default granular construction source successor.
+CONSTRUCTION_BASE='2db1086fe33a60bf3f23196f598e746a7084a80c'
+CONSTRUCTION_HISTORICAL_ART09_SHA='1357c104545c47edcd8d701dfc25315419f05729e2d78372483bcfd5bc9d21ce'
+CONSTRUCTION_ISOLATED_TRANSFER_SHA='4601ee121385c6a8b919d5eecf982511080191bafb8f748cfd396ae60456c1c6'
+CONSTRUCTION_PREIMAGE_WITNESS='011916941133ac41c4e865ca303adddf4be3dca958038aa9259c6b26c93795e5'
+CONSTRUCTION_TRANSFER_WITNESS='29656105c00ebff14f50a1b351340cb57d4b5691d6ae384d3309ca5c52cd8f37'
+CONSTRUCTION_BASE_SOURCE={'Files': 166, 'Bytes': 5901914, 'SHA256': 'd2bc42aa9476c3a34a75525d9fe0796e134b4f989a3d51f5ea1953eb5a06872d'}
+CONSTRUCTION_POST_SOURCE={'Files': 170, 'Bytes': 6250921, 'SHA256': '8f9ab2751038f1039648e325ceecfe065e958ce843965b53ac4223e1b319f494'}
+CONSTRUCTION_BASE_ART={'Files': 1888, 'Bytes': 890609824, 'SHA256': 'c2c7f8f61d896e5e13a17decf5ed401fd372ebc49dc5e1aec9d907db292b0f95'}
+CONSTRUCTION_BASE_ASSET={'Files': 488, 'Bytes': 289012964, 'SHA256': '0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c'}
+CONSTRUCTION_BASE_EXTRA={'Files': 49, 'Bytes': 23928225, 'SHA256': '8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d'}
+CONSTRUCTION_EXPECTED_PATHS=['docs/overhaul/GRANULAR_CONSTRUCTION_MEASURED_SUPPORT_PROVENANCE.json', 'docs/overhaul/GRANULAR_CONSTRUCTION_SOURCE_HANDOFF.md', 'src/aquarium/AquariumCatalog.luau', 'src/aquarium/AquariumConstructionDomain.luau', 'src/aquarium/AquariumConstructionKitData.luau', 'src/aquarium/AquariumConstructionNativeConfig.luau', 'src/aquarium/AquariumConstructionNativeRuntime.luau', 'src/aquarium/AquariumProfile.luau', 'src/aquarium/AquariumRules.luau', 'src/aquarium/AquariumService.luau', 'src/aquarium/MerchantCatalog.luau', 'src/aquarium/ProfileStore.luau', 'src/overhaul_ui/OverhaulUIModel.luau', 'src/overhaul_ui/OverhaulUIViews.luau', 'src/overhaul_world/VisitorPresentation.luau', 'src/overhaul_world/WorldBuilder.luau', 'src/submarine/SubmarineBootstrap.server.luau', 'src/submarine/SubmarineClient.client.luau', 'src/submarine/SubmarineInteractionContext.luau', 'tests/test_v12_audio_selection.py', 'tests/test_v12_granular_construction_authority.luau', 'tests/test_v12_granular_construction_full_dag.luau', 'tests/test_v12_granular_construction_ui.luau', 'tests/test_v12_granular_construction_world.luau', 'tests/test_v12_ui_selection.py', 'tools/check_v12_deployment.py', 'tools/generate_v12_construction_kit.py', 'tools/v12_deployment_manifest.json']
+CONSTRUCTION_NEW_PATHS=['docs/overhaul/GRANULAR_CONSTRUCTION_MEASURED_SUPPORT_PROVENANCE.json', 'docs/overhaul/GRANULAR_CONSTRUCTION_SOURCE_HANDOFF.md', 'src/aquarium/AquariumConstructionDomain.luau', 'src/aquarium/AquariumConstructionKitData.luau', 'src/aquarium/AquariumConstructionNativeConfig.luau', 'src/aquarium/AquariumConstructionNativeRuntime.luau', 'tests/test_v12_granular_construction_authority.luau', 'tests/test_v12_granular_construction_full_dag.luau', 'tests/test_v12_granular_construction_ui.luau', 'tests/test_v12_granular_construction_world.luau', 'tools/generate_v12_construction_kit.py']
+CONSTRUCTION_NEW_SOURCE=['src/aquarium/AquariumConstructionDomain.luau', 'src/aquarium/AquariumConstructionKitData.luau', 'src/aquarium/AquariumConstructionNativeConfig.luau', 'src/aquarium/AquariumConstructionNativeRuntime.luau']
+CONSTRUCTION_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': '79ef0b6ba377e336a72b8634f3155186f59ca122488ef9750e336114d674a4e5', 'Bytes': 59770}, 'tests/test_v12_ui_selection.py': {'SHA256': '84593e26b0ccf8fb1bcfa1cbb0d29195fae92e2937b54319728d7b0fa4e17aaf', 'Bytes': 129129}}
+CONSTRUCTION_EXPECTED_PATHS=set(CONSTRUCTION_EXPECTED_PATHS)
+CONSTRUCTION_NEW_PATHS=set(CONSTRUCTION_NEW_PATHS)
+CONSTRUCTION_NEW_SOURCE=set(CONSTRUCTION_NEW_SOURCE)
+CONSTRUCTION_DOC=json.loads((ROOT/'docs/overhaul/GRANULAR_CONSTRUCTION_SOURCE_SUCCESSOR_MANIFEST.json').read_text())
+
+def exact_construction(doc,override=None):
+    assert set(doc)=={'BaseCommit','HistoricalArt09SuccessorSHA256','IsolatedTransferManifestSHA256','Scope','BaseSourceTree','CurrentSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactPreimageWitnessSHA256','ExactTransferWitnessSHA256','NativeEnabled','NativeStudioVerified','Files'}
+    assert doc['BaseCommit']==CONSTRUCTION_BASE and doc['HistoricalArt09SuccessorSHA256']==CONSTRUCTION_HISTORICAL_ART09_SHA and doc['IsolatedTransferManifestSHA256']==CONSTRUCTION_ISOLATED_TRANSFER_SHA and doc['Scope']
+    assert digest((ROOT/'docs/overhaul/ART_CHECKPOINT_09_SUCCESSOR_MANIFEST.json').read_bytes())==CONSTRUCTION_HISTORICAL_ART09_SHA
+    assert doc['BaseSourceTree']==CONSTRUCTION_BASE_SOURCE and doc['CurrentSourceTree']==CONSTRUCTION_POST_SOURCE and doc['BaseAssetTree']==CONSTRUCTION_BASE_ASSET and doc['BaseArtTree']==CONSTRUCTION_BASE_ART and doc['BaseExtraMediaTree']==CONSTRUCTION_BASE_EXTRA
+    assert doc['ExactPreimageWitnessSHA256']==CONSTRUCTION_PREIMAGE_WITNESS and doc['ExactTransferWitnessSHA256']==CONSTRUCTION_TRANSFER_WITNESS and doc['NativeEnabled'] is False and doc['NativeStudioVerified'] is False
+    rows={r['Path']:r for r in doc['Files']};assert len(rows)==len(doc['Files']) and set(rows)==CONSTRUCTION_EXPECTED_PATHS
+    assert {p for p,r in rows.items() if r['BaseSHA256'] is None}==CONSTRUCTION_NEW_PATHS
+    assert {p for p in CONSTRUCTION_NEW_PATHS if p.startswith('src/')}==CONSTRUCTION_NEW_SOURCE
+    pre=hashlib.sha256();transfer=hashlib.sha256()
+    for p,r in sorted(rows.items()):
+        assert not p.startswith(('assets/','art/','archive/')) and set(r)=={'Path','BaseSHA256','BaseBytes','SHA256','Bytes','Reason'} and r['Reason']
+        assert Path(p).as_posix()==p and '..' not in Path(p).parts and '\\' not in p
+        assert (r['BaseSHA256'] is None)==(r['BaseBytes'] is None) and r['SHA256']!=r['BaseSHA256']
+        prefix=p.encode()+b'\0'+(r['BaseSHA256']or '-').encode()+b'\0'+(str(r['BaseBytes']) if r['BaseBytes'] is not None else '-').encode()
+        pre.update(prefix+b'\n')
+        if p in CONSTRUCTION_TEST_BASE:
+            assert (r['BaseSHA256'],r['BaseBytes'])==(CONSTRUCTION_TEST_BASE[p]['SHA256'],CONSTRUCTION_TEST_BASE[p]['Bytes'])
+        else:
+            transfer.update(prefix+b'\0'+r['SHA256'].encode()+b'\0'+str(r['Bytes']).encode()+b'\n')
+        f=ROOT/p;assert f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(ROOT)
+        data=override[p] if override and p in override else f.read_bytes()
+        assert (digest(data),len(data))==(r['SHA256'],r['Bytes']),p
+        if p=='src/aquarium/AquariumConstructionNativeConfig.luau':
+            assert b'return table.freeze({Enabled=false})' in data and b'Enabled=true' not in data
+    assert pre.hexdigest()==CONSTRUCTION_PREIMAGE_WITNESS and transfer.hexdigest()==CONSTRUCTION_TRANSFER_WITNESS
+    return rows
+CONSTRUCTION_ROWS=exact_construction(CONSTRUCTION_DOC)
+def construction_current(path,old):
+    if path not in CONSTRUCTION_ROWS:return old
+    row=CONSTRUCTION_ROWS[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
+    return row
+def construction_prior_sources():
+    # Only the exact four verified new source files are removed when
+    # reconstructing older milestones. No unknown source/addition is ignored.
+    return [p for p in (ROOT/'src').rglob('*') if p.is_file() and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE]
+
 
 
 def observe_art08():
@@ -1054,18 +1111,23 @@ def observe_art08():
 ART09_FULL_OBSERVED,ART_ALL_MODELS=observe_art08()
 ART09_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART09_PREFIX)}
 ART08_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART08_PREFIX)}
-def art09_tree(paths):
+def art09_tree(paths,construction_preimage=False):
     total=count=0;h=hashlib.sha256()
     for p in sorted(paths,key=lambda q:q.relative_to(ROOT).as_posix()):
         assert p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT)
-        data=p.read_bytes();name=p.relative_to(ROOT).as_posix()
-        h.update(name.encode()+b'\0'+digest(data).encode()+b'\n');count+=1;total+=len(data)
+        data=p.read_bytes();name=p.relative_to(ROOT).as_posix();sha,n=digest(data),len(data)
+        if construction_preimage and name in CONSTRUCTION_ROWS:
+            row=CONSTRUCTION_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
+            if row['BaseSHA256'] is None:continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        h.update(name.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return {'Files':count,'Bytes':total,'SHA256':h.hexdigest()}
 def art09_visible(directory):
     return [p for p in (ROOT/directory).rglob('*') if p.is_file() and not ('__pycache__' in p.parts and p.suffix=='.pyc')]
-assert art09_tree(art09_visible('src'))==ART09_BASE_SOURCE
-assert art09_tree(art09_visible('assets'))==ART09_BASE_ASSET
-assert art09_tree(art09_visible('archive')+[ROOT/p for p in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==ART09_BASE_EXTRA
+assert art09_tree(art09_visible('src'),True)==ART09_BASE_SOURCE==CONSTRUCTION_BASE_SOURCE
+assert art09_tree(art09_visible('src'))==CONSTRUCTION_POST_SOURCE
+assert art09_tree(art09_visible('assets'))==ART09_BASE_ASSET==CONSTRUCTION_BASE_ASSET
+assert art09_tree(art09_visible('archive')+[ROOT/p for p in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==ART09_BASE_EXTRA==CONSTRUCTION_BASE_EXTRA
 def exact_art09(doc,observed=ART09_FULL_OBSERVED,verify_override=None):
     assert set(doc)=={'BaseCommit','HistoricalArt08SuccessorSHA256','Scope','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactAddedArtWitnessSHA256','ExactAddedFileCount','ExactAddedBytes','CheckpointManifestSHA256','AddedArtFiles','VerificationDeltas','NativeStudioVerified','GameplayActivated'}
     assert doc['BaseCommit']==ART09_BASE and doc['HistoricalArt08SuccessorSHA256']==ART09_HISTORICAL_SHA and doc['Scope']
@@ -1092,10 +1154,17 @@ def exact_art09(doc,observed=ART09_FULL_OBSERVED,verify_override=None):
     by={r['Path']:r for r in changes};assert len(by)==len(changes)==2 and set(by)==set(ART09_TEST_BASE)
     for p,row in by.items():
         assert (row['BaseSHA256'],row['BaseBytes'])==(ART09_TEST_BASE[p]['SHA256'],ART09_TEST_BASE[p]['Bytes']) and row['Reason'] and row['SHA256']!=row['BaseSHA256']
+        expected=construction_current(p,row)
         data=verify_override[p] if verify_override and p in verify_override else (ROOT/p).read_bytes()
-        assert (digest(data),len(data))==(row['SHA256'],row['Bytes']),p
+        assert (digest(data),len(data))==(expected['SHA256'],expected['Bytes']),p
     return added,by
 ART09_ADDED,ART09_VERIFIER=exact_art09(ART09_DOC)
+# The latest source-only milestone preserves ALL 1,888 actual prior art paths.
+con_art=hashlib.sha256();con_art_n=0
+for con_path,(con_sha,con_size) in sorted(ART09_FULL_OBSERVED.items()):
+    con_art.update(con_path.encode()+b'\0'+con_sha.encode()+b'\n');con_art_n+=con_size
+assert {'Files':len(ART09_FULL_OBSERVED),'Bytes':con_art_n,'SHA256':con_art.hexdigest()}==CONSTRUCTION_BASE_ART
+
 # Only exact successor-verified additions are excluded from the historical
 # checkpoint08 witness; any unknown path fails exact_art09 before this.
 ART08_OBSERVED={p:r for p,r in ART09_FULL_OBSERVED.items() if p not in ART09_ADDED}
@@ -1161,8 +1230,9 @@ def exact_art08(doc,observed=ART08_OBSERVED,verify_override=None):
     for p,row in by.items():
         assert (row['BaseSHA256'],row['BaseBytes'])==(ART08_TEST_BASE[p]['SHA256'],ART08_TEST_BASE[p]['Bytes']) and row['Reason'] and row['SHA256']!=row['BaseSHA256']
         successor=ART09_VERIFIER[p];assert (successor['BaseSHA256'],successor['BaseBytes'])==(row['SHA256'],row['Bytes']),p
+        expected=construction_current(p,successor)
         data=verify_override[p] if verify_override and p in verify_override else (ROOT/p).read_bytes()
-        assert (digest(data),len(data))==(successor['SHA256'],successor['Bytes']),p
+        assert (digest(data),len(data))==(expected['SHA256'],expected['Bytes']),p
     return added,by
 ART08_ADDED,ART08_VERIFIER=exact_art08(ART08_DOC)
 art08_checkpoint=json.loads((ROOT/(ART08_PREFIX+'MANIFEST.json')).read_text())
@@ -1197,10 +1267,10 @@ for alias in art08_checkpoint['LogicalSourceAliases']:
     if alias['SHA256']!=alias['RepoContentSHA256']:assert p in art08_files and ('RepoSafeMetadataDerivative' in art08_files[p] or p in art08_whitespace) and (alias['SHA256'],alias['Bytes'])==(art08_files[p]['OriginalSourceSHA256'],art08_files[p]['OriginalSourceBytes']),p
 
 def art08_current(path,old):
-    if path not in ART08_VERIFIER:return old
+    if path not in ART08_VERIFIER:return construction_current(path,old)
     row=ART08_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
     successor=ART09_VERIFIER[path];assert (successor['BaseSHA256'],successor['BaseBytes'])==(row['SHA256'],row['Bytes']),path
-    return successor
+    return construction_current(path,successor)
 
 def exact_fixed(doc,override=None):
     assert set(doc)=={'BaseCommit','HistoricalGuardManifestSHA256','Scope','BaseFileWitnessSHA256','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','Files'}
@@ -1228,13 +1298,16 @@ def exact_fixed(doc,override=None):
 fixed=json.loads(read_path('docs/overhaul/FIXED_FRAME_LOADOUT_SUCCESSOR_MANIFEST.json'))
 fixed_changes=exact_fixed(fixed)
 def fixed_current(path,old):
-    if path not in fixed_changes:return old
+    if path not in fixed_changes:return construction_current(path,old)
     row=fixed_changes[path]
     assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
     return art08_current(path,row)
 def fixed_base_bytes(path):
     if path in fixed_changes:
         row=fixed_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    if path in CONSTRUCTION_ROWS:
+        row=CONSTRUCTION_ROWS[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
     data=read_path(path);return digest(data),len(data)
 def fixed_predecessor_tree(paths):
@@ -1243,7 +1316,7 @@ def fixed_predecessor_tree(paths):
         path=p.relative_to(ROOT).as_posix();sha,n=fixed_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert fixed_predecessor_tree([p for p in (ROOT/'src').rglob('*')if p.is_file()])==tuple(FIXED_BASESOURCETREE[k]for k in ('Files','Bytes','SHA256'))
+assert fixed_predecessor_tree(construction_prior_sources())==tuple(FIXED_BASESOURCETREE[k]for k in ('Files','Bytes','SHA256'))
 # No asset, art, archive or standalone media changes in this source-only
 # milestone. Full prior tracked trees pinned from exact Git object bytes.
 def visible_files(directory):
@@ -1286,7 +1359,7 @@ def guard_predecessor_tree(paths):
         sha,n=guard_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert guard_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(GUARD_BASE_SOURCE['Files'],GUARD_BASE_SOURCE['Bytes'],GUARD_BASE_SOURCE['SHA256'])
+assert guard_predecessor_tree(construction_prior_sources())==(GUARD_BASE_SOURCE['Files'],GUARD_BASE_SOURCE['Bytes'],GUARD_BASE_SOURCE['SHA256'])
 admission=json.loads(read_path('docs/overhaul/OCEAN_ART_ADMISSION_SUCCESSOR_MANIFEST.json'))
 assert digest(read_path('docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'))==HISTORICAL_NATIVE_SHA
 def exact_admission(doc,override=None):
@@ -1327,7 +1400,7 @@ def admission_predecessor_tree(paths):
         sha,n=admission_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert admission_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(ADMISSION_BASE_SOURCE['Files'],ADMISSION_BASE_SOURCE['Bytes'],ADMISSION_BASE_SOURCE['SHA256'])
+assert admission_predecessor_tree(construction_prior_sources())==(ADMISSION_BASE_SOURCE['Files'],ADMISSION_BASE_SOURCE['Bytes'],ADMISSION_BASE_SOURCE['SHA256'])
 native=json.loads(read_path('docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'))
 assert digest(read_path('docs/overhaul/OCEAN_AMBIENT_SUCCESSOR_MANIFEST.json'))==HISTORICAL_AMBIENT_SHA
 def exact_native(doc,override=None):
@@ -1363,7 +1436,7 @@ def native_predecessor_tree(paths):
         sha,n=native_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert native_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(NATIVE_BASE_SOURCE['Files'],NATIVE_BASE_SOURCE['Bytes'],NATIVE_BASE_SOURCE['SHA256'])
+assert native_predecessor_tree(construction_prior_sources())==(NATIVE_BASE_SOURCE['Files'],NATIVE_BASE_SOURCE['Bytes'],NATIVE_BASE_SOURCE['SHA256'])
 ambient=json.loads(read_path('docs/overhaul/OCEAN_AMBIENT_SUCCESSOR_MANIFEST.json'))
 def exact_ambient(doc,override=None):
     assert set(doc)=={'BaseCommit','HistoricalStyleBManifestSHA256','Scope','BaseSourceTree','Files'}
@@ -1398,7 +1471,7 @@ def ambient_predecessor_tree(paths):
         sha,n=ambient_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert ambient_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(AMBIENT_BASE_SOURCE['Files'],AMBIENT_BASE_SOURCE['Bytes'],AMBIENT_BASE_SOURCE['SHA256'])
+assert ambient_predecessor_tree(construction_prior_sources())==(AMBIENT_BASE_SOURCE['Files'],AMBIENT_BASE_SOURCE['Bytes'],AMBIENT_BASE_SOURCE['SHA256'])
 style_b=load_exact('HUD_STYLE_B_SUCCESSOR_MANIFEST.json',HISTORICAL_STYLE_B_SHA)
 
 def exact_style_b(doc, override=None):
@@ -1439,7 +1512,7 @@ def style_b_predecessor_tree(paths):
         sha,n=style_b_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert style_b_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(STYLE_B_BASE_SOURCE['Files'],STYLE_B_BASE_SOURCE['Bytes'],STYLE_B_BASE_SOURCE['SHA256'])
+assert style_b_predecessor_tree(construction_prior_sources())==(STYLE_B_BASE_SOURCE['Files'],STYLE_B_BASE_SOURCE['Bytes'],STYLE_B_BASE_SOURCE['SHA256'])
 radial=load_exact('RADIAL_SUCCESSOR_MANIFEST.json',HISTORICAL_RADIAL_SHA)
 def exact_radial(doc, override=None):
     assert set(doc)=={'BaseHudWave2Commit','HistoricalHudWave2ManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
@@ -1475,7 +1548,7 @@ def radial_predecessor_tree(paths):
         sha,n=radial_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert radial_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(RADIAL_BASE_SOURCE['Files'],RADIAL_BASE_SOURCE['Bytes'],RADIAL_BASE_SOURCE['SHA256'])
+assert radial_predecessor_tree(construction_prior_sources())==(RADIAL_BASE_SOURCE['Files'],RADIAL_BASE_SOURCE['Bytes'],RADIAL_BASE_SOURCE['SHA256'])
 hud2 = load_exact('HUD_WAVE2_SUCCESSOR_MANIFEST.json', HISTORICAL_HUD2_SHA)
 def exact_hud2(doc, override=None):
     assert set(doc)=={'BaseHudWave1Commit','HistoricalHudWave1ManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
@@ -1512,7 +1585,7 @@ def hud2_predecessor_tree(paths):
         sha,n=hud2_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert hud2_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(HUD2_BASE_SOURCE['Files'],HUD2_BASE_SOURCE['Bytes'],HUD2_BASE_SOURCE['SHA256'])
+assert hud2_predecessor_tree(construction_prior_sources())==(HUD2_BASE_SOURCE['Files'],HUD2_BASE_SOURCE['Bytes'],HUD2_BASE_SOURCE['SHA256'])
 hud1 = load_exact('HUD_WAVE1_SUCCESSOR_MANIFEST.json', HISTORICAL_HUD1_SHA)
 def exact_hud1(doc, override=None):
     assert set(doc)=={'BasePerformanceCommit','HistoricalPerformanceManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
@@ -1549,7 +1622,7 @@ def hud1_predecessor_tree(paths):
         sha,n=hud1_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert hud1_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(HUD_BASE_SOURCE['Files'],HUD_BASE_SOURCE['Bytes'],HUD_BASE_SOURCE['SHA256'])
+assert hud1_predecessor_tree(construction_prior_sources())==(HUD_BASE_SOURCE['Files'],HUD_BASE_SOURCE['Bytes'],HUD_BASE_SOURCE['SHA256'])
 performance = load_exact('PERFORMANCE_SUCCESSOR_MANIFEST.json', HISTORICAL_PERF_SHA)
 def exact_performance(doc, override=None):
     assert set(doc)=={'BaseAuditCommit','HistoricalAuditManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
@@ -1586,7 +1659,7 @@ def perf_predecessor_tree(paths):
         sha,n=perf_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert perf_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(PERF_BASE_SOURCE['Files'],PERF_BASE_SOURCE['Bytes'],PERF_BASE_SOURCE['SHA256'])
+assert perf_predecessor_tree(construction_prior_sources())==(PERF_BASE_SOURCE['Files'],PERF_BASE_SOURCE['Bytes'],PERF_BASE_SOURCE['SHA256'])
 audit = load_exact('AUDIT_SUCCESSOR_MANIFEST.json', HISTORICAL_AUDIT_SHA)
 def exact_audit(doc, override=None):
     assert set(doc)=={'BaseEcologyCommit','HistoricalEcologyManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files','ArchivalRenames'}
@@ -1629,7 +1702,7 @@ def audit_predecessor_tree(paths):
         sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert audit_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(AUDIT_BASE_SOURCE['Files'],AUDIT_BASE_SOURCE['Bytes'],AUDIT_BASE_SOURCE['SHA256'])
+assert audit_predecessor_tree(construction_prior_sources())==(AUDIT_BASE_SOURCE['Files'],AUDIT_BASE_SOURCE['Bytes'],AUDIT_BASE_SOURCE['SHA256'])
 ecology = load_exact('ECOLOGY_SUCCESSOR_MANIFEST.json', HISTORICAL_ECOLOGY_SHA)
 def exact_ecology(doc, override=None):
     assert set(doc)=={'BaseCaptureCommit','HistoricalCaptureManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
@@ -1665,7 +1738,7 @@ def ecology_predecessor_tree(paths):
             sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert ecology_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
+assert ecology_predecessor_tree(construction_prior_sources())==(
     ECOLOGY_BASE_SOURCE['Files'],ECOLOGY_BASE_SOURCE['Bytes'],ECOLOGY_BASE_SOURCE['SHA256'])
 
 def exact_combat(doc, override=None):
@@ -1708,7 +1781,7 @@ def combat_predecessor_tree(paths):
             sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
-assert combat_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
+assert combat_predecessor_tree(construction_prior_sources())==(
     COMBAT_BASE_SOURCE['Files'],COMBAT_BASE_SOURCE['Bytes'],COMBAT_BASE_SOURCE['SHA256'])
 
 def exact_retention(doc, override=None):
@@ -1770,7 +1843,7 @@ def reconstructed_source_tree(paths):
 
 # The exact predecessor source tree is reconstructed with the reviewed old
 # hashes, not with a directory-wide exception. Any unmapped source is fatal.
-assert reconstructed_source_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
+assert reconstructed_source_tree(construction_prior_sources())==(
     RETENTION_OLD_SOURCE_TREE['Files'],RETENTION_OLD_SOURCE_TREE['Bytes'],RETENTION_OLD_SOURCE_TREE['SHA256'])
 
 assert ui['BaseVisualCommit'] == BASE
@@ -1798,7 +1871,7 @@ original_assets = [p for p in prior_assets if p.relative_to(ROOT).as_posix() not
 assert tree_digest(original_assets) == (432, 286769926, ASSET_SHA), 'Original raw asset tree changed'
 assert len(assets) == 432 + len(EXPECTED_REFINEMENT_ASSET_ADDITIONS) + len(EXPECTED_PASS_ASSETS), 'Unexpected asset addition/removal'
 protected = [p for p in (ROOT / 'src').rglob('*.luau')
-             if p.relative_to(ROOT).as_posix() not in SOURCE_CHANGES]
+             if p.relative_to(ROOT).as_posix() not in SOURCE_CHANGES and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE]
 assert reconstructed_source_tree(protected) == (82, 1836462, PROTECTED_SOURCE_SHA), 'Unreviewed runtime/server authority change'
 
 rows = {r['Path']:r for r in ui['Files']}
@@ -2052,3 +2125,17 @@ wrong=copy.deepcopy(ART09_DOC);wrong['VerificationDeltas'][0]['BaseSHA256']='0'*
 wrong=copy.deepcopy(ART09_DOC);wrong['NativeStudioVerified']=True;must_fail(lambda:exact_art09(wrong))
 q=next(iter(ART09_VERIFIER));must_fail(lambda:exact_art09(ART09_DOC,verify_override={q:(ROOT/q).read_bytes()+b'\n'}))
 print('PASS exact art checkpoint09: one genuine selected East Deep landmark, 2 actual GLBs under 20k, all 1873 prior art rows and runtime trees preserved, no native activation; 13 exact tamper negatives')
+
+# Construction source-specific tamper negatives, no real file mutations.
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);con_doc['NativeEnabled']=True;must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);con_doc['HistoricalArt09SuccessorSHA256']='0'*64;must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);con_doc['Files'].append(copy.deepcopy(con_doc['Files'][0]));must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);con_doc['Files'].pop();must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);con_doc['Files'][0]['Path']='assets/unreviewed.glb';must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);con_doc['Files'][0]['Path']='art/unreviewed.glb';must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);next(r for r in con_doc['Files'] if r['BaseSHA256'] is not None)['BaseSHA256']='0'*64;must_fail(lambda:exact_construction(con_doc))
+con_doc=copy.deepcopy(CONSTRUCTION_DOC);next(r for r in con_doc['Files'] if r['Path']=='src/aquarium/AquariumConstructionDomain.luau')['SHA256']='0'*64;must_fail(lambda:exact_construction(con_doc))
+con_cfg='src/aquarium/AquariumConstructionNativeConfig.luau';must_fail(lambda:exact_construction(CONSTRUCTION_DOC,{con_cfg:(ROOT/con_cfg).read_bytes().replace(b'Enabled=false',b'Enabled=true')}))
+con_path='src/aquarium/AquariumProfile.luau';must_fail(lambda:exact_construction(CONSTRUCTION_DOC,{con_path:(ROOT/con_path).read_bytes()+b'\n'}))
+con_test=next(iter(CONSTRUCTION_TEST_BASE));must_fail(lambda:exact_construction(CONSTRUCTION_DOC,{con_test:(ROOT/con_test).read_bytes()+b'\n'}))
+print('PASS exact granular construction source successor: 26 scoped source/test/tool/doc changes plus 2 verification deltas, 4 new source modules, all 1888 art and historical source preimages preserved; native configuration remains disabled, 11 exact negatives')

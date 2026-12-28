@@ -16,7 +16,7 @@ local required=table.freeze({
  LevelFrame="FrameEngineer",PromoteFrame="FrameEngineer",
  BuyModule="UtilityDealer",EquipModule="UtilityDealer",RemoveModule="UtilityDealer",
  UpgradeWeapon="GearDealer",
- BuyAccreditation="AquariumContractor",BuyRoom="AquariumContractor",BuyTank="AquariumContractor",RemoveTank="AquariumContractor",BuyDecoration="AquariumContractor",RotateDecoration="AquariumContractor",RemoveDecoration="AquariumContractor",
+ BuyAccreditation="AquariumContractor",BuyConstructionPiece="AquariumContractor",BuyRoom="AquariumContractor",BuyTank="AquariumContractor",RemoveTank="AquariumContractor",BuyDecoration="AquariumContractor",RotateDecoration="AquariumContractor",RemoveDecoration="AquariumContractor",
 })
 function M.IsMerchant(id)return type(id)=="string"and M.Definitions[id]~=nil end
 function M.RequiresOwnPlot(id)return M.IsMerchant(id)and M.Definitions[id].OwnPlot==true end

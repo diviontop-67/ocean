@@ -181,9 +181,64 @@ local function installedOrOptional(s,body,a,p)
  end
  tankDetails(s,body,a,p,true)
 end
+-- Granular owner-only contractor: one real selected native preview, bounded
+-- next-priced choices from the confirmed server DTO. No whole-room purchase.
+local function constructionPieceName(row)
+ local category=type(row.Category)=='string'and row.Category or 'Construction piece'
+ category=category:gsub('^Individual',''):gsub('^ApexActual',''):gsub('^Apex',''):gsub('([a-z])([A-Z])','%1 %2')
+ if #category==0 then category='Construction piece'end
+ local suffix=type(row.PieceId)=='string'and row.PieceId:match(':(%d+)$')
+ return category..(suffix and (' '..suffix)or '')
+end
+local function constructionPieceCost(row)
+ if row.Currency=='ApexConstructionCredit'then return tostring(row.Cost)..' boss credit'end
+ return U.exactCoins(row.Cost)..' Coins'
+end
+local function constructionPreview(s,parent,template)
+ local v=T.make('ViewportFrame',parent,{Name='ActualConstructionPiecePreview',BackgroundTransparency=1,Position=UDim2.fromOffset(6,6),Size=UDim2.new(1,-12,1,-12),Ambient=Color3.fromRGB(152,189,205),LightColor=Color3.fromRGB(255,245,215),LightDirection=Vector3.new(-.7,-1,-.6),ZIndex=5})
+ local world=T.make('WorldModel',v,{Name='PiecePreviewWorld'});local clone=artClone(template,world)
+ if not clone then v:Destroy();return false end
+ local cf,size=clone:GetBoundingBox();clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot())
+ local radius=math.max(size.X,size.Y,size.Z,.5);local cam=T.make('Camera',v,{FieldOfView=36});v.CurrentCamera=cam;cam.CFrame=CFrame.lookAt(Vector3.new(radius*1.1,radius*.85,radius*1.3),Vector3.zero)
+ return true
+end
+local function granularBuild(s,body,a,p)
+ local v=a.ConstructionView;body:SetAttribute('GranularConstruction',true)
+ if type(v)~='table'or type(v.Next)~='table'then note(body,'Construction unavailable','Your verified build catalogue is loading.');return end
+ local phase=if not v.PrivateStarter then ('First tank · '..tostring(v.PrivateCoreCount)..' / 27 pieces')elseif not v.PublicStarter then ('Open to visitors · '..tostring(v.PublicCoreCount)..' / 74 pieces')else (tostring(v.PurchasedCount)..' / '..tostring(v.TotalPieces)..' pieces owned')
+ header(body,'Build your aquarium',phase)
+ if v.NativeReady~=true then note(body,'Construction not ready','Verified building assets are unavailable. No purchase will be taken.');return end
+ local selected=nil;for _,row in ipairs(v.Next)do if type(row)=='table'and row.PieceId==s.ConstructionPieceId then selected=row;break end end
+ if not selected then selected=v.Next[1];s.ConstructionPieceId=selected and selected.PieceId or nil end
+ if type(selected)~='table'then note(body,'No next piece yet','Finish the current exhibit or meet the next gallery requirement.');return end
+ local titleText=constructionPieceName(selected)
+ local preview=block(body,if body.Size.Y.Offset<300 then 112 else 156,'ConstructionPiecePreview')
+ local template=type(s.Actions.getConstructionPieceTemplate)=='function'and s.Actions.getConstructionPieceTemplate(selected.PieceId,v.CatalogVersion)or nil
+ local ready=template~=nil and (template:IsA('Model')or template:IsA('BasePart'))and constructionPreview(s,preview,template)
+ if not ready then local l=T.label(preview,'Actual piece preview pending',15,{Color=P.HudMuted,Wrap=true,X=Enum.TextXAlignment.Center});l.Position=UDim2.fromOffset(8,8);l.Size=UDim2.new(1,-16,1,-16)end
+ local function buy(water)
+  local payload={PieceId=selected.PieceId,WaterType=water}
+  if ready and realOwner(s,'BuyConstructionPiece',payload)then s:owner('BuyConstructionPiece',payload)end
+ end
+ if selected.WaterChoiceRequired==true then
+  for _,w in ipairs({'Freshwater','Saltwater'})do local data={PieceId=selected.PieceId,WaterType=w};row(body,titleText,w..' · '..constructionPieceCost(selected),'BUY '..string.upper(w),ready and realOwner(s,'BuyConstructionPiece',data),function()buy(w)end,'gold')end
+ else
+  local data={PieceId=selected.PieceId};row(body,titleText,constructionPieceCost(selected),if ready then 'BUY ONE PIECE'else 'PREVIEW PENDING',ready and selected.CanBuy==true and realOwner(s,'BuyConstructionPiece',data),function()buy(nil)end,'gold')
+ end
+ if #v.Next>1 then
+  header(body,'Next pieces','Choose one verified component.')
+  for _,rowData in ipairs(v.Next)do
+   if type(rowData)=='table'and rowData.PieceId~=selected.PieceId then
+    local id=rowData.PieceId;local rid=type(rowData.RoomIds)=='table'and rowData.RoomIds[1]or ''
+    row(body,constructionPieceName(rowData),pretty(rid)..' · '..constructionPieceCost(rowData),'PREVIEW',type(id)=='string',function()s.ConstructionPieceId=id;s:refreshModal()end,'paper')
+   end
+  end
+ end
+end
 local function build(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
  body:SetAttribute('AquariumDetail',true)
+ if a.Construction~=nil then granularBuild(s,body,a,p);return end
  local tutorial=s.Model:tutorial();if tutorial and tutorial.Id=='Upgrade' and (tutorial.Target=='OwnAquariumContractor' or tutorial.Target=='OwnBuildTerminal') and s.Model:merchantValid('AquariumContractor') then
   local room=p.RoomRequirements and p.RoomRequirements.ReefWing;local tank=a.TankRequirements and a.TankRequirements.TankStarterC;local f
   if room and room.CanBuy then f=row(body,'Open Reef Wing',U.exactCoins(room.Cost)..' Coins','OPEN REEF WING',realOwner(s,'BuyRoom',{RoomId='ReefWing'}),owner(s,'BuyRoom',{RoomId='ReefWing'}),'gold')elseif tank and tank.CanBuy then f=row(body,'Buy a tank',U.exactCoins(tank.Cost)..' Coins','INSTALL TANK',realOwner(s,'BuyTank',{TankId='TankStarterC'}),owner(s,'BuyTank',{TankId='TankStarterC'}),'gold')end
@@ -241,8 +296,8 @@ local function manage(s,body)
  if not compact then liveStats()end
  local base=U.exactCoins(a.UnclaimedCoins)..' base Coins waiting';local preview=a.CollectPreviewCoins;local money=p.MoneyBenefit
  if type(preview)=='number'and money and money.Status=='Owned'then base..=' · Collect '..U.exactCoins(preview)..' Coins (2×)'elseif money and(money.Status=='Unverified'or money.Status=='Unavailable')then base..=' · Bonus check pending'end
- local near=s.Model.Context.NearRegister==true;local can=near and(a.UnclaimedCoins or 0)>0 and(preview==nil or preview>0)and realOwner(s,'CollectIncome')
- row(body,'Collection register',base,if near then 'COLLECT'else 'FIND REGISTER',if near then can else type(s.Actions.guideStation)=='function',function()if near then s:owner('CollectIncome',{})elseif s.Model:mode()=='Aquarium'and s.Model.Context.OwnPlot and s.Actions.guideStation('Register')==true then s:open(nil,true)end end,'gold')
+ local near=s.Model.Context.NearRegister==true or (a.Construction~=nil and s.Model:merchantValid('AquariumContractor'));local can=near and(a.UnclaimedCoins or 0)>0 and(preview==nil or preview>0)and realOwner(s,'CollectIncome')
+ row(body,'Collection register',base,if near then 'COLLECT'else 'FIND REGISTER',if near then can else type(s.Actions.guideStation)=='function',function()if near then s:owner('CollectIncome',{})elseif s.Model:mode()=='Aquarium'and s.Model.Context.OwnPlot and s.Actions.guideStation(if a.Construction~=nil then 'Merchant' else 'Register',if a.Construction~=nil then 'AquariumContractor'else nil)==true then s:open(nil,true)end end,'gold')
  if compact then liveStats()end
  note(body,tostring(a.VisitorsToday or '—')..' visitors today',tostring(a.XP or '—')..' aquarium XP · Income belongs to the shared displayed aquarium pool.')
  local f=block(body,142,'Rename');title(f,'Aquarium name');local field=T.make('TextBox',f,{Name='NameField',Text=a.Name or '',PlaceholderText='Choose a name',TextColor3=P.White,PlaceholderColor3=P.HudMuted,BackgroundColor3=P.HudBottom,Font=Enum.Font.BuilderSansMedium,TextSize=16,ClearTextOnFocus=false,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,0,44),ZIndex=5,TextXAlignment=Enum.TextXAlignment.Left});T.round(field,12);T.edge(field,P.Edge)

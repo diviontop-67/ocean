@@ -27,7 +27,7 @@ local function envelope(p,token,job,now) return {Data=p,SessionLock={Token=token
 function S.new(opts)
 	assert(type(opts)=='table' and opts.Backend and type(opts.Clock)=='function' and type(opts.Token)=='function' and type(opts.LegacyReader)=='function','Injected new namespace, server clock, unique token and read-only migration are mandatory')
 	assert(opts.StoreName==S.StoreName,'Unsafe store namespace')
-	return setmetatable({Backend=opts.Backend,Clock=opts.Clock,Token=opts.Token,JobId=opts.JobId or 'test',LegacyReader=opts.LegacyReader,GetOptions=opts.GetOptions,CanWrite=opts.CanWrite,MeasureSize=opts.MeasureSize,Entries={}},S)
+	return setmetatable({Backend=opts.Backend,Clock=opts.Clock,Token=opts.Token,JobId=opts.JobId or 'test',LegacyReader=opts.LegacyReader,GetOptions=opts.GetOptions,CanWrite=opts.CanWrite,MeasureSize=opts.MeasureSize,ConstructionDomain=opts.ConstructionDomain,Entries={}},S)
 end
 function S:_now() local n=self.Clock(); assert(P.Int(n,0,1e12),'Invalid server clock'); return n end
 function S:_budgetAvailable() if type(self.CanWrite)~='function'then return true end;local ok,allowed=pcall(self.CanWrite);return ok and allowed==true end
@@ -72,6 +72,22 @@ function S:ReadAutoStabilisePreference(uid)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
  return e.Data.Preferences.AutoStabilise
 end
+function S:ReadConstructionEnabled(uid)
+ local e=self.Entries[uid];return self:HasActiveLease(uid)and e.Data.SchemaVersion==C.ConstructionSchemaVersion and self.ConstructionDomain~=nil
+end
+-- Narrow server world projection, never sent as a public DTO. No private
+-- inventory, prices, receipt history or uncommissioned tank contents.
+function S:ReadConstructionWorldState(uid)
+ local e=self.Entries[uid];if not self:ReadConstructionEnabled(uid)then return nil end
+ local p=e.Data;local a=p.Aquarium;local c=a.Construction;local tanks={};local private={}
+ for id,t in pairs(a.Tanks)do
+  private[id]=true;local specimen=t.SpecimenId and p.Specimens[t.SpecimenId]
+  local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass}
+  if specimen then row.Specimen={SpeciesId=specimen.SpeciesId,SizeClass=specimen.SizeClass,Count=specimen.Count,Quality=specimen.Quality,Featured=a.FeaturedSpecimenId==specimen.Id,TreatEndsAt=a.TreatUntil[specimen.Id]}end
+  tanks[id]=row
+ end
+ return {OwnerUserId=uid,Revision=p.Revision,CatalogVersion=c.CatalogVersion,PurchasedBits=c.PurchasedBits,DeepWaterChoice=c.DeepWaterChoice,PrivateTanks=private,CompleteRooms=P.Copy(a.Rooms),PublicRooms=P.Copy(c.PublicRooms),PublicTanks=P.Copy(c.PublicTanks),Tanks=tanks,Decorations=P.Copy(a.Decorations)}
+end
 function S:ReadSpecimenTank(uid,id)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)or not P.Id(id)then return nil end
  local s=e.Data.Specimens[id];return s and s.TankId or nil
@@ -113,7 +129,7 @@ function S:ReadCanStartMiremaw(uid)
  return R.CanStartMiremaw(e.Data)
 end
 function S:Get(uid) local e=self.Entries[uid]; return if e and e.Ready and e.LeaseUntil>self:_now() then P.Copy(e.Data) else nil end
-function S:View(uid) local e=self.Entries[uid]; return if e and e.Ready and e.LeaseUntil>self:_now() then R.View(e.Data,self:_now()) else nil end
+function S:View(uid) local e=self.Entries[uid]; return if e and e.Ready and e.LeaseUntil>self:_now() then R.View(e.Data,self:_now(),self.ConstructionDomain) else nil end
 -- A known admitted account whose lease expired during an outage can recover
 -- ONLY its exact still-stored token/envelope. This is lease renewal, not a
 -- fresh acquisition: never seize another token, absent/malformed data, or a
@@ -133,7 +149,7 @@ function S:RenewOwnLease(uid)
  local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now();rejection=nil
   if type(old)~='table' or type(old.Data)~='table' or old.Data.OwnerUserId~=uid or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='LeaseLost';return nil end
-  local p,why=P.Reconcile(old.Data,uid,at);if not p then rejection=why;return nil end
+  local p,why=P.Reconcile(old.Data,uid,at,self.ConstructionDomain);if not p then rejection=why;return nil end
   if p.Revision<revision then rejection='RevisionRegression';return nil end
   local r=key and p.Receipts[key];if r and r.Fingerprint~=fp then rejection='TransactionConflict';return nil end
   -- Pure lease-only renewal; do not mint another visit or change income,
@@ -180,7 +196,7 @@ function S:Acquire(uid)
 		if old~=nil and (type(old)~='table' or type(old.Data)~='table') then rejection='MalformedEnvelope'; return nil end
 		local lock=old and old.SessionLock
 		if type(lock)=='table' and (lock.ExpiresAt or 0)>now and lock.Token~=token then rejection='ProfileLocked'; return nil end
-		local p,reason=P.Reconcile(old and old.Data,uid,now); if not p then rejection=reason; return nil end
+		local p,reason=P.Reconcile(old and old.Data,uid,now,self.ConstructionDomain); if not p then rejection=reason; return nil end
         if old==nil then if not migration then rejection='MigrationReadRequired'; return nil end; p.Migration=P.Copy(migration);p.Preferences=C.NewPreferences(migration.CompatibleSettings) end
         if type(p.Migration)~='table' or p.Migration.Status~='Complete' or p.Migration.Version~=1 then rejection='MigrationRequired'; return nil end
 		-- Persist cap-limited accrual before announcing new owner. If prior
@@ -218,7 +234,7 @@ function S:Transact(uid,key,fingerprint,mutation)
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil
 		if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
-		local p,reason=P.Reconcile(old.Data,uid,now); if not p then rejection=reason; return nil end
+		local p,reason=P.Reconcile(old.Data,uid,now,self.ConstructionDomain); if not p then rejection=reason; return nil end
 		local prior=p.Receipts[key]
 		if prior then
 			if prior.Fingerprint~=fingerprint then rejection='TransactionConflict'; return nil end
@@ -230,7 +246,7 @@ function S:Transact(uid,key,fingerprint,mutation)
 		if type(receipt)~='table' then rejection='InvalidReceipt'; return nil end
 		p.Revision+=1; receipt.Revision=p.Revision
 		P.Remember(p,key,fingerprint,receipt)
-		local valid,why=P.Validate(p,uid); if not valid then rejection=why or 'InvariantFailed'; return nil end
+		local valid,why=P.Validate(p,uid,self.ConstructionDomain); if not valid then rejection=why or 'InvariantFailed'; return nil end
   local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 	end)
 	e.Busy=false
@@ -255,7 +271,7 @@ function S:ResolvePending(uid)
  e.Busy=true; local rejection=nil;local measured=nil
  local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now(); if not owns(old,uid,token,at) then rejection='LeaseLost';return nil end
-  local p,why=P.Reconcile(old.Data,uid,at); if not p then rejection=why; return nil end
+  local p,why=P.Reconcile(old.Data,uid,at,self.ConstructionDomain); if not p then rejection=why; return nil end
   local r=p.Receipts[key]; if r and r.Fingerprint~=fp then rejection='TransactionConflict'; return nil end
   local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
  end)
@@ -316,7 +332,7 @@ function S:Checkpoint(uid)
  e.Busy=true; local token=e.Token; local rejection=nil;local measured=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
-		local p,reason=P.Reconcile(old.Data,uid,now); if not p then rejection=reason; return nil end
+		local p,reason=P.Reconcile(old.Data,uid,now,self.ConstructionDomain); if not p then rejection=reason; return nil end
 		R.Accrue(p,now);p.Revision+=1;local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 	end)
 	e.Busy=false
@@ -334,7 +350,7 @@ function S:Release(uid)
 	local rejection=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();if type(old)~='table' or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='AlreadyReleased'; return nil end
-		local p,why=P.Reconcile(old.Data,uid,now); if not p then rejection=why; return nil end
+		local p,why=P.Reconcile(old.Data,uid,now,self.ConstructionDomain); if not p then rejection=why; return nil end
 		R.Accrue(p,now); p.Revision+=1; return {Data=p}
 	end)
 	e.Busy=false

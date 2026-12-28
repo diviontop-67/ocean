@@ -32,7 +32,7 @@ function P.NewQuestPeriod(p:any,kind:string,key:number): any
  if kind=='Daily' then (q :: any).FocusZone=C.QuestFocusZone(p,key)end
  return q
 end
-function P.New(uid: number,now: number,migration: any?): any
+function P.New(uid: number,now: number,migration: any?,construction: any?): any
 	local tanks={}; for _,id in ipairs(C.Rooms.StarterHall.Tanks) do tanks[id]=P.Copy(C.Tanks[id]) end
 	local p:any = {
 		SchemaVersion=C.SchemaVersion, OwnerUserId=uid, Revision=0, NextSequence=1, NextSpecimen=1, SpecimenHighWater=0,
@@ -45,7 +45,7 @@ function P.New(uid: number,now: number,migration: any?): any
 		Quests={Achievements={Counters={},Claims={},SupplyClaims=0},Archived={},ArchiveSerial=0},
 		Receipts={},ReceiptOrder={},FinalizedExpeditions={}
 	}
- p.Quests.Daily=P.NewQuestPeriod(p,'Daily',P.Day(now));p.Quests.Weekly=P.NewQuestPeriod(p,'Weekly',P.Week(now));p.Quests.Monthly=P.NewQuestPeriod(p,'Monthly',P.Month(now));return p
+ p.Quests.Daily=P.NewQuestPeriod(p,'Daily',P.Day(now));p.Quests.Weekly=P.NewQuestPeriod(p,'Weekly',P.Week(now));p.Quests.Monthly=P.NewQuestPeriod(p,'Monthly',P.Month(now));if construction~=nil then return construction:InitializeFresh(p)end;return p
 end
 local function count(t:any): number local n=0; for _ in pairs(t) do n+=1 end; return n end
 function P.PodCounts(p:any): (number,number)
@@ -174,8 +174,11 @@ function P.HighestSpecimenSerial(p:any):number
  local known=P.HighestKnownSpecimenSerial(p)
  return math.max(known,if P.Int(p.SpecimenHighWater,0,1e12)then p.SpecimenHighWater else 0)
 end
-function P.Validate(p:any,uid:number): (boolean,string?)
-	if type(p)~='table' or p.SchemaVersion~=C.SchemaVersion or p.OwnerUserId~=uid then return false,'SchemaOrOwnerMismatch' end
+function P.Validate(p:any,uid:number,construction:any?): (boolean,string?)
+	if type(p)~='table' or p.OwnerUserId~=uid then return false,'SchemaOrOwnerMismatch' end
+	local granular=p.SchemaVersion==C.ConstructionSchemaVersion
+	if granular then if type(p.Aquarium)~='table'or type(p.Aquarium.Construction)~='table'then return false,'SchemaOrOwnerMismatch'end;if type(construction)~='table'or type(construction.ValidateAquarium)~='function'then return false,'ConstructionModeUnavailable'end
+	elseif p.SchemaVersion~=C.SchemaVersion then return false,'SchemaOrOwnerMismatch'end
 	if not P.Int(p.Coins,0,1e12) or not P.Int(p.ResearchStars,0,10000) or not P.Int(p.Tier,1,4) or not P.Int(p.Revision,0,1e12) or not P.Int(p.NextSequence,1,1e12) or not P.Int(p.NextSpecimen,1,1e12) then return false,'InvalidEconomy' end
 	if not P.Int(p.SpecimenHighWater,0,1e12)then return false,'InvalidSpecimenHighWater'end
 	if type(p.OwnedFrames)~='table' or not p.OwnedFrames['GUPPY-01'] or not p.OwnedFrames[p.ActiveFrame] or type(p.Specimens)~='table' or type(p.FishIndex)~='table' or type(p.FirstExhibits)~='table' or type(p.Milestones)~='table' then return false,'MissingOwnedData' end
@@ -191,14 +194,15 @@ function P.Validate(p:any,uid:number): (boolean,string?)
  if not C.ValidBindings(p.ControlBindings)then return false,'InvalidControlBindings'end
  local m=p.Analytics;if type(m)~='table'or not P.Int(m.FirstPlayDay,0,1e9)or not P.Int(m.LastVisitDay,-1,1e9)or not P.Int(m.Visits,0,1e9)or type(m.Day1Returned)~='boolean'or type(m.HistoricalUnknown)~='boolean'then return false,'InvalidVisitMetrics'end
 	local a=p.Aquarium
-	if type(a)~='table' or type(a.Name)~='string' or #a.Name<1 or #a.Name>40 or not P.Int(a.XP,0,1e12) or a.Level~=C.GetLevel(a.XP) or not Growth.ValidTier(a.Accreditation) or type(a.Rooms)~='table' or a.Rooms.StarterHall~=true or type(a.Tanks)~='table' or type(a.Decorations)~='table' or type(a.TreatUntil)~='table' or not P.Int(a.Treats,0,C.Treat.MaxOwned) or not P.Int(a.VisitorsToday,0,1e9) or not P.Int(a.VisitorDay,0,1e9) or not P.Int(a.LifetimeVisitors,0,1e12) or not P.Int(a.VisitorSeconds,0,59) or not P.Int(a.UnclaimedCoins,0,1e12) or not P.Int(a.LastIncomeAt,0,1e12) then return false,'InvalidAquarium' end
+	if type(a)~='table' or type(a.Name)~='string' or #a.Name<1 or #a.Name>40 or not P.Int(a.XP,0,1e12) or a.Level~=C.GetLevel(a.XP) or not Growth.ValidTier(a.Accreditation) or type(a.Rooms)~='table' or (not granular and a.Rooms.StarterHall~=true) or type(a.Tanks)~='table' or type(a.Decorations)~='table' or type(a.TreatUntil)~='table' or not P.Int(a.Treats,0,C.Treat.MaxOwned) or not P.Int(a.VisitorsToday,0,1e9) or not P.Int(a.VisitorDay,0,1e9) or not P.Int(a.LifetimeVisitors,0,1e12) or not P.Int(a.VisitorSeconds,0,59) or not P.Int(a.UnclaimedCoins,0,1e12) or not P.Int(a.LastIncomeAt,0,1e12) then return false,'InvalidAquarium' end
+	if granular then if construction==nil then return false,'ConstructionModeUnavailable'end;local ok,why=construction:ValidateAquarium(p);if not ok then return false,why end elseif a.Construction~=nil then return false,'UnexpectedOldConstructionState'end
 	for roomId,unlocked in pairs(a.Rooms) do
 		local r=C.Rooms[roomId]; if not r or unlocked~=true then return false,'InvalidRoom' end
 		for _,id in ipairs(r.Tanks) do if not a.Tanks[id] then return false,'MissingRoomTank' end end
 	end
 	local assigned={}
 	for id,t in pairs(a.Tanks) do
-		local canonical=C.Tanks[id]; if not canonical or not a.Rooms[canonical.RoomId] or type(t)~='table' then return false,'InvalidTank' end
+		local canonical=C.Tanks[id]; if not canonical or (not granular and not a.Rooms[canonical.RoomId]) or type(t)~='table' then return false,'InvalidTank' end
 		if t.RoomId~=canonical.RoomId or (if canonical.SelectableWater then t.WaterType~='Freshwater' and t.WaterType~='Saltwater' else t.WaterType~=canonical.WaterType) or t.SizeClass~=canonical.SizeClass then return false,'ModifiedTankCatalog' end
 		if t.SpecimenId~=nil then
 			local s=p.Specimens[t.SpecimenId]
@@ -262,9 +266,13 @@ function P.Validate(p:any,uid:number): (boolean,string?)
  if not P.Int(p.Quests.Achievements.SupplyClaims or 0,0,1e12) or (p.Quests.Achievements.SupplyClaims or 0)*C.SupplyContract.Goal>(p.Quests.Achievements.Counters.Unloaded or 0) then return false,'InvalidSupplyClaims' end
 	return true,nil
 end
-function P.Reconcile(raw:any,uid:number,now:number): (any,string?)
- if raw==nil then return P.New(uid,now),nil end
+function P.Reconcile(raw:any,uid:number,now:number,construction:any?): (any,string?)
+ if raw==nil then return P.New(uid,now,nil,construction),nil end
  if type(raw)~='table' or raw.OwnerUserId~=uid then return nil,'SchemaOrOwnerMismatch' end
+ -- Existing V4 is never projected into old free-room schema or repaired with
+ -- fictitious owned parts. A disabled server refuses that profile safely.
+ if raw.SchemaVersion==C.ConstructionSchemaVersion then local ok,why=P.Validate(raw,uid,construction);if not ok then return nil,why end;return P.Copy(raw),nil end
+ if type(raw.Aquarium)=='table'and raw.Aquarium.Construction~=nil then return nil,'UnexpectedOldConstructionState'end
  -- One copy, then ordered deterministic additive migration. Never rerun the
  -- starter grant on V2, nor overwrite a newer schema during rollback.
  local v=P.Copy(raw)
@@ -318,6 +326,10 @@ function P.Reconcile(raw:any,uid:number,now:number): (any,string?)
   v.SpecimenHighWater=maximum;v.NextSpecimen=math.max(v.NextSpecimen,maximum+1)
  end
  local ok,reason=P.Validate(v,uid);if not ok then return nil,reason end
+ if construction~=nil then
+  local migrated,why=construction:MigrateLegacy(v);if not migrated then return nil,why end
+  ok,reason=P.Validate(migrated,uid,construction);if not ok then return nil,reason end;return migrated,nil
+ end
  return v,nil
 end
 function P.Remember(p:any,key:string,fingerprint:string,result:any)

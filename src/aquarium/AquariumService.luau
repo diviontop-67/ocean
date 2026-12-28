@@ -8,10 +8,10 @@ local Slots=if script and script.Parent then require(game:GetService('Replicated
 local Gear=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('GearCatalog')) else require('./GearCatalog')
 local Growth=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('LateAquariumGrowth')) else require('./LateAquariumGrowth')
 local A={}; A.__index=A
-local ownerActions={Exhibit=true,Store=true,Sell=true,Feature=true,FavouriteSpecimen=true,CollectIncome=true,BuyRoom=true,BuyTank=true,RemoveTank=true,BuyDecoration=true,RotateDecoration=true,RemoveDecoration=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true,ClaimQuest=true,SkipTutorial=true,ClaimDailyReward=true,UpdatePreferences=true,RemapControl=true,ResetControls=true,ResolveCrash=true,BuyAccreditation=true}
+local ownerActions={Exhibit=true,Store=true,Sell=true,Feature=true,FavouriteSpecimen=true,CollectIncome=true,BuyConstructionPiece=true,BuyRoom=true,BuyTank=true,RemoveTank=true,BuyDecoration=true,RotateDecoration=true,RemoveDecoration=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true,ClaimQuest=true,SkipTutorial=true,ClaimDailyReward=true,UpdatePreferences=true,RemapControl=true,ResetControls=true,ResolveCrash=true,BuyAccreditation=true}
 local fleetActions={BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true}
 local moneyActions={Sell=true,CollectIncome=true}
-local fields={Exhibit={SpecimenId=true,TankId=true},Store={SpecimenId=true},Sell={SpecimenId=true,Confirm=true},Feature={SpecimenId=true},FavouriteSpecimen={SpecimenId=true,Favourite=true},CollectIncome={},BuyRoom={RoomId=true,WaterType=true},BuyTank={TankId=true},RemoveTank={TankId=true},BuyDecoration={SocketId=true,DecorId=true,Rotation=true},RotateDecoration={SocketId=true,Rotation=true},RemoveDecoration={SocketId=true},BuyTreat={},UseTreat={SpecimenId=true},RenameAquarium={Name=true},BuyFrame={FrameId=true},SelectFrame={FrameId=true},LevelFrame={FrameId=true},PromoteFrame={FrameId=true},BuyModule={FrameId=true,ModuleId=true},EquipModule={FrameId=true,ModuleId=true},RemoveModule={FrameId=true,ModuleId=true},BuyWeapon={WeaponId=true},EquipWeapon={FrameId=true,Slot=true,ItemId=true},RemoveWeapon={FrameId=true,Slot=true},UpgradeWeapon={ItemId=true},ClaimQuest={Kind=true,QuestId=true,PeriodKey=true},SkipTutorial={},ClaimDailyReward={DayKey=true,TrackIndex=true},UpdatePreferences={Key=true,Value=true},RemapControl={Action=true,Key=true},ResetControls={},ResolveCrash={EscrowId=true,Choice=true},BuyAccreditation={ExpectedTier=true}}
+local fields={Exhibit={SpecimenId=true,TankId=true},Store={SpecimenId=true},Sell={SpecimenId=true,Confirm=true},Feature={SpecimenId=true},FavouriteSpecimen={SpecimenId=true,Favourite=true},CollectIncome={},BuyConstructionPiece={PieceId=true,WaterType=true},BuyRoom={RoomId=true,WaterType=true},BuyTank={TankId=true},RemoveTank={TankId=true},BuyDecoration={SocketId=true,DecorId=true,Rotation=true},RotateDecoration={SocketId=true,Rotation=true},RemoveDecoration={SocketId=true},BuyTreat={},UseTreat={SpecimenId=true},RenameAquarium={Name=true},BuyFrame={FrameId=true},SelectFrame={FrameId=true},LevelFrame={FrameId=true},PromoteFrame={FrameId=true},BuyModule={FrameId=true,ModuleId=true},EquipModule={FrameId=true,ModuleId=true},RemoveModule={FrameId=true,ModuleId=true},BuyWeapon={WeaponId=true},EquipWeapon={FrameId=true,Slot=true,ItemId=true},RemoveWeapon={FrameId=true,Slot=true},UpgradeWeapon={ItemId=true},ClaimQuest={Kind=true,QuestId=true,PeriodKey=true},SkipTutorial={},ClaimDailyReward={DayKey=true,TrackIndex=true},UpdatePreferences={Key=true,Value=true},RemapControl={Action=true,Key=true},ResetControls={},ResolveCrash={EscrowId=true,Choice=true},BuyAccreditation={ExpectedTier=true}}
 local commandFields={Generation=true,Sequence=true,RequestId=true,Action=true,Payload=true}
 fields.Sell.BaseOnly=true;fields.CollectIncome.BaseOnly=true
 
@@ -37,7 +37,9 @@ end
 local function failure(reason,seq,id,generation) return {Ok=false,Reason=if type(reason)=='table' then reason.Reason else reason,Result=if type(reason)=='table' then reason else nil,Sequence=seq,RequestId=id,Generation=generation} end
 function A.new(opts)
 	assert(opts and opts.Store and type(opts.Clock)=='function' and type(opts.AuthorizeOwner)=='function' and type(opts.IsDocked)=='function' and type(opts.CanCapture)=='function','Require real server admission/context validators')
-	return setmetatable({Store=opts.Store,Clock=opts.Clock,Plots=Slots.new(opts.Capacity or C.MaxPlots),AuthorizeOwner=opts.AuthorizeOwner,IsDocked=opts.IsDocked,CanCapture=opts.CanCapture,FilterName=opts.FilterName,GetMoneyEntitlement=opts.GetMoneyEntitlement,GetMoneyStatus=opts.GetMoneyStatus,VerifyGearUse=opts.VerifyGearUse,VerifyMilestone=opts.VerifyMilestone,RequireCaptureProof=opts.RequireCaptureProof==true,VerifyExpedition=opts.VerifyExpedition,CanSettleRetrievedReceipt=opts.CanSettleRetrievedReceipt,CanSettleCrashReceipt=opts.CanSettleCrashReceipt,VerifyCrash=opts.VerifyCrash,CrashPending={},CrashIntent={},CrashDecisions={},LostLeaseAudit={},Admissions={},OfflineReturns={},Leaving={},Claims={},ClaimCount=0,ServerReceipts={},ServerReceiptCount=0,NextRegistryPruneAt=0,InFlight={}},A)
+ local domain=opts.Store.ConstructionDomain;local runtime=opts.ConstructionRuntime
+ if domain~=nil then assert(type(runtime)=='table'and type(runtime.IsReady)=='function'and type(runtime.CanPurchase)=='function'and type(runtime.ReadCommissionProof)=='function'and type(runtime.IsPublicReady)=='function','VerifiedConstructionRuntimeRequired')end
+	return setmetatable({Store=opts.Store,ConstructionDomain=domain,ConstructionRuntime=runtime,Clock=opts.Clock,Plots=Slots.new(opts.Capacity or C.MaxPlots),AuthorizeOwner=opts.AuthorizeOwner,IsDocked=opts.IsDocked,CanCapture=opts.CanCapture,FilterName=opts.FilterName,GetMoneyEntitlement=opts.GetMoneyEntitlement,GetMoneyStatus=opts.GetMoneyStatus,VerifyGearUse=opts.VerifyGearUse,VerifyMilestone=opts.VerifyMilestone,RequireCaptureProof=opts.RequireCaptureProof==true,VerifyExpedition=opts.VerifyExpedition,CanSettleRetrievedReceipt=opts.CanSettleRetrievedReceipt,CanSettleCrashReceipt=opts.CanSettleCrashReceipt,VerifyCrash=opts.VerifyCrash,CrashPending={},CrashIntent={},CrashDecisions={},LostLeaseAudit={},Admissions={},OfflineReturns={},Leaving={},Claims={},ClaimCount=0,ServerReceipts={},ServerReceiptCount=0,NextRegistryPruneAt=0,InFlight={}},A)
 end
 local CLAIM_LIMIT,RECEIPT_LIMIT=10000,20000
 local RETRY_GRACE=180
@@ -107,6 +109,7 @@ function A:_pruneRegistries(force)
 end
 function A:GetAdmission(uid) return self.Plots:GetAdmission(uid) end
 function A:Admit(uid)
+ if self.ConstructionDomain then local ok,ready=pcall(self.ConstructionRuntime.IsReady,self.ConstructionRuntime);if not ok or ready~=true then return false,'ConstructionWorldUnavailable'end end
 	self:_pruneRegistries(false)
 	if self.Leaving[uid] then local generation=self.Leaving[uid];local ok=self.Store:Release(uid); if not ok then return false,'ReleasePending' end; self.Leaving[uid]=nil;self:_retireAdmission(uid,generation,false)end
 	local old=self:GetAdmission(uid);if old then
@@ -180,6 +183,7 @@ end
 function A:GetOwnerState(uid)
 	local admission=self:GetAdmission(uid); if not admission then return nil end
 	local v=self.Store:View(uid); if not v then return nil end; v.PlotId=admission.PlotId; v.Generation=admission.Generation
+ if v.Aquarium.ConstructionView then local ok,ready=pcall(self.ConstructionRuntime.IsReady,self.ConstructionRuntime);v.Aquarium.ConstructionView.NativeReady=ok and ready==true;if v.Aquarium.ConstructionView.NativeReady and type(self.ConstructionRuntime.IsPlotReady)=="function"then local checked,installed=pcall(self.ConstructionRuntime.IsPlotReady,self.ConstructionRuntime,uid,admission,v.Revision);v.Aquarium.ConstructionView.NativeReady=checked and installed==true end;if not v.Aquarium.ConstructionView.NativeReady then for _,row in ipairs(v.Aquarium.ConstructionView.Next or {})do row.CanBuy=false end end end
  local returned=self.OfflineReturns[uid];if returned and returned.Generation==admission.Generation and returned.PlotId==admission.PlotId then v.OfflineReturn=P.Copy(returned)end
  -- Previous verification is display-only. Never use this advisory status
  -- to authorize an award. Nil integration means commerce is disabled.
@@ -212,9 +216,11 @@ function A:GetAutoStabilisePreference(uid,generation)
  return self.Store:ReadAutoStabilisePreference(uid)
 end
 function A:GetInteractionProof(uid,generation,specimenId)
- local admission=self:GetAdmission(uid);if not admission or admission.Generation~=generation or not P.Id(specimenId)then return nil end
- local tank=self.Store:ReadSpecimenTank(uid,specimenId);if not tank then return nil end
- return {Specimens={[specimenId]={TankId=tank}}}
+ local admission=self:GetAdmission(uid);if not admission or admission.Generation~=generation then return nil end
+ local granular=self.ConstructionDomain~=nil and self.Store:ReadConstructionEnabled(uid)==true
+ local tank=if P.Id(specimenId)then self.Store:ReadSpecimenTank(uid,specimenId)else nil
+ if not granular and not tank then return nil end
+ return {GranularConstruction=granular or nil,Specimens=if tank then {[specimenId]={TankId=tank}}else {}}
 end
 -- Revision is a private/durable sequence, not a visual change. This exact
 -- bounded public equivalence lets the caller skip redundant public repaints
@@ -254,8 +260,22 @@ function A:GetPublicPlot(plotId)
  if not slot.Ready or not uid then return public end
  -- The actual admitted profile lease still gates every public projection.
  local p=self.Store:PublicView(uid,self.Clock());if not p then public.Loading=true;return public end
+ if p.GranularConstruction then
+  local admission=self:GetAdmission(uid);local ready=false
+  if admission and self.ConstructionRuntime then local ok,value=pcall(self.ConstructionRuntime.IsPublicReady,self.ConstructionRuntime,uid,admission,p.Revision);ready=ok and value==true end
+  if not ready then p.Rooms={};p.Tanks={};p.Decorations={};p.Featured=nil;p.VisitorsPerMin=0;p.VisibleVisitorTarget=0;p.Prestige=0 end
+ end
  for k,v in pairs(p)do public[k]=v end
  return public
+end
+-- Exact current owner+lease projection used only by the server renderer.
+function A:GetConstructionWorldState(plotId)
+ local slot=self.Plots:GetPlot(plotId)
+ if not slot or not slot.Ready or not slot.UserId or not self.ConstructionDomain then return nil end
+ local a=self:GetAdmission(slot.UserId);if not a or a.Generation~=slot.Generation or a.PlotId~=plotId then return nil end
+ local state=self.Store:ReadConstructionWorldState(slot.UserId)
+ if state then state.Generation=a.Generation;state.PlotId=plotId end
+ return state
 end
 function A:GetPublicPlotList() local rows={}; for _,slot in ipairs(self.Plots:List()) do table.insert(rows,self:GetPublicPlot(slot.PlotId)) end; return rows end
 -- Exact current-lease confirmed crash decision. Missing escrow is
@@ -275,9 +295,10 @@ function A:RetireCrashDecision(uid,generation,escrowId,expeditionId)
  if not self:ReadCrashDecision(uid,generation,escrowId,expeditionId)then return false end
  self.CrashDecisions[uid]=nil;return true
 end
+local function blocksOwnerDuringCrash(escrow:any,action:string):boolean return not not escrow and action~='ResolveCrash'end
 function A:ApplyOwner(uid,command)
 	if type(command)~='table' then return failure('BadRequest') end
-	local seq,id,action=command.Sequence,command.RequestId,command.Action
+	local seq,id=command.Sequence,command.RequestId;local action:string=command.Action
  local function fail(reason) return failure(reason,if P.Int(seq,1,1e12)then seq else nil,if P.Id(id) and #id<=64 then id else nil,if P.Int(command.Generation,0,1e12)then command.Generation else nil) end
  local n=0;for k in pairs(command)do n+=1;if n>5 or not commandFields[k]then return fail('BadRequest')end end
  if not P.Int(seq,1,1e12) or not P.Id(id) or #id>64 or type(action)~='string' or not ownerActions[action] or not P.Int(command.Generation,0,1e12) then return fail('BadRequest') end
@@ -295,7 +316,7 @@ function A:ApplyOwner(uid,command)
  -- For an ambiguous write, reconcile the exact request before lookup or
  -- proximity checks. A recorded payout is immutable; it is not an occasion
  -- to rerun entitlement verification or recompute the amount.
- if (moneyActions[action]or action=='ResolveCrash')and not prior then
+ if (moneyActions[action]or action=='ResolveCrash'or action=='BuyConstructionPiece'or (data.SchemaVersion==C.ConstructionSchemaVersion and (action=='BuyRoom'or action=='BuyTank'or action=='RemoveTank')))and not prior then
   self.InFlight[uid]=true;local resolved,why=self.Store:ResolveMatchingPending(uid,key,composite);self:_finish(uid)
   if not resolved then return fail(why)end
   if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)then return fail('StalePlot')end
@@ -310,12 +331,14 @@ function A:ApplyOwner(uid,command)
 	-- Fresh retired actions never reach authorization, datastore mutation,
 	-- proximity lease consumption or a client-selected slot.
 	if Gear.IsRetiredAction(action)then return fail('FixedLoadout')end
+ if data.SchemaVersion==C.ConstructionSchemaVersion and (action=='BuyRoom'or action=='BuyTank'or action=='RemoveTank')then return fail('GranularConstructionRequired')end
+ if action=='BuyConstructionPiece'and (data.SchemaVersion~=C.ConstructionSchemaVersion or not self.ConstructionDomain or not self.ConstructionRuntime)then return fail('GranularConstructionUnavailable')end
 	if self.CrashPending[uid]or self.CrashIntent[uid] then return fail('CrashSettlementPending')end
-	if data.CrashRecovery and action~='ResolveCrash' then return fail('CrashRecoveryRequired')end
+	if blocksOwnerDuringCrash(data.CrashRecovery,action) then return fail('CrashRecoveryRequired')end
 	if seq<data.NextSequence then return fail('StaleSequence') end
 	if seq~=data.NextSequence then return fail('SequenceMismatch') end
 	if not safeFlag(self.AuthorizeOwner,uid,action,raw,admission) then return fail('OwnerInteractionRequired') end
-	if (fleetActions[action] or action=='ResolveCrash') and not safeFlag(self.IsDocked,uid,admission.Generation) then return fail('DockRequired') end
+	if (fleetActions[action] or action=='ResolveCrash'or action=='BuyConstructionPiece') and not safeFlag(self.IsDocked,uid,admission.Generation) then return fail('DockRequired') end
  if action=='ResolveCrash'then
   local escrow=data.CrashRecovery
   if type(escrow)~='table'or escrow.EscrowId~=raw.EscrowId or (raw.Choice~='Recover'and raw.Choice~='Leave')then return fail('NoCrashRecovery')end
@@ -325,6 +348,19 @@ function A:ApplyOwner(uid,command)
 	self.InFlight[uid]=true
 	local payload=P.Copy(raw)
  local authority=nil
+ if action=='BuyConstructionPiece'then
+  -- Genuine server-native binding check may yield. Never consume a piece or
+  -- wallet from a client assertion; recheck admission, lease, physical
+  -- interaction and current revision/sequence after the verifier returns.
+  local ok,ready=pcall(self.ConstructionRuntime.CanPurchase,self.ConstructionRuntime,uid,admission,raw.PieceId,data.Revision)
+  if not ok or ready~=true then self:_finish(uid);return fail('ConstructionPieceUnavailable')end
+  if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)or not self.Store:HasActiveLease(uid)then self:_finish(uid);return fail('StalePlot')end
+  local fresh=self.Store:Get(uid)
+  if not fresh or fresh.Revision~=data.Revision or fresh.NextSequence~=seq then self:_finish(uid);return fail('StaleConstructionRevision')end
+  if fresh.CrashRecovery or self.CrashPending[uid]or self.CrashIntent[uid]then self:_finish(uid);return fail('CrashRecoveryRequired')end
+  if not safeFlag(self.AuthorizeOwner,uid,action,raw,admission)or not safeFlag(self.IsDocked,uid,admission.Generation)then self:_finish(uid);return fail('OwnerInteractionRequired')end
+  authority={ConstructionDomain=self.ConstructionDomain,ConstructionPieceVerified=true}
+ end
  if moneyActions[action]then
   local status='Disabled'
   if type(self.GetMoneyEntitlement)=='function'then
@@ -402,6 +438,37 @@ function A:_serverTransaction(uid,generation,receiptId,kind,args,mutation,requir
   if known and ok then known.Receipt=P.Copy(result);known.At=self.Clock()end
  elseif known then self:_dropReceipt(liveKey)end
  self:_finish(uid);return ok,result
+end
+-- Server-only current installed-construction commission. No owner remote maps
+-- here. Deterministic receipt ID permits exact durable retry after lost ACK.
+function A:CommissionConstruction(uid,generation,expectedRevision)
+ local admission=self:GetAdmission(uid);if not admission or admission.Generation~=generation then return false,'StalePlot'end
+ if not self.ConstructionDomain or not self.ConstructionRuntime or not P.Int(expectedRevision,0,1e12)then return false,'GranularConstructionUnavailable'end
+ local receiptId='construction/'..generation..'/'..expectedRevision;local key='server:'..receiptId
+ local function prior()
+  local saved=self.Store:ReadReceipt(uid,key);if saved then
+   local r=saved.Result;if type(r)=='table'and r.Action=='CommissionConstruction'and r.InstalledRevision==expectedRevision and r.ReceiptId==receiptId then return true,P.Copy(r)end
+   return false,'TransactionConflict'
+  end
+  return nil,nil
+ end
+ local has,result=prior();if has~=nil then return has,result end
+ if self.InFlight[uid]or not self.Store:HasActiveLease(uid)then return false,'ProfileBusy'end
+ local known=self.ServerReceipts[tostring(uid)..':'..receiptId]
+ if known and self.Store:HasPendingTransaction(uid,key,known.Fingerprint)then
+  self.InFlight[uid]=true;local ok,why=self.Store:ResolveMatchingPending(uid,key,known.Fingerprint);self:_finish(uid);if not ok then return false,why end
+  has,result=prior();if has~=nil then return has,result end
+ end
+ local p=self.Store:Get(uid);if not p or p.Revision~=expectedRevision or p.SchemaVersion~=C.ConstructionSchemaVersion then return false,'StaleInstalledRevision'end
+ if p.CrashRecovery or self.CrashPending[uid]or self.CrashIntent[uid]then return false,'CrashRecoveryRequired'end
+ self.InFlight[uid]=true;local ok,proof=pcall(self.ConstructionRuntime.ReadCommissionProof,self.ConstructionRuntime,uid,admission,expectedRevision);self:_finish(uid)
+ if not ok or not self.ConstructionDomain:ValidateProofShape(proof)or proof.OwnerUserId~=uid or proof.Generation~=generation or proof.PlotId~=admission.PlotId or proof.Revision~=expectedRevision then return false,'ActualReadinessProofRequired'end
+ if not self.Plots:Owns(uid,admission.PlotId,generation)or not self.Store:HasActiveLease(uid)then return false,'StalePlot'end
+ local args=self.ConstructionDomain:ProofFingerprint(proof)
+ return self:_serverTransaction(uid,generation,receiptId,'CommissionConstruction',args,function(profile,now)
+  if profile.Revision~=expectedRevision then return false,'StaleInstalledRevision'end
+  local worked,value=R.CommissionConstruction(profile,proof,now,self.ConstructionDomain);if worked then value.InstalledRevision=expectedRevision end;return worked,value
+ end,function()return not self.CrashPending[uid]and not self.CrashIntent[uid]end)
 end
 function A:CanSecureSpecimen(uid,generation,frameId,speciesId,sizeClass,schoolCount,schoolSizes,expeditionId)
  local a=self:GetAdmission(uid);if not a or a.Generation~=generation then return false,'StalePlot'end

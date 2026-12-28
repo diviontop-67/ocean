@@ -1,0 +1,113 @@
+{
+  "ActualMeasuredGeometryProofSHA256": "10c2f70a9d669a1694e504cb72759b1a672b7b4a9220160d15da0ede594b84e3",
+  "ActualMeasuredModelLedgerSHA256": "2f356ea7599409a673b17ff9658d75add5d1d237458b17ded42d926e0fa9ded2",
+  "ActualVerifiedContactCount": 32,
+  "BasePaidCatalogueSHA256": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "EditionSHA256": "8b29ff30d14f62c3cb3232b8b64bd3dbe6de097d6418bc64b95b3fa5e6bc7c7c",
+  "ExactPaidIds": 884,
+  "ExactPrivateCore": 27,
+  "ExactPublicCore": 74,
+  "LayoutSHA256": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "NativeVerified": false,
+  "RequiresAllAdditions": {
+    "ApexHall:Bay:01_01:RoofFrame": [
+      "Shell:Span:048:HeaderBeam"
+    ],
+    "ApexHall:Bay:01_02:RoofFrame": [
+      "Shell:Span:051:HeaderBeam"
+    ],
+    "ApexHall:Bay:02_01:RoofFrame": [
+      "Shell:Span:065:HeaderBeam"
+    ],
+    "ApexHall:Bay:02_02:RoofFrame": [
+      "Shell:Span:071:HeaderBeam"
+    ],
+    "ApexHall:Bay:03_01:RoofFrame": [
+      "Shell:Span:017:HeaderBeam"
+    ],
+    "ApexHall:Bay:03_02:RoofFrame": [
+      "Shell:Span:020:HeaderBeam"
+    ],
+    "BrineGallery:Bay:01_01:RoofFrame": [
+      "Shell:Span:010:HeaderBeam"
+    ],
+    "BrineGallery:Bay:01_02:RoofFrame": [
+      "Shell:Span:012:HeaderBeam"
+    ],
+    "BrineGallery:Bay:02_01:RoofFrame": [
+      "Shell:Span:053:HeaderBeam"
+    ],
+    "BrineGallery:Bay:02_02:RoofFrame": [
+      "Shell:Span:038:HeaderBeam"
+    ],
+    "DeepDome:Bay:01_01:RoofFrame": [
+      "Shell:Span:070:HeaderBeam"
+    ],
+    "DeepDome:Bay:01_02:RoofFrame": [
+      "Shell:Span:054:HeaderBeam"
+    ],
+    "DeepDome:Bay:02_01:RoofFrame": [
+      "Shell:Span:071:HeaderBeam"
+    ],
+    "DeepDome:Bay:02_02:RoofFrame": [
+      "Shell:Span:041:HeaderBeam"
+    ],
+    "DeepDome:Bay:03_01:RoofFrame": [
+      "Shell:Span:022:HeaderBeam"
+    ],
+    "DeepDome:Bay:03_02:RoofFrame": [
+      "Shell:Span:024:HeaderBeam"
+    ],
+    "ReefWing:Bay:01_01:RoofFrame": [
+      "Shell:Span:001:HeaderBeam"
+    ],
+    "ReefWing:Bay:01_02:RoofFrame": [
+      "Shell:Span:003:HeaderBeam"
+    ],
+    "ReefWing:Bay:02_01:RoofFrame": [
+      "Shell:Span:028:HeaderBeam"
+    ],
+    "ReefWing:Bay:02_02:RoofFrame": [
+      "Shell:Span:046:HeaderBeam"
+    ],
+    "RiverGallery:Bay:01_01:RoofFrame": [
+      "Shell:Span:045:HeaderBeam"
+    ],
+    "RiverGallery:Bay:01_02:RoofFrame": [
+      "Shell:Span:064:HeaderBeam"
+    ],
+    "RiverGallery:Bay:02_01:RoofFrame": [
+      "Shell:Span:031:HeaderBeam"
+    ],
+    "RiverGallery:Bay:02_02:RoofFrame": [
+      "Shell:Span:065:HeaderBeam"
+    ],
+    "RiverGallery:Bay:03_01:RoofFrame": [
+      "Shell:Span:013:HeaderBeam"
+    ],
+    "RiverGallery:Bay:03_02:RoofFrame": [
+      "Shell:Span:015:HeaderBeam"
+    ],
+    "StarterHall:Bay:01_01:RoofFrame": [
+      "Shell:Span:005:HeaderBeam"
+    ],
+    "StarterHall:Bay:01_02:RoofFrame": [
+      "Portal:Entry:Frame"
+    ],
+    "StarterHall:Bay:01_03:RoofFrame": [
+      "Shell:Span:008:HeaderBeam"
+    ],
+    "StarterHall:Bay:02_01:RoofFrame": [
+      "Shell:Span:048:HeaderBeam"
+    ],
+    "StarterHall:Bay:02_02:RoofFrame": [
+      "Shell:Span:050:HeaderBeam"
+    ],
+    "StarterHall:Bay:02_03:RoofFrame": [
+      "Shell:Span:051:HeaderBeam"
+    ]
+  },
+  "ResultGeneratedModuleSHA256": "c4dafe78d422b5d7771cbb6248cfaf0781b045a52047df41ff40e3e59d0642e2",
+  "SourceOnly": true,
+  "SupportDependencySHA256": "ada26c19012b05ccea60dc3277d8f1632f9c3200bc8a40c6a8432570fd3d5b9e"
+}

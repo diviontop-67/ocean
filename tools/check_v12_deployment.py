@@ -16,6 +16,7 @@ V12_FOLDERS = ("aquarium", "submarine", "subcapture", "overhaul_ui", "overhaul_w
 CLASSES = {"ModuleScript", "Script", "LocalScript"}
 SERVER_AUTHORITY = {
     "aquarium": {"ProfileStore", "AquariumService", "LegacyMigration",
+                 "AquariumConstructionKitData", "AquariumConstructionDomain", "AquariumConstructionNativeRuntime", "AquariumConstructionNativeConfig",
                  "ResearchProgressionService", "EnvironmentalEventService", "GameplayMetrics", "MerchantAccessService", "PassEntitlementService"},
     "subcapture": {"CreatureEncounterService", "SubCaptureService", "ArcadeControlService"},
     "submarine": {"SubmarineSessionService", "SubmarineWorldAdapter", "SubmarineCosmeticGear"},

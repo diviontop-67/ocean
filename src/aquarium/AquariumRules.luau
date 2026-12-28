@@ -60,8 +60,10 @@ function R.UpdateTier(p,now)
 end
 function R.Forecast(p,at,includeShares)
 	local a=p.Aquarium; local points,cap=0,0;local shares=if includeShares then {}else nil
-	for roomId in pairs(a.Rooms) do cap+=C.Rooms[roomId].Flow end
+	local construction=a.Construction;local publicRooms=if construction then construction.PublicRooms else a.Rooms
+	for roomId in pairs(publicRooms) do cap+=C.Rooms[roomId].Flow end
 	for id,t in pairs(a.Tanks) do
+		if construction and construction.PublicTanks[id]~=true then continue end
 		local s=t.SpecimenId and p.Specimens[t.SpecimenId]
 		if s then
 			local species=C.Species[s.SpeciesId]; local room=C.Tanks[id].RoomId
@@ -174,14 +176,17 @@ function R.UnlockView(p)
   if r.Requires and not p.Aquarium.Rooms[r.Requires] then table.insert(missing,{Kind='Room',Id=r.Requires}) end
   if r.Survey and not p.Milestones[r.Survey] then table.insert(missing,{Kind='Survey',Id=r.Survey}) end
   if r.Boss and not p.Milestones.Miremaw then table.insert(missing,{Kind='MiremawCapture'}) end
-  rooms[id]={Cost=r.Cost,Level=r.Level,Owned=p.Aquarium.Rooms[id]==true,Preview=r.Preview==true,WaterChoice=r.WaterChoice==true,WaterTypes=if r.WaterChoice then {'Freshwater','Saltwater'}else nil,Missing=missing,CanBuy=not p.Aquarium.Rooms[id] and not r.Preview and not r.Boss and #missing==0 and p.Coins>=r.Cost}
+  rooms[id]={Cost=r.Cost,Level=r.Level,Owned=p.Aquarium.Rooms[id]==true,Preview=r.Preview==true,WaterChoice=r.WaterChoice==true,WaterTypes=if r.WaterChoice then {'Freshwater','Saltwater'}else nil,Missing=missing,CanBuy=p.Aquarium.Construction==nil and not p.Aquarium.Rooms[id] and not r.Preview and not r.Boss and #missing==0 and p.Coins>=r.Cost}
  end
  return frames,rooms
 end
-function R.ApplyOwner(p,action,d,now,authority)
+local function blocksOwnerDuringCrash(escrow:any,action:string):boolean return not not escrow and action~='ResolveCrash'end
+function R.ApplyOwner(p,action:string,d,now,authority)
 	local a=p.Aquarium
-	if p.CrashRecovery and action~='ResolveCrash' then return false,'CrashRecoveryRequired' end
+	if blocksOwnerDuringCrash(p.CrashRecovery,action) then return false,'CrashRecoveryRequired' end
 	if type(d)~='table' then return false,'BadPayload' end
+	if a.Construction and (action=='BuyRoom'or action=='BuyTank'or action=='RemoveTank')then return false,'GranularConstructionRequired'end
+	if action=='BuyConstructionPiece'and (not a.Construction or type(authority)~='table'or authority.ConstructionPieceVerified~=true or type(authority.ConstructionDomain)~='table')then return false,'GranularConstructionUnavailable'end
 	R.Accrue(p,now)
 	local result={Action=action}
  -- Only this server-side argument can affect eligible payout. The public
@@ -196,7 +201,9 @@ function R.ApplyOwner(p,action,d,now,authority)
   result.MoneyBenefitStatus=moneyStatus
   result.BaseOnlyConfirmed=moneyStatus=='Unavailable'and authority.BaseOnlyConfirmed==true or false
  end
-	if action=='Exhibit' or action=='Store' or action=='Sell' or action=='Feature' or action=='FavouriteSpecimen' then
+	if action=='BuyConstructionPiece'then
+		local ok,value=authority.ConstructionDomain:Purchase(p,d.PieceId,d.WaterType);if not ok then return false,value end;result=value
+	elseif action=='Exhibit' or action=='Store' or action=='Sell' or action=='Feature' or action=='FavouriteSpecimen' then
 		if not P.Id(d.SpecimenId) then return false,'InvalidSpecimen' end
 		local s=p.Specimens[d.SpecimenId]; if not s then return false,'UnknownSpecimen' end
 		if s.Location=='Pod' then return false,'UnloadFirst' end
@@ -392,6 +399,22 @@ function R.ApplyOwner(p,action,d,now,authority)
 	R.UpdateTier(p,now)
 	return true,result
 end
+-- Server-only commissioning, paid topology and actual native installed
+-- proof checked by the service/domain. Accrue old public readiness first.
+function R.CommissionConstruction(p,proof,now,domain)
+ if p.CrashRecovery then return false,'CrashRecoveryRequired'end
+ if not p.Aquarium.Construction or type(domain)~='table'then return false,'GranularConstructionUnavailable'end
+ R.Accrue(p,now)
+ local ok,result=domain:Commission(p,proof);if not ok then return false,result end
+ -- Preserve the existing one-time room/tank progression semantics. No
+ -- per-piece XP, stars or coins; Apex already earned its banked boss reward.
+ for _,rid in ipairs(result.CompletedRooms)do
+  if rid=='StarterHall'then counter(p,'Upgrades',1,now)
+  elseif rid~='ApexHall'then once(p,'Room:'..rid,1,75);counter(p,'Upgrades',1,now);if rid=='ReefWing'then counter(p,'OpenReef',1,now)elseif rid=='BrineGallery'then counter(p,'OpenBrine',1,now)end end
+ end
+ for _,tid in ipairs(result.NewFunctionalTanks)do if tid=='TankStarterC'then counter(p,'Upgrades',1,now)end end
+ R.UpdateTier(p,now);return true,result
+end
 function R.CanStartMiremaw(p)
  local missing={}; local discovered=0
  for _,id in ipairs(C.CoreOrdinarySpecies)do if p.FishIndex[id]then discovered+=1 end end
@@ -459,7 +482,7 @@ local function bankSpecimens(p,ids,now)
  counter(p,'Unloaded',#ids,now)
  local result={UnloadedIds=ids,Count=#ids,FishCount=totalFish,MassKg=totalGrams/1000,CoinsAwarded=0,Empty=#ids==0}
  if apex then
-  if once(p,'Miremaw',3,75) then unlockRoom(p,'ApexHall');counter(p,'Miremaw',1,now)end
+  if once(p,'Miremaw',3,75) then if not p.Aquarium.Construction then unlockRoom(p,'ApexHall')end;counter(p,'Miremaw',1,now)end
   if once(p,'MiremawRewardBanked',0,0)then local wallet,award=Growth.AddCoins(p.Coins,C.MiremawReturnReward);p.Coins=wallet;p.Trophies.MiremawKeeper=true;result.CoinsAwarded=award;result.TrophyId='MiremawKeeper';result.TrophyTitle=C.MiremawTrophyTitle;result.BossReward=true end
  end
  R.UpdateTier(p,now);return result
@@ -543,8 +566,13 @@ function R.TutorialView(p)
  }
  local nextIndex=nil;for i,row in ipairs(steps)do if not row.Done then nextIndex=i;break end end
  local row=if nextIndex then steps[nextIndex] else nil
+ local construction=p.Aquarium.Construction
+ if row and construction and (row.Id=='Choose'or row.Id=='Income')then
+  if not p.Aquarium.Tanks.TankStarterA then row.Title='Build your first tank';row.Target='OwnAquariumContractor';row.Hint='Talk to your contractor.'
+  elseif row.Id=='Income'and not construction.PublicRooms.StarterHall then row.Title='Open to visitors';row.Target='OwnAquariumContractor';row.Hint='Finish your safe entry.'end
+ end
  if row and row.Id=='Return' then local pods,boss=P.PodCounts(p);if pods+boss==0 and not p.CrashRecovery then row.Id='Capture';row.Title='Catch a fish';row.Target='BoardingPoint';row.Hint='Bring a fish home.'end end
- if row and row.Id=='Income' then
+ if row and row.Id=='Income'and (not construction or construction.PublicRooms.StarterHall)then
   local visible=false;local stored=false;for _,s in pairs(p.Specimens)do if s.Location=='Exhibited'then visible=true elseif s.Location=='Stored'then stored=true end end
   if not visible then if stored then row.Title='Exhibit a fish';row.Target='OwnAquarium';row.Hint='Choose a compatible empty tank.' else row.Title='Catch another fish';row.Target='BoardingPoint';row.Hint='Bring one more fish home.' end end
  elseif row and row.Id=='Upgrade' then
@@ -558,8 +586,8 @@ function R.TutorialView(p)
    if not chosen and p.Coins>=cost then chosen=true;row.Target=target;row.Title=title;row.Hint=hint end
   end
   local a=p.Aquarium;local reef=C.Rooms.ReefWing;local tank=C.OptionalTanks.TankStarterC
-  if a.Level>=reef.Level and not a.Rooms.ReefWing then offer(reef.Cost,'OwnAquariumContractor','Open Reef Wing','Talk to your contractor.')end
-  if a.Level>=tank.Level and a.Rooms[tank.RoomId]and not a.Tanks.TankStarterC then offer(tank.Cost,'OwnAquariumContractor','Buy a tank','Talk to your contractor.')end
+  if not a.Construction and a.Level>=reef.Level and not a.Rooms.ReefWing then offer(reef.Cost,'OwnAquariumContractor','Open Reef Wing','Talk to your contractor.')end
+  if not a.Construction and a.Level>=tank.Level and a.Rooms[tank.RoomId]and not a.Tanks.TankStarterC then offer(tank.Cost,'OwnAquariumContractor','Buy a tank','Talk to your contractor.')end
   local frame=p.OwnedFrames[p.ActiveFrame];local def=C.Frames[p.ActiveFrame]
   if frame and def then
    for _,id in ipairs({'SonarLens','DriveFin','ShieldCapacitor','PodRack','PressureSeal','HullReinforcement'})do
@@ -627,7 +655,7 @@ end
 -- visitor milestones, level and treat expiry remain identical to R.View.
 -- No stored/pod/escrow inventory, private receipts or owner quests are sent.
 local function boundedAccrued(p,now,evidence)
- local copy={OwnerUserId=p.OwnerUserId,Revision=p.Revision,Coins=p.Coins,ResearchStars=p.ResearchStars,Tier=p.Tier,ActiveFrame=p.ActiveFrame,
+ local copy={OwnerUserId=p.OwnerUserId,SchemaVersion=p.SchemaVersion,Revision=p.Revision,Coins=p.Coins,ResearchStars=p.ResearchStars,Tier=p.Tier,ActiveFrame=p.ActiveFrame,
   Aquarium=P.Copy(p.Aquarium),Quests=P.Copy(p.Quests),Milestones=P.Copy(p.Milestones),OwnedFrames=P.Copy(p.OwnedFrames),
   Trophies=P.Copy(p.Trophies),Specimens={},Tutorial=P.Copy(p.Tutorial),CrashRecovery=P.Copy(p.CrashRecovery),
   LegacyReturning=p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true)or false}
@@ -638,13 +666,15 @@ end
 function R.PublicPlotView(p,now,displayNow)
  local copy=boundedAccrued(p,now)
  local a=copy.Aquarium;local forecast=R.Forecast(copy,now);local variety,rare={},0
- local public={OwnerUserId=p.OwnerUserId,Name=a.Name,Rooms=a.Rooms,Tanks={},Decorations=a.Decorations,
+ local construction=a.Construction;local publicRooms=if construction then construction.PublicRooms else a.Rooms
+ local public={OwnerUserId=p.OwnerUserId,Name=a.Name,Rooms=publicRooms,Tanks={},Decorations=a.Decorations,GranularConstruction=if construction then true else nil,
   VisitorsPerMin=forecast.VisitorsPerMin,VisibleVisitorTarget=if forecast.VisitorsPerMin>0 then math.min(C.VisibleVisitorCap,math.max(1,math.ceil(forecast.VisitorsPerMin/2)))else 0,
   Revision=p.Revision,Level=a.Level,Accreditation=a.Accreditation,AccreditationName=Growth.View(copy).Name,
   TrophyTitle=if copy.Trophies.MiremawKeeper then C.MiremawTrophyTitle else nil}
  local featured=a.FeaturedSpecimenId and copy.Specimens[a.FeaturedSpecimenId]
- if featured then local def=C.Species[featured.SpeciesId];public.Featured={SpeciesId=featured.SpeciesId,SizeClass=featured.SizeClass,Rarity=def.Rarity,Name=def.Name}end
+ if featured and(not construction or construction.PublicTanks[featured.TankId]==true)then local def=C.Species[featured.SpeciesId];public.Featured={SpeciesId=featured.SpeciesId,SizeClass=featured.SizeClass,Rarity=def.Rarity,Name=def.Name}end
  for id,t in pairs(a.Tanks)do
+  if construction and construction.PublicTanks[id]~=true then continue end
   local specimen=t.SpecimenId and copy.Specimens[t.SpecimenId];local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass}
   if specimen then
    local def=C.Species[specimen.SpeciesId];variety[specimen.SpeciesId]=true;if def.Rarity=='Rare'or def.Apex then rare+=1 end
@@ -653,7 +683,7 @@ function R.PublicPlotView(p,now,displayNow)
   end
   public.Tanks[id]=row
  end
- public.Prestige=count(a.Rooms)*10+count(variety)*3+rare*5+count(a.Decorations)
+ public.Prestige=count(publicRooms)*10+count(variety)*3+rare*5+count(a.Decorations)
  return public
 end
 -- Only actual pod rows and the existence of one stored specimen affect
@@ -682,14 +712,14 @@ function R.ResearchView(p,now,evidence)
   Surveys={SaltwaterSurvey=copy.Milestones.SaltwaterSurvey==true,DeepGrottoSurvey=copy.Milestones.DeepGrottoSurvey==true},
   Tutorial={Id=tutorial.Id,Skipped=tutorial.Skipped},Quests=quests}
 end
-function R.View(p,now)
+function R.View(p,now,constructionDomain)
 	local copy={}; for k,v in pairs(p) do if k~='Receipts' and k~='ReceiptOrder' and k~='Migration' then copy[k]=P.Copy(v) end end; R.Accrue(copy,now); local forecast=R.Forecast(copy,now,true)
 	copy.Aquarium.VisitorsPerMin=forecast.VisitorsPerMin; copy.Aquarium.CoinsPerMin=forecast.CoinsPerMin; copy.Aquarium.AttractionPoints=forecast.AttractionPoints; copy.Aquarium.RoomFlowCap=forecast.RoomFlowCap;copy.Aquarium.AccreditationView=Growth.View(copy);copy.Aquarium.Ticket=forecast.Ticket
  copy.Aquarium.VisibleVisitorTarget=if forecast.VisitorsPerMin>0 then math.min(C.VisibleVisitorCap,math.max(1,math.ceil(forecast.VisitorsPerMin/2))) else 0
- local variety,rare={},0; for _,t in pairs(copy.Aquarium.Tanks) do if t.SpecimenId then local s=copy.Specimens[t.SpecimenId];variety[s.SpeciesId]=true;if C.Species[s.SpeciesId].Rarity=='Rare' or C.Species[s.SpeciesId].Apex then rare+=1 end end end
- copy.Aquarium.Prestige=count(copy.Aquarium.Rooms)*10+count(variety)*3+rare*5+count(copy.Aquarium.Decorations)
+ local construction=copy.Aquarium.Construction;local variety,rare={},0; for tid,t in pairs(copy.Aquarium.Tanks) do if (not construction or construction.PublicTanks[tid])and t.SpecimenId then local s=copy.Specimens[t.SpecimenId];variety[s.SpeciesId]=true;if C.Species[s.SpeciesId].Rarity=='Rare' or C.Species[s.SpeciesId].Apex then rare+=1 end end end
+ copy.Aquarium.Prestige=count(if construction then construction.PublicRooms else copy.Aquarium.Rooms)*10+count(variety)*3+rare*5+count(copy.Aquarium.Decorations)
  copy.FrameRequirements,copy.RoomRequirements=R.UnlockView(copy)
- local tankReq={};for id,t in pairs(C.OptionalTanks)do local owned=copy.Aquarium.Tanks[id];tankReq[id]={TankId=id,RoomId=t.RoomId,Cost=t.Cost,Level=t.Level,Owned=owned~=nil,CanBuy=not owned and copy.Aquarium.Rooms[t.RoomId]==true and copy.Aquarium.Level>=t.Level and copy.Coins>=t.Cost,CanRemove=owned~=nil and owned.SpecimenId==nil}end
+ local tankReq={};for id,t in pairs(C.OptionalTanks)do local owned=copy.Aquarium.Tanks[id];tankReq[id]={TankId=id,RoomId=t.RoomId,Cost=t.Cost,Level=t.Level,Owned=owned~=nil,CanBuy=construction==nil and not owned and copy.Aquarium.Rooms[t.RoomId]==true and copy.Aquarium.Level>=t.Level and copy.Coins>=t.Cost,CanRemove=construction==nil and owned~=nil and owned.SpecimenId==nil}end
  copy.Aquarium.TankRequirements=tankReq;copy.DailyRewards=R.DailyRewardView(copy,now);copy.LegacyReturning=p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true)or false;copy.Tutorial=R.TutorialView(copy)
 	copy.Quests=R.QuestView(copy);for key,value in pairs(R.CaptureView(copy))do copy[key]=value end
 	for _,s in pairs(copy.Specimens) do local c=C.Species[s.SpeciesId]; s.MassKg=s.MassGrams/1000;s.SaleCoins=R.SpecimenPrice(s); s.Sellable=s.SaleCoins~=nil and s.Location~='CrashEscrow'; s.Rarity=c.Rarity; s.WaterType=c.Water; s.AttractionPoints=c.Attraction;s.EstimatedCoinsPerMin=forecast.EstimatedCoinsPerMin[s.Id]or 0 end
@@ -701,6 +731,7 @@ function R.View(p,now)
   copy.LegacyAccount={Found=migration.LegacyProfileFound or migration.LegacyFishingFound,Archived=true,CompatibleSettings=P.Copy(migration.CompatibleSettings),UnlockedCosmetics=if legacy then P.Copy(legacy.UnlockedCosmetics) else nil,EquippedCosmetics=if legacy then P.Copy(legacy.EquippedCosmetics) else nil}
  end
  if copy.CrashRecovery then local e=copy.CrashRecovery;e.MassKg=e.MassGrams/1000;e.CanAfford=copy.Coins>=e.Cost;e.Specimens={};for _,s in pairs(copy.Specimens)do if s.Location=='CrashEscrow'then table.insert(e.Specimens,P.Copy(s))end end;table.sort(e.Specimens,function(a,b)return a.Id<b.Id end)end
+ if construction and constructionDomain then copy.Aquarium.ConstructionView=constructionDomain:OwnerView(p)end
  copy.FinalizedExpeditions=nil;copy.Receipts=nil; copy.ReceiptOrder=nil;copy.Analytics=nil; copy.Migration=nil; copy.NextSpecimen=nil;copy.SpecimenHighWater=nil; copy.Milestones=nil; copy.FirstExhibits=nil
 	return copy
 end

@@ -116,6 +116,7 @@ local plots,profile={},nil
 local manualRoute,tutorialRoute,tutorialActive=nil,nil,false
 local rebindAction,rebindToken=nil,0
 local connections={}
+local previewFolder,previewAdded,previewRemoved,previewDirty
 local function connect(signal,fn)connections[#connections+1]=signal:Connect(fn)end
 local settings={Sensitivity=1,RollFollow=false,ReducedMotion=false,ReducedShake=false,AimAssist=true,SfxVolume=.8,MusicVolume=.7,AmbienceVolume=.7}
 local audio,ambience,rig,surface
@@ -127,6 +128,7 @@ cleanup=function()
 	if cleaned then return end;cleaned=true
 	if cancelPassWork then pcall(cancelPassWork)end
 	for _,c in ipairs(connections)do c:Disconnect()end
+ if previewAdded then previewAdded:Disconnect();previewAdded=nil end;if previewRemoved then previewRemoved:Disconnect();previewRemoved=nil end;previewFolder=nil
 	-- Release UI physical holds before retiring flight/capture owners.
 	if ui then pcall(ui.destroy,ui)end
 	if flight then pcall(flight.destroy,flight)end
@@ -653,6 +655,15 @@ local actions={
 		return true
 	end,
 	getFrameTemplate=function(id)local folder=Templates and Templates:FindFirstChild("Submarines");return HangarPreview.SelectTemplate(folder,id)end,
+ getConstructionPieceTemplate=function(id,edition)
+  if type(id)~='string'or #id>100 or type(edition)~='string'then return nil end
+  local group=pg and pg:FindFirstChild("TT_ConstructionPreviews")
+  local current=ui and ui.Model.Private or profile
+  if not group or not current or group:GetAttribute("OwnerUserId")~=current.OwnerUserId or group:GetAttribute("Generation")~=current.Generation or group:GetAttribute("PlotId")~=current.PlotId then return nil end
+  local template=group:FindFirstChild(id)
+  if not template or not(template:IsA("Model")or template:IsA("BasePart"))or template:GetAttribute("TT_ConstructionPieceId")~=id or template:GetAttribute("TT_ConstructionCatalogVersion")~=edition or template:GetAttribute("TT_ConstructionPreviewVerified")~=true then return nil end
+  return template
+ end,
 	attachHangarPreview=function(frameClone,frameId,ownerGear,slot)local folder=Templates and Templates:FindFirstChild("Modules");return HangarPreview.Attach(frameClone,frameId,ownerGear,function(id)return ModuleRig.SelectTemplate(folder,id)end,slot)end,
 	getCreatureTemplate=function(id)local creature=CreatureCatalog.Get(id);local folder=Templates and Templates:FindFirstChild("Creatures");return folder and creature and folder:FindFirstChild(creature.Model or "")end,
 	getPassIcon=function(key)
@@ -762,6 +773,26 @@ local allowHudRasterQA=false
 if qa then local ok,enabled=pcall(function()return script:GetAttribute("TT_AllowLocalHudRasterQA")end);allowHudRasterQA=ok and enabled==true end
 ui=UI.new({Player=player,OwnerUserId=player:GetAttribute("TT_V12OwnerKey"),World=Workspace,WorldConfig=WorldConfig,Actions=actions,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Templates=Templates,Settings=settings,AllowLocalHudRasterQA=allowHudRasterQA})
 ui:setSession(sid);ui:start()
+-- Native preview replication can arrive after the owner DTO. Refresh a
+-- still-open contractor panel only once per accepted preview batch, never
+-- auto-buy or open a panel. The default old game has no such folder.
+local function constructionPreviewChanged()
+ if previewDirty or not ui or ui.Model.Panel~="Build"then return end
+ previewDirty=true;task.defer(function()
+  previewDirty=false
+  local current=ui and ui.Model.Private
+  if live()and ui.Model.Panel=="Build"and current and current.Aquarium and current.Aquarium.ConstructionView then ui:refreshModal()end
+ end)
+end
+local function watchConstructionPreviews()
+ local f=pg:FindFirstChild("TT_ConstructionPreviews")
+ if f==previewFolder then return end
+ if previewAdded then previewAdded:Disconnect();previewAdded=nil end;if previewRemoved then previewRemoved:Disconnect();previewRemoved=nil end
+ previewFolder=f
+ if f and f:IsA("Folder")then previewAdded=f.ChildAdded:Connect(constructionPreviewChanged);previewRemoved=f.ChildRemoved:Connect(constructionPreviewChanged)end
+ constructionPreviewChanged()
+end
+pcall(function()connect(pg.ChildAdded,function(child)if child.Name=="TT_ConstructionPreviews"then watchConstructionPreviews()end end);connect(pg.ChildRemoved,function(child)if child==previewFolder then watchConstructionPreviews()end end);watchConstructionPreviews()end)
 local function syncAcceptedProfile()
     local state=ui.Model.Private
     if not state then return end

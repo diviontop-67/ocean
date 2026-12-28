@@ -368,6 +368,26 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/aquarium/AquariumConstructionKitData.luau",
+      "destination": "game.ServerScriptService.AquariumServer.AquariumConstructionKitData",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumConstructionDomain.luau",
+      "destination": "game.ServerScriptService.AquariumServer.AquariumConstructionDomain",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumConstructionNativeRuntime.luau",
+      "destination": "game.ServerScriptService.AquariumServer.AquariumConstructionNativeRuntime",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumConstructionNativeConfig.luau",
+      "destination": "game.ServerScriptService.AquariumServer.AquariumConstructionNativeConfig",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/aquarium/ProfileStore.luau",
       "destination": "game.ServerScriptService.AquariumServer.ProfileStore",
       "class": "ModuleScript"

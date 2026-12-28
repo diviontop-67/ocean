@@ -434,6 +434,12 @@ local function plotBase(ctx,slot,plots)
 	local p=model(plots,slot.Id,false);local cf=worldCF(slot)
 	p:SetAttribute("PlotId",slot.Id);p:SetAttribute("OwnerUserId",0);p:SetAttribute("PlotGeneration",0);p:SetAttribute("PlotRevision",-1);p:SetAttribute("Occupied",false)
 	p:SetAttribute("VisitorTarget",0);p:SetAttribute("VisitorsPerMin",0);p:SetAttribute("Prestige",0)
+ if ctx.constructionRuntime then
+  -- Free underlying island soil only, not a bought floor, room, fixture
+  -- or expansion pad. Exact same conservative existing floor collider.
+  p:SetAttribute("TT_GranularConstruction",true)
+  block(p,"UnderlyingConstructionSoil",cf,0,-.13,0,72,.34,82,"Sand")
+ else
 	artOrFallback(ctx,p,"AquariumPlotPad",cf,1,function(a)
 		block(a,"Foundation",cf,0,-.07,0,72,.33,82,"Stone")
 		block(a,"PlotSurface",cf,0,.13,0,71.45,.12,81.45,"Pearl")
@@ -442,25 +448,31 @@ local function plotBase(ctx,slot,plots)
 		for _,x in ipairs({-7.6,7.6}) do block(a,"EntryPost",cf,x,1.77,-39.1,.43,3.2,.52,"DeepTeal") end
 		for _,x in ipairs({-24,24}) do addPlant(a,cf*CFrame.new(x,.23,-38.55),1.5) end
 	end)
+ end
 	proxy(p,"PlotFloorCollision",cf*CFrame.new(0,-.13,0),v(72,.34,82))
 	-- Independent per-owner plaque to avoid recoloring shared imported asset instances.
-	local badge=block(p,"PlotBadge",cf,0,3.36,-39.56,14.32,1.04,.24,slot.Accent)
+	local badge=block(p,"PlotBadge",cf,0,if ctx.constructionRuntime then 7.05 else 3.36,-39.56,14.32,1.04,.24,slot.Accent)
 	local namelabel=label(badge,slot.Id.." • AVAILABLE")
 	local markers=folder(p,"Markers")
 	marker(markers,"Entrance",cf*CFrame.new(0,.18,-40.2))
 	marker(markers,"PlotSpawn",cf*CFrame.new(0,3.16,-36.1))
+ if not ctx.constructionRuntime then
 	marker(markers,"BuildTerminal",cf*CFrame.new(-9.25,.18,-30.75))
 	marker(markers,"Register",cf*CFrame.new(10.4,.18,-19-8.3))
+ end
 	marker(markers,"VisitExit",cf*CFrame.new(0,.18,-39.6))
  local contractor=Config.Contractor
  local cpos=cf:PointToWorldSpace(contractor.Interact);local stand=cf:PointToWorldSpace(contractor.Stand)
  marker(markers,"AquariumContractor",CFrame.new(cpos),{MerchantId=contractor.Id,PlotId=slot.Id,MerchantLabel=contractor.Label,MerchantOutfit=contractor.Outfit,MerchantStand=stand})
 
 	-- Optional tastefully placed Build terminal in front apron; visual source native.
+ if not ctx.constructionRuntime then
 	local terminal=block(p,"BuildCounter",cf,-9.25,1.0,-31.3,2.25,2.0,1.15,"DeepTeal")
 	block(p,"BuildDisplay",cf,-9.25,1.65,-31.94,1.72,.68,.14,"Aqua")
 	label(terminal,"BUILD",Enum.NormalId.Front,24)
+ end
 	local entry={model=p,cf=cf,rooms=folder(p,"Rooms"),decor=folder(p,"Decorations"),locks=folder(p,"LockedPortals"),namelabel=namelabel,activeRooms={},roomModels={},decorModels={},generation=0,revision=-1}
+ if ctx.constructionRuntime then return entry end
 	for _,rid in ipairs(Config.RoomOrder) do
 		local on=rid=="StarterHall";entry.activeRooms[rid]=on
 		entry.roomModels[rid]=spawnRoom(ctx,entry,rid,on)
@@ -875,12 +887,17 @@ function Builder.Build(parent,options)
 	if existing then return nil,"WorldNameOccupied" end
 	local registry=findRegistry(options);local allowFallback=options and options.allowFallback==true
 	local catalog=findCatalog(options)
+ local constructionRuntime=options and options.constructionRuntime
+ if constructionRuntime then
+  local ok,ready=pcall(constructionRuntime.IsReady,constructionRuntime)
+  if not ok or ready~=true then return nil,"ConstructionWorldUnavailable"end
+ end
 	local valid,missing=Builder.ValidateTemplates(registry)
 	if not valid and not allowFallback then return nil,"WorldAssetsMissing:"..table.concat(missing,",") end
 	if not catalog and not allowFallback then return nil,"AquariumCatalogMissing" end
 	local world=model(parent,Config.WorldModelName,false)
 	world:SetAttribute("TT_OverhaulWorld",true);world:SetAttribute("WorldVersion",Config.Version)
-	local ctx={registry=registry,catalog=catalog,allowFallback=allowFallback,imported=0,fallback=0,plots={}}
+	local ctx={registry=registry,catalog=catalog,allowFallback=allowFallback,imported=0,fallback=0,plots={},constructionRuntime=constructionRuntime}
 	world:SetAttribute("QAVisualFallback",allowFallback==true)
 	local ok,buildError=pcall(function()
 	live[world]=ctx
@@ -921,6 +938,9 @@ function Builder.SetPlotState(world,dto)
 	-- ONLY server-authoritative AquariumService:GetPublicPlot DTO is supplied by central bootstrap.
 	-- No external client handler invokes this method.
 	local ctx=live[world];if not ctx or type(dto)~="table" then return false,"WorldNotReady" end
+	-- The old static free-starter builder must never materialize a modular
+	-- paid plot. Native granular construction has its own verified renderer.
+	if dto.GranularConstruction==true or ctx.constructionRuntime then return false,"GranularConstructionRendererRequired"end
 	local entry=ctx.plots[dto.PlotId];if not entry then return false,"UnknownPlot" end
 	local generation=tonumber(dto.Generation);local revision=tonumber(dto.Revision) or (dto.Occupied~=true and 0 or nil)
 	if not generation or not revision or generation%1~=0 or revision%1~=0 or generation<0 or revision<0 then return false,"InvalidRevision" end
@@ -1035,6 +1055,53 @@ function Builder.SetPlotState(world,dto)
 	setPropertyIfChanged(entry.namelabel,"Text",dto.PlotId.." • "..string.sub(ownerName,1,42))
 	setAttributeIfChanged(world,"AuthoredVisualCount",ctx.imported);setAttributeIfChanged(world,"NativeFallbackCount",ctx.fallback)
 	return true
+end
+
+-- Separate server-only paid renderer. It never calls the legacy free room
+-- path; expired or failed native readiness closes public visitors.
+function Builder.SetConstructionPlotState(world,dto,state)
+ local ctx=live[world];local runtime=ctx and ctx.constructionRuntime
+ if not runtime or type(dto)~="table"then return false,"ConstructionWorldUnavailable"end
+ local entry=ctx.plots[dto.PlotId];if not entry then return false,"UnknownPlot"end
+ local gen,rev=dto.Generation,dto.Revision
+ if type(gen)~="number"or gen%1~=0 or gen<entry.generation or type(rev)~="number"or rev%1~=0 or rev<0 or(gen==entry.generation and rev<entry.revision)then return false,"StalePlotState"end
+ local plot=entry.model;local occupied=dto.Occupied==true
+ if occupied and(type(state)~="table"or dto.GranularConstruction~=true or state.PlotId~=dto.PlotId or state.Generation~=gen or state.OwnerUserId~=dto.OwnerUserId or state.Revision~=rev)then return false,"MissingConstructionState"end
+ if gen==entry.generation and plot:GetAttribute("OwnerUserId")~=0 and plot:GetAttribute("OwnerUserId")~=(occupied and state.OwnerUserId or 0)then return false,"OwnerGenerationMismatch"end
+ setAttributeIfChanged(plot,"VisitorTarget",0);setAttributeIfChanged(plot,"VisitorsPerMin",0)
+ setAttributeIfChanged(plot,"TT_ConstructionInstalled",false)
+ if not occupied then
+  local ok=runtime:ClearPlot(plot,gen);if not ok then return false,"ConstructionClearFailed"end
+ else
+  local ok,why=runtime:InstallPlot(plot,entry.cf,state);if not ok then return false,why end
+ end
+ entry.generation=gen;entry.revision=rev
+ setAttributeIfChanged(plot,"OwnerUserId",occupied and state.OwnerUserId or 0)
+ setAttributeIfChanged(plot,"PlotGeneration",gen);setAttributeIfChanged(plot,"PlotRevision",rev);setAttributeIfChanged(plot,"Occupied",occupied)
+ setAttributeIfChanged(plot,"TT_ConstructionInstalled",occupied)
+ setAttributeIfChanged(plot,"Prestige",occupied and math.max(0,tonumber(dto.Prestige)or 0)or 0)
+ setPropertyIfChanged(entry.namelabel,"Text",dto.PlotId.." • "..string.sub(occupied and tostring(dto.Name or "My Aquarium")or "AVAILABLE",1,42))
+ return true
+end
+-- A lease temporarily unavailable cannot leave old public visitors active.
+function Builder.SuspendConstructionPlot(world,plotId,generation)
+ local ctx=live[world];local entry=ctx and ctx.constructionRuntime and ctx.plots[plotId]
+ if not entry or generation~=entry.generation then return false end
+ setAttributeIfChanged(entry.model,"VisitorTarget",0);setAttributeIfChanged(entry.model,"VisitorsPerMin",0)
+ setAttributeIfChanged(entry.model,"TT_ConstructionInstalled",false)
+ return true
+end
+-- Only actual current physical route proof permits visitor rendering.
+function Builder.SetConstructionVisitorState(world,dto)
+ local ctx=live[world];local entry=ctx and ctx.constructionRuntime and ctx.plots[dto.PlotId]
+ if not entry or entry.generation~=dto.Generation or entry.revision~=dto.Revision or entry.model:GetAttribute("OwnerUserId")~=dto.OwnerUserId or entry.model:GetAttribute("TT_ConstructionInstalled")~=true then return false end
+ local verified=false
+ if dto.Occupied==true and (tonumber(dto.VisibleVisitorTarget)or 0)>0 then
+  local ok,value=pcall(ctx.constructionRuntime.IsPublicReady,ctx.constructionRuntime,dto.OwnerUserId,{Generation=dto.Generation,PlotId=dto.PlotId},dto.Revision);verified=ok and value==true
+ end
+ setAttributeIfChanged(entry.model,"VisitorTarget",if verified then math.clamp(math.floor(tonumber(dto.VisibleVisitorTarget)or 0),0,8)else 0)
+ setAttributeIfChanged(entry.model,"VisitorsPerMin",if verified then math.max(0,tonumber(dto.VisitorsPerMin)or 0)else 0)
+ return true
 end
 
 function Builder.Destroy(world)

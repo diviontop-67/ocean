@@ -1,0 +1,261 @@
+{
+  "BaseCommit": "2db1086fe33a60bf3f23196f598e746a7084a80c",
+  "HistoricalArt09SuccessorSHA256": "1357c104545c47edcd8d701dfc25315419f05729e2d78372483bcfd5bc9d21ce",
+  "IsolatedTransferManifestSHA256": "4601ee121385c6a8b919d5eecf982511080191bafb8f748cfd396ae60456c1c6",
+  "Scope": "Exact 26 frozen granular construction source/test/doc/tool paths and 2 provenance test extensions. Source-only default disabled, native art receipts and actual paid access gates pending; no runtime assets/art changes, IDs or publish.",
+  "BaseSourceTree": {
+    "Files": 166,
+    "Bytes": 5901914,
+    "SHA256": "d2bc42aa9476c3a34a75525d9fe0796e134b4f989a3d51f5ea1953eb5a06872d"
+  },
+  "CurrentSourceTree": {
+    "Files": 170,
+    "Bytes": 6250921,
+    "SHA256": "8f9ab2751038f1039648e325ceecfe065e958ce843965b53ac4223e1b319f494"
+  },
+  "BaseAssetTree": {
+    "Files": 488,
+    "Bytes": 289012964,
+    "SHA256": "0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c"
+  },
+  "BaseArtTree": {
+    "Files": 1888,
+    "Bytes": 890609824,
+    "SHA256": "c2c7f8f61d896e5e13a17decf5ed401fd372ebc49dc5e1aec9d907db292b0f95"
+  },
+  "BaseExtraMediaTree": {
+    "Files": 49,
+    "Bytes": 23928225,
+    "SHA256": "8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d"
+  },
+  "ExactPreimageWitnessSHA256": "011916941133ac41c4e865ca303adddf4be3dca958038aa9259c6b26c93795e5",
+  "ExactTransferWitnessSHA256": "29656105c00ebff14f50a1b351340cb57d4b5691d6ae384d3309ca5c52cd8f37",
+  "NativeEnabled": false,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "docs/overhaul/GRANULAR_CONSTRUCTION_MEASURED_SUPPORT_PROVENANCE.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3453,
+      "SHA256": "48e3cbb2387e079826a717309d47686cc16d7370871fdcd605dc6e00befa695d",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "docs/overhaul/GRANULAR_CONSTRUCTION_SOURCE_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8607,
+      "SHA256": "59124675d6689c4dfeb084f61d2836d2bd87b66e0056a66e68c4efa9e7b2efe4",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 19426,
+      "BaseSHA256": "49a3207f002bb454d575b9c94c2a274241af6bd7629e0e9af6753f914e9a8440",
+      "Bytes": 19538,
+      "SHA256": "5ecb4fce6a0ea41f066d00d9144800f73b8b5b739c7aa6ab9c678909f79eb822",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumConstructionDomain.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 21815,
+      "SHA256": "7df9309a0fd1c2d1d21261f5b551846cbd4d43e1bbb3e11357112b48559dd2b7",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumConstructionKitData.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 275217,
+      "SHA256": "c4dafe78d422b5d7771cbb6248cfaf0781b045a52047df41ff40e3e59d0642e2",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumConstructionNativeConfig.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 268,
+      "SHA256": "dd2ffd0a0e43a81a0af13495d2240cd6e3b865132af780b08c39cedb6729b9e2",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumConstructionNativeRuntime.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 18855,
+      "SHA256": "a03b39e5f83c90602613eaaaa9fbb3b6db42dc3b52a8a3c09c2b6114dfab9673",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 25453,
+      "BaseSHA256": "e81847be5570d4b391cd57491c46d02124c45a46939cb4044bffb0599df76f94",
+      "Bytes": 26922,
+      "SHA256": "97219811eecff521c48c90ceb948ba476a638a80588cdfeab0099c202411dd0d",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 53458,
+      "BaseSHA256": "53d76a81b34fd66f89f5bb558d33a769365477f98dcb68db460e925ad9c88fef",
+      "Bytes": 56722,
+      "SHA256": "059acc42b81adf2a89244c2ddd6d05f693a3998fb7b035424293d18d0ae21cf7",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/AquariumService.luau",
+      "BaseBytes": 38558,
+      "BaseSHA256": "7149e3ff8af0b18ce3934f8a5c0dc27abb53f6012cc5d63f93384cbbca4b53fc",
+      "Bytes": 45689,
+      "SHA256": "465ff0e9d401803de65e68e9933bbcd39b902ee7804ba2cf2d42d10b31347e43",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/MerchantCatalog.luau",
+      "BaseBytes": 2041,
+      "BaseSHA256": "aa6f5e47d50304e6314cc444f6b93e3890dd8c55d340d5ff8810ce5b9038d88a",
+      "Bytes": 2083,
+      "SHA256": "e6c51323093990f034008980a5da47fcc4ea6f743eaf520ba554c371803c15c9",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseBytes": 22776,
+      "BaseSHA256": "a9e2bd458cc964e38515348c6e44939b99a25ac65d847bd7825ffb1e99692302",
+      "Bytes": 24300,
+      "SHA256": "4148175ab34fc9eaf8fd79333ee8882816832f9310f891ae6c3c3a10f95ee7c0",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 60931,
+      "BaseSHA256": "b9692c24797fde22decf5905768484d37826018cda789e5a54d31c3b178d1046",
+      "Bytes": 62131,
+      "SHA256": "fca99eaab953e3ee4d09d9773f66c81d809a29368a554a98097f61a9f5e0c4a0",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 86774,
+      "BaseSHA256": "9da6eb630a9a282524912023d26381044264d226089ed07062209f300a49a0f3",
+      "Bytes": 91591,
+      "SHA256": "e0fb7949cdf138e118d06e8faf71a16704b03a2ecebd024bae7153038e948431",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/overhaul_world/VisitorPresentation.luau",
+      "BaseBytes": 20921,
+      "BaseSHA256": "53d76544798d723ed45af9f609d86ce5db846b57aea3f4485d9962b516a4ec04",
+      "Bytes": 22892,
+      "SHA256": "4c57d977b31fff50433118844e80d1160cf3a78d692d3a7b1b0768ad40788c26",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/overhaul_world/WorldBuilder.luau",
+      "BaseBytes": 57780,
+      "BaseSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+      "Bytes": 62454,
+      "SHA256": "8021a462faac7a2bb8281056223c872f485659d7daddc4517f91ba45a37d2f24",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 67918,
+      "BaseSHA256": "aa210e2c54a78dfd9cf02d286bd3e4aa98729d2e4889a8df2c56bc1ff04721f6",
+      "Bytes": 71903,
+      "SHA256": "87e04c537ab854312bc4777c1df7efcfab8164fd5917fe6be9b3c251196ffd4f",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 60868,
+      "BaseSHA256": "3392f4ac0e524eef8efda1a21ef01dace68ddf3d5770a77cba4ce6c5f546f815",
+      "Bytes": 63233,
+      "SHA256": "0d4e82254d2f6ca1027bf1c465bfd902b7c73cd0859101cd4bfcd904f5c735ba",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "src/submarine/SubmarineInteractionContext.luau",
+      "BaseBytes": 8223,
+      "BaseSHA256": "d5c424c8fa8a118c138861b8921eb099ec487ca5c4789fddf0f37a1e5134ec63",
+      "Bytes": 8521,
+      "SHA256": "8c6f69e144f580a4b94d43424b22decfbe3e87db742f5eb07c0e8cbc636d15f5",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "79ef0b6ba377e336a72b8634f3155186f59ca122488ef9750e336114d674a4e5",
+      "BaseBytes": 59770,
+      "SHA256": "62d5d8c37449839f4392af80d08d730178577a5507bfc4e7d42dbeb76217d3f0",
+      "Bytes": 70290,
+      "Reason": "Narrow exact construction successor guard; preserve all historical art/source bytes and verify new approved source paths and tamper negatives."
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_authority.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 15369,
+      "SHA256": "0ebb7cae20d89b8bcc3f432224597b2053b19800b2415a0d141edb599d98ef60",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_full_dag.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13277,
+      "SHA256": "ca523d16e73cf1b5e3e42537b51c9221987c1f0a4c3e7a5db39abb76b59f1c61",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_ui.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 18031,
+      "SHA256": "3b17f16d50a9beb9de5327b8a27fae932eab4c2a16a21b439c855b0ec20be067",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_world.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4380,
+      "SHA256": "5a27b043a01780fec42da65b01bb81ab8c4f6f6806f190ef59c2aa79abc00efd",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "84593e26b0ccf8fb1bcfa1cbb0d29195fae92e2937b54319728d7b0fa4e17aaf",
+      "BaseBytes": 129129,
+      "SHA256": "742dac60a444e7f4bd47cb7f2c4dc95119446f254b3815bdb0da36ea38509216",
+      "Bytes": 139414,
+      "Reason": "Narrow exact construction successor guard; preserve all historical art/source bytes and verify new approved source paths and tamper negatives."
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseBytes": 11079,
+      "BaseSHA256": "0bd90e7b7a09914634fc1abdfd47568b63fa200b0ece8c05dc2f66fac8133273",
+      "Bytes": 11230,
+      "SHA256": "4c005ee8de6c32358ab08dacc03d5d96c69b2b99a0bfc8a95bfcdd67811aefa3",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tools/generate_v12_construction_kit.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5736,
+      "SHA256": "2ef8fd501cbd3dd514e6f62db92b6985738596fa48fee628b95bd0ddd3f6d412",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 30906,
+      "BaseSHA256": "1352c3d2f7c972239b377b37f8639526a85f2930bfee78e7a05b5ca7546b3c2f",
+      "Bytes": 31726,
+      "SHA256": "52f8bada0a75bbf6bdc825656dd01f9402a53ac7040bcbfc22e874026045300a",
+      "Reason": "Exact reviewed disabled-by-default granular construction source kit, authority, presentation, deployment and focused regression scope."
+    }
+  ]
+}

@@ -279,6 +279,20 @@ function U:canOwnerAction(action,payload)
  -- Fixed equipment is never bought, swapped or removed through a fresh
  -- owner action. Existing immutable retryOwner receipts are not affected.
  if action=='BuyWeapon'or action=='EquipWeapon'or action=='RemoveWeapon'then return false end
+ local aqu=self.Private.Aquarium;local granular=aqu and aqu.Construction~=nil
+ if granular and (action=='BuyRoom'or action=='BuyTank'or action=='RemoveTank')then return false end
+ if action=='BuyConstructionPiece'then
+  local view=granular and aqu.ConstructionView
+  if type(payload)~='table'or type(payload.PieceId)~='string'or #payload.PieceId>100 or type(view)~='table'or view.NativeReady~=true or type(view.Next)~='table'or not self:merchantValid('AquariumContractor')then return false end
+  for k in pairs(payload)do if k~='PieceId'and k~='WaterType'then return false end end
+  for _,row in ipairs(view.Next)do if type(row)=='table'and row.PieceId==payload.PieceId then
+   if not finite(row.Cost)or row.Cost<=0 then return false end
+   if row.Currency=='Coins'and(not finite(self.Private.Coins)or self.Private.Coins<row.Cost)then return false end
+   if row.Currency~='Coins'and row.Currency~='ApexConstructionCredit'then return false end
+   if row.WaterChoiceRequired==true then return payload.WaterType=='Freshwater'or payload.WaterType=='Saltwater'end
+   return row.CanBuy==true and payload.WaterType==nil
+  end end;return false
+ end
  if action=='UpgradeWeapon'then
   local g=self.Private.Gear;local item=type(payload)=='table'and type(g)=='table'and g.FixedLoadout==true and type(g.Inventory)=='table'and g.Inventory[payload.ItemId]
   if type(item)~='table'or item.ItemId~=payload.ItemId or item.Assigned~=true or item.Archived==true or item.Upgradeable~=true then return false end
@@ -291,7 +305,7 @@ function U:canOwnerAction(action,payload)
  local merchant=Merchant.RequiredMerchant(action);if merchant then return self:merchantValid(merchant)end
  if aquariumActions[action] then
   if mode~="Aquarium" or self.Context.OwnPlot~=true then return false end
-  if action=="CollectIncome" then return self.Context.NearRegister==true end
+  if action=="CollectIncome" then return self.Context.NearRegister==true or (granular and self:merchantValid("AquariumContractor")) end
   if action=="Exhibit" then return type(payload)=="table" and self.Context.NearTankId~=nil and payload.TankId==self.Context.NearTankId end
   if action=="Store" or action=="Feature" or action=="UseTreat" then local specimen=type(payload)=="table" and self.Private.Specimens and self.Private.Specimens[payload.SpecimenId];return specimen~=nil and self.Context.NearTankId~=nil and specimen.TankId==self.Context.NearTankId end
   return true

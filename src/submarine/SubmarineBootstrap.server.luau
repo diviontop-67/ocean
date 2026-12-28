@@ -80,7 +80,29 @@ if not QA then
 		if not rigValid then fail(id..":"..tostring(reason));return end
 	end
 end
-local world,why=WorldBuilder.Build(Workspace,{templates=templates and templates:FindFirstChild("World"),allowFallback=QA,catalog=AquariumCatalog})
+-- Explicit server-only native construction opt-in. A bad enabled receipt
+-- stops before world creation or opening any persisted profile; never
+-- silently roll a schema4 save back into the old free-room builder.
+local constructionDomain,constructionRuntime
+local aquariumServer=ServerScriptService:FindFirstChild("AquariumServer")
+local constructionConfig=aquariumServer and aquariumServer:FindFirstChild("AquariumConstructionNativeConfig")
+if constructionConfig then
+ local ok,cfg=pcall(require,constructionConfig)
+ if not ok or type(cfg)~="table"then fail("Construction configuration unavailable");return end
+ if cfg.Enabled==true then
+  local ready,domain,runtime=pcall(function()
+   local Domain=mod(ServerScriptService,"AquariumServer","AquariumConstructionDomain")
+   local Runtime=mod(ServerScriptService,"AquariumServer","AquariumConstructionNativeRuntime")
+   local d=Domain.new({PricingApprovalSHA256=cfg.PricingApprovalSHA256})
+   local r,why=Runtime.new({Domain=d,Receipt=cfg.Receipt,NativeTemplates=cfg.NativeTemplates,VerifyPlacementReceipt=cfg.VerifyPlacementReceipt,
+    ApplyVerifiedPlotPresentation=cfg.ApplyVerifiedPlotPresentation,ReadInstalledNativeReadiness=cfg.ReadInstalledNativeReadiness,ClearVerifiedPlotPresentation=cfg.ClearVerifiedPlotPresentation})
+   assert(r and r:IsReady(),why or "Native construction receipt required");return d,r
+  end)
+  if not ready then fail("Construction world unavailable: "..tostring(domain));return end
+  constructionDomain,constructionRuntime=domain,runtime
+ end
+end
+local world,why=WorldBuilder.Build(Workspace,{templates=templates and templates:FindFirstChild("World"),allowFallback=QA,catalog=AquariumCatalog,constructionRuntime=constructionRuntime})
 if not world then fail(why or "WorldBuildFailed");return end
 -- Stage-1 authored terrain preflight is deliberately private, explicit and
 -- non-admitting. The actual canonical floor/region/physics and current art
@@ -137,7 +159,10 @@ local function currentPlayer(uid)
 	return p
 end
 local function send(remote,uid,dto)
-	local p=currentPlayer(uid);if p then pcall(function()remote:FireClient(p,dto)end)end
+	local p=currentPlayer(uid);if p then
+  if constructionRuntime and remote==R.AquariumOwnerState then pcall(constructionRuntime.PublishPreviews,constructionRuntime,p,uid,dto)end
+  pcall(function()remote:FireClient(p,dto)end)
+ end
 end
 local backend,legacy,getOptions,canWrite
 if QA then
@@ -153,7 +178,7 @@ else
 	end
 	legacy=Migration.new(DataStore:GetDataStore(Migration.ProfileStoreName),DataStore:GetDataStore(Migration.FishingStoreName),os.time,getOptions)
 end
-local store=Store.new({StoreName=Store.StoreName,Backend=backend,LegacyReader=legacy,GetOptions=getOptions,CanWrite=canWrite,MeasureSize=function(value)return #Http:JSONEncode(value)end,Clock=os.time,Token=function()return Http:GenerateGUID(false)end,JobId=game.JobId})
+local store=Store.new({StoreName=Store.StoreName,Backend=backend,ConstructionDomain=constructionDomain,LegacyReader=legacy,GetOptions=getOptions,CanWrite=canWrite,MeasureSize=function(value)return #Http:JSONEncode(value)end,Clock=os.time,Token=function()return Http:GenerateGUID(false)end,JobId=game.JobId})
 local vehicle,encounter,capture,research,environment
 local crashRecords={};local pendingDepartures={}
 local cosmeticGear=CosmeticGear.new(moduleTemplates)
@@ -281,9 +306,14 @@ local function authorize(uid,action,payload,admission)
 		local merchant=merchantAccess:Snapshot(uid,admission.Generation,ctx)
 		ctx.ActiveMerchantId=merchant and merchant.ActiveMerchantId
 	end
-	return Context.Authorize(ctx,action,payload,aquarium:GetInteractionProof(uid,admission.Generation,payload.SpecimenId))
+	local interaction=aquarium:GetInteractionProof(uid,admission.Generation,payload.SpecimenId)
+ if action=="CollectIncome"and interaction and interaction.GranularConstruction and ctx.NearMerchantId=="AquariumContractor"then
+  local current=merchantAccess:Snapshot(uid,admission.Generation,ctx)
+  ctx.ActiveMerchantId=current and current.ActiveMerchantId
+ end
+ return Context.Authorize(ctx,action,payload,interaction)
 end
-aquarium=Aquarium.new({Store=store,Clock=os.time,Capacity=6,AuthorizeOwner=authorize,IsDocked=isDocked,CanCapture=canCapture,
+aquarium=Aquarium.new({Store=store,ConstructionRuntime=constructionRuntime,Clock=os.time,Capacity=6,AuthorizeOwner=authorize,IsDocked=isDocked,CanCapture=canCapture,
 	GetMoneyEntitlement=function(uid,admission)return passService:GetMoneyEntitlement(uid,admission)end,
 	GetMoneyStatus=function(uid,admission)
 		local dto=admission and passService:Snapshot(uid,admission.Generation)
@@ -318,6 +348,35 @@ local function updatePlot(plotId)
 	if not dto then return end
 	dto.Revision=dto.Revision or 0
 	local old=plotRevisions[plotId]
+ if constructionRuntime then
+  local state=aquarium:GetConstructionWorldState(plotId)
+  if not state and dto.Occupied then WorldBuilder.SuspendConstructionPlot(world,plotId,dto.Generation);plotRevisions[plotId]=nil;return true end
+  local same=old and old.Generation==dto.Generation and old.Revision==dto.Revision and old.Occupied==dto.Occupied
+  if not same then
+   local called,ok,reason=pcall(WorldBuilder.SetConstructionPlotState,world,dto,state)
+   if not called or not ok then world:SetAttribute("TT_V12PlotVisualError",plotId);warn("[SubmarineV12] Construction assembly deferred: "..tostring(if called then reason else ok));return true end
+   plotRevisions[plotId]=dto
+  end
+  local commissioned=false
+  if state then
+   local a=aquarium:GetAdmission(state.OwnerUserId)
+   if a and constructionRuntime:HasNewReadiness(state.OwnerUserId,a,state.Revision)then
+    local ok=aquarium:CommissionConstruction(state.OwnerUserId,state.Generation,state.Revision)
+    if ok then
+     commissioned=true;local fresh=aquarium:GetConstructionWorldState(plotId);local public=aquarium:GetPublicPlot(plotId)
+     if fresh and public then
+      local installed=WorldBuilder.SetConstructionPlotState(world,public,fresh)
+      if installed then dto=public;plotRevisions[plotId]=public else plotRevisions[plotId]=nil;return true,true end
+     end
+    end
+   end
+   dto=aquarium:GetPublicPlot(plotId)or dto
+   WorldBuilder.SetConstructionVisitorState(world,dto)
+  end
+  local changed=not same or commissioned or not Aquarium.SamePublicPlot(old,dto)
+  plotRevisions[plotId]=dto
+  return changed,commissioned
+ end
 	-- Dirty visual/forecast changes are handled by the builder, not client input.
 	if not Aquarium.SamePublicPlot(old,dto)then
 		local called,ok,reason=pcall(WorldBuilder.SetPlotState,world,dto)
@@ -394,7 +453,13 @@ local function profileChanged(uid,confirmed,ownerIncluded)
 		local player=getPlayer(uid);if player then player:SetAttribute("TT_V12CosmeticError","ImportedCosmeticUnavailable")end
 		warn("[SubmarineV12] Cosmetic refresh failed: "..tostring(err))
 	end
-	if not ownerIncluded then send(R.AquariumOwnerState,uid,p)end;publishPass(uid,false);if updatePlot(p.PlotId)then publishPlots()end
+	if constructionRuntime then
+  local changed,commissioned=updatePlot(p.PlotId)
+  if not ownerIncluded or commissioned or changed then local fresh=aquarium:GetOwnerState(uid);if fresh then send(R.AquariumOwnerState,uid,fresh)end end
+  publishPass(uid,false);if changed then publishPlots()end
+ else
+  if not ownerIncluded then send(R.AquariumOwnerState,uid,p)end;publishPass(uid,false);if updatePlot(p.PlotId)then publishPlots()end
+ end
 end
 local function releaseAdmission(uid,a)
 	cosmeticState[uid]=nil;nextCosmeticRetry[uid]=nil
