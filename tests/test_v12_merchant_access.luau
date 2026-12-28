@@ -11,9 +11,9 @@ local Rules=require('../src/aquarium/AquariumRules')
 local n=0;local function ok(v,m)n+=1;assert(v,m or ('check '..n))end;local function eq(a,b,m)ok(a==b,(m or '')..' got '..tostring(a)..' expected '..tostring(b))end
 local now=1000;local access=S.new({Now=function()return now end,Duration=90})
 local function context(uid,gen,plot,id,own,docked,living)return {OwnerUserId=uid,Generation=gen,PlotId=plot,NearMerchantId=id,OwnPlot=own==true,Docked=docked~=false,Living=living~=false}end
-local expected={FrameDealer={'BuyFrame','SelectFrame'},FrameEngineer={'LevelFrame','PromoteFrame'},UtilityDealer={'BuyModule','EquipModule','RemoveModule'},GearDealer={'BuyWeapon','EquipWeapon','RemoveWeapon','UpgradeWeapon'},AquariumContractor={'BuyAccreditation','BuyRoom','BuyTank','RemoveTank','BuyDecoration','RotateDecoration','RemoveDecoration'}}
+local expected={FrameDealer={'BuyFrame','SelectFrame'},FrameEngineer={'LevelFrame','PromoteFrame'},UtilityDealer={'BuyModule','EquipModule','RemoveModule'},GearDealer={'UpgradeWeapon'},AquariumContractor={'BuyAccreditation','BuyRoom','BuyTank','RemoveTank','BuyDecoration','RotateDecoration','RemoveDecoration'}}
 eq(#Catalog.Ids,5);for _,id in ipairs(Catalog.Ids)do ok(Catalog.IsMerchant(id));eq(Catalog.RequiresOwnPlot(id),id=='AquariumContractor');for _,action in ipairs(expected[id])do eq(Catalog.RequiredMerchant(action),id)end end
-for _,v in ipairs({'Garage','OpenGarage','BuyTreat','Exhibit','Sell','CollectIncome','ClaimQuest','UpdatePreferences','ResolveCrash'})do eq(Catalog.RequiredMerchant(v),nil)end
+for _,v in ipairs({'Garage','OpenGarage','BuyTreat','Exhibit','Sell','CollectIncome','ClaimQuest','UpdatePreferences','ResolveCrash','BuyWeapon','EquipWeapon','RemoveWeapon'})do eq(Catalog.RequiredMerchant(v),nil)end
 ok(not Catalog.IsMerchant({}));ok(not Catalog.IsMerchant('garbage'))
 -- Six independently accepted owners; proximity alone is NOT a merchant grant.
 for i=1,6 do

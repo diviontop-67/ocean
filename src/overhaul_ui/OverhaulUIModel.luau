@@ -15,8 +15,6 @@ local function safeString(v,d,max)return if type(v)=="string" and v~="" then str
 local plots=6
 U.MaxPlots=plots
 U.FrameOrder={"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}
-U.FrameNames={ ["GUPPY-01"]="All-round scout",["MANTA-02"]="Fast interceptor",["TORTOISE-03"]="Armored collector",["KRAKEN-04"]="Deepwater specialist" }
-U.FrameRoles={["GUPPY-01"]="Balanced • Freshwater expeditions",["MANTA-02"]="Fastest • Agile saltwater runs",["TORTOISE-03"]="Armored • Larger catches • Slow",["KRAKEN-04"]="Deep pressure • Giant containment"}
 U.MerchantPanels={FrameDealer='Hangar',FrameEngineer='FrameEngineer',UtilityDealer='Utility',GearDealer='Gear',AquariumContractor='Build'}
 U.MerchantNames={};for _,id in ipairs(Merchant.Ids)do U.MerchantNames[id]=Merchant.Definitions[id].Name end
 U.WeaponOrder={"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"}
@@ -278,6 +276,18 @@ function U:canOwnerAction(action,payload)
   return payload.Choice=="Leave" or (payload.Choice=="Recover" and offer.CanAfford==true and finite(self.Private.Coins) and self.Private.Coins>=offer.Cost)
  end
  if mode=="Crash" or mode=="Recovery" then return false end
+ -- Fixed equipment is never bought, swapped or removed through a fresh
+ -- owner action. Existing immutable retryOwner receipts are not affected.
+ if action=='BuyWeapon'or action=='EquipWeapon'or action=='RemoveWeapon'then return false end
+ if action=='UpgradeWeapon'then
+  local g=self.Private.Gear;local item=type(payload)=='table'and type(g)=='table'and g.FixedLoadout==true and type(g.Inventory)=='table'and g.Inventory[payload.ItemId]
+  if type(item)~='table'or item.ItemId~=payload.ItemId or item.Assigned~=true or item.Archived==true or item.Upgradeable~=true then return false end
+  local frame,slot=item.EquippedFrameId,item.EquippedSlot
+  if type(frame)~='string'or(slot~=1 and slot~=2)or type(g.Loadouts)~='table'or type(g.FixedLoadouts)~='table'then return false end
+  local load,fixed=g.Loadouts[frame],g.FixedLoadouts[frame];local key='Slot'..slot
+  if type(load)~='table'or type(fixed)~='table'or load[key]~=item.ItemId or fixed[key]~=item.WeaponId or load.Slot1==load.Slot2 then return false end
+  return self:merchantValid('GearDealer')
+ end
  local merchant=Merchant.RequiredMerchant(action);if merchant then return self:merchantValid(merchant)end
  if aquariumActions[action] then
   if mode~="Aquarium" or self.Context.OwnPlot~=true then return false end
@@ -462,7 +472,7 @@ function U:guidance(input,now,catalog,touchSteer)
  end
  if (step=="Board" or earnAgain) and v.Phase=="Docked" then
   if v.CanBoard then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key) end
-  if v.BoardReason=="EquippedVisualUnavailable"then if self:nearMerchant("GearDealer")then return uiGuide("Primary",key)end;return worldGuide("Merchant","CHECK GEAR","GearDealer")end
+  if v.BoardReason=="EquippedVisualUnavailable"then return nil end
   if v.BoardReason=="SubmarineUnavailable"or v.BoardReason=="FrameUnavailable"or v.BoardReason=="AdmissionUnavailable"or v.BoardReason=="DockBusy"then return nil end
   return worldGuide("Board","GO TO DOCK")
  elseif step=="Move" and v.Phase=="Flight" then
@@ -560,7 +570,7 @@ function U:primary(now)
  if mode=="Dock" and step=="Upgrade" and targetHint=="OwnRegister" then return {Label="FIND REGISTER",Action="Guide:Register",Enabled=true}end
  if mode=="Dock" and (step=="Choose" or (step=="Income" and not earnAgain)) then return {Label="FIND AQUARIUM",Action="VisitHome",Enabled=p~=nil}end
  if mode=="Dock" and v and v.Phase=="Docked" and v.CanBoard~=true then
-  if v.BoardReason=="EquippedVisualUnavailable"then return {Label="CHECK GEAR",Action="Guide:Merchant",TargetId="GearDealer",Enabled=true,Reason="EquippedVisualUnavailable"}end
+  if v.BoardReason=="EquippedVisualUnavailable"then return {Label="EQUIPMENT LOADING",Enabled=false,Reason="EquippedVisualUnavailable"}end
   if v.BoardReason=="SubmarineUnavailable"or v.BoardReason=="FrameUnavailable"or v.BoardReason=="AdmissionUnavailable"or v.BoardReason=="DockBusy"then return {Label="SUBMARINE LOADING",Enabled=false,Reason=v.BoardReason}end
  end
  if mode=="Dock" and (step=="Board" or earnAgain) and v and v.Phase=="Docked" and v.CanBoard~=true then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end

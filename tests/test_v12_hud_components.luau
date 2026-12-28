@@ -155,13 +155,19 @@ for _,node in ipairs(nav.Icon:GetChildren())do local stroke=node:FindFirstChildO
 H.ResetAction(nav);eq(nav.Icon:GetAttribute("TT_HudSoftOriginal"),nil);eq(nav.Text.TextStrokeTransparency,originalNavStroke);eq(#nav.Icon:GetDescendants(),n0)
 local restored=0;for _,node in ipairs(nav.Icon:GetChildren())do local stroke=node:FindFirstChildOfClass("UIStroke");if stroke and stroke.Thickness>1.2 then restored+=1 end end;check(restored>0,"original non-flight glyph restored")
 local count=0;for _ in pairs(A.Keys)do count+=1 end;eq(count,40,"all approved art retained, no new icon")
--- Original generic fist is shared by the actual two direct Attack slots,
--- without replacing the underlying real equipped identity or the prior scan.
+-- Missing accepted per-slot identity retains the generic fist fallback.
+-- Known fixed equipment uses the actual existing approved per-item glyph.
 for _,name in ipairs({"Weapon1","Weapon2"})do
  local attackSlot=record(name,name);H.StyleAction(attackSlot,T,"Attack",{W=86,H=86})
  eq(attackSlot.Icon:GetAttribute("TT_HudIconArtKey"),"AttackFist");eq(attackSlot.Icon:GetAttribute("TT_IconArtKey"),name);eq(attackSlot.Icon:GetAttribute("TT_StyleBSprite"),"AttackFist")
  attackSlot:set("ATTACK "..name:sub(-1),true,"hud");check(math.abs(attackSlot.Text.TextStrokeTransparency-.15)<1e-5)
  H.ResetAction(attackSlot);eq(attackSlot.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(attackSlot.Icon:GetAttribute("TT_IconArtKey"),name);eq(attackSlot.Icon:GetAttribute("TT_StyleBSprite"),nil);eq(attackSlot.HudVisual.LabelPlate.Visible,false)
+end
+for _,name in ipairs({"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"})do
+ for _,slot in ipairs({"Weapon1","Weapon2"})do
+  local direct=record(slot,name);H.StyleAction(direct,T,"Attack",{W=86,H=86});eq(direct.Icon:GetAttribute("TT_HudIconArtKey"),name);eq(direct.Icon:GetAttribute("TT_IconArtKey"),name);eq(direct.Icon:GetAttribute("TT_StyleBSprite"),name)
+  direct:set("FIXED",false,"hud");check(direct.Icon:GetAttribute("TT_StyleBSpriteDisabled")==true);H.ResetAction(direct);eq(direct.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(direct.Icon:GetAttribute("TT_IconArtKey"),name)
+ end
 end
 local net=record("Primary","Grab");H.StyleAction(net,T,"Capture",{W=72,H=72},true);eq(net.Icon:GetAttribute("TT_StyleBSprite"),"Net");eq(net.Icon:GetAttribute("TT_IconArtKey"),"Grab");net:setIcon("Home");eq(net.Icon:GetAttribute("TT_StyleBSprite"),"Dock");eq(net.Icon:GetAttribute("TT_HudIconArtKey"),"Dock");eq(net.Icon:GetAttribute("TT_IconArtKey"),"Home")
 local scan=record("Sonar","Sonar");H.StyleAction(scan,T,"Secondary",{W=44,H=44});eq(scan.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(scan.Icon:GetAttribute("TT_HudSoftOriginal"),"Sonar")

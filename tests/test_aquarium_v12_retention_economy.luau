@@ -68,7 +68,7 @@ local cap=P.New(704,newAt);cap.Coins=G.MaxCoins-5;cap.Aquarium.UnclaimedCoins=10
 -- Real Tortoise school contributes its *fish count* only to banked quests,
 -- but exactly one exhibit share/appeal. A full visitor cap is allocated
 -- without inventing extra tickets or multiplying school attractiveness.
-local school=P.New(705,newAt);school.Tier=3;school.Coins=10000;school.OwnedFrames['TORTOISE-03']={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};school.Gear.Loadouts['TORTOISE-03']={};school.ActiveFrame='TORTOISE-03'
+local school=P.New(705,newAt);school.Tier=3;school.Coins=10000;school.OwnedFrames['TORTOISE-03']={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};assert(require('../src/aquarium/GearCatalog').GrantFrame(school,'TORTOISE-03'));school.ActiveFrame='TORTOISE-03'
 local ids={};for i=1,3 do local ok,r=R.SecureSpecimen(school,'BRISTLEBACK','Small','TORTOISE-03',if i==1 then 3 else 1,'Secure',newAt);ck(ok,tostring(r));ids[i]=r.SpecimenId end
 ck(R.Unload(school,newAt));eq(school.Quests.Daily.Counters.BankedFish,5);eq(school.Quests.Weekly.Counters.BankedSpecies_BRISTLEBACK,5);eq(find(R.QuestView(school).Weekly,'BankedSpecies2').Progress,1)
 act(school,'BuyTank',{TankId='TankStarterC'},newAt);for i,tank in ipairs({'TankStarterA','TankStarterB','TankStarterC'})do act(school,'Exhibit',{SpecimenId=ids[i],TankId=tank},newAt)end

@@ -278,7 +278,9 @@ for i=1,6 do
  check(s and profile and s.OwnerUserId==1000000+i and s.Phase=="Docked","actual unique owner profile/vehicle targeted")
  check(profile.PlotId==Config.PlotIds[i]and actualWorld.Plots:FindFirstChild(profile.PlotId):GetAttribute("OwnerUserId")==s.OwnerUserId,"actual durable plot DTO applied ("..profile.PlotId.."/"..tostring(actualWorld.Plots:FindFirstChild(profile.PlotId):GetAttribute("OwnerUserId")).."/"..tostring(s.OwnerUserId)..") to native authored fallback model")
  check(s.HullMax==100 and s.ShieldMax==50 and s.SonarRange==90 and s.OrdinaryCapacity==3,"owned default tuning actual vehicle")
- check(profile.Gear and profile.Gear.Loadouts["GUPPY-01"],"actual persisted starter gear")
+ local fixed=profile.Gear and profile.Gear.Loadouts["GUPPY-01"]
+ check(profile.Gear.FixedLoadout==true and fixed and fixed.Slot1 and fixed.Slot2 and fixed.Slot1~=fixed.Slot2,"actual persisted two fixed starter gear identities")
+ check(profile.Gear.Inventory[fixed.Slot1].WeaponId=="BubbleRepeater"and profile.Gear.Inventory[fixed.Slot2].WeaponId=="BubbleRepeater"and profile.FrameRequirements["GUPPY-01"].Role=="Collector"and profile.FrameRequirements["MANTA-02"].Role=="Scout"and profile.FrameRequirements["TORTOISE-03"].Role=="Defense"and profile.FrameRequirements["KRAKEN-04"].Role=="Attack","actual canonical fixed items and all four class labels in admitted owner DTO")
  local passes=latest(R.PassState,p);check(passes and passes.OwnerUserId==s.OwnerUserId and passes.Generation==profile.Generation and passes.PlotId==profile.PlotId and passes.WorldSessionId==s.WorldSessionId,"private exact admission pass DTO")
  local offer=passes.Offers.DoubleMoney;check(offer.Status=="Disabled"and offer.PassId==nil and offer.CanPrompt==false and offer.Multiplier==1 and passes.Offers.MutationChance2x==nil,"actual shipped nil config and Studio QA cannot expose a paid offer")
  check(profile.MoneyBenefit and profile.MoneyBenefit.Status=="Disabled"and profile.MoneyBenefit.Multiplier==1,"actual disabled economy benefit remains ordinary base")
@@ -626,6 +628,19 @@ check(opened and opened.Accepted==true and opened.ActiveMerchantId=="UtilityDeal
  and opened.Generation==currentGeneration and opened.PlotId==latest(R.AquariumOwnerState,p).PlotId,
  "actual explicit UtilityDealer interaction grants exact admitted owner plot lease")
 check(not ownerAction("BuyWeapon",{WeaponId="BubbleRepeater"}).Ok,"utility lease cannot purchase another category")
+-- Even a real current correctly opened GearDealer cannot buy/swap/remove
+-- fixed included gear. This goes through actual authenticated owner remote,
+-- same profile sequence and server lease, not a local API assertion.
+p.AvatarRoot.Position=actualWorld.Merchants.GearDealer.Interact.Position
+local fixedOpen=openMerchant("GearDealer")
+check(fixedOpen and fixedOpen.Accepted==true and fixedOpen.ActiveMerchantId=="GearDealer","actual fixed gear upgrade-only merchant lease")
+local fixedBefore=latest(R.AquariumOwnerState,p);local fixedLoad=fixedBefore.Gear.Loadouts["GUPPY-01"]
+for _,row in ipairs({{"BuyWeapon",{WeaponId="BubbleRepeater"}},{"EquipWeapon",{FrameId="GUPPY-01",Slot=2,ItemId=fixedLoad.Slot1}},{"RemoveWeapon",{FrameId="GUPPY-01",Slot=1}}})do
+ local retired=ownerAction(row[1],row[2]);check(not retired.Ok and retired.Reason=="FixedLoadout","actual retired fixed gear remote denied:"..row[1])
+end
+local fixedAfter=latest(R.AquariumOwnerState,p);check(fixedAfter.Coins==fixedBefore.Coins and fixedAfter.NextSequence==fixedBefore.NextSequence and fixedAfter.Gear.Loadouts["GUPPY-01"].Slot1==fixedLoad.Slot1 and fixedAfter.Gear.Loadouts["GUPPY-01"].Slot2==fixedLoad.Slot2,"actual retired requests cannot spend, advance sequence or move fixed item IDs")
+p.AvatarRoot.Position=utility.Position
+local utilityAgain=openMerchant("UtilityDealer");check(utilityAgain and utilityAgain.Accepted==true,"actual utility merchant resumes independent legitimate upgrade")
 local upgraded=ownerAction("BuyModule",modulePayload)
 check(upgraded.Ok,"actual earned-coins utility purchase through explicit nearby NPC "..tostring(upgraded.Reason))
 p.AvatarRoot.Position=plot.Markers.Entrance.Position

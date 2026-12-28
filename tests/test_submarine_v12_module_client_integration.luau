@@ -35,6 +35,16 @@ local now=1.8e9;local gear=Gear.new(templates,function()return now end)
 check(gear:Refresh(root,1,{ItemId="FixtureStarter1",WeaponId="BubbleRepeater",Level=1}),"actual server cosmetic equip Slot1")
 check(gear:Refresh(root,2,{ItemId="FixtureStarter2",WeaponId="BubbleRepeater",Level=1}),"actual server cosmetic equip Slot2")
 check(cap1.Transparency==1 and cap2.Transparency==1,"only occupied caps hidden")
+-- A parented native-shaped Instance may get a fresh Lua wrapper after GC.
+-- Deterministic allocation pressure between actual server mount and lookup;
+-- do not alter accepted mock clock, model geometry or gameplay.
+local gcSentinel=setmetatable({},{__mode="k"});do local x={};gcSentinel[x]=true end
+for i=1,6 do
+ for j=1,80 do local a=table.create(2000);for k=1,2000 do a[k]={i,j,k}end end
+ if next(gcSentinel)==nil then break end
+end
+check(next(gcSentinel)==nil,"allocation stress actually collected an unpinned weak key")
+check(Gear.ActiveBindingCount()==2,"both parented cosmetic identities survive allocation/GC")
 local clone=carrier:FindFirstChild("TT_EquippedCosmetic1");local clone2=carrier:FindFirstChild("TT_EquippedCosmetic2")
 check(clone and clone2 and clone:GetAttribute("TT_ModuleRigReady")==true,"actual module rig bound from equip")
 local binding=Module.ClientBinding(root,clone,"BubbleRepeater");check(binding~=nil,"native actual equip binding")
@@ -62,6 +72,18 @@ end
 tick(.21)
 for _,e in pairs(binding.Entries)do check(e.Motor.Transform==CFrame.new(),"no spontaneous cosmetic pulse before accepted cue")end
 local fx={Id="session/control/1",Slot=1,Kind="Bubble",Phase="Impact",StartsAt=now,EndsAt=now+.40,OwnerUserId=17}
+-- Exact private binding cannot be adopted by a different owner/clone even
+-- if it presents the same opaque replicated token and decorative type.
+local foreign=Instance.new("Model");foreign.Parent=folder;foreign:SetAttribute("TT_V12OwnerUserId",99)
+local foreignRoot=Instance.new("Part");foreignRoot.Name="SubRoot";foreignRoot.Parent=foreign
+local copied=clone:Clone();copied.Parent=foreign
+Gear.SetControlVisual(foreignRoot,{Effects={fx}})
+check(copied:GetAttribute("TT_ModuleCueId")==nil,"copied token cannot adopt actual other-owner cosmetic binding")
+foreign:Destroy()
+local wrongOwner={Id="wrong-owner",Slot=1,Kind="Bubble",Phase="Impact",StartsAt=now,EndsAt=now+.4,OwnerUserId=99}
+Gear.SetControlVisual(root,{Effects={wrongOwner}})
+check(clone:GetAttribute("TT_ModuleCueId")==nil,"foreign-owner accepted-looking visual cue ignored")
+check(gear:Refresh(root,1,{ItemId="FixtureStarter1",WeaponId="BubbleRepeater",Level=1})and carrier:FindFirstChild("TT_EquippedCosmetic1")==clone,"same item retains exact clone after GC")
 Gear.SetControlVisual(root,{Effects={fx}})
 check(clone:GetAttribute("TT_ModuleCueId")==fx.Id and clone2:GetAttribute("TT_ModuleCueId")==nil,"only accepted slot receives cue")
 local motion,maxOrigin=0,0
@@ -189,5 +211,19 @@ check((newOrigin.CFrame.Position-(newest.Mount*Module.Sample(newest.Id,0).Effect
 lingering:Destroy()
 localClient:Destroy()
 check(gear:Refresh(root,1,nil)and cap1.Transparency==0,"last equipped slot cleanup restores exact cap")
+check(Gear.ActiveBindingCount()==0,"all exact earlier bindings released")
+-- Repeated same-slot replacement never leaks the prior strong binding; an
+-- externally destroyed clone/whole carrier is also retired without a Refresh.
+for i=1,27 do
+ check(gear:Refresh(root,1,{ItemId="GC_Lifecycle_"..i,WeaponId="BubbleRepeater",Level=1}),"bounded visual identity replacement")
+ check(Gear.ActiveBindingCount()==1,"no retained retired same-slot record")
+end
+check(gear:Refresh(root,2,{ItemId="LifecycleOther",WeaponId="BubbleRepeater",Level=1}),"independent second visual identity")
+local destroyOne=carrier:FindFirstChild("TT_EquippedCosmetic1");destroyOne:Destroy()
+check(Gear.ActiveBindingCount()==1,"external clone destruction retires exact stale binding")
+local second=carrier:FindFirstChild("TT_EquippedCosmetic2");Gear.SetControlVisual(root,{Effects={{Id="after-external-destroy",Slot=2,Kind="Bubble",StartsAt=now,EndsAt=now+.4,OwnerUserId=17}}})
+check(second:GetAttribute("TT_ModuleCueId")=="after-external-destroy","unrelated live slot retained after external destroy")
+carrier:Destroy()
+check(Gear.ActiveBindingCount()==0,"whole carrier destruction releases every remaining private binding")
 carrier:Destroy();templates:Destroy();folder:Destroy()
 print(string.format("V1.2 ACTUAL EQUIPPED MODULE CLIENT %d checks, accepted visual motion %.3f and matching origin %.3f studs, both local and observer deterministic",checks,motion,maxOrigin))

@@ -1,7 +1,7 @@
 --!strict
 -- Tempest Tide v1.2: shared, data-only aquarium and non-combat fleet economy.
 local C = {}
-C.SchemaVersion = 2
+C.SchemaVersion = 3
 C.StartCoins = 150
 C.MiremawReturnReward=600 -- provisional, banked once only on real unload
 C.MiremawTrophyTitle='Miremaw Keeper'
@@ -68,10 +68,10 @@ C.SupplyContract = {Id='StockAquarium',Name='Deliver 3 newly secured specimens',
 C.VisitorMilestones = {{10,25},{50,40},{100,60},{250,100},{500,125},{1000,150}}
 
 C.Frames = {
-	['GUPPY-01'] = { Tier = 1, Pods = 3, LargePods = 0, PodMassGrams=18000, PodRackMassGrams=6000, LargePodMassGrams=0, Waters = { Freshwater = true }, Price = 0 },
-	['MANTA-02'] = { Tier = 2, Pods = 2, LargePods = 0, PodMassGrams=10000, PodRackMassGrams=5000, LargePodMassGrams=0, Waters = { Saltwater = true }, Price = 900 },
-	['TORTOISE-03'] = { Tier = 3, Pods = 7, LargePods = 0, PodMassGrams=36000, PodRackMassGrams=5500, LargePodMassGrams=0, Waters = { Freshwater = true, Brackish = true }, Price = 2000, School = true },
-	['KRAKEN-04'] = { Tier = 4, Pods = 2, LargePods = 1, PodMassGrams=14000, PodRackMassGrams=7000, LargePodMassGrams=320000, Waters = { Freshwater = true, Saltwater = true }, Pressure = true, Price = 4500 },
+	['GUPPY-01'] = { Role = 'Collector', RoleDescription = 'Starter collection • 3 ordinary pods', Tier = 1, Pods = 3, LargePods = 0, PodMassGrams=18000, PodRackMassGrams=6000, LargePodMassGrams=0, Waters = { Freshwater = true }, Price = 0 },
+	['MANTA-02'] = { Role = 'Scout', RoleDescription = 'Fast exploration • Saltwater certified', Tier = 2, Pods = 2, LargePods = 0, PodMassGrams=10000, PodRackMassGrams=5000, LargePodMassGrams=0, Waters = { Saltwater = true }, Price = 900 },
+	['TORTOISE-03'] = { Role = 'Defense', RoleDescription = 'High hull and shield • 7 ordinary pods', Tier = 3, Pods = 7, LargePods = 0, PodMassGrams=36000, PodRackMassGrams=5500, LargePodMassGrams=0, Waters = { Freshwater = true, Brackish = true }, Price = 2000, School = true },
+	['KRAKEN-04'] = { Role = 'Attack', RoleDescription = 'Deep pressure • Giant containment', Tier = 4, Pods = 2, LargePods = 1, PodMassGrams=14000, PodRackMassGrams=7000, LargePodMassGrams=320000, Waters = { Freshwater = true, Saltwater = true }, Pressure = true, Price = 4500 },
 }
 -- Frame/utility/decor prices and size multipliers not specified in GDD are
 -- clearly provisional tuning, not final economy. Rank/level thresholds exact.

@@ -60,6 +60,64 @@ admission_successor=json.loads(ADMISSION.read_text())
 assert hashlib.sha256(ADMISSION.read_bytes()).hexdigest()=='93e22d2afc1d409426a6caae5b14d3d42b3f6cf14ca4ba72b36731d7cd645030'
 GUARD=ROOT/'docs/overhaul/OCEAN_PRIVATE_NATIVE_GUARD_SUCCESSOR_MANIFEST.json'
 guard_successor=json.loads(GUARD.read_text())
+# Exact fixed-frame loadout successor. The historical source and media
+# ledgers are untouched; predecessor witness is pinned from actual caac066
+# Git blobs, including fixtures not in the older UI/audio chains.
+FIXED_BASE='caac066c813309084d178e0190ed21ae823a3130'
+HISTORICAL_GUARD_SHA='276db192a4b7d3f1a798b487272af4ac9e962ee4c4d51cf9610fcefbbe1163fa'
+FIXED_BASE_FILE_WITNESS='a7d0939b9afbc0f38afcfcc9b01d4238a355efba2dbf19925b7e1c445081a681'
+FIXED_BASESOURCETREE={'Files': 166, 'Bytes': 5891764, 'SHA256': '5741556ca9a0a37a73a083e9d9d49c3f93b6b852d72654c39d9700a46b88cb59'}
+FIXED_BASEASSETTREE={'Files': 488, 'Bytes': 289012964, 'SHA256': '0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c'}
+FIXED_BASEARTTREE={'Files': 1035, 'Bytes': 720275776, 'SHA256': 'b7b1ab744548ba480db75ab2a45b19ce45101af2c2b5519205cdd4ab5ae18e88'}
+FIXED_BASEEXTRAMEDIATREE={'Files': 49, 'Bytes': 23928225, 'SHA256': '8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d'}
+EXPECTED_FIXED_PATHS={
+    'docs/overhaul/FIXED_FRAME_LOADOUTS.md',
+    'src/aquarium/AquariumCatalog.luau',
+    'src/aquarium/AquariumProfile.luau',
+    'src/aquarium/AquariumRules.luau',
+    'src/aquarium/AquariumService.luau',
+    'src/aquarium/GearCatalog.luau',
+    'src/aquarium/MerchantCatalog.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIGarageViews.luau',
+    'src/overhaul_ui/OverhaulUIHudComponents.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/submarine/SubmarineCosmeticGear.luau',
+    'src/submarine/SubmarineHangarPreview.luau',
+    'tests/test_aquarium_v12_cargo_crash.luau',
+    'tests/test_aquarium_v12_gear_inventory.luau',
+    'tests/test_aquarium_v12_retention_economy.luau',
+    'tests/test_overhaul_v12_ui.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_submarine_v12_hangar_preview.luau',
+    'tests/test_submarine_v12_module_client_integration.luau',
+    'tests/test_v12_arcade_control.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_audit_progression_loss.luau',
+    'tests/test_v12_audit_ui_return_board.luau',
+    'tests/test_v12_capture_challenge_durable.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_dock_receipt_presentation.luau',
+    'tests/test_v12_garage_loadout_views.luau',
+    'tests/test_v12_hud_components.luau',
+    'tests/test_v12_journal_rules.luau',
+    'tests/test_v12_journal_views.luau',
+    'tests/test_v12_lure_authority_integration.luau',
+    'tests/test_v12_merchant_access.luau',
+    'tests/test_v12_ui_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tests/test_v12_stylized_module_art.luau',
+}
+EXPECTED_FIXED_NEW_PATHS={'docs/overhaul/FIXED_FRAME_LOADOUTS.md'}
+FIXED=ROOT/'docs/overhaul/FIXED_FRAME_LOADOUT_SUCCESSOR_MANIFEST.json'
+fixed_successor=json.loads(FIXED.read_text())
+EXPECTED_FIXED_AUDIO_DELTAS={
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+}
 EXPECTED_GUARD_AUDIO_DELTAS={
     'tests/test_v12_audio_selection.py',
 }
@@ -195,7 +253,30 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor,admission=admission_successor,guard=guard_successor):
+def exact_fixed(doc,override=None):
+    assert set(doc)=={'BaseCommit','HistoricalGuardManifestSHA256','Scope','BaseFileWitnessSHA256','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','Files'}
+    assert doc['BaseCommit']==FIXED_BASE and doc['HistoricalGuardManifestSHA256']==HISTORICAL_GUARD_SHA and doc['Scope']
+    assert digest((ROOT/'docs/overhaul/OCEAN_PRIVATE_NATIVE_GUARD_SUCCESSOR_MANIFEST.json').read_bytes())==HISTORICAL_GUARD_SHA
+    assert doc['BaseFileWitnessSHA256']==FIXED_BASE_FILE_WITNESS
+    assert doc['BaseSourceTree']==FIXED_BASESOURCETREE and doc['BaseAssetTree']==FIXED_BASEASSETTREE
+    assert doc['BaseArtTree']==FIXED_BASEARTTREE and doc['BaseExtraMediaTree']==FIXED_BASEEXTRAMEDIATREE
+    rows={row['Path']:row for row in doc['Files']}
+    assert len(rows)==len(doc['Files']) and set(rows)==EXPECTED_FIXED_PATHS
+    assert {p for p,r in rows.items() if r['BaseSHA256'] is None}==EXPECTED_FIXED_NEW_PATHS
+    preimages=hashlib.sha256()
+    for path,row in sorted(rows.items()):
+        assert not path.startswith(('assets/','art/','archive/')) and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
+        assert (row['BaseSHA256'] is None)==(row['BaseBytes'] is None) and row['SHA256']!=row['BaseSHA256']
+        if row['BaseSHA256'] is not None:
+            assert isinstance(row['BaseSHA256'],str) and len(row['BaseSHA256'])==64 and isinstance(row['BaseBytes'],int) and row['BaseBytes']>=0
+        preimages.update(path.encode()+b'\0'+(row['BaseSHA256'] or '-').encode()+b'\0'+(str(row['BaseBytes']) if row['BaseBytes'] is not None else '-').encode()+b'\n')
+        source=ROOT/path
+        assert source.is_file() and source.resolve().is_relative_to(ROOT)
+        data=override[path] if override and path in override else source.read_bytes()
+        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+    assert preimages.hexdigest()==FIXED_BASE_FILE_WITNESS
+    return rows
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor,admission=admission_successor,guard=guard_successor,fixed=fixed_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -302,6 +383,8 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     guard_audio={p:r for p,r in guardrows.items() if p in selected}
     assert set(guard_audio)==EXPECTED_GUARD_AUDIO_DELTAS
     assert all(not p.startswith(('assets/','art/')) for p in guardrows)
+    fixed_rows=exact_fixed(fixed,override);fixed_audio={p:r for p,r in fixed_rows.items()if p in selected}
+    assert set(fixed_audio)==EXPECTED_FIXED_AUDIO_DELTAS
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -354,6 +437,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in guard_audio:
             row=guard_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in fixed_audio:
+            row=fixed_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -468,3 +555,17 @@ must_fail(lambda:selection_integrity(m,successor,admission=wrong_admission))
 
 wrong_guard=copy.deepcopy(guard_successor);wrong_guard['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,guard=wrong_guard))
+
+wrong_fixed=copy.deepcopy(fixed_successor);wrong_fixed['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,fixed=wrong_fixed))
+wrong_fixed=copy.deepcopy(fixed_successor);next(r for r in wrong_fixed['Files']if r['Path']=='src/overhaul_ui/OverhaulUIController.luau')['BaseSHA256']='0'*64
+must_fail(lambda:selection_integrity(m,successor,fixed=wrong_fixed))
+wrong_fixed=copy.deepcopy(fixed_successor);wrong_fixed['Files'].append(copy.deepcopy(wrong_fixed['Files'][0]))
+must_fail(lambda:selection_integrity(m,successor,fixed=wrong_fixed))
+fixed_path='src/overhaul_ui/OverhaulUIGarageViews.luau'
+must_fail(lambda:selection_integrity(m,successor,{fixed_path:(ROOT/fixed_path).read_bytes()+b'\n'}))
+for lifecycle_path in ('src/submarine/SubmarineCosmeticGear.luau','tests/test_submarine_v12_module_client_integration.luau'):
+    must_fail(lambda:exact_fixed(fixed_successor,{lifecycle_path:(ROOT/lifecycle_path).read_bytes()+b'\n'}))
+    wrong_lifecycle=copy.deepcopy(fixed_successor);next(r for r in wrong_lifecycle['Files']if r['Path']==lifecycle_path)['BaseSHA256']='0'*64
+    must_fail(lambda:exact_fixed(wrong_lifecycle))
+print('PASS fixed-frame loadout audio successor: exact predecessor source chain, selected audio media unchanged')

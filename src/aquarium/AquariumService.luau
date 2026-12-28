@@ -306,6 +306,10 @@ function A:ApplyOwner(uid,command)
 		if prior.Fingerprint~=composite then return fail('TransactionConflict') end
 		return {Ok=true,Generation=admission.Generation,Sequence=seq,RequestId=id,Revision=prior.Revision,Result=P.Copy(prior.Result),State=self:GetOwnerState(uid),Replayed=true}
 	end
+	-- Keep the exact historical receipt path above for closed V2 requests.
+	-- Fresh retired actions never reach authorization, datastore mutation,
+	-- proximity lease consumption or a client-selected slot.
+	if Gear.IsRetiredAction(action)then return fail('FixedLoadout')end
 	if self.CrashPending[uid]or self.CrashIntent[uid] then return fail('CrashSettlementPending')end
 	if data.CrashRecovery and action~='ResolveCrash' then return fail('CrashRecoveryRequired')end
 	if seq<data.NextSequence then return fail('StaleSequence') end

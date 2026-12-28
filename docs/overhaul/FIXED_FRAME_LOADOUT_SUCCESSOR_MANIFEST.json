@@ -1,0 +1,324 @@
+{
+  "BaseCommit": "caac066c813309084d178e0190ed21ae823a3130",
+  "HistoricalGuardManifestSHA256": "276db192a4b7d3f1a798b487272af4ac9e962ee4c4d51cf9610fcefbbe1163fa",
+  "Scope": "Fixed per-frame fictional game equipment and class metadata source milestone, including narrowly reviewed decorative client attachment lifecycle repair; preserves historical ownership, immutable receipts, exact gameplay, media/art, no native upload or publication.",
+  "BaseFileWitnessSHA256": "a7d0939b9afbc0f38afcfcc9b01d4238a355efba2dbf19925b7e1c445081a681",
+  "BaseSourceTree": {
+    "Files": 166,
+    "Bytes": 5891764,
+    "SHA256": "5741556ca9a0a37a73a083e9d9d49c3f93b6b852d72654c39d9700a46b88cb59"
+  },
+  "BaseAssetTree": {
+    "Files": 488,
+    "Bytes": 289012964,
+    "SHA256": "0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c"
+  },
+  "BaseArtTree": {
+    "Files": 1035,
+    "Bytes": 720275776,
+    "SHA256": "b7b1ab744548ba480db75ab2a45b19ce45101af2c2b5519205cdd4ab5ae18e88"
+  },
+  "BaseExtraMediaTree": {
+    "Files": 49,
+    "Bytes": 23928225,
+    "SHA256": "8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/FIXED_FRAME_LOADOUTS.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4355,
+      "SHA256": "05d91092a8b75b26212c12af1a48892d23caa2d1a169dda2f9063979608d495a",
+      "Reason": "Approved fixed loadout migration, preserved economy/authority and actual validation handoff."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 19114,
+      "BaseSHA256": "70e3909e8df409355907ff613b944bdabbad7c0ceb60b84e76be3b07898092f7",
+      "Bytes": 19426,
+      "SHA256": "49a3207f002bb454d575b9c94c2a274241af6bd7629e0e9af6753f914e9a8440",
+      "Reason": "Exact approved fixed-frame gear assignment, preserved legacy ownership/receipt behavior and authoritative class metadata."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 25099,
+      "BaseSHA256": "476edf1ecc52a4e082d791579ab4ab49f0a8cff2e3981bda99f999ac904af026",
+      "Bytes": 25453,
+      "SHA256": "e81847be5570d4b391cd57491c46d02124c45a46939cb4044bffb0599df76f94",
+      "Reason": "Exact approved fixed-frame gear assignment, preserved legacy ownership/receipt behavior and authoritative class metadata."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 53218,
+      "BaseSHA256": "69fd160578132250f69fd17d055dafdc28110f21ce4e014b0098840027ba400d",
+      "Bytes": 53458,
+      "SHA256": "53d76a81b34fd66f89f5bb558d33a769365477f98dcb68db460e925ad9c88fef",
+      "Reason": "Exact approved fixed-frame gear assignment, preserved legacy ownership/receipt behavior and authoritative class metadata."
+    },
+    {
+      "Path": "src/aquarium/AquariumService.luau",
+      "BaseBytes": 38285,
+      "BaseSHA256": "df232348e12640fdfc7166cf7dcc33d278348af365042ac8160375abe9d5b30f",
+      "Bytes": 38558,
+      "SHA256": "7149e3ff8af0b18ce3934f8a5c0dc27abb53f6012cc5d63f93384cbbca4b53fc",
+      "Reason": "Exact approved fixed-frame gear assignment, preserved legacy ownership/receipt behavior and authoritative class metadata."
+    },
+    {
+      "Path": "src/aquarium/GearCatalog.luau",
+      "BaseBytes": 9014,
+      "BaseSHA256": "a68f3888bbbb448e9c948122a6eadcc4ce7cfccedbde12512fcc2263cbe3be8c",
+      "Bytes": 16353,
+      "SHA256": "db75c1282b93f013bbea8afefcfb470609131552f381603ba7b23b75e57b5d7d",
+      "Reason": "Exact approved fixed-frame gear assignment, preserved legacy ownership/receipt behavior and authoritative class metadata."
+    },
+    {
+      "Path": "src/aquarium/MerchantCatalog.luau",
+      "BaseBytes": 2108,
+      "BaseSHA256": "c03fe513fa5ed3af8511cb2f85ae5f6ab88dddc98e23a8270d35ee8fc7235b78",
+      "Bytes": 2041,
+      "SHA256": "aa6f5e47d50304e6314cc444f6b93e3890dd8c55d340d5ff8810ce5b9038d88a",
+      "Reason": "Exact approved fixed-frame gear assignment, preserved legacy ownership/receipt behavior and authoritative class metadata."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 157303,
+      "BaseSHA256": "31b692394465a5fca0d30faa4edb71866d935e1121b217522f1e80e711bf1400",
+      "Bytes": 157503,
+      "SHA256": "1b2b5f951bc23fe2311eb616e1490368bd336e7a35d188392e911b4723fcb21e",
+      "Reason": "Exact passive fixed equipment UI/preview, assigned upgrade authorization, item labels and canonical class presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIGarageViews.luau",
+      "BaseBytes": 9118,
+      "BaseSHA256": "eb30baec18af9eb276c0d22a0e99749733612017b411fac6bb728be55c5804fb",
+      "Bytes": 9150,
+      "SHA256": "b474b879e653ef48cdbffa9bd197f5466f1fc159a2efb6f34dddfb060bbf27f8",
+      "Reason": "Exact passive fixed equipment UI/preview, assigned upgrade authorization, item labels and canonical class presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIHudComponents.luau",
+      "BaseBytes": 27081,
+      "BaseSHA256": "f1ac8192e254a569d431b884e7ca4ba20d635149771f8905d948f508f550af74",
+      "Bytes": 27254,
+      "SHA256": "1561425223fe4a39089a27c43d09225a1a67a77a41c77a1cf79b5cbb2fd42f4f",
+      "Reason": "Exact passive fixed equipment UI/preview, assigned upgrade authorization, item labels and canonical class presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 60398,
+      "BaseSHA256": "37bd3b62b3c271efd2456e64ff83c8db74a05a807f7ec6140d908ddcde5c730b",
+      "Bytes": 60931,
+      "SHA256": "b9692c24797fde22decf5905768484d37826018cda789e5a54d31c3b178d1046",
+      "Reason": "Exact passive fixed equipment UI/preview, assigned upgrade authorization, item labels and canonical class presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 88318,
+      "BaseSHA256": "6adc7a04475f06c090278eff635d10861e0aaa3f60f1247246a5a5b18028d9d2",
+      "Bytes": 86774,
+      "SHA256": "9da6eb630a9a282524912023d26381044264d226089ed07062209f300a49a0f3",
+      "Reason": "Exact passive fixed equipment UI/preview, assigned upgrade authorization, item labels and canonical class presentation."
+    },
+    {
+      "Path": "src/submarine/SubmarineCosmeticGear.luau",
+      "BaseBytes": 8319,
+      "BaseSHA256": "305dbdbec68270f32602c7ff52d8707afe12054beb643e5cc059cd732e29d6b6",
+      "Bytes": 12116,
+      "SHA256": "92ecac7afb050a2b2e69cb90c03bf6f697ee12c93cf9cdd97f925dd91d0081cb",
+      "Reason": "Reviewed decorative-only client attachment registry lifecycle: strong owner entries, explicit Destroying/cleanup handles lazy native wrapper collection; no gameplay, geometry, loadout, asset identity or authority changes."
+    },
+    {
+      "Path": "src/submarine/SubmarineHangarPreview.luau",
+      "BaseBytes": 8150,
+      "BaseSHA256": "246a5dfd847b91edc04602ae4f1edecfcffc3b063a1c444c989923e377b532f4",
+      "Bytes": 6658,
+      "SHA256": "32d107081fc06844f8e9fe23523d91a570488168507458fafe1c398eed17f510",
+      "Reason": "Exact passive fixed equipment UI/preview, assigned upgrade authorization, item labels and canonical class presentation."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_cargo_crash.luau",
+      "BaseBytes": 13715,
+      "BaseSHA256": "3dedace37f569e1e4c0ab164880c2c859433db254988e724a41432de7077c293",
+      "Bytes": 13797,
+      "SHA256": "5aa13ab33c97e8f2df9cab6188d9eecfdd8d867354493b341dee4894de6bc539",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_gear_inventory.luau",
+      "BaseBytes": 9239,
+      "BaseSHA256": "aa0cbed597be6881bfcd5da1e42ef78cc9443ce709ec43f56bd5fec6bfde33df",
+      "Bytes": 15749,
+      "SHA256": "69bd427e739db0b3be32f73a092c0f3d081cc96b044cb3c7d6022b28a37343d5",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_retention_economy.luau",
+      "BaseBytes": 19897,
+      "BaseSHA256": "bbae57e454b08949a945b8b836fb048be4012a1ad37c4d81c7a08075d97ce29d",
+      "Bytes": 19938,
+      "SHA256": "4327204ca73eb118d5e2977dc775f783f57a6db5fbb6dbd6d6c5048db90cfd20",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 41910,
+      "BaseSHA256": "5f9e496cd9fa2ca5ace3078fcca932ecf05fa6807356471c66747eb77f5f0ba1",
+      "Bytes": 42274,
+      "SHA256": "8e72e86ab4be2b0c91f74b0f38149efa854db05ded89e77b1d6b2e9c80a75548",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 80558,
+      "BaseSHA256": "19b57c9896ad5151a74b6cfdc7874f5abf172ffd202921ec62db6487fc08ed15",
+      "Bytes": 82612,
+      "SHA256": "c2720db3d7dffddef937e712881ec0b589daaca7f3759dd5964f4f426dd72992",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_submarine_v12_hangar_preview.luau",
+      "BaseBytes": 7951,
+      "BaseSHA256": "19fb7830becbe716149b4b22baddfdc4a28a9d0e4698738366005f3f48e3720e",
+      "Bytes": 7862,
+      "SHA256": "96ec6e5cbd006245a44b1cbff6660e83fcd690f8339dda9935db2a771b9b5629",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_submarine_v12_module_client_integration.luau",
+      "BaseBytes": 15378,
+      "BaseSHA256": "89924e3bc5234acae8b92ad65c914487dfe1a9b545de72e7507a603921967753",
+      "Bytes": 18220,
+      "SHA256": "52f473adcb749d44e65d4cc6b3854f888fb3391938aca6f5d1149919f21f7838",
+      "Reason": "Actual module visual attach/teardown regression exercising lazy instance wrappers and explicit owner cleanup; 729 focused checks and existing native-art witness 7694 pass."
+    },
+    {
+      "Path": "tests/test_v12_arcade_control.luau",
+      "BaseBytes": 9992,
+      "BaseSHA256": "3813424c8950a5b90894ae8bfbbc2b48b502a5fb797abec172ebb8877d5f7f9e",
+      "Bytes": 10169,
+      "SHA256": "a7c40b706749bfa9cb0542ce8fe05ef5fd4013e93f1dd9a369198ab2ba4fed46",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 29761,
+      "BaseSHA256": "b7b8dc0c4d05f963d3aeed137239723bd20069cc91b620c741cc03aa8a536097",
+      "Bytes": 36543,
+      "SHA256": "03622fdbdcdbc6bae9905e52b6033dac6a59cb29795bc3425572a4442a4d0fb3",
+      "Reason": "Exact historical predecessor chain witness and explicit successor/tamper verification; no historical manifest/media changes."
+    },
+    {
+      "Path": "tests/test_v12_audit_progression_loss.luau",
+      "BaseBytes": 19183,
+      "BaseSHA256": "0bb48fd326adb0f612d790274a06113f63daec5ca9cdd6fee3b2a8667f9fc6d2",
+      "Bytes": 19112,
+      "SHA256": "b575b34ad842d5f46a1c22c86d0b6d10c7469572211849cabf8fe4466a2b85a3",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_audit_ui_return_board.luau",
+      "BaseBytes": 17720,
+      "BaseSHA256": "c24c06918ad7809861cd8df53c51002e42db6b563f761411e6ba01280700ad02",
+      "Bytes": 17726,
+      "SHA256": "fb6fcbfd9fe5f0ee62237151a33c540a8154cb8284563bece41bb951ec53c24a",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_capture_challenge_durable.luau",
+      "BaseBytes": 35881,
+      "BaseSHA256": "eb7205be2a194ca937e93a74aba6a5fe60da4368d1d5e365d5f7dce0b8d7bf80",
+      "Bytes": 35922,
+      "SHA256": "067a58f5b19bcee28d68e4cbfa854980e95dc7023381d9c47f6cdd65014fcfe3",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 142769,
+      "BaseSHA256": "ee790a9b468c7d80b4d2b78bfdf8d3311259e5211cfa5f944cadcfaa9b3ebfc5",
+      "Bytes": 142108,
+      "SHA256": "3a9207cf17bef3bf3fe0cb8bf2df12537b09bd52684cc10712c464963588c9a1",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_dock_receipt_presentation.luau",
+      "BaseBytes": 13800,
+      "BaseSHA256": "9d2cc7635dde49cac7f05edf7a2fc4f08abe0cc557762bb37594367a381c1532",
+      "Bytes": 13841,
+      "SHA256": "9f32eb1a6755da243f87fcb7efafe3b8c221b03e351a283c987818ba9632363a",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_garage_loadout_views.luau",
+      "BaseBytes": 14458,
+      "BaseSHA256": "fa3b2e97e1d27503e7fcbf73a696d25c08c1f049ea1590bf7ad5dc8776887136",
+      "Bytes": 15467,
+      "SHA256": "de890d4c41735851c128a968f2aee1db0877cde196d341b40890a7ef107744ed",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_hud_components.luau",
+      "BaseBytes": 18491,
+      "BaseSHA256": "34703f86d8d11111e40067c09f12695a27772a8ac88ba3abd6c58927d3dfa788",
+      "Bytes": 19091,
+      "SHA256": "7652419b55c4f84a090e815b44c3de9c81329908c93eec4acb9af32aeb283bcb",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_journal_rules.luau",
+      "BaseBytes": 17970,
+      "BaseSHA256": "6a4aa67c83881f9d11199a771a4e38207a10b2e454fc83c852e178fc8b9ffcaf",
+      "Bytes": 18011,
+      "SHA256": "9d7b4d22bbded58fa1a92eda8957b48c75dbb1a5fa5427a91f28fcc800f4889b",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_journal_views.luau",
+      "BaseBytes": 21562,
+      "BaseSHA256": "3127304f10af2a63de3ce74995914799a910af68ead1d515247e9d16328e5201",
+      "Bytes": 21603,
+      "SHA256": "ee564d4a8e1a0fbd75ed98d697b71f83866d24d4c71b43192835ed6ee6363b9b",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_lure_authority_integration.luau",
+      "BaseBytes": 13335,
+      "BaseSHA256": "0888fc76e85771888693b39a2718a623a6b61509e0819e0c5dcf7af398c43a7b",
+      "Bytes": 13376,
+      "SHA256": "e275f9ceff3c84ff5af9c7c365323631c2d029255c2f61a7690b3c9cca47e1a9",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_merchant_access.luau",
+      "BaseBytes": 12949,
+      "BaseSHA256": "b4ad9b6b33a33af78e0e583f84b80c329e336a19b21bdec2f42d365255701057",
+      "Bytes": 12949,
+      "SHA256": "94734edd63fdd11c2fed042cc864bb7d780006e981b4906af0d24fd0eb802d93",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    },
+    {
+      "Path": "tests/test_v12_stylized_module_art.luau",
+      "BaseBytes": 15441,
+      "BaseSHA256": "4344e9f7906ba9e72880c3a12cb6b1601d455002150639cb54da1bf7136909b3",
+      "Bytes": 15856,
+      "SHA256": "0cc25a45bfaafe00e7bbefa540a1e568b56e35c6dd4332177a2af3ebddf09410",
+      "Reason": "Exact native-shaped stylized art preview fixture now uses actual GearCatalog fixed GUPPY Bubble/Bubble distinct durable items; preserves all prior imported art, hash, axis and inert geometry assertions."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 98387,
+      "BaseSHA256": "a38389a7fc250ffe3c82069959c0b837ef9cb482f7f4d81e3a701f5bb454ddb7",
+      "Bytes": 106156,
+      "SHA256": "afe8d3068331b081c06c689500b89bd2f3250e16e35d6791ab2520452b8f68d5",
+      "Reason": "Exact historical predecessor chain witness and explicit successor/tamper verification; no historical manifest/media changes."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 167262,
+      "BaseSHA256": "791b7505303a77aa75f7fabc6ca0f7c083a3d7d8a21132f7238e99a4d3b6e02a",
+      "Bytes": 167683,
+      "SHA256": "f12e4dc023e3447800c7e387e2bf7a6aab2fc564309eff722fcf3873dd1fc440",
+      "Reason": "Actual fixed-loadout, durable-profile migration, accepted input/UI/authority regression fixture adaptation; no weakened gameplay assertions."
+    }
+  ]
+}

@@ -942,6 +942,105 @@ EXPECTED_GUARD_PATHS={
 }
 EXPECTED_GUARD_NEW_SOURCE=set([
 ])
+# Exact fixed-frame loadout successor. The historical source and media
+# ledgers are untouched; predecessor witness is pinned from actual caac066
+# Git blobs, including fixtures not in the older UI/audio chains.
+FIXED_BASE='caac066c813309084d178e0190ed21ae823a3130'
+HISTORICAL_GUARD_SHA='276db192a4b7d3f1a798b487272af4ac9e962ee4c4d51cf9610fcefbbe1163fa'
+FIXED_BASE_FILE_WITNESS='a7d0939b9afbc0f38afcfcc9b01d4238a355efba2dbf19925b7e1c445081a681'
+FIXED_BASESOURCETREE={'Files': 166, 'Bytes': 5891764, 'SHA256': '5741556ca9a0a37a73a083e9d9d49c3f93b6b852d72654c39d9700a46b88cb59'}
+FIXED_BASEASSETTREE={'Files': 488, 'Bytes': 289012964, 'SHA256': '0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c'}
+FIXED_BASEARTTREE={'Files': 1035, 'Bytes': 720275776, 'SHA256': 'b7b1ab744548ba480db75ab2a45b19ce45101af2c2b5519205cdd4ab5ae18e88'}
+FIXED_BASEEXTRAMEDIATREE={'Files': 49, 'Bytes': 23928225, 'SHA256': '8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d'}
+EXPECTED_FIXED_PATHS={
+    'docs/overhaul/FIXED_FRAME_LOADOUTS.md',
+    'src/aquarium/AquariumCatalog.luau',
+    'src/aquarium/AquariumProfile.luau',
+    'src/aquarium/AquariumRules.luau',
+    'src/aquarium/AquariumService.luau',
+    'src/aquarium/GearCatalog.luau',
+    'src/aquarium/MerchantCatalog.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIGarageViews.luau',
+    'src/overhaul_ui/OverhaulUIHudComponents.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/submarine/SubmarineCosmeticGear.luau',
+    'src/submarine/SubmarineHangarPreview.luau',
+    'tests/test_aquarium_v12_cargo_crash.luau',
+    'tests/test_aquarium_v12_gear_inventory.luau',
+    'tests/test_aquarium_v12_retention_economy.luau',
+    'tests/test_overhaul_v12_ui.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_submarine_v12_hangar_preview.luau',
+    'tests/test_submarine_v12_module_client_integration.luau',
+    'tests/test_v12_arcade_control.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_audit_progression_loss.luau',
+    'tests/test_v12_audit_ui_return_board.luau',
+    'tests/test_v12_capture_challenge_durable.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_dock_receipt_presentation.luau',
+    'tests/test_v12_garage_loadout_views.luau',
+    'tests/test_v12_hud_components.luau',
+    'tests/test_v12_journal_rules.luau',
+    'tests/test_v12_journal_views.luau',
+    'tests/test_v12_lure_authority_integration.luau',
+    'tests/test_v12_merchant_access.luau',
+    'tests/test_v12_ui_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tests/test_v12_stylized_module_art.luau',
+}
+EXPECTED_FIXED_NEW_PATHS={'docs/overhaul/FIXED_FRAME_LOADOUTS.md'}
+def exact_fixed(doc,override=None):
+    assert set(doc)=={'BaseCommit','HistoricalGuardManifestSHA256','Scope','BaseFileWitnessSHA256','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','Files'}
+    assert doc['BaseCommit']==FIXED_BASE and doc['HistoricalGuardManifestSHA256']==HISTORICAL_GUARD_SHA and doc['Scope']
+    assert digest((ROOT/'docs/overhaul/OCEAN_PRIVATE_NATIVE_GUARD_SUCCESSOR_MANIFEST.json').read_bytes())==HISTORICAL_GUARD_SHA
+    assert doc['BaseFileWitnessSHA256']==FIXED_BASE_FILE_WITNESS
+    assert doc['BaseSourceTree']==FIXED_BASESOURCETREE and doc['BaseAssetTree']==FIXED_BASEASSETTREE
+    assert doc['BaseArtTree']==FIXED_BASEARTTREE and doc['BaseExtraMediaTree']==FIXED_BASEEXTRAMEDIATREE
+    rows={row['Path']:row for row in doc['Files']}
+    assert len(rows)==len(doc['Files']) and set(rows)==EXPECTED_FIXED_PATHS
+    assert {p for p,r in rows.items() if r['BaseSHA256'] is None}==EXPECTED_FIXED_NEW_PATHS
+    preimages=hashlib.sha256()
+    for path,row in sorted(rows.items()):
+        assert not path.startswith(('assets/','art/','archive/')) and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
+        assert (row['BaseSHA256'] is None)==(row['BaseBytes'] is None) and row['SHA256']!=row['BaseSHA256']
+        if row['BaseSHA256'] is not None:
+            assert isinstance(row['BaseSHA256'],str) and len(row['BaseSHA256'])==64 and isinstance(row['BaseBytes'],int) and row['BaseBytes']>=0
+        preimages.update(path.encode()+b'\0'+(row['BaseSHA256'] or '-').encode()+b'\0'+(str(row['BaseBytes']) if row['BaseBytes'] is not None else '-').encode()+b'\n')
+        source=ROOT/path
+        assert source.is_file() and source.resolve().is_relative_to(ROOT)
+        data=override[path] if override and path in override else source.read_bytes()
+        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+    assert preimages.hexdigest()==FIXED_BASE_FILE_WITNESS
+    return rows
+fixed=json.loads(read_path('docs/overhaul/FIXED_FRAME_LOADOUT_SUCCESSOR_MANIFEST.json'))
+fixed_changes=exact_fixed(fixed)
+def fixed_current(path,old):
+    if path not in fixed_changes:return old
+    row=fixed_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+def fixed_base_bytes(path):
+    if path in fixed_changes:
+        row=fixed_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+def fixed_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix();sha,n=fixed_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert fixed_predecessor_tree([p for p in (ROOT/'src').rglob('*')if p.is_file()])==tuple(FIXED_BASESOURCETREE[k]for k in ('Files','Bytes','SHA256'))
+# No asset, art, archive or standalone media changes in this source-only
+# milestone. Full prior tracked trees pinned from exact Git object bytes.
+def visible_files(directory):
+    return [p for p in (ROOT/directory).rglob('*') if p.is_file() and not ('__pycache__' in p.parts and p.suffix=='.pyc')]
+assert tree_digest(visible_files('assets'))==tuple(FIXED_BASEASSETTREE[k]for k in ('Files','Bytes','SHA256'))
+assert tree_digest(visible_files('art'))==tuple(FIXED_BASEARTTREE[k]for k in ('Files','Bytes','SHA256'))
+assert tree_digest(visible_files('archive')+[ROOT/name for name in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==tuple(FIXED_BASEEXTRAMEDIATREE[k]for k in ('Files','Bytes','SHA256'))
 guard=json.loads(read_path('docs/overhaul/OCEAN_PRIVATE_NATIVE_GUARD_SUCCESSOR_MANIFEST.json'))
 assert digest(read_path('docs/overhaul/OCEAN_ART_ADMISSION_SUCCESSOR_MANIFEST.json'))==HISTORICAL_ADMISSION_SHA
 def exact_guard(doc,override=None):
@@ -955,18 +1054,19 @@ def exact_guard(doc,override=None):
         assert not path.startswith(('assets/','art/')) and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
         assert (row['BaseBytes'] is None)==(row['BaseSHA256'] is None) and row['SHA256']!=row['BaseSHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+        expected=fixed_current(path,row);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return rows
 guard_changes=exact_guard(guard)
 def guard_current(path,old):
-    if path not in guard_changes:return old
-    row=guard_changes[path];assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    if path in guard_changes:
+        row=guard_changes[path];assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+        old=row
+    return fixed_current(path,old)
 def guard_base_bytes(path):
     if path in guard_changes:
         row=guard_changes[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
-    data=read_path(path);return digest(data),len(data)
+    return fixed_base_bytes(path)
 def guard_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
@@ -1572,6 +1672,20 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+fixed_path='src/overhaul_ui/OverhaulUIGarageViews.luau'
+must_fail(lambda:exact_fixed(fixed,{fixed_path:read_path(fixed_path)+b'\n'}))
+wrong=copy.deepcopy(fixed);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_fixed(wrong))
+wrong=copy.deepcopy(fixed);next(r for r in wrong['Files']if r['Path']==fixed_path)['BaseSHA256']='0'*64
+must_fail(lambda:exact_fixed(wrong))
+wrong=copy.deepcopy(fixed);wrong['Files'].append(copy.deepcopy(wrong['Files'][0]))
+must_fail(lambda:exact_fixed(wrong))
+wrong=copy.deepcopy(fixed);wrong['BaseCommit']='0'*40
+must_fail(lambda:exact_fixed(wrong))
+for lifecycle_path in ('src/submarine/SubmarineCosmeticGear.luau','tests/test_submarine_v12_module_client_integration.luau'):
+    must_fail(lambda:exact_fixed(fixed,{lifecycle_path:read_path(lifecycle_path)+b'\n'}))
+    wrong_lifecycle=copy.deepcopy(fixed);next(r for r in wrong_lifecycle['Files']if r['Path']==lifecycle_path)['BaseSHA256']='0'*64
+    must_fail(lambda:exact_fixed(wrong_lifecycle))
 guard_path=next(iter(guard_changes))
 must_fail(lambda:exact_guard(guard,{guard_path:read_path(guard_path)+b'\n'}))
 wrong=copy.deepcopy(guard);wrong['Files'].append({'Path':pass_path})
@@ -1688,3 +1802,5 @@ print(f'PASS exact native-source successor: {len(native_changes)} reviewed paths
 print(f'PASS exact authored art-admission successor: {len(admission_changes)} reviewed paths and {len(admission_assets)} add-only protected extension assets; all 162 source preimages and 483 prior assets preserved')
 
 print(f'PASS exact private native guard successor: {len(guard_changes)} source/test/doc paths, all 166 prior sources and 488 existing assets preserved')
+
+print(f'PASS exact fixed-frame loadouts successor: {len(fixed_changes)} reviewed paths, all 166 predecessor sources, 488 assets, 1035 art files and 49 extra archive/media files preserved')

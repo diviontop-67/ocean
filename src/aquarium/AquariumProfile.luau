@@ -269,8 +269,15 @@ function P.Reconcile(raw:any,uid:number,now:number): (any,string?)
  -- starter grant on V2, nor overwrite a newer schema during rollback.
  local v=P.Copy(raw)
  if v.SchemaVersion==1 and v.Gear==nil and type(v.OwnedFrames)=='table' then
-  v.SchemaVersion=C.SchemaVersion;v.Gear=Gear.New(uid)
+  v.SchemaVersion=2;v.Gear=Gear.NewLegacy(uid)
   for frameId in pairs(v.OwnedFrames)do if frameId~='GUPPY-01'then v.Gear.Loadouts[frameId]={}end end
+ end
+ -- V2 -> V3 fixed frame-included gear. Strict legacy validation first;
+ -- preserve every old item/level/proficiency, coins, receipts and serials.
+ -- A V3 mismatch is corruption, not an occasion to auto-reassign gear.
+ if v.SchemaVersion==2 then
+  local ok,why=Gear.MigrateLegacy(v,uid);if not ok then return nil,why end
+  v.SchemaVersion=C.SchemaVersion
  end
  if v.SchemaVersion==C.SchemaVersion then
   if type(v.Aquarium)=='table' and v.Aquarium.Accreditation==nil then v.Aquarium.Accreditation=0 end

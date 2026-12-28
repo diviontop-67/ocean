@@ -28,7 +28,7 @@ local function seed(uid,frame,coins)
   p.ResearchStars=16;p.ActiveFrame=frame
   local modules=if frame=='KRAKEN-04'then {HullReinforcement=1,PressureSeal=1}else {}
   p.OwnedFrames[frame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules=P.Copy(modules),OwnedModules=P.Copy(modules)}
-  p.Gear.Loadouts[frame]={}
+  assert(require('../src/aquarium/GearCatalog').GrantFrame(p,frame))
   if frame=='KRAKEN-04'then
    p.Milestones.DeepGrottoSurvey=true
    for _,species in ipairs({'PEBBLEFIN','DARTFIN','BRISTLEBACK','NEEDLEFIN','ANCHORJAW'})do p.FishIndex[species]={FirstAt=now,BestSize='Standard',Count=1}end

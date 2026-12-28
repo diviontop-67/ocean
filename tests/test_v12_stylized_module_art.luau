@@ -128,10 +128,11 @@ for _,axis in ipairs({'RuntimeNegZ','AuthorPosX'})do
  local basis=if axis=='AuthorPosX'then CFrame.Angles(0,-math.pi*.5,0)else CFrame.new()
 local f=Fleet.Get(frameId);local sub=Instance.new('Part');sub.Name='SubRoot';sub.CFrame=CFrame.new(7,8,9);sub.Parent=frame
 for name,m in pairs(f.Meshes)do local p=Instance.new('MeshPart');p.Name=name;p.Size=v(m.Bounds.size);p.CFrame=sub.CFrame*basis*m.IdleRoot*CFrame.new(v(m.Bounds.center));p.Parent=frame end
-local dto={Loadouts={[frameId]={Slot1='one',Slot2='two'}},Inventory={one={WeaponId='BubbleRepeater',Level=1},two={WeaponId='SonicDisruptor',Level=1}}}
+local Gear=require('../src/aquarium/GearCatalog');local owner={OwnerUserId=7,Tier=1,FishIndex={},OwnedFrames={[frameId]={Rank=1}},Gear=Gear.New(7)};ck(Gear.Validate(owner,7),'real fixed starter gear')
+local dto=Gear.View(owner);local firstId,secondId=dto.Loadouts[frameId].Slot1,dto.Loadouts[frameId].Slot2;ck(firstId~=secondId and dto.Inventory[firstId].WeaponId=='BubbleRepeater'and dto.Inventory[secondId].WeaponId=='BubbleRepeater','actual two distinct fixed starter items')
 local handle,reason=Preview.Attach(frame,frameId,dto,function(id)return Rig.SelectTemplate(folders,id)end,1);ck(handle,tostring(reason))
 for slot=1,2 do local r=handle.Slots[slot];ck(r.Mounted and r.Model:GetAttribute('TT_ModuleArtAssetSHA256')==Manifest.Items[r.WeaponId].AssetSHA256);for _,p in ipairs(r.Model:GetDescendants())do if p:IsA('BasePart')then ck(p.Anchored and not p.CanCollide and not p.CanTouch and not p.CanQuery,'preview strictly inert')end end end
-ck(dto.Loadouts[frameId].Slot1=='one'and dto.Inventory.two.Level==1,'owner unchanged')
+ck(dto.Loadouts[frameId].Slot1==firstId and dto.Loadouts[frameId].Slot2==secondId and dto.Inventory[firstId].Level==1 and dto.Inventory[secondId].Level==1,'owner unchanged')
 handle:Destroy();frame:Destroy()
 end
 carrier:Destroy();folders:Destroy()

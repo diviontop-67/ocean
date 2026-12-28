@@ -72,22 +72,22 @@ local function serialize(o)
 end
 local p=Profile.New(7,1735689600,{Version=1,Status='Complete'});check(Profile.Validate(p,7))
 local gear=Gear.View(p);local frame='GUPPY-01';local v=G.Project(gear,frame)
-eq(v.EnergyUsed,2);eq(v.EnergyCapacity,4);eq(v.EnergyValid,true);eq(v.Slots[1].Name,'Bubble Repeater');eq(v.Slots[1].Icon,'BubbleRepeater');eq(v.Slots[1].Level,1);eq(v.Slots[1].EnergyCost,2);eq(v.Slots[2].State,'Empty')
+eq(v.EnergyUsed,4);eq(v.EnergyCapacity,4);eq(v.EnergyValid,true);eq(v.Slots[1].Name,'Bubble Repeater');eq(v.Slots[1].Icon,'BubbleRepeater');eq(v.Slots[1].Level,1);eq(v.Slots[1].EnergyCost,2);eq(v.Slots[2].State,'Equipped');check(v.Slots[1].ItemId~=v.Slots[2].ItemId)
 check(G.Project(gear,'NOT-A-FRAME')==nil);check(G.Project({},frame)==nil);local out={}
 for _,w in ipairs({178,198,240,284,340,360,460,620})do
  for _,m in ipairs({'Select','Summary','Compact'})do
   for _,selected in ipairs({1,2})do
    local root=instance('ScreenGui');local pane=T.make('Frame',root,{Name='GarageFixture',BackgroundColor3=T.Colors.PanelBottom,Size=UDim2.fromOffset(w+2,300)});pane:SetAttribute('ContentWidth',w)
    local selectedBy={};local r=G.BuildLoadout(pane,T,gear,frame,{Mode=m,SelectedSlot=selected,OnSelect=function(i)table.insert(selectedBy,i)end})
-   check(r);eq(r.View.Slots[1].Name,'Bubble Repeater');eq(r.Mode,m);eq(r.Energy.Fill.Size.X.Scale,.5);local title=r.Object:FindFirstChild("EnergyTitle");local val=r.Object:FindFirstChild("EnergyValue");eq(title.Text,"GEAR ENERGY");eq(val.Text,"2 / 4");check(title.Position.X.Offset+title.Size.X.Offset<val.Position.X.Offset);check(val.Position.X.Offset+val.Size.X.Offset<=w-2)
+   check(r);eq(r.View.Slots[1].Name,'Bubble Repeater');eq(r.Mode,if m=='Select'then 'Summary'else m);eq(r.Energy.Fill.Size.X.Scale,1);local title=r.Object:FindFirstChild("EnergyTitle");local val=r.Object:FindFirstChild("EnergyValue");eq(title.Text,"GEAR ENERGY");eq(val.Text,"4 / 4");check(title.Position.X.Offset+title.Size.X.Offset<val.Position.X.Offset);check(val.Position.X.Offset+val.Size.X.Offset<=w-2)
    local right=0;for i,s in ipairs(r.SlotCards)do local b=s.Object;check(b.Size.X.Offset>=44 and b.Size.Y.Offset>=44);check(b.Position.X.Offset>=0 and b.Position.X.Offset+b.Size.X.Offset<=w);check(b.Position.Y.Offset+b.Size.Y.Offset<r.Object.Size.Y.Offset)
     local ic=s.Icon;local detail=s.Text;check(ic.Position.X.Offset+ic.Size.X.Offset<detail.Position.X.Offset);check(detail.Position.X.Offset+detail.Size.X.Offset<=b.Size.X.Offset)
-    eq(s.Row.State,if i==1 then 'Equipped'else 'Empty');eq(b:GetAttribute('TT_GarageSlotSelected'),m=='Select' and i==selected)
-    if i==1 then check(detail.Text:find('Bubble Repeater',1,true)~=nil and detail.Text:find('2E',1,true)~=nil);eq(ic:GetAttribute('TT_IconArtKey'),'BubbleRepeater')else eq(detail.Text,'Empty slot')end
-    if m=='Select'then eq(b.ClassName,'TextButton');check(b.Selectable);b.Activated:Fire()else eq(b.ClassName,'Frame');eq(b.Active,false)end
+    eq(s.Row.State,'Equipped');eq(b:GetAttribute('TT_GarageSlotSelected'),false)
+    check(detail.Text:find('Bubble Repeater',1,true)~=nil and detail.Text:find('2E',1,true)~=nil);eq(ic:GetAttribute('TT_IconArtKey'),'BubbleRepeater')
+    eq(b.ClassName,'Frame');eq(b.Active,false);eq(b.Interactable,false)
     if i==2 and r.Columns==1 then check(b.Position.Y.Offset>right)end;right=b.Position.Y.Offset+b.Size.Y.Offset
    end
-   if m=='Select'then eq(#selectedBy,2);eq(selectedBy[1],1);eq(selectedBy[2],2)else eq(#selectedBy,0);eq(#r.SlotButtons,0)end
+   eq(#selectedBy,0);eq(#r.SlotButtons,0)
    if w==240 and selected==1 then out[m]={Size={w+24,300},Tree=serialize(root)}end
    root:Destroy()
   end
@@ -103,12 +103,12 @@ for _,w in ipairs({178,198,240,264,284,360,460,620})do
   local card=G.BuildLoadout(pane,T,gear,frame,{Mode=modeId,SelectedSlot=1,OnSelect=function()presses+=1 end});check(card)
   local contentW=w-pad.PaddingLeft.Offset-pad.PaddingRight.Offset;local cardW=contentW+card.Object.Size.X.Offset
   eq(card.Object.Size.X.Scale,1);eq(cardW,w-13)
-  local title=card.Object:FindFirstChild('EnergyTitle');local value=card.Object:FindFirstChild('EnergyValue');eq(value.Text,'2 / 4')
+  local title=card.Object:FindFirstChild('EnergyTitle');local value=card.Object:FindFirstChild('EnergyValue');eq(value.Text,'4 / 4')
   eq(value.Position.X.Offset+value.Size.X.Offset,cardW-12,'capacity stays in its proper right inset')
   eq(card.Energy.Object.Position.X.Offset+card.Energy.Object.Size.X.Offset,cardW-12,'bar stays inside content')
   check(title.Position.X.Offset+title.Size.X.Offset<value.Position.X.Offset)
-  for _,slot in ipairs(card.SlotCards)do local r=slot.Object;check(r.Position.X.Offset+r.Size.X.Offset<=cardW-8,'slot contained in exact padded card lane');if modeId=='Select'then r.Activated:Fire()end end
-  eq(presses,if modeId=='Select'then 2 else 0)
+  for _,slot in ipairs(card.SlotCards)do local r=slot.Object;check(r.Position.X.Offset+r.Size.X.Offset<=cardW-8,'slot contained in exact padded card lane');eq(r.ClassName,'Frame');eq(r.Interactable,false) end
+  eq(presses,0)
   if w==264 and modeId=='Select'then out.PaddedSelect={Size={w+24,310},Tree=serialize(root)}end
   root:Destroy()
  end
@@ -117,9 +117,17 @@ local root=instance('ScreenGui');local pane=T.scroller(root,'ScaledPadding',{X=0
 local card=G.BuildLoadout(pane,T,gear,frame,{Mode='Summary'});check(card);local actualW=math.floor(300-10.5-21-2)
 local value=card.Object:FindFirstChild('EnergyValue');eq(value.Position.X.Offset+value.Size.X.Offset,actualW-12);check(card.SlotCards[1].Object.Position.X.Offset+card.SlotCards[1].Object.Size.X.Offset<=actualW-8);root:Destroy()
 local unusable=instance('ScreenGui');local narrow=T.scroller(unusable,'TooNarrow',{X=0,Y=0,W=140,H=274});eq(G.BuildLoadout(narrow,T,gear,frame,{Mode='Select'}),nil);unusable:Destroy()
-local missing=table.clone(gear);missing.Inventory={};eq(G.Project(missing,frame).Slots[1].State,'Unavailable');eq(G.Project(missing,frame).Slots[2].State,'Empty')
+local missing=table.clone(gear);missing.Inventory={};eq(G.Project(missing,frame).Slots[1].State,'Unavailable');eq(G.Project(missing,frame).Slots[2].State,'Unavailable')
 local bad=table.clone(gear);bad.Loadouts=table.clone(gear.Loadouts);bad.Loadouts[frame]=table.clone(gear.Loadouts[frame]);bad.Loadouts[frame].EnergyUsed=0/0;eq(G.Project(bad,frame).EnergyUsed,nil)
 local invalid=table.clone(gear);invalid.Loadouts=table.clone(gear.Loadouts);invalid.Loadouts[frame]=table.clone(gear.Loadouts[frame]);invalid.Loadouts[frame].EnergyUsed=9;invalid.Loadouts[frame].Valid=false;eq(G.Project(invalid,frame).EnergyValid,false)
 local badAssignment=table.clone(gear);badAssignment.Inventory=table.clone(gear.Inventory);local id=gear.Loadouts[frame].Slot1;badAssignment.Inventory[id]=table.clone(gear.Inventory[id]);badAssignment.Inventory[id].EquippedSlot=2;eq(G.Project(badAssignment,frame).Slots[1].State,'Unavailable')
+local fixed={{'MANTA-02','BubbleRepeater','SonicDisruptor'},{'TORTOISE-03','SonicDisruptor','TetherHarpoon'},{'KRAKEN-04','TetherHarpoon','ArcLance'}}
+for _,spec in ipairs(fixed)do
+ local view=G.Project(gear,spec[1]);check(view and not view.Owned and not view.EnergyUsed)
+ for i=1,2 do local v=view.Slots[i];eq(v.State,'Included');eq(v.WeaponId,spec[i+1]);eq(v.ItemId,nil);eq(v.Level,nil);eq(v.Upgradeable,false)end
+ local parent=instance('ScreenGui');local pane=T.scroller(parent,'FixedFramePreview',{X=0,Y=0,W=220,H=274});local card=G.BuildLoadout(pane,T,gear,spec[1],{Mode='Select',OnSelect=function()error('fixed frame offered selection')end});check(card and card.Mode=='Summary');for _,slot in ipairs(card.SlotCards)do check(slot.Text.Text:find('INCLUDED',1,true)~=nil and slot.Object.Interactable==false)end;parent:Destroy()
+end
+local stale=table.clone(gear);stale.FixedLoadout=nil;eq(G.Project(stale,frame),nil)
+local dup=table.clone(gear);dup.Loadouts=table.clone(gear.Loadouts);dup.Loadouts[frame]=table.clone(gear.Loadouts[frame]);dup.Loadouts[frame].Slot2=dup.Loadouts[frame].Slot1;eq(G.Project(dup,frame).Slots[1].State,'Unavailable');eq(G.Project(dup,frame).Slots[2].State,'Unavailable')
 local process=require('@lune/process');if process.env.TT_GARAGE_LOADOUT_EXPORT then fs.writeFile(process.env.TT_GARAGE_LOADOUT_EXPORT,serde.encode('json',out))end
 print('Actual Garage loadout source view: '..n..' checks passed')

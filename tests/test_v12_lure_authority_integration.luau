@@ -24,7 +24,7 @@ function db:UpdateAsync(k,fn)self.Calls+=1;local v=fn(P.Copy(self.Rows[k]));if v
 local ids={901,902,903,904,905,906};local online={};local vehicle,capture,aq
 local function seed(uid,tier,frame,banks,modules)
  local p=P.New(uid,now,{Version=1,Status='Complete'});p.Tier=tier;p.ResearchStars=if tier==4 then 16 elseif tier==2 then 5 else 0;p.ActiveFrame=frame
- if frame~='GUPPY-01'then p.OwnedFrames[frame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules=P.Copy(modules or {}),OwnedModules=P.Copy(modules or {})};p.Gear.Loadouts[frame]={}end
+ if frame~='GUPPY-01'then p.OwnedFrames[frame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules=P.Copy(modules or {}),OwnedModules=P.Copy(modules or {})};assert(require('../src/aquarium/GearCatalog').GrantFrame(p,frame))end
  for _,sp in ipairs(banks)do p.FishIndex[sp]={FirstAt=now,BestSize='Standard',Count=1};p.Quests.Achievements.Counters['BankedSpecies_'..sp]=1 end
  if tier==4 then p.Milestones.DeepGrottoSurvey=true;for _,sp in ipairs(Fish.Order)do p.FishIndex[sp]={FirstAt=now,BestSize='Standard',Count=1}end end
  ck(P.Validate(p,uid));db.Rows['User_'..uid]={Data=p}

@@ -58,8 +58,8 @@ end
 do
 	local f=fixture("BubbleRepeater",true)
 	local view=f.Service:Snapshot(44)
-	check(view.Control.Slots[1].WeaponId=="BubbleRepeater" and view.Control.Slots[2].Phase=="Empty","actual starter loadout state")
-	check(not f.Control("Tap",nil,2),"empty slot cannot act")
+	check(view.Control.Slots[1].WeaponId=="BubbleRepeater" and view.Control.Slots[2].WeaponId=="BubbleRepeater" and view.Control.Slots[1].ItemId~=view.Control.Slots[2].ItemId,"actual starter two distinct fixed included slots")
+	check(not f.Control("Tap",nil,3),"invalid slot cannot act")
 	check(not f.Req("Control",{Intent="Tap",Slot=1,TargetId=f.Fish.Id,Guard=999}),"client outcome field rejected")
 	check(not f.Req("Control",{Intent="Tap",Slot=0/0,TargetId=f.Fish.Id}),"NaN rejected")
 	check(not f.Req("Control",{Intent="Tap",Slot=1,TargetId=string.rep("x",200)}),"oversized id rejected")
@@ -91,6 +91,7 @@ do
 	-- Recompleted genuine burst: speed pinned once per actual accepted
 	-- three-pulse cycle, visual fields never client inputs.
 	local f=fixture("BubbleRepeater",false)
+	check(not f.Control("Tap",nil,2),"missing actual equipped proof fails closed")
 	for total=3,7 do
 		f.Actor.Velocity=V.new((total-3)*6,0,0)
 		local sum=0

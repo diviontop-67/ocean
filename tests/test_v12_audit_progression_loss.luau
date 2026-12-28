@@ -21,7 +21,7 @@ local function setup(uid,day,legacy,twoGear)
  if legacy or twoGear then
   local p=P.New(uid,now,{Version=1,Status='Complete'})
   if legacy then p.Quests.Daily={Key=day,Version=1,Counters={Sonar=4},Claims={}}end
-  if twoGear then p.Coins=1000;local ok,item=Gear.Apply(p,'BuyWeapon',{WeaponId='BubbleRepeater'});ck(ok);ck(Gear.Apply(p,'EquipWeapon',{FrameId='GUPPY-01',Slot=2,ItemId=item.ItemId}))end
+  if twoGear then p.Coins=1000;ck(Gear.Validate(p,uid));ck(p.Gear.Loadouts['GUPPY-01'].Slot2~=nil)end
   ck(P.Validate(p,uid));db.Rows['User_'..uid]={Data=p}
  end
  local store=Store.new({Backend=db,StoreName=Store.StoreName,Clock=function()return math.floor(now)end,Token=function()serial+=1;return 'audit-lease-'..serial end,JobId='audit',LegacyReader=function()return true,{Version=1,Status='Complete'}end})
@@ -145,7 +145,7 @@ do
  eq(#c.UseBatches[uid],12);for _,batch in ipairs(c.UseBatches[uid])do eq(batch.Count,1)end
  local ok,why,hit=use(13,1);ck(not ok and why=='ProgressionBusy'and not hit);eq(uses(),12)
  for _=1,12 do c:FlushUser(uid)end;ck(not c:HasPending(uid))
- local gear=f.Aq:GetOwnerState(uid).Gear.Inventory;eq(gear['Gear_'..uid..'_1'].Proficiency,6);eq(gear['Gear_'..uid..'_2'].Proficiency,6)
+ local gear=f.Aq:GetOwnerState(uid).Gear.Inventory;eq(gear['Gear_'..uid..'_1'].Proficiency,6);eq(gear[Gear.IncludedId(uid,'GUPPY-01',2)].Proficiency,6)
 end
 -- A genuine terminal token-loss detach does not replay unconfirmed accepted
 -- old receipt authority through a replacement generation. Diagnostic proof

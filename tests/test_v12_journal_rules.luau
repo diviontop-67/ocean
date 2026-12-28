@@ -28,7 +28,7 @@ local ids={701,702,703,704,705,706};local states={}
 for _,uid in ipairs(ids)do
  local p=P.New(uid,now,{Version=1,Status='Complete'})
  if uid==701 or uid==702 then p.Tier=3;p.ResearchStars=14 end
- if uid==701 then p.ActiveFrame='MANTA-02';p.OwnedFrames[p.ActiveFrame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};p.Gear.Loadouts[p.ActiveFrame]={}end
+ if uid==701 then p.ActiveFrame='MANTA-02';p.OwnedFrames[p.ActiveFrame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};assert(require('../src/aquarium/GearCatalog').GrantFrame(p,p.ActiveFrame))end
  if uid==703 then p.Tutorial.Skipped=true end
  ck(P.Validate(p,uid));db.Rows['User_'..uid]={Data=p}
 end

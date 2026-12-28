@@ -10,8 +10,63 @@ Gear.__index=Gear
 -- recreated. Replicate only an opaque clone token; owned inventory ItemId
 -- remains private in the server-side binding record.
 local serial=0
-local bound=setmetatable({}, {__mode="k"})
+-- Instance userdata weak keys can lose their Lua handle while the actual
+-- parented cosmetic model remains alive. Keep the private binding by its
+-- exact opaque replicated token, never by an unpinned wrapper. Six actual
+-- vehicle slots = at most twelve, with a bounded defensive margin for tests
+-- or teardown; no owner inventory identity is replicated.
+local bound={}
+local boundCount=0
+local MAX_BINDINGS=24
 local TOKEN="TT_ModuleBindingToken"
+local function retire(token,row)
+ if not row or bound[token]~=row then return end
+ bound[token]=nil;boundCount-=1
+ for _,c in ipairs(row.Connections)do pcall(function()c:Disconnect()end)end
+ table.clear(row.Connections);row.Model=nil;row.Root=nil;row.Carrier=nil;row.Container=nil
+end
+local function live(row)
+ local model,root,carrier=row.Model,row.Root,row.Carrier
+ return model~=nil and root~=nil and carrier~=nil and root.Parent==carrier and model.Parent==carrier
+  and (row.Container==nil or carrier.Parent==row.Container)and model.Name=="TT_EquippedCosmetic"..row.Slot
+  and model:GetAttribute(TOKEN)==row.Token and model:GetAttribute("TT_ModuleRigReady")==true
+  and carrier:GetAttribute("TT_V12OwnerUserId")==row.Owner and carrier:GetAttribute("TT_V12VehicleId")==row.Vehicle
+  and carrier:GetAttribute("TT_V12Generation")==row.Generation
+end
+local function prune()
+ for token,row in pairs(bound)do if not live(row)then retire(token,row)end end
+end
+local function bindingFor(model,root,slot)
+ local token=model and model:GetAttribute(TOKEN)
+ local row=type(token)=="string"and bound[token]or nil
+ if not row then return nil end
+ if not live(row)then retire(token,row);return nil end
+ if row.Model~=model or row.Root~=root or row.Slot~=slot then return nil end
+ return row
+end
+local function register(root,slot,model,token,itemId,mountedAt)
+ local carrier=root.Parent
+ if not carrier or boundCount>=MAX_BINDINGS then return false end
+ local row={Model=model,Root=root,Carrier=carrier,Container=carrier.Parent,Slot=slot,Token=token,ItemId=itemId,MountedAt=mountedAt,
+  Owner=carrier:GetAttribute("TT_V12OwnerUserId"),Vehicle=carrier:GetAttribute("TT_V12VehicleId"),Generation=carrier:GetAttribute("TT_V12Generation"),Connections={}}
+ if not live(row)then return false end
+ bound[token]=row;boundCount+=1
+ -- Real engine cleanup is immediate on destruction/invalid ancestry; older
+ -- native-shaped test adapters may not expose signals, so new bind/clear and
+ -- the diagnostic use the same bounded stale sweep. A temporary detached QA
+ -- carrier can still be mounted; its real model/root identity must remain.
+ local function watch(node,name,fn)
+  local ok,connection=pcall(function()return node[name]:Connect(fn)end)
+  if ok and connection then table.insert(row.Connections,connection)end
+ end
+ local function invalidated()if not live(row)then retire(token,row)end end
+ local function destroyed()retire(token,row)end
+ watch(model,"Destroying",destroyed);watch(root,"Destroying",destroyed);watch(carrier,"Destroying",destroyed)
+ watch(model,"AncestryChanged",invalidated);watch(root,"AncestryChanged",invalidated);watch(carrier,"AncestryChanged",invalidated)
+ return true
+end
+-- Server-only cosmetic lifecycle diagnostic; count only, no item identities.
+function Gear.ActiveBindingCount()prune();return boundCount end
 local CUE_KIND={BubbleRepeater="Bubble",SonicDisruptor="Sonic",TetherHarpoon="PaddedTether",ArcLance="Arc"}
 local ORIGIN={
  BubbleRepeater=Vector3.new(0,.84,-1.17),
@@ -51,24 +106,30 @@ local function setCap(root,slot,occupied)
 	end
 end
 function Gear:_clear(root,slot)
-	setCap(root,slot,false)
-	local model=root.Parent:FindFirstChild("TT_EquippedCosmetic"..slot);if model then bound[model]=nil;model:Destroy()end
-	local origin=root:FindFirstChild("TT_ControlEffectOrigin"..slot);if origin then origin:Destroy()end
+ -- Retire exact root+slot before destroying instances, even if a prior
+ -- server-side attribute was invalidated. Never affect another slot/model.
+ for token,row in pairs(bound)do if row.Root==root and row.Slot==slot then retire(token,row)end end
+ if not root.Parent then return end
+ setCap(root,slot,false)
+ local model=root.Parent:FindFirstChild("TT_EquippedCosmetic"..slot);if model then model:Destroy()end
+ local origin=root:FindFirstChild("TT_ControlEffectOrigin"..slot);if origin then origin:Destroy()end
 end
 function Gear:Refresh(root,slot,item)
-	if not root or(slot~=1 and slot~=2)then return false end
-	if item and (type(item.ItemId)~="string"or item.ItemId=="")then return false end
-	local existing=root.Parent:FindFirstChild("TT_EquippedCosmetic"..slot)
-	local info=existing and bound[existing]
+ if not root or not root.Parent or(slot~=1 and slot~=2)then return false end
+ if item and (type(item.ItemId)~="string"or item.ItemId=="")then return false end
+ prune()
+ local existing=root.Parent:FindFirstChild("TT_EquippedCosmetic"..slot)
+ local info=bindingFor(existing,root,slot)
 	local priorOrigin=root:FindFirstChild("TT_ControlEffectOrigin"..slot)
 	if item and info and info.ItemId==item.ItemId and existing:GetAttribute("TT_ModuleType")==item.WeaponId
 		and existing:GetAttribute(TOKEN)==info.Token and existing:GetAttribute("TT_ModuleRigReady")==true
 		and priorOrigin and priorOrigin:IsA("Attachment")and priorOrigin:GetAttribute(TOKEN)==info.Token then
 		existing:SetAttribute("TT_ModuleLevel",item.Level);return true
 	end
-	self:_clear(root,slot)
-	if not item then return true end
-	local id=item.WeaponId
+ self:_clear(root,slot)
+ if not item then return true end
+ if boundCount>=MAX_BINDINGS then return false end
+ local id=item.WeaponId
 	local mount=root:FindFirstChild(if slot==1 then "Hardpoint_L"else "Hardpoint_R")
 	if not ORIGIN[id]or not mount or not mount:IsA("Attachment")then return false end
 	local function mountTemplate(template,artRevision)
@@ -107,8 +168,8 @@ function Gear:Refresh(root,slot,item)
 		local origin=Instance.new("Attachment");origin.Name="TT_ControlEffectOrigin"..slot
 		-- Exact authored marker, never an inferred gameplay contact point.
 		origin.CFrame=mount.CFrame*CFrame.new(offset);origin:SetAttribute(TOKEN,token);origin.Parent=root
-		bound[clone]={ItemId=item.ItemId,Token=token,MountedAt=self.Now()}
-		setCap(root,slot,true)
+  if not register(root,slot,clone,token,item.ItemId,self.Now())then origin:Destroy();clone:Destroy();return false end
+  setCap(root,slot,true)
 		return true
 	end
 	local template,artRevision=ModuleRig.SelectTemplate(self.Templates,id)
@@ -121,12 +182,14 @@ function Gear:Refresh(root,slot,item)
 end
 -- Cosmetic cue derives solely from accepted server control presentation.
 function Gear.SetControlVisual(root,control)
-	if not root or type(control)~="table"then return end
+ if not root or not root.Parent or type(control)~="table"then return end
 	local latest={}
 	for _,fx in ipairs(control.Effects or {})do
 		local slot=fx.Slot;local model=(slot==1 or slot==2)and root.Parent:FindFirstChild("TT_EquippedCosmetic"..slot)
-		local prior=model and model:GetAttribute("TT_ModuleCueStart");local binding=model and bound[model]
-		if model and binding and CUE_KIND[model:GetAttribute("TT_ModuleType")]==fx.Kind and type(fx.Id)=="string"
+  local prior=model and model:GetAttribute("TT_ModuleCueStart");local binding=bindingFor(model,root,slot)
+  if binding and (fx.OwnerUserId==nil or binding.Owner==nil or fx.OwnerUserId==binding.Owner)
+   and (fx.VehicleId==nil or binding.Vehicle==nil or fx.VehicleId==binding.Vehicle)
+   and CUE_KIND[model:GetAttribute("TT_ModuleType")]==fx.Kind and type(fx.Id)=="string"
 			and type(fx.StartsAt)=="number"and fx.StartsAt==fx.StartsAt and math.abs(fx.StartsAt)<1e12 and fx.StartsAt>=binding.MountedAt
 			and type(fx.EndsAt)=="number"and fx.EndsAt>=fx.StartsAt and math.abs(fx.EndsAt)<1e12
 			and (type(prior)~="number"or fx.StartsAt>=prior)then
@@ -135,7 +198,7 @@ function Gear.SetControlVisual(root,control)
 	end
 	for slot,fx in pairs(latest)do
 		local model=root.Parent:FindFirstChild("TT_EquippedCosmetic"..slot)
-		if model and CUE_KIND[model:GetAttribute("TT_ModuleType")]==fx.Kind and model:GetAttribute("TT_ModuleCueId")~=fx.Id then
+  if bindingFor(model,root,slot)and CUE_KIND[model:GetAttribute("TT_ModuleType")]==fx.Kind and model:GetAttribute("TT_ModuleCueId")~=fx.Id then
 			model:SetAttribute("TT_ModuleCueStart",fx.StartsAt);model:SetAttribute("TT_ModuleCueEnd",fx.EndsAt)
 			model:SetAttribute("TT_ModuleCueId",fx.Id)
 		end

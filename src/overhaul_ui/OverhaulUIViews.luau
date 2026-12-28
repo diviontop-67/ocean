@@ -8,6 +8,7 @@ local JournalViews=require(script.Parent.OverhaulUIJournalViews)
 local Garage=require(script.Parent.OverhaulUIGarageViews)
 local P=T.Colors
 local V={}
+local function finite(n)return type(n)=='number'and n==n and math.abs(n)<math.huge end
 local function pretty(s)if type(s)~='string' then return '—' end;return (s:gsub('(%l)(%u)','%1 %2'):gsub('_',' '))end
 local function ordered(map)local out={};for k in pairs(map or {})do table.insert(out,k)end;table.sort(out);return out end
 -- Compute wrapped label height before constructing its card. Use native
@@ -67,7 +68,7 @@ local function row(parent,name,detail,action,enabled,fn,style)
 end
 local function owner(s,action,data)return function()s:owner(action,data)end end
 local function selectionKey(s)
- return table.concat({tostring(s.QuestKind),tostring(s.AnimalFilter),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.Model.SelectedSlot),tostring(s.SaleConfirm),tostring(s.SkipConfirm),tostring(s.DecorSocket),tostring(s.AquariumBuildTab),tostring(s.AquariumManageTab),tostring(s.ShowFullAnimals)},'|')
+ return table.concat({tostring(s.QuestKind),tostring(s.AnimalFilter),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.SkipConfirm),tostring(s.DecorSocket),tostring(s.AquariumBuildTab),tostring(s.AquariumManageTab),tostring(s.ShowFullAnimals)},'|')
 end
 local function redraw(s,fn)return function()local before=selectionKey(s);fn();if before~=selectionKey(s) then s:uiCue('UI.Select')end;s:refreshModal()end end
 local function realOwner(s,action,payload)return s.Model:canOwnerAction(action,payload) and s.Model.Pending==nil and type(s.Actions.owner)=='function' end
@@ -252,7 +253,7 @@ local function viewport(s,p,frameId,mobile)
  local template=type(s.Actions.getFrameTemplate)=='function' and s.Actions.getFrameTemplate(frameId) or nil
  if not template or not (template:IsA('Model') or template:IsA('BasePart')) then v:Destroy();local ico=T.icon(p,'Sub',P.Teal);ico.Position=UDim2.new(.5,-40,.5,-48);ico.Size=UDim2.fromOffset(80,70);local msg=T.label(p,'Preview loading',14,{Color=P.Muted,X=Enum.TextXAlignment.Center});msg.Position=UDim2.new(0,0,1,-32);msg.Size=UDim2.new(1,0,0,28);return end
  local world=T.make('WorldModel',v,{Name='PreviewWorld'});local clone=artClone(template,world);if not clone then v:Destroy();return end
- local mounted=nil;if s.Model.Private and type(s.Actions.attachHangarPreview)=='function' then mounted=s.Actions.attachHangarPreview(clone,frameId,s.Model.Private.Gear,s.Model.SelectedSlot or 1)end
+ local mounted=nil;if s.Model.Private and type(s.Actions.attachHangarPreview)=='function' then mounted=s.Actions.attachHangarPreview(clone,frameId,s.Model.Private.Gear,nil)end
  local cf,size=clone:GetBoundingBox();clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot());local cam=T.make('Camera',v,{FieldOfView=if mobile then 35 else 38});v.CurrentCamera=cam
  local radius=math.max(size.X,size.Y,size.Z,1);local a,elevation,distance=.65,.28,(if mobile then 1.36 else 1.57)
  local function angle()cam.CFrame=CFrame.lookAt(Vector3.new(math.sin(a)*math.cos(elevation)*radius*distance,math.sin(elevation)*radius*distance,math.cos(a)*math.cos(elevation)*radius*distance),Vector3.new())end
@@ -276,24 +277,19 @@ local function viewport(s,p,frameId,mobile)
 end
 local function gear(s,body,frameId,own)
  local p=s.Model.Private;local g=p and p.Gear
- if not own or type(g)~='table' or type(g.Loadouts)~='table' or type(g.Inventory)~='table' or type(g.Catalog)~='table' then return end
- local load=g.Loadouts[frameId];if not load then return end
- header(body,'AquaForge gear','2 slots · Energy = loadout limit')
- local card=Garage.BuildLoadout(body,T,g,frameId,{Mode='Select',SelectedSlot=s.Model.SelectedSlot,OnSelect=function(i)if not realOwner(s,'EquipWeapon',{FrameId=frameId,Slot=i})then return end;if s.Model.SelectedSlot~=i then s.Model.SelectedSlot=i;s:uiCue('UI.Select');s:refreshModal()end end});if not card then note(body,'Loadout unavailable');return end
- local slots={};for i=1,2 do local rowState=card.View.Slots[i];if rowState.State=='Equipped'then slots[i]=g.Inventory[rowState.ItemId]end end
- local chosen=s.Model.SelectedSlot or 1;local equipped=slots[chosen]
- if equipped then row(body,'Selected slot '..chosen,equipped.Name..' · Level '..equipped.Level..' · '..equipped.EnergyCost..' Energy','REMOVE FROM SLOT',realOwner(s,'RemoveWeapon'),owner(s,'RemoveWeapon',{FrameId=frameId,Slot=chosen}),'paper')end
- header(body,'Owned control gear','Select gear for this slot')
- for _,itemId in ipairs(ordered(g.Inventory))do local item=g.Inventory[itemId];local energy=U.energy(load.EnergyCapacity,slots,chosen,item.EnergyCost);local same=item.EquippedFrameId==frameId and item.EquippedSlot==chosen;local elsewhere=item.EquippedFrameId~=nil and not same
-  local info=if elsewhere then ('Equipped: '..item.EquippedFrameId..' slot '..item.EquippedSlot..' · Remove there first') else (item.EnergyCost..' Energy · Level '..item.Level..' · '..energy.Label)
-  local label=if same then 'EQUIPPED' elseif elsewhere then 'IN USE' elseif not energy.Valid then 'OVER CAPACITY' elseif equipped then 'REPLACE SLOT '..chosen else 'EQUIP SLOT '..chosen
-  row(body,item.Name,info,label,not same and not elsewhere and energy.Valid and realOwner(s,'EquipWeapon'),owner(s,'EquipWeapon',{FrameId=frameId,Slot=chosen,ItemId=itemId}))
-  if item.NextUpgradeCost~=nil then local needed=item.NextProficiencyRequired or math.huge;row(body,item.Name..' · Upgrade',tostring(item.Proficiency)..' / '..tostring(needed)..' mastery · '..U.coins(item.NextUpgradeCost)..' Coins','UPGRADE TO LEVEL '..tostring(item.Level+1),item.Proficiency>=needed and wallet(s,item.NextUpgradeCost) and realOwner(s,'UpgradeWeapon'),owner(s,'UpgradeWeapon',{ItemId=itemId}),'gold')end
+ header(body,'Fixed submarine equipment','Included with the frame · upgrades only')
+ local card=Garage.BuildLoadout(body,T,g,frameId,{Mode='Summary'});if not card then note(body,'Fixed equipment loading');return end
+ if not own then note(body,'Frame not owned','This equipment is included when you unlock the frame.');return end
+ header(body,'Upgrade fitted equipment','Each slot earns its own mastery. Equipment cannot be changed.')
+ for i,display in ipairs(card.View.Slots)do
+  local item=display.ItemId and g.Inventory[display.ItemId]
+  if display.State=='Equipped'and item then
+   if display.Upgradeable and finite(item.NextUpgradeCost)and finite(item.NextProficiencyRequired)and finite(item.Proficiency)then
+    local needed=item.NextProficiencyRequired;local payload={ItemId=display.ItemId}
+    row(body,'Slot '..i..' · '..item.Name,tostring(item.Proficiency)..' / '..tostring(needed)..' mastery · '..U.coins(item.NextUpgradeCost)..' Coins','UPGRADE TO LEVEL '..tostring(item.Level+1),item.Proficiency>=needed and wallet(s,item.NextUpgradeCost)and realOwner(s,'UpgradeWeapon',payload),owner(s,'UpgradeWeapon',payload),'gold')
+   elseif item.Level>=3 then note(body,'Slot '..i..' · '..item.Name,'Maximum equipment level')else note(body,'Slot '..i..' · '..item.Name,'Upgrade details unavailable')end
+  end
  end
- header(body,'Research catalog','Earn with Coins + research')
- for _,id in ipairs(U.WeaponOrder)do local d=g.Catalog[id];if d then
-  row(body,d.Name,d.EnergyCost..' Energy · '..U.coins(d.Price)..' Coins · '..(if d.Unlocked then tostring(d.OwnedCount)..' owned' else d.Requirement),if d.Unlocked then 'BUY' else 'RESEARCH LOCKED',d.Unlocked==true and wallet(s,d.Price) and realOwner(s,'BuyWeapon'),owner(s,'BuyWeapon',{WeaponId=id}),'gold')
- end end
 end
 local function utilities(s,body,frameId,own,def,req)
  if not own then return end
@@ -407,8 +403,8 @@ local function abilityTooltip(s,card,spec,baseHeight)
  update()
 end
 local function showroomRole(s,body,frameId,def,own)
- local width=body:GetAttribute('ContentWidth') or 400;local narrow=width<245;local size=if narrow then 19 else 25;local roleH=wrappedHeight(U.FrameNames[frameId],size+T.textExtra(),width-39,Enum.Font.GothamBlack,if narrow then 38 else 34);local stateY=6+roleH
- local f=block(body,math.max(79,stateY+22+9),'RoleHeading');local role=T.label(f,U.FrameNames[frameId],size,{Name='FrameRole',Bold=true,Color=garageText,Wrap=true});role.Font=Enum.Font.GothamBlack;role.Position=UDim2.fromOffset(12,5);role.Size=UDim2.new(1,-24,0,roleH)
+ local width=body:GetAttribute('ContentWidth') or 400;local narrow=width<245;local size=if narrow then 19 else 25;local roleH=wrappedHeight((def.Role or 'Role unavailable'),size+T.textExtra(),width-39,Enum.Font.GothamBlack,if narrow then 38 else 34);local stateY=6+roleH
+ local f=block(body,math.max(79,stateY+22+9),'RoleHeading');local role=T.label(f,(def.Role or 'Role unavailable'),size,{Name='FrameRole',Bold=true,Color=garageText,Wrap=true});role.Font=Enum.Font.GothamBlack;role.Position=UDim2.fromOffset(12,5);role.Size=UDim2.new(1,-24,0,roleH)
  local state=T.label(f,if own then (if s.Model.Private.ActiveFrame==frameId then 'ACTIVE · ' else 'OWNED · ')..'RANK '..own.Rank..' / LV '..own.Level else 'LOCKED · TIER '..def.Tier,15,{Name='FrameOwnership',Bold=true,Color=if own then P.Mint else P.Gold});state.Position=UDim2.fromOffset(12,stateY);state.Size=UDim2.new(1,-24,0,22)
 end
 local function showroomStats(s,body,frameId,def,spec,own,req)
@@ -445,10 +441,9 @@ local function showroomStats(s,body,frameId,def,spec,own,req)
  local line=T.label(trait,waterText,lineSize,{Name='WaterCertification',Bold=true,Color=P.HudText,Wrap=true});line.Position=UDim2.fromOffset(50,4+actionH);line.Size=UDim2.new(1,-108,0,lineH);abilityTooltip(s,trait,spec,traitH)
 end
 local function loadoutSummary(s,body,frameId,own,onlyGear)
- local p=s.Model.Private;local gearState=p.Gear;local load=gearState and gearState.Loadouts and gearState.Loadouts[frameId]
- if not own then note(body,'Frame not owned','Unlock it with the frame dealer.');return end
- if not load then note(body,'Loadout loading');return end
- if not Garage.BuildLoadout(body,T,gearState,frameId,{Mode='Summary'})then note(body,'Loadout unavailable');return end
+ local p=s.Model.Private;local gearState=p.Gear
+ if not Garage.BuildLoadout(body,T,gearState,frameId,{Mode='Summary'})then note(body,'Fixed equipment loading');return end
+ if not own then note(body,'Included with the frame','Unlock it with the submarine dealer.');return end
  if not onlyGear then local count=0;for _ in pairs(own.Modules or {})do count+=1 end;note(body,tostring(count)..' installed modules','See Modules for exact fitted grades.')end
 end
 local function installedSummary(s,body,frameId,own,req)
@@ -529,18 +524,18 @@ local function showSelectedDetails(s,body,kind,frameId,def,spec,own,req,compact,
   if actionFirst then dealerActions(s,body,kind,frameId,def,own,req,true)end
   showroomStats(s,body,frameId,def,spec,own,req)
   if not actionFirst then dealerActions(s,body,kind,frameId,def,own,req,true)end
-  if own and kind=='Hangar' then compactLoadout(s,body,frameId)end
+  if kind=='Hangar' then compactLoadout(s,body,frameId)end
   local m=s.Model.Private.Miremaw;if kind=='Hangar' and frameId=='KRAKEN-04' and m and not m.Completed then note(body,'Miremaw expedition',if m.Eligible then 'Ready' else requirements(m.Missing))end
  elseif tab=='Gear' then
-  if kind=='Gear' and own then gear(s,body,frameId,own)
-  else loadoutSummary(s,body,frameId,own,true);if own then note(body,'Gear specialist','Talk to the gear specialist to change equipment.')end end
+  if kind=='Gear' then gear(s,body,frameId,own)
+  else loadoutSummary(s,body,frameId,own,true);if own then note(body,'Gear specialist','The frame has fixed equipment. Visit the gear specialist for upgrades.')end end
  elseif tab=='Modules' then
   if kind=='Utility' and own then tutorialUpgrade(s,body,frameId,own);utilities(s,body,frameId,own,def,req)
   else installedSummary(s,body,frameId,own,req);if own then note(body,'Module specialist','Talk to the module specialist to install or upgrade.')end end
  elseif tab=='Ability' then
   local f=block(body,124,'ActualSignatureAbility');local icon=T.icon(f,'Ability',P.Gold);icon.Position=UDim2.fromOffset(12,12);icon.Size=UDim2.fromOffset(52,52)
   local ability=spec and pretty(spec.Ability) or 'Unavailable';local name=T.label(f,ability,20,{Bold=true,Color=P.Gold,Wrap=true});name.Position=UDim2.fromOffset(76,7);name.Size=UDim2.new(1,-136,0,44);abilityTooltip(s,f,spec,124)
-  desc(f,U.FrameRoles[frameId],65,49)
+  desc(f,(def.RoleDescription or 'Details unavailable'),65,49)
  end
  if not own and kind~='Hangar' and tab~='Overview' then note(body,'Frame not owned','Unlock it with the submarine dealer first.')end
 end
@@ -574,7 +569,7 @@ local function mobileHeroFacts(s,parent,l,frameId,def,spec,own)
 end
 local function mobileOverview(s,parent,l,frameId,def,spec,own,req)
  local panel=T.panel(parent,'MobileCoreStats','solid');T.place(panel,l.Detail);local q=l.MobileCore
- mobileLine(panel,'FrameRole',U.FrameNames[frameId],q.Role,if q.Role.H>=24 then 21 else 17,P.White,13,nil,true)
+ mobileLine(panel,'FrameRole',(def.Role or 'Role unavailable'),q.Role,if q.Role.H>=24 then 21 else 17,P.White,13,nil,true)
  mobileLine(panel,'FrameOwnership',if own then (if s.Model.Private.ActiveFrame==frameId then 'ACTIVE · ' else 'OWNED · ')..'RANK '..own.Rank..' / LV '..own.Level else 'LOCKED · TIER '..def.Tier,q.State,if q.State.H>=18 then 14 else 12,if own then P.Mint else P.Gold,11,nil,true)
  if not spec then return panel end
  local tuning=req and req.Tuning;local caps={{'HEALTH',spec.Hull+(tuning and tuning.HullBonus or 0),180,P.Mint,'Hull'},{'SHIELD',spec.Shield+(tuning and tuning.ShieldBonus or 0),100,P.Cyan,'Shield'},{'SPEED',spec.ForwardSpeed,42,P.Gold,'Sonar'},{'DEPTH',spec.Depth,160,P.Cyan,'Down','m'}}
@@ -609,7 +604,7 @@ local function mobileShowroomAction(s,parent,l,kind,frameId,def,own,req,tab)
   elseif frameId~=p.ActiveFrame then text,enabled,fn,style='EQUIP FRAME',(p.PodCount or 0)+(p.LargePodCount or 0)==0 and realOwner(s,'SelectFrame'),owner(s,'SelectFrame',{FrameId=frameId}),'primary'end
  elseif kind=='FrameEngineer' then text,enabled,fn,style='UPGRADE DETAILS',true,details('Requirements'),'primary'
  elseif kind=='Utility' then text,enabled,fn,style='UTILITY MODULES',true,details('Modules'),'primary'
- elseif kind=='Gear' then text,enabled,fn,style='EQUIPMENT',true,details('Gear'),'primary'end
+ elseif kind=='Gear' then text,enabled,fn,style='EQUIPMENT UPGRADES',true,details('Gear'),'primary'end
  local b=T.button(parent,'MobileShowroomAction',text,style,icon,fn);T.place(b.Object,l.ShowroomAction);b.Text.Font=Enum.Font.GothamBlack;b.Text.TextSize=if l.ShowroomAction.W<290 then 15 else 18
  if icon then
   -- Center the price as one pictogram+label group, rather than pinning the
@@ -645,7 +640,7 @@ end
 local function merchants(s,body)
  header(body,'Harbor merchants','Speak to the right person to open their shop.')
  for _,id in ipairs({'FrameDealer','FrameEngineer','UtilityDealer','GearDealer','AquariumContractor'})do
-  local desc=({FrameDealer='Purchase or select submarines',FrameEngineer='Frame level and rank',UtilityDealer='Utility modules and upgrades',GearDealer='Control gear and loadout',AquariumContractor='Your rooms, tanks, decor and accreditation'})[id]
+  local desc=({FrameDealer='Purchase or select submarines',FrameEngineer='Frame level and rank',UtilityDealer='Utility modules and upgrades',GearDealer='Upgrade fixed frame equipment',AquariumContractor='Your rooms, tanks, decor and accreditation'})[id]
   row(body,U.MerchantNames[id],desc,'FIND',type(s.Actions.guideStation)=='function',function()if s.Actions.guideStation('Merchant',id)~=false then s:open(nil,true)end end,'paper')
  end
 end

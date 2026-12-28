@@ -8,7 +8,7 @@ local Fleet=require("../src/submarine/SubmarineVisualRig")
 local Module=require("../src/submarine/SubmarineModuleRig")
 local Preview=require("../src/submarine/SubmarineHangarPreview")
 local Gear=require("../src/aquarium/GearCatalog")
-local checks,maxErr=0,0
+local checks=0
 local function check(v,m)checks+=1;assert(v,m)end
 local function vec(a)return Vector3.new(table.unpack(a))end
 local function makeTemplate(data,name,rootName,axis,pos)
@@ -22,21 +22,11 @@ local function makeTemplate(data,name,rootName,axis,pos)
  return model
 end
 local frameIds={"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}
-local combinations={{"BubbleRepeater","BubbleRepeater"},{"BubbleRepeater","TetherHarpoon"},{"SonicDisruptor","ArcLance"},{"ArcLance","ArcLance"}}
-local owner={OwnerUserId=77,Tier=4,FishIndex={},OwnedFrames={},Gear=Gear.New(77)}
-local serial=2
-for i,id in ipairs(frameIds)do
- owner.OwnedFrames[id]={Rank=1}
- local load={};owner.Gear.Loadouts[id]=load
- for slot,weapon in ipairs(combinations[i])do
-  local item
-  if i==1 and slot==1 then item="Gear_77_1"else
-   item="Gear_77_"..serial;serial+=1;owner.Gear.Items[item]={ItemId=item,WeaponId=weapon,Level=1,Proficiency=0}
-  end
-  load["Slot"..slot]=item
- end
+local combinations={{"BubbleRepeater","BubbleRepeater"},{"BubbleRepeater","SonicDisruptor"},{"SonicDisruptor","TetherHarpoon"},{"TetherHarpoon","ArcLance"}}
+local owner={OwnerUserId=77,Tier=4,FishIndex={},OwnedFrames={['GUPPY-01']={Rank=1}},Gear=Gear.New(77)}
+for _,id in ipairs(frameIds)do
+ if id~='GUPPY-01'then owner.OwnedFrames[id]={Rank=1};check(Gear.GrantFrame(owner,id),'actual fixed frame grant')end
 end
-owner.Gear.NextId=serial
 check(Gear.Validate(owner,77),"actual durable gear fixtures obey all rank capacities and unique assignment")
 local dto=Gear.View(owner);local dtoBefore=serde.encode("json",dto)
 local templates={}
@@ -49,14 +39,6 @@ local function resolver(id)return templates[id]end
 local function mount(frame,axis,id,slot)
  local base=frame.SubRoot.CFrame*(if axis=="AuthorPosX"then CFrame.Angles(0,-math.pi*.5,0)else CFrame.new())
  return base*Fleet.Get(id).Nodes[if slot==1 then "Hardpoint_L"else "Hardpoint_R"].IdleRoot
-end
-local function ringProof(h,frame,axis,id,slot)
- local goal=mount(frame,axis,id,slot)
- local p=Vector3.zero
- for _,part in ipairs(h.Ring)do check(part.Transparency<.3 and part.Anchored and not part.CanCollide and not part.CanQuery,"local preview only ring");p+=part.CFrame.Position end
- p/=#h.Ring
- local err=(p-goal:PointToWorldSpace(Vector3.new(0,.075,0))).Magnitude;maxErr=math.max(maxErr,err)
- check(err<.00015,"exact physical selected mount highlight centered")
 end
 for i,id in ipairs(frameIds)do for _,axis in ipairs({"AuthorPosX","RuntimeNegZ"})do
  local frame=makeTemplate(Fleet.Get(id),id,"SubRoot",axis,CFrame.new(11*i,7,-12)*CFrame.Angles(.15,.33,.27))
@@ -73,15 +55,14 @@ for i,id in ipairs(frameIds)do for _,axis in ipairs({"AuthorPosX","RuntimeNegZ"}
   for _,p in ipairs(r.Model:GetDescendants())do if p:IsA("BasePart")then check(p.Anchored and not p.CanQuery and not p.CanCollide and not p.CanTouch,"pure inert Viewport art")end end
  end
  check(left.Transparency==1 and right.Transparency==1,"only occupied caps hidden")
- ringProof(handle,frame,axis,id,1)
+ check(not handle:SelectSlot(1)and not frame:FindFirstChild("TT_HangarSelectedHardpoint"),"fixed equipment has no selectable mount ring")
  -- Simulate viewport recenter/orbit move: every actual cloned part moves
  -- as one group. Re-selecting slot reads live exact root, not stale cache.
  local delta=CFrame.new(-8,3,19)*CFrame.Angles(-.11,.24,.02)
  for _,p in ipairs(frame:GetDescendants())do if p:IsA("BasePart")then p.CFrame=delta*p.CFrame end end
- check(handle:SelectSlot(2),"selected slot switches physical highlight")
- ringProof(handle,frame,axis,id,2)
+ check(not handle:SelectSlot(2)and not frame:FindFirstChild("TT_HangarSelectedHardpoint"),"fixed slot cannot be selected")
  for j=1,2 do local r=handle.Slots[j];check(Module.ValidateTemplate(r.Model,r.WeaponId,mount(frame,axis,id,j),CFrame.new()),"viewport recenter preserves fitted actual geometry")end
- handle:SelectSlot(nil);for _,p in ipairs(handle.Ring)do check(p.Transparency==1,"unselected outline hidden")end
+ check(not handle:SelectSlot(nil),"no selectable outline")
  handle:Destroy()
  check(left.Transparency==originalLeft and right.Transparency==originalRight,"cleanup restores original caps")
  check(frame:FindFirstChild("TT_HangarMountedModule_1")==nil and frame:FindFirstChild("TT_HangarMountedModule_2")==nil and frame:FindFirstChild("TT_HangarSelectedHardpoint")==nil,"cleanup destroys only owned preview descendants")
@@ -95,9 +76,11 @@ local absent=Preview.Attach(locked,"GUPPY-01",dto,function()return nil end,1)
 check(absent and not absent.Slots[1].Mounted and absent.Slots[1].Reason=="ModuleTemplateUnavailable","missing actual module not invented")
 check(locked:FindFirstChild("Hardpoint_L_ProtectiveCap",true).Transparency<1,"unavailable import retains empty cap")
 absent:Destroy()
-local noOwner=Preview.Attach(locked,"GUPPY-01",{Loadouts={},Inventory={}},resolver,2)
-check(noOwner and noOwner.Slots[1].Reason=="NoOwnedLoadout"and noOwner.Slots[2].Reason=="NoOwnedLoadout","locked frame only real base art")
-noOwner:Destroy()
+local unownedDto=Gear.View(owner);unownedDto.Loadouts["GUPPY-01"]=nil
+local noOwner=Preview.Attach(locked,"GUPPY-01",unownedDto,resolver,2)
+check(noOwner and noOwner.Slots[1].Mounted and noOwner.Slots[2].Mounted,"unowned fixed types visible from accepted catalog without granting ownership")
+for _,row in ipairs(noOwner.Slots)do check(row.Included==true and row.ItemId==nil and row.Level==nil,"included preview never fabricates owned gear")end;check(not noOwner:SelectSlot(2),"locked preview has no selectable slot");noOwner:Destroy()
+local missingData=Preview.Attach(locked,"GUPPY-01",{Loadouts={},Inventory={}},resolver,2);check(missingData and not missingData.Slots[1].Mounted and missingData.Slots[1].Reason=="GearUnavailable","missing accepted fixed data no guessed gear");missingData:Destroy()
 local stale=Gear.View(owner);stale.Inventory[stale.Loadouts["GUPPY-01"].Slot1].EquippedFrameId="MANTA-02"
 local invalid=Preview.Attach(locked,"GUPPY-01",stale,resolver,1)
 check(invalid and invalid.Slots[1].Reason=="StaleOwnedItem"and not invalid.Slots[1].Mounted and invalid.Slots[2].Mounted,"stale owned assignment rejected independently")
@@ -112,4 +95,4 @@ local badFrame=Preview.Attach(locked,"GUPPY-01",dto,resolver,1)
 check(badFrame==nil,"missing authored frame mesh fails closed")
 locked:Destroy()
 for _,m in pairs(templates)do m:Destroy()end
-print(string.format("V1.2 EXACT HANGAR PREVIEW %d checks; four actual frame/gear combinations, both axes, real loadout DTO, max physical highlight center error %.8f studs; no fake assets",checks,maxErr))
+print(string.format("V1.2 EXACT HANGAR PREVIEW %d checks; four actual frame/gear combinations, both axes, real loadout DTO, no hardpoint selection or fabricated ownership; no fake assets",checks))

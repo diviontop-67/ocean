@@ -95,7 +95,7 @@ end
 local blocked=service:GetState(7);check(not blocked.CanBoard and blocked.BoardReason=="EquippedVisualUnavailable","accepted snapshot advertises exact reason")
 local r0=reads;local result,reason=action(1,"Board");check(not result and reason=="EquippedVisualUnavailable"and calls==0 and reads==r0,"real denial no board/default read")
 local ui=U.new(7);ui:setSession("audit");check(ui:vehicle(blocked));ui:setContext({CanBoard=true});local p=ui:primary(now)
-check(p.Action~="Board" and p.Action=="Guide:Merchant"and p.TargetId=="GearDealer","client local context cannot override real denial; path to gear dealer")
+check(p.Action~="Board" and p.Enabled==false and p.Label=="EQUIPMENT LOADING","client local context cannot override real denial; no dead-end gear swap guidance")
 boardReady=true;check(service:GetState(7).CanBoard and action(2,"Board") and service:GetState(7).AutoStabilise==true,"first actual board true default")
 check(action(3,"AutoStabilise",false)and not service:GetState(7).AutoStabilise)
 local function dock(id)

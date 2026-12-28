@@ -112,7 +112,7 @@ for _,device in ipairs({{1366,768,'Keyboard'},{844,390,'Touch'},{720,320,'Touch'
  local specimens={}
  for i,sp in ipairs({'PEBBLEFIN','DARTFIN','PEBBLEFIN'})do local ok,r=Rules.SecureSpecimen(p,sp,'Small','GUPPY-01',1,'Secure',time,nil,exp);ck(ok);specimens[i]=r.SpecimenId end
  ck(Rules.Unload(p,time,exp));ck(Rules.ApplyOwner(p,'Exhibit',{SpecimenId=specimens[1],TankId='TankStarterA'},time));ck(Rules.ApplyOwner(p,'Exhibit',{SpecimenId=specimens[2],TankId='TankStarterB'},time));ck(Rules.ApplyOwner(p,'SkipTutorial',{},time))
- p.ActiveFrame='MANTA-02';p.OwnedFrames[p.ActiveFrame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};p.Gear.Loadouts[p.ActiveFrame]={};p.Tier=3;p.ResearchStars=14;ck(Profile.Validate(p,7))
+ p.ActiveFrame='MANTA-02';p.OwnedFrames[p.ActiveFrame]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};assert(require('../src/aquarium/GearCatalog').GrantFrame(p,p.ActiveFrame));p.Tier=3;p.ResearchStars=14;ck(Profile.Validate(p,7))
  local actor={OwnerUserId=7,WorldSessionId=wid,VehicleId=vid,Generation=1,DockId='Plot01',FrameId=p.ActiveFrame,Phase='Flight',ExpeditionId=vid..':trip:2',Position=point(WorldConfig.SaltSurveyPoint),Velocity=Vector3.zero,WaterType='Saltwater',RegionId='SaltglassReach',Hull=90,DockBusy=false,Revision=1,DockPosition=Vector3.new(200,-10,-181)}
  actor.Position-=Vector3.new(30,0,0)
  local function owner()

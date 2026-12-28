@@ -8,14 +8,14 @@ M.Definitions=table.freeze({
  FrameDealer=table.freeze({Name="Submarine Salesman",Category="Frames",OwnPlot=false}),
  FrameEngineer=table.freeze({Name="Frame Engineer",Category="Frame upgrades",OwnPlot=false}),
  UtilityDealer=table.freeze({Name="Utility Specialist",Category="Modules",OwnPlot=false}),
- GearDealer=table.freeze({Name="Gear Specialist",Category="Capture gear",OwnPlot=false}),
+ GearDealer=table.freeze({Name="Gear Specialist",Category="Fixed gear upgrades",OwnPlot=false}),
  AquariumContractor=table.freeze({Name="Aquarium Contractor",Category="Aquarium upgrades",OwnPlot=true}),
 })
 local required=table.freeze({
  BuyFrame="FrameDealer",SelectFrame="FrameDealer",
  LevelFrame="FrameEngineer",PromoteFrame="FrameEngineer",
  BuyModule="UtilityDealer",EquipModule="UtilityDealer",RemoveModule="UtilityDealer",
- BuyWeapon="GearDealer",EquipWeapon="GearDealer",RemoveWeapon="GearDealer",UpgradeWeapon="GearDealer",
+ UpgradeWeapon="GearDealer",
  BuyAccreditation="AquariumContractor",BuyRoom="AquariumContractor",BuyTank="AquariumContractor",RemoveTank="AquariumContractor",BuyDecoration="AquariumContractor",RotateDecoration="AquariumContractor",RemoveDecoration="AquariumContractor",
 })
 function M.IsMerchant(id)return type(id)=="string"and M.Definitions[id]~=nil end

@@ -276,7 +276,8 @@ local function dedicatedIcon(rec,T,role)
  local actualAttack=role=="Attack"and(rec.Object.Name=="Weapon1"or rec.Object.Name=="Weapon2")
  local actualNet=rec.Object.Name=="Primary"and(rec.IconKey=="Grab"or rec.IconKey=="Claw")
  local actualDock=rec.Object.Name=="Primary"and rec.IconKey=="Home"
- local key=if actualAttack then "AttackFist"elseif actualNet then "Net"elseif actualDock then "Dock"elseif rec.Object.Name=="AimToggle"then "Aim"else rec.IconKey
+ local fixedIcon=rec.IconKey=="BubbleRepeater"or rec.IconKey=="SonicDisruptor"or rec.IconKey=="TetherHarpoon"or rec.IconKey=="ArcLance"
+ local key=if actualAttack then (if fixedIcon then rec.IconKey else "AttackFist")elseif actualNet then "Net"elseif actualDock then "Dock"elseif rec.Object.Name=="AimToggle"then "Aim"else rec.IconKey
  local spriteKey=key
  if role=="Nav"or rec.Object.Name=="Sonar"or not HudArt.Keys[key]or not OriginalArt.Keys[rec.IconKey]then
   if icon:GetAttribute("TT_HudIconArtKey")~=nil then restoreHudIcon(rec,T)end

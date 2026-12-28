@@ -199,13 +199,13 @@ do
  local target={Id='rasterfish',SpeciesId='PEBBLEFIN',Name='Pebblefin',State='CRUISE',Guard=60,GuardMax=60,Stagger=0,StaggerThreshold=45,Length=3.6,CanCatchNow=false,Position=Vector3.new(185,-10.45,-59)}
  local view={SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase='IDLE',Creatures={target},SelectedTarget=target,CanEnter=true,ManualTargetVisible=true,SonarReadyAt=0,PodCount=0,PodCapacity=3,Control={Slots={{Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Intent='Tap',Phase='Ready',ReadyAt=0,CanUseSelected=true}}}}
  f.Handle.Capture:Emit(view)
- check(ui.Layout.StyleB and ui.HudStatus.Hull.Icon:GetAttribute('TT_StyleBSprite')=='Health' and ui.Buttons.Weapon1.Icon:GetAttribute('TT_StyleBSprite')=='AttackFist','actual admitted HUD source selects approved HD keys')
+ check(ui.Layout.StyleB and ui.HudStatus.Hull.Icon:GetAttribute('TT_StyleBSprite')=='Health' and ui.Buttons.Weapon1.Icon:GetAttribute('TT_StyleBSprite')=='BubbleRepeater','actual admitted HUD source selects approved HD keys')
  local folder=f.AddFixture(f.Templates,'Folder','HudAtlases');local manifest=f.Require('HudAtlasManifest')
  for i=1,2 do local h=f.AddFixture(folder,'ImageLabel','HudAtlas'..i);local p=manifest.Pages[i];h.Image='rbxassetid://12345'..i;h:SetAttribute('TT_VerifiedHudAtlas',true);h:SetAttribute('TT_HudAtlasPNG_SHA256',p.PngSHA256);h:SetAttribute('TT_HudAtlasWidth',p.Width);h:SetAttribute('TT_HudAtlasHeight',p.Height)end
  local before=#f.Handle.Capture.Requests;f.Tick(1.5)
  local health=ui.HudStatus.Hull.Icon;local attack=ui.Buttons.Weapon1.Icon;local h=raster.Bindings[health];local k=raster.Bindings[attack]
  check(h and k and not h.Ready and not k.Ready and h.Label.ImageTransparency==1 and k.Label.ImageTransparency==1,'actual late atlas binds into existing icon containers only while native fallback remains')
- check(h.Label.Parent==health and k.Label.Parent==attack and k.Label.Active==false and k.Label.Interactable==false and k.Label.ImageRectOffset==Vector2.new(manifest.Icons.AttackFist.X,manifest.Icons.AttackFist.Y),'actual loaded-art geometry exact and noninteractive')
+ check(h.Label.Parent==health and k.Label.Parent==attack and k.Label.Active==false and k.Label.Interactable==false and k.Label.ImageRectOffset==Vector2.new(manifest.Icons.BubbleRepeater.X,manifest.Icons.BubbleRepeater.Y),'actual loaded-art geometry exact and noninteractive')
  h.Label.IsLoaded=true;k.Label.IsLoaded=true;view.ServerTime=f.Now();f.Handle.Capture:Emit(view);f.Tick(.20)
  check(h.Ready and k.Ready and h.Label.ImageTransparency==0 and k.Label.ImageTransparency==0 and ui.Buttons.Weapon1.Object.Active,'actual visible raster replaces glyph only, button remains authorized')
  check(#f.Handle.Capture.Requests==before and not f.ServiceReads.EncodingService and not f.ServiceReads.AssetService,'static presentation cannot send gameplay or decode editable pixels')
@@ -966,18 +966,17 @@ do
  local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
  local raw=P.New(7,1000);Rules.Milestone(raw,'Boarded',true,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000)
  -- Advanced existing collector fixture: actual accepted gear inventory uses
- -- the Tortoise's 8E capacity (starter GUPPY cannot equip 7E together).
+ -- the Kraken fixed Tether plus Arc, not a configurable loadout.
  local Gear=NativeRequire('../src/aquarium/GearCatalog')
- raw.Tier=3;raw.Coins=5000;raw.ActiveFrame='TORTOISE-03';raw.OwnedFrames['TORTOISE-03']=P.Copy(raw.OwnedFrames['GUPPY-01']);raw.Gear.Loadouts['TORTOISE-03']={}
- local purchased,item=Gear.Apply(raw,'BuyWeapon',{WeaponId='ArcLance'});check(purchased,'advanced fixture genuinely buys Arc item from actual gear rules')
- check(Gear.Apply(raw,'RemoveWeapon',{FrameId='GUPPY-01',Slot=1})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=1,ItemId='Gear_7_1'})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=2,ItemId=item.ItemId})and Gear.Validate(raw,7),'actual distinct equipped gear fits certified collector energy')
+ raw.Tier=4;raw.Coins=5000;raw.ActiveFrame='KRAKEN-04';raw.OwnedFrames['KRAKEN-04']=P.Copy(raw.OwnedFrames['GUPPY-01']);check(Gear.GrantFrame(raw,'KRAKEN-04')and Gear.Validate(raw,7),'exact canonical fixed Kraken gear grant')
+ local load=raw.Gear.Loadouts['KRAKEN-04']
  local p=Rules.View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1
- f.Carrier:SetAttribute('TT_V12FrameId','TORTOISE-03')
- local trip='sub-entry:trip:attack';local function collector(rev,phase)local v=state(rev,phase,trip);v.FrameId='TORTOISE-03';return v end
+ f.Carrier:SetAttribute('TT_V12FrameId','KRAKEN-04')
+ local trip='sub-entry:trip:attack';local function collector(rev,phase)local v=state(rev,phase,trip);v.FrameId='KRAKEN-04';return v end
  R.SubState.OnClientEvent:Fire(collector(1,'Flight'));R.AquariumOwnerState.OnClientEvent:Fire(p)
  local hostile={Id='manual-target',SpeciesId='DARTFIN',State='CRUISE',Guard=60,GuardMax=60,Stagger=0,StaggerThreshold=45,Length=3.6,CanCatchNow=false,Position=Vector3.new(185,-10.45,-59)}
- local slots={{Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Intent='Tap',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true},
-  {Slot=2,ItemId='Gear_7_2',WeaponId='ArcLance',Intent='Hold',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}}
+ local slots={{Slot=1,ItemId=load.Slot1,WeaponId='TetherHarpoon',Intent='Tap',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true},
+  {Slot=2,ItemId=load.Slot2,WeaponId='ArcLance',Intent='Hold',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}}
  local function view(phase,target,manual,enabled)
   return {SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase=phase,Creatures={target},SelectedTarget=target,Target=if phase=='AIM'then target else nil,
    CanEnter=true,ManualTargetVisible=manual,CanCatchNow=target.CanCatchNow,CaptureEnabled=enabled,WindowActive=phase=='AIM',WindowDuration=9,CaptureDeadline=f.Now()+9,SonarReadyAt=f.Now()+8,Control={Slots=slots}}
@@ -988,7 +987,7 @@ do
  cap:Emit(view('IDLE',hostile,true,false))
  local attack=ui.Buttons.Weapon1;local attack2=ui.Buttons.Weapon2
  check(ui.Layout.DirectAttacks and attack.Object.Visible and attack.Enabled and attack2.Object.Visible and attack2.Enabled and attack.Object.Size.X.Offset>=56 and not ui.Widgets.Attack.Visible,'actual two distinct direct gadget controls, no duplicate generic Attack')
- check(attack.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist' and attack2.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist' and attack.Text.Text~='BUB','both exact slot controls have fist artwork, no legacy BUB')
+ check(attack.Icon:GetAttribute('TT_HudIconArtKey')=='TetherHarpoon' and attack2.Icon:GetAttribute('TT_HudIconArtKey')=='ArcLance' and attack.Text.Text=='TETHER','actual fixed item icons and labels, no generic fist mislabel')
  local tap=pointer();f.Input.InputBegan:Fire(tap,true);attack.Object.InputBegan:Fire(tap);attack.Object.InputBegan:Fire(tap);f.Input.InputEnded:Fire(tap);attack.Object.Activated:Fire(tap)
  check(count('Control','Tap')==1 and cap.Requests[#cap.Requests].Extra.Slot==1 and cap.Requests[#cap.Requests].Extra.TargetId==hostile.Id and cap.LastSelect==nil,'one deliberate touch Tap exact accepted selected slot/target, no free selection')
  local hold=pointer();local other=pointer();f.Input.InputBegan:Fire(hold,true);attack2.Object.InputBegan:Fire(hold);attack2.Object.InputBegan:Fire(hold)
@@ -1041,17 +1040,16 @@ do
  local f=fixture('Keyboard',true,nil,nil,Vector2.new(1366,768));local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local cap=f.Handle.Capture;local flight=f.Handle.SubmarineClientController
  local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules');local Gear=NativeRequire('../src/aquarium/GearCatalog')
  local raw=P.New(7,1000);Rules.Milestone(raw,'Boarded',true,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000)
- raw.Tier=3;raw.Coins=5000;raw.ActiveFrame='TORTOISE-03';raw.OwnedFrames['TORTOISE-03']=P.Copy(raw.OwnedFrames['GUPPY-01']);raw.Gear.Loadouts['TORTOISE-03']={}
- local purchased,item=Gear.Apply(raw,'BuyWeapon',{WeaponId='ArcLance'});check(purchased,'actual advanced gear purchase')
- check(Gear.Apply(raw,'RemoveWeapon',{FrameId='GUPPY-01',Slot=1})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=1,ItemId='Gear_7_1'})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=2,ItemId=item.ItemId})and Gear.Validate(raw,7),'real 8E equipped left/right inventory')
+ raw.Tier=4;raw.Coins=5000;raw.ActiveFrame='KRAKEN-04';raw.OwnedFrames['KRAKEN-04']=P.Copy(raw.OwnedFrames['GUPPY-01']);check(Gear.GrantFrame(raw,'KRAKEN-04')and Gear.Validate(raw,7),'exact canonical fixed Kraken gear grant')
+ local load=raw.Gear.Loadouts['KRAKEN-04']
  local p=Rules.View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1
- f.Carrier:SetAttribute('TT_V12FrameId','TORTOISE-03')
- local trip='sub-entry:trip:keyboard';local function collector(rev,phase,exp)local v=state(rev,phase,exp or trip);v.FrameId='TORTOISE-03';return v end
+ f.Carrier:SetAttribute('TT_V12FrameId','KRAKEN-04')
+ local trip='sub-entry:trip:keyboard';local function collector(rev,phase,exp)local v=state(rev,phase,exp or trip);v.FrameId='KRAKEN-04';return v end
  R.SubState.OnClientEvent:Fire(collector(1,'Flight'));R.AquariumOwnerState.OnClientEvent:Fire(p)
  check(flight.Bindings.Forward=='W'and flight.Bindings.StrafeLeft=='A'and flight.Bindings.Reverse=='S'and flight.Bindings.StrafeRight=='D'and flight.Bindings.GadgetLeft=='J'and flight.Bindings.GadgetRight=='K'and flight.Bindings.CaptureToggle=='Q'and flight.Bindings.CaptureCancel=='LeftShift'and flight.Bindings.Sonar=='R'and flight.Bindings.RollLeft=='Z'and flight.Bindings.RollRight=='C','exact accepted 18-key canonical map')
  local target={Id='manual-keyboard-target',SpeciesId='DARTFIN',State='CRUISE',Guard=60,GuardMax=60,Stagger=0,StaggerThreshold=45,Length=3.6,CanCatchNow=false,Position=Vector3.new(185,-10.45,-59)}
- local left={Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Intent='Tap',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}
- local right={Slot=2,ItemId=item.ItemId,WeaponId='ArcLance',Intent='Hold',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}
+ local left={Slot=1,ItemId=load.Slot1,WeaponId='TetherHarpoon',Intent='Tap',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}
+ local right={Slot=2,ItemId=load.Slot2,WeaponId='ArcLance',Intent='Hold',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}
  local function emit(phase,selected,slots,ready,enabled)
   cap:Emit({SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase=phase,Creatures={selected},SelectedTarget=selected,Target=if phase=='AIM'then selected else nil,
    CanEnter=true,ManualTargetVisible=true,CanCatchNow=selected.CanCatchNow,CaptureEnabled=enabled,WindowActive=phase=='AIM',WindowDuration=9,CaptureDeadline=f.Now()+9,SonarReadyAt=ready or f.Now()-1,Control={Slots=slots}})
@@ -1100,14 +1098,14 @@ do
  -- generic selected-slot fallback. Mouse uses the very same slot router.
  emit('IDLE',target,{left})
  local a,b=ui.Buttons.Weapon1,ui.Buttons.Weapon2
- check(a.Object.Visible and a.Enabled and b.Object.Visible and not b.Enabled and b.Text.Text=='EMPTY 2'and not ui.Widgets.Attack.Visible and a.Text.Text~='BUB','actual direct slot widgets show truthful ready/empty, no extra ATTACK/BUB')
- check(a.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist' and b.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist','actual desktop fist art bound to both independent slots')
+ check(a.Object.Visible and a.Enabled and b.Object.Visible and not b.Enabled and b.Text.Text=='UNAVAILABLE'and not ui.Widgets.Attack.Visible and a.Text.Text=='TETHER','actual direct slot widgets show truthful ready/empty, no extra ATTACK/BUB')
+ check(a.Icon:GetAttribute('TT_HudIconArtKey')=='TetherHarpoon' and b.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist','actual desktop fist art bound to both independent slots')
  local function mouse()return {UserInputType=Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.new(1250,650,0)}end
  local function click(button)local event=mouse();f.Input.InputBegan:Fire(event,true);button.Object.InputBegan:Fire(event);f.Input.InputEnded:Fire(event);button.Object.Activated:Fire(event)end
  local tapBefore=count('Control','Tap',1);local otherBefore=count('Control')
  click(b);check(count('Control')==otherBefore,'actual click empty right never triggers installed left')
  click(a);check(count('Control','Tap',1)==tapBefore+1,'actual click left fires left once')
- emit('IDLE',target,{left,right});check(b.Enabled and b.Text.Text=='HOLD 2','actual right Arc shows accepted hold')
+ emit('IDLE',target,{left,right});check(b.Enabled and b.Text.Text=='HOLD ARC','actual right Arc shows accepted hold')
  local hold=mouse();local h=count('Control','Hold',2);local r=count('Control','Release',2);f.Input.InputBegan:Fire(hold,true);b.Object.InputBegan:Fire(hold);b.Object.InputBegan:Fire(hold);check(count('Control','Hold',2)==h+1,'specific pointer starts exact right hold once');f.Input.InputEnded:Fire(hold);b.Object.Activated:Fire(hold);check(count('Control','Release',2)==r+1,'specific pointer releases exact right once')
  f.Script.Destroying:Fire()
 end

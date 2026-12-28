@@ -164,7 +164,7 @@ function R.UnlockView(p)
    if tier>=4 then if not p.Milestones.DeepGrottoSurvey then table.insert(missing,{Kind='Survey',Id='DeepGrottoSurvey'}) end; if not R.PressurePrepared(p) then table.insert(missing,{Kind='FrameRankIIShieldCapacitor'}) end end
   end
   local owned=p.OwnedFrames[id]
-  local info={Tier=tier,Price=c.Price,ResearchStarsRequired=C.TierStars[tier],Owned=owned~=nil,Unlocked=p.Tier>=tier,Missing=missing}
+  local info={Role=c.Role,RoleDescription=c.RoleDescription,Tier=tier,Price=c.Price,ResearchStarsRequired=C.TierStars[tier],Owned=owned~=nil,Unlocked=p.Tier>=tier,Missing=missing}
   local mg,lmg=C.GetPodMassCapacity(id,owned or {Modules={}});info.PodMassCapacityKg=mg/1000;info.LargePodMassCapacityKg=lmg/1000;info.PodCapacity=c.Pods+(if owned then C.GetUtilityModifiers(id,owned).OrdinaryPodBonus else 0);info.LargePodCapacity=c.LargePods
   if owned then info.Tuning=C.GetUtilityModifiers(id,owned);info.NextLevelXP=C.FrameLevelXP[owned.Level];info.NextLevelCost=C.FrameLevelCost[owned.Level];info.NextRankCost=C.RankCost[owned.Rank+1];info.UtilitySlots=owned.Rank+1 end
   frames[id]=info
@@ -297,8 +297,11 @@ function R.ApplyOwner(p,action,d,now,authority)
 		if action=='BuyFrame' then
 			if owned then return false,'FrameOwned' end
 			if p.Tier<def.Tier then return false,'ResearchTierRequired' end
-			if not spend(p,def.Price) then return false,'InsufficientCoins' end
-			p.OwnedFrames[frameId]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}}; p.Gear.Loadouts[frameId]={}; result.CoinsSpent=def.Price; counter(p,'Upgrades',1,now)
+			if p.Coins<def.Price then return false,'InsufficientCoins'end
+			p.OwnedFrames[frameId]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}}
+			local fitted,reason=Gear.GrantFrame(p,frameId);if not fitted then p.OwnedFrames[frameId]=nil;return false,reason end
+			-- One frame purchase, two included permanent slots, no separate gear charge.
+			assert(spend(p,def.Price));result.CoinsSpent=def.Price;counter(p,'Upgrades',1,now)
 		elseif not owned then return false,'FrameNotOwned'
 		elseif action=='SelectFrame' then
 			local pods,boss=P.PodCounts(p); if pods+boss>0 then return false,'UnloadFirst' end; p.ActiveFrame=frameId

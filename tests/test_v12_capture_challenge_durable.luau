@@ -41,7 +41,7 @@ end
 -- Seed a canonical previously earned collector frame, not a production grant;
 -- every capture, load, school count, return and crash below is the live rule.
 local saved=P.New(106,math.floor(now),{Version=1,Status='Complete'});saved.Tier=3;saved.ResearchStars=10;saved.ActiveFrame=collector
-saved.OwnedFrames[collector]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};saved.Gear.Loadouts[collector]={};ck(P.Validate(saved,106));db.Rows[key(106)]={Data=saved}
+saved.OwnedFrames[collector]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};assert(require('../src/aquarium/GearCatalog').GrantFrame(saved,collector));ck(P.Validate(saved,106));db.Rows[key(106)]={Data=saved}
 local store=ProfileStore.new({Backend=db,StoreName=ProfileStore.StoreName,Clock=function()return math.floor(now)end,Token=function()token+=1;return 'challenge-lease-'..token end,LegacyReader=function()return true,{Version=1,Status='Complete'}end})
 local deaths,dockPending,settledDock={},{},{}
 local results,outcomes,saves={},{},{}
