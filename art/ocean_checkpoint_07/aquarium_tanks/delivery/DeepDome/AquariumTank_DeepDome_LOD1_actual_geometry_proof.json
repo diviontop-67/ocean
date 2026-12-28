@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "Path": "DeepDome/AquariumTank_DeepDome_LOD1.glb",
+  "GLBSHA256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+  "ActualTriangleChecks": 1344,
+  "ActualUniqueMeshCount": 12,
+  "MaximumIndividualImportedTriangles": 300,
+  "ActualBoundsBlender": [
+    [
+      -7.099999904632568,
+      -4.5,
+      0.0
+    ],
+    [
+      7.099999904632568,
+      4.535000324249268,
+      8.899999618530273
+    ]
+  ],
+  "CanonicalWetBoxBlender": [
+    [
+      -6.6499999999999995,
+      -4.1,
+      1.45
+    ],
+    [
+      6.6499999999999995,
+      4.1,
+      8.65
+    ]
+  ],
+  "WetBoxTriangleIntrusions": 0,
+  "DiagonalClipChecks": 8,
+  "MinimumAxisClearanceAmongSeparatedTriangles": 0.04000005722045952,
+  "RealGlassAndSeparateWaterMaterials": [
+    {
+      "Name": "GlassDeep",
+      "Alpha": 0.1599999964237213,
+      "Mode": "BLEND"
+    },
+    {
+      "Name": "WaterFresh",
+      "Alpha": 0.12999999523162842,
+      "Mode": "BLEND"
+    }
+  ],
+  "NoBakedGameplayMarkers": true,
+  "NativeImportNotYetVerified": true
+}

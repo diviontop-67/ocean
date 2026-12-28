@@ -1,0 +1,127 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ActiveCollision": false,
+  "ExactGeometryProbeSHA256": "fa7d104008282a9a149eff53b5176d3efac5daebd80ee1ada2f2802cb054007d",
+  "ExactCanonicalProbeSHA256": "e20e183a23042e5524974ef5f6a28379b29705f46d1f6e0503ddedc09938e832",
+  "ExactPriorArtProbeSHA256": "9830a0a1e65c1d075c6e647d4f240fcd5f9b25bd35409773977bd68164adaa56",
+  "CurrentOtherMajesticProposalSHA256": "fba34e5e50cf3ddf8afe0f2d532884e772db573c03b78dfbaccb2a278c90f16c",
+  "LatestSunlitProposalSHA256": "e655949e4df9b31bc692af6c158cb1e325258b504dcc57ebfd23b07b5acbe61a",
+  "Checks": 1039,
+  "Findings": [],
+  "Candidates": [
+    {
+      "Id": "Habitat_SeaStackRidge_A",
+      "ExactPosition": [
+        40,
+        -26.96,
+        183
+      ],
+      "ExactYawDeg": -165,
+      "Scale": 1,
+      "Zone": "SunlitShelf",
+      "FullActualRadialBounds": [
+        182.7132268333597,
+        193.5124300195112
+      ],
+      "ActualFloorChecks": 504,
+      "Stage1ActualConvexSeparations": [
+        {
+          "Formation": "SunlitShelf_Mesa_26",
+          "Component": "SunlitShelf_Mesa_26_Collision_04",
+          "ActualSeparatingPlaneGapStuds": 1.4734894937762313,
+          "AxisTests": 894
+        }
+      ],
+      "MinimumWholeRouteCorridorExtra": 6.463548382496633,
+      "ClosestProtectedRoute": [
+        "Southern central descent",
+        1
+      ],
+      "MinimumProtectedPointExtra": 6.206391121887098,
+      "ClosestProtectedPoint": "ShelfPlantA",
+      "PriorActualRetainedVariantBoxesChecked": 172,
+      "ExactPriorVisualOverlap": [
+        {
+          "Id": "Court_07_Part1",
+          "Tier": "Near",
+          "SignedGap": -2.1643435172736645,
+          "ExplicitProspectiveReplacement": true
+        },
+        {
+          "Id": "Court_07_Part1",
+          "Tier": "LOD1",
+          "SignedGap": -2.1643435172736645,
+          "ExplicitProspectiveReplacement": true
+        }
+      ],
+      "OtherCurrentProvisionalMajesticMinimumGap": [
+        42.508403162648364,
+        "MajesticHero_01"
+      ],
+      "SchoolMinimumActualGap": [
+        134.58916363430626,
+        "IndependentSchool_Sunlit_ArchGarden"
+      ],
+      "ExactFullHullRouteEdgesChecked": 96,
+      "CaptureWitnessesPreserved": 34,
+      "BossArenaGap": 365.12839970303185,
+      "ExplicitProspectiveReplacementOnly": [
+        "Court_07_Part1"
+      ]
+    },
+    {
+      "Id": "Habitat_SeamountGrotto_A",
+      "ExactPosition": [
+        -57,
+        -124.96,
+        552
+      ],
+      "ExactYawDeg": -50,
+      "Scale": 1,
+      "Zone": "DeepGrotto",
+      "FullActualRadialBounds": [
+        534.4914505072732,
+        575.8673392531781
+      ],
+      "ActualFloorChecks": 1247,
+      "Stage1ActualConvexSeparations": [
+        {
+          "Formation": "DeepGrotto_BedrockBank_80",
+          "Component": "DeepGrotto_BedrockBank_80_Collision_01",
+          "ActualSeparatingPlaneGapStuds": 15.430790581196714,
+          "AxisTests": 696
+        },
+        {
+          "Formation": "DeepGrotto_BedrockBank_80",
+          "Component": "DeepGrotto_BedrockBank_80_Collision_03",
+          "ActualSeparatingPlaneGapStuds": 14.810355961939024,
+          "AxisTests": 729
+        }
+      ],
+      "MinimumWholeRouteCorridorExtra": 75.2237336219363,
+      "ClosestProtectedRoute": [
+        "Southern central descent",
+        5
+      ],
+      "MinimumProtectedPointExtra": 45.79963944004048,
+      "ClosestProtectedPoint": "DeepGrotto_GrottoGarden_A_03",
+      "PriorActualRetainedVariantBoxesChecked": 174,
+      "ExactPriorVisualOverlap": [],
+      "OtherCurrentProvisionalMajesticMinimumGap": [
+        297.6311859200425,
+        "MajesticNature_06"
+      ],
+      "SchoolMinimumActualGap": [
+        118.5880642562376,
+        "ProposedDeepGlowSchoolWest"
+      ],
+      "ExactFullHullRouteEdgesChecked": 96,
+      "CaptureWitnessesPreserved": 34,
+      "BossArenaGap": 554.934324119342,
+      "ExplicitProspectiveReplacementOnly": []
+    }
+  ],
+  "CurrentLiveSourceUnchanged": true,
+  "Passed": true
+}

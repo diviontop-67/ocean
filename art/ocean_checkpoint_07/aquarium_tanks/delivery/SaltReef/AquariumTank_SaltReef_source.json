@@ -1,0 +1,53 @@
+{
+  "CanonicalKey": "AquariumTank_SaltReef",
+  "Variant": "Near",
+  "ActualSourceTankNominalXYZ": [
+    10.5,
+    6.8,
+    6.0
+  ],
+  "FullNativeFishBoundsXYZ": [
+    9.6,
+    5.1,
+    5.2
+  ],
+  "TrueWetHeightRange": [
+    1.45,
+    6.55
+  ],
+  "Before": {
+    "BoundsMin": [
+      -5.25,
+      -3.0,
+      0.0
+    ],
+    "BoundsMax": [
+      5.25,
+      3.0199999809265137,
+      6.800000190734863
+    ],
+    "EditableMeshes": 70,
+    "Triangles": 2492,
+    "MaxMeshTriangles": 148
+  },
+  "After": {
+    "BoundsMin": [
+      -5.25,
+      -3.0,
+      0.0
+    ],
+    "BoundsMax": [
+      5.25,
+      3.0199999809265137,
+      6.800000190734863
+    ],
+    "EditableMeshes": 14,
+    "Triangles": 2492,
+    "MaxMeshTriangles": 600
+  },
+  "GLBSHA256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+  "GLBBytes": 215500,
+  "NoBakedFishOrNativeInteraction": true,
+  "SourceModelOnly": true,
+  "ActualNativeImportPending": true
+}

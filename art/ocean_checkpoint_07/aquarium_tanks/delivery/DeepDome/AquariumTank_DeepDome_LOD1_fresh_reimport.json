@@ -1,0 +1,17 @@
+{
+  "Status": "PASS",
+  "GLBSHA256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+  "ActualReimportTriangles": 1344,
+  "ActualMaxIndividualTriangles": 300,
+  "NativeImportNotVerified": true,
+  "ExactBoundsMaxDelta": 0.0,
+  "ActualTransparentGlassWaterAlpha": {
+    "GlassDeep": 0.1599999964237213,
+    "WaterFresh": 0.12999999523162842
+  },
+  "ActualRootOrigin": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

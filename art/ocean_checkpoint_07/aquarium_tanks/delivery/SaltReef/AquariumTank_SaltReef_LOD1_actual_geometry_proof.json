@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "Path": "SaltReef/AquariumTank_SaltReef_LOD1.glb",
+  "GLBSHA256": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca",
+  "ActualTriangleChecks": 1212,
+  "ActualUniqueMeshCount": 13,
+  "MaximumIndividualImportedTriangles": 236,
+  "ActualBoundsBlender": [
+    [
+      -5.25,
+      -3.0,
+      0.0
+    ],
+    [
+      5.25,
+      3.0199999809265137,
+      6.800000190734863
+    ]
+  ],
+  "CanonicalWetBoxBlender": [
+    [
+      -4.8,
+      -2.6,
+      1.45
+    ],
+    [
+      4.8,
+      2.6,
+      6.55
+    ]
+  ],
+  "WetBoxTriangleIntrusions": 0,
+  "DiagonalClipChecks": 8,
+  "MinimumAxisClearanceAmongSeparatedTriangles": 0.060000133514404475,
+  "RealGlassAndSeparateWaterMaterials": [
+    {
+      "Name": "GlassSea",
+      "Alpha": 0.1599999964237213,
+      "Mode": "BLEND"
+    },
+    {
+      "Name": "WaterSalt",
+      "Alpha": 0.12999999523162842,
+      "Mode": "BLEND"
+    }
+  ],
+  "NoBakedGameplayMarkers": true,
+  "NativeImportNotYetVerified": true
+}

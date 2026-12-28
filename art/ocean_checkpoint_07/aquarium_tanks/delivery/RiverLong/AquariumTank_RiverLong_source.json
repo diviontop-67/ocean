@@ -1,0 +1,53 @@
+{
+  "CanonicalKey": "AquariumTank_RiverLong",
+  "Variant": "Near",
+  "ActualSourceTankNominalXYZ": [
+    13.8,
+    7.4,
+    8.5
+  ],
+  "FullNativeFishBoundsXYZ": [
+    12.9,
+    5.7,
+    7.7
+  ],
+  "TrueWetHeightRange": [
+    1.45,
+    7.15
+  ],
+  "Before": {
+    "BoundsMin": [
+      -6.900000095367432,
+      -4.25,
+      0.0
+    ],
+    "BoundsMax": [
+      6.900000095367432,
+      4.296999931335449,
+      7.400000095367432
+    ],
+    "EditableMeshes": 67,
+    "Triangles": 2412,
+    "MaxMeshTriangles": 108
+  },
+  "After": {
+    "BoundsMin": [
+      -6.900000095367432,
+      -4.25,
+      0.0
+    ],
+    "BoundsMax": [
+      6.900000095367432,
+      4.296999931335449,
+      7.400000095367432
+    ],
+    "EditableMeshes": 14,
+    "Triangles": 2412,
+    "MaxMeshTriangles": 540
+  },
+  "GLBSHA256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+  "GLBBytes": 210692,
+  "NoBakedFishOrNativeInteraction": true,
+  "SourceModelOnly": true,
+  "ActualNativeImportPending": true
+}

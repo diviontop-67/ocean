@@ -1,0 +1,1392 @@
+{
+  "SchemaVersion": 1,
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ActiveCollision": false,
+  "Rows": [
+    {
+      "Bounds": [
+        [
+          -17.52402687072754,
+          -0.059749048203229904,
+          -4.680814266204834
+        ],
+        [
+          16.975032806396484,
+          16.959999084472656,
+          4.361786842346191
+        ]
+      ],
+      "RadiusXZ": 17.546322017146302,
+      "Height": 16.959999084472656,
+      "Triangles": 5516,
+      "LargestMeshTriangles": 896,
+      "Parts": [
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ContinuousWeatheredShelf",
+          "Triangles": 320,
+          "Bounds": [
+            [
+              -17.52402687072754,
+              -0.059749048203229904,
+              -4.5907769203186035
+            ],
+            [
+              16.729999542236328,
+              2.7424814701080322,
+              4.361786842346191
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_01",
+          "Triangles": 896,
+          "Bounds": [
+            [
+              -17.06239128112793,
+              0.0497908778488636,
+              -3.537968158721924
+            ],
+            [
+              -9.147187232971191,
+              8.726866722106934,
+              3.114236354827881
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_02",
+          "Triangles": 896,
+          "Bounds": [
+            [
+              -11.732328414916992,
+              0.0497908778488636,
+              -3.698460817337036
+            ],
+            [
+              -2.812272310256958,
+              12.964508056640625,
+              3.7577245235443115
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_03",
+          "Triangles": 896,
+          "Bounds": [
+            [
+              -4.444441795349121,
+              0.0497908778488636,
+              -4.680814266204834
+            ],
+            [
+              4.014631748199463,
+              16.959999084472656,
+              4.179648399353027
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_04",
+          "Triangles": 896,
+          "Bounds": [
+            [
+              2.3939287662506104,
+              0.0497908778488636,
+              -2.916011333465576
+            ],
+            [
+              10.361369132995605,
+              15.436466217041016,
+              3.977728843688965
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_05",
+          "Triangles": 896,
+          "Bounds": [
+            [
+              8.613444328308105,
+              0.0497908778488636,
+              -3.6343908309936523
+            ],
+            [
+              16.975032806396484,
+              9.988069534301758,
+              2.7670881748199463
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_00",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              -16.645835876464844,
+              0.1991635113954544,
+              1.6166775226593018
+            ],
+            [
+              -13.925814628601074,
+              1.7765185832977295,
+              3.485656499862671
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_01",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              -12.386872291564941,
+              0.1991635113954544,
+              -4.293329238891602
+            ],
+            [
+              -7.824878215789795,
+              2.6512269973754883,
+              -1.5976049900054932
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_02",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              -6.14859676361084,
+              0.1991635113954544,
+              1.9469897747039795
+            ],
+            [
+              -3.0086395740509033,
+              3.17220401763916,
+              4.015851974487305
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_03",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              0.5402898192405701,
+              0.1991635113954544,
+              -4.275150299072266
+            ],
+            [
+              4.802992820739746,
+              2.701174736022949,
+              -2.0961687564849854
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_04",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              6.838265895843506,
+              0.1991635113954544,
+              2.2869138717651367
+            ],
+            [
+              10.70290470123291,
+              2.3653335571289062,
+              4.140502452850342
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_05",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              14.008058547973633,
+              0.1991635113954544,
+              -3.278193712234497
+            ],
+            [
+              16.824840545654297,
+              2.157259464263916,
+              -1.0409499406814575
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_00",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              -4.921870231628418,
+              1.4464306831359863,
+              -3.6296799182891846
+            ],
+            [
+              -4.397083759307861,
+              2.9234564304351807,
+              -3.1304619312286377
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_01",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              -5.446893215179443,
+              1.4957401752471924,
+              -3.5147523880004883
+            ],
+            [
+              -4.780562877655029,
+              2.713521718978882,
+              -2.949422836303711
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_02",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              -5.722826957702637,
+              1.2706248760223389,
+              -3.7335479259490967
+            ],
+            [
+              -5.0632524490356445,
+              2.8608832359313965,
+              -3.4963674545288086
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_03",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              -5.332922458648682,
+              1.143507480621338,
+              -4.274880409240723
+            ],
+            [
+              -4.815406799316406,
+              2.403775691986084,
+              -3.7232112884521484
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_04",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              -4.853458404541016,
+              1.2085230350494385,
+              -3.984131097793579
+            ],
+            [
+              -4.3588995933532715,
+              2.618337392807007,
+              -3.6011369228363037
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_00",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              6.3922505378723145,
+              2.017643928527832,
+              3.0904037952423096
+            ],
+            [
+              7.0641913414001465,
+              3.5419702529907227,
+              3.6562256813049316
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_01",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              6.493389129638672,
+              2.0787389278411865,
+              3.282296657562256
+            ],
+            [
+              7.03941011428833,
+              3.462137460708618,
+              3.691302537918091
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_02",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              6.530216693878174,
+              2.3507118225097656,
+              3.3361544609069824
+            ],
+            [
+              7.000150203704834,
+              3.631673574447632,
+              3.803433895111084
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_03",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              6.44210958480835,
+              2.174100637435913,
+              3.3500888347625732
+            ],
+            [
+              6.993886947631836,
+              3.7580385208129883,
+              3.877150535583496
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_04",
+          "Triangles": 14,
+          "Bounds": [
+            [
+              6.34636926651001,
+              2.0765812397003174,
+              3.4011569023132324
+            ],
+            [
+              7.0298027992248535,
+              3.2836673259735107,
+              3.6175317764282227
+            ]
+          ]
+        }
+      ],
+      "Key": "Habitat_SeaStackRidge_A",
+      "NativeName": "Habitat_SeaStackRidge_A",
+      "Tier": "Near",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateSystem": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceEnvelopeFitScale": [
+        1,
+        0.9958175174658715,
+        1
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActiveCollision": false,
+      "File": "Habitat_SeaStackRidge_A.glb",
+      "SHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149",
+      "Bytes": 475416,
+      "Blend": "Habitat_SeaStackRidge_A.blend",
+      "BlendSHA256": "f2322bda7e744a439e979b207b363beaea57a2b4c9c31adaeda20633dab079d2"
+    },
+    {
+      "Bounds": [
+        [
+          -17.589448928833008,
+          -0.059662941843271255,
+          -4.6479902267456055
+        ],
+        [
+          16.824840545654297,
+          16.959999084472656,
+          4.403961181640625
+        ]
+      ],
+      "RadiusXZ": 17.64909969708823,
+      "Height": 16.959999084472656,
+      "Triangles": 2232,
+      "LargestMeshTriangles": 320,
+      "Parts": [
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ContinuousWeatheredShelf",
+          "Triangles": 200,
+          "Bounds": [
+            [
+              -17.589448928833008,
+              -0.059662941843271255,
+              -4.57320499420166
+            ],
+            [
+              16.620954513549805,
+              2.7385289669036865,
+              4.403961181640625
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_01",
+          "Triangles": 320,
+          "Bounds": [
+            [
+              -17.153972625732422,
+              0.04971912130713463,
+              -3.482118606567383
+            ],
+            [
+              -9.202366828918457,
+              8.835618019104004,
+              3.179398775100708
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_02",
+          "Triangles": 320,
+          "Bounds": [
+            [
+              -11.732328414916992,
+              0.04971912130713463,
+              -3.698460817337036
+            ],
+            [
+              -2.9726006984710693,
+              13.021815299987793,
+              3.725529909133911
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_03",
+          "Triangles": 320,
+          "Bounds": [
+            [
+              -4.450033187866211,
+              0.04971912130713463,
+              -4.6479902267456055
+            ],
+            [
+              4.013786792755127,
+              16.959999084472656,
+              4.238549709320068
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_04",
+          "Triangles": 320,
+          "Bounds": [
+            [
+              2.4050509929656982,
+              0.04971912130713463,
+              -2.916011333465576
+            ],
+            [
+              10.289896011352539,
+              15.44005298614502,
+              3.977728843688965
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_05",
+          "Triangles": 320,
+          "Bounds": [
+            [
+              8.545450210571289,
+              0.04971912130713463,
+              -3.4940664768218994
+            ],
+            [
+              16.808774948120117,
+              10.080451965332031,
+              2.812880516052246
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_00",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              -16.5828914642334,
+              0.1988764852285385,
+              1.6166775226593018
+            ],
+            [
+              -13.925814628601074,
+              1.7739583253860474,
+              3.473705768585205
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_01",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              -12.386872291564941,
+              0.1988764852285385,
+              -4.293329238891602
+            ],
+            [
+              -7.824878215789795,
+              2.697282075881958,
+              -1.5976049900054932
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_02",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              -6.14859676361084,
+              0.1988764852285385,
+              1.9469897747039795
+            ],
+            [
+              -3.0086395740509033,
+              3.2052836418151855,
+              3.972768783569336
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_03",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              0.5402898192405701,
+              0.1988764852285385,
+              -4.275150299072266
+            ],
+            [
+              4.690731525421143,
+              2.636723279953003,
+              -2.0961687564849854
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_04",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              6.866441249847412,
+              0.1988764852285385,
+              2.2869138717651367
+            ],
+            [
+              10.70290470123291,
+              2.349435567855835,
+              4.140502452850342
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_05",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              14.072343826293945,
+              0.1988764852285385,
+              -3.278193712234497
+            ],
+            [
+              16.824840545654297,
+              2.1541504859924316,
+              -1.0518834590911865
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_00",
+          "Triangles": 8,
+          "Bounds": [
+            [
+              -4.921870231628418,
+              1.503395915031433,
+              -3.6301844120025635
+            ],
+            [
+              -4.4064249992370605,
+              2.978292942047119,
+              -3.1304619312286377
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_01",
+          "Triangles": 8,
+          "Bounds": [
+            [
+              -5.687284469604492,
+              1.3972678184509277,
+              -3.6941778659820557
+            ],
+            [
+              -4.995551586151123,
+              2.6132943630218506,
+              -3.336972713470459
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_02",
+          "Triangles": 8,
+          "Bounds": [
+            [
+              -5.149401664733887,
+              1.2125053405761719,
+              -4.28358268737793
+            ],
+            [
+              -4.687404632568359,
+              2.8004720211029053,
+              -3.725788116455078
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_00",
+          "Triangles": 8,
+          "Bounds": [
+            [
+              6.39727258682251,
+              1.8763177394866943,
+              3.0904037952423096
+            ],
+            [
+              7.070071697235107,
+              3.3984475135803223,
+              3.6562256813049316
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_01",
+          "Triangles": 8,
+          "Bounds": [
+            [
+              6.494625568389893,
+              2.0540781021118164,
+              3.3103058338165283
+            ],
+            [
+              7.06771993637085,
+              3.4354827404022217,
+              3.669854164123535
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_02",
+          "Triangles": 8,
+          "Bounds": [
+            [
+              6.398130893707275,
+              2.0639102458953857,
+              3.3438687324523926
+            ],
+            [
+              7.052054405212402,
+              3.3430259227752686,
+              3.781155586242676
+            ]
+          ]
+        }
+      ],
+      "Key": "Habitat_SeaStackRidge_A",
+      "NativeName": "Habitat_SeaStackRidge_A_LOD1",
+      "Tier": "LOD1",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateSystem": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceEnvelopeFitScale": [
+        1,
+        0.994382394048506,
+        1
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActiveCollision": false,
+      "File": "Habitat_SeaStackRidge_A_LOD1.glb",
+      "SHA256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af",
+      "Bytes": 216200,
+      "Blend": "Habitat_SeaStackRidge_A_LOD1.blend",
+      "BlendSHA256": "a7e109d59dc0da2121e935ad6f283c788c8d1692f0adbe9cff1d9e90da115fce"
+    },
+    {
+      "Bounds": [
+        [
+          -17.434207916259766,
+          -0.07500000298023224,
+          -11.384053230285645
+        ],
+        [
+          17.979999542236328,
+          31.39931869506836,
+          11.623323440551758
+        ]
+      ],
+      "RadiusXZ": 18.61777375113745,
+      "Height": 31.39931869506836,
+      "Triangles": 3312,
+      "LargestMeshTriangles": 1824,
+      "Parts": [
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SculptedConcaveBedrock",
+          "Triangles": 1824,
+          "Bounds": [
+            [
+              -15.68708610534668,
+              -0.05730682983994484,
+              -11.384053230285645
+            ],
+            [
+              17.979999542236328,
+              31.39931869506836,
+              11.623323440551758
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_LeaningWeatheredButtress",
+          "Triangles": 264,
+          "Bounds": [
+            [
+              -16.4785099029541,
+              -0.07500000298023224,
+              -3.2807044982910156
+            ],
+            [
+              -6.55629825592041,
+              22.982982635498047,
+              5.442232131958008
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_FracturedSideRidge",
+          "Triangles": 240,
+          "Bounds": [
+            [
+              7.210867404937744,
+              -0.07500000298023224,
+              0.34195706248283386
+            ],
+            [
+              16.52778434753418,
+              20.206796646118164,
+              8.12537670135498
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_00",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              -16.708332061767578,
+              -0.03500000014901161,
+              -9.090559005737305
+            ],
+            [
+              -11.386600494384766,
+              5.5873589515686035,
+              -3.874256134033203
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_01",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              10.445879936218262,
+              -0.03500000014901161,
+              -9.500401496887207
+            ],
+            [
+              16.71245002746582,
+              4.551873207092285,
+              -4.244567394256592
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_02",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              -17.434207916259766,
+              -0.03500000014901161,
+              -1.2949063777923584
+            ],
+            [
+              -12.256047248840332,
+              7.494629383087158,
+              4.603495121002197
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_03",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              10.734294891357422,
+              -0.03500000014901161,
+              0.557494580745697
+            ],
+            [
+              16.753217697143555,
+              8.189186096191406,
+              5.6617655754089355
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_04",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              -11.933347702026367,
+              -0.03500000014901161,
+              6.743474960327148
+            ],
+            [
+              -6.198493957519531,
+              3.9914257526397705,
+              10.920950889587402
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_05",
+          "Triangles": 96,
+          "Bounds": [
+            [
+              6.984341621398926,
+              -0.03500000014901161,
+              6.894266605377197
+            ],
+            [
+              12.507355690002441,
+              4.448246955871582,
+              10.772797584533691
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_00",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -4.372551441192627,
+              2.081810712814331,
+              -6.375728130340576
+            ],
+            [
+              -3.936347007751465,
+              2.9218106269836426,
+              -6.025914192199707
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_01",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -4.880875110626221,
+              2.550387382507324,
+              -6.075955867767334
+            ],
+            [
+              -4.401418209075928,
+              3.7161011695861816,
+              -5.620495319366455
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_02",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -5.31860876083374,
+              2.866612434387207,
+              -6.362799644470215
+            ],
+            [
+              -4.936506748199463,
+              4.086950778961182,
+              -5.979302406311035
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_03",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -5.013612270355225,
+              2.3743107318878174,
+              -6.756749629974365
+            ],
+            [
+              -4.467263221740723,
+              3.2234716415405273,
+              -6.296893119812012
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_00",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              5.314365386962891,
+              1.8433470726013184,
+              -5.403273582458496
+            ],
+            [
+              5.754003047943115,
+              3.009060859680176,
+              -5.060612201690674
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_01",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              4.8349690437316895,
+              1.6986548900604248,
+              -5.124289035797119
+            ],
+            [
+              5.260303497314453,
+              2.9189929962158203,
+              -4.6371588706970215
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_02",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              4.354743003845215,
+              1.4788382053375244,
+              -5.384335994720459
+            ],
+            [
+              4.770645618438721,
+              2.3279991149902344,
+              -5.018475532531738
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_03",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              4.673310279846191,
+              1.5673563480377197,
+              -5.783625602722168
+            ],
+            [
+              5.2237348556518555,
+              2.67082142829895,
+              -5.3322601318359375
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_00",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -2.706411600112915,
+              1.6513879299163818,
+              -1.63737154006958
+            ],
+            [
+              -2.305253028869629,
+              2.8717260360717773,
+              -1.2692632675170898
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_01",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -3.2318015098571777,
+              1.8803966045379639,
+              -1.3325763940811157
+            ],
+            [
+              -2.756305694580078,
+              2.729557514190674,
+              -0.8695271611213684
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_02",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -3.688054323196411,
+              2.2232511043548584,
+              -1.6031832695007324
+            ],
+            [
+              -3.2697250843048096,
+              3.326716184616089,
+              -1.2419732809066772
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_03",
+          "Triangles": 34,
+          "Bounds": [
+            [
+              -3.3450748920440674,
+              1.8590753078460693,
+              -2.0215063095092773
+            ],
+            [
+              -2.845698595046997,
+              3.1220617294311523,
+              -1.537129521369934
+            ]
+          ]
+        }
+      ],
+      "Key": "Habitat_SeamountGrotto_A",
+      "NativeName": "Habitat_SeamountGrotto_A",
+      "Tier": "Near",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateSystem": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceEnvelopeFitScale": [
+        0.9688782719188875,
+        1,
+        0.9688782719188875
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActiveCollision": false,
+      "File": "Habitat_SeamountGrotto_A.glb",
+      "SHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8",
+      "Bytes": 294204,
+      "Blend": "Habitat_SeamountGrotto_A.blend",
+      "BlendSHA256": "68a2acf3de0e3bb471436b8d6bfd21be6e8d0400e839a9382e3ad01188fab4b2"
+    },
+    {
+      "Bounds": [
+        [
+          -17.65924644470215,
+          -0.07500000298023224,
+          -11.282370567321777
+        ],
+        [
+          17.979999542236328,
+          31.22694206237793,
+          11.696497917175293
+        ]
+      ],
+      "RadiusXZ": 18.996544820936993,
+      "Height": 31.22694206237793,
+      "Triangles": 1592,
+      "LargestMeshTriangles": 728,
+      "Parts": [
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SculptedConcaveBedrock",
+          "Triangles": 728,
+          "Bounds": [
+            [
+              -15.77262020111084,
+              -0.05916968360543251,
+              -11.282370567321777
+            ],
+            [
+              17.979999542236328,
+              31.22694206237793,
+              11.696497917175293
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_LeaningWeatheredButtress",
+          "Triangles": 168,
+          "Bounds": [
+            [
+              -16.691211700439453,
+              -0.07500000298023224,
+              -3.2285778522491455
+            ],
+            [
+              -6.700547218322754,
+              22.95331573486328,
+              5.439290523529053
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_FracturedSideRidge",
+          "Triangles": 144,
+          "Bounds": [
+            [
+              7.3039445877075195,
+              -0.07500000298023224,
+              0.34637102484703064
+            ],
+            [
+              16.574363708496094,
+              20.196359634399414,
+              8.004544258117676
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_00",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              -16.883411407470703,
+              -0.03500000014901161,
+              -9.20789909362793
+            ],
+            [
+              -11.533576965332031,
+              5.5873589515686035,
+              -4.139636039733887
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_01",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              10.580714225769043,
+              -0.03500000014901161,
+              -9.623031616210938
+            ],
+            [
+              16.928173065185547,
+              4.613055229187012,
+              -4.299355983734131
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_02",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              -17.65924644470215,
+              -0.03500000014901161,
+              -1.3116209506988525
+            ],
+            [
+              -12.414247512817383,
+              7.473783493041992,
+              4.516155242919922
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_03",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              10.966048240661621,
+              -0.03500000014901161,
+              0.5646906495094299
+            ],
+            [
+              16.969467163085938,
+              8.189186096191406,
+              5.536272048950195
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_04",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              -12.087382316589355,
+              -0.03500000014901161,
+              6.830519199371338
+            ],
+            [
+              -6.27850341796875,
+              3.9620258808135986,
+              10.896734237670898
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_05",
+          "Triangles": 64,
+          "Bounds": [
+            [
+              7.168766021728516,
+              -0.03500000014901161,
+              6.983257293701172
+            ],
+            [
+              12.66879940032959,
+              4.418032169342041,
+              10.911850929260254
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_00_00",
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.428761005401611,
+              2.083195686340332,
+              -6.4663591384887695
+            ],
+            [
+              -3.997183084487915,
+              2.9231956005096436,
+              -6.119657039642334
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_00_01",
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -4.908609390258789,
+              2.5586390495300293,
+              -6.164369106292725
+            ],
+            [
+              -4.456240653991699,
+              3.7243528366088867,
+              -5.693044185638428
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_01_00",
+          "Triangles": 28,
+          "Bounds": [
+            [
+              5.382962703704834,
+              1.8659744262695312,
+              -5.483406066894531
+            ],
+            [
+              5.812373638153076,
+              3.0316882133483887,
+              -5.132669925689697
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_01_01",
+          "Triangles": 28,
+          "Bounds": [
+            [
+              4.897378444671631,
+              1.7460424900054932,
+              -5.1863203048706055
+            ],
+            [
+              5.35609245300293,
+              2.9663805961608887,
+              -4.716876983642578
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_02_00",
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -2.763911247253418,
+              1.6967535018920898,
+              -1.653701901435852
+            ],
+            [
+              -2.3379616737365723,
+              2.9170916080474854,
+              -1.3003348112106323
+            ]
+          ]
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_02_01",
+          "Triangles": 28,
+          "Bounds": [
+            [
+              -3.255107879638672,
+              1.9037492275238037,
+              -1.3612920045852661
+            ],
+            [
+              -2.791883945465088,
+              2.7529101371765137,
+              -0.8954401016235352
+            ]
+          ]
+        }
+      ],
+      "Key": "Habitat_SeamountGrotto_A",
+      "NativeName": "Habitat_SeamountGrotto_A_LOD1",
+      "Tier": "LOD1",
+      "Origin": [
+        0,
+        0,
+        0
+      ],
+      "CoordinateSystem": "gltf+Y_up_Roblox_local_1_stud",
+      "SourceEnvelopeFitScale": [
+        0.9813844595445739,
+        1,
+        0.9813844595445739
+      ],
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "ActiveCollision": false,
+      "File": "Habitat_SeamountGrotto_A_LOD1.glb",
+      "SHA256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3",
+      "Bytes": 156544,
+      "Blend": "Habitat_SeamountGrotto_A_LOD1.blend",
+      "BlendSHA256": "c7acfe6cbe800aa310c5bde8343b96299b19e4602dc457482f4f33fbcdcc3c78"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "CanonicalKey": "AquariumTank_SmallFresh",
+  "Variant": "LOD1",
+  "ActualSourceTankNominalXYZ": [
+    8.1,
+    5.7,
+    5.0
+  ],
+  "FullNativeFishBoundsXYZ": [
+    7.199999999999999,
+    4.0,
+    4.2
+  ],
+  "TrueWetHeightRange": [
+    1.45,
+    5.45
+  ],
+  "Before": {
+    "BoundsMin": [
+      -4.050000190734863,
+      -2.5,
+      0.0
+    ],
+    "BoundsMax": [
+      4.050000190734863,
+      2.55400013923645,
+      5.699999809265137
+    ],
+    "EditableMeshes": 42,
+    "Triangles": 1162,
+    "MaxMeshTriangles": 64
+  },
+  "After": {
+    "BoundsMin": [
+      -4.050000190734863,
+      -2.5,
+      0.0
+    ],
+    "BoundsMax": [
+      4.050000190734863,
+      2.55400013923645,
+      5.700000286102295
+    ],
+    "EditableMeshes": 13,
+    "Triangles": 1162,
+    "MaxMeshTriangles": 348
+  },
+  "GLBSHA256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+  "GLBBytes": 102564,
+  "NoBakedFishOrNativeInteraction": true,
+  "SourceModelOnly": true,
+  "ActualNativeImportPending": true
+}

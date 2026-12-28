@@ -1,0 +1,3560 @@
+{
+  "Schema": "TempestTideTankOfflineNodeLedgerV1",
+  "RawSourceGeometryOnly": true,
+  "NoNativeImportOrIDs": true,
+  "RequiredAppearanceReview": "Verify actual native transparent glass/water and complete wet volume; do not publish or activate with stale historical art bounds.",
+  "Entries": {
+    "AquariumTank_SmallFresh": {
+      "ExactGLBSHA256": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+      "NativeTemplateCandidateOnly": "AquariumTank_SmallFresh",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -4.050000190734863,
+          0.0,
+          -2.55400013923645
+        ],
+        [
+          4.050000190734863,
+          5.700000286102295,
+          2.5
+        ]
+      ],
+      "MeshLeafCount": 14,
+      "GLBBytes": 203372,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -4.03249979019165,
+                0.25999999046325684,
+                -2.4860000610351562
+              ],
+              [
+                4.03249979019165,
+                5.65500020980835,
+                2.482499837875366
+              ]
+            ],
+            "Triangles": 172,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -4.050000190734863,
+                0.0,
+                -2.5
+              ],
+              [
+                4.050000190734863,
+                0.28999999165534973,
+                2.5
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassClear": [
+          {
+            "NativeMaterialName": "GlassClear",
+            "ActualRootOrientedBounds": [
+              [
+                -3.9549999237060547,
+                1.1799999475479126,
+                -2.4049999713897705
+              ],
+              [
+                3.9549999237060547,
+                5.550000190734863,
+                2.4049999713897705
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_Honeywood": [
+          {
+            "NativeMaterialName": "Honeywood",
+            "ActualRootOrientedBounds": [
+              [
+                -4.034999847412109,
+                0.23999999463558197,
+                -2.484999895095825
+              ],
+              [
+                4.034999847412109,
+                1.149999976158142,
+                2.484999895095825
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Leaf": [
+          {
+            "NativeMaterialName": "Leaf",
+            "ActualRootOrientedBounds": [
+              [
+                -3.114000082015991,
+                1.0800000429153442,
+                -0.982178807258606
+              ],
+              [
+                2.941999912261963,
+                2.799999952316284,
+                2.3389999866485596
+              ]
+            ],
+            "Triangles": 80,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_LeafBright": [
+          {
+            "NativeMaterialName": "LeafBright",
+            "ActualRootOrientedBounds": [
+              [
+                -2.8940000534057617,
+                1.0800000429153442,
+                -0.8898587822914124
+              ],
+              [
+                2.872000217437744,
+                2.8299999237060547,
+                2.3389999866485596
+              ]
+            ],
+            "Triangles": 80,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_OakEdge": [
+          {
+            "NativeMaterialName": "OakEdge",
+            "ActualRootOrientedBounds": [
+              [
+                -4.024999618530273,
+                0.3449999690055847,
+                -2.5374999046325684
+              ],
+              [
+                4.024999618530273,
+                0.8949999809265137,
+                1.6000001430511475
+              ]
+            ],
+            "Triangles": 432,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_RiverPebblePale": [
+          {
+            "NativeMaterialName": "RiverPebblePale",
+            "ActualRootOrientedBounds": [
+              [
+                -2.676816463470459,
+                1.1099998950958252,
+                -1.2999544143676758
+              ],
+              [
+                2.7801854610443115,
+                1.312000036239624,
+                1.5504662990570068
+              ]
+            ],
+            "Triangles": 240,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Sand": [
+          {
+            "NativeMaterialName": "Sand",
+            "ActualRootOrientedBounds": [
+              [
+                -3.799999952316284,
+                0.9200000166893005,
+                -2.2699999809265137
+              ],
+              [
+                3.799999952316284,
+                1.0800000429153442,
+                2.2699999809265137
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_SandDune": [
+          {
+            "NativeMaterialName": "SandDune",
+            "ActualRootOrientedBounds": [
+              [
+                -3.480125665664673,
+                1.0750000476837158,
+                -1.6123408079147339
+              ],
+              [
+                3.3885140419006348,
+                1.2549999952316284,
+                1.762181282043457
+              ]
+            ],
+            "Triangles": 124,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Stone": [
+          {
+            "NativeMaterialName": "Stone",
+            "ActualRootOrientedBounds": [
+              [
+                -2.3530521392822266,
+                1.0199999809265137,
+                -0.9990894794464111
+              ],
+              [
+                2.649052381515503,
+                1.2000000476837158,
+                1.3390896320343018
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -2.925772190093994,
+                1.0099999904632568,
+                -1.4088486433029175
+              ],
+              [
+                2.532233953475952,
+                1.312000036239624,
+                1.340000033378601
+              ]
+            ],
+            "Triangles": 360,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Teal": [
+          {
+            "NativeMaterialName": "Teal",
+            "ActualRootOrientedBounds": [
+              [
+                -4.050000190734863,
+                0.45500001311302185,
+                -2.55400013923645
+              ],
+              [
+                4.050000190734863,
+                5.700000286102295,
+                2.499999761581421
+              ]
+            ],
+            "Triangles": 668,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -3.799999952316284,
+                5.539999961853027,
+                -2.265000104904175
+              ],
+              [
+                3.799999952316284,
+                5.539999961853027,
+                2.265000104904175
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_SmallFresh_LOD1": {
+      "ExactGLBSHA256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+      "NativeTemplateCandidateOnly": "AquariumTank_SmallFresh_LOD1",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -4.050000190734863,
+          0.0,
+          -2.55400013923645
+        ],
+        [
+          4.050000190734863,
+          5.700000286102295,
+          2.5
+        ]
+      ],
+      "MeshLeafCount": 13,
+      "GLBBytes": 102564,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -4.03249979019165,
+                0.25999999046325684,
+                -2.4860000610351562
+              ],
+              [
+                4.03249979019165,
+                5.65500020980835,
+                2.482499837875366
+              ]
+            ],
+            "Triangles": 108,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -4.050000190734863,
+                0.0,
+                -2.5
+              ],
+              [
+                4.050000190734863,
+                0.28999999165534973,
+                2.5
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassClear": [
+          {
+            "NativeMaterialName": "GlassClear",
+            "ActualRootOrientedBounds": [
+              [
+                -3.9549999237060547,
+                1.1799999475479126,
+                -2.4049999713897705
+              ],
+              [
+                3.9549999237060547,
+                5.550000190734863,
+                2.4049999713897705
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_Honeywood": [
+          {
+            "NativeMaterialName": "Honeywood",
+            "ActualRootOrientedBounds": [
+              [
+                -4.034999847412109,
+                0.23999999463558197,
+                -2.484999895095825
+              ],
+              [
+                4.034999847412109,
+                1.149999976158142,
+                2.484999895095825
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Leaf": [
+          {
+            "NativeMaterialName": "Leaf",
+            "ActualRootOrientedBounds": [
+              [
+                -3.114000082015991,
+                1.0800000429153442,
+                -0.982178807258606
+              ],
+              [
+                2.941999912261963,
+                2.7899999618530273,
+                2.3389999866485596
+              ]
+            ],
+            "Triangles": 56,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_LeafBright": [
+          {
+            "NativeMaterialName": "LeafBright",
+            "ActualRootOrientedBounds": [
+              [
+                -2.8940000534057617,
+                1.0800000429153442,
+                -0.8898587822914124
+              ],
+              [
+                2.872000217437744,
+                2.8299999237060547,
+                2.3389999866485596
+              ]
+            ],
+            "Triangles": 48,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_OakEdge": [
+          {
+            "NativeMaterialName": "OakEdge",
+            "ActualRootOrientedBounds": [
+              [
+                -4.024999618530273,
+                0.3449999690055847,
+                -2.5374999046325684
+              ],
+              [
+                4.024999618530273,
+                0.8949999809265137,
+                1.6000001430511475
+              ]
+            ],
+            "Triangles": 176,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_RiverPebblePale": [
+          {
+            "NativeMaterialName": "RiverPebblePale",
+            "ActualRootOrientedBounds": [
+              [
+                -2.372087240219116,
+                1.1099998950958252,
+                -1.2999544143676758
+              ],
+              [
+                2.7801854610443115,
+                1.312000036239624,
+                1.4573824405670166
+              ]
+            ],
+            "Triangles": 80,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Sand": [
+          {
+            "NativeMaterialName": "Sand",
+            "ActualRootOrientedBounds": [
+              [
+                -3.799999952316284,
+                0.9200000166893005,
+                -2.2699999809265137
+              ],
+              [
+                3.799999952316284,
+                1.0800000429153442,
+                2.2699999809265137
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_SandDune": [
+          {
+            "NativeMaterialName": "SandDune",
+            "ActualRootOrientedBounds": [
+              [
+                -3.4885499477386475,
+                1.0750000476837158,
+                -1.6025800704956055
+              ],
+              [
+                3.3885140419006348,
+                1.2549999952316284,
+                1.7675777673721313
+              ]
+            ],
+            "Triangles": 76,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -2.925772190093994,
+                1.0099999904632568,
+                -1.153115153312683
+              ],
+              [
+                2.511676549911499,
+                1.2760000228881836,
+                1.3041536808013916
+              ]
+            ],
+            "Triangles": 100,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Teal": [
+          {
+            "NativeMaterialName": "Teal",
+            "ActualRootOrientedBounds": [
+              [
+                -4.050000190734863,
+                0.45500001311302185,
+                -2.55400013923645
+              ],
+              [
+                4.050000190734863,
+                5.700000286102295,
+                2.499999761581421
+              ]
+            ],
+            "Triangles": 348,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -3.799999952316284,
+                5.539999961853027,
+                -2.265000104904175
+              ],
+              [
+                3.799999952316284,
+                5.539999961853027,
+                2.265000104904175
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_MediumFresh": {
+      "ExactGLBSHA256": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b",
+      "NativeTemplateCandidateOnly": "AquariumTank_MediumFresh",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "MeshLeafCount": 14,
+      "GLBBytes": 211404,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -5.224999904632568,
+                0.23000000417232513,
+                -2.9700000286102295
+              ],
+              [
+                5.224999904632568,
+                1.1299999952316284,
+                2.9700000286102295
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.0,
+                -3.0199999809265137
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 584,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassClear": [
+          {
+            "NativeMaterialName": "GlassClear",
+            "ActualRootOrientedBounds": [
+              [
+                -5.15500020980835,
+                1.1799999475479126,
+                -2.9049999713897705
+              ],
+              [
+                5.15500020980835,
+                6.650000095367432,
+                2.9049999713897705
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_Honeywood": [
+          {
+            "NativeMaterialName": "Honeywood",
+            "ActualRootOrientedBounds": [
+              [
+                -3.569999933242798,
+                0.304999977350235,
+                -2.9800000190734863
+              ],
+              [
+                3.569999933242798,
+                0.9750000238418579,
+                -2.8299999237060547
+              ]
+            ],
+            "Triangles": 108,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Leaf": [
+          {
+            "NativeMaterialName": "Leaf",
+            "ActualRootOrientedBounds": [
+              [
+                -3.930000066757202,
+                1.0800000429153442,
+                -1.3013333082199097
+              ],
+              [
+                3.7100000381469727,
+                3.130000114440918,
+                2.8389999866485596
+              ]
+            ],
+            "Triangles": 96,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_LeafBright": [
+          {
+            "NativeMaterialName": "LeafBright",
+            "ActualRootOrientedBounds": [
+              [
+                -3.7100000381469727,
+                1.0800000429153442,
+                -1.2582138776779175
+              ],
+              [
+                3.6399998664855957,
+                3.1600000858306885,
+                2.8389999866485596
+              ]
+            ],
+            "Triangles": 96,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Mint": [
+          {
+            "NativeMaterialName": "Mint",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.35499998927116394,
+                -3.0
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 344,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Pearl": [
+          {
+            "NativeMaterialName": "Pearl",
+            "ActualRootOrientedBounds": [
+              [
+                -5.21999979019165,
+                6.650000095367432,
+                -2.9700000286102295
+              ],
+              [
+                5.21999979019165,
+                6.760000228881836,
+                2.9700000286102295
+              ]
+            ],
+            "Triangles": 64,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_RiverPebblePale": [
+          {
+            "NativeMaterialName": "RiverPebblePale",
+            "ActualRootOrientedBounds": [
+              [
+                -3.477904796600342,
+                1.1099998950958252,
+                -1.5946367979049683
+              ],
+              [
+                3.5046792030334473,
+                1.312000036239624,
+                1.3954540491104126
+              ]
+            ],
+            "Triangles": 360,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Sand": [
+          {
+            "NativeMaterialName": "Sand",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                0.9200000166893005,
+                -2.7699999809265137
+              ],
+              [
+                5.0,
+                1.0800000429153442,
+                2.7699999809265137
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_SandDune": [
+          {
+            "NativeMaterialName": "SandDune",
+            "ActualRootOrientedBounds": [
+              [
+                -4.678595542907715,
+                1.0750000476837158,
+                -1.9803961515426636
+              ],
+              [
+                4.309876441955566,
+                1.2549999952316284,
+                2.0377986431121826
+              ]
+            ],
+            "Triangles": 186,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Stone": [
+          {
+            "NativeMaterialName": "Stone",
+            "ActualRootOrientedBounds": [
+              [
+                -3.0970520973205566,
+                1.0199999809265137,
+                -1.199089527130127
+              ],
+              [
+                3.2970526218414307,
+                1.2000000476837158,
+                1.5590896606445312
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -3.9237942695617676,
+                1.0099999904632568,
+                -1.849643349647522
+              ],
+              [
+                3.4065284729003906,
+                1.312000036239624,
+                1.6982442140579224
+              ]
+            ],
+            "Triangles": 420,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                6.639999866485596,
+                -2.765000104904175
+              ],
+              [
+                5.0,
+                6.639999866485596,
+                2.765000104904175
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_MediumFresh_LOD1": {
+      "ExactGLBSHA256": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf",
+      "NativeTemplateCandidateOnly": "AquariumTank_MediumFresh_LOD1",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "MeshLeafCount": 13,
+      "GLBBytes": 103732,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -5.224999904632568,
+                0.23000000417232513,
+                -2.9700000286102295
+              ],
+              [
+                5.224999904632568,
+                1.1299999952316284,
+                2.9700000286102295
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.0,
+                -3.0199999809265137
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 264,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassClear": [
+          {
+            "NativeMaterialName": "GlassClear",
+            "ActualRootOrientedBounds": [
+              [
+                -5.15500020980835,
+                1.1799999475479126,
+                -2.9049999713897705
+              ],
+              [
+                5.15500020980835,
+                6.650000095367432,
+                2.9049999713897705
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_Honeywood": [
+          {
+            "NativeMaterialName": "Honeywood",
+            "ActualRootOrientedBounds": [
+              [
+                -3.569999933242798,
+                0.304999977350235,
+                -2.9800000190734863
+              ],
+              [
+                3.569999933242798,
+                0.9750000238418579,
+                -2.8299999237060547
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Leaf": [
+          {
+            "NativeMaterialName": "Leaf",
+            "ActualRootOrientedBounds": [
+              [
+                -3.930000066757202,
+                1.0800000429153442,
+                -1.3013333082199097
+              ],
+              [
+                3.7100000381469727,
+                3.119999885559082,
+                2.8389999866485596
+              ]
+            ],
+            "Triangles": 64,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_LeafBright": [
+          {
+            "NativeMaterialName": "LeafBright",
+            "ActualRootOrientedBounds": [
+              [
+                -3.7100000381469727,
+                1.0800000429153442,
+                -1.2582138776779175
+              ],
+              [
+                3.6399998664855957,
+                3.1600000858306885,
+                2.8389999866485596
+              ]
+            ],
+            "Triangles": 56,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Mint": [
+          {
+            "NativeMaterialName": "Mint",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.35499998927116394,
+                -3.0
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 216,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Pearl": [
+          {
+            "NativeMaterialName": "Pearl",
+            "ActualRootOrientedBounds": [
+              [
+                -5.21999979019165,
+                6.650000095367432,
+                -2.9700000286102295
+              ],
+              [
+                5.21999979019165,
+                6.760000228881836,
+                2.9700000286102295
+              ]
+            ],
+            "Triangles": 64,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_RiverPebblePale": [
+          {
+            "NativeMaterialName": "RiverPebblePale",
+            "ActualRootOrientedBounds": [
+              [
+                -3.3781845569610596,
+                1.1099998950958252,
+                -1.5696512460708618
+              ],
+              [
+                3.0248680114746094,
+                1.312000036239624,
+                1.3724485635757446
+              ]
+            ],
+            "Triangles": 120,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Sand": [
+          {
+            "NativeMaterialName": "Sand",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                0.9200000166893005,
+                -2.7699999809265137
+              ],
+              [
+                5.0,
+                1.0800000429153442,
+                2.7699999809265137
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_SandDune": [
+          {
+            "NativeMaterialName": "SandDune",
+            "ActualRootOrientedBounds": [
+              [
+                -4.657966136932373,
+                1.0750000476837158,
+                -1.9661966562271118
+              ],
+              [
+                4.184640884399414,
+                1.2549999952316284,
+                2.052278757095337
+              ]
+            ],
+            "Triangles": 114,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -3.9237942695617676,
+                1.0099999904632568,
+                -1.353115200996399
+              ],
+              [
+                3.4065284729003906,
+                1.2760000228881836,
+                1.6982442140579224
+              ]
+            ],
+            "Triangles": 120,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                6.639999866485596,
+                -2.765000104904175
+              ],
+              [
+                5.0,
+                6.639999866485596,
+                2.765000104904175
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_SaltReef": {
+      "ExactGLBSHA256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+      "NativeTemplateCandidateOnly": "AquariumTank_SaltReef",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "MeshLeafCount": 14,
+      "GLBBytes": 215500,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Coral": [
+          {
+            "NativeMaterialName": "Coral",
+            "ActualRootOrientedBounds": [
+              [
+                -4.045000076293945,
+                0.4649999737739563,
+                -3.015000104904175
+              ],
+              [
+                4.045000076293945,
+                0.8349999785423279,
+                -2.9049999713897705
+              ]
+            ],
+            "Triangles": 216,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassSea": [
+          {
+            "NativeMaterialName": "GlassSea",
+            "ActualRootOrientedBounds": [
+              [
+                -5.15500020980835,
+                1.1799999475479126,
+                -2.9049999713897705
+              ],
+              [
+                5.15500020980835,
+                6.650000095367432,
+                2.9049999713897705
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_MarineBlue": [
+          {
+            "NativeMaterialName": "MarineBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.23000000417232513,
+                -3.0
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 492,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Navy": [
+          {
+            "NativeMaterialName": "Navy",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.0,
+                -3.0
+              ],
+              [
+                5.25,
+                0.27000001072883606,
+                3.0
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_OceanBlue": [
+          {
+            "NativeMaterialName": "OceanBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                1.149999976158142,
+                -3.0
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 128,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Pearl": [
+          {
+            "NativeMaterialName": "Pearl",
+            "ActualRootOrientedBounds": [
+              [
+                -5.235000133514404,
+                0.4449999928474426,
+                -3.0199999809265137
+              ],
+              [
+                5.235000133514404,
+                6.760000228881836,
+                2.984999895095825
+              ]
+            ],
+            "Triangles": 320,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefOrange": [
+          {
+            "NativeMaterialName": "ReefOrange",
+            "ActualRootOrientedBounds": [
+              [
+                -4.191527366638184,
+                1.0700000524520874,
+                -1.4304858446121216
+              ],
+              [
+                3.6532809734344482,
+                2.565999984741211,
+                2.8279998302459717
+              ]
+            ],
+            "Triangles": 88,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefRose": [
+          {
+            "NativeMaterialName": "ReefRose",
+            "ActualRootOrientedBounds": [
+              [
+                -3.233222484588623,
+                1.0700000524520874,
+                -1.3450723886489868
+              ],
+              [
+                3.7715272903442383,
+                2.565999984741211,
+                2.8279998302459717
+              ]
+            ],
+            "Triangles": 64,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefSand": [
+          {
+            "NativeMaterialName": "ReefSand",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                0.9200000166893005,
+                -2.7699999809265137
+              ],
+              [
+                5.0,
+                1.0800000429153442,
+                2.7699999809265137
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefShale": [
+          {
+            "NativeMaterialName": "ReefShale",
+            "ActualRootOrientedBounds": [
+              [
+                -4.6061835289001465,
+                1.0750000476837158,
+                -2.0886459350585938
+              ],
+              [
+                4.725027561187744,
+                1.3119999170303345,
+                1.9896771907806396
+              ]
+            ],
+            "Triangles": 366,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefTurq": [
+          {
+            "NativeMaterialName": "ReefTurq",
+            "ActualRootOrientedBounds": [
+              [
+                -3.411268949508667,
+                1.0700000524520874,
+                -1.2288159132003784
+              ],
+              [
+                3.5725743770599365,
+                2.565999984741211,
+                2.8279998302459717
+              ]
+            ],
+            "Triangles": 64,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Stone": [
+          {
+            "NativeMaterialName": "Stone",
+            "ActualRootOrientedBounds": [
+              [
+                -3.0970520973205566,
+                1.0199999809265137,
+                -1.199089527130127
+              ],
+              [
+                3.2970526218414307,
+                1.2000000476837158,
+                1.5590896606445312
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -3.6316189765930176,
+                1.0099999904632568,
+                -1.6821595430374146
+              ],
+              [
+                3.753915786743164,
+                1.312000036239624,
+                1.9050471782684326
+              ]
+            ],
+            "Triangles": 600,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterSalt": [
+          {
+            "NativeMaterialName": "WaterSalt",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                6.639999866485596,
+                -2.765000104904175
+              ],
+              [
+                5.0,
+                6.639999866485596,
+                2.765000104904175
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_SaltReef_LOD1": {
+      "ExactGLBSHA256": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca",
+      "NativeTemplateCandidateOnly": "AquariumTank_SaltReef_LOD1",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "MeshLeafCount": 13,
+      "GLBBytes": 106148,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Coral": [
+          {
+            "NativeMaterialName": "Coral",
+            "ActualRootOrientedBounds": [
+              [
+                -4.045000076293945,
+                0.4649999737739563,
+                -3.015000104904175
+              ],
+              [
+                4.045000076293945,
+                0.8349999785423279,
+                -2.9049999713897705
+              ]
+            ],
+            "Triangles": 88,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassSea": [
+          {
+            "NativeMaterialName": "GlassSea",
+            "ActualRootOrientedBounds": [
+              [
+                -5.15500020980835,
+                1.1799999475479126,
+                -2.9049999713897705
+              ],
+              [
+                5.15500020980835,
+                6.650000095367432,
+                2.9049999713897705
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_MarineBlue": [
+          {
+            "NativeMaterialName": "MarineBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.23000000417232513,
+                -3.0
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 236,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Navy": [
+          {
+            "NativeMaterialName": "Navy",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                0.0,
+                -3.0
+              ],
+              [
+                5.25,
+                0.27000001072883606,
+                3.0
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_OceanBlue": [
+          {
+            "NativeMaterialName": "OceanBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -5.25,
+                1.149999976158142,
+                -3.0
+              ],
+              [
+                5.25,
+                6.800000190734863,
+                3.0
+              ]
+            ],
+            "Triangles": 128,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Pearl": [
+          {
+            "NativeMaterialName": "Pearl",
+            "ActualRootOrientedBounds": [
+              [
+                -5.235000133514404,
+                0.4449999928474426,
+                -3.0199999809265137
+              ],
+              [
+                5.235000133514404,
+                6.760000228881836,
+                2.984999895095825
+              ]
+            ],
+            "Triangles": 192,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefOrange": [
+          {
+            "NativeMaterialName": "ReefOrange",
+            "ActualRootOrientedBounds": [
+              [
+                -4.191527366638184,
+                1.0700000524520874,
+                -1.4304858446121216
+              ],
+              [
+                3.25292706489563,
+                2.565999984741211,
+                2.8279998302459717
+              ]
+            ],
+            "Triangles": 48,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefRose": [
+          {
+            "NativeMaterialName": "ReefRose",
+            "ActualRootOrientedBounds": [
+              [
+                -3.233222484588623,
+                1.0700000524520874,
+                -1.3450723886489868
+              ],
+              [
+                3.4198544025421143,
+                2.565999984741211,
+                2.8279998302459717
+              ]
+            ],
+            "Triangles": 48,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefSand": [
+          {
+            "NativeMaterialName": "ReefSand",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                0.9200000166893005,
+                -2.7699999809265137
+              ],
+              [
+                5.0,
+                1.0800000429153442,
+                2.7699999809265137
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefShale": [
+          {
+            "NativeMaterialName": "ReefShale",
+            "ActualRootOrientedBounds": [
+              [
+                -4.610493183135986,
+                1.0750000476837158,
+                -2.0776188373565674
+              ],
+              [
+                4.5964436531066895,
+                1.275999903678894,
+                2.000941514968872
+              ]
+            ],
+            "Triangles": 174,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_ReefTurq": [
+          {
+            "NativeMaterialName": "ReefTurq",
+            "ActualRootOrientedBounds": [
+              [
+                0.11347264796495438,
+                1.0700000524520874,
+                2.753999948501587
+              ],
+              [
+                0.8550000190734863,
+                2.565999984741211,
+                2.8279998302459717
+              ]
+            ],
+            "Triangles": 24,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -3.609192371368408,
+                1.0099999904632568,
+                -1.6527410745620728
+              ],
+              [
+                3.3951878547668457,
+                1.312000036239624,
+                1.6599959135055542
+              ]
+            ],
+            "Triangles": 180,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterSalt": [
+          {
+            "NativeMaterialName": "WaterSalt",
+            "ActualRootOrientedBounds": [
+              [
+                -5.0,
+                6.639999866485596,
+                -2.765000104904175
+              ],
+              [
+                5.0,
+                6.639999866485596,
+                2.765000104904175
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_RiverLong": {
+      "ExactGLBSHA256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+      "NativeTemplateCandidateOnly": "AquariumTank_RiverLong",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -6.900000095367432,
+          0.0,
+          -4.296999931335449
+        ],
+        [
+          6.900000095367432,
+          7.400000095367432,
+          4.25
+        ]
+      ],
+      "MeshLeafCount": 14,
+      "GLBBytes": 210692,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -5.381999969482422,
+                0.33500000834465027,
+                -4.25
+              ],
+              [
+                5.381999969482422,
+                1.0049999952316284,
+                -4.109999656677246
+              ]
+            ],
+            "Triangles": 108,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -6.900000095367432,
+                1.149999976158142,
+                -4.25
+              ],
+              [
+                6.900000095367432,
+                7.400000095367432,
+                4.25
+              ]
+            ],
+            "Triangles": 128,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassClear": [
+          {
+            "NativeMaterialName": "GlassClear",
+            "ActualRootOrientedBounds": [
+              [
+                -6.804999828338623,
+                1.1799999475479126,
+                -4.15500020980835
+              ],
+              [
+                6.804999828338623,
+                7.25,
+                4.15500020980835
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_Honeywood": [
+          {
+            "NativeMaterialName": "Honeywood",
+            "ActualRootOrientedBounds": [
+              [
+                -6.885000228881836,
+                0.25,
+                -4.235000133514404
+              ],
+              [
+                6.885000228881836,
+                7.400000095367432,
+                4.235000133514404
+              ]
+            ],
+            "Triangles": 540,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Leaf": [
+          {
+            "NativeMaterialName": "Leaf",
+            "ActualRootOrientedBounds": [
+              [
+                -5.991000175476074,
+                0.33500000834465027,
+                -4.220000267028809
+              ],
+              [
+                5.990999698638916,
+                2.7799999713897705,
+                4.089000701904297
+              ]
+            ],
+            "Triangles": 312,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_LeafBright": [
+          {
+            "NativeMaterialName": "LeafBright",
+            "ActualRootOrientedBounds": [
+              [
+                -4.638999938964844,
+                1.0800000429153442,
+                -1.7892452478408813
+              ],
+              [
+                5.1020002365112305,
+                2.890000104904175,
+                4.089000225067139
+              ]
+            ],
+            "Triangles": 96,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_OakEdge": [
+          {
+            "NativeMaterialName": "OakEdge",
+            "ActualRootOrientedBounds": [
+              [
+                -4.623000144958496,
+                0.5649999976158142,
+                -4.296999931335449
+              ],
+              [
+                4.623000144958496,
+                0.73499995470047,
+                -4.2170000076293945
+              ]
+            ],
+            "Triangles": 108,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_RiverPebblePale": [
+          {
+            "NativeMaterialName": "RiverPebblePale",
+            "ActualRootOrientedBounds": [
+              [
+                -4.732687950134277,
+                1.1099998950958252,
+                -3.03909969329834
+              ],
+              [
+                3.5425941944122314,
+                1.312000036239624,
+                2.633816719055176
+              ]
+            ],
+            "Triangles": 360,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Sand": [
+          {
+            "NativeMaterialName": "Sand",
+            "ActualRootOrientedBounds": [
+              [
+                -6.650000095367432,
+                0.9200000166893005,
+                -4.019999980926514
+              ],
+              [
+                6.650000095367432,
+                1.0800000429153442,
+                4.019999980926514
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_SandDune": [
+          {
+            "NativeMaterialName": "SandDune",
+            "ActualRootOrientedBounds": [
+              [
+                -6.079631805419922,
+                1.0750000476837158,
+                -3.3700613975524902
+              ],
+              [
+                4.522083759307861,
+                1.2549999952316284,
+                3.002370595932007
+              ]
+            ],
+            "Triangles": 186,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Stone": [
+          {
+            "NativeMaterialName": "Stone",
+            "ActualRootOrientedBounds": [
+              [
+                -4.120052337646484,
+                1.0199999809265137,
+                -1.699089765548706
+              ],
+              [
+                4.188051700592041,
+                1.2000000476837158,
+                2.1090896129608154
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneDark": [
+          {
+            "NativeMaterialName": "StoneDark",
+            "ActualRootOrientedBounds": [
+              [
+                -6.900000095367432,
+                0.0,
+                -4.25
+              ],
+              [
+                6.900000095367432,
+                0.28999999165534973,
+                4.25
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -5.172998428344727,
+                1.0099999904632568,
+                -2.9538817405700684
+              ],
+              [
+                4.071233749389648,
+                1.312000036239624,
+                2.109999895095825
+              ]
+            ],
+            "Triangles": 420,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -6.650000095367432,
+                7.239999771118164,
+                -4.014999866485596
+              ],
+              [
+                6.650000095367432,
+                7.239999771118164,
+                4.014999866485596
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_RiverLong_LOD1": {
+      "ExactGLBSHA256": "6779ab2bf65899ece660ec28cf463cf54bc3c7272df6ba33f86ac0114dff5814",
+      "NativeTemplateCandidateOnly": "AquariumTank_RiverLong_LOD1",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -6.900000095367432,
+          0.0,
+          -4.296999931335449
+        ],
+        [
+          6.900000095367432,
+          7.400000095367432,
+          4.25
+        ]
+      ],
+      "MeshLeafCount": 13,
+      "GLBBytes": 100948,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -5.381999969482422,
+                0.33500000834465027,
+                -4.25
+              ],
+              [
+                5.381999969482422,
+                1.0049999952316284,
+                -4.109999656677246
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -6.900000095367432,
+                1.149999976158142,
+                -4.25
+              ],
+              [
+                6.900000095367432,
+                7.400000095367432,
+                4.25
+              ]
+            ],
+            "Triangles": 128,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassClear": [
+          {
+            "NativeMaterialName": "GlassClear",
+            "ActualRootOrientedBounds": [
+              [
+                -6.804999828338623,
+                1.1799999475479126,
+                -4.15500020980835
+              ],
+              [
+                6.804999828338623,
+                7.25,
+                4.15500020980835
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_Honeywood": [
+          {
+            "NativeMaterialName": "Honeywood",
+            "ActualRootOrientedBounds": [
+              [
+                -6.885000228881836,
+                0.25,
+                -4.235000133514404
+              ],
+              [
+                6.885000228881836,
+                7.400000095367432,
+                4.235000133514404
+              ]
+            ],
+            "Triangles": 284,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Leaf": [
+          {
+            "NativeMaterialName": "Leaf",
+            "ActualRootOrientedBounds": [
+              [
+                -5.991000175476074,
+                0.33500000834465027,
+                -4.220000267028809
+              ],
+              [
+                5.990999698638916,
+                2.559999942779541,
+                4.089000701904297
+              ]
+            ],
+            "Triangles": 136,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_LeafBright": [
+          {
+            "NativeMaterialName": "LeafBright",
+            "ActualRootOrientedBounds": [
+              [
+                -4.638999938964844,
+                1.0800000429153442,
+                -1.7892452478408813
+              ],
+              [
+                4.086999893188477,
+                2.6700000762939453,
+                4.089000225067139
+              ]
+            ],
+            "Triangles": 48,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_OakEdge": [
+          {
+            "NativeMaterialName": "OakEdge",
+            "ActualRootOrientedBounds": [
+              [
+                -4.623000144958496,
+                0.5649999976158142,
+                -4.296999931335449
+              ],
+              [
+                4.623000144958496,
+                0.73499995470047,
+                -4.2170000076293945
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_RiverPebblePale": [
+          {
+            "NativeMaterialName": "RiverPebblePale",
+            "ActualRootOrientedBounds": [
+              [
+                -4.034757137298584,
+                1.1099998950958252,
+                -3.03909969329834
+              ],
+              [
+                3.2241032123565674,
+                1.312000036239624,
+                2.5576982498168945
+              ]
+            ],
+            "Triangles": 120,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Sand": [
+          {
+            "NativeMaterialName": "Sand",
+            "ActualRootOrientedBounds": [
+              [
+                -6.650000095367432,
+                0.9200000166893005,
+                -4.019999980926514
+              ],
+              [
+                6.650000095367432,
+                1.0800000429153442,
+                4.019999980926514
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_SandDune": [
+          {
+            "NativeMaterialName": "SandDune",
+            "ActualRootOrientedBounds": [
+              [
+                -6.1013994216918945,
+                1.0750000476837158,
+                -3.3514392375946045
+              ],
+              [
+                4.522083759307861,
+                1.2549999952316284,
+                3.00447940826416
+              ]
+            ],
+            "Triangles": 114,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneDark": [
+          {
+            "NativeMaterialName": "StoneDark",
+            "ActualRootOrientedBounds": [
+              [
+                -6.900000095367432,
+                0.0,
+                -4.25
+              ],
+              [
+                6.900000095367432,
+                0.28999999165534973,
+                4.25
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneLight": [
+          {
+            "NativeMaterialName": "StoneLight",
+            "ActualRootOrientedBounds": [
+              [
+                -5.172998428344727,
+                1.0099999904632568,
+                -1.853115439414978
+              ],
+              [
+                4.050676345825195,
+                1.2760000228881836,
+                2.0741536617279053
+              ]
+            ],
+            "Triangles": 120,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -6.650000095367432,
+                7.239999771118164,
+                -4.014999866485596
+              ],
+              [
+                6.650000095367432,
+                7.239999771118164,
+                4.014999866485596
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_DeepDome": {
+      "ExactGLBSHA256": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8",
+      "NativeTemplateCandidateOnly": "AquariumTank_DeepDome",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -7.099999904632568,
+          0.0,
+          -4.535000324249268
+        ],
+        [
+          7.099999904632568,
+          8.899999618530273,
+          4.5
+        ]
+      ],
+      "MeshLeafCount": 13,
+      "GLBBytes": 232796,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_DeepBlue": [
+          {
+            "NativeMaterialName": "DeepBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -5.243000030517578,
+                1.0,
+                -3.0054430961608887
+              ],
+              [
+                5.2432661056518555,
+                3.400330066680908,
+                4.327001094818115
+              ]
+            ],
+            "Triangles": 440,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepSiltRidge": [
+          {
+            "NativeMaterialName": "DeepSiltRidge",
+            "ActualRootOrientedBounds": [
+              [
+                -6.384961128234863,
+                1.0750000476837158,
+                -3.2634854316711426
+              ],
+              [
+                6.248476028442383,
+                1.2549999952316284,
+                3.2619264125823975
+              ]
+            ],
+            "Triangles": 186,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -4.544000148773193,
+                0.19499999284744263,
+                -4.535000324249268
+              ],
+              [
+                4.544000148773193,
+                0.9649999737739563,
+                -4.394999980926514
+              ]
+            ],
+            "Triangles": 108,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassDeep": [
+          {
+            "NativeMaterialName": "GlassDeep",
+            "ActualRootOrientedBounds": [
+              [
+                -7.005000114440918,
+                1.1799999475479126,
+                -4.40500020980835
+              ],
+              [
+                7.005000114440918,
+                8.75,
+                4.40500020980835
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_GlowMint": [
+          {
+            "NativeMaterialName": "GlowMint",
+            "ActualRootOrientedBounds": [
+              [
+                -5.627999782562256,
+                1.0,
+                -1.5029293298721313
+              ],
+              [
+                5.059999942779541,
+                3.5810000896453857,
+                4.327000141143799
+              ]
+            ],
+            "Triangles": 96,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Navy": [
+          {
+            "NativeMaterialName": "Navy",
+            "ActualRootOrientedBounds": [
+              [
+                -7.099999904632568,
+                0.0,
+                -4.5
+              ],
+              [
+                7.099999904632568,
+                0.3100000023841858,
+                4.5
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_PressureGrey": [
+          {
+            "NativeMaterialName": "PressureGrey",
+            "ActualRootOrientedBounds": [
+              [
+                -7.090000152587891,
+                1.2699999809265137,
+                -4.489999771118164
+              ],
+              [
+                7.090000152587891,
+                8.899999618530273,
+                4.489999771118164
+              ]
+            ],
+            "Triangles": 428,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Silt": [
+          {
+            "NativeMaterialName": "Silt",
+            "ActualRootOrientedBounds": [
+              [
+                -6.849999904632568,
+                0.9200000166893005,
+                -4.269999980926514
+              ],
+              [
+                6.849999904632568,
+                1.0800000429153442,
+                4.269999980926514
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Slate": [
+          {
+            "NativeMaterialName": "Slate",
+            "ActualRootOrientedBounds": [
+              [
+                -7.070000171661377,
+                0.25,
+                -4.46999979019165
+              ],
+              [
+                7.070000171661377,
+                8.899999618530273,
+                4.46999979019165
+              ]
+            ],
+            "Triangles": 476,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Stone": [
+          {
+            "NativeMaterialName": "Stone",
+            "ActualRootOrientedBounds": [
+              [
+                -4.244052410125732,
+                1.0199999809265137,
+                -1.7990894317626953
+              ],
+              [
+                4.296051979064941,
+                1.2000000476837158,
+                2.2190895080566406
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneDark": [
+          {
+            "NativeMaterialName": "StoneDark",
+            "ActualRootOrientedBounds": [
+              [
+                -5.408146858215332,
+                1.0099999904632568,
+                -2.5508127212524414
+              ],
+              [
+                5.0187764167785645,
+                1.312000036239624,
+                2.3179850578308105
+              ]
+            ],
+            "Triangles": 420,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Violet": [
+          {
+            "NativeMaterialName": "Violet",
+            "ActualRootOrientedBounds": [
+              [
+                -7.099999904632568,
+                0.3799999952316284,
+                -4.5
+              ],
+              [
+                7.099999904632568,
+                8.899999618530273,
+                4.5
+              ]
+            ],
+            "Triangles": 492,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -6.849999904632568,
+                8.739999771118164,
+                -4.264999866485596
+              ],
+              [
+                6.849999904632568,
+                8.739999771118164,
+                4.264999866485596
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_DeepDome_LOD1": {
+      "ExactGLBSHA256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+      "NativeTemplateCandidateOnly": "AquariumTank_DeepDome_LOD1",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -7.099999904632568,
+          0.0,
+          -4.535000324249268
+        ],
+        [
+          7.099999904632568,
+          8.899999618530273,
+          4.5
+        ]
+      ],
+      "MeshLeafCount": 12,
+      "GLBBytes": 113172,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_DeepBlue": [
+          {
+            "NativeMaterialName": "DeepBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -5.243000030517578,
+                1.0,
+                -3.0054430961608887
+              ],
+              [
+                4.504283905029297,
+                3.400330066680908,
+                4.327000617980957
+              ]
+            ],
+            "Triangles": 160,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepSiltRidge": [
+          {
+            "NativeMaterialName": "DeepSiltRidge",
+            "ActualRootOrientedBounds": [
+              [
+                -6.3997297286987305,
+                1.0750000476837158,
+                -3.2442615032196045
+              ],
+              [
+                6.108948230743408,
+                1.2549999952316284,
+                3.2716400623321533
+              ]
+            ],
+            "Triangles": 114,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -4.544000148773193,
+                0.19499999284744263,
+                -4.535000324249268
+              ],
+              [
+                4.544000148773193,
+                0.9649999737739563,
+                -4.394999980926514
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassDeep": [
+          {
+            "NativeMaterialName": "GlassDeep",
+            "ActualRootOrientedBounds": [
+              [
+                -7.005000114440918,
+                1.1799999475479126,
+                -4.40500020980835
+              ],
+              [
+                7.005000114440918,
+                8.75,
+                4.40500020980835
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_GlowMint": [
+          {
+            "NativeMaterialName": "GlowMint",
+            "ActualRootOrientedBounds": [
+              [
+                -5.627999782562256,
+                1.0,
+                -1.5029293298721313
+              ],
+              [
+                4.390000343322754,
+                3.5810000896453857,
+                4.327000141143799
+              ]
+            ],
+            "Triangles": 56,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Navy": [
+          {
+            "NativeMaterialName": "Navy",
+            "ActualRootOrientedBounds": [
+              [
+                -7.099999904632568,
+                0.0,
+                -4.5
+              ],
+              [
+                7.099999904632568,
+                0.3100000023841858,
+                4.5
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_PressureGrey": [
+          {
+            "NativeMaterialName": "PressureGrey",
+            "ActualRootOrientedBounds": [
+              [
+                -7.090000152587891,
+                1.2699999809265137,
+                -4.489999771118164
+              ],
+              [
+                7.090000152587891,
+                8.899999618530273,
+                4.489999771118164
+              ]
+            ],
+            "Triangles": 236,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Silt": [
+          {
+            "NativeMaterialName": "Silt",
+            "ActualRootOrientedBounds": [
+              [
+                -6.849999904632568,
+                0.9200000166893005,
+                -4.269999980926514
+              ],
+              [
+                6.849999904632568,
+                1.0800000429153442,
+                4.269999980926514
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Slate": [
+          {
+            "NativeMaterialName": "Slate",
+            "ActualRootOrientedBounds": [
+              [
+                -7.070000171661377,
+                0.25,
+                -4.46999979019165
+              ],
+              [
+                7.070000171661377,
+                8.899999618530273,
+                4.46999979019165
+              ]
+            ],
+            "Triangles": 220,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneDark": [
+          {
+            "NativeMaterialName": "StoneDark",
+            "ActualRootOrientedBounds": [
+              [
+                -5.408146858215332,
+                1.0099999904632568,
+                -1.9531152248382568
+              ],
+              [
+                5.0187764167785645,
+                1.2760000228881836,
+                2.3179850578308105
+              ]
+            ],
+            "Triangles": 120,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Violet": [
+          {
+            "NativeMaterialName": "Violet",
+            "ActualRootOrientedBounds": [
+              [
+                -7.099999904632568,
+                0.3799999952316284,
+                -4.5
+              ],
+              [
+                7.099999904632568,
+                8.899999618530273,
+                4.5
+              ]
+            ],
+            "Triangles": 300,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -6.849999904632568,
+                8.739999771118164,
+                -4.264999866485596
+              ],
+              [
+                6.849999904632568,
+                8.739999771118164,
+                4.264999866485596
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_Apex": {
+      "ExactGLBSHA256": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167",
+      "NativeTemplateCandidateOnly": "AquariumTank_Apex",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -9.899999618530273,
+          0.0,
+          -14.170000076293945
+        ],
+        [
+          9.899999618530273,
+          11.200000762939453,
+          14.100000381469727
+        ]
+      ],
+      "MeshLeafCount": 15,
+      "GLBBytes": 254664,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Coral": [
+          {
+            "NativeMaterialName": "Coral",
+            "ActualRootOrientedBounds": [
+              [
+                -9.269999504089355,
+                0.3349999785423279,
+                -14.09000015258789
+              ],
+              [
+                9.270000457763672,
+                1.065000057220459,
+                -13.90999984741211
+              ]
+            ],
+            "Triangles": 216,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -7.326000213623047,
+                0.2750000059604645,
+                -14.13499927520752
+              ],
+              [
+                7.326000213623047,
+                0.9650000333786011,
+                -13.994999885559082
+              ]
+            ],
+            "Triangles": 108,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepBlue": [
+          {
+            "NativeMaterialName": "DeepBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -7.892960071563721,
+                1.0700000524520874,
+                -10.206534385681152
+              ],
+              [
+                8.117959976196289,
+                3.0859999656677246,
+                13.931001663208008
+              ]
+            ],
+            "Triangles": 512,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepSiltRidge": [
+          {
+            "NativeMaterialName": "DeepSiltRidge",
+            "ActualRootOrientedBounds": [
+              [
+                -8.902974128723145,
+                1.0750000476837158,
+                -10.75351619720459
+              ],
+              [
+                8.68251895904541,
+                1.2549999952316284,
+                11.451285362243652
+              ]
+            ],
+            "Triangles": 248,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -9.860000610351562,
+                1.1500000953674316,
+                -13.869999885559082
+              ],
+              [
+                9.860000610351562,
+                11.200000762939453,
+                13.869999885559082
+              ]
+            ],
+            "Triangles": 432,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassDeep": [
+          {
+            "NativeMaterialName": "GlassDeep",
+            "ActualRootOrientedBounds": [
+              [
+                -9.805000305175781,
+                1.1799999475479126,
+                -14.005000114440918
+              ],
+              [
+                9.805000305175781,
+                11.050000190734863,
+                14.005000114440918
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_GlowLilac": [
+          {
+            "NativeMaterialName": "GlowLilac",
+            "ActualRootOrientedBounds": [
+              [
+                -6.831999778747559,
+                1.0700000524520874,
+                13.85099983215332
+              ],
+              [
+                7.51200008392334,
+                3.0859999656677246,
+                13.930999755859375
+              ]
+            ],
+            "Triangles": 32,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Navy": [
+          {
+            "NativeMaterialName": "Navy",
+            "ActualRootOrientedBounds": [
+              [
+                -9.899999618530273,
+                0.0,
+                -14.100000381469727
+              ],
+              [
+                9.899999618530273,
+                0.3499999940395355,
+                14.100000381469727
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_PressureGrey": [
+          {
+            "NativeMaterialName": "PressureGrey",
+            "ActualRootOrientedBounds": [
+              [
+                -9.890000343322754,
+                1.1799999475479126,
+                -14.09000015258789
+              ],
+              [
+                9.890000343322754,
+                11.175000190734863,
+                14.09000015258789
+              ]
+            ],
+            "Triangles": 104,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Silt": [
+          {
+            "NativeMaterialName": "Silt",
+            "ActualRootOrientedBounds": [
+              [
+                -9.649999618530273,
+                0.9200000166893005,
+                -13.869999885559082
+              ],
+              [
+                9.649999618530273,
+                1.0800000429153442,
+                13.869999885559082
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Slate": [
+          {
+            "NativeMaterialName": "Slate",
+            "ActualRootOrientedBounds": [
+              [
+                -9.890000343322754,
+                0.2800000011920929,
+                -14.079999923706055
+              ],
+              [
+                9.890000343322754,
+                11.200000762939453,
+                14.079999923706055
+              ]
+            ],
+            "Triangles": 476,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Stone": [
+          {
+            "NativeMaterialName": "Stone",
+            "ActualRootOrientedBounds": [
+              [
+                -5.980052471160889,
+                1.0199999809265137,
+                -5.639089107513428
+              ],
+              [
+                5.808052062988281,
+                1.2000000476837158,
+                6.443089485168457
+              ]
+            ],
+            "Triangles": 60,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneDark": [
+          {
+            "NativeMaterialName": "StoneDark",
+            "ActualRootOrientedBounds": [
+              [
+                -8.300024032592773,
+                1.0099999904632568,
+                -9.932552337646484
+              ],
+              [
+                7.232523441314697,
+                1.312000036239624,
+                10.179098129272461
+              ]
+            ],
+            "Triangles": 480,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Violet": [
+          {
+            "NativeMaterialName": "Violet",
+            "ActualRootOrientedBounds": [
+              [
+                -9.899999618530273,
+                0.550000011920929,
+                -14.170000076293945
+              ],
+              [
+                9.899999618530273,
+                11.199999809265137,
+                14.100000381469727
+              ]
+            ],
+            "Triangles": 236,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -9.649999618530273,
+                11.039999961853027,
+                -13.864999771118164
+              ],
+              [
+                9.649999618530273,
+                11.039999961853027,
+                13.864999771118164
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    },
+    "AquariumTank_Apex_LOD1": {
+      "ExactGLBSHA256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+      "NativeTemplateCandidateOnly": "AquariumTank_Apex_LOD1",
+      "NativeActualMeshAssetIds": null,
+      "ExpectedNativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -9.899999618530273,
+          0.0,
+          -14.170000076293945
+        ],
+        [
+          9.899999618530273,
+          11.200000762939453,
+          14.100000381469727
+        ]
+      ],
+      "MeshLeafCount": 14,
+      "GLBBytes": 120492,
+      "ActualPrimitiveLedgerByNode": {
+        "Static_Coral": [
+          {
+            "NativeMaterialName": "Coral",
+            "ActualRootOrientedBounds": [
+              [
+                -9.269999504089355,
+                0.3349999785423279,
+                -14.09000015258789
+              ],
+              [
+                9.270000457763672,
+                1.065000057220459,
+                -13.90999984741211
+              ]
+            ],
+            "Triangles": 88,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Cream": [
+          {
+            "NativeMaterialName": "Cream",
+            "ActualRootOrientedBounds": [
+              [
+                -7.326000213623047,
+                0.2750000059604645,
+                -14.13499927520752
+              ],
+              [
+                7.326000213623047,
+                0.9650000333786011,
+                -13.994999885559082
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepBlue": [
+          {
+            "NativeMaterialName": "DeepBlue",
+            "ActualRootOrientedBounds": [
+              [
+                -7.892960071563721,
+                1.0700000524520874,
+                -9.61824893951416
+              ],
+              [
+                6.6186957359313965,
+                3.0859999656677246,
+                13.931001663208008
+              ]
+            ],
+            "Triangles": 176,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepSiltRidge": [
+          {
+            "NativeMaterialName": "DeepSiltRidge",
+            "ActualRootOrientedBounds": [
+              [
+                -8.923566818237305,
+                1.0750000476837158,
+                -10.475529670715332
+              ],
+              [
+                8.5897216796875,
+                1.2549999952316284,
+                11.421390533447266
+              ]
+            ],
+            "Triangles": 152,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_DeepTeal": [
+          {
+            "NativeMaterialName": "DeepTeal",
+            "ActualRootOrientedBounds": [
+              [
+                -9.860000610351562,
+                1.1500000953674316,
+                -13.869999885559082
+              ],
+              [
+                9.860000610351562,
+                11.200000762939453,
+                13.869999885559082
+              ]
+            ],
+            "Triangles": 176,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_GlassDeep": [
+          {
+            "NativeMaterialName": "GlassDeep",
+            "ActualRootOrientedBounds": [
+              [
+                -9.805000305175781,
+                1.1799999475479126,
+                -14.005000114440918
+              ],
+              [
+                9.805000305175781,
+                11.050000190734863,
+                14.005000114440918
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.1599999964237213
+          }
+        ],
+        "Static_GlowLilac": [
+          {
+            "NativeMaterialName": "GlowLilac",
+            "ActualRootOrientedBounds": [
+              [
+                -6.831999778747559,
+                1.0700000524520874,
+                13.85099983215332
+              ],
+              [
+                6.831999778747559,
+                3.0859999656677246,
+                13.930999755859375
+              ]
+            ],
+            "Triangles": 16,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Navy": [
+          {
+            "NativeMaterialName": "Navy",
+            "ActualRootOrientedBounds": [
+              [
+                -9.899999618530273,
+                0.0,
+                -14.100000381469727
+              ],
+              [
+                9.899999618530273,
+                0.3499999940395355,
+                14.100000381469727
+              ]
+            ],
+            "Triangles": 44,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_PressureGrey": [
+          {
+            "NativeMaterialName": "PressureGrey",
+            "ActualRootOrientedBounds": [
+              [
+                -9.890000343322754,
+                1.1799999475479126,
+                -14.09000015258789
+              ],
+              [
+                9.890000343322754,
+                11.175000190734863,
+                14.09000015258789
+              ]
+            ],
+            "Triangles": 104,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Silt": [
+          {
+            "NativeMaterialName": "Silt",
+            "ActualRootOrientedBounds": [
+              [
+                -9.649999618530273,
+                0.9200000166893005,
+                -13.869999885559082
+              ],
+              [
+                9.649999618530273,
+                1.0800000429153442,
+                13.869999885559082
+              ]
+            ],
+            "Triangles": 28,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Slate": [
+          {
+            "NativeMaterialName": "Slate",
+            "ActualRootOrientedBounds": [
+              [
+                -9.890000343322754,
+                0.2800000011920929,
+                -14.079999923706055
+              ],
+              [
+                9.890000343322754,
+                11.200000762939453,
+                14.079999923706055
+              ]
+            ],
+            "Triangles": 220,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_StoneDark": [
+          {
+            "NativeMaterialName": "StoneDark",
+            "ActualRootOrientedBounds": [
+              [
+                -8.300024032592773,
+                1.0099999904632568,
+                -9.932552337646484
+              ],
+              [
+                7.232523441314697,
+                1.2760000228881836,
+                9.51561164855957
+              ]
+            ],
+            "Triangles": 140,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_Violet": [
+          {
+            "NativeMaterialName": "Violet",
+            "ActualRootOrientedBounds": [
+              [
+                -9.899999618530273,
+                0.550000011920929,
+                -14.170000076293945
+              ],
+              [
+                9.899999618530273,
+                11.199999809265137,
+                14.100000381469727
+              ]
+            ],
+            "Triangles": 172,
+            "AlphaMode": "OPAQUE",
+            "BaseColorAlpha": 1
+          }
+        ],
+        "Static_WaterFresh": [
+          {
+            "NativeMaterialName": "WaterFresh",
+            "ActualRootOrientedBounds": [
+              [
+                -9.649999618530273,
+                11.039999961853027,
+                -13.864999771118164
+              ],
+              [
+                9.649999618530273,
+                11.039999961853027,
+                13.864999771118164
+              ]
+            ],
+            "Triangles": 6,
+            "AlphaMode": "BLEND",
+            "BaseColorAlpha": 0.12999999523162842
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1177 @@
+{
+  "baseCheckpoint": "d6ee1f6372ce2e43d9edd22c6d3253b6293b1070",
+  "scope": "Additive original source-only aquarium exhibit and marine habitat artwork",
+  "completedModelFamilies": [
+    "AquariumTank_Apex",
+    "AquariumTank_DeepDome",
+    "AquariumTank_MediumFresh",
+    "AquariumTank_RiverLong",
+    "AquariumTank_SaltReef",
+    "AquariumTank_SmallFresh",
+    "Habitat_BrineRimPool_A",
+    "Terrain_PillowBasaltDome_A",
+    "Habitat_GiantKelpHoldfastGrove_A",
+    "Habitat_PlateCoralShelf_A",
+    "Habitat_DeepTubewormField",
+    "Habitat_GlassSpongeBasketColony",
+    "Habitat_SeaStackRidge_A",
+    "Habitat_SeamountGrotto_A"
+  ],
+  "glbCount": 28,
+  "maxIndividualMeshTriangles": 15000,
+  "models": [
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex.glb",
+      "triangles": 2998,
+      "maxMeshTriangles": 512,
+      "meshCount": 15,
+      "sha256": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_LOD1.glb",
+      "triangles": 1382,
+      "maxMeshTriangles": 220,
+      "meshCount": 14,
+      "sha256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome.glb",
+      "triangles": 2800,
+      "maxMeshTriangles": 492,
+      "meshCount": 13,
+      "sha256": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_LOD1.glb",
+      "triangles": 1344,
+      "maxMeshTriangles": 300,
+      "meshCount": 12,
+      "sha256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh.glb",
+      "triangles": 2412,
+      "maxMeshTriangles": 584,
+      "meshCount": 14,
+      "sha256": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_LOD1.glb",
+      "triangles": 1156,
+      "maxMeshTriangles": 264,
+      "meshCount": 13,
+      "sha256": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong.glb",
+      "triangles": 2412,
+      "maxMeshTriangles": 540,
+      "meshCount": 14,
+      "sha256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_LOD1.glb",
+      "triangles": 1132,
+      "maxMeshTriangles": 284,
+      "meshCount": 13,
+      "sha256": "6779ab2bf65899ece660ec28cf463cf54bc3c7272df6ba33f86ac0114dff5814"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef.glb",
+      "triangles": 2492,
+      "maxMeshTriangles": 600,
+      "meshCount": 14,
+      "sha256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_LOD1.glb",
+      "triangles": 1212,
+      "maxMeshTriangles": 236,
+      "meshCount": 13,
+      "sha256": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh.glb",
+      "triangles": 2386,
+      "maxMeshTriangles": 668,
+      "meshCount": 14,
+      "sha256": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_LOD1.glb",
+      "triangles": 1162,
+      "maxMeshTriangles": 348,
+      "meshCount": 13,
+      "sha256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6"
+    },
+    {
+      "path": "brine_basalt/models/Habitat_BrineRimPool_A.glb",
+      "triangles": 2558,
+      "maxMeshTriangles": 1400,
+      "meshCount": 7,
+      "sha256": "384b582b931eeb3bd3fed741f2d0dc668a7e00808fdc544db7299223a47e0267"
+    },
+    {
+      "path": "brine_basalt/models/Habitat_BrineRimPool_A_LOD1.glb",
+      "triangles": 1278,
+      "maxMeshTriangles": 570,
+      "meshCount": 7,
+      "sha256": "802644d6b4edb3e254f67da674ec2ff90937c8d38d6b5546b7e2c6906e4203fc"
+    },
+    {
+      "path": "brine_basalt/models/Terrain_PillowBasaltDome_A.glb",
+      "triangles": 5996,
+      "maxMeshTriangles": 1892,
+      "meshCount": 6,
+      "sha256": "92edec9a3ecc5c4fa350410fa7d57c7f3b3a060178a2273cc8d4679711ff212f"
+    },
+    {
+      "path": "brine_basalt/models/Terrain_PillowBasaltDome_A_LOD1.glb",
+      "triangles": 2418,
+      "maxMeshTriangles": 810,
+      "meshCount": 6,
+      "sha256": "2bfab8ab74a70a894b9abcbea9fff4c70ea0d3ff3de858cfc1105ead46768dab"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A.glb",
+      "triangles": 27040,
+      "maxMeshTriangles": 15000,
+      "meshCount": 2,
+      "sha256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A_LOD1.glb",
+      "triangles": 8632,
+      "maxMeshTriangles": 8632,
+      "meshCount": 1,
+      "sha256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A.glb",
+      "triangles": 20532,
+      "maxMeshTriangles": 15000,
+      "meshCount": 2,
+      "sha256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A_LOD1.glb",
+      "triangles": 5300,
+      "maxMeshTriangles": 5300,
+      "meshCount": 1,
+      "sha256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField.glb",
+      "triangles": 21902,
+      "maxMeshTriangles": 4896,
+      "meshCount": 11,
+      "sha256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1.glb",
+      "triangles": 9566,
+      "maxMeshTriangles": 2376,
+      "meshCount": 11,
+      "sha256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony.glb",
+      "triangles": 19850,
+      "maxMeshTriangles": 7560,
+      "meshCount": 8,
+      "sha256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1.glb",
+      "triangles": 9500,
+      "maxMeshTriangles": 4140,
+      "meshCount": 8,
+      "sha256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A.glb",
+      "triangles": 5516,
+      "maxMeshTriangles": 896,
+      "meshCount": 22,
+      "sha256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A_LOD1.glb",
+      "triangles": 2232,
+      "maxMeshTriangles": 320,
+      "meshCount": 18,
+      "sha256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A.glb",
+      "triangles": 3312,
+      "maxMeshTriangles": 1824,
+      "meshCount": 21,
+      "sha256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A_LOD1.glb",
+      "triangles": 1592,
+      "maxMeshTriangles": 728,
+      "meshCount": 15,
+      "sha256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1069,
+      "sha256": "83832d2d07eed05144a277f8b461cf210f17bee3dfe721baaaa929f2b97245c4"
+    },
+    {
+      "path": "aquarium_tanks/delivery/ACTUAL_APEX_ROOM_REFINED_TANK_PAIR_PROOF.json",
+      "bytes": 2311,
+      "sha256": "8678c5986c0582b70a5ac90697c58f199caada9fb76709a2e21d3d0e2c7be9a6"
+    },
+    {
+      "path": "aquarium_tanks/delivery/ACTUAL_EXHIBIT_PREVIEW_SAMPLE_POSES.json",
+      "bytes": 8281,
+      "sha256": "7817b77e2c932c3c0b33ce89690ea30cc5c4d887d5b53507f2b71064a8e1d75c"
+    },
+    {
+      "path": "aquarium_tanks/delivery/ALL_TANK_FRESH_REIMPORT_PROOF.json",
+      "bytes": 6298,
+      "sha256": "d933d738d9a63fa746fe27779c70b509ee902313c1056f08645b5420c59fbd1a"
+    },
+    {
+      "path": "aquarium_tanks/delivery/AQUARIUM_TANKS_REFINED_ART_MANIFEST.json",
+      "bytes": 20266,
+      "sha256": "fceecb7d081d5628aa21e4428d78a99214994e703381862e30ac84f7429c79d0"
+    },
+    {
+      "path": "aquarium_tanks/delivery/AQUARIUM_TANK_ACTUAL_PREVIEW_LEDGER.json",
+      "bytes": 5547,
+      "sha256": "7b957db4ffabf3d6dad171b3d10ebd169430bf85aa8eb40b23a00a19ad2efd4b"
+    },
+    {
+      "path": "aquarium_tanks/delivery/AQUARIUM_TANK_NATIVE_IMPORT_OFFLINE_LEDGER.json",
+      "bytes": 94548,
+      "sha256": "5aa53b19e0ffa0ad2c3a9acfd0ba04297edba67547e2cdc49892ad9f48fc3a7b"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex.blend",
+      "bytes": 131883,
+      "sha256": "f13700e382f771711a7d42e549c08fc9346b1b9d8c4920d56ca5002111d28396"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex.glb",
+      "bytes": 254664,
+      "sha256": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_Actual_SourceFish.png",
+      "bytes": 606780,
+      "sha256": "2ab2e64a170e6064daaaf54bd51fd58e51377fdec581fb163660bbda8aa4b8b9"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_LOD1.blend",
+      "bytes": 119367,
+      "sha256": "0b6181baa6a2938c8266adf08bc58471e1e30b87c6c3c9ded15a869362502e04"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_LOD1.glb",
+      "bytes": 120492,
+      "sha256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_LOD1_actual_geometry_proof.json",
+      "bytes": 1056,
+      "sha256": "08c8ddaeddb3a26bb067e1714396912a72a13521b0e1c04c0f1ae6da480d6368"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_LOD1_fresh_reimport.json",
+      "bytes": 420,
+      "sha256": "f2894c38f213bad2aef1d71de007761ffb39a5c55576e02c9150a232e38956e6"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_LOD1_source.json",
+      "bytes": 1043,
+      "sha256": "2817370f76acd6f8189b9934aa1099a705ca79c057e11e1f6f950d8ee146db5c"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_actual_geometry_proof.json",
+      "bytes": 1051,
+      "sha256": "f0ffbd5d9fbba1ad45d27161b49b78427fb703f36961fcdf7c0bf3d68b938924"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_fresh_reimport.json",
+      "bytes": 420,
+      "sha256": "43615d6a443e990dbd2acb34cabb3e0462af68faac2e0e7c8a090a50e65fbfa8"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Apex/AquariumTank_Apex_source.json",
+      "bytes": 1044,
+      "sha256": "0f80a04c6690ddbcd108d2e2b8088afb9dcdfb8d52077d37ee15938e571a3d77"
+    },
+    {
+      "path": "aquarium_tanks/delivery/Aquarium_Tanks_Actual_Six_Families_Contact.jpg",
+      "bytes": 475998,
+      "sha256": "4253b82073619bfe3e990c007aaf51e98974ab9886d2eae70ace2e57779c565d"
+    },
+    {
+      "path": "aquarium_tanks/delivery/CURRENT_CANONICAL_TANK_WORLD_CONTRACT.json",
+      "bytes": 12215,
+      "sha256": "6308fd26fd563332cb4cd114f7f4c2538a0029aaaf55899a263f45eacb277661"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome.blend",
+      "bytes": 133564,
+      "sha256": "4f7ea803460cacf5d425e69c408d79d7031c154355e78e077be9bd33fd2e0103"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome.glb",
+      "bytes": 232796,
+      "sha256": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_Actual_SourceFish.png",
+      "bytes": 506457,
+      "sha256": "43a359b5dbc003adfbae11df5dc5616b69826e4838469d6e3c8882c27d39b51a"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_LOD1.blend",
+      "bytes": 118290,
+      "sha256": "79d207b623e5e2ef1503639a9d8f7b550adacd0f11d1473b849421524a3787d6"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_LOD1.glb",
+      "bytes": 113172,
+      "sha256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_LOD1_actual_geometry_proof.json",
+      "bytes": 1048,
+      "sha256": "ab3fd29d50ebad053c5540778853fa07a782f3e048034602abba594d2fbc3f1f"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_LOD1_fresh_reimport.json",
+      "bytes": 420,
+      "sha256": "d109bc2f4c29708bad42d587b38f83fa917fc0747ff9c7cedb5a1ad70bfa220d"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_LOD1_source.json",
+      "bytes": 1009,
+      "sha256": "0b8bfb94ad89accc92f26bd28e2755128009898f867c33a3aa4a3395c1dd3820"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_actual_geometry_proof.json",
+      "bytes": 1043,
+      "sha256": "e8e53985cdc5cb55d3e97c4fde80fff2c131e33b9cf47198adbed463b7c1b606"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_fresh_reimport.json",
+      "bytes": 420,
+      "sha256": "2ed232ded9252c956e12780227550085bc8adc97ee86e2ad6f979bc8810a290e"
+    },
+    {
+      "path": "aquarium_tanks/delivery/DeepDome/AquariumTank_DeepDome_source.json",
+      "bytes": 1010,
+      "sha256": "f65d22d1ad557a29235ebd8a809ade5ce633116cba396391842fae9bbb8f87b7"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh.blend",
+      "bytes": 131847,
+      "sha256": "d4bf3bcb78b63b750e9b7852c2afe4bc144b412d989a537b542d923590bdd837"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh.glb",
+      "bytes": 211404,
+      "sha256": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_Actual_SourceFish.png",
+      "bytes": 556156,
+      "sha256": "aad9ec98f389f23279e3f1bd522b3cede1d3d034d1907dd2a8d0601d7715d836"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_LOD1.blend",
+      "bytes": 118669,
+      "sha256": "e8e9cb2c5019ca18ec40aa78de01bab84fda29bcc69b7ed46772d0a32b4a4221"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_LOD1.glb",
+      "bytes": 103732,
+      "sha256": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_LOD1_actual_geometry_proof.json",
+      "bytes": 1001,
+      "sha256": "9ccee37e197219c53071ab01516a685bb07fe6a3324baa3c527ad6d1d28b002e"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_LOD1_fresh_reimport.json",
+      "bytes": 421,
+      "sha256": "1e16c2dd0d889966b16271e10b6d9afc4fb3408f4f575946152b1c9f70caa512"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_LOD1_source.json",
+      "bytes": 947,
+      "sha256": "f5fd6a9d384e8386450904f058388165e65e41b5c685febfa51a500a24a0b47b"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_actual_geometry_proof.json",
+      "bytes": 996,
+      "sha256": "a9c5478c5fa6a1fb6e46601f5a770e3026b7320fdb5a46a5ee6da8286cdf5c73"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_fresh_reimport.json",
+      "bytes": 421,
+      "sha256": "816eb11b141cef13dab361b53301cde1ab2eacf75a1ee807448a8adfdf1fd9c9"
+    },
+    {
+      "path": "aquarium_tanks/delivery/MediumFresh/AquariumTank_MediumFresh_source.json",
+      "bytes": 948,
+      "sha256": "352ba7602ebef7477ad98ab06721d82f4eef10cd3dc3afc2d92c056e5bfa06b2"
+    },
+    {
+      "path": "aquarium_tanks/delivery/README_AQUARIUM_TANK_ART.md",
+      "bytes": 2163,
+      "sha256": "37efbac7c03958d7344808d4d4fb616ff77d36c8149c5706b70dfe35af1a42d6"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong.blend",
+      "bytes": 130910,
+      "sha256": "b1abd857dcca17c65043a32cf31bcf239164a977d046632eea153222ef8e8042"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong.glb",
+      "bytes": 210692,
+      "sha256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_Actual_SourceFish.png",
+      "bytes": 501461,
+      "sha256": "69a25a0bd44782263e2790f8b64039e40869866d934d0db55cfdb16c0028ed97"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_LOD1.blend",
+      "bytes": 117493,
+      "sha256": "d79f9d4a8dc963eb193a8e00e01f9c7a557ba3d004655ff31e20c2f14ad9bc84"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_LOD1.glb",
+      "bytes": 100948,
+      "sha256": "6779ab2bf65899ece660ec28cf463cf54bc3c7272df6ba33f86ac0114dff5814"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_LOD1_actual_geometry_proof.json",
+      "bytes": 1026,
+      "sha256": "eabf107bf7f373d4389c22645aa06590326ef26424b37fb114e64034ba825270"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_LOD1_fresh_reimport.json",
+      "bytes": 421,
+      "sha256": "a1d432efddc04b7b7f341be30ae8339c5a7a72abdaf005cd373532fc624058f2"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_LOD1_source.json",
+      "bytes": 998,
+      "sha256": "82028181721b26c4e2148a6f3cb51c3a0df910041138d272c7536951b976af61"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_actual_geometry_proof.json",
+      "bytes": 1021,
+      "sha256": "75fbb5c6fb0f08f6431d13e06f26731e59756c450d374c9d856aed650e9c86fb"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_fresh_reimport.json",
+      "bytes": 421,
+      "sha256": "ad02e9e7e029cc04b9f62fde5a393572f479fcf8e112d75220e02a55478ad52d"
+    },
+    {
+      "path": "aquarium_tanks/delivery/RiverLong/AquariumTank_RiverLong_source.json",
+      "bytes": 999,
+      "sha256": "877118f94a64e3aaca7726c20013be8eecee651b58eecdbd27e26543a5cda6b0"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef.blend",
+      "bytes": 133175,
+      "sha256": "971c3f3aa8845c66e04fd4c7eac19f79cca4adf9c6c77d07b33d6eeaaaedc9b3"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef.glb",
+      "bytes": 215500,
+      "sha256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_Actual_SourceFish.png",
+      "bytes": 594068,
+      "sha256": "20eff3fbaaf7f5a5eeaae384331f7e18f34834820bd1d36e7add55e3e6006a09"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_LOD1.blend",
+      "bytes": 119610,
+      "sha256": "dfac6e2a485b8c089835a5a5ba183fdae949cb1072f0c32208e9a850a0187770"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_LOD1.glb",
+      "bytes": 106148,
+      "sha256": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_LOD1_actual_geometry_proof.json",
+      "bytes": 992,
+      "sha256": "6a3383ae9d8e6b40b639ebe148c216c7d2659d93fc6272a9f62aaa348019dfda"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_LOD1_fresh_reimport.json",
+      "bytes": 418,
+      "sha256": "37391ce4213c16e1c9b3f8afc1d0ac0ce64cac44de1d3303a415f58ff661dc44"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_LOD1_source.json",
+      "bytes": 944,
+      "sha256": "4951b080924a1d51ab728eeea16b0ef89c4af282ec997b34e948f3e46752d035"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_actual_geometry_proof.json",
+      "bytes": 987,
+      "sha256": "63186a80edd838cf6c7675b77b385ab896afa40405d4ad0cd75d993fbb266793"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_fresh_reimport.json",
+      "bytes": 418,
+      "sha256": "109f1e9aba3f8f680db0561c48939ad8d160e3c1de881ed62bfbf788af4ea600"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SaltReef/AquariumTank_SaltReef_source.json",
+      "bytes": 945,
+      "sha256": "2816ad089e7d424c1ffed82accb8af5112ea5a9e890755f77a4934d82fc0cb48"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh.blend",
+      "bytes": 128247,
+      "sha256": "eeca7d3dbfcb4319112dcb397f37d37055fe9f50b7b2fda8f31594828619e657"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh.glb",
+      "bytes": 203372,
+      "sha256": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_Actual_SourceFish.png",
+      "bytes": 552359,
+      "sha256": "b137affc594fc6c242300498504b368bd4be95a339bb66076301a6823e49f536"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_LOD1.blend",
+      "bytes": 117827,
+      "sha256": "542f1e56303519ae15370257d531f813095b8f1dd9a4e51dac740660ddd1ef16"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_LOD1.glb",
+      "bytes": 102564,
+      "sha256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_LOD1_actual_geometry_proof.json",
+      "bytes": 1052,
+      "sha256": "40d914e200b8bb09f859590032742f03ea5877cbbcdce6003fa460346c8cb05f"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_LOD1_fresh_reimport.json",
+      "bytes": 421,
+      "sha256": "ed417dd820b2da13014b3775343f551d45ddcc3a43186acd6c58354e7aeb2c1d"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_LOD1_source.json",
+      "bytes": 1007,
+      "sha256": "25c6c465e7b212ec579287e183869268a11ab8f113d4f15fbf58a15e7d96f5ff"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_actual_geometry_proof.json",
+      "bytes": 1047,
+      "sha256": "92d10ce55dac0b341021a16a24c0b7a09f35ee6bb551b27a2c05c5258a319162"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_fresh_reimport.json",
+      "bytes": 421,
+      "sha256": "293659b6544e4c7a2566d23d77b460fa0cb6943f234b23d0106b8c2e3a5a500d"
+    },
+    {
+      "path": "aquarium_tanks/delivery/SmallFresh/AquariumTank_SmallFresh_source.json",
+      "bytes": 1008,
+      "sha256": "8deef7ec2a0878d6878f13302feebdad598ff0e5dd8e4aa93a7896a4976ab7b6"
+    },
+    {
+      "path": "aquarium_tanks/source/build_tanks.py",
+      "bytes": 21851,
+      "sha256": "e9656c9a2a7afbd4f1893b0d2ecfb5c88e5293718b96e74e62f99a1a882dce54"
+    },
+    {
+      "path": "aquarium_tanks/source/reimport_actual.py",
+      "bytes": 2462,
+      "sha256": "65447c6ebec2cbf13ad7c98f9ff9471e3a18e93478c97dc273b6311dfc77ddb6"
+    },
+    {
+      "path": "aquarium_tanks/source/render_tank.py",
+      "bytes": 4035,
+      "sha256": "2279c6cb903e96a3d79fe4382a0e0d85c894cacba77a239a8da14a02b7ef54ae"
+    },
+    {
+      "path": "aquarium_tanks/source/verify_apex_pair.py",
+      "bytes": 3151,
+      "sha256": "c175b495df0f611a2215570a3fd7bf3ebdda496c94bb82428996f5fc5cb03075"
+    },
+    {
+      "path": "aquarium_tanks/source/verify_current_tank_contract.luau",
+      "bytes": 2276,
+      "sha256": "b9c7cdcbdbedd0f9a43364d8c54c4a57317a3d527eacd6fc58c6719ca84def35"
+    },
+    {
+      "path": "aquarium_tanks/source/verify_tank_geometry.py",
+      "bytes": 4866,
+      "sha256": "3389227b40c1d77c0b28175134850607d5b9b94edecc6ee3a2a8a27bee9ebdfe"
+    },
+    {
+      "path": "brine_basalt/models/Habitat_BrineRimPool_A.blend",
+      "bytes": 714372,
+      "sha256": "9d7d831cdefd0110e5c3e50db8e949544dbfc2d3826ef91afc0c7beed560086c"
+    },
+    {
+      "path": "brine_basalt/models/Habitat_BrineRimPool_A.glb",
+      "bytes": 135932,
+      "sha256": "384b582b931eeb3bd3fed741f2d0dc668a7e00808fdc544db7299223a47e0267"
+    },
+    {
+      "path": "brine_basalt/models/Habitat_BrineRimPool_A_LOD1.blend",
+      "bytes": 667992,
+      "sha256": "7dedd24147b5144cab422d03d3dcaf4b73fbb05d01255641953fd32b9ed3a0f8"
+    },
+    {
+      "path": "brine_basalt/models/Habitat_BrineRimPool_A_LOD1.glb",
+      "bytes": 73332,
+      "sha256": "802644d6b4edb3e254f67da674ec2ff90937c8d38d6b5546b7e2c6906e4203fc"
+    },
+    {
+      "path": "brine_basalt/models/Terrain_PillowBasaltDome_A.blend",
+      "bytes": 841600,
+      "sha256": "cf74ca61d7896ac7aff2f52950fba3b475d53e8c9295458281309fe2a5c7cad1"
+    },
+    {
+      "path": "brine_basalt/models/Terrain_PillowBasaltDome_A.glb",
+      "bytes": 310080,
+      "sha256": "92edec9a3ecc5c4fa350410fa7d57c7f3b3a060178a2273cc8d4679711ff212f"
+    },
+    {
+      "path": "brine_basalt/models/Terrain_PillowBasaltDome_A_LOD1.blend",
+      "bytes": 688680,
+      "sha256": "99fe740e34252bb57a6f9ef25aaad83581a01615a7917a4ab509c9cf87c6dcc1"
+    },
+    {
+      "path": "brine_basalt/models/Terrain_PillowBasaltDome_A_LOD1.glb",
+      "bytes": 130724,
+      "sha256": "2bfab8ab74a70a894b9abcbea9fff4c70ea0d3ff3de858cfc1105ead46768dab"
+    },
+    {
+      "path": "brine_basalt/previews/Habitat_BrineRimPool_A_Hero.png",
+      "bytes": 775228,
+      "sha256": "d3e2cc452115ded2a8093ec581196fa063cd296ca4f5a33322549f87ac57ec80"
+    },
+    {
+      "path": "brine_basalt/previews/Terrain_PillowBasaltDome_A_Hero.png",
+      "bytes": 824730,
+      "sha256": "399df6165bbce4937505983185a307adb4d8a3d1f6481d67205f44f09d4ae3f3"
+    },
+    {
+      "path": "brine_basalt/reports/FRESH_GLTF_IMPORT_PROOF_Habitat_Brine.json",
+      "bytes": 3272,
+      "sha256": "0afb20a19fdc502983c5ca3c34b29cb1d895d95381af8678952cfa3b608950e2"
+    },
+    {
+      "path": "brine_basalt/reports/FRESH_GLTF_IMPORT_PROOF_Terrain_.json",
+      "bytes": 3119,
+      "sha256": "2d07080c9d0c5558786387a9a74b775bd363598e451a63340dbf7b23c2ff3b7e"
+    },
+    {
+      "path": "brine_basalt/reports/Habitat_BrineRimPool_A.json",
+      "bytes": 399,
+      "sha256": "ebc67e7046515b97fe341fa500299372b4861a6df1c9648fad74b40a3e23e342"
+    },
+    {
+      "path": "brine_basalt/reports/Habitat_BrineRimPool_A_LOD1.json",
+      "bytes": 403,
+      "sha256": "1caa12f53b5bec5eb9093d3f2ebbacd92aef9f397c2405873d55d951fb274fa9"
+    },
+    {
+      "path": "brine_basalt/reports/Terrain_PillowBasaltDome_A.json",
+      "bytes": 402,
+      "sha256": "a507c04f55a5d29255ef78add9530ae69971e895b207f117d2fe7891060e4a5b"
+    },
+    {
+      "path": "brine_basalt/reports/Terrain_PillowBasaltDome_A_LOD1.json",
+      "bytes": 408,
+      "sha256": "604904dd04bc58ccd8a91bdf8f7c63488850fe27a25cb14589987db3723af0dd"
+    },
+    {
+      "path": "brine_basalt/source/build_brine_and_basalt.py",
+      "bytes": 4768,
+      "sha256": "d3431f6b2cd4d06e506c9687cce822d558ac0e05882e800b90aba8c50fe81bdf"
+    },
+    {
+      "path": "brine_basalt/source/build_majestic_landmarks.py",
+      "bytes": 14261,
+      "sha256": "ec724e155178dd3d5060a8c19b3709c09c5fb63f019ee3592342daac8997a134"
+    },
+    {
+      "path": "brine_basalt/source/verify_render_actual_glbs.py",
+      "bytes": 2093,
+      "sha256": "68cf48367f52781715e3ee0a31c70f0a73d6375c1c217083bb8cd316eefb0f7e"
+    },
+    {
+      "path": "giant_grove_plate/GIANT_GROVE_PLATE_MANIFEST.json",
+      "bytes": 11776,
+      "sha256": "654d65fa50e151456f79f2d13690e0e1a4f3a5f92b9c716af5ea056a713a9673"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A.blend",
+      "bytes": 5039376,
+      "sha256": "f9450bbd50b24dbd898d164f433198bdfa862ecebd3508e3b3ed71ecfe31dee0"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A.glb",
+      "bytes": 4051960,
+      "sha256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A_LOD1.blend",
+      "bytes": 4102320,
+      "sha256": "518a377ee5a9e29f0b98e11549fc73b5170d774c8e818eaac9a06f9a03ae1973"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A_LOD1.glb",
+      "bytes": 3500072,
+      "sha256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A.blend",
+      "bytes": 4730448,
+      "sha256": "ae9479d5c7584d261a76a4b39f1b96943b624e73e755a2447c969c11eab77572"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A.glb",
+      "bytes": 4403208,
+      "sha256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A_LOD1.blend",
+      "bytes": 3931600,
+      "sha256": "1b6e0f6cd46470c4bc77a5b4d752bfc278d6810d5caf8603092a678fa207d32e"
+    },
+    {
+      "path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A_LOD1.glb",
+      "bytes": 3528544,
+      "sha256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8"
+    },
+    {
+      "path": "giant_grove_plate/previews/Giant_Grove_Plate_Actual_Contact.jpg",
+      "bytes": 412225,
+      "sha256": "e05c5945b076f067d120b5df7ab8c4d0646b98da2d84af736a83e850e774d37c"
+    },
+    {
+      "path": "giant_grove_plate/previews/Habitat_GiantKelpHoldfastGrove_A_Hero.png",
+      "bytes": 1556439,
+      "sha256": "ec234ff0c6134496c425497623231522c19ab4865248f38316673ad1596d0f79"
+    },
+    {
+      "path": "giant_grove_plate/previews/Habitat_PlateCoralShelf_A_AnatomicalFinal_Hero.png",
+      "bytes": 1441770,
+      "sha256": "08e6ab92ecd569582294402b57680abf6514344b37fe92ca4ed07184480fcd9f"
+    },
+    {
+      "path": "giant_grove_plate/reports/ActualDistinctSilhouetteAudit.json",
+      "bytes": 1199,
+      "sha256": "32be16ac76d3338923ee1de1de1d04465af65b2003f57ca5d812b8fc47548368"
+    },
+    {
+      "path": "giant_grove_plate/reports/Actual_Grove_Plate_Binary_Reimport_Proof.json",
+      "bytes": 3919,
+      "sha256": "81525fe55b2e1068dac63c392acc5843858c86d6252e6c0ebc4ebed01605fc89"
+    },
+    {
+      "path": "giant_grove_plate/reports/Actual_Source_Site_Candidate_Proof.json",
+      "bytes": 4146,
+      "sha256": "5c0b0079fdc44da748702aced161b6230e55bfee9da01ed6aae0267a44464ebe"
+    },
+    {
+      "path": "giant_grove_plate/reports/Habitat_GiantKelpHoldfastGrove_A.json",
+      "bytes": 1361,
+      "sha256": "2127078d36c0b3f208aa60e84126c8a4fac31f615be0fb0ecdff667172dce4a0"
+    },
+    {
+      "path": "giant_grove_plate/reports/Habitat_GiantKelpHoldfastGrove_A_LOD1.json",
+      "bytes": 1321,
+      "sha256": "5f9bf86e009cfb2a7a3e9bfc86f1b4e733fe4d5a1918e11180a5588c3f2dcc52"
+    },
+    {
+      "path": "giant_grove_plate/reports/Habitat_PlateCoralShelf_A.json",
+      "bytes": 1311,
+      "sha256": "3dd87f20bbfdbbc79d58c154edecc4208c3eb030bfed6ecf7e0c7fd4b5147ab3"
+    },
+    {
+      "path": "giant_grove_plate/reports/Habitat_PlateCoralShelf_A_LOD1.json",
+      "bytes": 1270,
+      "sha256": "fc20d958d73e01598c778e4d195b55b8d446ba569cfaca7194d9f0f782d36528"
+    },
+    {
+      "path": "giant_grove_plate/source/atlas_geometry.py",
+      "bytes": 22931,
+      "sha256": "80d0d53cad9bba29100d644b86ba2d4aff209368bb48a69332f90d6213ecd527"
+    },
+    {
+      "path": "giant_grove_plate/source/audit_distinct_silhouettes.py",
+      "bytes": 2822,
+      "sha256": "8da5b7e999da0488ef2ae8d75f97817fbe6bfcf410af015f34c8193787d3c7f1"
+    },
+    {
+      "path": "giant_grove_plate/source/build_grove_plate.py",
+      "bytes": 13213,
+      "sha256": "c207803328b50e114ec8b5f5e320bf14e3b7c9becc3fa05fa544dd225c3d3a2e"
+    },
+    {
+      "path": "giant_grove_plate/source/package_final.py",
+      "bytes": 3407,
+      "sha256": "8a167ef1bce2d23ab134522d2f6aa01f6b9fb248fa3a3c95179239a2043cc0e5"
+    },
+    {
+      "path": "giant_grove_plate/source/render_grove_plate.py",
+      "bytes": 3957,
+      "sha256": "5f1aa0b051a42faf5e6b7f6666473a5804f25d75db64d1f97f29d719bf97714f"
+    },
+    {
+      "path": "giant_grove_plate/source/verify_grove_plate.py",
+      "bytes": 4480,
+      "sha256": "51af335b67292fb7f0ed83805cc3cd1edbdb5cd3a9d3a5131d7bb9bd34db4179"
+    },
+    {
+      "path": "giant_grove_plate/source/verify_source_candidate_sites.py",
+      "bytes": 5594,
+      "sha256": "b8cd7b5a568ef952ea9d7e9f373a097b4c7ca786784f8934026c4d66b563668c"
+    },
+    {
+      "path": "giant_grove_plate/texture_dependency/AtlasLayout.json",
+      "bytes": 865,
+      "sha256": "3b5699b6d963a1cb6a2c4e0bdc308bf6ff4b7b75183cb132643bbe4a81d8bf9e"
+    },
+    {
+      "path": "giant_grove_plate/texture_dependency/ReefAtlas_BaseColor.png",
+      "bytes": 1286879,
+      "sha256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+    },
+    {
+      "path": "giant_grove_plate/texture_dependency/ReefAtlas_Emissive.png",
+      "bytes": 182896,
+      "sha256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+    },
+    {
+      "path": "giant_grove_plate/texture_dependency/ReefAtlas_Normal.png",
+      "bytes": 1274398,
+      "sha256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+    },
+    {
+      "path": "giant_grove_plate/texture_dependency/ReefAtlas_Roughness.png",
+      "bytes": 429744,
+      "sha256": "f1bda9570fcbf2efafac52f78b31e7f9660c0eb248f0f2dd074039c1b5642bad"
+    },
+    {
+      "path": "habitat_backdrops/ACTUAL_HABITAT_BACKDROP_REIMPORT.json",
+      "bytes": 52546,
+      "sha256": "2418e5f448875986d5ae56fb1c0070e54bf5d584c7228aeea2bbdb49297a3dff"
+    },
+    {
+      "path": "habitat_backdrops/ACTUAL_HABITAT_SUBSTRATE_CONTACT.json",
+      "bytes": 17978,
+      "sha256": "9646caf6cc808c3083c63bd5adc10dc88a289d6cd5f9933052f8b4f0eab7a096"
+    },
+    {
+      "path": "habitat_backdrops/DESIGN.md",
+      "bytes": 3411,
+      "sha256": "63f7bee331b15267c4bd1d2d8a8d42ae9c3a002e4b215ccbd06e1c8236cafdb8"
+    },
+    {
+      "path": "habitat_backdrops/DeepHabitatBackdrops_Actual_Contact.jpg",
+      "bytes": 561509,
+      "sha256": "62f480e74614f0f4e67e186aba6785810decfeb63237539c48b553a5044b1d1c"
+    },
+    {
+      "path": "habitat_backdrops/HABITAT_BACKDROP_ART_MANIFEST.json",
+      "bytes": 69078,
+      "sha256": "0225b5fca62e344ef8441b4da913b72417de6aa20dbbc841587295d8c1fb19a3"
+    },
+    {
+      "path": "habitat_backdrops/PROSPECTIVE_HABITAT_SITE_CANDIDATES.json",
+      "bytes": 5478,
+      "sha256": "acb12e94cbb925261458e618530354c815d15630c44e742e4c7b72027127784c"
+    },
+    {
+      "path": "habitat_backdrops/PROSPECTIVE_HABITAT_SITE_SOURCE_PROOF.json",
+      "bytes": 9192,
+      "sha256": "cda788a98c844356bc01fecefcebac6f3efcc1611217cfb0ca36588cdafc8e1a"
+    },
+    {
+      "path": "habitat_backdrops/README.md",
+      "bytes": 3576,
+      "sha256": "97092b5346ce85248cd6664f666a450bc9ac3270feaba1f23b987e99409e009d"
+    },
+    {
+      "path": "habitat_backdrops/WorldArtBounds_additions_fragment.luau",
+      "bytes": 1019,
+      "sha256": "49fdb0c65fedfda15aee4a3c5dda22fd875bbd71e8081093108a4dd933b9df9f"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField.blend",
+      "bytes": 1515936,
+      "sha256": "5ddb6f4ca5bf57e2b36fec987ae9a1f4a15f662ae7afbeffc8d8b8f2d9f5a343"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField.glb",
+      "bytes": 1211064,
+      "sha256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_Actual_Render.json",
+      "bytes": 526,
+      "sha256": "0c2323fe2708df0ecbb4e40d57ba94f3dc66d6a1bd65238912b1bfa4d111326f"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_Actual_Render.png",
+      "bytes": 1572351,
+      "sha256": "dac35964624d5555e796ab5b25a3332ddb3092256bdaaa6b6fe15cfbc2f9358d"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_ArtistStats.json",
+      "bytes": 2836,
+      "sha256": "aa72cdb6ae7c1b7738dda732372f892277e6532d2c126f7822e9199372d1762d"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1.glb",
+      "bytes": 524256,
+      "sha256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1_Actual_Render.json",
+      "bytes": 529,
+      "sha256": "ba45d296ad1fc3e4816392cba70d9a73307446607d2741219ad4594f28adfa66"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1_Actual_Render.png",
+      "bytes": 928607,
+      "sha256": "d49e9366cd67880085bf45c52e98eafe7cd3b0abb199b677f685dc688b6961ac"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1_ArtistStats.json",
+      "bytes": 2879,
+      "sha256": "2dd31b6d1eefefeaaf9da94b889797403dcbe39cd56933411782180249ad210a"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony.blend",
+      "bytes": 1282492,
+      "sha256": "d141ebeb5f6ba43537c69d0eaf3b70dfc677c7f1fca3f0b26a955ab7c25389bf"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony.glb",
+      "bytes": 1095416,
+      "sha256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_Actual_Render.json",
+      "bytes": 532,
+      "sha256": "f2a820b64ecdcf55a0dcecc73de3f2ed4354745538b088493839a4fbe6429207"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_Actual_Render.png",
+      "bytes": 1598803,
+      "sha256": "a3305b580a34685fdb4f343ac9d639c7255b372afb4351d92a68218ced24e21d"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_ArtistStats.json",
+      "bytes": 2457,
+      "sha256": "4cf7ea001a3d72d8d3f179f677b9898697106aa3bbc9921a75c0ac9b9af4ce94"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1.glb",
+      "bytes": 523124,
+      "sha256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1_Actual_Render.json",
+      "bytes": 535,
+      "sha256": "966bf45eeeab07e7e2af90974fb76806da48a18dcc5badd36edc88407363c6d4"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1_Actual_Render.png",
+      "bytes": 937254,
+      "sha256": "501491ad43a47e9e5d9efd0c7437563406a4228e0427337919d913c5ea69016a"
+    },
+    {
+      "path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1_ArtistStats.json",
+      "bytes": 2486,
+      "sha256": "1d27133f544f2253dd5f73fc189452dee9d84b305c72c7daecb8b1d62ad58eff"
+    },
+    {
+      "path": "habitat_backdrops/source/build_habitat_backdrops.py",
+      "bytes": 17813,
+      "sha256": "55c8437b25ebb1f1c8da3b5ad654a3a57331097ab736e86b47c08a0503e4f7ab"
+    },
+    {
+      "path": "habitat_backdrops/source/finalize_habitat_backdrop_handoff.py",
+      "bytes": 7683,
+      "sha256": "e8a2f811c2a07e48e6773eb342972c831a10c7712eabb4de2127dc05ce9b0194"
+    },
+    {
+      "path": "habitat_backdrops/source/render_habitat_backdrops.py",
+      "bytes": 4477,
+      "sha256": "1cf2ddf413e1047fe8984bd6d05037004b984c3d0f010eb02878b84ea3171d95"
+    },
+    {
+      "path": "habitat_backdrops/source/validate_source_site_candidates.luau",
+      "bytes": 6558,
+      "sha256": "6bf328218e18ef5b28576f2df7105e98827cf0d36bd7a0429ef942b3929b7f81"
+    },
+    {
+      "path": "habitat_backdrops/source/verify_habitat_backdrops.py",
+      "bytes": 8375,
+      "sha256": "6e8c76bbc33c18b7533ea5687462a6ddb8cb4dc716edb54c7f57895d4acc0734"
+    },
+    {
+      "path": "habitat_backdrops/source/verify_substrate_attachment.py",
+      "bytes": 3064,
+      "sha256": "6dba427185146cf6a20f41a356da4b35b6f7e6c214c9de3a5e3e938a50a75445"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A.blend",
+      "bytes": 1030796,
+      "sha256": "f2322bda7e744a439e979b207b363beaea57a2b4c9c31adaeda20633dab079d2"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A.glb",
+      "bytes": 475416,
+      "sha256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A_LOD1.blend",
+      "bytes": 833964,
+      "sha256": "a7e109d59dc0da2121e935ad6f283c788c8d1692f0adbe9cff1d9e90da115fce"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A_LOD1.glb",
+      "bytes": 216200,
+      "sha256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A.blend",
+      "bytes": 922316,
+      "sha256": "68a2acf3de0e3bb471436b8d6bfd21be6e8d0400e839a9382e3ad01188fab4b2"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A.glb",
+      "bytes": 294204,
+      "sha256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A_LOD1.blend",
+      "bytes": 805484,
+      "sha256": "c7acfe6cbe800aa310c5bde8343b96299b19e4602dc457482f4f33fbcdcc3c78"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A_LOD1.glb",
+      "bytes": 156544,
+      "sha256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/previews/Habitat_SeaStackRidge_A_Hero_Actual.png",
+      "bytes": 155530,
+      "sha256": "82c70351e564213d04b8b84489c1935e61f017bcb21a746431c65c53aab7ffae"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/previews/Habitat_SeaStackRidge_A_Opposite_Actual.png",
+      "bytes": 133500,
+      "sha256": "53474ca6d90db6525e3d0b7c956388f77c2024099879481a58a1892bdeccb8d0"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/previews/Habitat_SeamountGrotto_A_Hero_Actual.png",
+      "bytes": 208647,
+      "sha256": "d60f31d372a696b75d6d7707496852dea066147a69303c59f70f24b45dd1be6f"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/previews/Habitat_SeamountGrotto_A_Recess_Actual.png",
+      "bytes": 157801,
+      "sha256": "9e0f27e2ffb550022d0ef715e7cd947437d83f4247391c3550030a68d6b79678"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/previews/Tempest_Tide_SeaStack_Seamount_Actual.jpg",
+      "bytes": 416082,
+      "sha256": "9fc981c0078af1b72badd4ca183ca1421bb745ff8d2c02f0794b57c126167a78"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_ACTUAL_RENDER_MANIFEST.json",
+      "bytes": 2382,
+      "sha256": "51099b037004e7451843bb9e6914696ec028a4830ddb48569ae8d8ba3d618db1"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_ART_MANIFEST.json",
+      "bytes": 36165,
+      "sha256": "8694923f5b2728a07571c6ebb2dd1651e043cdab86d565c556a6f18a16b21cd5"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_REIMPORT_PROOF.json",
+      "bytes": 34176,
+      "sha256": "1f31427383a7b56b617be54b2d6b535a908d4e222087fb746547670a2c3d0e10"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_TRANSFER_MANIFEST.json",
+      "bytes": 7214,
+      "sha256": "29b1437bedaf47f897b195b6fcd6d260cb57fd339c70fa7a0a21ffc21282065b"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/source/build_seastack_seamount.py",
+      "bytes": 17724,
+      "sha256": "20994e48e1bede5870ff365d8c62b34366b318781803028b9fa9cc9fe42ba321"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/source/render_seastack_seamount_actual.py",
+      "bytes": 907,
+      "sha256": "05e8e43e31e8b243773ddb760c7d2abfd2a608bbf7b0c4ba840decc4fe995abe"
+    },
+    {
+      "path": "ridge_grotto/ocean_art_work/majestic_landmarks/source/verify_seastack_seamount.py",
+      "bytes": 7067,
+      "sha256": "037ef488e6087b8789bafd73826d7d272c9635e9f2c5d9eabf2f4bf18ccf310c"
+    },
+    {
+      "path": "ridge_grotto/ocean_import_readiness/SeaStackSeamountActualCanonicalAndConvexProbe.json",
+      "bytes": 81004,
+      "sha256": "e20e183a23042e5524974ef5f6a28379b29705f46d1f6e0503ddedc09938e832"
+    },
+    {
+      "path": "ridge_grotto/ocean_import_readiness/SeaStackSeamountCandidateGeometry.json",
+      "bytes": 6807,
+      "sha256": "fa7d104008282a9a149eff53b5176d3efac5daebd80ee1ada2f2802cb054007d"
+    },
+    {
+      "path": "ridge_grotto/ocean_import_readiness/SeaStackSeamountIndependentOrientedSourceProof.json",
+      "bytes": 4002,
+      "sha256": "cd584f92852e307aa990326da003cea19fce70a2faf92d9ac2a854829a3fa1c1"
+    },
+    {
+      "path": "ridge_grotto/ocean_import_readiness/build_geology_candidate_probe.py",
+      "bytes": 2010,
+      "sha256": "743b110ea52d0f8612fa0f22169a7b90c07dd8c8e38cb89559e69cf2c3a76505"
+    },
+    {
+      "path": "ridge_grotto/ocean_import_readiness/check_geology_oriented_source.py",
+      "bytes": 9474,
+      "sha256": "d9535f6b1f9377626c6d17288c88a9b3a859f4a42669cbeade84c9b29fb627e8"
+    },
+    {
+      "path": "ridge_grotto/ocean_import_readiness/export_geology_candidate_source.luau",
+      "bytes": 5533,
+      "sha256": "d51018ec176ed9ddfd17ce9336a21484da40761d3e2308940fd060543882408c"
+    }
+  ]
+}

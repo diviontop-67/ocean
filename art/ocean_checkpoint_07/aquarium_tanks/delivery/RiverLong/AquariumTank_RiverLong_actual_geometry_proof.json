@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "Path": "RiverLong/AquariumTank_RiverLong.glb",
+  "GLBSHA256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+  "ActualTriangleChecks": 2412,
+  "ActualUniqueMeshCount": 14,
+  "MaximumIndividualImportedTriangles": 540,
+  "ActualBoundsBlender": [
+    [
+      -6.900000095367432,
+      -4.25,
+      0.0
+    ],
+    [
+      6.900000095367432,
+      4.296999931335449,
+      7.400000095367432
+    ]
+  ],
+  "CanonicalWetBoxBlender": [
+    [
+      -6.45,
+      -3.85,
+      1.45
+    ],
+    [
+      6.45,
+      3.85,
+      7.15
+    ]
+  ],
+  "WetBoxTriangleIntrusions": 0,
+  "DiagonalClipChecks": 8,
+  "MinimumAxisClearanceAmongSeparatedTriangles": 0.06000022888183576,
+  "RealGlassAndSeparateWaterMaterials": [
+    {
+      "Name": "GlassClear",
+      "Alpha": 0.1599999964237213,
+      "Mode": "BLEND"
+    },
+    {
+      "Name": "WaterFresh",
+      "Alpha": 0.12999999523162842,
+      "Mode": "BLEND"
+    }
+  ],
+  "NoBakedGameplayMarkers": true,
+  "NativeImportNotYetVerified": true
+}

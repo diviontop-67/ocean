@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "Path": "SmallFresh/AquariumTank_SmallFresh_LOD1.glb",
+  "GLBSHA256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+  "ActualTriangleChecks": 1162,
+  "ActualUniqueMeshCount": 13,
+  "MaximumIndividualImportedTriangles": 348,
+  "ActualBoundsBlender": [
+    [
+      -4.050000190734863,
+      -2.5,
+      0.0
+    ],
+    [
+      4.050000190734863,
+      2.55400013923645,
+      5.700000286102295
+    ]
+  ],
+  "CanonicalWetBoxBlender": [
+    [
+      -3.5999999999999996,
+      -2.1,
+      1.45
+    ],
+    [
+      3.5999999999999996,
+      2.1,
+      5.45
+    ]
+  ],
+  "WetBoxTriangleIntrusions": 0,
+  "DiagonalClipChecks": 8,
+  "MinimumAxisClearanceAmongSeparatedTriangles": 0.06000008583068883,
+  "RealGlassAndSeparateWaterMaterials": [
+    {
+      "Name": "GlassClear",
+      "Alpha": 0.1599999964237213,
+      "Mode": "BLEND"
+    },
+    {
+      "Name": "WaterFresh",
+      "Alpha": 0.12999999523162842,
+      "Mode": "BLEND"
+    }
+  ],
+  "NoBakedGameplayMarkers": true,
+  "NativeImportNotYetVerified": true
+}

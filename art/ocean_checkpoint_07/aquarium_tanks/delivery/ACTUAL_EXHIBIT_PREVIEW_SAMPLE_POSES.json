@@ -1,0 +1,350 @@
+{
+  "Apex": {
+    "ArtKey": "Creature_Miremaw_A",
+    "ArtSHA": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+    "Fit": {
+      "Boss": true,
+      "HalfX": 9.449999809265137,
+      "HalfY": 4.75,
+      "HalfZ": 13.700000762939451,
+      "Height": 7.106360084183755,
+      "Length": 23.01600128173828,
+      "RadiusX": 2.8,
+      "RadiusY": 0.33,
+      "RadiusZ": 0.8076014196616998,
+      "Scale": 0.3833444281884249,
+      "Width": 7.850893713817789
+    },
+    "NativeStudioVerified": false,
+    "Pose": {
+      "HeadingX": 0.09101420296825799,
+      "HeadingZ": 0.995849594496103,
+      "X": 1.7145055188062944e-16,
+      "Y": 0.27581642925152916,
+      "Z": 0.8076014196616998
+    },
+    "SourceCenter": [
+      0.020002370700240135,
+      0.5688967704772949,
+      -0.0
+    ],
+    "SourceSeconds": 8.267349088394193,
+    "Species": "MIREMAW",
+    "Tank": {
+      "Bounds": [
+        18.89999923706055,
+        9.499999809265136,
+        27.400000762939452
+      ],
+      "Center": [
+        0,
+        6.199999904632568,
+        0
+      ],
+      "Position": [
+        0,
+        0.119999997317791,
+        3.200000047683716
+      ],
+      "Room": "ApexHall",
+      "Size": [
+        19.799999237060547,
+        11.199999809265137,
+        28.200000762939453
+      ],
+      "Template": "AquariumTank_Apex",
+      "Yaw": 0
+    },
+    "TankId": "TankApexA"
+  },
+  "DeepDome": {
+    "ArtKey": "Fish_Anchorjaw_A",
+    "ArtSHA": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+    "Fit": {
+      "Boss": false,
+      "HalfX": 6.650000095367432,
+      "HalfY": 3.5999999046325684,
+      "HalfZ": 4.099999904632568,
+      "Height": 2.0653139876220235,
+      "Length": 4.919999885559082,
+      "RadiusX": 3.614557973029653,
+      "RadiusY": 0.36,
+      "RadiusZ": 1.0645577822947891,
+      "Scale": 1.0940041650245451,
+      "Width": 2.1540656201245976
+    },
+    "NativeStudioVerified": false,
+    "Pose": {
+      "HeadingX": -1,
+      "HeadingZ": 1.803411773061114e-17,
+      "X": 2.2132784260016547e-16,
+      "Y": 0.30089065009257726,
+      "Z": 1.0645577822947891
+    },
+    "SourceCenter": [
+      0.001379610039293766,
+      0.10007572174072266,
+      2.999999892949745e-8
+    ],
+    "SourceSeconds": 2.908882086657216,
+    "Species": "ANCHORJAW",
+    "Tank": {
+      "Bounds": [
+        13.299999809265136,
+        7.199999618530273,
+        8.2
+      ],
+      "Center": [
+        0,
+        5.049999809265136,
+        0
+      ],
+      "Position": [
+        0,
+        0.119999997317791,
+        3.200000047683716
+      ],
+      "Room": "DeepDome",
+      "Size": [
+        14.199999809265137,
+        8.899999618530273,
+        9
+      ],
+      "Template": "AquariumTank_DeepDome",
+      "Yaw": 0
+    },
+    "TankId": "TankDeepA"
+  },
+  "MediumFresh": {
+    "ArtKey": "Fish_Dartfin_A",
+    "ArtSHA": "c1631170fbb1434135c32f74eb000106e4125e39ea4dcc801da997b1e36d553a",
+    "Fit": {
+      "Boss": false,
+      "HalfX": 4.800000190734863,
+      "HalfY": 2.5500001907348633,
+      "HalfZ": 2.5999999046325684,
+      "Height": 1.01399995247523,
+      "Length": 3.119999885559082,
+      "RadiusX": 2.8046160028311324,
+      "RadiusY": 0.36,
+      "RadiusZ": 0.6046157167288378,
+      "Scale": 0.8666666578363487,
+      "Width": 1.0463064643429232
+    },
+    "NativeStudioVerified": false,
+    "Pose": {
+      "HeadingX": -1,
+      "HeadingZ": 1.3200393591470505e-17,
+      "X": 1.7173320053522952e-16,
+      "Y": 0.30089065009257726,
+      "Z": 0.6046157167288378
+    },
+    "SourceCenter": [
+      0,
+      0.008999999612569809,
+      5.99999978589949e-8
+    ],
+    "SourceSeconds": 2.908882086657216,
+    "Species": "DARTFIN",
+    "Tank": {
+      "Bounds": [
+        9.6,
+        5.100000190734863,
+        5.2
+      ],
+      "Center": [
+        0,
+        4.000000095367431,
+        0
+      ],
+      "Position": [
+        0,
+        0.119999997317791,
+        7.5
+      ],
+      "Room": "ReefWing",
+      "Size": [
+        10.5,
+        6.800000190734863,
+        6
+      ],
+      "Template": "AquariumTank_MediumFresh",
+      "Yaw": 0
+    },
+    "TankId": "TankReefA"
+  },
+  "RiverLong": {
+    "ArtKey": "Fish_Bristleback_A",
+    "ArtSHA": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+    "Fit": {
+      "Boss": false,
+      "HalfX": 6.450000286102295,
+      "HalfY": 2.8500001430511475,
+      "HalfZ": 3.849999904632568,
+      "Height": 2.542293708729534,
+      "Length": 4.619999885559082,
+      "RadiusX": 3.5451052132819507,
+      "RadiusY": 0.36,
+      "RadiusZ": 0.9451048318122244,
+      "Scale": 1.126829266590706,
+      "Width": 2.183015435108225
+    },
+    "NativeStudioVerified": false,
+    "Pose": {
+      "HeadingX": -1,
+      "HeadingZ": 1.632419261918089e-17,
+      "X": 2.170750876043168e-16,
+      "Y": 0.30089065009257726,
+      "Z": 0.9451048318122244
+    },
+    "SourceCenter": [
+      -1.199999957179898e-7,
+      0.08142601698637009,
+      -0.0
+    ],
+    "SourceSeconds": 2.908882086657216,
+    "Species": "BRISTLEBACK",
+    "Tank": {
+      "Bounds": [
+        12.900000190734865,
+        5.7000000953674315,
+        7.7
+      ],
+      "Center": [
+        0,
+        4.3000000476837155,
+        0
+      ],
+      "Position": [
+        0,
+        0.119999997317791,
+        3.200000047683716
+      ],
+      "Room": "RiverGallery",
+      "Size": [
+        13.800000190734863,
+        7.400000095367432,
+        8.5
+      ],
+      "Template": "AquariumTank_RiverLong",
+      "Yaw": 0
+    },
+    "TankId": "TankRiverA"
+  },
+  "SaltReef": {
+    "ArtKey": "Fish_Glowgill_A",
+    "ArtSHA": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+    "Fit": {
+      "Boss": false,
+      "HalfX": 4.800000190734863,
+      "HalfY": 2.5500001907348633,
+      "HalfZ": 2.5999999046325684,
+      "Height": 1.4016354606797388,
+      "Length": 3.119999885559082,
+      "RadiusX": 2.807908545760918,
+      "RadiusY": 0.36,
+      "RadiusZ": 0.6079082596586233,
+      "Scale": 0.8214954610435824,
+      "Width": 1.0254075268322655
+    },
+    "NativeStudioVerified": false,
+    "Pose": {
+      "HeadingX": -1,
+      "HeadingZ": 1.3256715669926237e-17,
+      "X": 1.719348106432304e-16,
+      "Y": 0.30089065009257726,
+      "Z": 0.6079082596586233
+    },
+    "SourceCenter": [
+      0.0010242500575259328,
+      0.0019000200554728508,
+      -0.0
+    ],
+    "SourceSeconds": 2.908882086657216,
+    "Species": "GLOWGILL",
+    "Tank": {
+      "Bounds": [
+        9.6,
+        5.100000190734863,
+        5.2
+      ],
+      "Center": [
+        0,
+        4.000000095367431,
+        0
+      ],
+      "Position": [
+        0,
+        0.119999997317791,
+        7.5
+      ],
+      "Room": "BrineGallery",
+      "Size": [
+        10.5,
+        6.800000190734863,
+        6
+      ],
+      "Template": "AquariumTank_SaltReef",
+      "Yaw": 0
+    },
+    "TankId": "TankBrineA"
+  },
+  "SmallFresh": {
+    "ArtKey": "Fish_Pebblefin_A",
+    "ArtSHA": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+    "Fit": {
+      "Boss": false,
+      "HalfX": 3.6000001430511475,
+      "HalfY": 1.9999998807907104,
+      "HalfZ": 2.0999999046325684,
+      "Height": 1.1312933070599795,
+      "Length": 2.519999885559082,
+      "RadiusX": 1.9122416947915477,
+      "RadiusY": 0.36,
+      "RadiusZ": 0.4122414563729687,
+      "Scale": 0.8129031513781785,
+      "Width": 0.8988833296607194
+    },
+    "NativeStudioVerified": false,
+    "Pose": {
+      "HeadingX": -1,
+      "HeadingZ": 1.3200480394243072e-17,
+      "X": 1.1709103353612894e-16,
+      "Y": 0.30089065009257726,
+      "Z": 0.4122414563729687
+    },
+    "SourceCenter": [
+      -1.8000000068241206e-7,
+      0.02336484007537365,
+      5.99999978589949e-8
+    ],
+    "SourceSeconds": 2.908882086657216,
+    "Species": "PEBBLEFIN",
+    "Tank": {
+      "Bounds": [
+        7.200000381469726,
+        3.999999809265137,
+        4.2
+      ],
+      "Center": [
+        0,
+        3.4499999046325684,
+        0
+      ],
+      "Position": [
+        -8.800000190734863,
+        0.119999997317791,
+        6.199999809265137
+      ],
+      "Room": "StarterHall",
+      "Size": [
+        8.100000381469727,
+        5.699999809265137,
+        5
+      ],
+      "Template": "AquariumTank_SmallFresh",
+      "Yaw": -90
+    },
+    "TankId": "TankStarterA"
+  }
+}

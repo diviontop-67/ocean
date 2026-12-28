@@ -1,0 +1,702 @@
+{
+  "Schema": "TempestTideAquariumTankArtCandidateV2",
+  "SourceCommitAudited": "ac8b5a852b784825d91a80dd55668cbd53cf921c",
+  "CanonicalFamilyKeysUnchanged": true,
+  "InitialArtCandidatePreserved": true,
+  "InvokedTrueWorldConfigAndExhibitRules": true,
+  "NoRuntimeSourceEdit": true,
+  "NativeStudioImportStillPending": true,
+  "NoNativeAssetIDOrPublication": true,
+  "SourceBuildSHA256": "e9656c9a2a7afbd4f1893b0d2ecfb5c88e5293718b96e74e62f99a1a882dce54",
+  "ActualFreshReimportProofSHA256": "d933d738d9a63fa746fe27779c70b509ee902313c1056f08645b5420c59fbd1a",
+  "ActualSourceExhibitPosePreviewSHA256": "7817b77e2c932c3c0b33ce89690ea30cc5c4d887d5b53507f2b71064a8e1d75c",
+  "ActualFitOriginalPriorProofSHA256": "b58b63228169e2fb29366defad751c1f9253350aab3dc9bb04e32b6a7b514b0f",
+  "Assets": [
+    {
+      "CanonicalKey": "AquariumTank_SmallFresh",
+      "Variant": "Near",
+      "GLB": "SmallFresh/AquariumTank_SmallFresh.glb",
+      "GLBSHA256": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+      "BlendSHA256": "eeca7d3dbfcb4319112dcb397f37d37055fe9f50b7b2fda8f31594828619e657",
+      "SourceGeometrySHA256": "8deef7ec2a0878d6878f13302feebdad598ff0e5dd8e4aa93a7896a4976ab7b6",
+      "ActualWetBoxProofSHA256": "92d10ce55dac0b341021a16a24c0b7a09f35ee6bb551b27a2c05c5258a319162",
+      "FreshBlenderReimportProofSHA256": "293659b6544e4c7a2566d23d77b460fa0cb6943f234b23d0106b8c2e3a5a500d",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -4.050000190734863,
+          0.0,
+          -2.55400013923645
+        ],
+        [
+          4.050000190734863,
+          5.700000286102295,
+          2.5
+        ]
+      ],
+      "ActualNominalTankSize": [
+        8.1,
+        5.7,
+        5.0
+      ],
+      "NativeWetBoundsSize": [
+        7.199999999999999,
+        4.0,
+        4.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        5.45
+      ],
+      "ActualTriangleCount": 2386,
+      "MaxIndividualMeshTriangles": 668,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassClear",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_SmallFresh",
+      "Variant": "LOD1",
+      "GLB": "SmallFresh/AquariumTank_SmallFresh_LOD1.glb",
+      "GLBSHA256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+      "BlendSHA256": "542f1e56303519ae15370257d531f813095b8f1dd9a4e51dac740660ddd1ef16",
+      "SourceGeometrySHA256": "25c6c465e7b212ec579287e183869268a11ab8f113d4f15fbf58a15e7d96f5ff",
+      "ActualWetBoxProofSHA256": "40d914e200b8bb09f859590032742f03ea5877cbbcdce6003fa460346c8cb05f",
+      "FreshBlenderReimportProofSHA256": "ed417dd820b2da13014b3775343f551d45ddcc3a43186acd6c58354e7aeb2c1d",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -4.050000190734863,
+          0.0,
+          -2.55400013923645
+        ],
+        [
+          4.050000190734863,
+          5.700000286102295,
+          2.5
+        ]
+      ],
+      "ActualNominalTankSize": [
+        8.1,
+        5.7,
+        5.0
+      ],
+      "NativeWetBoundsSize": [
+        7.199999999999999,
+        4.0,
+        4.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        5.45
+      ],
+      "ActualTriangleCount": 1162,
+      "MaxIndividualMeshTriangles": 348,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassClear",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_MediumFresh",
+      "Variant": "Near",
+      "GLB": "MediumFresh/AquariumTank_MediumFresh.glb",
+      "GLBSHA256": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b",
+      "BlendSHA256": "d4bf3bcb78b63b750e9b7852c2afe4bc144b412d989a537b542d923590bdd837",
+      "SourceGeometrySHA256": "352ba7602ebef7477ad98ab06721d82f4eef10cd3dc3afc2d92c056e5bfa06b2",
+      "ActualWetBoxProofSHA256": "a9c5478c5fa6a1fb6e46601f5a770e3026b7320fdb5a46a5ee6da8286cdf5c73",
+      "FreshBlenderReimportProofSHA256": "816eb11b141cef13dab361b53301cde1ab2eacf75a1ee807448a8adfdf1fd9c9",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "ActualNominalTankSize": [
+        10.5,
+        6.8,
+        6.0
+      ],
+      "NativeWetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        6.55
+      ],
+      "ActualTriangleCount": 2412,
+      "MaxIndividualMeshTriangles": 584,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassClear",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_MediumFresh",
+      "Variant": "LOD1",
+      "GLB": "MediumFresh/AquariumTank_MediumFresh_LOD1.glb",
+      "GLBSHA256": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf",
+      "BlendSHA256": "e8e9cb2c5019ca18ec40aa78de01bab84fda29bcc69b7ed46772d0a32b4a4221",
+      "SourceGeometrySHA256": "f5fd6a9d384e8386450904f058388165e65e41b5c685febfa51a500a24a0b47b",
+      "ActualWetBoxProofSHA256": "9ccee37e197219c53071ab01516a685bb07fe6a3324baa3c527ad6d1d28b002e",
+      "FreshBlenderReimportProofSHA256": "1e16c2dd0d889966b16271e10b6d9afc4fb3408f4f575946152b1c9f70caa512",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "ActualNominalTankSize": [
+        10.5,
+        6.8,
+        6.0
+      ],
+      "NativeWetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        6.55
+      ],
+      "ActualTriangleCount": 1156,
+      "MaxIndividualMeshTriangles": 264,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassClear",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_SaltReef",
+      "Variant": "Near",
+      "GLB": "SaltReef/AquariumTank_SaltReef.glb",
+      "GLBSHA256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+      "BlendSHA256": "971c3f3aa8845c66e04fd4c7eac19f79cca4adf9c6c77d07b33d6eeaaaedc9b3",
+      "SourceGeometrySHA256": "2816ad089e7d424c1ffed82accb8af5112ea5a9e890755f77a4934d82fc0cb48",
+      "ActualWetBoxProofSHA256": "63186a80edd838cf6c7675b77b385ab896afa40405d4ad0cd75d993fbb266793",
+      "FreshBlenderReimportProofSHA256": "109f1e9aba3f8f680db0561c48939ad8d160e3c1de881ed62bfbf788af4ea600",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "ActualNominalTankSize": [
+        10.5,
+        6.8,
+        6.0
+      ],
+      "NativeWetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        6.55
+      ],
+      "ActualTriangleCount": 2492,
+      "MaxIndividualMeshTriangles": 600,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassSea",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterSalt",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_SaltReef",
+      "Variant": "LOD1",
+      "GLB": "SaltReef/AquariumTank_SaltReef_LOD1.glb",
+      "GLBSHA256": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca",
+      "BlendSHA256": "dfac6e2a485b8c089835a5a5ba183fdae949cb1072f0c32208e9a850a0187770",
+      "SourceGeometrySHA256": "4951b080924a1d51ab728eeea16b0ef89c4af282ec997b34e948f3e46752d035",
+      "ActualWetBoxProofSHA256": "6a3383ae9d8e6b40b639ebe148c216c7d2659d93fc6272a9f62aaa348019dfda",
+      "FreshBlenderReimportProofSHA256": "37391ce4213c16e1c9b3f8afc1d0ac0ce64cac44de1d3303a415f58ff661dc44",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -5.25,
+          0.0,
+          -3.0199999809265137
+        ],
+        [
+          5.25,
+          6.800000190734863,
+          3.0
+        ]
+      ],
+      "ActualNominalTankSize": [
+        10.5,
+        6.8,
+        6.0
+      ],
+      "NativeWetBoundsSize": [
+        9.6,
+        5.1,
+        5.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        6.55
+      ],
+      "ActualTriangleCount": 1212,
+      "MaxIndividualMeshTriangles": 236,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassSea",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterSalt",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_RiverLong",
+      "Variant": "Near",
+      "GLB": "RiverLong/AquariumTank_RiverLong.glb",
+      "GLBSHA256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+      "BlendSHA256": "b1abd857dcca17c65043a32cf31bcf239164a977d046632eea153222ef8e8042",
+      "SourceGeometrySHA256": "877118f94a64e3aaca7726c20013be8eecee651b58eecdbd27e26543a5cda6b0",
+      "ActualWetBoxProofSHA256": "75fbb5c6fb0f08f6431d13e06f26731e59756c450d374c9d856aed650e9c86fb",
+      "FreshBlenderReimportProofSHA256": "ad02e9e7e029cc04b9f62fde5a393572f479fcf8e112d75220e02a55478ad52d",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -6.900000095367432,
+          0.0,
+          -4.296999931335449
+        ],
+        [
+          6.900000095367432,
+          7.400000095367432,
+          4.25
+        ]
+      ],
+      "ActualNominalTankSize": [
+        13.8,
+        7.4,
+        8.5
+      ],
+      "NativeWetBoundsSize": [
+        12.9,
+        5.7,
+        7.7
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        7.15
+      ],
+      "ActualTriangleCount": 2412,
+      "MaxIndividualMeshTriangles": 540,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassClear",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_RiverLong",
+      "Variant": "LOD1",
+      "GLB": "RiverLong/AquariumTank_RiverLong_LOD1.glb",
+      "GLBSHA256": "6779ab2bf65899ece660ec28cf463cf54bc3c7272df6ba33f86ac0114dff5814",
+      "BlendSHA256": "d79f9d4a8dc963eb193a8e00e01f9c7a557ba3d004655ff31e20c2f14ad9bc84",
+      "SourceGeometrySHA256": "82028181721b26c4e2148a6f3cb51c3a0df910041138d272c7536951b976af61",
+      "ActualWetBoxProofSHA256": "eabf107bf7f373d4389c22645aa06590326ef26424b37fb114e64034ba825270",
+      "FreshBlenderReimportProofSHA256": "a1d432efddc04b7b7f341be30ae8339c5a7a72abdaf005cd373532fc624058f2",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -6.900000095367432,
+          0.0,
+          -4.296999931335449
+        ],
+        [
+          6.900000095367432,
+          7.400000095367432,
+          4.25
+        ]
+      ],
+      "ActualNominalTankSize": [
+        13.8,
+        7.4,
+        8.5
+      ],
+      "NativeWetBoundsSize": [
+        12.9,
+        5.7,
+        7.7
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        7.15
+      ],
+      "ActualTriangleCount": 1132,
+      "MaxIndividualMeshTriangles": 284,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassClear",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_DeepDome",
+      "Variant": "Near",
+      "GLB": "DeepDome/AquariumTank_DeepDome.glb",
+      "GLBSHA256": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8",
+      "BlendSHA256": "4f7ea803460cacf5d425e69c408d79d7031c154355e78e077be9bd33fd2e0103",
+      "SourceGeometrySHA256": "f65d22d1ad557a29235ebd8a809ade5ce633116cba396391842fae9bbb8f87b7",
+      "ActualWetBoxProofSHA256": "e8e53985cdc5cb55d3e97c4fde80fff2c131e33b9cf47198adbed463b7c1b606",
+      "FreshBlenderReimportProofSHA256": "2ed232ded9252c956e12780227550085bc8adc97ee86e2ad6f979bc8810a290e",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -7.099999904632568,
+          0.0,
+          -4.535000324249268
+        ],
+        [
+          7.099999904632568,
+          8.899999618530273,
+          4.5
+        ]
+      ],
+      "ActualNominalTankSize": [
+        14.2,
+        8.9,
+        9.0
+      ],
+      "NativeWetBoundsSize": [
+        13.299999999999999,
+        7.2,
+        8.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        8.65
+      ],
+      "ActualTriangleCount": 2800,
+      "MaxIndividualMeshTriangles": 492,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassDeep",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_DeepDome",
+      "Variant": "LOD1",
+      "GLB": "DeepDome/AquariumTank_DeepDome_LOD1.glb",
+      "GLBSHA256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+      "BlendSHA256": "79d207b623e5e2ef1503639a9d8f7b550adacd0f11d1473b849421524a3787d6",
+      "SourceGeometrySHA256": "0b8bfb94ad89accc92f26bd28e2755128009898f867c33a3aa4a3395c1dd3820",
+      "ActualWetBoxProofSHA256": "ab3fd29d50ebad053c5540778853fa07a782f3e048034602abba594d2fbc3f1f",
+      "FreshBlenderReimportProofSHA256": "d109bc2f4c29708bad42d587b38f83fa917fc0747ff9c7cedb5a1ad70bfa220d",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -7.099999904632568,
+          0.0,
+          -4.535000324249268
+        ],
+        [
+          7.099999904632568,
+          8.899999618530273,
+          4.5
+        ]
+      ],
+      "ActualNominalTankSize": [
+        14.2,
+        8.9,
+        9.0
+      ],
+      "NativeWetBoundsSize": [
+        13.299999999999999,
+        7.2,
+        8.2
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        8.65
+      ],
+      "ActualTriangleCount": 1344,
+      "MaxIndividualMeshTriangles": 300,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassDeep",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_Apex",
+      "Variant": "Near",
+      "GLB": "Apex/AquariumTank_Apex.glb",
+      "GLBSHA256": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167",
+      "BlendSHA256": "f13700e382f771711a7d42e549c08fc9346b1b9d8c4920d56ca5002111d28396",
+      "SourceGeometrySHA256": "0f80a04c6690ddbcd108d2e2b8088afb9dcdfb8d52077d37ee15938e571a3d77",
+      "ActualWetBoxProofSHA256": "f0ffbd5d9fbba1ad45d27161b49b78427fb703f36961fcdf7c0bf3d68b938924",
+      "FreshBlenderReimportProofSHA256": "43615d6a443e990dbd2acb34cabb3e0462af68faac2e0e7c8a090a50e65fbfa8",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -9.899999618530273,
+          0.0,
+          -14.170000076293945
+        ],
+        [
+          9.899999618530273,
+          11.200000762939453,
+          14.100000381469727
+        ]
+      ],
+      "ActualNominalTankSize": [
+        19.8,
+        11.2,
+        28.2
+      ],
+      "NativeWetBoundsSize": [
+        18.900000000000002,
+        9.5,
+        27.4
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        10.95
+      ],
+      "ActualTriangleCount": 2998,
+      "MaxIndividualMeshTriangles": 512,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassDeep",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    },
+    {
+      "CanonicalKey": "AquariumTank_Apex",
+      "Variant": "LOD1",
+      "GLB": "Apex/AquariumTank_Apex_LOD1.glb",
+      "GLBSHA256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+      "BlendSHA256": "0b6181baa6a2938c8266adf08bc58471e1e30b87c6c3c9ded15a869362502e04",
+      "SourceGeometrySHA256": "2817370f76acd6f8189b9934aa1099a705ca79c057e11e1f6f950d8ee146db5c",
+      "ActualWetBoxProofSHA256": "08c8ddaeddb3a26bb067e1714396912a72a13521b0e1c04c0f1ae6da480d6368",
+      "FreshBlenderReimportProofSHA256": "f2894c38f213bad2aef1d71de007761ffb39a5c55576e02c9150a232e38956e6",
+      "NativeAuthoredRoot": [
+        0,
+        0,
+        0
+      ],
+      "ActualNativeBounds": [
+        [
+          -9.899999618530273,
+          0.0,
+          -14.170000076293945
+        ],
+        [
+          9.899999618530273,
+          11.200000762939453,
+          14.100000381469727
+        ]
+      ],
+      "ActualNominalTankSize": [
+        19.8,
+        11.2,
+        28.2
+      ],
+      "NativeWetBoundsSize": [
+        18.900000000000002,
+        9.5,
+        27.4
+      ],
+      "NativeWetVerticalRange": [
+        1.45,
+        10.95
+      ],
+      "ActualTriangleCount": 1382,
+      "MaxIndividualMeshTriangles": 220,
+      "ActualGlassAndWaterMaterials": [
+        {
+          "Name": "GlassDeep",
+          "Alpha": 0.1599999964237213,
+          "Mode": "BLEND"
+        },
+        {
+          "Name": "WaterFresh",
+          "Alpha": 0.12999999523162842,
+          "Mode": "BLEND"
+        }
+      ],
+      "NoNativeAssetId": true,
+      "NoBakedOccupantOrInteraction": true
+    }
+  ],
+  "Important": "All actual GLB triangles lie outside the FULL canonical live fish box. Separate water/glass alpha; native appearance and transparent sort pending. Existing WorldBuilder collision/FishBounds/Interact/water authority stay separate. Do not select new exact native revision using old unverified art bounds.",
+  "ExactCurrentCanonicalWorldContractSHA256": "6308fd26fd563332cb4cd114f7f4c2538a0029aaaf55899a263f45eacb277661"
+}

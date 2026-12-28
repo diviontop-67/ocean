@@ -1,0 +1,68 @@
+{
+  "Triangles": 20532,
+  "Meshes": 2,
+  "PerMesh": {
+    "Habitat_PlateCoralShelf_A_Organics_1": 15000,
+    "Habitat_PlateCoralShelf_A_Organics_2": 5532
+  },
+  "BlenderBounds": [
+    [
+      -5.51348,
+      -4.55136,
+      -0.17
+    ],
+    [
+      5.07709,
+      4.4018,
+      7.1169
+    ]
+  ],
+  "HorizontalRadius": 5.64235,
+  "MaxY": 7.1169,
+  "GroundMin": -0.17,
+  "ScaleCorrection": [
+    1,
+    1
+  ],
+  "ElementsTriangles": {
+    "basalt": 1732,
+    "riverstone": 496,
+    "coral_rose": 5568,
+    "coral_orange": 4888,
+    "coral_violet": 6192,
+    "plate": 1136,
+    "sponge_gold": 520
+  },
+  "Key": "Habitat_PlateCoralShelf_A",
+  "Base": "Habitat_PlateCoralShelf_A",
+  "LOD": 0,
+  "File": "Habitat_PlateCoralShelf_A.glb",
+  "SHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+  "Bytes": 4403208,
+  "CommonScaleCorrection": [
+    1,
+    1
+  ],
+  "BoundsRobloxYUp": [
+    [
+      -5.51348,
+      -0.17,
+      -4.4018
+    ],
+    [
+      5.07709,
+      7.1169,
+      4.55136
+    ]
+  ],
+  "GroundOrigin": [
+    0,
+    0,
+    0
+  ],
+  "HorizontalLimit": 6.35,
+  "HeightLimit": 8.45,
+  "SourceTextureOrigin": "reef_and_lighting/textures",
+  "AssetId": null,
+  "Intent": "Purely visual original habitat landmark, no automatic collision, capture, sonar, loot or placement admission."
+}

@@ -1,0 +1,5 @@
+# Aquarium and ocean habitat checkpoint 07
+
+Fourteen visually reviewed original model families: the complete six canonical exhibit tank families (SmallFresh, MediumFresh, SaltReef, RiverLong, DeepDome and Apex) plus eight distinct marine geological/habitat assets (brine pool, pillow basalt, sea-stack ridge, seamount grotto, glass sponge basket colony, deep tubeworm field, giant kelp holdfast grove and plate coral shelf).
+
+All 28 self-contained near/LOD1 GLBs have actual fresh import and geometry evidence, actual source-art imagery, and editable Blender masters. All individual meshes meet the strict 20,000 triangle maximum. The exhibit fish are separately placed actual source models for preview; they are not baked into the tank models. The source preview is not Studio. Actual verified tank bounds must be admitted against genuine native content IDs, avoiding historical template autoscale. Proposed marine source positions are visual-only and have no native collision or reward/spawn authority. Existing gameplay and earlier art unchanged. No public publish.

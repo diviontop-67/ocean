@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "Path": "MediumFresh/AquariumTank_MediumFresh_LOD1.glb",
+  "GLBSHA256": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf",
+  "ActualTriangleChecks": 1156,
+  "ActualUniqueMeshCount": 13,
+  "MaximumIndividualImportedTriangles": 264,
+  "ActualBoundsBlender": [
+    [
+      -5.25,
+      -3.0,
+      0.0
+    ],
+    [
+      5.25,
+      3.0199999809265137,
+      6.800000190734863
+    ]
+  ],
+  "CanonicalWetBoxBlender": [
+    [
+      -4.8,
+      -2.6,
+      1.45
+    ],
+    [
+      4.8,
+      2.6,
+      6.55
+    ]
+  ],
+  "WetBoxTriangleIntrusions": 0,
+  "DiagonalClipChecks": 0,
+  "MinimumAxisClearanceAmongSeparatedTriangles": 0.015000057220459162,
+  "RealGlassAndSeparateWaterMaterials": [
+    {
+      "Name": "GlassClear",
+      "Alpha": 0.1599999964237213,
+      "Mode": "BLEND"
+    },
+    {
+      "Name": "WaterFresh",
+      "Alpha": 0.12999999523162842,
+      "Mode": "BLEND"
+    }
+  ],
+  "NoBakedGameplayMarkers": true,
+  "NativeImportNotYetVerified": true
+}

@@ -1,0 +1,319 @@
+{
+  "Schema": "TT_GIANT_GROVE_PLATE_ART_V1",
+  "Status": "Verified original actual art-only assets; native publication/admission not performed.",
+  "Proof": {
+    "Path": "reports/Actual_Grove_Plate_Binary_Reimport_Proof.json",
+    "SHA256": "81525fe55b2e1068dac63c392acc5843858c86d6252e6c0ebc4ebed01605fc89",
+    "Bytes": 3919
+  },
+  "SourceCandidateProof": {
+    "Path": "reports/Actual_Source_Site_Candidate_Proof.json",
+    "SHA256": "5c0b0079fdc44da748702aced161b6230e55bfee9da01ed6aae0267a44464ebe",
+    "Bytes": 4146
+  },
+  "DistinctShapeProof": {
+    "Path": "reports/ActualDistinctSilhouetteAudit.json",
+    "SHA256": "32be16ac76d3338923ee1de1de1d04465af65b2003f57ca5d812b8fc47548368",
+    "Bytes": 1199
+  },
+  "OriginalSharedTextureDependency": [
+    {
+      "Path": "texture_dependency/AtlasLayout.json",
+      "SHA256": "3b5699b6d963a1cb6a2c4e0bdc308bf6ff4b7b75183cb132643bbe4a81d8bf9e",
+      "Bytes": 865
+    },
+    {
+      "Path": "texture_dependency/ReefAtlas_BaseColor.png",
+      "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c",
+      "Bytes": 1286879
+    },
+    {
+      "Path": "texture_dependency/ReefAtlas_Emissive.png",
+      "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f",
+      "Bytes": 182896
+    },
+    {
+      "Path": "texture_dependency/ReefAtlas_Normal.png",
+      "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b",
+      "Bytes": 1274398
+    },
+    {
+      "Path": "texture_dependency/ReefAtlas_Roughness.png",
+      "SHA256": "f1bda9570fcbf2efafac52f78b31e7f9660c0eb248f0f2dd074039c1b5642bad",
+      "Bytes": 429744
+    }
+  ],
+  "SourceFiles": [
+    {
+      "Path": "source/atlas_geometry.py",
+      "SHA256": "80d0d53cad9bba29100d644b86ba2d4aff209368bb48a69332f90d6213ecd527",
+      "Bytes": 22931
+    },
+    {
+      "Path": "source/audit_distinct_silhouettes.py",
+      "SHA256": "8da5b7e999da0488ef2ae8d75f97817fbe6bfcf410af015f34c8193787d3c7f1",
+      "Bytes": 2822
+    },
+    {
+      "Path": "source/build_grove_plate.py",
+      "SHA256": "c207803328b50e114ec8b5f5e320bf14e3b7c9becc3fa05fa544dd225c3d3a2e",
+      "Bytes": 13213
+    },
+    {
+      "Path": "source/package_final.py",
+      "SHA256": "8a167ef1bce2d23ab134522d2f6aa01f6b9fb248fa3a3c95179239a2043cc0e5",
+      "Bytes": 3407
+    },
+    {
+      "Path": "source/render_grove_plate.py",
+      "SHA256": "5f1aa0b051a42faf5e6b7f6666473a5804f25d75db64d1f97f29d719bf97714f",
+      "Bytes": 3957
+    },
+    {
+      "Path": "source/verify_grove_plate.py",
+      "SHA256": "51af335b67292fb7f0ed83805cc3cd1edbdb5cd3a9d3a5131d7bb9bd34db4179",
+      "Bytes": 4480
+    },
+    {
+      "Path": "source/verify_source_candidate_sites.py",
+      "SHA256": "b8cd7b5a568ef952ea9d7e9f373a097b4c7ca786784f8934026c4d66b563668c",
+      "Bytes": 5594
+    }
+  ],
+  "Models": {
+    "Habitat_GiantKelpHoldfastGrove_A": {
+      "Key": "Habitat_GiantKelpHoldfastGrove_A",
+      "PublishedAssetId": null,
+      "ActualHero": {
+        "Path": "previews/Habitat_GiantKelpHoldfastGrove_A_Hero.png",
+        "SHA256": "ec234ff0c6134496c425497623231522c19ab4865248f38316673ad1596d0f79",
+        "Bytes": 1556439
+      },
+      "VisualOnly": true,
+      "Variants": {
+        "Habitat_GiantKelpHoldfastGrove_A": {
+          "GLB": {
+            "Path": "assets/Habitat_GiantKelpHoldfastGrove_A.glb",
+            "SHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+            "Bytes": 4051960
+          },
+          "EditableBlend": {
+            "Path": "assets/Habitat_GiantKelpHoldfastGrove_A.blend",
+            "SHA256": "f9450bbd50b24dbd898d164f433198bdfa862ecebd3508e3b3ed71ecfe31dee0",
+            "Bytes": 5039376
+          },
+          "AuthorReport": {
+            "Path": "reports/Habitat_GiantKelpHoldfastGrove_A.json",
+            "SHA256": "2127078d36c0b3f208aa60e84126c8a4fac31f615be0fb0ecdff667172dce4a0",
+            "Bytes": 1361
+          },
+          "ActualBinaryProof": {
+            "SHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+            "Bytes": 4051960,
+            "TriangleCount": 27040,
+            "MeshCount": 2,
+            "MaxMeshTriangles": 15000,
+            "MaxPrimitiveTriangles": 15000,
+            "EmbeddedImages": 3,
+            "DoubleSided": true,
+            "ActualUV": true,
+            "DegenerateTriangles": 0,
+            "BoundsRobloxYUp": [
+              [
+                -5.2006916999816895,
+                -0.17896030843257904,
+                -4.253847122192383
+              ],
+              [
+                5.078042984008789,
+                15.550000190734863,
+                4.2413105964660645
+              ]
+            ],
+            "HorizontalRadius": 5.428606263337542,
+            "MaxY": 15.550000190734863,
+            "CommonScaleCorrection": [
+              1,
+              0.9942239201809016
+            ],
+            "GLB_BINSHA256": "633672b178b8819995564bababe834c3ef1980b9c2f121b8d0e157fa600c9efc",
+            "LODMaxBoundDeltaStuds": 0.18439197540283203,
+            "LOD1ReductionPercent": 68.07692307692308
+          },
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_GiantKelpHoldfastGrove_A",
+          "PublishedAssetId": null
+        },
+        "Habitat_GiantKelpHoldfastGrove_A_LOD1": {
+          "GLB": {
+            "Path": "assets/Habitat_GiantKelpHoldfastGrove_A_LOD1.glb",
+            "SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b",
+            "Bytes": 3500072
+          },
+          "EditableBlend": {
+            "Path": "assets/Habitat_GiantKelpHoldfastGrove_A_LOD1.blend",
+            "SHA256": "518a377ee5a9e29f0b98e11549fc73b5170d774c8e818eaac9a06f9a03ae1973",
+            "Bytes": 4102320
+          },
+          "AuthorReport": {
+            "Path": "reports/Habitat_GiantKelpHoldfastGrove_A_LOD1.json",
+            "SHA256": "5f9bf86e009cfb2a7a3e9bfc86f1b4e733fe4d5a1918e11180a5588c3f2dcc52",
+            "Bytes": 1321
+          },
+          "ActualBinaryProof": {
+            "SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b",
+            "Bytes": 3500072,
+            "TriangleCount": 8632,
+            "MeshCount": 1,
+            "MaxMeshTriangles": 8632,
+            "MaxPrimitiveTriangles": 8632,
+            "EmbeddedImages": 3,
+            "DoubleSided": true,
+            "ActualUV": true,
+            "DegenerateTriangles": 0,
+            "BoundsRobloxYUp": [
+              [
+                -5.105807304382324,
+                -0.17896030843257904,
+                -4.438239097595215
+              ],
+              [
+                5.04177713394165,
+                15.526083946228027,
+                4.2413105964660645
+              ]
+            ],
+            "HorizontalRadius": 5.428606263337542,
+            "MaxY": 15.526083946228027,
+            "CommonScaleCorrection": [
+              1,
+              0.9942239201809016
+            ],
+            "GLB_BINSHA256": "60af6187661c01ed1da0a9abe26ac32e96c448cf8a118c892506416332b436d3"
+          },
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_GiantKelpHoldfastGrove_A_LOD1",
+          "PublishedAssetId": null
+        }
+      }
+    },
+    "Habitat_PlateCoralShelf_A": {
+      "Key": "Habitat_PlateCoralShelf_A",
+      "PublishedAssetId": null,
+      "ActualHero": {
+        "Path": "previews/Habitat_PlateCoralShelf_A_AnatomicalFinal_Hero.png",
+        "SHA256": "08e6ab92ecd569582294402b57680abf6514344b37fe92ca4ed07184480fcd9f",
+        "Bytes": 1441770
+      },
+      "VisualOnly": true,
+      "Variants": {
+        "Habitat_PlateCoralShelf_A": {
+          "GLB": {
+            "Path": "assets/Habitat_PlateCoralShelf_A.glb",
+            "SHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+            "Bytes": 4403208
+          },
+          "EditableBlend": {
+            "Path": "assets/Habitat_PlateCoralShelf_A.blend",
+            "SHA256": "ae9479d5c7584d261a76a4b39f1b96943b624e73e755a2447c969c11eab77572",
+            "Bytes": 4730448
+          },
+          "AuthorReport": {
+            "Path": "reports/Habitat_PlateCoralShelf_A.json",
+            "SHA256": "3dd87f20bbfdbbc79d58c154edecc4208c3eb030bfed6ecf7e0c7fd4b5147ab3",
+            "Bytes": 1311
+          },
+          "ActualBinaryProof": {
+            "SHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+            "Bytes": 4403208,
+            "TriangleCount": 20532,
+            "MeshCount": 2,
+            "MaxMeshTriangles": 15000,
+            "MaxPrimitiveTriangles": 15000,
+            "EmbeddedImages": 3,
+            "DoubleSided": true,
+            "ActualUV": true,
+            "DegenerateTriangles": 0,
+            "BoundsRobloxYUp": [
+              [
+                -5.513483047485352,
+                -0.17000000178813934,
+                -4.401795387268066
+              ],
+              [
+                5.077091693878174,
+                7.116898536682129,
+                4.551362037658691
+              ]
+            ],
+            "HorizontalRadius": 5.642346524785679,
+            "MaxY": 7.116898536682129,
+            "CommonScaleCorrection": [
+              1,
+              1
+            ],
+            "GLB_BINSHA256": "46859944409f33e06d155933f97ca5107c0aac81c5f02bfcb3b783898d9cd22b",
+            "LODMaxBoundDeltaStuds": 0.18677234649658203,
+            "LOD1ReductionPercent": 74.18663549581142
+          },
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_PlateCoralShelf_A",
+          "PublishedAssetId": null
+        },
+        "Habitat_PlateCoralShelf_A_LOD1": {
+          "GLB": {
+            "Path": "assets/Habitat_PlateCoralShelf_A_LOD1.glb",
+            "SHA256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8",
+            "Bytes": 3528544
+          },
+          "EditableBlend": {
+            "Path": "assets/Habitat_PlateCoralShelf_A_LOD1.blend",
+            "SHA256": "1b6e0f6cd46470c4bc77a5b4d752bfc278d6810d5caf8603092a678fa207d32e",
+            "Bytes": 3931600
+          },
+          "AuthorReport": {
+            "Path": "reports/Habitat_PlateCoralShelf_A_LOD1.json",
+            "SHA256": "fc20d958d73e01598c778e4d195b55b8d446ba569cfaca7194d9f0f782d36528",
+            "Bytes": 1270
+          },
+          "ActualBinaryProof": {
+            "SHA256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8",
+            "Bytes": 3528544,
+            "TriangleCount": 5300,
+            "MeshCount": 1,
+            "MaxMeshTriangles": 5300,
+            "MaxPrimitiveTriangles": 5300,
+            "EmbeddedImages": 3,
+            "DoubleSided": true,
+            "ActualUV": true,
+            "DegenerateTriangles": 0,
+            "BoundsRobloxYUp": [
+              [
+                -5.3267107009887695,
+                -0.17000000178813934,
+                -4.253823280334473
+              ],
+              [
+                4.9984917640686035,
+                7.116898536682129,
+                4.426898002624512
+              ]
+            ],
+            "HorizontalRadius": 5.453197112361623,
+            "MaxY": 7.116898536682129,
+            "CommonScaleCorrection": [
+              1,
+              1
+            ],
+            "GLB_BINSHA256": "fa40e192a75337681679e25f67782d87cbf444983f82c8caa8a992ca6192b6b7"
+          },
+          "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_PlateCoralShelf_A_LOD1",
+          "PublishedAssetId": null
+        }
+      }
+    }
+  },
+  "ActualContact": {
+    "Path": "previews/Giant_Grove_Plate_Actual_Contact.jpg",
+    "SHA256": "e05c5945b076f067d120b5df7ab8c4d0646b98da2d84af736a83e850e774d37c",
+    "Bytes": 412225
+  },
+  "NoPublishedAssetId": true
+}

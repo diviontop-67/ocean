@@ -1,0 +1,2412 @@
+{
+  "SchemaVersion": 1,
+  "Title": "Two distinct original deep ocean habitat backdrop models",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "WorldPlacementActivated": false,
+  "Scope": "Optional decorative benthic source assets only. No capture species, rewards, environmental damage, navigation, collision, audio or placement authority changes. Prospective sites must be validated against exact accepted source and art composition before integration.",
+  "BiologicalReferenceLinks": [
+    "https://oceanexplorer.noaa.gov/ocean-fact/glass-sponges/",
+    "https://www.mbari.org/animal/giant-tubeworm/"
+  ],
+  "Axis": "Blender +X,+Y forward,+Z up; Roblox +X,-Z forward,+Y up",
+  "Origin": "Seabed-relative base, actual minY=-.06. Use exact source floor datum and full geometry clearance before deployment.",
+  "IndependentGeometryProof": {
+    "Path": "ACTUAL_HABITAT_BACKDROP_REIMPORT.json",
+    "SHA256": "2418e5f448875986d5ae56fb1c0070e54bf5d584c7228aeea2bbdb49297a3dff",
+    "Bytes": 52546
+  },
+  "IndependentSubstrateContact": {
+    "Path": "ACTUAL_HABITAT_SUBSTRATE_CONTACT.json",
+    "SHA256": "9646caf6cc808c3083c63bd5adc10dc88a289d6cd5f9933052f8b4f0eab7a096",
+    "Bytes": 17978
+  },
+  "ProspectiveSourceFitProof": {
+    "Path": "PROSPECTIVE_HABITAT_SITE_SOURCE_PROOF.json",
+    "SHA256": "cda788a98c844356bc01fecefcebac6f3efcc1611217cfb0ca36588cdafc8e1a",
+    "Bytes": 9192
+  },
+  "ProspectiveSiteCandidateInput": {
+    "Path": "PROSPECTIVE_HABITAT_SITE_CANDIDATES.json",
+    "SHA256": "acb12e94cbb925261458e618530354c815d15630c44e742e4c7b72027127784c",
+    "Bytes": 5478
+  },
+  "WorldArtBoundsOptionalProposal": {
+    "Path": "WorldArtBounds_additions_fragment.luau",
+    "SHA256": "49fdb0c65fedfda15aee4a3c5dda22fd875bbd71e8081093108a4dd933b9df9f",
+    "Bytes": 1019
+  },
+  "Contact": {
+    "Path": "DeepHabitatBackdrops_Actual_Contact.jpg",
+    "SHA256": "62f480e74614f0f4e67e186aba6785810decfeb63237539c48b553a5044b1d1c",
+    "Bytes": 561509
+  },
+  "Design": {
+    "Path": "DESIGN.md",
+    "SHA256": "63f7bee331b15267c4bd1d2d8a8d42ae9c3a002e4b215ccbd06e1c8236cafdb8",
+    "Bytes": 3411
+  },
+  "Readme": {
+    "Path": "README.md",
+    "SHA256": "97092b5346ce85248cd6664f666a450bc9ac3270feaba1f23b987e99409e009d",
+    "Bytes": 3576
+  },
+  "SourceFiles": [
+    {
+      "Path": "source/build_habitat_backdrops.py",
+      "SHA256": "55c8437b25ebb1f1c8da3b5ad654a3a57331097ab736e86b47c08a0503e4f7ab",
+      "Bytes": 17813
+    },
+    {
+      "Path": "source/finalize_habitat_backdrop_handoff.py",
+      "SHA256": "e8a2f811c2a07e48e6773eb342972c831a10c7712eabb4de2127dc05ce9b0194",
+      "Bytes": 7683
+    },
+    {
+      "Path": "source/render_habitat_backdrops.py",
+      "SHA256": "1cf2ddf413e1047fe8984bd6d05037004b984c3d0f010eb02878b84ea3171d95",
+      "Bytes": 4477
+    },
+    {
+      "Path": "source/validate_source_site_candidates.luau",
+      "SHA256": "6bf328218e18ef5b28576f2df7105e98827cf0d36bd7a0429ef942b3929b7f81",
+      "Bytes": 6558
+    },
+    {
+      "Path": "source/verify_habitat_backdrops.py",
+      "SHA256": "6e8c76bbc33c18b7533ea5687462a6ddb8cb4dc716edb54c7f57895d4acc0734",
+      "Bytes": 8375
+    },
+    {
+      "Path": "source/verify_substrate_attachment.py",
+      "SHA256": "6dba427185146cf6a20f41a356da4b35b6f7e6c214c9de3a5e3e938a50a75445",
+      "Bytes": 3064
+    }
+  ],
+  "ProspectiveUnactivatedSites": {
+    "AllMutuallyExclusivePerFamilyAlternatives": [
+      {
+        "ActualBossAreaGap": 259.38429181884453,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 43.88143112895064,
+        "Height": 17.049374389648435,
+        "Id": "Habitat_GlassSpongeBasketColony_Candidate_1",
+        "Key": "Habitat_GlassSpongeBasketColony",
+        "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+        "MinimumActualSourceGap": 6.184421972350842,
+        "MinimumCanonicalSpawnGap": 121.6868310680747,
+        "MinimumExistingProposalGap": 7.209149411367626,
+        "MinimumRouteMargin": 18.81310575720535,
+        "MinimumSchoolEnvelopeGap": 6.184421972350842,
+        "MinimumTerrainReserveGap": 13.56231172242735,
+        "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+        "NearestConstraint": "ProposedDeepGlowSchoolEast",
+        "Position": [
+          263,
+          -124.96,
+          470
+        ],
+        "Radius": 9.068325371745292,
+        "Scale": 1.6,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 259.5325599413558,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 49.436383369603085,
+        "Height": 17.049374389648435,
+        "Id": "Habitat_GlassSpongeBasketColony_Candidate_2",
+        "Key": "Habitat_GlassSpongeBasketColony",
+        "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+        "MinimumActualSourceGap": 3.887984033443651,
+        "MinimumCanonicalSpawnGap": 119.00482180678955,
+        "MinimumExistingProposalGap": 7.706324287378,
+        "MinimumRouteMargin": 24.36805799785779,
+        "MinimumSchoolEnvelopeGap": 6.677286760552434,
+        "MinimumTerrainReserveGap": 3.887984033443651,
+        "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+        "NearestConstraint": "DeepGrotto_Mesa_01",
+        "Position": [
+          255,
+          -124.96,
+          464
+        ],
+        "Radius": 9.068325371745292,
+        "Scale": 1.6,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 253.01839437041082,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 41.22608195300863,
+        "Height": 17.049374389648435,
+        "Id": "Habitat_GlassSpongeBasketColony_Candidate_3",
+        "Key": "Habitat_GlassSpongeBasketColony",
+        "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+        "MinimumActualSourceGap": 2.0446337705867803,
+        "MinimumCanonicalSpawnGap": 114.16217996922262,
+        "MinimumExistingProposalGap": 2.0446337705867803,
+        "MinimumRouteMargin": 16.157756581263342,
+        "MinimumSchoolEnvelopeGap": 11.991930160091666,
+        "MinimumTerrainReserveGap": 10.936356670599007,
+        "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+        "NearestConstraint": "NaturalGroup_08_Part1",
+        "Position": [
+          263,
+          -124.96,
+          462
+        ],
+        "Radius": 9.068325371745292,
+        "Scale": 1.6,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 233.0270285080092,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 31.932359837211653,
+        "Height": 13.852616691589354,
+        "Id": "Habitat_GlassSpongeBasketColony_Candidate_4",
+        "Key": "Habitat_GlassSpongeBasketColony",
+        "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+        "MinimumActualSourceGap": 2.060252452788339,
+        "MinimumCanonicalSpawnGap": 90.07246675546925,
+        "MinimumExistingProposalGap": 2.060252452788339,
+        "MinimumRouteMargin": 8.541845472668602,
+        "MinimumSchoolEnvelopeGap": 39.4031024907322,
+        "MinimumTerrainReserveGap": 14.467997722244515,
+        "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+        "NearestConstraint": "NaturalGroup_08_Part2",
+        "Position": [
+          263,
+          -124.96,
+          434
+        ],
+        "Radius": 7.39051436454305,
+        "Scale": 1.3,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 6.730712371426172,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 40.349161446737575,
+        "Height": 14.432376956939697,
+        "Id": "Habitat_DeepTubewormField_Candidate_1",
+        "Key": "Habitat_DeepTubewormField",
+        "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+        "MinimumActualSourceGap": 2.2159937456647327,
+        "MinimumCanonicalSpawnGap": 184.69987731671395,
+        "MinimumExistingProposalGap": 2.2782317324759394,
+        "MinimumRouteMargin": 17.283373059294718,
+        "MinimumSchoolEnvelopeGap": 129.15527463978773,
+        "MinimumTerrainReserveGap": 3.190500107660249,
+        "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+        "NearestConstraint": "Miremaw protected arena",
+        "Position": [
+          510,
+          -124.96,
+          147
+        ],
+        "Radius": 7.0657883874428595,
+        "Scale": 1.45,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 45.7061823870497,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 79.99132882557234,
+        "Height": 15.925381469726563,
+        "Id": "Habitat_DeepTubewormField_Candidate_2",
+        "Key": "Habitat_DeepTubewormField",
+        "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+        "MinimumActualSourceGap": 2.4725346168285327,
+        "MinimumCanonicalSpawnGap": 203.59776791406247,
+        "MinimumExistingProposalGap": 2.735887652596727,
+        "MinimumRouteMargin": 56.20701060494574,
+        "MinimumSchoolEnvelopeGap": 151.20622895954918,
+        "MinimumTerrainReserveGap": 2.4725346168285327,
+        "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+        "NearestConstraint": "DeepGrotto_Mesa_25",
+        "Position": [
+          536,
+          -124.96,
+          117
+        ],
+        "Radius": 7.784318220626604,
+        "Scale": 1.6,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 51.07063979614711,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 84.30904259740724,
+        "Height": 14.432376956939697,
+        "Id": "Habitat_DeepTubewormField_Candidate_3",
+        "Key": "Habitat_DeepTubewormField",
+        "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+        "MinimumActualSourceGap": 4.603452392275663,
+        "MinimumCanonicalSpawnGap": 203.7070718151322,
+        "MinimumExistingProposalGap": 8.068538844024546,
+        "MinimumRouteMargin": 61.24325420996438,
+        "MinimumSchoolEnvelopeGap": 151.92475879273292,
+        "MinimumTerrainReserveGap": 4.603452392275663,
+        "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+        "NearestConstraint": "DeepGrotto_Mesa_25",
+        "Position": [
+          536,
+          -124.96,
+          111
+        ],
+        "Radius": 7.0657883874428595,
+        "Scale": 1.45,
+        "Zone": "DeepGrotto"
+      },
+      {
+        "ActualBossAreaGap": 41.29403164509308,
+        "AlternativeOnly": true,
+        "DistanceToNearestRoute": 74.28487670607127,
+        "Height": 12.939372444152832,
+        "Id": "Habitat_DeepTubewormField_Candidate_4",
+        "Key": "Habitat_DeepTubewormField",
+        "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+        "MinimumActualSourceGap": 1.8241788488331778,
+        "MinimumCanonicalSpawnGap": 203.82877914510925,
+        "MinimumExistingProposalGap": 2.2625012657392034,
+        "MinimumRouteMargin": 51.93761815181216,
+        "MinimumSchoolEnvelopeGap": 150.7392717794036,
+        "MinimumTerrainReserveGap": 1.8241788488331778,
+        "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+        "NearestConstraint": "DeepGrotto_Mesa_25",
+        "Position": [
+          534,
+          -124.96,
+          123
+        ],
+        "Radius": 6.347258554259115,
+        "Scale": 1.3,
+        "Zone": "DeepGrotto"
+      }
+    ],
+    "RecommendedGlass": {
+      "Position": [
+        263,
+        -124.96,
+        470
+      ],
+      "Scale": 1.6,
+      "MinimumConservativeSourceGap": 6.184420944096134
+    },
+    "RecommendedTubeworm": {
+      "Position": [
+        510,
+        -124.96,
+        147
+      ],
+      "Scale": 1.45,
+      "MinimumConservativeSourceGap": 2.215993583107604
+    },
+    "Certification": "Actual conservative canonical source + 88 retained prior and 24 proposed art footprints, 12 school envelopes and 34 spawn rows. No future whole-scene mesh/native activation; terrain owner must rerun after any source changes."
+  },
+  "VariantRows": [
+    {
+      "Key": "Habitat_DeepTubewormField",
+      "SHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "Bytes": 1211064,
+      "BoundsBlender": [
+        [
+          -4.573641777038574,
+          -3.536961555480957,
+          -0.06000000238418579
+        ],
+        [
+          4.777886390686035,
+          3.4731497764587402,
+          9.953363418579102
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -4.573641777038574,
+          -0.06000000238418579,
+          -3.4731497764587402
+        ],
+        [
+          4.777886390686035,
+          9.953363418579102,
+          3.536961555480957
+        ]
+      ],
+      "HorizontalVertexRadius": 4.790198887891627,
+      "FootprintConvexHullRobloxXZ": [
+        [
+          -4.573642,
+          -0.727932
+        ],
+        [
+          -3.812075,
+          -1.591533
+        ],
+        [
+          -3.462909,
+          -1.907409
+        ],
+        [
+          -3.339089,
+          -1.997415
+        ],
+        [
+          -1.173378,
+          -3.242324
+        ],
+        [
+          -0.617058,
+          -3.405384
+        ],
+        [
+          -0.2,
+          -3.47315
+        ],
+        [
+          1.755236,
+          -3.343595
+        ],
+        [
+          1.952718,
+          -3.283916
+        ],
+        [
+          3.513527,
+          -2.697533
+        ],
+        [
+          3.686664,
+          -2.518489
+        ],
+        [
+          3.726382,
+          -2.46363
+        ],
+        [
+          4.672821,
+          -0.567107
+        ],
+        [
+          4.777886,
+          0.34323
+        ],
+        [
+          2.491744,
+          3.266915
+        ],
+        [
+          1.35,
+          3.536962
+        ],
+        [
+          -1.8,
+          3.322977
+        ],
+        [
+          -2.647103,
+          3.114125
+        ],
+        [
+          -3.124383,
+          2.466484
+        ],
+        [
+          -4.171078,
+          0.688289
+        ],
+        [
+          -4.403463,
+          0.241618
+        ]
+      ],
+      "Triangles": 21902,
+      "MaxLeafTriangles": 4896,
+      "MeshCount": 11,
+      "ZeroDegenerateTriangles": true,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Habitat_DeepTubewormField_slate",
+          "Triangles": 320
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_blueStone",
+          "Triangles": 240
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Mineral",
+          "Triangles": 480
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_IvoryTubes",
+          "Triangles": 4544
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Rims",
+          "Triangles": 3528
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Interior",
+          "Triangles": 924
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_CoreGills",
+          "Triangles": 1728
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_WineFeathers",
+          "Triangles": 3672
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_RedFeathers",
+          "Triangles": 4896
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_SandTubes",
+          "Triangles": 1420
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Burgundy",
+          "Triangles": 150
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Habitat_DeepTubewormField_slate",
+          "Triangles": 320,
+          "VertexCount": 960,
+          "Material": "Deep_Manganese_Slate",
+          "PBRBase": [
+            0.04500000178813934,
+            0.06499999761581421,
+            0.0820000022649765,
+            1.0
+          ],
+          "Roughness": 0.8199999928474426,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_blueStone",
+          "Triangles": 240,
+          "VertexCount": 720,
+          "Material": "Deep_BlueGrey_Mineral",
+          "PBRBase": [
+            0.07500000298023224,
+            0.13699999451637268,
+            0.1550000011920929,
+            1.0
+          ],
+          "Roughness": 0.7900000214576721,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Mineral",
+          "Triangles": 480,
+          "VertexCount": 1440,
+          "Material": "Vent_Ochre_Mineral_Fleck",
+          "PBRBase": [
+            0.3799999952316284,
+            0.2199999988079071,
+            0.08299999684095383,
+            1.0
+          ],
+          "Roughness": 0.8399999737739563,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_IvoryTubes",
+          "Triangles": 4544,
+          "VertexCount": 8832,
+          "Material": "Tubeworm_Ivory_Calcium",
+          "PBRBase": [
+            0.7400000095367432,
+            0.6899999976158142,
+            0.5299999713897705,
+            1.0
+          ],
+          "Roughness": 0.7200000286102295,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Rims",
+          "Triangles": 3528,
+          "VertexCount": 7056,
+          "Material": "Tubeworm_PaleRim",
+          "PBRBase": [
+            0.8299999833106995,
+            0.8299999833106995,
+            0.6700000166893005,
+            1.0
+          ],
+          "Roughness": 0.5600000023841858,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Interior",
+          "Triangles": 924,
+          "VertexCount": 1512,
+          "Material": "Tubeworm_InnerMaroon",
+          "PBRBase": [
+            0.10999999940395355,
+            0.026000000536441803,
+            0.03200000151991844,
+            1.0
+          ],
+          "Roughness": 0.7699999809265137,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_CoreGills",
+          "Triangles": 1728,
+          "VertexCount": 3240,
+          "Material": "Tubeworm_Carmine_Gills",
+          "PBRBase": [
+            0.47999998927116394,
+            0.02500000037252903,
+            0.03700000047683716,
+            1.0
+          ],
+          "Roughness": 0.5799999833106995,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_WineFeathers",
+          "Triangles": 3672,
+          "VertexCount": 7150,
+          "Material": "Tubeworm_Wine_Ridge",
+          "PBRBase": [
+            0.3799999952316284,
+            0.03700000047683716,
+            0.057999998331069946,
+            1.0
+          ],
+          "Roughness": 0.6200000047683716,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_RedFeathers",
+          "Triangles": 4896,
+          "VertexCount": 9558,
+          "Material": "Tubeworm_CoralRed_Gills",
+          "PBRBase": [
+            0.800000011920929,
+            0.10499999672174454,
+            0.05900000035762787,
+            1.0
+          ],
+          "Roughness": 0.6000000238418579,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_SandTubes",
+          "Triangles": 1420,
+          "VertexCount": 2760,
+          "Material": "Tubeworm_WarmSand_Tube",
+          "PBRBase": [
+            0.4300000071525574,
+            0.38999998569488525,
+            0.25999999046325684,
+            1.0
+          ],
+          "Roughness": 0.7599999904632568,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_Burgundy",
+          "Triangles": 150,
+          "VertexCount": 270,
+          "Material": "Tubeworm_Wine_Ridge",
+          "PBRBase": [
+            0.3799999952316284,
+            0.03700000047683716,
+            0.057999998331069946,
+            1.0
+          ],
+          "Roughness": 0.6200000047683716,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "FeatureProof": {
+        "ActualHollowTubeMouths": 21,
+        "EachMouthRecessDepth": [
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -0.47560000357528526,
+              0.7664000019431114,
+              8.094766616821289
+            ],
+            "ActualRecessDepth": 0.7302670478820801,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              1.3900000055631,
+              0.6715999928613504,
+              7.768853664398193
+            ],
+            "ActualRecessDepth": 0.6668000221252441,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -2.6215999821821847,
+              0.8984000037113825,
+              6.164344787597656
+            ],
+            "ActualRecessDepth": 0.5311245918273926,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              2.5824000338713327,
+              1.27759999781847,
+              7.090888023376465
+            ],
+            "ActualRecessDepth": 0.6149415969848633,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              0.9760000084837278,
+              1.9351999809344609,
+              5.580404758453369
+            ],
+            "ActualRecessDepth": 0.5177268981933594,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -3.321599990129471,
+              -0.31760000064969063,
+              4.8599629402160645
+            ],
+            "ActualRecessDepth": 0.43951940536499023,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              3.395999997854233,
+              -0.4319999994089206,
+              6.0098395347595215
+            ],
+            "ActualRecessDepth": 0.5300068855285645,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -0.07839999968806903,
+              -1.3684000025192897,
+              6.090672016143799
+            ],
+            "ActualRecessDepth": 0.5385832786560059,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              1.6251999934514363,
+              -1.2607999940713246,
+              4.640192031860352
+            ],
+            "ActualRecessDepth": 0.40015363693237305,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -3.207600007454554,
+              1.756800005833308,
+              4.203488349914551
+            ],
+            "ActualRecessDepth": 0.39124321937561035,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -4.25,
+              0.4476000027110179,
+              3.660104990005493
+            ],
+            "ActualRecessDepth": 0.3311164379119873,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              4.265600025653839,
+              0.2479999966235482,
+              3.7251226902008057
+            ],
+            "ActualRecessDepth": 0.33236241340637207,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -2.528000017007192,
+              -2.532399982213974,
+              3.89827561378479
+            ],
+            "ActualRecessDepth": 0.31877565383911133,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              2.489999999602636,
+              -2.4863999684651694,
+              3.83952260017395
+            ],
+            "ActualRecessDepth": 0.3421177864074707,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -1.1280000085632007,
+              2.763999968767166,
+              4.140370845794678
+            ],
+            "ActualRecessDepth": 0.38544178009033203,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              1.8056000024080276,
+              2.922400007645289,
+              3.533264398574829
+            ],
+            "ActualRecessDepth": 0.3153247833251953,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_SandTubes",
+            "CenterAboveMouthBlender": [
+              -1.673200011253357,
+              0.17760000098496675,
+              7.219427585601807
+            ],
+            "ActualRecessDepth": 0.6458635330200195,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_SandTubes",
+            "CenterAboveMouthBlender": [
+              -0.3500000024214387,
+              1.9856000145276387,
+              6.511480331420898
+            ],
+            "ActualRecessDepth": 0.5693149566650391,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_SandTubes",
+            "CenterAboveMouthBlender": [
+              -1.5996000071366627,
+              -1.6232000192006428,
+              5.274061679840088
+            ],
+            "ActualRecessDepth": 0.46397829055786133,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_SandTubes",
+            "CenterAboveMouthBlender": [
+              3.3592000007629395,
+              2.244399999578794,
+              4.228482723236084
+            ],
+            "ActualRecessDepth": 0.388308048248291,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_SandTubes",
+            "CenterAboveMouthBlender": [
+              0.9264000083009402,
+              -2.429200013478597,
+              3.352111577987671
+            ],
+            "ActualRecessDepth": 0.29750752449035645,
+            "WeldedVertices": 144,
+            "Triangles": 284
+          }
+        ],
+        "MinimumActualRecessDepth": 0.29750752449035645,
+        "ActualCoreCrownIslands": 18,
+        "ActualAttachedFeatherIslands": 126,
+        "ActualFeatherIslands": 126
+      },
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Binary": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField.glb",
+        "SHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+        "Bytes": 1211064
+      },
+      "ArtistStats": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_ArtistStats.json",
+        "SHA256": "aa72cdb6ae7c1b7738dda732372f892277e6532d2c126f7822e9199372d1762d",
+        "Bytes": 2836
+      },
+      "ActualRender": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_Actual_Render.png",
+        "SHA256": "dac35964624d5555e796ab5b25a3332ddb3092256bdaaa6b6fe15cfbc2f9358d",
+        "Bytes": 1572351
+      },
+      "ActualRenderProof": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_Actual_Render.json",
+        "SHA256": "0c2323fe2708df0ecbb4e40d57ba94f3dc66d6a1bd65238912b1bfa4d111326f",
+        "Bytes": 526
+      },
+      "Editable": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField.blend",
+        "SHA256": "5ddb6f4ca5bf57e2b36fec987ae9a1f4a15f662ae7afbeffc8d8b8f2d9f5a343",
+        "Bytes": 1515936
+      }
+    },
+    {
+      "Key": "Habitat_DeepTubewormField_LOD1",
+      "SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+      "Bytes": 524256,
+      "BoundsBlender": [
+        [
+          -4.496323108673096,
+          -3.353651523590088,
+          -0.06000000238418579
+        ],
+        [
+          4.669065475463867,
+          3.40537166595459,
+          9.953254699707031
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -4.496323108673096,
+          -0.06000000238418579,
+          -3.40537166595459
+        ],
+        [
+          4.669065475463867,
+          9.953254699707031,
+          3.353651523590088
+        ]
+      ],
+      "HorizontalVertexRadius": 4.670136230825248,
+      "FootprintConvexHullRobloxXZ": [
+        [
+          -4.496323,
+          -0.565721
+        ],
+        [
+          -4.456369,
+          -0.632274
+        ],
+        [
+          -4.146897,
+          -1.098299
+        ],
+        [
+          -3.46479,
+          -1.880891
+        ],
+        [
+          -3.263622,
+          -2.00348
+        ],
+        [
+          -1.116371,
+          -3.158017
+        ],
+        [
+          -0.617054,
+          -3.405372
+        ],
+        [
+          1.950167,
+          -3.279817
+        ],
+        [
+          3.376367,
+          -2.688735
+        ],
+        [
+          3.682597,
+          -2.516088
+        ],
+        [
+          3.722315,
+          -2.46123
+        ],
+        [
+          4.388333,
+          -0.890632
+        ],
+        [
+          4.669065,
+          -0.1
+        ],
+        [
+          4.284859,
+          0.714342
+        ],
+        [
+          2.79417,
+          2.759939
+        ],
+        [
+          2.755845,
+          2.800636
+        ],
+        [
+          2.731072,
+          2.825581
+        ],
+        [
+          1.860362,
+          3.353652
+        ],
+        [
+          -2.217051,
+          3.184879
+        ],
+        [
+          -2.872194,
+          2.785236
+        ],
+        [
+          -4.083993,
+          0.753415
+        ],
+        [
+          -4.173382,
+          0.6
+        ],
+        [
+          -4.468385,
+          -0.342368
+        ]
+      ],
+      "Triangles": 9566,
+      "MaxLeafTriangles": 2376,
+      "MeshCount": 11,
+      "ZeroDegenerateTriangles": true,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_slate",
+          "Triangles": 80
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_blueStone",
+          "Triangles": 60
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Mineral",
+          "Triangles": 120
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+          "Triangles": 1728
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Rims",
+          "Triangles": 1470
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Interior",
+          "Triangles": 504
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_CoreGills",
+          "Triangles": 1008
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_WineFeathers",
+          "Triangles": 1584
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_RedFeathers",
+          "Triangles": 2376
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_SandTubes",
+          "Triangles": 540
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Burgundy",
+          "Triangles": 96
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_slate",
+          "Triangles": 80,
+          "VertexCount": 240,
+          "Material": "Deep_Manganese_Slate",
+          "PBRBase": [
+            0.04500000178813934,
+            0.06499999761581421,
+            0.0820000022649765,
+            1.0
+          ],
+          "Roughness": 0.8199999928474426,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_blueStone",
+          "Triangles": 60,
+          "VertexCount": 180,
+          "Material": "Deep_BlueGrey_Mineral",
+          "PBRBase": [
+            0.07500000298023224,
+            0.13699999451637268,
+            0.1550000011920929,
+            1.0
+          ],
+          "Roughness": 0.7900000214576721,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Mineral",
+          "Triangles": 120,
+          "VertexCount": 360,
+          "Material": "Vent_Ochre_Mineral_Fleck",
+          "PBRBase": [
+            0.3799999952316284,
+            0.2199999988079071,
+            0.08299999684095383,
+            1.0
+          ],
+          "Roughness": 0.8399999737739563,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+          "Triangles": 1728,
+          "VertexCount": 3360,
+          "Material": "Tubeworm_Ivory_Calcium",
+          "PBRBase": [
+            0.7400000095367432,
+            0.6899999976158142,
+            0.5299999713897705,
+            1.0
+          ],
+          "Roughness": 0.7200000286102295,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Rims",
+          "Triangles": 1470,
+          "VertexCount": 2940,
+          "Material": "Tubeworm_PaleRim",
+          "PBRBase": [
+            0.8299999833106995,
+            0.8299999833106995,
+            0.6700000166893005,
+            1.0
+          ],
+          "Roughness": 0.5600000023841858,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Interior",
+          "Triangles": 504,
+          "VertexCount": 882,
+          "Material": "Tubeworm_InnerMaroon",
+          "PBRBase": [
+            0.10999999940395355,
+            0.026000000536441803,
+            0.03200000151991844,
+            1.0
+          ],
+          "Roughness": 0.7699999809265137,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_CoreGills",
+          "Triangles": 1008,
+          "VertexCount": 1944,
+          "Material": "Tubeworm_Carmine_Gills",
+          "PBRBase": [
+            0.47999998927116394,
+            0.02500000037252903,
+            0.03700000047683716,
+            1.0
+          ],
+          "Roughness": 0.5799999833106995,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_WineFeathers",
+          "Triangles": 1584,
+          "VertexCount": 3052,
+          "Material": "Tubeworm_Wine_Ridge",
+          "PBRBase": [
+            0.3799999952316284,
+            0.03700000047683716,
+            0.057999998331069946,
+            1.0
+          ],
+          "Roughness": 0.6200000047683716,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_RedFeathers",
+          "Triangles": 2376,
+          "VertexCount": 4554,
+          "Material": "Tubeworm_CoralRed_Gills",
+          "PBRBase": [
+            0.800000011920929,
+            0.10499999672174454,
+            0.05900000035762787,
+            1.0
+          ],
+          "Roughness": 0.6000000238418579,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_SandTubes",
+          "Triangles": 540,
+          "VertexCount": 1050,
+          "Material": "Tubeworm_WarmSand_Tube",
+          "PBRBase": [
+            0.4300000071525574,
+            0.38999998569488525,
+            0.25999999046325684,
+            1.0
+          ],
+          "Roughness": 0.7599999904632568,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_DeepTubewormField_LOD1_Burgundy",
+          "Triangles": 96,
+          "VertexCount": 180,
+          "Material": "Tubeworm_Wine_Ridge",
+          "PBRBase": [
+            0.3799999952316284,
+            0.03700000047683716,
+            0.057999998331069946,
+            1.0
+          ],
+          "Roughness": 0.6200000047683716,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "FeatureProof": {
+        "ActualHollowTubeMouths": 21,
+        "EachMouthRecessDepth": [
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -0.47559999993869234,
+              0.7663999923637935,
+              8.09344482421875
+            ],
+            "ActualRecessDepth": 0.7205920219421387,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              1.390000011239733,
+              0.6715999884264809,
+              7.774213790893555
+            ],
+            "ActualRecessDepth": 0.6833152770996094,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -2.621600014822824,
+              0.898400000163487,
+              6.167293071746826
+            ],
+            "ActualRecessDepth": 0.557520866394043,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              2.582400015422276,
+              1.277600007397788,
+              7.094794750213623
+            ],
+            "ActualRecessDepth": 0.6430788040161133,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              0.9759999939373561,
+              1.9351999844823564,
+              5.582475185394287
+            ],
+            "ActualRecessDepth": 0.4936680793762207,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -3.3215999943869456,
+              -0.31760000064969063,
+              4.865576267242432
+            ],
+            "ActualRecessDepth": 0.42257070541381836,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              3.396000010626657,
+              -0.4320000058838299,
+              6.0100579261779785
+            ],
+            "ActualRecessDepth": 0.536705493927002,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -0.0783999998654638,
+              -1.3683999947139196,
+              6.088080883026123
+            ],
+            "ActualRecessDepth": 0.5321559906005859,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              1.6251999991280692,
+              -1.2607999912330083,
+              4.643862724304199
+            ],
+            "ActualRecessDepth": 0.4235191345214844,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -3.2075999634606496,
+              1.7568000044141496,
+              4.206345558166504
+            ],
+            "ActualRecessDepth": 0.3652677536010742,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -4.249999965940203,
+              0.44760000173534664,
+              3.6594696044921875
+            ],
+            "ActualRecessDepth": 0.3092224597930908,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              4.265599966049194,
+              0.2479999992397747,
+              3.726865768432617
+            ],
+            "ActualRecessDepth": 0.3292553424835205,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -2.5280000141688754,
+              -2.532399960926601,
+              3.9010848999023438
+            ],
+            "ActualRecessDepth": 0.35216522216796875,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              2.489999975476946,
+              -2.4863999911717007,
+              3.839629888534546
+            ],
+            "ActualRecessDepth": 0.3379783630371094,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              -1.1279999996934618,
+              2.7639999900545393,
+              4.1432013511657715
+            ],
+            "ActualRecessDepth": 0.35984277725219727,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+            "CenterAboveMouthBlender": [
+              1.8055999960218156,
+              2.9223999977111816,
+              3.5335934162139893
+            ],
+            "ActualRecessDepth": 0.3098304271697998,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_SandTubes",
+            "CenterAboveMouthBlender": [
+              -1.673200011253357,
+              0.17760000011289126,
+              7.220549583435059
+            ],
+            "ActualRecessDepth": 0.6324706077575684,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_SandTubes",
+            "CenterAboveMouthBlender": [
+              -0.35000000042574747,
+              1.9855999946594238,
+              6.515857219696045
+            ],
+            "ActualRecessDepth": 0.600257396697998,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_SandTubes",
+            "CenterAboveMouthBlender": [
+              -1.5996000170707703,
+              -1.623199999332428,
+              5.275812149047852
+            ],
+            "ActualRecessDepth": 0.4488363265991211,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_SandTubes",
+            "CenterAboveMouthBlender": [
+              3.3591999667031422,
+              2.2444000244140625,
+              4.23378849029541
+            ],
+            "ActualRecessDepth": 0.3724021911621094,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          },
+          {
+            "Mesh": "Habitat_DeepTubewormField_LOD1_SandTubes",
+            "CenterAboveMouthBlender": [
+              0.9263999845300402,
+              -2.429199985095433,
+              3.3552324771881104
+            ],
+            "ActualRecessDepth": 0.29077601432800293,
+            "WeldedVertices": 56,
+            "Triangles": 108
+          }
+        ],
+        "MinimumActualRecessDepth": 0.29077601432800293,
+        "ActualCoreCrownIslands": 18,
+        "ActualAttachedFeatherIslands": 90,
+        "ActualFeatherIslands": 90
+      },
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Binary": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1.glb",
+        "SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+        "Bytes": 524256
+      },
+      "ArtistStats": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1_ArtistStats.json",
+        "SHA256": "2dd31b6d1eefefeaaf9da94b889797403dcbe39cd56933411782180249ad210a",
+        "Bytes": 2879
+      },
+      "ActualRender": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1_Actual_Render.png",
+        "SHA256": "d49e9366cd67880085bf45c52e98eafe7cd3b0abb199b677f685dc688b6961ac",
+        "Bytes": 928607
+      },
+      "ActualRenderProof": {
+        "Path": "models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1_Actual_Render.json",
+        "SHA256": "ba45d296ad1fc3e4816392cba70d9a73307446607d2741219ad4594f28adfa66",
+        "Bytes": 529
+      }
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony",
+      "SHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "Bytes": 1095416,
+      "BoundsBlender": [
+        [
+          -5.555174827575684,
+          -3.61252760887146,
+          -0.06000000238418579
+        ],
+        [
+          5.218143939971924,
+          3.7564852237701416,
+          10.645476341247559
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -5.555174827575684,
+          -0.06000000238418579,
+          -3.7564852237701416
+        ],
+        [
+          5.218143939971924,
+          10.645476341247559,
+          3.61252760887146
+        ]
+      ],
+      "HorizontalVertexRadius": 5.592703357340808,
+      "FootprintConvexHullRobloxXZ": [
+        [
+          -5.555175,
+          0.64681
+        ],
+        [
+          -5.502648,
+          0.148407
+        ],
+        [
+          -5.207743,
+          -1.155474
+        ],
+        [
+          -4.561263,
+          -1.811353
+        ],
+        [
+          -4.424086,
+          -1.948574
+        ],
+        [
+          -2.515254,
+          -3.534892
+        ],
+        [
+          -1.5,
+          -3.756485
+        ],
+        [
+          -1.077274,
+          -3.642278
+        ],
+        [
+          -0.486813,
+          -3.46595
+        ],
+        [
+          4.348008,
+          -1.976496
+        ],
+        [
+          5.072077,
+          -1.07927
+        ],
+        [
+          5.206785,
+          0.65
+        ],
+        [
+          5.218144,
+          0.914362
+        ],
+        [
+          4.916927,
+          1.425749
+        ],
+        [
+          2.541317,
+          3.393754
+        ],
+        [
+          1.45,
+          3.612528
+        ],
+        [
+          0.926997,
+          3.541847
+        ],
+        [
+          0.257541,
+          3.322189
+        ],
+        [
+          -2.565286,
+          2.356672
+        ],
+        [
+          -5.127121,
+          1.010282
+        ],
+        [
+          -5.380962,
+          0.838991
+        ]
+      ],
+      "Triangles": 19850,
+      "MaxLeafTriangles": 7560,
+      "MeshCount": 8,
+      "ZeroDegenerateTriangles": true,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_slate",
+          "Triangles": 240
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_blueStone",
+          "Triangles": 320
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_chalk",
+          "Triangles": 7560
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_RidgesAqua",
+          "Triangles": 2200
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_RidgesIvory",
+          "Triangles": 2200
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_Rim",
+          "Triangles": 960
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_Roots",
+          "Triangles": 1330
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_pearl",
+          "Triangles": 5040
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_slate",
+          "Triangles": 240,
+          "VertexCount": 720,
+          "Material": "Deep_Manganese_Slate",
+          "PBRBase": [
+            0.04500000178813934,
+            0.06499999761581421,
+            0.0820000022649765,
+            1.0
+          ],
+          "Roughness": 0.8199999928474426,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_blueStone",
+          "Triangles": 320,
+          "VertexCount": 960,
+          "Material": "Deep_BlueGrey_Mineral",
+          "PBRBase": [
+            0.07500000298023224,
+            0.13699999451637268,
+            0.1550000011920929,
+            1.0
+          ],
+          "Roughness": 0.7900000214576721,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_chalk",
+          "Triangles": 7560,
+          "VertexCount": 15048,
+          "Material": "GlassSponge_PaleIvory",
+          "PBRBase": [
+            0.6800000071525574,
+            0.7599999904632568,
+            0.6600000262260437,
+            1.0
+          ],
+          "Roughness": 0.49000000953674316,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_RidgesAqua",
+          "Triangles": 2200,
+          "VertexCount": 4340,
+          "Material": "GlassSponge_ColdAqua_Helix",
+          "PBRBase": [
+            0.4000000059604645,
+            0.6399999856948853,
+            0.5600000023841858,
+            1.0
+          ],
+          "Roughness": 0.5299999713897705,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_RidgesIvory",
+          "Triangles": 2200,
+          "VertexCount": 4340,
+          "Material": "GlassSponge_PaleIvory",
+          "PBRBase": [
+            0.6800000071525574,
+            0.7599999904632568,
+            0.6600000262260437,
+            1.0
+          ],
+          "Roughness": 0.49000000953674316,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_Rim",
+          "Triangles": 960,
+          "VertexCount": 1920,
+          "Material": "GlassSponge_PaleIvory",
+          "PBRBase": [
+            0.6800000071525574,
+            0.7599999904632568,
+            0.6600000262260437,
+            1.0
+          ],
+          "Roughness": 0.49000000953674316,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_Roots",
+          "Triangles": 1330,
+          "VertexCount": 2450,
+          "Material": "GlassSponge_Pearl_Celadon",
+          "PBRBase": [
+            0.44999998807907104,
+            0.699999988079071,
+            0.6100000143051147,
+            1.0
+          ],
+          "Roughness": 0.47999998927116394,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_pearl",
+          "Triangles": 5040,
+          "VertexCount": 10032,
+          "Material": "GlassSponge_Pearl_Celadon",
+          "PBRBase": [
+            0.44999998807907104,
+            0.699999988079071,
+            0.6100000143051147,
+            1.0
+          ],
+          "Roughness": 0.47999998927116394,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "FeatureProof": {
+        "ActualVaseShells": 5,
+        "ThroughApertures": 510,
+        "PerVaseClosedTopologicalProof": [
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_chalk",
+            "VerticesWelded": 1056,
+            "Edges": 3780,
+            "Triangles": 2520,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -204,
+            "ClosedShellGenus": 103.0,
+            "ActualThroughApertures": 102
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_chalk",
+            "VerticesWelded": 1056,
+            "Edges": 3780,
+            "Triangles": 2520,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -204,
+            "ClosedShellGenus": 103.0,
+            "ActualThroughApertures": 102
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_chalk",
+            "VerticesWelded": 1056,
+            "Edges": 3780,
+            "Triangles": 2520,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -204,
+            "ClosedShellGenus": 103.0,
+            "ActualThroughApertures": 102
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_pearl",
+            "VerticesWelded": 1056,
+            "Edges": 3780,
+            "Triangles": 2520,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -204,
+            "ClosedShellGenus": 103.0,
+            "ActualThroughApertures": 102
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_pearl",
+            "VerticesWelded": 1056,
+            "Edges": 3780,
+            "Triangles": 2520,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -204,
+            "ClosedShellGenus": 103.0,
+            "ActualThroughApertures": 102
+          }
+        ],
+        "AlphaTextureNotUsed": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Binary": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony.glb",
+        "SHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+        "Bytes": 1095416
+      },
+      "ArtistStats": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_ArtistStats.json",
+        "SHA256": "4cf7ea001a3d72d8d3f179f677b9898697106aa3bbc9921a75c0ac9b9af4ce94",
+        "Bytes": 2457
+      },
+      "ActualRender": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_Actual_Render.png",
+        "SHA256": "a3305b580a34685fdb4f343ac9d639c7255b372afb4351d92a68218ced24e21d",
+        "Bytes": 1598803
+      },
+      "ActualRenderProof": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_Actual_Render.json",
+        "SHA256": "f2a820b64ecdcf55a0dcecc73de3f2ed4354745538b088493839a4fbe6429207",
+        "Bytes": 532
+      },
+      "Editable": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony.blend",
+        "SHA256": "d141ebeb5f6ba43537c69d0eaf3b70dfc677c7f1fca3f0b26a955ab7c25389bf",
+        "Bytes": 1282492
+      }
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony_LOD1",
+      "SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+      "Bytes": 523124,
+      "BoundsBlender": [
+        [
+          -5.432662010192871,
+          -3.541832208633423,
+          -0.06000000238418579
+        ],
+        [
+          5.206782817840576,
+          3.642263412475586,
+          10.655858993530273
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -5.432662010192871,
+          -0.06000000238418579,
+          -3.642263412475586
+        ],
+        [
+          5.206782817840576,
+          10.655858993530273,
+          3.541832208633423
+        ]
+      ],
+      "HorizontalVertexRadius": 5.447367854808695,
+      "FootprintConvexHullRobloxXZ": [
+        [
+          -5.432662,
+          0.4
+        ],
+        [
+          -4.910048,
+          -0.986451
+        ],
+        [
+          -4.806792,
+          -1.249974
+        ],
+        [
+          -4.471568,
+          -1.811966
+        ],
+        [
+          -4.289591,
+          -2.022057
+        ],
+        [
+          -1.929692,
+          -3.552436
+        ],
+        [
+          -1.077279,
+          -3.642263
+        ],
+        [
+          3.659235,
+          -1.980238
+        ],
+        [
+          4.255111,
+          -1.672459
+        ],
+        [
+          4.596922,
+          -1.467648
+        ],
+        [
+          4.733118,
+          -1.14608
+        ],
+        [
+          5.206783,
+          0.65
+        ],
+        [
+          5.066911,
+          1.141012
+        ],
+        [
+          2.923336,
+          3.029617
+        ],
+        [
+          1.941977,
+          3.357665
+        ],
+        [
+          0.927002,
+          3.541832
+        ],
+        [
+          -1.502832,
+          2.532086
+        ],
+        [
+          -4.789004,
+          1.10944
+        ],
+        [
+          -5.380953,
+          0.838987
+        ]
+      ],
+      "Triangles": 9500,
+      "MaxLeafTriangles": 4140,
+      "MeshCount": 8,
+      "ZeroDegenerateTriangles": true,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_slate",
+          "Triangles": 60
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_blueStone",
+          "Triangles": 80
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_chalk",
+          "Triangles": 4140
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_RidgesAqua",
+          "Triangles": 480
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_RidgesIvory",
+          "Triangles": 960
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_Rim",
+          "Triangles": 500
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_Roots",
+          "Triangles": 520
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_pearl",
+          "Triangles": 2760
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_slate",
+          "Triangles": 60,
+          "VertexCount": 180,
+          "Material": "Deep_Manganese_Slate",
+          "PBRBase": [
+            0.04500000178813934,
+            0.06499999761581421,
+            0.0820000022649765,
+            1.0
+          ],
+          "Roughness": 0.8199999928474426,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_blueStone",
+          "Triangles": 80,
+          "VertexCount": 240,
+          "Material": "Deep_BlueGrey_Mineral",
+          "PBRBase": [
+            0.07500000298023224,
+            0.13699999451637268,
+            0.1550000011920929,
+            1.0
+          ],
+          "Roughness": 0.7900000214576721,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_chalk",
+          "Triangles": 4140,
+          "VertexCount": 8220,
+          "Material": "GlassSponge_PaleIvory",
+          "PBRBase": [
+            0.6800000071525574,
+            0.7599999904632568,
+            0.6600000262260437,
+            1.0
+          ],
+          "Roughness": 0.49000000953674316,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_RidgesAqua",
+          "Triangles": 480,
+          "VertexCount": 950,
+          "Material": "GlassSponge_ColdAqua_Helix",
+          "PBRBase": [
+            0.4000000059604645,
+            0.6399999856948853,
+            0.5600000023841858,
+            1.0
+          ],
+          "Roughness": 0.5299999713897705,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_RidgesIvory",
+          "Triangles": 960,
+          "VertexCount": 1900,
+          "Material": "GlassSponge_PaleIvory",
+          "PBRBase": [
+            0.6800000071525574,
+            0.7599999904632568,
+            0.6600000262260437,
+            1.0
+          ],
+          "Roughness": 0.49000000953674316,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_Rim",
+          "Triangles": 500,
+          "VertexCount": 1000,
+          "Material": "GlassSponge_PaleIvory",
+          "PBRBase": [
+            0.6800000071525574,
+            0.7599999904632568,
+            0.6600000262260437,
+            1.0
+          ],
+          "Roughness": 0.49000000953674316,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_Roots",
+          "Triangles": 520,
+          "VertexCount": 1000,
+          "Material": "GlassSponge_Pearl_Celadon",
+          "PBRBase": [
+            0.44999998807907104,
+            0.699999988079071,
+            0.6100000143051147,
+            1.0
+          ],
+          "Roughness": 0.47999998927116394,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Habitat_GlassSpongeBasketColony_LOD1_pearl",
+          "Triangles": 2760,
+          "VertexCount": 5480,
+          "Material": "GlassSponge_Pearl_Celadon",
+          "PBRBase": [
+            0.44999998807907104,
+            0.699999988079071,
+            0.6100000143051147,
+            1.0
+          ],
+          "Roughness": 0.47999998927116394,
+          "Emission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "FeatureProof": {
+        "ActualVaseShells": 5,
+        "ThroughApertures": 275,
+        "PerVaseClosedTopologicalProof": [
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_LOD1_chalk",
+            "VerticesWelded": 580,
+            "Edges": 2070,
+            "Triangles": 1380,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -110,
+            "ClosedShellGenus": 56.0,
+            "ActualThroughApertures": 55
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_LOD1_chalk",
+            "VerticesWelded": 580,
+            "Edges": 2070,
+            "Triangles": 1380,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -110,
+            "ClosedShellGenus": 56.0,
+            "ActualThroughApertures": 55
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_LOD1_chalk",
+            "VerticesWelded": 580,
+            "Edges": 2070,
+            "Triangles": 1380,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -110,
+            "ClosedShellGenus": 56.0,
+            "ActualThroughApertures": 55
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_LOD1_pearl",
+            "VerticesWelded": 580,
+            "Edges": 2070,
+            "Triangles": 1380,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -110,
+            "ClosedShellGenus": 56.0,
+            "ActualThroughApertures": 55
+          },
+          {
+            "Mesh": "Habitat_GlassSpongeBasketColony_LOD1_pearl",
+            "VerticesWelded": 580,
+            "Edges": 2070,
+            "Triangles": 1380,
+            "NonManifoldEdges": 0,
+            "EulerCharacteristic": -110,
+            "ClosedShellGenus": 56.0,
+            "ActualThroughApertures": 55
+          }
+        ],
+        "AlphaTextureNotUsed": true
+      },
+      "SourceOnly": true,
+      "NativeVerified": false,
+      "Binary": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1.glb",
+        "SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+        "Bytes": 523124
+      },
+      "ArtistStats": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1_ArtistStats.json",
+        "SHA256": "1d27133f544f2253dd5f73fc189452dee9d84b305c72c7daecb8b1d62ad58eff",
+        "Bytes": 2486
+      },
+      "ActualRender": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1_Actual_Render.png",
+        "SHA256": "501491ad43a47e9e5d9efd0c7437563406a4228e0427337919d913c5ea69016a",
+        "Bytes": 937254
+      },
+      "ActualRenderProof": {
+        "Path": "models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1_Actual_Render.json",
+        "SHA256": "966bf45eeeab07e7e2af90974fb76806da48a18dcc5badd36edc88407363c6d4",
+        "Bytes": 535
+      }
+    }
+  ]
+}

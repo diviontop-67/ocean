@@ -1,0 +1,89 @@
+{
+  "Variants": {
+    "Near": {
+      "ExactRoomSHA": "7ef6b330cf766a01b198e6c5512556d14bc3fd4ff5b6acb692c6f752dac54ca6",
+      "ExactTankSHA": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167",
+      "CanonicalTankTransformBlender": [
+        0,
+        -3.2,
+        0.12
+      ],
+      "RoomBounds": [
+        [
+          -12.0,
+          -21.225000381469727,
+          -0.18000000715255737
+        ],
+        [
+          12.0,
+          20.0,
+          17.918697357177734
+        ]
+      ],
+      "TankBoundsInRoom": [
+        [
+          -9.899999618530273,
+          -17.30000114440918,
+          0.11999999731779099
+        ],
+        [
+          9.899999618530273,
+          10.970000267028809,
+          11.320000648498535
+        ]
+      ],
+      "ActualTriangleContacts": 0,
+      "ContactPairs": {},
+      "ActualDownwardFloorRaySamples": 169,
+      "MeasuredFloorGapMin": 0.01999998837709427,
+      "ActualRoofRaySamples": 78,
+      "MeasuredRoofGapMin": 1.4902219772338867,
+      "ActualFrontVisitorLineToTankFrontGap": 3.9299997329711918,
+      "NativeStudioVerified": false
+    },
+    "_LOD1": {
+      "ExactRoomSHA": "9feb8ac606db5e6309f8598f19a29e1e72a6743cf10a512eb4249834ae061de9",
+      "ExactTankSHA": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+      "CanonicalTankTransformBlender": [
+        0,
+        -3.2,
+        0.12
+      ],
+      "RoomBounds": [
+        [
+          -12.0,
+          -21.225000381469727,
+          -0.18000000715255737
+        ],
+        [
+          12.0,
+          20.0,
+          17.918697357177734
+        ]
+      ],
+      "TankBoundsInRoom": [
+        [
+          -9.899999618530273,
+          -17.30000114440918,
+          0.11999999731779099
+        ],
+        [
+          9.899999618530273,
+          10.970000267028809,
+          11.320000648498535
+        ]
+      ],
+      "ActualTriangleContacts": 0,
+      "ContactPairs": {},
+      "ActualDownwardFloorRaySamples": 169,
+      "MeasuredFloorGapMin": 0.01999998837709427,
+      "ActualRoofRaySamples": 78,
+      "MeasuredRoofGapMin": 1.4902219772338867,
+      "ActualFrontVisitorLineToTankFrontGap": 3.9299997329711918,
+      "NativeStudioVerified": false
+    }
+  },
+  "MeasuredRayAndContactChecks": 676,
+  "ReadOnlyActualPair": true,
+  "NativeVerified": false
+}

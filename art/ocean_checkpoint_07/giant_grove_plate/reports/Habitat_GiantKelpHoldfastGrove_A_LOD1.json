@@ -1,0 +1,67 @@
+{
+  "Triangles": 8632,
+  "Meshes": 1,
+  "PerMesh": {
+    "Habitat_GiantKelpHoldfastGrove_A_LOD1_Organics_1": 8632
+  },
+  "BlenderBounds": [
+    [
+      -5.10581,
+      -4.24131,
+      -0.17896
+    ],
+    [
+      5.04178,
+      4.43824,
+      15.52608
+    ]
+  ],
+  "HorizontalRadius": 5.42861,
+  "MaxY": 15.52608,
+  "GroundMin": -0.17896,
+  "ScaleCorrection": [
+    1,
+    1
+  ],
+  "ElementsTriangles": {
+    "basalt": 384,
+    "riverstone": 576,
+    "rootbark": 1056,
+    "kelp": 2440,
+    "sponge_gold": 2464,
+    "eelgrass": 1136,
+    "moss": 576
+  },
+  "Key": "Habitat_GiantKelpHoldfastGrove_A_LOD1",
+  "Base": "Habitat_GiantKelpHoldfastGrove_A",
+  "LOD": 1,
+  "File": "Habitat_GiantKelpHoldfastGrove_A_LOD1.glb",
+  "SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b",
+  "Bytes": 3500072,
+  "CommonScaleCorrection": [
+    1,
+    0.9942239201809016
+  ],
+  "BoundsRobloxYUp": [
+    [
+      -5.10581,
+      -0.17896,
+      -4.43824
+    ],
+    [
+      5.04178,
+      15.52608,
+      4.24131
+    ]
+  ],
+  "GroundOrigin": [
+    0,
+    0,
+    0
+  ],
+  "HorizontalLimit": 6.45,
+  "HeightLimit": 15.55,
+  "SourceTextureOrigin": "reef_and_lighting/textures",
+  "AssetId": null,
+  "Intent": "Purely visual original habitat landmark, no automatic collision, capture, sonar, loot or placement admission."
+}

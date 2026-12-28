@@ -1,0 +1,487 @@
+{
+  "ActualCanonicalTankPlacements": [
+    {
+      "Id": "TankStarterB",
+      "Optional": false,
+      "Position": [
+        8.800000190734863,
+        0.11999999731779099,
+        6.199999809265137
+      ],
+      "RoomId": "StarterHall",
+      "Template": "AquariumTank_SmallFresh",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+          "ActualBounds": [
+            [
+              -4.050000190734863,
+              0,
+              -2.55400013923645
+            ],
+            [
+              4.050000190734863,
+              5.700000286102295,
+              2.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+          "ActualBounds": [
+            [
+              -4.050000190734863,
+              0,
+              -2.55400013923645
+            ],
+            [
+              4.050000190734863,
+              5.700000286102295,
+              2.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 90
+    },
+    {
+      "Id": "TankReefA",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        7.5
+      ],
+      "RoomId": "ReefWing",
+      "Template": "AquariumTank_MediumFresh",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 0
+    },
+    {
+      "Id": "TankReefB",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        -7.5
+      ],
+      "RoomId": "ReefWing",
+      "Template": "AquariumTank_MediumFresh",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 180
+    },
+    {
+      "Id": "TankStarterC",
+      "Optional": true,
+      "Position": [
+        -8.800000190734863,
+        0.11999999731779099,
+        -6.599999904632568
+      ],
+      "RoomId": "StarterHall",
+      "Template": "AquariumTank_SmallFresh",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+          "ActualBounds": [
+            [
+              -4.050000190734863,
+              0,
+              -2.55400013923645
+            ],
+            [
+              4.050000190734863,
+              5.700000286102295,
+              2.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+          "ActualBounds": [
+            [
+              -4.050000190734863,
+              0,
+              -2.55400013923645
+            ],
+            [
+              4.050000190734863,
+              5.700000286102295,
+              2.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": -90
+    },
+    {
+      "Id": "TankBrineB",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        -7.5
+      ],
+      "RoomId": "BrineGallery",
+      "Template": "AquariumTank_SaltReef",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 180
+    },
+    {
+      "Id": "TankStarterA",
+      "Optional": false,
+      "Position": [
+        -8.800000190734863,
+        0.11999999731779099,
+        6.199999809265137
+      ],
+      "RoomId": "StarterHall",
+      "Template": "AquariumTank_SmallFresh",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+          "ActualBounds": [
+            [
+              -4.050000190734863,
+              0,
+              -2.55400013923645
+            ],
+            [
+              4.050000190734863,
+              5.700000286102295,
+              2.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+          "ActualBounds": [
+            [
+              -4.050000190734863,
+              0,
+              -2.55400013923645
+            ],
+            [
+              4.050000190734863,
+              5.700000286102295,
+              2.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": -90
+    },
+    {
+      "Id": "TankBrineA",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        7.5
+      ],
+      "RoomId": "BrineGallery",
+      "Template": "AquariumTank_SaltReef",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+          "ActualBounds": [
+            [
+              -5.25,
+              0,
+              -3.0199999809265137
+            ],
+            [
+              5.25,
+              6.800000190734863,
+              3
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 0
+    },
+    {
+      "Id": "TankApexA",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        3.200000047683716
+      ],
+      "RoomId": "ApexHall",
+      "Template": "AquariumTank_Apex",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+          "ActualBounds": [
+            [
+              -9.899999618530272,
+              0,
+              -14.170000076293944
+            ],
+            [
+              9.899999618530272,
+              11.200000762939451,
+              14.100000381469728
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167",
+          "ActualBounds": [
+            [
+              -9.899999618530272,
+              0,
+              -14.170000076293944
+            ],
+            [
+              9.899999618530272,
+              11.200000762939451,
+              14.100000381469728
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 0
+    },
+    {
+      "Id": "TankDeepA",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        3.200000047683716
+      ],
+      "RoomId": "DeepDome",
+      "Template": "AquariumTank_DeepDome",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+          "ActualBounds": [
+            [
+              -7.099999904632568,
+              0,
+              -4.535000324249268
+            ],
+            [
+              7.099999904632568,
+              8.899999618530273,
+              4.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8",
+          "ActualBounds": [
+            [
+              -7.099999904632568,
+              0,
+              -4.535000324249268
+            ],
+            [
+              7.099999904632568,
+              8.899999618530273,
+              4.5
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 0
+    },
+    {
+      "Id": "TankRiverA",
+      "Optional": false,
+      "Position": [
+        0,
+        0.11999999731779099,
+        3.200000047683716
+      ],
+      "RoomId": "RiverGallery",
+      "Template": "AquariumTank_RiverLong",
+      "Variants": {
+        "LOD1": {
+          "ActualArtSHA": "6779ab2bf65899ece660ec28cf463cf54bc3c7272df6ba33f86ac0114dff5814",
+          "ActualBounds": [
+            [
+              -6.900000095367432,
+              0,
+              -4.296999931335449
+            ],
+            [
+              6.900000095367432,
+              7.400000095367432,
+              4.25
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        },
+        "Near": {
+          "ActualArtSHA": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+          "ActualBounds": [
+            [
+              -6.900000095367432,
+              0,
+              -4.296999931335449
+            ],
+            [
+              6.900000095367432,
+              7.400000095367432,
+              4.25
+            ]
+          ],
+          "TrueFullWetBoxMatches": true,
+          "WholeNativeProxySatisfied": true
+        }
+      },
+      "Yaw": 0
+    }
+  ],
+  "AllOriginalMarkerCollisionOwnershipRulesUnchanged": true,
+  "Checks": 340,
+  "NativeStudioVerified": false
+}

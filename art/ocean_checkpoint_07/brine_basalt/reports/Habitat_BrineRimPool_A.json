@@ -1,0 +1,22 @@
+{
+  "Name": "Habitat_BrineRimPool_A",
+  "BoundsBlender": [
+    [
+      -7.4380364418029785,
+      7.849459648132324
+    ],
+    [
+      -6.236433029174805,
+      5.18890380859375
+    ],
+    [
+      0.0,
+      2.4556081295013428
+    ]
+  ],
+  "MeshCount": 7,
+  "TotalTriangles": 2558,
+  "MaxIndividualMeshTriangles": 1400,
+  "NativeVerified": false,
+  "Scope": "decorative source only, floor origin"
+}

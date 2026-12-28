@@ -1,0 +1,53 @@
+{
+  "CanonicalKey": "AquariumTank_DeepDome",
+  "Variant": "LOD1",
+  "ActualSourceTankNominalXYZ": [
+    14.2,
+    8.9,
+    9.0
+  ],
+  "FullNativeFishBoundsXYZ": [
+    13.299999999999999,
+    7.2,
+    8.2
+  ],
+  "TrueWetHeightRange": [
+    1.45,
+    8.65
+  ],
+  "Before": {
+    "BoundsMin": [
+      -7.099999904632568,
+      -4.5,
+      0.0
+    ],
+    "BoundsMax": [
+      7.099999904632568,
+      4.535000324249268,
+      8.899999618530273
+    ],
+    "EditableMeshes": 46,
+    "Triangles": 1344,
+    "MaxMeshTriangles": 84
+  },
+  "After": {
+    "BoundsMin": [
+      -7.099999904632568,
+      -4.5,
+      0.0
+    ],
+    "BoundsMax": [
+      7.099999904632568,
+      4.535000324249268,
+      8.899999618530273
+    ],
+    "EditableMeshes": 12,
+    "Triangles": 1344,
+    "MaxMeshTriangles": 300
+  },
+  "GLBSHA256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+  "GLBBytes": 113172,
+  "NoBakedFishOrNativeInteraction": true,
+  "SourceModelOnly": true,
+  "ActualNativeImportPending": true
+}

@@ -1,0 +1,17 @@
+# Two distinct decorative abyss habitat backdrop families (design preflight)
+
+For the next authorized source-only art task; do not activate in runtime or count as live capture species. No new models authored in this preflight.
+
+## Glass Sponge Basket Colony
+
+NOAA Ocean Exploration glass sponges have fused silica spicules forming intricate patterns; Venus' flower basket is a distinct lattice organism, not an opaque tube/rope or conventional glass object. Biological references: [NOAA glass sponges](https://oceanexplorer.noaa.gov/ocean-fact/glass-sponges/), [NOAA Stetson Mound](https://oceanexplorer.noaa.gov/ex1907-dailyupdates-nov4/). No source image or external mesh is copied.
+
+Original stylized composition: multiple asymmetrically bent, tapering and flared hollow baskets emerging from dark mineral stone, ivory/pearl with a subdued cold-aqua cast and pale ribs; use actual broad polygonal ring/diamond apertures and curved irregular outer surface, genuine inward walls to silhouette holes, rounded uneven rim and narrow stem/anchored base. Coarse lattice pattern is real geometry, not painted opaque dots or repetitive straight industrial pipes. Build each cavity surface as connected perforated shell (single material per leaf, actual hole edges and walls); no high-resolution realistic texture or transparency dependence. Preserve open top and true negative spaces at LOD1 using fewer larger apertures, not a featureless solid blob. Root footprint H≤~11.0, horizontal radius≤7.5; actual bounds to be measured independently before any placement. Helm prospective site Deep east (263,-124.96,448), subject to actual candidate clearance of later scenery/proxy including existing optional art. No placement in game or new collision.
+
+## Deep Tubeworm Field
+
+MBARI documents giant Riftia pale tubes, red feather-like exposed gills and retraction, a distinct colony on mineral-rich vent rock. [MBARI giant tubeworm](https://www.mbari.org/animal/giant-tubeworm/), [MBARI deepest hydrothermal vent fields](https://www.mbari.org/news/mbari-researchers-discover-deepest-known-high-temperature-hydrothermal-vents-in-pacific-ocean/). Our Deep Grotto is a fictional biome, not a claim that marine species inhabit freshwater. No protected recordings/media/models downloaded.
+
+Original stylized composition: dense varied cluster of curved off-white tapered stalk tubes, each hollow dark rim exposed, with real layered red/carmine feather-plume leaves rather than coral branches or spikes. Main stalks tall and curved, shorter dense fan clusters across dark jagged mineral base; sparse closed buds. Preserve clear pale tube/red gill silhouette at LOD1 with broad fan panels and reduced count of plume lobes; material-separated geometry, no transparent particle dependence or actual new attack/reward. Root envelope R≤6.2 H≤10.5. Helm prospective site Deep vent shoulder(514,-124.96,166) pending exact vent source geometry and actual independent route/spawn checks; no fake heat/current/collision.
+
+Both source meshes must prove actual GLB near/LOD1 clean reimport, <20k triangles per mesh leaf, no degenerate faces/missing factors/external image references. Need actual transparent/coherent soft-lit asset render and setup fit using exact measured bounds in Helm solver before activation. Source-only original vegetation/BG art, not live capture, boss, spawn, authority, solid volume or native Roblox IDs.

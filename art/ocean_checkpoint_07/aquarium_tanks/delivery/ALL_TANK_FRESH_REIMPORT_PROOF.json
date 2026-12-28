@@ -1,0 +1,210 @@
+{
+  "TotalActualVertexTriangleChecks": 74968,
+  "Variants": {
+    "AquariumTank_Apex": {
+      "Status": "PASS",
+      "GLBSHA256": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167",
+      "ActualReimportTriangles": 2998,
+      "ActualMaxIndividualTriangles": 512,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassDeep": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_Apex_LOD1": {
+      "Status": "PASS",
+      "GLBSHA256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+      "ActualReimportTriangles": 1382,
+      "ActualMaxIndividualTriangles": 220,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassDeep": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_DeepDome": {
+      "Status": "PASS",
+      "GLBSHA256": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8",
+      "ActualReimportTriangles": 2800,
+      "ActualMaxIndividualTriangles": 492,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassDeep": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_DeepDome_LOD1": {
+      "Status": "PASS",
+      "GLBSHA256": "0b657c275258193d2715c15d76fc88c7c8d71b1ffd97b2f7f96b20e5b5eaddc8",
+      "ActualReimportTriangles": 1344,
+      "ActualMaxIndividualTriangles": 300,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassDeep": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_MediumFresh": {
+      "Status": "PASS",
+      "GLBSHA256": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b",
+      "ActualReimportTriangles": 2412,
+      "ActualMaxIndividualTriangles": 584,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassClear": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_MediumFresh_LOD1": {
+      "Status": "PASS",
+      "GLBSHA256": "bc542a1ab419685a4eff080341252c04d4281a89e8c751395ad7c2d294cebedf",
+      "ActualReimportTriangles": 1156,
+      "ActualMaxIndividualTriangles": 264,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassClear": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_RiverLong": {
+      "Status": "PASS",
+      "GLBSHA256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+      "ActualReimportTriangles": 2412,
+      "ActualMaxIndividualTriangles": 540,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassClear": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_RiverLong_LOD1": {
+      "Status": "PASS",
+      "GLBSHA256": "6779ab2bf65899ece660ec28cf463cf54bc3c7272df6ba33f86ac0114dff5814",
+      "ActualReimportTriangles": 1132,
+      "ActualMaxIndividualTriangles": 284,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassClear": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_SaltReef": {
+      "Status": "PASS",
+      "GLBSHA256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+      "ActualReimportTriangles": 2492,
+      "ActualMaxIndividualTriangles": 600,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassSea": 0.1599999964237213,
+        "WaterSalt": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_SaltReef_LOD1": {
+      "Status": "PASS",
+      "GLBSHA256": "db5e199d8f2e31b3794ce1b848daccbef1b15ea207601ea964314fd889b4efca",
+      "ActualReimportTriangles": 1212,
+      "ActualMaxIndividualTriangles": 236,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassSea": 0.1599999964237213,
+        "WaterSalt": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_SmallFresh": {
+      "Status": "PASS",
+      "GLBSHA256": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+      "ActualReimportTriangles": 2386,
+      "ActualMaxIndividualTriangles": 668,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassClear": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AquariumTank_SmallFresh_LOD1": {
+      "Status": "PASS",
+      "GLBSHA256": "e4b762677dbfd5b9080c579063b0781231c4f32c6cd2fc2d717e61c8f69240e6",
+      "ActualReimportTriangles": 1162,
+      "ActualMaxIndividualTriangles": 348,
+      "NativeImportNotVerified": true,
+      "ExactBoundsMaxDelta": 0.0,
+      "ActualTransparentGlassWaterAlpha": {
+        "GlassClear": 0.1599999964237213,
+        "WaterFresh": 0.12999999523162842
+      },
+      "ActualRootOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "NativeVerified": false
+}

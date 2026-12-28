@@ -1,0 +1,49 @@
+{
+  "Status": "PASS",
+  "Path": "Apex/AquariumTank_Apex_LOD1.glb",
+  "GLBSHA256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+  "ActualTriangleChecks": 1382,
+  "ActualUniqueMeshCount": 14,
+  "MaximumIndividualImportedTriangles": 220,
+  "ActualBoundsBlender": [
+    [
+      -9.899999618530273,
+      -14.100000381469727,
+      0.0
+    ],
+    [
+      9.899999618530273,
+      14.170000076293945,
+      11.200000762939453
+    ]
+  ],
+  "CanonicalWetBoxBlender": [
+    [
+      -9.450000000000001,
+      -13.7,
+      1.45
+    ],
+    [
+      9.450000000000001,
+      13.7,
+      10.95
+    ]
+  ],
+  "WetBoxTriangleIntrusions": 0,
+  "DiagonalClipChecks": 8,
+  "MinimumAxisClearanceAmongSeparatedTriangles": 0.039999771118163,
+  "RealGlassAndSeparateWaterMaterials": [
+    {
+      "Name": "GlassDeep",
+      "Alpha": 0.1599999964237213,
+      "Mode": "BLEND"
+    },
+    {
+      "Name": "WaterFresh",
+      "Alpha": 0.12999999523162842,
+      "Mode": "BLEND"
+    }
+  ],
+  "NoBakedGameplayMarkers": true,
+  "NativeImportNotYetVerified": true
+}

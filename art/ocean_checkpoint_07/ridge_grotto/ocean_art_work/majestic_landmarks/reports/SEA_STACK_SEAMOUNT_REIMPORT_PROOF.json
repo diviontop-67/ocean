@@ -1,0 +1,1062 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ActiveCollision": false,
+  "Checks": 230,
+  "Findings": [],
+  "Rows": [
+    {
+      "NativeName": "Habitat_SeaStackRidge_A",
+      "SHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149",
+      "ActualTriangles": 5516,
+      "RawMeshCount": 22,
+      "LargestMeshTriangles": 896,
+      "NativeYUpBounds": [
+        [
+          -17.52402687072754,
+          -0.059749048203229904,
+          -4.680814266204834
+        ],
+        [
+          16.975032806396484,
+          16.959999084472656,
+          4.361786842346191
+        ]
+      ],
+      "RadiusXZ": 17.546322017146302,
+      "ClosedMeshProof": [
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_00",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_01",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_02",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_03",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_04",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_00",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_01",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_02",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_03",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_04",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ContinuousWeatheredShelf",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 505.17097042976326
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 144.95457345342624
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 347.87945699714516
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 447.3483252733071
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_04",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 262.08686966514955
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_ErodedStack_05",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 192.2016590289277
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 3.6228685278363013
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 12.654577383073487
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 8.270373532078723
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 9.146228912112788
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_04",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 6.743718944174749
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_FallenLedge_05",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 5.588952510840007
+        }
+      ],
+      "ActualSupport": [
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_00",
+          "BaseY": 1.4464306831359863,
+          "SupportY": 1.390127182006836,
+          "Residual": 0.05630350112915039
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_01",
+          "BaseY": 1.4957401752471924,
+          "SupportY": 1.502084732055664,
+          "Residual": -0.00634455680847168
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_02",
+          "BaseY": 1.2706248760223389,
+          "SupportY": 1.292734146118164,
+          "Residual": -0.022109270095825195
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_03",
+          "BaseY": 1.143507480621338,
+          "SupportY": 1.1320915222167969,
+          "Residual": 0.011415958404541016
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_01_04",
+          "BaseY": 1.2085230350494385,
+          "SupportY": 1.180929183959961,
+          "Residual": 0.02759385108947754
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_00",
+          "BaseY": 2.017643928527832,
+          "SupportY": 2.001607894897461,
+          "Residual": 0.016036033630371094
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_01",
+          "BaseY": 2.0787389278411865,
+          "SupportY": 2.045032501220703,
+          "Residual": 0.0337064266204834
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_02",
+          "BaseY": 2.3507118225097656,
+          "SupportY": 2.2752323150634766,
+          "Residual": 0.07547950744628906
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_03",
+          "BaseY": 2.174100637435913,
+          "SupportY": 2.1644973754882812,
+          "Residual": 0.009603261947631836
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_Ridge_BeddedAlgae_02_04",
+          "BaseY": 2.0765812397003174,
+          "SupportY": 2.0715675354003906,
+          "Residual": 0.005013704299926758
+        }
+      ],
+      "ActualCavity": null
+    },
+    {
+      "NativeName": "Habitat_SeaStackRidge_A_LOD1",
+      "SHA256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af",
+      "ActualTriangles": 2232,
+      "RawMeshCount": 18,
+      "LargestMeshTriangles": 320,
+      "NativeYUpBounds": [
+        [
+          -17.589448928833008,
+          -0.059662941843271255,
+          -4.6479902267456055
+        ],
+        [
+          16.824840545654297,
+          16.959999084472656,
+          4.403961181640625
+        ]
+      ],
+      "RadiusXZ": 17.64909969708823,
+      "ClosedMeshProof": [
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_00",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_01",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_02",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_00",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_01",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_02",
+          "VisualOnlyOpenBlade": true
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ContinuousWeatheredShelf",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 499.23655414085124
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 142.6926359294033
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 342.5650469998195
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 430.09772444489045
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_04",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 260.4812750505671
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_ErodedStack_05",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 187.51307174531914
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 3.161187073427705
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 12.735843064734828
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 8.008820438720486
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 9.22888178077511
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_04",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 6.402420488500734
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_FallenLedge_05",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 4.888659541617476
+        }
+      ],
+      "ActualSupport": [
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_00",
+          "BaseY": 1.503395915031433,
+          "SupportY": 1.4601287841796875,
+          "Residual": 0.043267130851745605
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_01",
+          "BaseY": 1.3972678184509277,
+          "SupportY": 1.4226303100585938,
+          "Residual": -0.025362491607666016
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_01_02",
+          "BaseY": 1.2125053405761719,
+          "SupportY": 1.193429946899414,
+          "Residual": 0.019075393676757812
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_00",
+          "BaseY": 1.8763177394866943,
+          "SupportY": 1.8620853424072266,
+          "Residual": 0.014232397079467773
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_01",
+          "BaseY": 2.0540781021118164,
+          "SupportY": 2.013944625854492,
+          "Residual": 0.04013347625732422
+        },
+        {
+          "Node": "Habitat_SeaStackRidge_A_LOD1_Ridge_BeddedAlgae_02_02",
+          "BaseY": 2.0639102458953857,
+          "SupportY": 2.064210891723633,
+          "Residual": -0.0003006458282470703
+        }
+      ],
+      "ActualCavity": null
+    },
+    {
+      "NativeName": "Habitat_SeamountGrotto_A",
+      "SHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8",
+      "ActualTriangles": 3312,
+      "RawMeshCount": 21,
+      "LargestMeshTriangles": 1824,
+      "NativeYUpBounds": [
+        [
+          -17.434207916259766,
+          -0.07500000298023224,
+          -11.384053230285645
+        ],
+        [
+          17.979999542236328,
+          31.39931869506836,
+          11.623323440551758
+        ]
+      ],
+      "RadiusXZ": 18.61777375113745,
+      "ClosedMeshProof": [
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_FracturedSideRidge",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 605.2188960629034
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.04759663835124839
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.114356679769822
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.06914750594004931
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.08330278802380697
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.06605240539669845
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.11971526658508401
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.048115723071175905
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.1082500316499891
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.06914754914069886
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.08330275685854205
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.06252522473232945
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.12389911947753414
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_LeaningWeatheredButtress",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 869.3166174986524
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SculptedConcaveBedrock",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 14751.069497928931
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 74.71561041483666
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 63.83757889829392
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 106.10935456156221
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 121.8986129780058
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_04",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 42.95823426700593
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_SlumpedTerrace_05",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 43.37938656666612
+        }
+      ],
+      "ActualSupport": [
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_00",
+          "MinY": 2.081810712814331,
+          "ActualSupportY": 2.071810722351074,
+          "Residual": 0.009999990463256836
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_01",
+          "MinY": 2.550387382507324,
+          "ActualSupportY": 2.540386915206909,
+          "Residual": 0.010000467300415039
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_02",
+          "MinY": 2.866612434387207,
+          "ActualSupportY": 2.8566126823425293,
+          "Residual": 0.009999752044677734
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_00_03",
+          "MinY": 2.3743107318878174,
+          "ActualSupportY": 2.3643107414245605,
+          "Residual": 0.009999990463256836
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_00",
+          "MinY": 1.8433470726013184,
+          "ActualSupportY": 1.8333470821380615,
+          "Residual": 0.009999990463256836
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_01",
+          "MinY": 1.6986548900604248,
+          "ActualSupportY": 1.6886550188064575,
+          "Residual": 0.009999871253967285
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_02",
+          "MinY": 1.4788382053375244,
+          "ActualSupportY": 1.4688376188278198,
+          "Residual": 0.01000058650970459
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_01_03",
+          "MinY": 1.5673563480377197,
+          "ActualSupportY": 1.557356595993042,
+          "Residual": 0.009999752044677734
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_00",
+          "MinY": 1.6513879299163818,
+          "ActualSupportY": 1.6413878202438354,
+          "Residual": 0.010000109672546387
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_01",
+          "MinY": 1.8803966045379639,
+          "ActualSupportY": 1.870396614074707,
+          "Residual": 0.009999990463256836
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_02",
+          "MinY": 2.2232511043548584,
+          "ActualSupportY": 2.2132513523101807,
+          "Residual": 0.009999752044677734
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_Seamount_GroundedMineral_02_03",
+          "MinY": 1.8590753078460693,
+          "ActualSupportY": 1.8490749597549438,
+          "Residual": 0.010000348091125488
+        }
+      ],
+      "ActualCavity": {
+        "ProbeRays": [
+          {
+            "X": -2.0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              -2.0,
+              4.800000190734863,
+              4.865970611572266,
+              20.865970611572266
+            ]
+          },
+          {
+            "X": -2.0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              -2.0,
+              6.699999809265137,
+              4.715906143188477,
+              20.715906143188477
+            ]
+          },
+          {
+            "X": -2.0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              -2.0,
+              8.300000190734863,
+              3.7457199096679688,
+              19.74571990966797
+            ]
+          },
+          {
+            "X": 0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              0.0,
+              4.800000190734863,
+              5.142740249633789,
+              21.14274024963379
+            ]
+          },
+          {
+            "X": 0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              0.0,
+              6.699999809265137,
+              4.696010589599609,
+              20.69601058959961
+            ]
+          },
+          {
+            "X": 0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              0.0,
+              8.300000190734863,
+              3.475137710571289,
+              19.47513771057129
+            ]
+          },
+          {
+            "X": 2.0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              2.0,
+              4.800000190734863,
+              4.829769134521484,
+              20.829769134521484
+            ]
+          },
+          {
+            "X": 2.0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              2.0,
+              6.699999809265137,
+              4.613750457763672,
+              20.613750457763672
+            ]
+          },
+          {
+            "X": 2.0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              2.0,
+              8.300000190734863,
+              3.457002639770508,
+              19.457002639770508
+            ]
+          },
+          {
+            "X": 4.0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              4.0,
+              4.800000190734863,
+              4.830791473388672,
+              20.830791473388672
+            ]
+          },
+          {
+            "X": 4.0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              4.0,
+              6.699999809265137,
+              3.5547962188720703,
+              19.55479621887207
+            ]
+          },
+          {
+            "X": 4.0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              4.0,
+              8.300000190734863,
+              1.58465576171875,
+              17.58465576171875
+            ]
+          }
+        ],
+        "RearClosedRay": [
+          0.0,
+          6.699999809265137,
+          11.286529541015625,
+          4.713470935821533
+        ],
+        "ActualRecessWidthAtY6p6": 15.5,
+        "MinimumCentralFirstHitZ": 1.58465576171875,
+        "NoTraversabilityOrNativeColliderClaim": true
+      }
+    },
+    {
+      "NativeName": "Habitat_SeamountGrotto_A_LOD1",
+      "SHA256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3",
+      "ActualTriangles": 1592,
+      "RawMeshCount": 15,
+      "LargestMeshTriangles": 728,
+      "NativeYUpBounds": [
+        [
+          -17.65924644470215,
+          -0.07500000298023224,
+          -11.282370567321777
+        ],
+        [
+          17.979999542236328,
+          31.22694206237793,
+          11.696497917175293
+        ]
+      ],
+      "RadiusXZ": 18.996544820936993,
+      "ClosedMeshProof": [
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_FracturedSideRidge",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 600.2411007867986
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_00_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.044689996905261625
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_00_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.10737322162257545
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_01_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.06201870442960119
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_01_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.11240449475033047
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_02_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.06492486340262298
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_02_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 0.07821566847052612
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_LeaningWeatheredButtress",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 869.9569848447796
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SculptedConcaveBedrock",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 14956.000428942229
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_00",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 66.13769509840317
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_01",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 67.04918911422057
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_02",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 100.87480920935087
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_03",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 107.73860698375269
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_04",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 40.662097880664724
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_SlumpedTerrace_05",
+          "DegenerateWeldedTriangles": 0,
+          "NonTwoManifoldEdges": 0,
+          "WindingDisagreementEdges": 0,
+          "SignedVolume": 41.76634299629798
+        }
+      ],
+      "ActualSupport": [
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_00_00",
+          "MinY": 2.083195686340332,
+          "ActualSupportY": 2.0725531578063965,
+          "Residual": 0.010642528533935547
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_00_01",
+          "MinY": 2.5586390495300293,
+          "ActualSupportY": 2.548366069793701,
+          "Residual": 0.010272979736328125
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_01_00",
+          "MinY": 1.8659744262695312,
+          "ActualSupportY": 1.855218768119812,
+          "Residual": 0.010755658149719238
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_01_01",
+          "MinY": 1.7460424900054932,
+          "ActualSupportY": 1.7349729537963867,
+          "Residual": 0.011069536209106445
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_02_00",
+          "MinY": 1.6967535018920898,
+          "ActualSupportY": 1.6860331296920776,
+          "Residual": 0.010720372200012207
+        },
+        {
+          "Node": "Habitat_SeamountGrotto_A_LOD1_Seamount_GroundedMineral_02_01",
+          "MinY": 1.9037492275238037,
+          "ActualSupportY": 1.892811894416809,
+          "Residual": 0.010937333106994629
+        }
+      ],
+      "ActualCavity": {
+        "ProbeRays": [
+          {
+            "X": -2.0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              -2.0,
+              4.800000190734863,
+              4.933698654174805,
+              20.933698654174805
+            ]
+          },
+          {
+            "X": -2.0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              -2.0,
+              6.699999809265137,
+              4.7691650390625,
+              20.7691650390625
+            ]
+          },
+          {
+            "X": -2.0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              -2.0,
+              8.300000190734863,
+              3.7786788940429688,
+              19.77867889404297
+            ]
+          },
+          {
+            "X": 0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              0.0,
+              4.800000190734863,
+              5.210710525512695,
+              21.210710525512695
+            ]
+          },
+          {
+            "X": 0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              0.0,
+              6.699999809265137,
+              4.754465103149414,
+              20.754465103149414
+            ]
+          },
+          {
+            "X": 0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              0.0,
+              8.300000190734863,
+              3.5294857025146484,
+              19.52948570251465
+            ]
+          },
+          {
+            "X": 2.0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              2.0,
+              4.800000190734863,
+              4.914081573486328,
+              20.914081573486328
+            ]
+          },
+          {
+            "X": 2.0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              2.0,
+              6.699999809265137,
+              4.675054550170898,
+              20.6750545501709
+            ]
+          },
+          {
+            "X": 2.0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              2.0,
+              8.300000190734863,
+              3.500368118286133,
+              19.500368118286133
+            ]
+          },
+          {
+            "X": 4.0,
+            "Y": 4.8,
+            "FirstActualSurface": [
+              4.0,
+              4.800000190734863,
+              4.889352798461914,
+              20.889352798461914
+            ]
+          },
+          {
+            "X": 4.0,
+            "Y": 6.7,
+            "FirstActualSurface": [
+              4.0,
+              6.699999809265137,
+              3.6513404846191406,
+              19.65134048461914
+            ]
+          },
+          {
+            "X": 4.0,
+            "Y": 8.3,
+            "FirstActualSurface": [
+              4.0,
+              8.300000190734863,
+              1.7818374633789062,
+              17.781837463378906
+            ]
+          }
+        ],
+        "RearClosedRay": [
+          0.0,
+          6.699999809265137,
+          11.40361499786377,
+          4.5963850021362305
+        ],
+        "ActualRecessWidthAtY6p6": 15.75,
+        "MinimumCentralFirstHitZ": 1.7818374633789062,
+        "NoTraversabilityOrNativeColliderClaim": true
+      }
+    }
+  ],
+  "Passed": true
+}

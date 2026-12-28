@@ -1,0 +1,58 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "Rows": [
+    {
+      "SourceGLB": "Habitat_SeaStackRidge_A.glb",
+      "SHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149",
+      "ActualSourceTriangles": 5516,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "Habitat_SeaStackRidge_A_Hero_Actual.png",
+      "ImageSHA256": "82c70351e564213d04b8b84489c1935e61f017bcb21a746431c65c53aab7ffae",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "Habitat_SeaStackRidge_A.glb",
+      "SHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149",
+      "ActualSourceTriangles": 5516,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "Habitat_SeaStackRidge_A_Opposite_Actual.png",
+      "ImageSHA256": "53474ca6d90db6525e3d0b7c956388f77c2024099879481a58a1892bdeccb8d0",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "Habitat_SeamountGrotto_A.glb",
+      "SHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8",
+      "ActualSourceTriangles": 3312,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Exterior",
+      "Image": "Habitat_SeamountGrotto_A_Hero_Actual.png",
+      "ImageSHA256": "d60f31d372a696b75d6d7707496852dea066147a69303c59f70f24b45dd1be6f",
+      "Resolution": [
+        1100,
+        760
+      ]
+    },
+    {
+      "SourceGLB": "Habitat_SeamountGrotto_A.glb",
+      "SHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8",
+      "ActualSourceTriangles": 3312,
+      "Rendering": "Exact raw glTF source render, actual source geometry/materials; directional soft-shadow depth raster; no Studio/native material verification",
+      "Mode": "Interior",
+      "Image": "Habitat_SeamountGrotto_A_Recess_Actual.png",
+      "ImageSHA256": "9e0f27e2ffb550022d0ef715e7cd947437d83f4247391c3550030a68d6b79678",
+      "Resolution": [
+        1100,
+        760
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "WorldPlacementActivated": false,
+  "SourceCommit": "d6ee1f6372ce2e43d9edd22c6d3253b6293b1070",
+  "SourceInputHashes": {
+    "ocean_v12_ambient_integrated/src/overhaul_world/WorldConfig.luau": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+    "ocean_art_work/habitat_backdrops/ACTUAL_HABITAT_BACKDROP_REIMPORT.json": "2418e5f448875986d5ae56fb1c0070e54bf5d584c7228aeea2bbdb49297a3dff",
+    "ocean_art_work/terrain/source/terrain_plan.json": "13997358e986d638334063b54de4aefe413082188431d4b9c45424690e0fee13",
+    "ocean_art_work/terrain/source/natural_clusters_final.json": "6ddaadeba9a788b9322198d6cf4e7403e4a749e602a5ef102c7af1abcf605f43",
+    "ocean_art_work/terrain/source/scenic_composition_final.json": "4f54ed1095a95bc1b143aed6e4d1bd90d193b56ebb111bd075ae1f7e6dfa7860",
+    "ocean_art_work/terrain/source/majestic_layout_proposal.json": "fba34e5e50cf3ddf8afe0f2d532884e772db573c03b78dfbaccb2a278c90f16c"
+  },
+  "RejectedOversimplifiedSites": {
+    "GlassSponge": [
+      263,
+      448
+    ],
+    "Tubeworm": [
+      514,
+      166
+    ]
+  },
+  "Preference": "Choose at most one alternative per family, no activation. Actual new 24 scenic proposals + retained old 88 checked, no optional removals. Revalidate after any composition update.",
+  "Alternatives": [
+    {
+      "Key": "Habitat_GlassSpongeBasketColony",
+      "Id": "Habitat_GlassSpongeBasketColony_Candidate_1",
+      "XZ": [
+        263,
+        470
+      ],
+      "Scale": 1.6,
+      "RadiusWithPadding": 9.068325371745292,
+      "ScaledMinY": -0.09600000381469727,
+      "ScaledMaxY": 17.049374389648438,
+      "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony",
+      "Id": "Habitat_GlassSpongeBasketColony_Candidate_2",
+      "XZ": [
+        255,
+        464
+      ],
+      "Scale": 1.6,
+      "RadiusWithPadding": 9.068325371745292,
+      "ScaledMinY": -0.09600000381469727,
+      "ScaledMaxY": 17.049374389648438,
+      "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony",
+      "Id": "Habitat_GlassSpongeBasketColony_Candidate_3",
+      "XZ": [
+        263,
+        462
+      ],
+      "Scale": 1.6,
+      "RadiusWithPadding": 9.068325371745292,
+      "ScaledMinY": -0.09600000381469727,
+      "ScaledMaxY": 17.049374389648438,
+      "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony",
+      "Id": "Habitat_GlassSpongeBasketColony_Candidate_4",
+      "XZ": [
+        263,
+        434
+      ],
+      "Scale": 1.3,
+      "RadiusWithPadding": 7.39051436454305,
+      "ScaledMinY": -0.07800000309944154,
+      "ScaledMaxY": 13.852616691589356,
+      "NearSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_DeepTubewormField",
+      "Id": "Habitat_DeepTubewormField_Candidate_1",
+      "XZ": [
+        510,
+        147
+      ],
+      "Scale": 1.45,
+      "RadiusWithPadding": 7.0657883874428595,
+      "ScaledMinY": -0.08700000345706939,
+      "ScaledMaxY": 14.432376956939697,
+      "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_DeepTubewormField",
+      "Id": "Habitat_DeepTubewormField_Candidate_2",
+      "XZ": [
+        536,
+        117
+      ],
+      "Scale": 1.6,
+      "RadiusWithPadding": 7.784318220626604,
+      "ScaledMinY": -0.09600000381469727,
+      "ScaledMaxY": 15.925381469726563,
+      "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_DeepTubewormField",
+      "Id": "Habitat_DeepTubewormField_Candidate_3",
+      "XZ": [
+        536,
+        111
+      ],
+      "Scale": 1.45,
+      "RadiusWithPadding": 7.0657883874428595,
+      "ScaledMinY": -0.08700000345706939,
+      "ScaledMaxY": 14.432376956939697,
+      "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+      "AlternativeOnly": true
+    },
+    {
+      "Key": "Habitat_DeepTubewormField",
+      "Id": "Habitat_DeepTubewormField_Candidate_4",
+      "XZ": [
+        534,
+        123
+      ],
+      "Scale": 1.3,
+      "RadiusWithPadding": 6.347258554259115,
+      "ScaledMinY": -0.07800000309944154,
+      "ScaledMaxY": 12.939372444152832,
+      "NearSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+      "AlternativeOnly": true
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "FamilyCount": 2,
+  "Files": [
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A.glb",
+      "Bytes": 475416,
+      "SHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A.blend",
+      "Bytes": 1030796,
+      "SHA256": "f2322bda7e744a439e979b207b363beaea57a2b4c9c31adaeda20633dab079d2"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A_LOD1.glb",
+      "Bytes": 216200,
+      "SHA256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeaStackRidge_A_LOD1.blend",
+      "Bytes": 833964,
+      "SHA256": "a7e109d59dc0da2121e935ad6f283c788c8d1692f0adbe9cff1d9e90da115fce"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A.glb",
+      "Bytes": 294204,
+      "SHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A.blend",
+      "Bytes": 922316,
+      "SHA256": "68a2acf3de0e3bb471436b8d6bfd21be6e8d0400e839a9382e3ad01188fab4b2"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A_LOD1.glb",
+      "Bytes": 156544,
+      "SHA256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/models/Habitat_SeamountGrotto_A_LOD1.blend",
+      "Bytes": 805484,
+      "SHA256": "c7acfe6cbe800aa310c5bde8343b96299b19e4602dc457482f4f33fbcdcc3c78"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/source/build_seastack_seamount.py",
+      "Bytes": 17724,
+      "SHA256": "20994e48e1bede5870ff365d8c62b34366b318781803028b9fa9cc9fe42ba321"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/source/verify_seastack_seamount.py",
+      "Bytes": 7067,
+      "SHA256": "037ef488e6087b8789bafd73826d7d272c9635e9f2c5d9eabf2f4bf18ccf310c"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/source/render_seastack_seamount_actual.py",
+      "Bytes": 907,
+      "SHA256": "05e8e43e31e8b243773ddb760c7d2abfd2a608bbf7b0c4ba840decc4fe995abe"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_ART_MANIFEST.json",
+      "Bytes": 36165,
+      "SHA256": "8694923f5b2728a07571c6ebb2dd1651e043cdab86d565c556a6f18a16b21cd5"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_REIMPORT_PROOF.json",
+      "Bytes": 34176,
+      "SHA256": "1f31427383a7b56b617be54b2d6b535a908d4e222087fb746547670a2c3d0e10"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/reports/SEA_STACK_SEAMOUNT_ACTUAL_RENDER_MANIFEST.json",
+      "Bytes": 2382,
+      "SHA256": "51099b037004e7451843bb9e6914696ec028a4830ddb48569ae8d8ba3d618db1"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/previews/Habitat_SeaStackRidge_A_Hero_Actual.png",
+      "Bytes": 155530,
+      "SHA256": "82c70351e564213d04b8b84489c1935e61f017bcb21a746431c65c53aab7ffae"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/previews/Habitat_SeaStackRidge_A_Opposite_Actual.png",
+      "Bytes": 133500,
+      "SHA256": "53474ca6d90db6525e3d0b7c956388f77c2024099879481a58a1892bdeccb8d0"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/previews/Habitat_SeamountGrotto_A_Hero_Actual.png",
+      "Bytes": 208647,
+      "SHA256": "d60f31d372a696b75d6d7707496852dea066147a69303c59f70f24b45dd1be6f"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/previews/Habitat_SeamountGrotto_A_Recess_Actual.png",
+      "Bytes": 157801,
+      "SHA256": "9e0f27e2ffb550022d0ef715e7cd947437d83f4247391c3550030a68d6b79678"
+    },
+    {
+      "Path": "ocean_art_work/majestic_landmarks/previews/Tempest_Tide_SeaStack_Seamount_Actual.jpg",
+      "Bytes": 416082,
+      "SHA256": "9fc981c0078af1b72badd4ca183ca1421bb745ff8d2c02f0794b57c126167a78"
+    },
+    {
+      "Path": "ocean_import_readiness/build_geology_candidate_probe.py",
+      "Bytes": 2010,
+      "SHA256": "743b110ea52d0f8612fa0f22169a7b90c07dd8c8e38cb89559e69cf2c3a76505"
+    },
+    {
+      "Path": "ocean_import_readiness/export_geology_candidate_source.luau",
+      "Bytes": 5533,
+      "SHA256": "d51018ec176ed9ddfd17ce9336a21484da40761d3e2308940fd060543882408c"
+    },
+    {
+      "Path": "ocean_import_readiness/check_geology_oriented_source.py",
+      "Bytes": 9474,
+      "SHA256": "d9535f6b1f9377626c6d17288c88a9b3a859f4a42669cbeade84c9b29fb627e8"
+    },
+    {
+      "Path": "ocean_import_readiness/SeaStackSeamountCandidateGeometry.json",
+      "Bytes": 6807,
+      "SHA256": "fa7d104008282a9a149eff53b5176d3efac5daebd80ee1ada2f2802cb054007d"
+    },
+    {
+      "Path": "ocean_import_readiness/SeaStackSeamountActualCanonicalAndConvexProbe.json",
+      "Bytes": 81004,
+      "SHA256": "e20e183a23042e5524974ef5f6a28379b29705f46d1f6e0503ddedc09938e832"
+    },
+    {
+      "Path": "ocean_import_readiness/SeaStackSeamountIndependentOrientedSourceProof.json",
+      "Bytes": 4002,
+      "SHA256": "cd584f92852e307aa990326da003cea19fce70a2faf92d9ac2a854829a3fa1c1"
+    }
+  ],
+  "ExternalReadOnlyProofDependencies": [
+    {
+      "Path": "ocean_import_readiness/verify_aquarium_art_meshes.py",
+      "Bytes": 14160,
+      "SHA256": "c10fd3886514ea49d97223fea99d7aa1a363318cfc4d9c06cc3bbbf8b1cf02bb"
+    },
+    {
+      "Path": "ocean_art_work/aquarium_river_deep/source/fast_render_actual.py",
+      "Bytes": 2127,
+      "SHA256": "f9bfcc6827e37e3512d5da72af79d58cef3002bba2ffa74c37061eed200ddd29"
+    },
+    {
+      "Path": "ocean_art_work/aquarium_river_deep/source/raster_actual_rooms.py",
+      "Bytes": 9203,
+      "SHA256": "0734257914718903042bbc55d32291f244c298232cdaf3de20ad9a13ae83e5f8"
+    },
+    {
+      "Path": "ocean_art_work/aquarium_river_deep/source/raster_mesh_cpu.cpp",
+      "Bytes": 5882,
+      "SHA256": "e7402fbcbc69462d7fe1287d352a0e343d93be639383fc4a814531c919b77ce2"
+    },
+    {
+      "Path": "ocean_import_readiness/FinalFoliageCompositionActualGeometryProbe.json",
+      "Bytes": 138584,
+      "SHA256": "9830a0a1e65c1d075c6e647d4f240fcd5f9b25bd35409773977bd68164adaa56"
+    },
+    {
+      "Path": "ocean_import_readiness/FinalFoliageCompositionIndependentSourceValidation.json",
+      "Bytes": 69591,
+      "SHA256": "5bbe8e9c35284e03401eb8311bf70a9851ba54ebb9186c95153aecd292677b14"
+    },
+    {
+      "Path": "ocean_art_work/terrain/source/terrain_plan.json",
+      "Bytes": 187135,
+      "SHA256": "13997358e986d638334063b54de4aefe413082188431d4b9c45424690e0fee13"
+    },
+    {
+      "Path": "ocean_art_work/terrain/source/majestic_layout_proposal.json",
+      "Bytes": 32965,
+      "SHA256": "fba34e5e50cf3ddf8afe0f2d532884e772db573c03b78dfbaccb2a278c90f16c"
+    },
+    {
+      "Path": "ocean_art_work/terrain/source/sunlit_majestic_preview_proposal.json",
+      "Bytes": 17147,
+      "SHA256": "e655949e4df9b31bc692af6c158cb1e325258b504dcc57ebfd23b07b5acbe61a"
+    }
+  ],
+  "ProspectiveOnly": true,
+  "NoNativeAuthorityChange": true
+}

@@ -1,0 +1,134 @@
+{
+  "Status": "PASS raw GLB plus fresh Blender geometry, true author bounds and same-scale near/LOD. No Roblox Studio placement or authority claims.",
+  "Checks": 94,
+  "Assets": {
+    "Habitat_GiantKelpHoldfastGrove_A": {
+      "SHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+      "Bytes": 4051960,
+      "TriangleCount": 27040,
+      "MeshCount": 2,
+      "MaxMeshTriangles": 15000,
+      "MaxPrimitiveTriangles": 15000,
+      "EmbeddedImages": 3,
+      "DoubleSided": true,
+      "ActualUV": true,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -5.2006916999816895,
+          -0.17896030843257904,
+          -4.253847122192383
+        ],
+        [
+          5.078042984008789,
+          15.550000190734863,
+          4.2413105964660645
+        ]
+      ],
+      "HorizontalRadius": 5.428606263337542,
+      "MaxY": 15.550000190734863,
+      "CommonScaleCorrection": [
+        1,
+        0.9942239201809016
+      ],
+      "GLB_BINSHA256": "633672b178b8819995564bababe834c3ef1980b9c2f121b8d0e157fa600c9efc",
+      "LODMaxBoundDeltaStuds": 0.18439197540283203,
+      "LOD1ReductionPercent": 68.07692307692308
+    },
+    "Habitat_GiantKelpHoldfastGrove_A_LOD1": {
+      "SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b",
+      "Bytes": 3500072,
+      "TriangleCount": 8632,
+      "MeshCount": 1,
+      "MaxMeshTriangles": 8632,
+      "MaxPrimitiveTriangles": 8632,
+      "EmbeddedImages": 3,
+      "DoubleSided": true,
+      "ActualUV": true,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -5.105807304382324,
+          -0.17896030843257904,
+          -4.438239097595215
+        ],
+        [
+          5.04177713394165,
+          15.526083946228027,
+          4.2413105964660645
+        ]
+      ],
+      "HorizontalRadius": 5.428606263337542,
+      "MaxY": 15.526083946228027,
+      "CommonScaleCorrection": [
+        1,
+        0.9942239201809016
+      ],
+      "GLB_BINSHA256": "60af6187661c01ed1da0a9abe26ac32e96c448cf8a118c892506416332b436d3"
+    },
+    "Habitat_PlateCoralShelf_A": {
+      "SHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+      "Bytes": 4403208,
+      "TriangleCount": 20532,
+      "MeshCount": 2,
+      "MaxMeshTriangles": 15000,
+      "MaxPrimitiveTriangles": 15000,
+      "EmbeddedImages": 3,
+      "DoubleSided": true,
+      "ActualUV": true,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -5.513483047485352,
+          -0.17000000178813934,
+          -4.401795387268066
+        ],
+        [
+          5.077091693878174,
+          7.116898536682129,
+          4.551362037658691
+        ]
+      ],
+      "HorizontalRadius": 5.642346524785679,
+      "MaxY": 7.116898536682129,
+      "CommonScaleCorrection": [
+        1,
+        1
+      ],
+      "GLB_BINSHA256": "46859944409f33e06d155933f97ca5107c0aac81c5f02bfcb3b783898d9cd22b",
+      "LODMaxBoundDeltaStuds": 0.18677234649658203,
+      "LOD1ReductionPercent": 74.18663549581142
+    },
+    "Habitat_PlateCoralShelf_A_LOD1": {
+      "SHA256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8",
+      "Bytes": 3528544,
+      "TriangleCount": 5300,
+      "MeshCount": 1,
+      "MaxMeshTriangles": 5300,
+      "MaxPrimitiveTriangles": 5300,
+      "EmbeddedImages": 3,
+      "DoubleSided": true,
+      "ActualUV": true,
+      "DegenerateTriangles": 0,
+      "BoundsRobloxYUp": [
+        [
+          -5.3267107009887695,
+          -0.17000000178813934,
+          -4.253823280334473
+        ],
+        [
+          4.9984917640686035,
+          7.116898536682129,
+          4.426898002624512
+        ]
+      ],
+      "HorizontalRadius": 5.453197112361623,
+      "MaxY": 7.116898536682129,
+      "CommonScaleCorrection": [
+        1,
+        1
+      ],
+      "GLB_BINSHA256": "fa40e192a75337681679e25f67782d87cbf444983f82c8caa8a992ca6192b6b7"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "ActualSourceOnly": true,
+  "NativeStudioVerified": false,
+  "ExactSourceArtManifestSHA256": "fceecb7d081d5628aa21e4428d78a99214994e703381862e30ac84f7429c79d0",
+  "ActualPreviewCameraScriptSHA256": "2279c6cb903e96a3d79fe4382a0e0d85c894cacba77a239a8da14a02b7ef54ae",
+  "ActualFitPoseExportSHA256": "7817b77e2c932c3c0b33ce89690ea30cc5c4d887d5b53507f2b71064a8e1d75c",
+  "ActualIndividualPreviews": [
+    {
+      "Family": "Apex",
+      "ActualTankGLBSHA256": "3104caa3ac043e24752fd03d96882c38d9c6801232e4a92785592acfad565167",
+      "SeparateActualCreatureSourceSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "CurrentActualSourceTankId": "TankApexA",
+      "SourceDisplayScale": 0.3833444281884249,
+      "ActualSourceSampleTime": 8.267349088394193,
+      "ActualSourcePose": {
+        "HeadingX": 0.09101420296825799,
+        "HeadingZ": 0.995849594496103,
+        "X": 1.7145055188062944e-16,
+        "Y": 0.27581642925152916,
+        "Z": 0.8076014196616998
+      },
+      "ActualRawRenderSHA256": "3de04b9f0333a36c5a929961105c5cea8f5e34cee1eba861c3d8f08ed7d70189",
+      "CleanedActualRenderSHA256": "2ab2e64a170e6064daaaf54bd51fd58e51377fdec581fb163660bbda8aa4b8b9",
+      "NoBakedFishInModel": true
+    },
+    {
+      "Family": "DeepDome",
+      "ActualTankGLBSHA256": "f3a49ee635e121718cb61063796669c864b648e24b50aac498903d8bfc9226b8",
+      "SeparateActualCreatureSourceSHA256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+      "CurrentActualSourceTankId": "TankDeepA",
+      "SourceDisplayScale": 1.0940041650245451,
+      "ActualSourceSampleTime": 2.908882086657216,
+      "ActualSourcePose": {
+        "HeadingX": -1,
+        "HeadingZ": 1.803411773061114e-17,
+        "X": 2.2132784260016547e-16,
+        "Y": 0.30089065009257726,
+        "Z": 1.0645577822947891
+      },
+      "ActualRawRenderSHA256": "1004a35b7fc7dbfa0e54bc4ecd900e55aa4250d77da0fd2e191545a911d4b3da",
+      "CleanedActualRenderSHA256": "43a359b5dbc003adfbae11df5dc5616b69826e4838469d6e3c8882c27d39b51a",
+      "NoBakedFishInModel": true
+    },
+    {
+      "Family": "MediumFresh",
+      "ActualTankGLBSHA256": "747c1a96865438b1c7e5fa6c599e5840b718bd39f14a67ed44489979f123a59b",
+      "SeparateActualCreatureSourceSHA256": "c1631170fbb1434135c32f74eb000106e4125e39ea4dcc801da997b1e36d553a",
+      "CurrentActualSourceTankId": "TankReefA",
+      "SourceDisplayScale": 0.8666666578363487,
+      "ActualSourceSampleTime": 2.908882086657216,
+      "ActualSourcePose": {
+        "HeadingX": -1,
+        "HeadingZ": 1.3200393591470505e-17,
+        "X": 1.7173320053522952e-16,
+        "Y": 0.30089065009257726,
+        "Z": 0.6046157167288378
+      },
+      "ActualRawRenderSHA256": "2ac7aafed97650bf12890b9bb6fc5b04c7ad707d7414a81239b41ec1fd994ecd",
+      "CleanedActualRenderSHA256": "aad9ec98f389f23279e3f1bd522b3cede1d3d034d1907dd2a8d0601d7715d836",
+      "NoBakedFishInModel": true
+    },
+    {
+      "Family": "RiverLong",
+      "ActualTankGLBSHA256": "77c35a300855938a9602863d5414f0018e10ee0ac7473e078c4f6c8133285f5e",
+      "SeparateActualCreatureSourceSHA256": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+      "CurrentActualSourceTankId": "TankRiverA",
+      "SourceDisplayScale": 1.126829266590706,
+      "ActualSourceSampleTime": 2.908882086657216,
+      "ActualSourcePose": {
+        "HeadingX": -1,
+        "HeadingZ": 1.632419261918089e-17,
+        "X": 2.170750876043168e-16,
+        "Y": 0.30089065009257726,
+        "Z": 0.9451048318122244
+      },
+      "ActualRawRenderSHA256": "6c234de47eb6bd13ac3b71a75088753e48bf8a8aa1fc0eabc58088558ddb1792",
+      "CleanedActualRenderSHA256": "69a25a0bd44782263e2790f8b64039e40869866d934d0db55cfdb16c0028ed97",
+      "NoBakedFishInModel": true
+    },
+    {
+      "Family": "SaltReef",
+      "ActualTankGLBSHA256": "1c6ac3c6e53b6d81a96b175e6908d74e04b1bc8798bad0dc96ddfc189791ebeb",
+      "SeparateActualCreatureSourceSHA256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+      "CurrentActualSourceTankId": "TankBrineA",
+      "SourceDisplayScale": 0.8214954610435824,
+      "ActualSourceSampleTime": 2.908882086657216,
+      "ActualSourcePose": {
+        "HeadingX": -1,
+        "HeadingZ": 1.3256715669926237e-17,
+        "X": 1.719348106432304e-16,
+        "Y": 0.30089065009257726,
+        "Z": 0.6079082596586233
+      },
+      "ActualRawRenderSHA256": "240b657ce1b6b20ca9ccaccfdea076030d300848041c117af59a73a75f29a660",
+      "CleanedActualRenderSHA256": "20eff3fbaaf7f5a5eeaae384331f7e18f34834820bd1d36e7add55e3e6006a09",
+      "NoBakedFishInModel": true
+    },
+    {
+      "Family": "SmallFresh",
+      "ActualTankGLBSHA256": "636325fc9d66ec1eb6ea0b637e6ad8600d18dacc49b5b5fb25d159cb83328880",
+      "SeparateActualCreatureSourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+      "CurrentActualSourceTankId": "TankStarterA",
+      "SourceDisplayScale": 0.8129031513781785,
+      "ActualSourceSampleTime": 2.908882086657216,
+      "ActualSourcePose": {
+        "HeadingX": -1,
+        "HeadingZ": 1.3200480394243072e-17,
+        "X": 1.1709103353612894e-16,
+        "Y": 0.30089065009257726,
+        "Z": 0.4122414563729687
+      },
+      "ActualRawRenderSHA256": "2efe02693f919b32229b67b8a2729b8d5d838efd8269c6ba5adb528c7fee681a",
+      "CleanedActualRenderSHA256": "b137affc594fc6c242300498504b368bd4be95a339bb66076301a6823e49f536",
+      "NoBakedFishInModel": true
+    }
+  ],
+  "ContactSHA256": "4253b82073619bfe3e990c007aaf51e98974ab9886d2eae70ace2e57779c565d"
+}

@@ -1,0 +1,141 @@
+{
+  "scope": "Actual fresh Blender GLB reimport; no Roblox native test, no collision authority",
+  "models": [
+    {
+      "file": "Habitat_BrineRimPool_A.glb",
+      "sha256": "384b582b931eeb3bd3fed741f2d0dc668a7e00808fdc544db7299223a47e0267",
+      "bytes": 135932,
+      "actualBoundsBlender": [
+        [
+          -7.4380364418029785,
+          7.849459648132324
+        ],
+        [
+          -6.236433029174805,
+          5.18890380859375
+        ],
+        [
+          0.0,
+          2.4556081295013428
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -7.4380364418029785,
+          7.849459648132324
+        ],
+        [
+          0.0,
+          2.4556081295013428
+        ],
+        [
+          -5.18890380859375,
+          6.236433029174805
+        ]
+      ],
+      "actualHorizontalVertexRadius": 7.9319859298729805,
+      "importedMeshCount": 7,
+      "maxTriangles": 1400,
+      "totalTriangles": 2558,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Brine_rim_cool_shale",
+          "triangles": 309
+        },
+        {
+          "mesh": "ArtGroup_Brine_teal_surface",
+          "triangles": 42
+        },
+        {
+          "mesh": "ArtGroup_Carbonate_pale_crust",
+          "triangles": 330
+        },
+        {
+          "mesh": "ArtGroup_Deep_shadow_water",
+          "triangles": 84
+        },
+        {
+          "mesh": "ArtGroup_Glinting_mineral_edge",
+          "triangles": 12
+        },
+        {
+          "mesh": "ArtGroup_Soft_violet_anemone",
+          "triangles": 1400
+        },
+        {
+          "mesh": "ArtGroup_Sulphur_gold_rim",
+          "triangles": 381
+        }
+      ],
+      "NativeVerified": false
+    },
+    {
+      "file": "Habitat_BrineRimPool_A_LOD1.glb",
+      "sha256": "802644d6b4edb3e254f67da674ec2ff90937c8d38d6b5546b7e2c6906e4203fc",
+      "bytes": 73332,
+      "actualBoundsBlender": [
+        [
+          -7.1867594718933105,
+          7.849459648132324
+        ],
+        [
+          -6.059637546539307,
+          5.186602592468262
+        ],
+        [
+          0.0,
+          2.215200185775757
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -7.1867594718933105,
+          7.849459648132324
+        ],
+        [
+          0.0,
+          2.215200185775757
+        ],
+        [
+          -5.186602592468262,
+          6.059637546539307
+        ]
+      ],
+      "actualHorizontalVertexRadius": 7.863637246181358,
+      "importedMeshCount": 7,
+      "maxTriangles": 570,
+      "totalTriangles": 1278,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Brine_rim_cool_shale",
+          "triangles": 192
+        },
+        {
+          "mesh": "ArtGroup_Brine_teal_surface",
+          "triangles": 24
+        },
+        {
+          "mesh": "ArtGroup_Carbonate_pale_crust",
+          "triangles": 204
+        },
+        {
+          "mesh": "ArtGroup_Deep_shadow_water",
+          "triangles": 48
+        },
+        {
+          "mesh": "ArtGroup_Glinting_mineral_edge",
+          "triangles": 8
+        },
+        {
+          "mesh": "ArtGroup_Soft_violet_anemone",
+          "triangles": 570
+        },
+        {
+          "mesh": "ArtGroup_Sulphur_gold_rim",
+          "triangles": 232
+        }
+      ],
+      "NativeVerified": false
+    }
+  ]
+}

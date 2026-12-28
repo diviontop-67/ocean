@@ -1,0 +1,22 @@
+{
+  "Name": "Terrain_PillowBasaltDome_A_LOD1",
+  "BoundsBlender": [
+    [
+      -9.629020690917969,
+      8.620591163635254
+    ],
+    [
+      -7.797096252441406,
+      7.7925944328308105
+    ],
+    [
+      0.0,
+      12.627836227416992
+    ]
+  ],
+  "MeshCount": 6,
+  "TotalTriangles": 2418,
+  "MaxIndividualMeshTriangles": 810,
+  "NativeVerified": false,
+  "Scope": "decorative source only, floor origin"
+}

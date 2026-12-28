@@ -1,0 +1,53 @@
+{
+  "CanonicalKey": "AquariumTank_Apex",
+  "Variant": "LOD1",
+  "ActualSourceTankNominalXYZ": [
+    19.8,
+    11.2,
+    28.2
+  ],
+  "FullNativeFishBoundsXYZ": [
+    18.900000000000002,
+    9.5,
+    27.4
+  ],
+  "TrueWetHeightRange": [
+    1.45,
+    10.95
+  ],
+  "Before": {
+    "BoundsMin": [
+      -9.899999618530273,
+      -14.100000381469727,
+      0.0
+    ],
+    "BoundsMax": [
+      9.899999618530273,
+      14.170000076293945,
+      11.200000762939453
+    ],
+    "EditableMeshes": 45,
+    "Triangles": 1382,
+    "MaxMeshTriangles": 64
+  },
+  "After": {
+    "BoundsMin": [
+      -9.899999618530273,
+      -14.100000381469727,
+      0.0
+    ],
+    "BoundsMax": [
+      9.899999618530273,
+      14.170000076293945,
+      11.200000762939453
+    ],
+    "EditableMeshes": 14,
+    "Triangles": 1382,
+    "MaxMeshTriangles": 220
+  },
+  "GLBSHA256": "35da6efbcdf5872aacd72a87336068a4aca0a5cbc7a53f31094bf18454471870",
+  "GLBBytes": 120492,
+  "NoBakedFishOrNativeInteraction": true,
+  "SourceModelOnly": true,
+  "ActualNativeImportPending": true
+}

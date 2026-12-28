@@ -1,0 +1,133 @@
+{
+  "scope": "Actual fresh Blender GLB reimport; no Roblox native test, no collision authority",
+  "models": [
+    {
+      "file": "Terrain_PillowBasaltDome_A.glb",
+      "sha256": "92edec9a3ecc5c4fa350410fa7d57c7f3b3a060178a2273cc8d4679711ff212f",
+      "bytes": 310080,
+      "actualBoundsBlender": [
+        [
+          -9.681227684020996,
+          8.655893325805664
+        ],
+        [
+          -8.01783275604248,
+          7.790930271148682
+        ],
+        [
+          0.0,
+          12.770224571228027
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -9.681227684020996,
+          8.655893325805664
+        ],
+        [
+          0.0,
+          12.770224571228027
+        ],
+        [
+          -7.790930271148682,
+          8.01783275604248
+        ]
+      ],
+      "actualHorizontalVertexRadius": 9.692238465412947,
+      "importedMeshCount": 6,
+      "maxTriangles": 1892,
+      "totalTriangles": 5996,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Basalt_cold_facets",
+          "triangles": 1892
+        },
+        {
+          "mesh": "ArtGroup_Basalt_dark_blue_gray",
+          "triangles": 1871
+        },
+        {
+          "mesh": "ArtGroup_Deep_red_branching_fauna",
+          "triangles": 1120
+        },
+        {
+          "mesh": "ArtGroup_Glowing_pale_blue_mineral",
+          "triangles": 57
+        },
+        {
+          "mesh": "ArtGroup_Golden_glassy_fauna",
+          "triangles": 840
+        },
+        {
+          "mesh": "ArtGroup_Warm_rusty_fracture",
+          "triangles": 216
+        }
+      ],
+      "NativeVerified": false
+    },
+    {
+      "file": "Terrain_PillowBasaltDome_A_LOD1.glb",
+      "sha256": "2bfab8ab74a70a894b9abcbea9fff4c70ea0d3ff3de858cfc1105ead46768dab",
+      "bytes": 130724,
+      "actualBoundsBlender": [
+        [
+          -9.629020690917969,
+          8.620591163635254
+        ],
+        [
+          -7.797096252441406,
+          7.7925944328308105
+        ],
+        [
+          0.0,
+          12.627836227416992
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -9.629020690917969,
+          8.620591163635254
+        ],
+        [
+          0.0,
+          12.627836227416992
+        ],
+        [
+          -7.7925944328308105,
+          7.797096252441406
+        ]
+      ],
+      "actualHorizontalVertexRadius": 9.639519234618302,
+      "importedMeshCount": 6,
+      "maxTriangles": 810,
+      "totalTriangles": 2418,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Basalt_cold_facets",
+          "triangles": 810
+        },
+        {
+          "mesh": "ArtGroup_Basalt_dark_blue_gray",
+          "triangles": 667
+        },
+        {
+          "mesh": "ArtGroup_Deep_red_branching_fauna",
+          "triangles": 456
+        },
+        {
+          "mesh": "ArtGroup_Glowing_pale_blue_mineral",
+          "triangles": 39
+        },
+        {
+          "mesh": "ArtGroup_Golden_glassy_fauna",
+          "triangles": 342
+        },
+        {
+          "mesh": "ArtGroup_Warm_rusty_fracture",
+          "triangles": 104
+        }
+      ],
+      "NativeVerified": false
+    }
+  ]
+}

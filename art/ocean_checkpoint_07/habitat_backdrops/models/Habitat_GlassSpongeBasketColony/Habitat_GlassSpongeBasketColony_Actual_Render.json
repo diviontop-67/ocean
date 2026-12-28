@@ -1,0 +1,14 @@
+{
+  "InputBinarySHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+  "InputBytes": 1095416,
+  "PreviewSHA256": "a3305b580a34685fdb4f343ac9d639c7255b372afb4351d92a68218ced24e21d",
+  "Image": "Habitat_GlassSpongeBasketColony_Actual_Render.png",
+  "Resolution": [
+    1200,
+    960
+  ],
+  "Renderer": "Actual Blender 4.3.2 EEVEE Next soft-light material render",
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "VisualClaims": "Imported source geometry only; no Roblox Studio or active world placement."
+}

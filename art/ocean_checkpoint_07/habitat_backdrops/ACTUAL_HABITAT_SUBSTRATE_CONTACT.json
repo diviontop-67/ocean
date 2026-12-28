@@ -1,0 +1,610 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "Rows": [
+    {
+      "Key": "Habitat_DeepTubewormField",
+      "SHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "ActualStructures": 21,
+      "ActuallySupported": 21,
+      "Details": [
+        {
+          "RootXYZ": [
+            -0.15000000099341074,
+            0.4999999975164731,
+            0.28696203231811523
+          ],
+          "SubstrateTopAtRoot": 0.9206235408782959,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.0199999958276749,
+            0.42000000054637593,
+            0.4382122755050659
+          ],
+          "SubstrateTopAtRoot": 0.8154230117797852,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.9999999801317851,
+            0.7799999912579855,
+            0.4397282004356384
+          ],
+          "SubstrateTopAtRoot": 0.8187756538391113,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.020000010728836,
+            1.1000000089406967,
+            0.36794236302375793
+          ],
+          "SubstrateTopAtRoot": 0.4556872844696045,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            0.6800000021855036,
+            1.579999993244807,
+            0.27517732977867126
+          ],
+          "SubstrateTopAtRoot": 0.6542549133300781,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -2.7000000278155007,
+            -0.1399999998199443,
+            0.33948585391044617
+          ],
+          "SubstrateTopAtRoot": 0.8556714057922363,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.7299999793370566,
+            -0.20999999825532237,
+            0.42265501618385315
+          ],
+          "SubstrateTopAtRoot": 0.6826992034912109,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            0.03999999910593033,
+            -0.8800000051657358,
+            0.3926753103733063
+          ],
+          "SubstrateTopAtRoot": 0.901970386505127,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.2700000007947285,
+            -0.9500000029802322,
+            0.3070896565914154
+          ],
+          "SubstrateTopAtRoot": 0.7834196090698242,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -2.6600000063578286,
+            1.5199999809265137,
+            0.2701495289802551
+          ],
+          "SubstrateTopAtRoot": 0.6471540927886963,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -3.5100000301996865,
+            0.2700000014156103,
+            0.4021066427230835
+          ],
+          "SubstrateTopAtRoot": 0.8058967590332031,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            3.5699999729792276,
+            0.4700000000496705,
+            0.44968312978744507
+          ],
+          "SubstrateTopAtRoot": 0.6668491363525391,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -2.0100000202655792,
+            -1.9700000087420146,
+            0.4148053526878357
+          ],
+          "SubstrateTopAtRoot": 0.6142642498016357,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.1199999849001565,
+            -1.8500000139077504,
+            0.27227920293807983
+          ],
+          "SubstrateTopAtRoot": 0.49044156074523926,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -0.9800000240405401,
+            2.319999953111013,
+            0.29566872119903564
+          ],
+          "SubstrateTopAtRoot": 0.5970582962036133,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.4800000091393788,
+            2.3599999944368997,
+            0.3782041072845459
+          ],
+          "SubstrateTopAtRoot": null,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.1699999868869781,
+            2.734495599065895e-18,
+            0.36478835344314575
+          ],
+          "SubstrateTopAtRoot": 0.9237785339355469,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -0.34999999838570756,
+            1.6599999864896138,
+            0.28885436058044434
+          ],
+          "SubstrateTopAtRoot": 0.7348799705505371,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.1999999930461247,
+            -1.1199999898672104,
+            0.4482194185256958
+          ],
+          "SubstrateTopAtRoot": 0.8931851387023926,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.9300000270207724,
+            1.8300000131130219,
+            0.3158175051212311
+          ],
+          "SubstrateTopAtRoot": 0.5033793449401855,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            0.6599999989072481,
+            -2.0,
+            0.32953977584838867
+          ],
+          "SubstrateTopAtRoot": 0.6886656284332275,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        }
+      ]
+    },
+    {
+      "Key": "Habitat_DeepTubewormField_LOD1",
+      "SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+      "ActualStructures": 21,
+      "ActuallySupported": 21,
+      "Details": [
+        {
+          "RootXYZ": [
+            -0.14999999850988388,
+            0.5000000021287373,
+            0.28696203231811523
+          ],
+          "SubstrateTopAtRoot": 0.8519308567047119,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.0200000149863107,
+            0.41999999965940205,
+            0.4382122755050659
+          ],
+          "SubstrateTopAtRoot": 0.7389302253723145,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.9999999829701014,
+            0.7799999969346183,
+            0.4397282004356384
+          ],
+          "SubstrateTopAtRoot": 0.7451410293579102,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.019999997956412,
+            1.0999999982970101,
+            0.36794236302375793
+          ],
+          "SubstrateTopAtRoot": null,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            0.6799999986376081,
+            1.5800000088555473,
+            0.27517732977867126
+          ],
+          "SubstrateTopAtRoot": 0.5722668170928955,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -2.7000000136239186,
+            -0.1399999995316778,
+            0.33948585391044617
+          ],
+          "SubstrateTopAtRoot": 0.8070566654205322,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.7299999509538924,
+            -0.21000000089406967,
+            0.42265501618385315
+          ],
+          "SubstrateTopAtRoot": 0.6369953155517578,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            0.040000000436391146,
+            -0.8799999952316284,
+            0.3926753103733063
+          ],
+          "SubstrateTopAtRoot": 0.8316812515258789,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.2699999979564123,
+            -0.9499999965940203,
+            0.3070896565914154
+          ],
+          "SubstrateTopAtRoot": 0.6977980136871338,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -2.6599999495915005,
+            1.5199999979564123,
+            0.2701495289802551
+          ],
+          "SubstrateTopAtRoot": 0.5931580066680908,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -3.510000024523054,
+            0.2700000038104398,
+            0.4021066427230835
+          ],
+          "SubstrateTopAtRoot": 0.747140645980835,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            3.570000001362392,
+            0.47000000306538176,
+            0.44968312978744507
+          ],
+          "SubstrateTopAtRoot": 0.5963625907897949,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -2.010000007493155,
+            -1.970000011580331,
+            0.4148053526878357
+          ],
+          "SubstrateTopAtRoot": 0.5298912525177002,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.119999987738473,
+            -1.8499999727521623,
+            0.27227920293807983
+          ],
+          "SubstrateTopAtRoot": 0.43222808837890625,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -0.9800000020435878,
+            2.320000001362392,
+            0.29566872119903564
+          ],
+          "SubstrateTopAtRoot": 0.5282039642333984,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.4800000020435877,
+            2.3599999972752164,
+            0.3782041072845459
+          ],
+          "SubstrateTopAtRoot": null,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.1699999911444527,
+            0.0,
+            0.36478835344314575
+          ],
+          "SubstrateTopAtRoot": 0.8856093883514404,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -0.35000000787632807,
+            1.660000000681196,
+            0.28885436058044434
+          ],
+          "SubstrateTopAtRoot": 0.6803996562957764,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.2000000136239188,
+            -1.1200000217982702,
+            0.4482194185256958
+          ],
+          "SubstrateTopAtRoot": 0.7956898212432861,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            2.930000032697405,
+            1.8299999918256487,
+            0.3158175051212311
+          ],
+          "SubstrateTopAtRoot": 0.5033793449401855,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            0.6599999964237213,
+            -2.000000034059797,
+            0.32953977584838867
+          ],
+          "SubstrateTopAtRoot": 0.5802652835845947,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": false,
+          "Supported": true
+        }
+      ]
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony",
+      "SHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "ActualStructures": 5,
+      "ActuallySupported": 5,
+      "Details": [
+        {
+          "RootXYZ": [
+            -0.5513040243337551,
+            -0.1015467297596236,
+            0.9800000190734863
+          ],
+          "SubstrateTopAtRoot": 1.1776912212371826,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            3.02339791400092,
+            0.7776095984237534,
+            0.7757456643240792
+          ],
+          "SubstrateTopAtRoot": 1.0209107398986816,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.4247247315943241,
+            2.2022999189794064,
+            0.6295481212437153
+          ],
+          "SubstrateTopAtRoot": 0.8871095180511475,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -3.2140415736607144,
+            0.629367219550269,
+            0.7176039091178349
+          ],
+          "SubstrateTopAtRoot": 0.9106137752532959,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.4809898138046265,
+            -2.2497347965836525,
+            0.6389871053397655
+          ],
+          "SubstrateTopAtRoot": 0.7667348384857178,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        }
+      ]
+    },
+    {
+      "Key": "Habitat_GlassSpongeBasketColony_LOD1",
+      "SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094",
+      "ActualStructures": 5,
+      "ActuallySupported": 5,
+      "Details": [
+        {
+          "RootXYZ": [
+            -0.5475645154714585,
+            -0.10255835251882672,
+            0.9800000190734863
+          ],
+          "SubstrateTopAtRoot": 1.169942855834961,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            3.0219477848573164,
+            0.7540679709477858,
+            0.7744596437974409
+          ],
+          "SubstrateTopAtRoot": 0.9928898811340332,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -1.4270417243242264,
+            2.2078770796457925,
+            0.6272554745276769
+          ],
+          "SubstrateTopAtRoot": 0.7237634658813477,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            -3.1999663949012755,
+            0.6403977826237679,
+            0.7099999785423279
+          ],
+          "SubstrateTopAtRoot": 0.8902924060821533,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        },
+        {
+          "RootXYZ": [
+            1.4673686244271018,
+            -2.236007571220398,
+            0.6328115246512673
+          ],
+          "SubstrateTopAtRoot": 0.7641994953155518,
+          "DirectTriangleOrEmbeddedContact": true,
+          "ActualRootSpiculeBridge": true,
+          "Supported": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "BoundsBlender": [
+    [
+      -4.496323108673096,
+      -3.353651523590088,
+      -0.06000000238418579
+    ],
+    [
+      4.669065475463867,
+      3.40537166595459,
+      9.953254699707031
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -4.496323108673096,
+      -0.06000000238418579,
+      -3.40537166595459
+    ],
+    [
+      4.669065475463867,
+      9.953254699707031,
+      3.353651523590088
+    ]
+  ],
+  "HorizontalVertexRadius": 4.670136230825248,
+  "MaxAllowedRadius": 6.2,
+  "MaxAllowedHeight": 10.5,
+  "TotalTriangles": 9566,
+  "LargestLeafTriangles": 2376,
+  "Leaves": [
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_slate",
+      "Triangles": 80,
+      "Vertices": 48,
+      "Material": "Deep_Manganese_Slate"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_blueStone",
+      "Triangles": 60,
+      "Vertices": 36,
+      "Material": "Deep_BlueGrey_Mineral"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_Mineral",
+      "Triangles": 120,
+      "Vertices": 72,
+      "Material": "Vent_Ochre_Mineral_Fleck"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_IvoryTubes",
+      "Triangles": 1728,
+      "Vertices": 896,
+      "Material": "Tubeworm_Ivory_Calcium"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_Rims",
+      "Triangles": 1470,
+      "Vertices": 840,
+      "Material": "Tubeworm_PaleRim"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_Interior",
+      "Triangles": 504,
+      "Vertices": 294,
+      "Material": "Tubeworm_InnerMaroon"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_CoreGills",
+      "Triangles": 1008,
+      "Vertices": 540,
+      "Material": "Tubeworm_Carmine_Gills"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_WineFeathers",
+      "Triangles": 1584,
+      "Vertices": 864,
+      "Material": "Tubeworm_Wine_Ridge"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_RedFeathers",
+      "Triangles": 2376,
+      "Vertices": 1296,
+      "Material": "Tubeworm_CoralRed_Gills"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_SandTubes",
+      "Triangles": 540,
+      "Vertices": 280,
+      "Material": "Tubeworm_WarmSand_Tube"
+    },
+    {
+      "Name": "Habitat_DeepTubewormField_LOD1_Burgundy",
+      "Triangles": 96,
+      "Vertices": 54,
+      "Material": "Tubeworm_Wine_Ridge"
+    }
+  ],
+  "Key": "Habitat_DeepTubewormField_LOD1",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+  "Bytes": 524256,
+  "ArtistDesign": {
+    "Tubeworms": 21,
+    "ExposedPlumes": 18,
+    "RetractedCrowns": 3,
+    "IndividualPlumules": 90,
+    "Silhouette": "Pale curved hollow worm tubes, thick red feathered gills, dark uneven mineral ground."
+  },
+  "Axis": "Blender +X,+Y forward,+Z; Roblox +X,-Z forward,+Y",
+  "BlenderVersion": "4.3.2"
+}

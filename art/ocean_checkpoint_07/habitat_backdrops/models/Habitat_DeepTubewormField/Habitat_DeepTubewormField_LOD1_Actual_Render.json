@@ -1,0 +1,14 @@
+{
+  "InputBinarySHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a",
+  "InputBytes": 524256,
+  "PreviewSHA256": "d49e9366cd67880085bf45c52e98eafe7cd3b0abb199b677f685dc688b6961ac",
+  "Image": "Habitat_DeepTubewormField_LOD1_Actual_Render.png",
+  "Resolution": [
+    900,
+    720
+  ],
+  "Renderer": "Actual Blender 4.3.2 EEVEE Next soft-light material render",
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "VisualClaims": "Imported source geometry only; no Roblox Studio or active world placement."
+}

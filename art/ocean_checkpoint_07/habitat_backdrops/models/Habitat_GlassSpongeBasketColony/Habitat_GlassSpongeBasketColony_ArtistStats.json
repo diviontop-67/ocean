@@ -1,0 +1,101 @@
+{
+  "BoundsBlender": [
+    [
+      -5.555174827575684,
+      -3.61252760887146,
+      -0.06000000238418579
+    ],
+    [
+      5.218143939971924,
+      3.7564852237701416,
+      10.645476341247559
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -5.555174827575684,
+      -0.06000000238418579,
+      -3.7564852237701416
+    ],
+    [
+      5.218143939971924,
+      10.645476341247559,
+      3.61252760887146
+    ]
+  ],
+  "HorizontalVertexRadius": 5.592703357340808,
+  "MaxAllowedRadius": 7.5,
+  "MaxAllowedHeight": 11.0,
+  "TotalTriangles": 19850,
+  "LargestLeafTriangles": 7560,
+  "Leaves": [
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_slate",
+      "Triangles": 240,
+      "Vertices": 126,
+      "Material": "Deep_Manganese_Slate"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_blueStone",
+      "Triangles": 320,
+      "Vertices": 168,
+      "Material": "Deep_BlueGrey_Mineral"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_chalk",
+      "Triangles": 7560,
+      "Vertices": 3168,
+      "Material": "GlassSponge_PaleIvory"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_RidgesAqua",
+      "Triangles": 2200,
+      "Vertices": 1120,
+      "Material": "GlassSponge_ColdAqua_Helix"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_RidgesIvory",
+      "Triangles": 2200,
+      "Vertices": 1120,
+      "Material": "GlassSponge_PaleIvory"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_Rim",
+      "Triangles": 960,
+      "Vertices": 520,
+      "Material": "GlassSponge_PaleIvory"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_Roots",
+      "Triangles": 1330,
+      "Vertices": 735,
+      "Material": "GlassSponge_Pearl_Celadon"
+    },
+    {
+      "Name": "Habitat_GlassSpongeBasketColony_pearl",
+      "Triangles": 5040,
+      "Vertices": 2112,
+      "Material": "GlassSponge_Pearl_Celadon"
+    }
+  ],
+  "Key": "Habitat_GlassSpongeBasketColony",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NativePublished": false,
+  "SHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+  "Bytes": 1095416,
+  "ArtistDesign": {
+    "Vases": 5,
+    "RealOpenApertures": 510,
+    "PerVaseOpenings": [
+      102,
+      102,
+      102,
+      102,
+      102
+    ],
+    "Silhouette": "Hollow curved perforated basket, pearl/ivory/celadon silica ridges. No alpha texture."
+  },
+  "Axis": "Blender +X,+Y forward,+Z; Roblox +X,-Z forward,+Y",
+  "BlenderVersion": "4.3.2"
+}

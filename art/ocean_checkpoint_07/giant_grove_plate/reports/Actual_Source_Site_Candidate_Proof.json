@@ -1,0 +1,95 @@
+{
+  "Status": "Conservative real current source/art candidate site proof only. No game/scene updates; actual convex/source adoption and native test later.",
+  "CanonicalSourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "SourceFilesHashes": {
+    "canonical_world.json": "0bf7541d990749a7a0290f186a0bd0ff55dcb072b4c28cc4b60934619dd5e3cc",
+    "terrain_plan.json": "13997358e986d638334063b54de4aefe413082188431d4b9c45424690e0fee13",
+    "natural_clusters_final.json": "6ddaadeba9a788b9322198d6cf4e7403e4a749e602a5ef102c7af1abcf605f43",
+    "scenic_composition_final.json": "4f54ed1095a95bc1b143aed6e4d1bd90d193b56ebb111bd075ae1f7e6dfa7860",
+    "majestic_layout_proposal.json": "fba34e5e50cf3ddf8afe0f2d532884e772db573c03b78dfbaccb2a278c90f16c",
+    "sunlit_majestic_preview_proposal.json": "e655949e4df9b31bc692af6c158cb1e325258b504dcc57ebfd23b07b5acbe61a",
+    "plan_architecture_clusters.py": "bde1189b88396e66b21fc20c67ec6515751b76b9058fe4f228ffda67bab30c6f"
+  },
+  "Checks": 1588,
+  "Candidates": [
+    {
+      "Id": "GroveSunlit",
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "Zone": "SunlitShelf",
+      "PositionRoblox": [
+        167,
+        -26.96,
+        95
+      ],
+      "YawDegrees": 23,
+      "Scale": 1.0,
+      "MeasuredCombinedRadiusWithMargin": 5.548606263337542,
+      "MeasuredMaxTopAboveOrigin": 15.550000190734863,
+      "MeasuredMinYRelative": -0.17896030843257904,
+      "SourceFloorDiskSpan": 0.0,
+      "AdditionalProtectedRouteClearance": 23.320484368384065,
+      "WholeSourceRegionDiskClear": true,
+      "ActualSchoolEnvelopeCount": 12,
+      "OptionalDraftSubstitutionOnly": [],
+      "GLB_SHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+      "LOD1_GLBSHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b",
+      "AuthorityPolicy": "Art-only proposed; no collision/target/loot/active species, no live geometry edits. Exact convex/native fit separately required."
+    },
+    {
+      "Id": "PlateSalt",
+      "Template": "Habitat_PlateCoralShelf_A",
+      "Zone": "SaltglassReach",
+      "PositionRoblox": [
+        322,
+        -47.96,
+        -256
+      ],
+      "YawDegrees": -38,
+      "Scale": 1.2,
+      "MeasuredCombinedRadiusWithMargin": 6.890815829742815,
+      "MeasuredMaxTopAboveOrigin": 8.540278244018554,
+      "MeasuredMinYRelative": -0.20400000214576722,
+      "SourceFloorDiskSpan": 0.0,
+      "AdditionalProtectedRouteClearance": 24.903245714783345,
+      "WholeSourceRegionDiskClear": true,
+      "ActualSchoolEnvelopeCount": 12,
+      "OptionalDraftSubstitutionOnly": [
+        {
+          "Id": "MajesticNature_17",
+          "Template": "Habitat_ReefGarden_A"
+        }
+      ],
+      "GLB_SHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+      "LOD1_GLBSHA256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8",
+      "AuthorityPolicy": "Art-only proposed; no collision/target/loot/active species, no live geometry edits. Exact convex/native fit separately required."
+    },
+    {
+      "Id": "GroveSaltOptional",
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "Zone": "SaltglassReach",
+      "PositionRoblox": [
+        305,
+        -47.96,
+        -253
+      ],
+      "YawDegrees": 71,
+      "Scale": 1.15,
+      "MeasuredCombinedRadiusWithMargin": 6.362897202838173,
+      "MeasuredMaxTopAboveOrigin": 17.88250021934509,
+      "MeasuredMinYRelative": -0.20580435469746589,
+      "SourceFloorDiskSpan": 0.0,
+      "AdditionalProtectedRouteClearance": 9.575505544261059,
+      "WholeSourceRegionDiskClear": true,
+      "ActualSchoolEnvelopeCount": 12,
+      "OptionalDraftSubstitutionOnly": [
+        {
+          "Id": "MajesticNature_20",
+          "Template": "Habitat_SpongeChimneys_A"
+        }
+      ],
+      "GLB_SHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+      "LOD1_GLBSHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b",
+      "AuthorityPolicy": "Art-only proposed; no collision/target/loot/active species, no live geometry edits. Exact convex/native fit separately required."
+    }
+  ]
+}

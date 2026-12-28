@@ -1,0 +1,45 @@
+{
+  "Status": "Actual raw geometry normalized triangle silhouette comparison; descriptive only. Prior art untouched.",
+  "Pairs": [
+    {
+      "A": "GiantKelp",
+      "B": "PreviousCompactKelp",
+      "FrontIoU": 0.274853228962818,
+      "SideIoU": 0.3502731677146686,
+      "TopIoU": 0.6750292997363023,
+      "MeanIoU": 0.4333852321379297
+    },
+    {
+      "A": "PlateShelf",
+      "B": "PreviousReefB",
+      "FrontIoU": 0.5206966303221668,
+      "SideIoU": 0.5606366851945427,
+      "TopIoU": 0.8873820287096519,
+      "MeanIoU": 0.6562384480754538
+    },
+    {
+      "A": "GiantKelp",
+      "B": "PlateShelf",
+      "FrontIoU": 0.3381192660550459,
+      "SideIoU": 0.37975144534984295,
+      "TopIoU": 0.8679832481653668,
+      "MeanIoU": 0.5286179865234185
+    },
+    {
+      "A": "GiantKelp",
+      "B": "GiantKelpLOD",
+      "FrontIoU": 0.920028033016664,
+      "SideIoU": 0.8594229106061797,
+      "TopIoU": 0.9470177664974619,
+      "MeanIoU": 0.9088229033734353
+    },
+    {
+      "A": "PlateShelf",
+      "B": "PlateShelfLOD",
+      "FrontIoU": 0.9009974351667142,
+      "SideIoU": 0.8841899470082831,
+      "TopIoU": 0.9495146419723001,
+      "MeanIoU": 0.9115673413824325
+    }
+  ]
+}
