@@ -126,6 +126,18 @@ function Service:GetAllStates()
 	table.sort(out,function(a,b)return a.OwnerUserId<b.OwnerUserId end)
 	return out
 end
+-- Server-only read projections for bookkeeping. Match GetAllStates'
+-- ordering and live admission gate without building pilot/region DTOs.
+function Service:GetAdmittedOwnerIds()
+	local out={}
+	for uid,s in pairs(self.Owners)do if self:_admitted(s)then out[#out+1]=uid end end
+	table.sort(out)
+	return out
+end
+function Service:GetCurrentRoot(uid)
+	local s=self.Owners[uid]
+	return if s and self:_admitted(s)then s.Handle.Root else nil
+end
 function Service:GetVehicleRoot(uid,generation)
 	local s=self:_current(uid,generation)
 	return if s then s.Handle.Root else nil

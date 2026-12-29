@@ -2,12 +2,13 @@
 from pathlib import Path
 from unittest.mock import patch
 
-from helpers import handoff_successor as handoff
+from helpers import performance_successor as handoff
 
 root = Path(__file__).resolve().parents[1]
 rows = handoff.read_successor(root)
 for path in ("src/aquarium/LegacyMigration.luau", "src/aquarium/ProfileStore.luau",
-             "tests/test_v12_handoff_deployment_boundaries.luau"):
+             "tests/test_v12_handoff_deployment_boundaries.luau",
+             "src/voyage/VoyageData.luau", "tests/test_voyage_lobby_summary_work.luau"):
     row = rows[path]
     data = (root / path).read_bytes()
     assert handoff.predecessor(rows, path, *handoff.measured(data)) == (row["BaseSHA256"], row["BaseBytes"])
@@ -20,8 +21,10 @@ for path in ("src/aquarium/LegacyMigration.luau", "src/aquarium/ProfileStore.lua
     else:
         raise AssertionError(f"Wrong postimage length accepted: {path}")
 
-for path in (handoff.PREVIOUS_LEDGER, handoff.OLD_HELPER, handoff.LEDGER,
-             "src/aquarium/LegacyMigration.luau", "tests/test_v12_handoff_deployment_boundaries.luau"):
+for path in (handoff.RUNTIME_LEDGER, handoff.RUNTIME_HELPER,
+             handoff.PREVIOUS_LEDGER, handoff.OLD_HELPER, handoff.LEDGER,
+             "src/aquarium/LegacyMigration.luau", "tests/test_v12_handoff_deployment_boundaries.luau",
+             "src/voyage/VoyageData.luau", "tests/test_voyage_lobby_summary_work.luau"):
     original = handoff.read_file
     def altered(root_, name):
         data = original(root_, name)

@@ -311,9 +311,9 @@ function A:ApplyOwner(uid,command)
  if moneyActions[action]and raw.BaseOnly~=nil and type(raw.BaseOnly)~='boolean'then return fail('BadPayload')end
 	-- Client cannot assert owner, destination plot, namespace, or filtered text.
 	if raw.OwnerUserId~=nil or raw.UserId~=nil or raw.PlotId~=nil or raw.FilteredName~=nil then return fail('BadPayload') end
-	local data=self.Store:Get(uid); if not data then return fail('ProfileUnavailable') end
 	local key='owner:'..seq; local composite=id..'|'..fp
-	local prior=data.Receipts[key]
+	local data=self.Store:ReadOwnerActionProof(uid,key); if not data then return fail('ProfileUnavailable') end
+	local prior=data.Receipt
  -- For an ambiguous write, reconcile the exact request before lookup or
  -- proximity checks. A recorded payout is immutable; it is not an occasion
  -- to rerun entitlement verification or recompute the amount.
@@ -321,7 +321,7 @@ function A:ApplyOwner(uid,command)
   self.InFlight[uid]=true;local resolved,why=self.Store:ResolveMatchingPending(uid,key,composite);self:_finish(uid)
   if not resolved then return fail(why)end
   if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)then return fail('StalePlot')end
-  data=self.Store:Get(uid);if not data then return fail('ProfileUnavailable')end;prior=data.Receipts[key]
+  data=self.Store:ReadOwnerActionProof(uid,key);if not data then return fail('ProfileUnavailable')end;prior=data.Receipt
  end
 	if prior then
 		if not P.ValidReceipt(prior,data.Revision)then return fail('InvalidHistory')end
@@ -356,7 +356,7 @@ function A:ApplyOwner(uid,command)
   local ok,ready=pcall(self.ConstructionRuntime.CanPurchase,self.ConstructionRuntime,uid,admission,raw.PieceId,data.Revision)
   if not ok or ready~=true then self:_finish(uid);return fail('ConstructionPieceUnavailable')end
   if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)or not self.Store:HasActiveLease(uid)then self:_finish(uid);return fail('StalePlot')end
-  local fresh=self.Store:Get(uid)
+  local fresh=self.Store:ReadOwnerActionProof(uid)
   if not fresh or fresh.Revision~=data.Revision or fresh.NextSequence~=seq then self:_finish(uid);return fail('StaleConstructionRevision')end
   if fresh.CrashRecovery or self.CrashPending[uid]or self.CrashIntent[uid]then self:_finish(uid);return fail('CrashRecoveryRequired')end
   if not safeFlag(self.AuthorizeOwner,uid,action,raw,admission)or not safeFlag(self.IsDocked,uid,admission.Generation)then self:_finish(uid);return fail('OwnerInteractionRequired')end
@@ -373,7 +373,7 @@ function A:ApplyOwner(uid,command)
   if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)then self:_finish(uid);return fail('StalePlot')end
   if not self.Store:HasActiveLease(uid)then self:_finish(uid);return fail('ProfileUnavailable')end
   if self.CrashPending[uid]or self.CrashIntent[uid]then self:_finish(uid);return fail('CrashSettlementPending')end
-  local fresh=self.Store:Get(uid)
+  local fresh=self.Store:ReadOwnerActionProof(uid)
   if not fresh then self:_finish(uid);return fail('ProfileUnavailable')end
   if fresh.CrashRecovery then self:_finish(uid);return fail('CrashRecoveryRequired')end
   if fresh.NextSequence~=seq then self:_finish(uid);return fail('SequenceMismatch')end
@@ -392,7 +392,7 @@ function A:ApplyOwner(uid,command)
 		if p.NextSequence~=seq then return false,'SequenceMismatch' end
 		local success,value=R.ApplyOwner(p,action,payload,now,authority); if not success then return false,value end
 		p.NextSequence+=1; value.Sequence=seq; value.RequestId=id; return true,value
-	end,if fleetActions[action] then 'Fleet' else nil)
+	end,if fleetActions[action] then 'Fleet' else nil,false)
 	self:_finish(uid)
 	if not ok then
   if action=='ResolveCrash'and not retryable(result)then
@@ -425,7 +425,7 @@ function A:_serverTransaction(uid,generation,receiptId,kind,args,mutation,requir
  self.InFlight[uid]=true
  local ok,result=self.Store:Transact(uid,key,fp,function(profile,now)
   local success,value=mutation(profile,now);if success then value.ReceiptId=receiptId end;return success,value
- end,if kind=='Unload' or kind=='CrashCargo' then 'Settlement' else nil)
+ end,if kind=='Unload' or kind=='CrashCargo' then 'Settlement' else nil,false)
  -- Only real confirmed receipts or the actual unique pending write
  -- warrant a retry cache entry. No rejected/spurious queue request grows
  -- the registry. Settlement never rejects because history is full.
@@ -460,7 +460,7 @@ function A:CommissionConstruction(uid,generation,expectedRevision)
   self.InFlight[uid]=true;local ok,why=self.Store:ResolveMatchingPending(uid,key,known.Fingerprint);self:_finish(uid);if not ok then return false,why end
   has,result=prior();if has~=nil then return has,result end
  end
- local p=self.Store:Get(uid);if not p or p.Revision~=expectedRevision or p.SchemaVersion~=C.ConstructionSchemaVersion then return false,'StaleInstalledRevision'end
+ local p=self.Store:ReadOwnerActionProof(uid);if not p or p.Revision~=expectedRevision or p.SchemaVersion~=C.ConstructionSchemaVersion then return false,'StaleInstalledRevision'end
  if p.CrashRecovery or self.CrashPending[uid]or self.CrashIntent[uid]then return false,'CrashRecoveryRequired'end
  self.InFlight[uid]=true;local ok,proof=pcall(self.ConstructionRuntime.ReadCommissionProof,self.ConstructionRuntime,uid,admission,expectedRevision);self:_finish(uid)
  if not ok or not self.ConstructionDomain:ValidateProofShape(proof)or proof.OwnerUserId~=uid or proof.Generation~=generation or proof.PlotId~=admission.PlotId or proof.Revision~=expectedRevision then return false,'ActualReadinessProofRequired'end

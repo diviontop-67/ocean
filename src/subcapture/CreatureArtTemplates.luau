@@ -157,9 +157,27 @@ function A.Resolve(folder,key,lod)
 end
 function A.Readiness(folder,keys,approvedOnly)
  local missing={}
+ -- Index direct children once for this synchronous readiness check only.
+ -- A duplicate exact name is ambiguous even if one copy has valid metadata.
+ -- Do not retain either the index or native inspection results: the next
+ -- call must observe renamed/replaced imports and changed rig evidence.
+ local byName
  for _,key in ipairs(keys)do
-  local source,capability=A.Find(folder,key)
-  if not source or (approvedOnly and capability.Mode~="Approved")then table.insert(missing,key)end
+  local capability
+  if folder and Manifest[key]then
+   if not byName then
+    byName={}
+    for _,child in ipairs(folder:GetChildren())do
+     local name=child.Name
+     if Manifest[name]then
+      if byName[name]~=nil then byName[name]=false else byName[name]=child end
+     end
+    end
+   end
+   local source=byName[key]
+   if source then capability=A.Validate(source,key)end
+  end
+  if not capability or (approvedOnly and capability.Mode~="Approved")then table.insert(missing,key)end
  end
  return #missing==0,missing
 end

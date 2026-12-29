@@ -76,22 +76,8 @@ elseif arrivalMode == "Lobby" then
 	routeText = "ENTERING THE CREW LOBBY"
 end
 
--- Collect the user-supplied Tripo title pier/hut/ship/lighthouse/frame meshes
--- + their optimized PBR maps (and Lighting/Sky content) so the title never
--- flashes untextured MeshParts after the boot overlay fades. buildPreloadList
--- deduplicates these against templates=true / lighting=true.
-local bootPreloadList: { any } = {}
-if type(MenuBootLoader.collectTemplateContent) == "function" then
-	pcall(function()
-		MenuBootLoader.collectTemplateContent(bootPreloadList)
-	end)
-end
-if type(MenuBootLoader.collectLightingContent) == "function" then
-	pcall(function()
-		MenuBootLoader.collectLightingContent(bootPreloadList)
-	end)
-end
-
+-- The loader walks the four active title template hierarchies and
+-- Lighting once, via the options below. No redundant synchronous prepass.
 -- Audio streams are started by MenuAudio as soon as the loading screen appears;
 -- keep the boot preload list to images, meshes, Sky/Lighting content.
 MenuBootLoader.start({
@@ -99,7 +85,6 @@ MenuBootLoader.start({
 	-- All MenuAssets.menu images are preloaded (no narrow imageKeys subset).
 	templates = true,
 	lighting = true,
-	preloadList = bootPreloadList,
 	variant = variant,
 	arrivalMode = arrivalMode,
 	routeText = routeText,

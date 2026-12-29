@@ -36,16 +36,23 @@ end
 function Rules.Sample(route,time)
 	if not route or route.Duration<=0 then return nil end
 	local t=math.max(0,tonumber(time) or 0)%route.Duration
-	for _,s in ipairs(route.Segments) do
-		if t<=s.End then
-			local pct=math.clamp((t-s.Start)/math.max(.001,s.End-s.Start),0,1)
-			local pos=lerp(s.A,s.B,pct)
-			local look=s.LookAt or s.B
-			if s.Walking then
-				look=vec(pos.X+s.B.X-s.A.X,pos.Y,pos.Z+s.B.Z-s.A.Z)
-			end
-			return {Position=pos,LookAt=look,Walking=s.Walking,Inspect=s.Inspect==true,Species=s.Species,InspectKey=s.InspectKey,SegmentProgress=pct}
+	-- Build emits monotonically increasing End values. Preserve the
+	-- original first inclusive endpoint at an exact segment boundary.
+	local segments=route.Segments
+	local low,high=1,#segments
+	while low<high do
+		local middle=math.floor((low+high)*.5)
+		if t<=segments[middle].End then high=middle else low=middle+1 end
+	end
+	local s=segments[low]
+	if s and t<=s.End then
+		local pct=math.clamp((t-s.Start)/math.max(.001,s.End-s.Start),0,1)
+		local pos=lerp(s.A,s.B,pct)
+		local look=s.LookAt or s.B
+		if s.Walking then
+			look=vec(pos.X+s.B.X-s.A.X,pos.Y,pos.Z+s.B.Z-s.A.Z)
 		end
+		return {Position=pos,LookAt=look,Walking=s.Walking,Inspect=s.Inspect==true,Species=s.Species,InspectKey=s.InspectKey,SegmentProgress=pct}
 	end
 	return nil
 end

@@ -120,6 +120,11 @@ end
 local owner,other=viewer(uid),viewer(uid+1)
 owner:Update(.10);other:Update(.10)
 chk(owner.entries[tank]~=nil,'locked but genuinely commissioned private tank appears to owner');eq(#owner.entries[tank].Fish,2);eq(other.entries[tank],nil,'nonowner cannot inspect or display private roster')
+-- A warmed private cache cannot bypass current water marker compatibility.
+local savedWater=tank:GetAttribute('WaterType')
+tank:SetAttribute('WaterType','Saltwater');owner:Update(.01);eq(owner.entries[tank],nil,'private cache never hides new current water mismatch')
+tank:SetAttribute('WaterType',savedWater)
+for _=1,7 do owner:Update(.1)end;chk(owner.entries[tank]~=nil,'matching owner-private view restored')
 local prior=accepted;accepted=P.Copy(accepted);accepted.Revision-=1
 owner:Update(.10);eq(owner.entries[tank],nil,'stale private profile revision removes local fish')
 accepted=prior
@@ -139,5 +144,11 @@ dto.Revision=p.Revision;accepted=Rules.View(p,at,domain);accepted.Generation=gen
 chk(B.SetConstructionPlotState(world,dto,state()));eq(tank:GetAttribute('TankFishCount'),2);chk(type(tank:GetAttribute('TT_ExhibitRoster'))=='string')
 for _=1,7 do owner:Update(.1);other:Update(.1)end
 chk(other.entries[tank]~=nil,'only durable public tank release reaches other viewer');eq(#other.entries[tank].Fish,2)
+chk(other.publicRosterCache[tank]~=nil,'current real public roster warmed')
+-- Same public revision must still close stale installed/visibility markers.
+tank:SetAttribute('TT_ConstructionPublicTank',false);other:Update(.01)
+eq(other.entries[tank],nil,'nonowner cannot display cached public roster after private transition');eq(other.publicRosterCache[tank],nil)
+tank:SetAttribute('TT_ConstructionPublicTank',true)
+for _=1,7 do other:Update(.1)end;chk(other.entries[tank]~=nil,'public readiness restoration repacks current real display')
 owner:Stop();other:Stop();B.Destroy(world)
 print('V12 actual optional WorldBuilder six empty paid plots: '..(count+n)..' checks; renderer fixture only')

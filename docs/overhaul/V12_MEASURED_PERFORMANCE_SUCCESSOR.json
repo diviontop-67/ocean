@@ -1,0 +1,157 @@
+{
+  "BaseCommit": "edb86f22eaeb24f0421dc33aeddf8e878d8aca3f",
+  "PreviousLedgerSHA256": "f7eb257beef10144cee7d1cf159088ecd5c596d4f077783ec5f44247d3b8ab44",
+  "BaseSourceTreeSHA256": "d6564c957e5ce93e879552bc685fb3cc85cd728f8312a9ec355f6bcc274b807c",
+  "CurrentSourceTreeSHA256": "75ecf94de6684ec36f0407b9c1842daf6ad1ace76888d0efe206dbdee23f8a1b",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "src/aquarium/AquariumService.luau",
+      "BaseSHA256": "cbe6b4cb31646ac69a2c7331e011efe2c7dab87743330309c24cd0b65e6f46d4",
+      "BaseBytes": 45905,
+      "SHA256": "bc5838741d17189382cef54b1857b4048acbf833c96bac348571df8db038f842",
+      "Bytes": 45998
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseSHA256": "e2efe1261560b3667e3995584577aa85733eba6f4c0bd9dd763ba3124e9d6e33",
+      "BaseBytes": 26122,
+      "SHA256": "bde420694575ee0b3914011cc2e20f368a9d49267c5c81b5cbf6ff246dca850b",
+      "Bytes": 27837
+    },
+    {
+      "Path": "src/boot/MenuBoot.client.luau",
+      "BaseSHA256": "3a88efab237dc852fe671842fadd14a9b27359af84d948070a9b6b71a09952c4",
+      "BaseBytes": 3861,
+      "SHA256": "c5665d6cb1a01a68b04412374543f785c8d1dde4e2a5357a44bdca3b41648952",
+      "Bytes": 3336
+    },
+    {
+      "Path": "src/menu/MenuBootLoader.luau",
+      "BaseSHA256": "dddec18ab9e894ef9a0cc0983a595719c8dfa94117d41904b159e8bea6bda881",
+      "BaseBytes": 92458,
+      "SHA256": "978837500c78e7e3b862e0809361204d5ec495eef0d2a4248860226f4edc40ea",
+      "Bytes": 92634
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "BaseSHA256": "62ba37f7c7848e0945df6e4d2b812c7fbf831a8951419e81f75f416a0301d77f",
+      "BaseBytes": 21262,
+      "SHA256": "e4a217c7af893949a22a46e36f07fc4bbcfa3d8e56f003f25ddfd2cd5c6eb3fc",
+      "Bytes": 24424
+    },
+    {
+      "Path": "src/overhaul_world/VisitorPresentation.luau",
+      "BaseSHA256": "0285d50612e8a32a2be02d52a77629162adf1523ed41091e7077f1d70ac12316",
+      "BaseBytes": 23103,
+      "SHA256": "7cdee91d7931d7739a2b2062974c8881ce95189597b6718123a87887e0c1bb36",
+      "Bytes": 23330
+    },
+    {
+      "Path": "src/overhaul_world/VisitorRouteRules.luau",
+      "BaseSHA256": "3dcafe0282d4fe95cda3e5754e1c7159b405c3035f33153f20ad02d52e47a77d",
+      "BaseBytes": 2042,
+      "SHA256": "45350312ae12ebac66585f27a0facbf4efaf3d5c1ae0bebc403e204fcfce5b16",
+      "Bytes": 2345
+    },
+    {
+      "Path": "src/subcapture/CreatureArtTemplates.luau",
+      "BaseSHA256": "14a7a0bd578f3841b6bffaf1b591593cb55ef09b2f4d4a193b9c8ff1e7388e8a",
+      "BaseBytes": 8996,
+      "SHA256": "6469867cbea70ba6e75ca7f4ddd0601925fc8f705bc2a90b3e49ae0994d70147",
+      "Bytes": 9652
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseSHA256": "e74c6fba0e30132c5f47c1aff5170d08188fb01f95d67a5e842c3dd0c35d0a20",
+      "BaseBytes": 74252,
+      "SHA256": "c7394fc28fc393522364c4f5d823c5dc720fc1171447748f4e07637ba0bb37e0",
+      "Bytes": 74230
+    },
+    {
+      "Path": "src/submarine/SubmarineSessionService.luau",
+      "BaseSHA256": "2729759e2a0f4a55bb9fc5e4cac4fdbb6b4e09cc9d6fbbb93d2f8516246268f7",
+      "BaseBytes": 37633,
+      "SHA256": "351e31594162391556ef1d940584257ec006b61592f1c937918d244c0dd255d6",
+      "Bytes": 38073
+    },
+    {
+      "Path": "src/voyage/VoyageData.luau",
+      "BaseSHA256": "396b1320b09634acc93177606580dce671cf55a7146d1442396de7286aca0bd2",
+      "BaseBytes": 42735,
+      "SHA256": "8712211aeab2dde3de671b3b3242532d3ee32f247960dbcf71852b4233cb7d3a",
+      "Bytes": 43156
+    },
+    {
+      "Path": "tests/test_v12_admitted_owner_projections.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "aefdcab47441db91070046da01ce1aa1360bd7d4fa4c1862be328494c9ac7599",
+      "Bytes": 5044
+    },
+    {
+      "Path": "tests/test_v12_aquarium_read_work.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0b445ae7fa3ddfc5930cb93476dd0ddc6b06ae5ae07f0cb42b75f5a0963fabbc",
+      "Bytes": 9443
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "cefc1d1654ebbb0d18b4d5521f6d8edc84638ff638e33b5512c3926eb1478d35",
+      "BaseBytes": 154259,
+      "SHA256": "18b20187627d6e4f50769e900e99e057f2e34d07abe61ec1458345727865cbe4",
+      "Bytes": 154263
+    },
+    {
+      "Path": "tests/test_v12_creature_art_rigs.luau",
+      "BaseSHA256": "bad2356c0a1507c955b7c089170b3069cc7ed7beb587bd760f053c9696d07d2a",
+      "BaseBytes": 16372,
+      "SHA256": "85c69f0cb9b4527daf80dcebc8014912511535a2e123663241edb4a7149e66fb",
+      "Bytes": 20014
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_world.luau",
+      "BaseSHA256": "9dedf34f632bf42d6f6a1897eca89a0e69837d5bdb754de53b667b584b7f4b34",
+      "BaseBytes": 12702,
+      "SHA256": "0ca2d32f0d81ff4c27b82f51cde8f6832e5738e7622830a60ea2d4e736d90703",
+      "Bytes": 13651
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "01071f34b38c207b6dc8aa42e56c3ddf404482bfbf8a819b44df7144d41fb4a6",
+      "BaseBytes": 1635,
+      "SHA256": "868c39437eda96940b230b4055e2ec2b1677363698db46b4ea3f73bdf1e0754b",
+      "Bytes": 1876
+    },
+    {
+      "Path": "tests/test_v12_perf_boot_preload.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2ec250cdd540e3ccee42b8876e10419e72d2a6b55dd77feb1f352e58b1eae8aa",
+      "Bytes": 4863
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "b5366116fda36a5b83c5f3d16c222e827cc8cfae28a064f8d7b5fdc9dda0b1eb",
+      "BaseBytes": 222672,
+      "SHA256": "48eac76cdc951cf1e0be75dcf4eddd9b693f8dfc4a8b87135121075f6c715411",
+      "Bytes": 222676
+    },
+    {
+      "Path": "tests/test_v12_world_presentation_work.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d1c6bd38ce5ff70cd9c3fb895ebc5e5de59e5fe2c7a97a37e7352c21e4959e4f",
+      "Bytes": 13560
+    },
+    {
+      "Path": "tests/test_voyage_lobby_summary_work.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2a6a80885bc896ba00fbf3eaea0f5ab243c99fe4f28e81b532213a8796ebdaf2",
+      "Bytes": 4657
+    }
+  ]
+}

@@ -742,8 +742,9 @@ vehicle=Service.new({
 		return adapter:CanBoard(uid,handle)
 	end,OnBoard=bound("OnBoard"),OnExit=bound("OnExit"),IsLiving=bound("IsLiving"),
 	CurrentAdmission=function(uid,gen,plotId)
-		local a=aquarium:GetAdmission(uid)
-		return currentPlayer(uid)~=nil and a~=nil and a.Generation==gen and a.PlotId==plotId and store:HasActiveLease(uid)
+		-- Same live player's exact ready slot and profile lease, without
+		-- allocating a temporary admission DTO on each motion/read check.
+		return currentPlayer(uid)~=nil and aquarium.Plots:Owns(uid,plotId,gen) and store:HasActiveLease(uid)
 	end,
 	OwnsFrame=function(uid,gen,id)return aquarium:GetFrameProof(uid,gen,id)end,
 	FrameTuning=function(uid,gen,id)return aquarium:GetFrameTuning(uid,gen,id)end,
@@ -1151,13 +1152,13 @@ Run.Heartbeat:Connect(function(dt)
 				row.StaggerThreshold=nil
 			end
 			send(R.SubCaptureState,uid,snap)
-			local state=vehicle:GetState(uid);local root=state and vehicle:GetVehicleRoot(uid,state.Generation)
+			local root=vehicle:GetCurrentRoot(uid)
 			if root then VisualRig.SetServerState(root.Parent,snap,now());CosmeticGear.SetControlVisual(root,snap.Control)end
 		end
 	end
 	if environmentTick>=.5 then
 		environmentTick%=.5
-		local ids={};for _,s in ipairs(vehicle:GetAllStates())do ids[#ids+1]=s.OwnerUserId end
+		local ids=vehicle:GetAdmittedOwnerIds()
 		environment:Step();research:Step(ids)
 		local event=environment:Snapshot()
 		for _,uid in ipairs(ids)do

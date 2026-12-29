@@ -313,6 +313,7 @@ local function setJoint(entry,name,x,y,z)
 	if j and j.Parent then pcall(function() j.Transform=CFrame.Angles(x or 0,y or 0,z or 0) end) end
 end
 function Presentation:ApplyPoses()
+	if self.visibleCount==0 then return end
 	local reduced=self.reducedMotion()==true
 	for _,e in pairs(self.pool) do if e.active and e.sample and e.poseAwake~=false then
 		local sample=e.sample
@@ -339,9 +340,12 @@ function Presentation:Update(dt)
 	dt=math.min(dt,.15);self.elapsed+=dt;self.scan+=dt
 	local cam=self.cameraProvider();if not cam then return end
  local cp=cam.CFrame.Position
+ if self.scan>=.45 then self.scan=0;self:_refresh(cp) end
+ -- Scan/reacquire at the original cadence, including first visible pose
+ -- in this same update; do not query projection/VR for an empty crowd.
+ if self.visibleCount==0 then return end
  local vrOK,vr=pcall(self.vrProvider)
  local view=Frustum.Capture(cam,if vrOK then vr else nil)
- if self.scan>=.45 then self.scan=0;self:_refresh(cp) end
 	for i,e in pairs(self.pool) do if e.active then
 		local route=self.routes[i]
 		if route then

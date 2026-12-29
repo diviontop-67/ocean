@@ -26,11 +26,19 @@ function Class:IsA(kind)
 end
 function Class:GetAttribute(k)return self.Attr[k]end
 function Class:SetAttribute(k,v)self.Attr[k]=v end
-function Class:GetChildren()return self.Children end
+local readinessProfiling=false
+local childCalls,childRows,descCalls,descRows=0,0,0,0
+function Class:GetChildren()
+ local out=self.Children
+ if readinessProfiling then childCalls+=1;childRows+=#out end
+ return out
+end
 function Class:GetDescendants()
  local out={}
  local function visit(x)for _,y in ipairs(x.Children)do table.insert(out,y);visit(y)end end
- visit(self);return out
+ visit(self)
+ if readinessProfiling then descCalls+=1;descRows+=#out end
+ return out
 end
 function Class:GetPivot()return self.Pivot end
 function Class:PivotTo(cf)
@@ -129,6 +137,65 @@ check(count==24 and #Catalog.TemplateKeys()==21,"eight authored models; only sev
 check(Catalog.Get("ZEBRAANGELFISH")~=nil and not Catalog.IsEncounterEnabled("ZEBRAANGELFISH"),"backward-readable optional extension art does not become a default capture target")
 check(Art.Readiness(registry,Catalog.TemplateKeys(),true),"all 21 explicit attested variants")
 check(Art.Readiness(registry,Catalog.TemplateKeys(),false),"production structural template readiness")
+
+-- Compare the complete, real native-shaped source fixtures against the
+-- old readiness algorithm. Count direct-child and descendant work rather
+-- than treating host Lune runtime as native device performance.
+local canonicalKeys=Catalog.TemplateKeys()
+readinessProfiling=true
+local function legacyReadiness(folder,keys,approvedOnly)
+ local unavailable={}
+ for _,key in ipairs(keys)do
+  local source,capability=Art.Find(folder,key)
+  if not source or(approvedOnly and capability.Mode~="Approved")then unavailable[#unavailable+1]=key end
+ end
+ return #unavailable==0,unavailable
+end
+local function resetProfile()childCalls,childRows,descCalls,descRows=0,0,0,0 end
+local function parity(folder,keys,approvedOnly)
+ resetProfile()
+ local before,oldMissing=legacyReadiness(folder,keys,approvedOnly)
+ local prior={childCalls,childRows,descCalls,descRows}
+ resetProfile()
+ local after,newMissing=Art.Readiness(folder,keys,approvedOnly)
+ check(before==after and table.concat(oldMissing,",")==table.concat(newMissing,","),"fresh readiness parity and missing-key order")
+ check(descCalls==prior[3] and descRows==prior[4],"every native descendant inspection retained")
+ return prior,{childCalls,childRows,descCalls,descRows}
+end
+local prior,after=parity(registry,canonicalKeys,true)
+check(prior[1]==21 and prior[2]==504 and after[1]==1 and after[2]==24,"exact full registry lookup budget")
+check(prior[3]==45 and prior[4]==756,"all actual native-shaped descendant checks retained")
+parity(registry,canonicalKeys,false)
+local targetKey=canonicalKeys[1]
+local target=assert(Art.Find(registry,targetKey))
+local originalSHA=target:GetAttribute("TT_CreatureArtSourceSHA256")
+target:SetAttribute("TT_CreatureArtSourceSHA256",string.rep("0",64))
+parity(registry,canonicalKeys,true);parity(registry,canonicalKeys,false)
+target:SetAttribute("TT_CreatureArtSourceSHA256",originalSHA)
+target.Name=string.lower(targetKey);parity(registry,canonicalKeys,true);target.Name=targetKey
+local duplicate=node("Model",targetKey,registry)
+parity(registry,canonicalKeys,true);parity(registry,canonicalKeys,false)
+check(table.remove(registry.Children)==duplicate);duplicate.Parent=nil
+parity(registry,canonicalKeys,true)
+local leaf
+for _,part in ipairs(target:GetChildren())do if part:IsA("MeshPart")then leaf=part;break end end
+local originalId=leaf.MeshId;leaf.MeshId="rbxassetid://8888888"
+parity(registry,canonicalKeys,true);leaf.MeshId=originalId
+local originalSize=leaf.Size;leaf.Size=originalSize*V.new(1,.65,1)
+parity(registry,canonicalKeys,true);leaf.Size=originalSize
+parity(registry,canonicalKeys,true)
+local replacement,newIds,newParts=build(targetKey,CF.new(),1,nil);stamp(replacement,newIds,newParts)
+local targetSlot=assert(table.find(registry.Children,target))
+registry.Children[targetSlot]=replacement;replacement.Parent=registry;target.Parent=nil
+parity(registry,canonicalKeys,true)
+check(Art.Find(registry,targetKey)==replacement,"fresh registry replacement selected")
+registry.Children[targetSlot]=target;target.Parent=registry;replacement.Parent=nil
+local emptyPrior,emptyAfter=parity(registry,{},true)
+check(emptyPrior[1]==0 and emptyAfter[1]==0,"empty readiness doesn't scan registry")
+parity(registry,{"Unknown","Fish_Pebblefin_A","Unknown"},true)
+parity(nil,canonicalKeys,true)
+readinessProfiling=false
+print("PASS creature readiness registry: 21 scans/504 names -> 1 scan/24 names; identical 45 descendant scans/756 nodes")
 local missing=node("Folder","Missing");check(not Art.Readiness(missing,Catalog.TemplateKeys(),true));check(not Art.Resolve(missing,"Fish_Pebblefin_A",0))
 local legacyOnly=node("Folder","Legacy")
 local lm=build("Fish_Pebblefin_A",CF.new(),1,legacyOnly)

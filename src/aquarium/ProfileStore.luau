@@ -107,23 +107,47 @@ function S:ReadConstructionEnabled(uid)
 end
 -- Narrow server world projection, never sent as a public DTO. No private
 -- inventory, prices, receipt history or uncommissioned tank contents.
-function S:ReadConstructionWorldState(uid)
- local e=self.Entries[uid];if not self:ReadConstructionEnabled(uid)then return nil end
- local p=e.Data;local a=p.Aquarium;local c=a.Construction;local tanks={};local private={}
- for id,t in pairs(a.Tanks)do
-  private[id]=true;tanks[id]=R.ExhibitTankView(p,id,self:_now())
+-- A single bounded DTO per confirmed data identity and exact display
+-- second. Weak source identity cannot keep an obsolete private profile
+-- alive; always recheck lease and return detached values. This does NOT
+-- cache native placement, connectivity, commission or purchase proof.
+local function timedRead(e,field,at,display,build)
+ local cache=e[field]
+ if not cache or cache.Identity.Data~=e.Data or cache.At~=at or cache.Display~=display then
+  cache={Identity=setmetatable({Data=e.Data},{__mode='v'}),At=at,Display=display,Value=build()}
+  e[field]=cache
  end
- local effective=if c.PriorEditionPurchasedBits then self.ConstructionDomain:Encode(self.ConstructionDomain:EffectiveOwned(p))else c.PurchasedBits
- if not effective then return nil end
- return {OwnerUserId=uid,Revision=p.Revision,CatalogVersion=c.CatalogVersion,PurchasedBits=effective,DeepWaterChoice=c.DeepWaterChoice,PrivateTanks=private,CompleteRooms=P.Copy(a.Rooms),PublicRooms=P.Copy(c.PublicRooms),PublicTanks=P.Copy(c.PublicTanks),Tanks=tanks,Decorations=P.Copy(a.Decorations)}
+ return P.Copy(cache.Value)
+end
+function S:ReadConstructionWorldState(uid)
+ local e=self.Entries[uid];local at=self:_now()
+ if not e or not e.Ready or e.LeaseUntil<=at or e.Data.SchemaVersion~=C.ConstructionSchemaVersion or not self.ConstructionDomain then return nil end
+ return timedRead(e,'ConstructionWorldCache',at,at,function()
+  local p=e.Data;local a=p.Aquarium;local c=a.Construction;local tanks={};local private={}
+  for id in pairs(a.Tanks)do private[id]=true;tanks[id]=R.ExhibitTankView(p,id,at)end
+  local effective=if c.PriorEditionPurchasedBits then self.ConstructionDomain:Encode(self.ConstructionDomain:EffectiveOwned(p))else c.PurchasedBits
+  if not effective then return nil end
+  return {OwnerUserId=uid,Revision=p.Revision,CatalogVersion=c.CatalogVersion,PurchasedBits=effective,DeepWaterChoice=c.DeepWaterChoice,PrivateTanks=private,CompleteRooms=P.Copy(a.Rooms),PublicRooms=P.Copy(c.PublicRooms),PublicTanks=P.Copy(c.PublicTanks),Tanks=tanks,Decorations=P.Copy(a.Decorations)}
+ end)
 end
 function S:ReadSpecimenTank(uid,id)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)or not P.Id(id)then return nil end
  local s=e.Data.Specimens[id];return s and s.TankId or nil
 end
 function S:PublicView(uid,displayNow)
+ local e=self.Entries[uid];local at=self:_now();if not e or not e.Ready or e.LeaseUntil<=at then return nil end
+ local display=displayNow or at
+ return timedRead(e,'PublicCache',at,display,function()return R.PublicPlotView(e.Data,at,display)end)
+end
+-- Only server-side command preflight needs these scalar fields and one
+-- previously confirmed receipt, never the complete private inventory.
+-- The identity and transaction shape are still authenticated by Service.
+function S:ReadOwnerActionProof(uid,key)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
- return R.PublicPlotView(e.Data,self:_now(),displayNow)
+ local p=e.Data;local escrow=p.CrashRecovery
+ return {SchemaVersion=p.SchemaVersion,Revision=p.Revision,NextSequence=p.NextSequence,
+  CrashRecovery=if escrow then {EscrowId=escrow.EscrowId,ExpeditionId=escrow.ExpeditionId}else nil,
+  Receipt=if P.Id(key)then P.Copy(p.Receipts[key])else nil}
 end
 function S:ReadResearchState(uid)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
@@ -250,7 +274,7 @@ function S:Acquire(uid)
 	-- Keep same lease token for ambiguous commit; never grant plot/profile.
 	return false,'LoadPending'
 end
-function S:Transact(uid,key,fingerprint,mutation,writeClass)
+function S:Transact(uid,key,fingerprint,mutation,writeClass,includeProfile)
 	local e=self.Entries[uid]
 	if not e or not e.Data then return false,'ProfileUnavailable' end
 	if e.Busy then return false,'ProfileBusy' end
@@ -284,7 +308,9 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass)
 		local saved=result.Data.Receipts[key]
 		if saved and saved.Fingerprint==fingerprint then
 			e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes; e.PendingKey=nil; e.PendingFingerprint=nil
-			return true,P.Copy(saved.Result),P.Copy(e.Data)
+			-- Existing direct callers still receive the full detached third result.
+			-- Services needing only the receipt opt out of the redundant copy.
+			return true,P.Copy(saved.Result),if includeProfile==false then nil else P.Copy(e.Data)
 		end
 	end
 	if ok and rejection then

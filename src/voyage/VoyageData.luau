@@ -614,8 +614,10 @@ function VoyageData.pruneMemberBookings(record: any): ()
  end
  record.MemberBookings=rows
 end
-function VoyageData.activeReservations(record: any,now: number): { any }
- local out,seen={},{};local members=VoyageData.memberIds(record);for _,uid in ipairs(members)do seen[uid]=true end
+-- The callers that already normalized this record share only their local
+-- member snapshot; nothing is cached across requests, records or yields.
+local function activeReservations(record: any,now: number,members: { number }): { any }
+ local out,seen={},{};for _,uid in ipairs(members)do seen[uid]=true end
  local ttl=getConfig().LobbyReservationTTLSeconds;local capacity=VoyageData.normalizeCapacity(record.Capacity)or 0
  local function add(uid,bookingId,expiry,legacy)
   if #out+#members>=capacity or not VoyageData.validateUserId(uid)or seen[uid]or not VoyageData.isFiniteNumber(expiry)or expiry<=now or expiry>now+ttl+5 then return end
@@ -628,6 +630,9 @@ function VoyageData.activeReservations(record: any,now: number): { any }
   for _,uid in ipairs(type(record.PendingUserIds)=="table"and record.PendingUserIds or {})do add(uid,nil,record.CreatedAt+ttl,true)end
  end
  return out
+end
+function VoyageData.activeReservations(record: any,now: number): { any }
+ return activeReservations(record,now,VoyageData.memberIds(record))
 end
 function VoyageData.pruneReservations(record: any,now: number): any
  local updated=VoyageData.copyTable(record);updated.MemberUserIds=VoyageData.memberIds(record);updated.MemberCount=#updated.MemberUserIds
@@ -656,14 +661,17 @@ function VoyageData.promoteMissingHost(record: any,now: number,nameFor: any): bo
  record.HostEpoch=(if VoyageData.isFiniteNumber(record.HostEpoch)then record.HostEpoch else 0)+1
  return true
 end
-function VoyageData.joinAvailability(record: any,now: number): (boolean,string?,number,number)
- local c=getConfig();local members=VoyageData.memberIds(record);local reserved=VoyageData.activeReservations(record,now);local capacity=VoyageData.normalizeCapacity(record.Capacity)
+local function joinAvailability(record: any,now: number,members: { number }): (boolean,string?,number,number)
+ local c=getConfig();local reserved=activeReservations(record,now,members);local capacity=VoyageData.normalizeCapacity(record.Capacity)
  local occupied=#members+#reserved
  if record.Visibility~=c.Visibilities.Public or not capacity then return false,"Closed",#reserved,occupied end
  if record.State~=c.States.Open then return false,if record.State==c.States.Countdown then "Countdown"else "Closed",#reserved,occupied end
  if not table.find(members,record.HostUserId)then return false,"HostPending",#reserved,occupied end
  if occupied>=capacity then return false,"Full",#reserved,occupied end
  return true,nil,#reserved,occupied
+end
+function VoyageData.joinAvailability(record: any,now: number): (boolean,string?,number,number)
+ return joinAvailability(record,now,VoyageData.memberIds(record))
 end
 function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeconds: number?): LobbySummary?
 	if type(record) ~= "table" then
@@ -688,10 +696,11 @@ function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeco
 		return nil
 	end
 
-	local joinable,joinReason,reservedCount,occupiedCount=VoyageData.joinAvailability(record,now)
+	local members = VoyageData.memberIds(record)
+	local joinable,joinReason,reservedCount,occupiedCount=joinAvailability(record,now,members)
 	local memberCount = 0
 	if type(record.MemberUserIds) == "table" then
-		memberCount = #VoyageData.memberIds(record)
+		memberCount = #members
 	elseif VoyageData.isFiniteNumber(record.MemberCount) then
 		memberCount = math.floor(record.MemberCount)
 	end

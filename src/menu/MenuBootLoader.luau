@@ -377,9 +377,14 @@ local CONTENT_CLASSES: { [string]: boolean } = {
 }
 
 -- Recursively collects content-bearing instances under `root` (deduplicated).
-function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { [string]: boolean }?): { any }
+function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { [any]: boolean }?): { any }
 	local out = if type(list) == "table" then list else {}
 	local seenMap = if type(seen) == "table" then seen else {}
+	if type(seen) ~= "table" then
+		for _, value in ipairs(out) do
+			if typeof(value) == "Instance" then seenMap[value] = true end
+		end
+	end
 	local function visit(instance: Instance?)
 		if instance == nil then
 			return
@@ -388,12 +393,11 @@ function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { 
 			return instance.ClassName
 		end)
 		if okClass and type(className) == "string" and CONTENT_CLASSES[className] then
-			local okName, fullName = pcall(function()
-				return instance:GetFullName()
-			end)
-			local key = if okName and type(fullName) == "string" then fullName else tostring(instance)
-			if not seenMap[key] then
-				seenMap[key] = true
+			-- Equal paths do not imply equal Instances: duplicate-name siblings
+			-- may reference distinct mesh or texture content. A URI string and
+			-- an Instance are also different preload inputs.
+			if not seenMap[instance] then
+				seenMap[instance] = true
 				out[#out + 1] = instance
 			end
 		end
@@ -410,7 +414,7 @@ function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { 
 	return out
 end
 
-local function appendTemplateContent(out: { any }, seenMap: { [string]: boolean })
+local function appendTemplateContent(out: { any }, seenMap: { [any]: boolean })
     for _, templateName in ipairs(MenuBootLoader.TemplateNames) do
         local template
         if templateName == "MenuGuppyModel" or templateName == "MenuAquariumModel" then
@@ -427,7 +431,10 @@ end
 -- Collects MeshParts + SurfaceAppearance maps from the four active V1.2 title templates.
 function MenuBootLoader.collectTemplateContent(list: { any }?): { any }
 	local out = if type(list) == "table" then list else {}
-	local seenMap: { [string]: boolean } = {}
+	local seenMap: { [any]: boolean } = {}
+	for _, value in ipairs(out) do
+		if typeof(value) == "Instance" then seenMap[value] = true end
+	end
 	appendTemplateContent(out, seenMap)
 	return out
 end
@@ -435,8 +442,7 @@ end
 -- Collects Lighting/Sky content (sky faces, lighting GUI, etc.).
 function MenuBootLoader.collectLightingContent(list: { any }?): { any }
 	local out = if type(list) == "table" then list else {}
-	local seenMap: { [string]: boolean } = {}
-	MenuBootLoader.collectContent(Lighting, out, seenMap)
+	MenuBootLoader.collectContent(Lighting, out)
 	return out
 end
 
@@ -516,16 +522,16 @@ end
 function MenuBootLoader.buildPreloadList(assets: any, options: any?): { any }
 	local opts = if type(options) == "table" then options else {}
 	local list: { any } = {}
-	local seen: { [string]: boolean } = {}
+	local seen: { [any]: boolean } = {}
 
 	local function add(value: any)
 		if value == nil then
 			return
 		end
-		local key: string
+		local key: any
 		local normalized = value
 		if typeof(value) == "Instance" then
-			key = value:GetFullName()
+			key = value
 		elseif typeof(value) == "number" then
 			if value <= 0 then
 				return
@@ -1892,7 +1898,7 @@ local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean
 		end
 		if ctrl._destroyed then return "destroyed",true end
 		if remaining()<=0 then return "submarine-admission-timeout",true end
-		local v12Items: {any}={};local v12Seen: {[string]: boolean}={}
+		local v12Items: {any}={};local v12Seen: {[any]: boolean}={}
 		if world then MenuBootLoader.collectContent(world,v12Items,v12Seen)end
 		local fleet=Workspace:FindFirstChild("V12Submarines")
 		if fleet then MenuBootLoader.collectContent(fleet,v12Items,v12Seen)end
@@ -1936,7 +1942,7 @@ local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean
 
 	-- Preload gameplay world content (ship, tunnel, lighting/sky/gui).
 	local gameItems: { any } = {}
-	local seen: { [string]: boolean } = {}
+	local seen: { [any]: boolean } = {}
 	local ship = Workspace:FindFirstChild("ExistingShip")
 	if ship ~= nil then
 		MenuBootLoader.collectContent(ship, gameItems, seen)
@@ -2047,7 +2053,7 @@ local function runTitleGate(ctrl: any, deadline: number): (string, boolean)
 	-- Collect + preload the menu scene (Workspace.MenuScene at y~3000) and
 	-- Lighting/Sky/SurfaceGui content.
 	local gateItems: { any } = {}
-	local seen: { [string]: boolean } = {}
+	local seen: { [any]: boolean } = {}
 	if scene ~= nil then
 		MenuBootLoader.collectContent(scene, gateItems, seen)
 	end

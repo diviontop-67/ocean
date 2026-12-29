@@ -26,7 +26,7 @@ function Exhibit.new(opts)
 		worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,
 		cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,
 		now=opts.now or function()return workspace:GetServerTimeNow()end,reducedMotion=opts.reducedMotion or function()return false end,vrProvider=opts.vrProvider or vrEnabled,
-		onUpgrade=opts.onUpgrade,onTreat=opts.onTreat,modelOps=opts.modelOps,catalog=opts.Catalog,ownerUserId=opts.OwnerUserId,ownerProfileProvider=opts.ownerProfileProvider,privateCache={},entries={},seenPlots={},last=.6,accum=0,running=false},Exhibit)
+		onUpgrade=opts.onUpgrade,onTreat=opts.onTreat,modelOps=opts.modelOps,catalog=opts.Catalog,ownerUserId=opts.OwnerUserId,ownerProfileProvider=opts.ownerProfileProvider,privateCache={},publicRosterCache={},scanEpoch=0,entries={},seenPlots={},last=.6,accum=0,running=false},Exhibit)
 end
 local function usableSource(m)
 	if not m or m.Archivable~=true or not (m:IsA("Model") or m:IsA("MeshPart"))then return false end
@@ -70,15 +70,23 @@ function Exhibit:_privateRoster(plot,tank)
  local p=self.ownerProfileProvider and self.ownerProfileProvider()
  if not o or type(p)~="table"or p.OwnerUserId~=self.ownerUserId or p.PlotId~=plot.Name
   or p.Generation~=plot:GetAttribute("PlotGeneration")or p.Revision~=plot:GetAttribute("PlotRevision")
-  or type(p.Aquarium)~="table"or type(p.Aquarium.Construction)~="table"then return nil,nil,false end
- if self.privateProfile~=p then self.privateProfile=p;self.privateCache={}end
+  or type(p.Aquarium)~="table"or type(p.Aquarium.Construction)~="table"then
+  self.privateProfile=nil;self.privateCache={};return nil,nil,false
+ end
+ if self.privateProfile~=p or self.privateCatalog~=c or self.privateRevision~=p.Revision then
+  self.privateProfile=p;self.privateCatalog=c;self.privateRevision=p.Revision;self.privateCache={}
+ end
  local id=tank:GetAttribute("TankId")or tank.Name
  if id~=tank.Name then return nil,nil,false end
- local previous=self.privateCache[id]
- if previous then return previous.Entries,previous.Plan,previous.Raw end
  local a=p.Aquarium;local row=a.Tanks and a.Tanks[id]
- local plan=row and o.Plan(id,row,p.Specimens,c,true)
- if not plan or row.WaterType~=tank:GetAttribute("WaterType")then return nil,nil,false end
+ local water=tank:GetAttribute("WaterType")
+ if not row or row.WaterType~=water then self.privateCache[id]=nil;return nil,nil,false end
+ local previous=self.privateCache[id]
+ if previous and previous.Row==row and previous.Water==water then
+  self.privateScanEpoch=self.scanEpoch;return previous.Entries,previous.Plan,previous.Raw
+ end
+ local plan=o.Plan(id,row,p.Specimens,c,true)
+ if not plan then self.privateCache[id]=nil;return nil,nil,false end
  local entries={}
  for _,specimenId in ipairs(plan.Ids)do
   local f=p.Specimens[specimenId]
@@ -87,7 +95,7 @@ function Exhibit:_privateRoster(plot,tank)
    TreatEndsAt=(a.TreatUntil and a.TreatUntil[specimenId])or 0,Featured=a.FeaturedSpecimenId==specimenId}
  end
  local raw=o.EncodeDisplay(entries)or ""
- self.privateCache[id]={Entries=entries,Plan=plan,Raw=raw}
+ self.privateCache[id]={Entries=entries,Plan=plan,Raw=raw,Row=row,Water=water};self.privateScanEpoch=self.scanEpoch
  return entries,plan,raw
 end
 function Exhibit:_wetMarkerMatches(tank,bounds,plot)
@@ -99,35 +107,66 @@ function Exhibit:_wetMarkerMatches(tank,bounds,plot)
  local expected=CFrame.new(slot.Position)*CFrame.Angles(0,math.rad(slot.Yaw),0)*CFrame.new(origin.X,origin.Y,origin.Z)*CFrame.Angles(0,math.rad(origin.Yaw),0)
  return o.MatchesWetMarker(id,bounds,expected,true)
 end
+-- Cache only the pure decode/packing result, never the current physical
+-- or visibility witness. Raw roster includes treatment expiry and feature
+-- status; a new owner, marker, water or edition cannot reuse stale state.
+function Exhibit:_publicRoster(tank,bounds,plot,room,raw,id,unified,c,o)
+ local water=tank:GetAttribute("WaterType")
+ local generation=plot and plot:GetAttribute("PlotGeneration")
+ local owner=plot and plot:GetAttribute("OwnerUserId")
+ local cache=self.publicRosterCache
+ -- DecodeDisplay itself rejects malformed/oversized rosters. Do not
+ -- keep oversized replicated attribute strings alive in the memo.
+ if type(raw)~="string" or #raw>2048 then cache[tank]=nil;return nil,nil,nil end
+ local prior=cache[tank]
+ if prior and prior.Raw==raw and prior.Id==id and prior.Water==water and prior.Unified==unified
+  and prior.Catalog==c and prior.Occupancy==o and prior.Plot==plot and prior.Room==room and prior.Bounds==bounds
+  and prior.Generation==generation and prior.Owner==owner then
+  prior.Seen=self.scanEpoch;return prior.Entries,prior.Plan,prior.Key
+ end
+ local entries=o and o.DecodeDisplay(raw)
+ local plan=entries and o.PlanEntries(id,water,entries,c,unified)
+ local key=if plan then o.StructuralDisplayKey(entries)else nil
+ -- At most the sixty canonical physical slots, even if a replacement/
+ -- duplicate temporarily overlaps a previous streamed instance. A full
+ -- memo changes only computational reuse, not the returned display plan.
+ if not prior then
+  local count=0
+  for _ in pairs(cache)do count+=1 end
+  if count>=Config.MaxPlots*10 then return entries,plan,key end
+ end
+ cache[tank]={Raw=raw,Id=id,Water=water,Unified=unified,Catalog=c,Occupancy=o,Plot=plot,Room=room,Bounds=bounds,
+  Generation=generation,Owner=owner,Entries=entries,Plan=plan,Key=key,Seen=self.scanEpoch}
+ return entries,plan,key
+end
 function Exhibit:_roster(tank,bounds,plot,room)
  local c=self.catalog;local o=c and c.Occupancy
- local entries,plan,raw
- if plot and plot:GetAttribute("TT_GranularConstruction")==true and not exactPublic(plot,room,tank)then
+ local entries,plan,raw,key
+ local unified=plot~=nil and plot:GetAttribute("TT_GranularConstruction")==true
+ if unified and not exactPublic(plot,room,tank)then
+  self.publicRosterCache[tank]=nil
   if not self:_ownerPrivate(plot,tank)then return nil,nil,false end
   entries,plan,raw=self:_privateRoster(plot,tank)
+  if entries and plan then key=o.StructuralDisplayKey(entries)end
  else
   raw=tank:GetAttribute("TT_ExhibitRoster")
-  if raw==nil then return nil,nil,nil end
-  entries=o and o.DecodeDisplay(raw)
-  if not entries then return nil,nil,raw end
+  if raw==nil then self.publicRosterCache[tank]=nil;return nil,nil,nil end
   local id=tank:GetAttribute("TankId")or tank.Name
-  plan=o.PlanEntries(id,tank:GetAttribute("WaterType"),entries,c,plot~=nil and plot:GetAttribute("TT_GranularConstruction")==true)
+  if id~=tank.Name then self.publicRosterCache[tank]=nil;return nil,nil,raw end
+  entries,plan,key=self:_publicRoster(tank,bounds,plot,room,raw,id,unified,c,o)
  end
  if not entries or not plan or not plan.FullWet then return nil,nil,raw end
  local id=tank:GetAttribute("TankId")or tank.Name
  if id~=tank.Name then return nil,nil,raw end
- -- Future independently verified modular renderer must supply EXACT
- -- unified wet frame (including river rotation and elevated Apex).
- -- Old legacy world continues to use its already-certified native marker.
- if plot and plot:GetAttribute("TT_GranularConstruction")==true then
-  if not self:_wetMarkerMatches(tank,bounds,plot)then return nil,nil,raw end
- end
+ -- Always recheck exact current real wet marker, including expanded
+ -- granular Apex/rotated river, even on a pure-cache hit.
+ if unified and not self:_wetMarkerMatches(tank,bounds,plot)then self.publicRosterCache[tank]=nil;return nil,nil,raw end
  local w=plan.FullWet
  for axis,expected in pairs({X=w.X,Y=w.Y,Z=w.Z})do
   local actual=bounds:GetAttribute("Bounds"..axis)
-  if not finite(actual)or math.abs(actual-expected)>.03 then return nil,nil,raw end
+  if not finite(actual)or math.abs(actual-expected)>.03 then self.publicRosterCache[tank]=nil;return nil,nil,raw end
  end
- return entries,plan,raw,o.StructuralDisplayKey(entries)
+ return entries,plan,raw,key
 end
 local function chooseFish(plan,limit)
  -- Round-robin independent entries before showing extra school members.
@@ -207,9 +246,11 @@ function Exhibit:_visibleTank(plot,room,tank)
  return room:GetAttribute("Unlocked")==true
 end
 function Exhibit:_scan(cp)
+	self.scanEpoch+=1
 	local world=self.worldProvider();local plots=world and world:FindFirstChild("Plots")
 	if not plots or math.abs(cp.Y-Config.GroundY)>24 then
-		for t in pairs(self.entries) do self:_destroy(t) end;self.seenPlots={};return
+		for t in pairs(self.entries) do self:_destroy(t) end
+  self.seenPlots={};self.publicRosterCache={};self.privateProfile=nil;self.privateCache={};return
 	end
 	if not self.motion then self.motion=motionModule() end
 	local candidates={};local nearPlots={}
@@ -255,6 +296,12 @@ function Exhibit:_scan(cp)
 		end
 	end
 	for p in pairs(self.seenPlots) do if not nearPlots[p] then self.seenPlots[p]=nil end end
+ -- Prune every untouched entry on the same .6s stream/occupancy scan.
+ -- Canonical map: at most six plots x ten tank slots in range.
+ for tank,record in pairs(self.publicRosterCache)do
+  if record.Seen~=self.scanEpoch then self.publicRosterCache[tank]=nil end
+ end
+ if self.privateProfile~=nil and self.privateScanEpoch~=self.scanEpoch then self.privateProfile=nil;self.privateCache={}end
 	table.sort(candidates,function(a,b)return a.Distance<b.Distance end)
  local budget=self.mobile and 6 or 12
  local keep={};local desired={};local remaining=budget
@@ -289,7 +336,7 @@ function Exhibit:_scan(cp)
   end
   if not e then e=self:_make(c.Tank,c.Bounds,c.Species,c.Size,desiredCount,c.Distance,c.Generation,c.Plan,c.Entries,c.Roster,c.StructuralKey)
   elseif c.Plan then e.RawRoster=c.Roster;e.Entries=c.Entries end
-  if e then keep[c.Tank]=true;e.Bounds=c.Bounds;e.Plot=c.Plot;e.Room=c.Room end
+  if e then keep[c.Tank]=true;e.Bounds=c.Bounds;e.Plot=c.Plot;e.Room=c.Room;e.RoomsFolder=c.Room.Parent end
  end
 	for t in pairs(self.entries) do if not keep[t] then self:_destroy(t) end end
 end
@@ -301,10 +348,13 @@ function Exhibit:Update(dt)
 	if self.last>=.6 then self.last=0;self:_scan(cam.CFrame.Position) end
 	local due=self.accum>=(self.mobile and 1/18 or 1/30)
  if due then self.accum=0 end
+ -- Retain the original scan/pose clocks even underwater or before assets
+ -- arrive, and wake on the exact scan that creates the first visible actor.
+ if next(self.entries)==nil then return end
  local now=self.now();local reduced=self.reducedMotion()==true
  local ok,vr=pcall(self.vrProvider);local view=Frustum.Capture(cam,if ok then vr else nil)
  for tank,e in pairs(self.entries) do
-  local valid=tank.Parent~=nil and e.Bounds.Parent~=nil
+  local valid=tank.Parent==e.Room and e.Bounds.Parent==tank and e.RoomsFolder~=nil and e.Room.Parent==e.RoomsFolder and e.RoomsFolder.Parent==e.Plot
   if valid and e.Plot then
    valid=e.Plot.Parent~=nil and e.Plot:GetAttribute("PlotGeneration")==e.Generation and self:_visibleTank(e.Plot,e.Room,tank)
    if valid and e.Plot:GetAttribute("TT_GranularConstruction")==true then valid=self:_wetMarkerMatches(tank,e.Bounds,e.Plot)end
@@ -320,7 +370,7 @@ function Exhibit:Update(dt)
     else e.RawRoster=resolved;e.Entries=entries end
    end
   elseif valid then valid=tank:GetAttribute("TT_ExhibitRoster")==nil and string.upper(tostring(tank:GetAttribute("SpecimenSpeciesId")or ""))==e.Species end
-  if not valid then self:_destroy(tank)
+  if not valid then self.publicRosterCache[tank]=nil;self:_destroy(tank)
   else
    local cf=e.Bounds.CFrame
    local treat=tank:GetAttribute("TreatActive")==true and (tonumber(tank:GetAttribute("TreatEndsAt"))or 0)>now
@@ -355,7 +405,7 @@ function Exhibit:Start()
 end
 function Exhibit:Stop()
 	self.running=false;if self.connection then self.connection:Disconnect();self.connection=nil end
-	for tank in pairs(self.entries) do self:_destroy(tank) end;self.seenPlots={};self.privateProfile=nil;self.privateCache={}
+	for tank in pairs(self.entries) do self:_destroy(tank) end;self.seenPlots={};self.publicRosterCache={};self.privateProfile=nil;self.privateCache={}
 	if self.root then self.root:Destroy();self.root=nil end
 end
 return Exhibit
