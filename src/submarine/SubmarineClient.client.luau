@@ -915,7 +915,7 @@ connect(Run.Heartbeat,function(dt)
 		local v,onScreen=camera:WorldToViewportPoint(routePart.Position)
 		local visible=dist>3 and Workspace:GetAttribute("StormMenuActive")~=true
 		bb.Enabled=visible and onScreen and v.Z>0
-		local title=if routeView then string.format("%s · %dm",routeView.NextName:sub(1,18),math.floor(dist+.5))else route.Name
+		local title=if routeView then string.format("%s · %d studs",routeView.NextName:sub(1,18),math.floor(dist+.5))else route.Name
 		label.Text=title
 		edge.Visible=visible and not bb.Enabled;edgeText.Visible=edge.Visible;edgeText.Text=title
 		if edge.Visible then

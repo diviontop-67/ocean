@@ -166,6 +166,16 @@ function Camera:update(dt,state,root,frame,_targetPosition,presentation)
 	if reduced then self.ImpactAge=math.huge end
 	local offset=Math.damageOffset(self.ImpactAge,self.ImpactDamage or 0,reduced)
 	local renderPosition=Math.safeExternal(self.Position+view:VectorToWorldSpace(offset),pose.Position,size,-pose.LookVector)
+	-- Smoothing can cut across a wall between two valid camera positions.
+	-- Correct the actual shaken shot, falling back to the tested endpoint.
+	if good and (renderPosition-clear).Magnitude>.001 then
+		local corrected,ok=self:_clearance(renderPosition,focus,pose,size)
+		if not ok then
+			self.Position=clear;renderPosition=clear
+		elseif corrected~=renderPosition then
+			self.Position=corrected;renderPosition=corrected
+		end
+	end
 	-- Keep the base camera/clearance, orbit, FOV and damage translation
 	-- identical. Only the final look point can receive the small verified
 	-- optional bias; no input/aim/root state is ever modified.

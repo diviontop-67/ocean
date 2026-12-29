@@ -286,7 +286,15 @@ function Client:_accept(s)
 	end
 	local observed={}
 	for _,e in ipairs(s.Creatures or {}) do
-		if type(e.Id)=="string" and Catalog.Get(e.SpeciesId) and Capture.FiniteVector(e.Position) and e.State~="CAPTURED" then
+		local species=Catalog.Get(e.SpeciesId)
+		if type(e.Id)=="string" and species and Capture.FiniteVector(e.Position) and e.State~="CAPTURED" then
+			-- Restore the catalog fields omitted from live creature rows before
+			-- publishing the snapshot to visuals, HUD and targeting.
+			e.Name=species.Name
+			e.Rarity=species.Rarity
+			e.WaterType=species.WaterType
+			e.Length=species.Length*Catalog.Scale(e.SizeClass)
+			e.StaggerThreshold=species.StaggerThreshold
 			observed[e.Id]=true
 			local x=self.Visuals[e.Id]
 			local selected=(self.Selected==e.Id or s.Target and s.Target.Id==e.Id)

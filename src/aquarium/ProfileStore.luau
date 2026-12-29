@@ -31,12 +31,16 @@ function S.new(opts)
 end
 function S:_now() local n=self.Clock(); assert(P.Int(n,0,1e12),'Invalid server clock'); return n end
 function S:_budgetAvailable() if type(self.CanWrite)~='function'then return true end;local ok,allowed=pcall(self.CanWrite);return ok and allowed==true end
-function S:_allowWrite(e,urgent)
+function S:_allowWrite(e,urgent,settlement)
  if not urgent and not self:_budgetAvailable()then return false end
  if type(self.MeasureSize)=='function' then
   local now=self:_now();if not e.WindowAt or now-e.WindowAt>=60 then e.WindowAt=now;e.WindowBytes=0 end
   local estimated=e.Bytes or 4096
-  if not urgent and (e.WindowBytes or 0)+estimated>S.MaxNonUrgentBytesPerMinute then return false end
+  -- Leave room for one dock or crash settlement. Keep a normal write
+  -- possible even when the profile itself exceeds half the budget.
+  local limit=S.MaxNonUrgentBytesPerMinute
+  if not urgent and not settlement then limit=math.max(estimated,limit-estimated)end
+  if not urgent and (e.WindowBytes or 0)+estimated>limit then return false end
   e.WindowBytes=(e.WindowBytes or 0)+estimated
  end
  return true
@@ -63,6 +67,7 @@ end
 function S:ReadBoardingProof(uid)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
  local p=e.Data;return {OwnerUserId=p.OwnerUserId,ActiveFrame=p.ActiveFrame,Revision=p.Revision,
+  FleetPending=e.PendingKey~=nil and e.PendingClass=='Fleet',
   CrashRecoveryId=p.CrashRecovery and p.CrashRecovery.EscrowId}
 end
 function S:ReadOwnsFrame(uid,id)
@@ -220,15 +225,16 @@ function S:Acquire(uid)
 	-- Keep same lease token for ambiguous commit; never grant plot/profile.
 	return false,'LoadPending'
 end
-function S:Transact(uid,key,fingerprint,mutation)
+function S:Transact(uid,key,fingerprint,mutation,writeClass)
 	local e=self.Entries[uid]
 	if not e or not e.Data then return false,'ProfileUnavailable' end
 	if e.Busy then return false,'ProfileBusy' end
 	if not e.Ready or e.LeaseUntil<=self:_now() then local renewed,why=self:RenewOwnLease(uid);if not renewed then return false,why end end
 	if e.PendingKey and (e.PendingKey~=key or e.PendingFingerprint~=fingerprint) then return false,'SavePending' end
 	if not P.Id(key) or type(fingerprint)~='string' or #fingerprint>1200 then return false,'InvalidTransaction' end
- if not self:_allowWrite(e,false)then return false,'SavePending' end
- e.Busy=true; e.PendingKey=key; e.PendingFingerprint=fingerprint
+ local estimated=e.Bytes or 4096
+ if not self:_allowWrite(e,false,writeClass=='Settlement')then return false,'SavePending' end
+ e.Busy=true; e.PendingKey=key; e.PendingFingerprint=fingerprint;e.PendingClass=writeClass
 	local rejection=nil; local token=e.Token;local measured=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil
@@ -256,7 +262,12 @@ function S:Transact(uid,key,fingerprint,mutation)
 			return true,P.Copy(saved.Result),P.Copy(e.Data)
 		end
 	end
-	if ok and rejection then e.PendingKey=nil; e.PendingFingerprint=nil; if rejection=='LeaseLost' then e.Ready=false end; return false,rejection end
+	if ok and rejection then
+		-- A cancelled transform writes no bytes. Keep the reservation for
+		-- ambiguous backend results until we know what was committed.
+		if e.WindowBytes then e.WindowBytes=math.max(0,e.WindowBytes-estimated)end
+		e.PendingKey=nil; e.PendingFingerprint=nil; if rejection=='LeaseLost' then e.Ready=false end; return false,rejection
+	end
 	return false,'SavePending'
 end
 function S:ResolvePending(uid)

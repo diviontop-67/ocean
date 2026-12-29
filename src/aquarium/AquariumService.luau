@@ -205,6 +205,7 @@ end
 function A:GetBoardingProof(uid)
  local admission=self:GetAdmission(uid);if not admission then return nil end
  local p=self.Store:ReadBoardingProof(uid);if not p or p.OwnerUserId~=uid then return nil end
+ if self.InFlight[uid]=='Fleet' then p.FleetPending=true end
  p.PlotId=admission.PlotId;p.Generation=admission.Generation;return p
 end
 function A:GetFrameProof(uid,generation,frameId)
@@ -345,7 +346,7 @@ function A:ApplyOwner(uid,command)
   self.CrashDecisions[uid]={Generation=admission.Generation,EscrowId=escrow.EscrowId,ExpeditionId=escrow.ExpeditionId,
    Choice=raw.Choice,Sequence=seq,RequestId=id,Key=key,Fingerprint=composite}
  end
-	self.InFlight[uid]=true
+	self.InFlight[uid]=if fleetActions[action] then 'Fleet' else true
 	local payload=P.Copy(raw)
  local authority=nil
  if action=='BuyConstructionPiece'then
@@ -391,7 +392,7 @@ function A:ApplyOwner(uid,command)
 		if p.NextSequence~=seq then return false,'SequenceMismatch' end
 		local success,value=R.ApplyOwner(p,action,payload,now,authority); if not success then return false,value end
 		p.NextSequence+=1; value.Sequence=seq; value.RequestId=id; return true,value
-	end)
+	end,if fleetActions[action] then 'Fleet' else nil)
 	self:_finish(uid)
 	if not ok then
   if action=='ResolveCrash'and not retryable(result)then
@@ -424,7 +425,7 @@ function A:_serverTransaction(uid,generation,receiptId,kind,args,mutation,requir
  self.InFlight[uid]=true
  local ok,result=self.Store:Transact(uid,key,fp,function(profile,now)
   local success,value=mutation(profile,now);if success then value.ReceiptId=receiptId end;return success,value
- end)
+ end,if kind=='Unload' or kind=='CrashCargo' then 'Settlement' else nil)
  -- Only real confirmed receipts or the actual unique pending write
  -- warrant a retry cache entry. No rejected/spurious queue request grows
  -- the registry. Settlement never rejects because history is full.

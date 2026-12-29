@@ -280,6 +280,8 @@ function Service:_setResult(uid,s,result,reason,now)
 	s.Result=result;s.Reason=reason
 	s.Phase=result and "RESULT" or "MISSED"
 	s.PhaseEndsAt=now+(result and 1.0 or device(s).Reset)
+	-- Cancelling exits aim immediately, but cannot retract the device faster.
+	if not result then s.DeviceReadyAt=s.PhaseEndsAt end
 	if result then self:_mode(uid,s,false) end
 end
 function Service:_outcome(uid,s,outcome,extra)
@@ -311,6 +313,7 @@ function Service:_expireWindow(uid,a,s,now)
 	end
 	s.AttemptOutcome="Miss";self:_outcome(uid,s,"Miss","CaptureWindowExpired")
 	s.ActiveAbility=nil;s.Result=nil;s.Reason="CaptureWindowExpired";s.Phase="MISSED";s.PhaseEndsAt=now+1.5
+	s.DeviceReadyAt=math.max(s.DeviceReadyAt or 0,s.PhaseEndsAt)
 	self:_mode(uid,s,false)
 	return true
 end
@@ -612,7 +615,7 @@ function Service:Handle(uid,payload)
 		return self:_reset(uid,s,nil)
 	elseif action=="Enter" then
 		if s.Phase~="IDLE" and s.Phase~="RESULT" and s.Phase~="MISSED" then return false,"Busy" end
-		if s.Phase=="MISSED" and now<s.PhaseEndsAt then return false,"Retracting" end
+		if now<(s.DeviceReadyAt or 0) then return false,"Retracting" end
 		if not validId(payload.TargetId) then return false,"InvalidTarget" end
 		local e,why=self:_target(uid,a,payload.TargetId)
 		if not e then return false,why end

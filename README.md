@@ -8,9 +8,10 @@ validation.
 
 ## Run the source quality gate
 
-Use Python 3.12+, Lune 0.11 and Bash:
+Use Python 3.12, Lune 0.11, Bash and FFmpeg (on PATH). Install the test dependencies in a virtual environment:
 
 ```sh
+python -m pip install -r requirements-test.txt
 bash tools/validate.sh
 ```
 

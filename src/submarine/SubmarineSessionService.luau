@@ -472,8 +472,13 @@ function Service:_action(s,action,value,now)
 		if value~=nil then return false,"UnexpectedValue" end
 		local ready,reason=self:_canBoard(s)
 		if not ready then return false,reason end
+		-- Checkpoint recovery can confirm a fleet edit without delivering
+		-- its original action response. Always launch with durable tuning.
+		local frame=self:_tunedFrame(s.Uid,s.PlotGeneration,s.Frame.Id)
+		if not frame then return false,"FrameTuningUnavailable"end
 		local ok,accepted,boardReason=safe(self.Deps.OnBoard,s.Uid,s.Handle,self:_snapshot(s))
 		if not ok or accepted~=true then return false,if ok and type(boardReason)=="string"then boardReason else "BoardingUnavailable"end
+		s.Frame=frame;s.Hull=frame.Hull;s.Shield=frame.Shield
 		-- Flight changes are trip-local; each genuinely accepted launch
 		-- uses the current durable comfort default, not the previous override.
 		local prefOk,stabilise=safe(self.Deps.AutoStabilisePreference,s.Uid,s.PlotGeneration)

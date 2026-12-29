@@ -185,6 +185,9 @@ function Client:_restoreMouse()
 	self.MouseMode=nil;self.MousePrevious=nil;self.MouseDelta=Vector2.zero
 end
 function Client:_clear(release)
+	-- Polling a held stick after a modal closes or focus returns must not
+	-- resume thrust. Require the same neutral sample as streaming recovery.
+	if release and self.Input.GamepadEnabled then self.PadNeedsNeutral=true end
 	self.Sources={};self.MouseDelta=Vector2.zero;self.Touches={};self.PinchDistance=nil;self:_restoreMouse()
 	local s=self.State
 	if release and s and ACTIVE[s.Phase]and not self.ReleaseLatch then

@@ -96,12 +96,27 @@ end
 local IMAGES = MenuAssets.menu or {}
 local AUDIO = MenuAssets.audio or {}
 
-local MenuTheme = require(rsMenu:WaitForChild("MenuTheme", 10))
-local MenuUI = require(rsMenu:WaitForChild("MenuUI", 10))
-local MenuAudio = require(rsMenu:WaitForChild("MenuAudio", 10))
-local MenuSceneBuilder = require(rsMenu:WaitForChild("MenuSceneBuilder", 10))
-local MenuSceneController = require(rsMenu:WaitForChild("MenuSceneController", 10))
-local MenuSceneConfig = require(rsMenu:WaitForChild("MenuSceneConfig", 10))
+-- Load the bundle before taking ownership of the camera, lighting or audio.
+-- A missing/throwing dependency must not strand the client behind the gate.
+local dependencies = {}
+for _, name in ipairs({"MenuTheme", "MenuUI", "MenuAudio", "MenuSceneBuilder", "MenuSceneController", "MenuSceneConfig"}) do
+	local module = rsMenu:WaitForChild(name, 10)
+	local ok, result = pcall(function()
+		assert(module and module:IsA("ModuleScript"), "missing ModuleScript")
+		return require(module)
+	end)
+	if not ok or type(result) ~= "table" then
+		warn("[MenuExperience] " .. name .. " unavailable: " .. tostring(result))
+		setStage("dependency_failed_" .. name)
+		Workspace:SetAttribute("StormMenuActive", false)
+		return
+	end
+	dependencies[name] = result
+end
+local MenuTheme, MenuUI, MenuAudio = dependencies.MenuTheme, dependencies.MenuUI, dependencies.MenuAudio
+local MenuSceneBuilder = dependencies.MenuSceneBuilder
+local MenuSceneController = dependencies.MenuSceneController
+local MenuSceneConfig = dependencies.MenuSceneConfig
 local MenuStormVfx = nil
 do
 	local okVfx, mod = pcall(function()

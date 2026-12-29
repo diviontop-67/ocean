@@ -505,15 +505,23 @@ function C:_releaseAll()
  for name,j in pairs(self.Joysticks)do if j.Input then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end
  for name,h in pairs(self.Held)do if h.Input then h.Input=nil;h.AimDepth=nil;self:_setAxis(h.Axis,0,'Touch:'..name)end end
 end
+function C:_touchAim()
+ return self.LastContext=='Capture' and not self.TouchSteer and self.Model.Capture~=nil and self.Model.Capture.Phase=='AIM'
+end
 function C:_context()
  local mode=self.Model:mode();local ctx=if self.Model.Panel or mode=='Crash' or mode=='Recovery' then 'InteractionModal' elseif mode=='Capture' or mode=='Boss' then 'Capture' else 'Flight'
  local function activeMode(m)return m=='Flight' or m=='Combat' or m=='Capture' or m=='Boss' end
+ -- AIM can end without leaving the vehicle's Capture context. Drop active
+ -- contacts before the same stick and depth buttons change their meaning.
+ local aiming=ctx=='Capture' and self.Model.Capture~=nil and self.Model.Capture.Phase=='AIM'
+ if self.LastAiming~=nil and self.LastAiming~=aiming and ctx==self.LastContext then self:_releaseAll();self.TouchSteer=false end
+ self.LastAiming=aiming
  if ctx~=self.LastContext or activeMode(mode)~=activeMode(self.LastMode) then self:_releaseAll();self.TouchSteer=false;if type(self.Actions.setContext)=='function' then self.Actions.setContext(ctx)end end;self.LastContext=ctx;self.LastMode=mode
  local enabled=self.Model.Panel==nil and mode~="Crash" and mode~="Recovery";if enabled~=self.LastInputEnabled then self.LastInputEnabled=enabled;if type(self.Actions.setInputEnabled)=='function' then self.Actions.setInputEnabled(enabled)end end
 end
 function C:_heldButton(name,axis,value)
  local b=self.Buttons[name].Object;local h:any={Axis=axis,Value=value};self.Held[name]=h
- self:_connect(b.InputBegan,function(i)if i.UserInputType~=Enum.UserInputType.Touch or self.Model.Panel or not b.Visible then return end;if h.Input then return end;h.Input=i;h.AimDepth=axis=='Heave' and self.LastContext=='Capture' and not self.TouchSteer and self.Model.Capture and self.Model.Capture.Phase=='AIM';if not h.AimDepth then self:_setAxis(axis,value,'Touch:'..name)end end)
+ self:_connect(b.InputBegan,function(i)if i.UserInputType~=Enum.UserInputType.Touch or self.Model.Panel or not b.Visible then return end;if h.Input then return end;h.Input=i;h.AimDepth=axis=='Heave' and self:_touchAim();if not h.AimDepth then self:_setAxis(axis,value,'Touch:'..name)end end)
 end
 function C:_joystick(name,right)
  local b=T.make('Frame',self.Root,{Name=name,Active=true,BackgroundColor3=P.Deep,BackgroundTransparency=.28,BorderSizePixel=0,ZIndex=4});T.round(b,99);T.edge(b,P.Foam,2,.16)
@@ -523,7 +531,7 @@ function C:_joystick(name,right)
  local function update(i)
   local center=b.AbsolutePosition+b.AbsoluteSize*.5;local d=(Vector2.new(i.Position.X,i.Position.Y)-center)/math.max(1,b.AbsoluteSize.X*.38);if d.Magnitude>1 then d=d.Unit end
   j.X=if math.abs(d.X)<.10 then 0 else d.X;j.Y=if math.abs(d.Y)<.10 then 0 else -d.Y;knob.Position=UDim2.fromScale(.5+d.X*.32,.5+d.Y*.32)
-  local capture=j.Right and self.LastContext=='Capture' and not self.TouchSteer and not self:_challengeActive();if not capture then self:_setAxis(j.Axes[1],j.X,'Touch:'..name);self:_setAxis(j.Axes[2],j.Y,'Touch:'..name)end
+  local capture=j.Right and self:_touchAim();if not capture then self:_setAxis(j.Axes[1],j.X,'Touch:'..name);self:_setAxis(j.Axes[2],j.Y,'Touch:'..name)end
  end
  self:_connect(b.InputBegan,function(i)if i.UserInputType==Enum.UserInputType.Touch and not j.Input and b.Visible and not self.Model.Panel then j.Input=i;update(i)end end)
  self:_connect(UIS.InputChanged,function(i)if j.Input==i then update(i)end end)
@@ -1135,7 +1143,7 @@ function C:_render()
    want(self.Widgets.Ability,true);local remaining=ability.Remaining;local active=ability.ActiveRemaining
    self:_setButton('Ability',if ability.ActiveAbility then (if finite(active) then 'ON '..math.ceil(active)..'s' else 'ACTIVE') elseif finite(remaining) and remaining>0 then tostring(math.ceil(remaining))..'s' else 'SKILL',ability.Enabled==true,'hud')
   end
-  if m.Touch then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do want(self.Widgets[k],true)end;local aimDepth=cap and c and c.Phase=='AIM' and not self.TouchSteer;self:_setButton('Rise',if aimDepth then 'FAR' else 'RISE',true);self:_setButton('Dive',if aimDepth then 'NEAR' else 'DIVE',true)
+  if m.Touch then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do want(self.Widgets[k],true)end;local aimDepth=self:_touchAim();self:_setButton('Rise',if aimDepth then 'FAR' else 'RISE',true);self:_setButton('Dive',if aimDepth then 'NEAR' else 'DIVE',true)
   else want(self.Widgets.LeftHint,false);self.HintText.Text=if skill then 'HOLD • RELEASE' elseif cap then 'AIM • GRAB • CANCEL' elseif self.Input=='Gamepad' then 'Sticks move/look · triggers depth · shoulders roll' else (if p and p.ControlBindings then string.format('%s%s%s%s MOVE · %s/%s DEPTH',p.ControlBindings.Forward,p.ControlBindings.StrafeLeft,p.ControlBindings.Reverse,p.ControlBindings.StrafeRight,p.ControlBindings.Rise:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl'),p.ControlBindings.Dive:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl')) else 'WASD MOVE • SPACE/CTRL DEPTH')end
   local site=self.Model:nearResearch(self:now());local research=self.Model.Research
   if not cap and site and not notice and not target and research then want(self.Widgets.Notice,true);self.NoticeTitle.Text=string.upper(site.Name or pretty(site.Id));self.NoticeTitle.TextColor3=P.HudText;self.NoticeBody.Text=if research.SavePending then 'Recording your survey…' elseif research.NeedsSonar then 'Use Sonar at this research marker' else string.format('Hold position · %.1f / %.1fs',research.ProgressSeconds or 0,research.RequiredSeconds or 3)
@@ -1308,7 +1316,7 @@ function C:start()
  self:_connect(self.Root:GetPropertyChangedSignal('AbsoluteSize'),function()self:_releaseAll();self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end)
  local elapsed=0;self:_connect(Run.RenderStepped,function(dt)
   if not self.Live then return end;self:_visualStep()
-  if self.LastContext=='Capture' and self.Input=='Touch' and not self.TouchSteer and not self.Model.Panel and type(self.Actions.aimDelta)=='function' and self.Model.Capture and self.Model.Capture.Phase=='AIM' then local j=self.Joysticks.RightStick;local depth=0;for _,h in pairs(self.Held)do if h.Input and h.AimDepth then depth+=h.Value end end;if (j and j.Input) or depth~=0 then local d=math.min(dt,.05)*3;self.Actions.aimDelta(if j and j.Input then j.X*d else 0,if j and j.Input then j.Y*d else 0,math.clamp(depth,-1,1)*d)end end
+  if self:_touchAim() and self.Input=='Touch' and not self.Model.Panel and type(self.Actions.aimDelta)=='function' then local j=self.Joysticks.RightStick;local depth=0;for _,h in pairs(self.Held)do if h.Input and h.AimDepth then depth+=h.Value end end;if (j and j.Input) or depth~=0 then local d=math.min(dt,.05)*3;self.Actions.aimDelta(if j and j.Input then j.X*d else 0,if j and j.Input then j.Y*d else 0,math.clamp(depth,-1,1)*d)end end
   if self.ChallengeHold then self:_stepChallenge()end;if self:_tetherActive() and next(self.TetherHolds) then self:_reel(false)end;if next(self.ControlHolds) then self:_stepControl()end
   elapsed+=dt;if elapsed>=.18 then elapsed=0;
    if self.HudRaster then

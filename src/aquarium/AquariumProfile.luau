@@ -182,6 +182,7 @@ function P.Validate(p:any,uid:number,construction:any?): (boolean,string?)
 	if not P.Int(p.Coins,0,1e12) or not P.Int(p.ResearchStars,0,10000) or not P.Int(p.Tier,1,4) or not P.Int(p.Revision,0,1e12) or not P.Int(p.NextSequence,1,1e12) or not P.Int(p.NextSpecimen,1,1e12) then return false,'InvalidEconomy' end
 	if not P.Int(p.SpecimenHighWater,0,1e12)then return false,'InvalidSpecimenHighWater'end
 	if type(p.OwnedFrames)~='table' or not p.OwnedFrames['GUPPY-01'] or not p.OwnedFrames[p.ActiveFrame] or type(p.Specimens)~='table' or type(p.FishIndex)~='table' or type(p.FirstExhibits)~='table' or type(p.Milestones)~='table' then return false,'MissingOwnedData' end
+ if p.MiremawCoinsDue~=nil and (not P.Int(p.MiremawCoinsDue,1,C.MiremawReturnReward) or p.Milestones.MiremawRewardBanked~=true) then return false,'InvalidMiremawCredit' end
 	for id,frame in pairs(p.OwnedFrames) do
 		if not C.Frames[id] or C.Frames[id].Tier>p.Tier or type(frame)~='table' or not P.Int(frame.Rank,1,3) or not P.Int(frame.Level,1,5) or not P.Int(frame.XP,0,1e12) or not P.Int(frame.LifetimeXP,frame.XP,1e12) or type(frame.Modules)~='table' or type(frame.OwnedModules)~='table' or count(frame.Modules)>frame.Rank+1 then return false,'InvalidFrame' end
 		for m,g in pairs(frame.OwnedModules)do if not C.Utility[m] or not P.Int(g,1,frame.Rank) or (C.Utility[m].Pressure and not C.Frames[id].Pressure) or (C.Utility[m].FrameId and C.Utility[m].FrameId~=id)then return false,'InvalidUtility' end end

@@ -156,6 +156,12 @@ do
 	f.advance(.5)
 	check(f.service:Snapshot(1).Reason=="MissedVolume" and #f.aquarium.calls==0 and not f.target.Claim,"closure moving target miss")
 	check(#f.outcomes==2 and f.outcomes[2].Outcome=="Miss","aggregate real miss only")
+	f.target.Position=v(0,-11.25,-10.75)
+	local early,why=f.request(1,"Enter",{TargetId=f.target.Id})
+	check(not early and why=="Retracting","device retracting after missed volume")
+	f.request(1,"Cancel")
+	local retry,reason=f.request(1,"Enter",{TargetId=f.target.Id})
+	check(not retry and reason=="Retracting","cancel must preserve device reset")
 end
 do
 	local f=fixture()

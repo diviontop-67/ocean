@@ -138,6 +138,14 @@ end
 function R.SpecimenPrice(s)
 	return C.SchoolSaleCoins(s.SpeciesId,s.SizeClass,s.Count,s.SchoolSizes)
 end
+-- Keep any capped, one-time boss award until a committed spend frees space.
+local function settleMiremaw(p)
+ local due=p.MiremawCoinsDue
+ if not due then return end
+ local balance,paid=Growth.AddCoins(p.Coins,due)
+ p.Coins=balance
+ p.MiremawCoinsDue=if paid<due then due-paid else nil
+end
 local function spend(p,cost) if p.Coins<cost then return false end; p.Coins-=cost; return true end
 function R.QuestView(p)
 	local out={Daily={},Weekly={},Monthly={},Achievements={},Archived={},DailyKey=p.Quests.Daily.Key,WeeklyKey=p.Quests.Weekly.Key,MonthlyKey=p.Quests.Monthly.Key}
@@ -399,6 +407,7 @@ function R.ApplyOwner(p,action:string,d,now,authority)
         if a.XP>1e12-(q.XP or 0)then return false,'AquariumXPFull'end
         period.Claims[q.Id]=true;p.Coins=Growth.AddCoins(p.Coins,amount);addXP(p,q.XP or 0);result.CoinsAwarded=amount; result.XPAwarded=q.XP or 0; result.QuestId=q.Id
 	else return false,'UnknownAction' end
+	settleMiremaw(p)
 	R.UpdateTier(p,now)
 	return true,result
 end
@@ -486,7 +495,9 @@ local function bankSpecimens(p,ids,now)
  local result={UnloadedIds=ids,Count=#ids,FishCount=totalFish,MassKg=totalGrams/1000,CoinsAwarded=0,Empty=#ids==0}
  if apex then
   if once(p,'Miremaw',3,75) then if not p.Aquarium.Construction then unlockRoom(p,'ApexHall')end;counter(p,'Miremaw',1,now)end
-  if once(p,'MiremawRewardBanked',0,0)then local wallet,award=Growth.AddCoins(p.Coins,C.MiremawReturnReward);p.Coins=wallet;p.Trophies.MiremawKeeper=true;result.CoinsAwarded=award;result.TrophyId='MiremawKeeper';result.TrophyTitle=C.MiremawTrophyTitle;result.BossReward=true end
+  if once(p,'MiremawRewardBanked',0,0)then local wallet,award=Growth.AddCoins(p.Coins,C.MiremawReturnReward);p.Coins=wallet
+   if award<C.MiremawReturnReward then p.MiremawCoinsDue=C.MiremawReturnReward-award end
+   p.Trophies.MiremawKeeper=true;result.CoinsAwarded=award;result.TrophyId='MiremawKeeper';result.TrophyTitle=C.MiremawTrophyTitle;result.BossReward=true end
  end
  R.UpdateTier(p,now);return result
 end
@@ -529,7 +540,7 @@ function R.ResolveCrash(p,escrowId,choice,now)
  if #ids~=escrow.SpecimenCount then return false,'InvalidCrashEscrow'end
  local result={Action='ResolveCrash',EscrowId=escrowId,ExpeditionId=escrow.ExpeditionId,Choice=choice,Count=escrow.Count,SpecimenCount=escrow.SpecimenCount,MassKg=escrow.MassGrams/1000,CoinsSpent=0,CoinsAwarded=0,Resolved=true}
  if choice=='Recover'then
-  p.Coins-=escrow.Cost;result.CoinsSpent=escrow.Cost
+  p.Coins-=escrow.Cost;settleMiremaw(p);result.CoinsSpent=escrow.Cost
   local banked=bankSpecimens(p,ids,now);result.RecoveredIds=banked.UnloadedIds;result.CoinsAwarded=banked.CoinsAwarded;result.TrophyId=banked.TrophyId;result.TrophyTitle=banked.TrophyTitle;result.BossReward=banked.BossReward
  else
   for _,id in ipairs(ids)do p.Specimens[id]=nil end;result.LostIds=ids

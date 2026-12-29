@@ -707,6 +707,7 @@ vehicle=Service.new({
 	CreateVehicle=bound("CreateVehicle"),MoveVehicle=bound("MoveVehicle"),DestroyVehicle=bound("DestroyVehicle"),
 	CanBoard=function(uid,plotId,_,id,handle)
 		local proof=aquarium:GetBoardingProof(uid)
+		if proof and proof.FleetPending then return false,"SavePending"end
 		if not proof or proof.PlotId~=plotId or proof.ActiveFrame~=id then return false,"FrameUnavailable"end
 		return adapter:CanBoard(uid,handle)
 	end,OnBoard=bound("OnBoard"),OnExit=bound("OnExit"),IsLiving=bound("IsLiving"),
@@ -1100,7 +1101,17 @@ Run.Heartbeat:Connect(function(dt)
 		for _,s in ipairs(states)do ids[#ids+1]=s.OwnerUserId end
 		encounter:SetActors(states);encounter:Step();capture:Step(ids)
 		for _,uid in ipairs(ids)do
-			local snap=capture:Snapshot(uid);send(R.SubCaptureState,uid,snap)
+			local snap=capture:Snapshot(uid)
+			-- Each row is a fresh snapshot. Send only one copy of species metadata
+			-- via the shared catalog, keeping all live state and timing reliable.
+			for _,row in ipairs(snap.Creatures or {}) do
+				row.Name=nil
+				row.Rarity=nil
+				row.WaterType=nil
+				row.Length=nil
+				row.StaggerThreshold=nil
+			end
+			send(R.SubCaptureState,uid,snap)
 			local state=vehicle:GetState(uid);local root=state and vehicle:GetVehicleRoot(uid,state.Generation)
 			if root then VisualRig.SetServerState(root.Parent,snap,now());CosmeticGear.SetControlVisual(root,snap.Control)end
 		end

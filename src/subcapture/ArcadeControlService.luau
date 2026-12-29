@@ -261,7 +261,10 @@ function Control:Step(uid,a,session,generation,allowed)
 		local gear
 		if s.Active or s.Pending then gear=self:_gear(uid,generation,a.FrameId,slot) end
 		if (s.Active or s.Pending) and (not allowed or not gear or gear.ItemId~=s.ItemId) then
-			s.Active=false;s.Pending=nil;s.TargetId=nil;s.Phase="Cooling";s.ReadyAt=math.max(s.ReadyAt,now+.5)
+			-- A forced channel stop pays the same cooldown as a release.
+			-- Charged gadgets already scheduled their cooldown on activation.
+			local cooldown=if s.Active and d.Kind=="Arc" then d.Cooldown else .5
+			s.Active=false;s.Pending=nil;s.TargetId=nil;s.Phase="Cooling";s.ReadyAt=math.max(s.ReadyAt,now+cooldown)
 		end
 		if s.Pending and now>=s.Pending.At then
 			local pending=s.Pending;s.Pending=nil;s.Phase="Cooling";s.TargetId=nil
@@ -271,9 +274,11 @@ function Control:Step(uid,a,session,generation,allowed)
 				-- A deliberate sonic pulse affects up to three genuine nearby
 				-- registered fish in the same clear fictional interaction area.
 				if ok and d.Kind=="Sonic" then
-					local n=0
+					local n=1 -- The primary impact counts toward the three-fish cap.
 					for _,other in ipairs(self.O.Encounter:Search(uid,a.Pose.Position,a.WaterType,d.Range,8,false)) do
-						if other.Id~=pending.TargetId and n<3 and self:_target(uid,a,other.Id,d) then self:_apply(uid,a,entry,slot,gear,other.Id,false);n+=1 end
+						if n>=3 then break end
+						if other.Id~=pending.TargetId and self:_target(uid,a,other.Id,d)
+							and self:_apply(uid,a,entry,slot,gear,other.Id,false) then n+=1 end
 					end
 				end
 			end
