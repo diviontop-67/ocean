@@ -460,7 +460,10 @@ function MenuSceneController._step(self: MenuSceneController, dt: number)
 	if self._cameraState ~= "none" and self._cameraState ~= "gameplay" then
 		local current = Workspace.CurrentCamera
 		if current ~= nil and current ~= self._camera and current.Parent ~= nil then
-			-- CurrentCamera was replaced: take ownership of the new camera.
+			-- Return the previous local camera before snapshotting the new one.
+			-- Otherwise an old camera reused later is still Scriptable/title FOV.
+			local oldCamera = self._camera
+			if oldCamera ~= nil then self:_releaseCamera(oldCamera, false) end
 			self._camera = current
 			self._snapshot = {
 				camera = current,

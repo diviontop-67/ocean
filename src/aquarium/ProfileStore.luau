@@ -20,8 +20,31 @@ local function safeCall(backend,key,fn)
   local uid=tonumber(string.match(key,'^User_(%d+)$'));return value,if uid then {uid}else nil
  end)end)
 end
+-- A missing lock is the normal released state. A present but malformed lock
+-- is not a free slot, even if its timestamp happens to compare as expired.
+local function validLock(lock)
+ return type(lock)=='table' and P.Id(lock.Token) and P.Int(lock.ExpiresAt,0,1e12+S.LeaseSeconds)
+end
+local function validEnvelope(old)
+ return type(old)=='table' and type(old.Data)=='table' and (old.SessionLock==nil or validLock(old.SessionLock))
+end
+-- Reconcile(nil) initializes a brand-new player. Only first acquisition can
+-- use that path. No established writer may accept an older durable revision.
+local function storedProfile(store,e,old,uid,now)
+ if not validEnvelope(old)then return nil,'MalformedEnvelope'end
+ local p,why=P.Reconcile(old.Data,uid,now,store.ConstructionDomain)
+ if p and e.Data and p.Revision<e.Data.Revision then return nil,'RevisionRegression'end
+ return p,why
+end
+local function fenceInvalid(e,reason)
+ if reason=='RevisionRegression' or reason=='MalformedEnvelope' or reason=='SchemaOrOwnerMismatch'then
+  e.Ready=false;e.RecoveryDenied=true;e.RecoveryDeniedReason=reason
+  return true
+ end
+ return false
+end
 local function owns(envelope,uid,token,now)
-	return type(envelope)=='table' and type(envelope.Data)=='table' and envelope.Data.OwnerUserId==uid and type(envelope.SessionLock)=='table' and envelope.SessionLock.Token==token and type(envelope.SessionLock.ExpiresAt)=='number' and envelope.SessionLock.ExpiresAt>now
+	return type(envelope)=='table' and type(envelope.Data)=='table' and envelope.Data.OwnerUserId==uid and validLock(envelope.SessionLock) and envelope.SessionLock.Token==token and envelope.SessionLock.ExpiresAt>now
 end
 local function envelope(p,token,job,now) return {Data=p,SessionLock={Token=token,JobId=job,ExpiresAt=now+S.LeaseSeconds}} end
 function S.new(opts)
@@ -150,13 +173,13 @@ function S:RenewOwnLease(uid)
  local now=self:_now();if now<(e.NextRecoveryAt or 0)then return false,'SavePending'end
  e.NextRecoveryAt=now+3
  if not self:_allowWrite(e,false)then return false,'SavePending'end
- local token=e.Token;local key,fp=e.PendingKey,e.PendingFingerprint;local revision=e.Data.Revision
+ local token=e.Token;local key,fp=e.PendingKey,e.PendingFingerprint
  e.Busy=true;local rejection=nil;local measured=nil
  local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now();rejection=nil
-  if type(old)~='table' or type(old.Data)~='table' or old.Data.OwnerUserId~=uid or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='LeaseLost';return nil end
-  local p,why=P.Reconcile(old.Data,uid,at,self.ConstructionDomain);if not p then rejection=why;return nil end
-  if p.Revision<revision then rejection='RevisionRegression';return nil end
+  if old~=nil and not validEnvelope(old)then rejection='MalformedEnvelope';return nil end
+  if old==nil or old.Data.OwnerUserId~=uid or not old.SessionLock or old.SessionLock.Token~=token then rejection='LeaseLost';return nil end
+  local p,why=storedProfile(self,e,old,uid,at);if not p then rejection=why;return nil end
   local r=key and p.Receipts[key];if r and r.Fingerprint~=fp then rejection='TransactionConflict';return nil end
   -- Pure lease-only renewal; do not mint another visit or change income,
   -- receipts or revision. The next actual checkpoint handles accrual.
@@ -169,7 +192,7 @@ function S:RenewOwnLease(uid)
   return true,{Recovered=true,Pending=false,Committed=receipt~=nil,Receipt=if receipt then P.Copy(receipt.Result)else nil}
  end
  if ok and rejection then
-  if rejection=='LeaseLost'or rejection=='RevisionRegression'or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;e.RecoveryDeniedReason=rejection;return false,'LeaseLost'end
+  if fenceInvalid(e,rejection) or rejection=='LeaseLost' or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;e.RecoveryDeniedReason=rejection;return false,'LeaseLost'end
   return false,rejection
  end
  return false,'SavePending'
@@ -199,9 +222,9 @@ function S:Acquire(uid)
  local measured=nil
  local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil
-		if old~=nil and (type(old)~='table' or type(old.Data)~='table') then rejection='MalformedEnvelope'; return nil end
+		if old~=nil and not validEnvelope(old) then rejection='MalformedEnvelope'; return nil end
 		local lock=old and old.SessionLock
-		if type(lock)=='table' and (lock.ExpiresAt or 0)>now and lock.Token~=token then rejection='ProfileLocked'; return nil end
+		if lock and lock.ExpiresAt>now and lock.Token~=token then rejection='ProfileLocked'; return nil end
 		local p,reason=P.Reconcile(old and old.Data,uid,now,self.ConstructionDomain); if not p then rejection=reason; return nil end
         if old==nil then if not migration then rejection='MigrationReadRequired'; return nil end; p.Migration=P.Copy(migration);p.Preferences=C.NewPreferences(migration.CompatibleSettings) end
         if type(p.Migration)~='table' or p.Migration.Status~='Complete' or p.Migration.Version~=1 then rejection='MigrationRequired'; return nil end
@@ -241,7 +264,7 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass)
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil
 		if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
-		local p,reason=P.Reconcile(old.Data,uid,now,self.ConstructionDomain); if not p then rejection=reason; return nil end
+		local p,reason=storedProfile(self,e,old,uid,now); if not p then rejection=reason; return nil end
 		local prior=p.Receipts[key]
 		if prior then
 			if prior.Fingerprint~=fingerprint then rejection='TransactionConflict'; return nil end
@@ -268,7 +291,7 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass)
 		-- A cancelled transform writes no bytes. Keep the reservation for
 		-- ambiguous backend results until we know what was committed.
 		if e.WindowBytes then e.WindowBytes=math.max(0,e.WindowBytes-estimated)end
-		e.PendingKey=nil; e.PendingFingerprint=nil; if rejection=='LeaseLost' then e.Ready=false end; return false,rejection
+		e.PendingKey=nil; e.PendingFingerprint=nil; fenceInvalid(e,rejection); if rejection=='LeaseLost' then e.Ready=false end; return false,rejection
 	end
 	return false,'SavePending'
 end
@@ -283,7 +306,7 @@ function S:ResolvePending(uid)
  e.Busy=true; local rejection=nil;local measured=nil
  local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now(); if not owns(old,uid,token,at) then rejection='LeaseLost';return nil end
-  local p,why=P.Reconcile(old.Data,uid,at,self.ConstructionDomain); if not p then rejection=why; return nil end
+  local p,why=storedProfile(self,e,old,uid,at); if not p then rejection=why; return nil end
   local r=p.Receipts[key]; if r and r.Fingerprint~=fp then rejection='TransactionConflict'; return nil end
   local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
  end)
@@ -293,7 +316,7 @@ function S:ResolvePending(uid)
   local r=e.Data.Receipts[key];e.PendingKey=nil;e.PendingFingerprint=nil
   return true,{Pending=false,Committed=r~=nil,Receipt=if r then P.Copy(r.Result) else nil}
  end
- if ok and rejection=='LeaseLost' then e.Ready=false end
+ if ok then fenceInvalid(e,rejection);if rejection=='LeaseLost' then e.Ready=false end end
  return false,rejection or 'SavePending'
 end
 -- Resolve only the exact ambiguous owner request before doing a fresh
@@ -344,29 +367,34 @@ function S:Checkpoint(uid)
  e.Busy=true; local token=e.Token; local rejection=nil;local measured=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
-		local p,reason=P.Reconcile(old.Data,uid,now,self.ConstructionDomain); if not p then rejection=reason; return nil end
+		local p,reason=storedProfile(self,e,old,uid,now); if not p then rejection=reason; return nil end
 		R.Accrue(p,now);p.Revision+=1;local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 	end)
 	e.Busy=false
 	if ok and owns(result,uid,token,self:_now()) then e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;return true,P.Copy(e.Data) end
-	if ok and rejection=='LeaseLost' then e.Ready=false end
+	if ok then fenceInvalid(e,rejection);if rejection=='LeaseLost' then e.Ready=false end end
 	return false,rejection or 'SavePending'
 end
 function S:Release(uid)
 	local e=self.Entries[uid]; if not e then return true end
 	if e.Busy then return false,'ProfileBusy' end
-	local token=e.Token; e.Busy=true
+ if e.RecoveryDenied then return self:DetachLostLease(uid) end
+ local token=e.Token; e.Busy=true
 	-- Resolve durable state from storage itself, not a stale local copy. If a
 	-- prior transaction response was ambiguous, whichever result actually
 	-- committed remains authoritative and is preserved on release/rejoin.
 	local rejection=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
-  local now=self:_now();if type(old)~='table' or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='AlreadyReleased'; return nil end
-		local p,why=P.Reconcile(old.Data,uid,now,self.ConstructionDomain); if not p then rejection=why; return nil end
+  local now=self:_now();rejection=nil
+  if old~=nil and not validEnvelope(old)then rejection='MalformedEnvelope';return nil end
+  if old==nil and e.Data then rejection='MalformedEnvelope';return nil end
+  if not old or not old.SessionLock or old.SessionLock.Token~=token then rejection='AlreadyReleased';return nil end
+		local p,why=storedProfile(self,e,old,uid,now); if not p then rejection=why; return nil end
 		R.Accrue(p,now); p.Revision+=1; return {Data=p}
 	end)
 	e.Busy=false
-	if (ok and type(result)=='table' and not result.SessionLock and result.Data.OwnerUserId==uid) or (ok and rejection=='AlreadyReleased') then self.Entries[uid]=nil; return true end
+	if ok and (rejection=='AlreadyReleased' or (validEnvelope(result) and result.SessionLock==nil and result.Data.OwnerUserId==uid)) then self.Entries[uid]=nil; return true end
+	if ok then fenceInvalid(e,rejection) end
 	return false,rejection or 'ReleasePending'
 end
 return S

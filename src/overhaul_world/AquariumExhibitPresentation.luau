@@ -28,10 +28,19 @@ function Exhibit.new(opts)
 		now=opts.now or function()return workspace:GetServerTimeNow()end,reducedMotion=opts.reducedMotion or function()return false end,vrProvider=opts.vrProvider or vrEnabled,
 		onUpgrade=opts.onUpgrade,onTreat=opts.onTreat,modelOps=opts.modelOps,catalog=opts.Catalog,ownerUserId=opts.OwnerUserId,ownerProfileProvider=opts.ownerProfileProvider,privateCache={},entries={},seenPlots={},last=.6,accum=0,running=false},Exhibit)
 end
+local function usableSource(m)
+	if not m or m.Archivable~=true or not (m:IsA("Model") or m:IsA("MeshPart"))then return false end
+	local hasPart=m:IsA("BasePart")
+	for _,d in ipairs(m:GetDescendants())do
+		if d.Archivable~=true then return false end
+		hasPart=hasPart or d:IsA("BasePart")
+	end
+	return hasPart
+end
 local function sourceModel(reg,key,mobile,far)
 	if not reg then return nil end
 	local variants=(mobile or far) and {key.."_LOD1",key,key.."_LOD2"} or {key,key.."_LOD1",key.."_LOD2"}
-	for _,k in ipairs(variants) do local m=reg:FindFirstChild(k);if m and (m:IsA("Model") or m:IsA("MeshPart")) then return m,k end end
+	for _,k in ipairs(variants) do local m=reg:FindFirstChild(k);if usableSource(m) then return m,k end end
 	return nil
 end
 function Exhibit:_ensureRoot()
@@ -151,35 +160,37 @@ function Exhibit:_make(tank,bounds,species,sizeClass,count,distance,plotGenerati
  for i,row in ipairs(rows)do
   local k=KEYS[row.SpeciesId];local source,variant=sourceModel(reg,k or "",self.mobile,distance>45)
   if k and source then
-   e.SourceByIndex[i]=source
-   local m=Instance.new("Model");m.Name=row.SpeciesId.."_Aquarium_"..i;source:Clone().Parent=m
-   local valid=true
-   for _,x in ipairs(m:GetDescendants())do
-    if x:IsA("BasePart")then x.Anchored=true;x.CanTouch=false;x.CanQuery=false;x.CanCollide=false;x.CastShadow=not self.mobile
-    elseif x:IsA("Script")or x:IsA("LocalScript")or x:IsA("ModuleScript")then x:Destroy()end
-   end
-   local function getBounds()if self.modelOps then return self.modelOps.Bounds(m)end;return m:GetBoundingBox()end
-   local _,size=getBounds()
-   local cell=plan and not plan.LegacySingle and row.Cell or nil
-   local fit=if cell then Rules.CellFit(size,tankBounds,row.SpeciesId,row.SizeClass,cell)else Rules.Fit(size,tankBounds,row.SpeciesId,row.SizeClass,plan~=nil and plan.FullWet.UnifiedApex==true)
-   if not fit then valid=false end
-   if valid then
-    local ok=pcall(function()if self.modelOps then self.modelOps.Scale(m,fit.Scale)else m:ScaleTo(m:GetScale()*fit.Scale)end end)
-    if not ok then valid=false end
-   end
-   if not valid then m:Destroy()
-   else
+   local m=Instance.new("Model");m.Name=row.SpeciesId.."_Aquarium_"..i
+   local built,fish=pcall(function()
+    local copy=source:Clone()
+    if not copy or not usableSource(copy)then if copy then copy:Destroy()end;return nil end
+    copy.Parent=m
+    for _,x in ipairs(m:GetDescendants())do
+     if x:IsA("BasePart")then x.Anchored=true;x.CanTouch=false;x.CanQuery=false;x.CanCollide=false;x.CastShadow=not self.mobile
+     elseif x:IsA("Script")or x:IsA("LocalScript")or x:IsA("ModuleScript")then x:Destroy()end
+    end
+    local function getBounds()if self.modelOps then return self.modelOps.Bounds(m)end;return m:GetBoundingBox()end
+    local _,size=getBounds()
+    local cell=plan and not plan.LegacySingle and row.Cell or nil
+    local fit=if cell then Rules.CellFit(size,tankBounds,row.SpeciesId,row.SizeClass,cell)else Rules.Fit(size,tankBounds,row.SpeciesId,row.SizeClass,plan~=nil and plan.FullWet.UnifiedApex==true)
+    if not fit then return nil end
+    if self.modelOps then self.modelOps.Scale(m,fit.Scale)else m:ScaleTo(m:GetScale()*fit.Scale)end
     local box=getBounds();local pivot=self.modelOps and self.modelOps.GetPivot(m)or m:GetPivot();local relative=pivot:ToObjectSpace(box)
     local boundMotion=nil
     if self.motion and self.motion.Bind then local ok,val=pcall(self.motion.Bind,m);if ok then boundMotion=val end end
     local center=cell and Vector3.new(cell.CenterX,cell.CenterY,cell.CenterZ)or Vector3.zero
-    e.Variant=e.Variant or variant
-    m.Parent=self.root;e.Fish[#e.Fish+1]={Model=m,Fit=fit,Relative=relative,Motion=boundMotion,Index=i,Species=row.SpeciesId,SizeClass=row.SizeClass,EntryIndex=row.EntryIndex,IndividualIndex=row.IndividualIndex,CellCenter=center}
-    local radius=boundMotion and boundMotion.VisualRadius
-    if finite(radius)and radius>0 and finite(relative.Position.Magnitude)then
+    return {Model=m,Fit=fit,Relative=relative,Motion=boundMotion,Index=i,Species=row.SpeciesId,SizeClass=row.SizeClass,EntryIndex=row.EntryIndex,IndividualIndex=row.IndividualIndex,CellCenter=center}
+   end)
+   if built and fish then
+    e.SourceByIndex[i]=source;e.Variant=e.Variant or variant
+    m.Parent=self.root;e.Fish[#e.Fish+1]=fish
+    local radius=fish.Motion and fish.Motion.VisualRadius
+    if finite(radius)and radius>0 and finite(fish.Relative.Position.Magnitude)then
+     local fit=fish.Fit
      local orbit=math.sqrt(fit.RadiusX^2+fit.RadiusY^2+fit.RadiusZ^2)
-     visualRadius=math.max(visualRadius,center.Magnitude+orbit+relative.Position.Magnitude+radius)
+     visualRadius=math.max(visualRadius,fish.CellCenter.Magnitude+orbit+fish.Relative.Position.Magnitude+radius)
     else boundKnown=false end
+   else m:Destroy()
    end
   end
  end

@@ -23,6 +23,30 @@ local MenuTheme = {}
 
 MenuTheme.Version = "1.0.0"
 
+-- Both title rendering and loading must agree on the exact, unique, direct
+-- production hero. A similarly named legacy model is not a fallback.
+function MenuTheme.resolveTitleHero(storage: Instance, name: string): (Model | BasePart)?
+	if name ~= "MenuGuppyModel" and name ~= "MenuAquariumModel" then return nil end
+	local function unique(parent: Instance?, childName: string): Instance?
+		if parent == nil then return nil end
+		local found: Instance? = nil
+		for _, child in ipairs(parent:GetChildren()) do
+			if child.Name == childName then
+				if found ~= nil then return nil end
+				found = child
+			end
+		end
+		return found
+	end
+	local folder: Instance? = storage
+	for _, step in ipairs({"TempestTide", "V12", "Templates"}) do
+		folder = unique(folder, step)
+		if not folder or not folder:IsA("Folder") then return nil end
+	end
+	local hero = unique(folder, name)
+	return if hero and (hero:IsA("Model") or hero:IsA("BasePart")) then hero else nil
+end
+
 -- ---------------------------------------------------------------------------
 -- Palette
 -- ---------------------------------------------------------------------------

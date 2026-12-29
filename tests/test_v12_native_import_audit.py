@@ -43,3 +43,33 @@ with tempfile.TemporaryDirectory() as temp:
     except audit.AuditError as e:assert "header/length" in str(e)
     else:raise AssertionError("Truncated actual GLB must fail")
 print("PASS raw GLB fixture bounds/axis, invalid index, false declared bounds and truncation")
+
+# A repo checkout is not a full private art workspace. Missing authoring inputs
+# must not erase independently verified source evidence, or imply native access.
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    bounds=root/"src/overhaul_world/WorldArtBounds.luau"
+    bounds.parent.mkdir(parents=True)
+    bounds.write_text("b.Bounds.MenuAquariumModel={Vector3.new(0,0,0),Vector3.new(1,1,1)}")
+    result=audit.audit(root)
+    assert result["status"]=="BLOCKED_NATIVE_ASSETS" and not result["errors"]
+    assert not result["nativeStudioImportProven"] and not result["publicationPerformed"]
+    assert any("asset_manifest.json" in s for s in result["blockers"])
+    assert any("MenuAquariumModel" in s for s in result["blockers"])
+    assert any("outfit_manifest.json" in s for s in result["warnings"])
+
+    manifest=root/"assets/models/overhaul_world/asset_manifest.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("{")
+    result=audit.audit(root)
+    assert result["status"]=="FAIL" and any("asset_manifest.json" in s for s in result["errors"])
+    assert any("MenuAquariumModel" in s for s in result["blockers"])
+
+    # A matching filename alone is not approved source provenance.
+    impostor=root/"art/ocean_checkpoint_02/creatures/Fish_Pebblefin_A/Fish_Pebblefin_A.glb"
+    impostor.parent.mkdir(parents=True)
+    impostor.write_bytes(packed(g))
+    result=audit.audit(root)
+    assert "Fish_Pebblefin_A" not in result["creatures"]
+    assert any("approved checkpoint source SHA" in s for s in result["errors"])
+print("PASS partial checkout retains blockers; corrupt manifests and unverified checkpoint assets fail closed")

@@ -19,9 +19,12 @@ local W,B,M=load("WorldConfig"),load("WorldBuilder"),load("WorldArtBounds")
 local Catalog=require("../src/aquarium/AquariumCatalog")
 local Frame=luau.load(fs.readFile("src/submarine/SubmarineConfig.luau"),{environment={Vector3=V,CFrame=r.CFrame}})()
 chk(W.Version==2 and W.Radial.Segments==64 and W.Radial.OuterRadius==580,"actual geometry version")
+-- Metadata-only Lune fixture: use a previously recorded content reference,
+-- not an invented asset ID; no asset is loaded or represented as world art.
+local recordedMesh=require("@lune/serde").decode("json",fs.readFile("records/asset_ids/_asset_ids_menu_frame.json")).frame_model.mesh_id
 local obsolete={HabitatFloor_SunlitShelf=true,HabitatFloor_Rootmaze=true,HabitatFloor_DeepGrotto=true,HabitatFloor_SaltglassReach=true}
 for key in pairs(M.Required)do if not obsolete[key]then
- local m=r.Instance.new("MeshPart");m.Name=key;m.Size=M.Bounds[key][2]-M.Bounds[key][1];m.Parent=templates
+ local m=r.Instance.new("MeshPart");m.Name=key;m.Size=M.Bounds[key][2]-M.Bounds[key][1];m.MeshId=recordedMesh;m.MeshSize=m.Size;m.Parent=templates
 end end
 local good,missing=B.ValidateTemplates(templates)
 chk(good and #missing==0,"actual strict validator accepts obsolete four floor templates absent")

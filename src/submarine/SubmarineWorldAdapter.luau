@@ -365,7 +365,12 @@ end
 function Adapter:IsLiving(uid)
 	local p=self.PlayerForUid(uid);local ch=p and p.Character
 	local hum=ch and ch:FindFirstChildOfClass("Humanoid")
-	return hum~=nil and hum.Health>0
+	if hum==nil or hum.Health<=0 then return false end
+	local pilot=self.Avatars[uid]
+	-- A healthy replacement character can arrive between simulation ticks;
+	-- it must not silently inherit the old pilot's voyage or streaming focus.
+	return pilot==nil or (pilot.Player==p and pilot.Character==ch and pilot.Humanoid==hum
+		and ch:FindFirstChild("HumanoidRootPart")==pilot.Root)
 end
 function Adapter:CanBoard(uid,handle)
 	local char,hrp=avatarParts(self.PlayerForUid(uid))

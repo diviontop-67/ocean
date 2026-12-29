@@ -275,9 +275,21 @@ def audit(root):
     def guarded(label,fn):
         try:return fn()
         except Exception as e:report["errors"].append(f"{label}: {type(e).__name__}: {e}");return None
+    def registry(path, key, optional=False):
+        # Missing separately supplied inputs are blockers, not a reason to
+        # discard the other model/media evidence from this checkout.
+        if not path.is_file():
+            report["warnings" if optional else "blockers"].append(
+                f"missing {'optional ' if optional else ''}source manifest {path.relative_to(root)}")
+            return {}
+        def parse():
+            rows=json.loads(path.read_text())[key]
+            need(isinstance(rows,dict) and bool(rows),f"invalid/empty {key} registry")
+            return rows
+        return guarded(str(path.relative_to(root)),parse) or {}
     def inspect(key,path,strict=True):
         if not path.exists():
-            (report["blockers"] if strict else report["warnings"]).append(f"missing local GLB {key}");return None,None
+            (report["blockers"] if strict else report["warnings"]).append(f"missing GLB {key} at expected import-source path {path.relative_to(root)}");return None,None
         g=guarded(key,lambda:GLB(path));geo=guarded(key+" geometry",g.geometry) if g else None
         return g,geo
     for fid,stem in FRAMES.items():
@@ -307,10 +319,10 @@ def audit(root):
     need(required<=expected.keys(),"required world model lacks authoritative bounds")
     d=model/"overhaul_world";report["world"]["requiredCount"]=len(required);report["world"]["lodCount"]=sum(k.endswith("_LOD1") for k in expected)
     report["world"]["models"]={}
-    meta=json.loads((d/"asset_manifest.json").read_text())["Assets"]
+    meta=registry(d/"asset_manifest.json","Assets")
     max_world_error=0.
     for key,b in expected.items():
-        g,geo=inspect(key,d/f"{key}.glb",key in required)
+        g,geo=inspect(key,d/f"{key}.glb",key in required or key=="MenuAquariumModel")
         if not geo:continue
         row=summarize(geo);report["world"]["models"][key]=row
         actual_error=bounds_error(b,geo["worldBounds"]);max_world_error=max(max_world_error,actual_error);row["expectedBoundsMaxErrorStuds"]=actual_error
@@ -326,38 +338,64 @@ def audit(root):
         g,geo=inspect(key,dirpath/f"{key}.glb")
         if geo:report["world"]["models"][key]=summarize(geo)
     d=model/"overhaul_creatures"
+    # Source fallback is deliberately narrow: only active, exact-name rows
+    # with an independent hash in the generated approved-art contract.
+    approved_path=root/"src/subcapture/CreatureArtManifest.luau"
+    approved=dict(re.findall(r'Rows\["([^"]+)"\]=\{SHA="([0-9a-f]{64})"',approved_path.read_text())) if approved_path.is_file() else {}
+    checkpoint=root/"art/ocean_checkpoint_02/creatures"
     for stem in CREATURES:
         base=d/stem;stats_path=base/f"{stem}_Stats.json";near=None
         stats=json.loads(stats_path.read_text()) if stats_path.exists() else None
         for suffix,variant in (("","Near"),("_LOD1","Mid"),("_LOD2","Far")):
-            key=stem+suffix;g,geo=inspect(key,base/f"{key}.glb")
+            key=stem+suffix;path=base/f"{key}.glb"
+            candidate=checkpoint/stem/f"{key}.glb"
+            use_checkpoint=not path.exists() and candidate.is_file()
+            if use_checkpoint:
+                path=candidate
+            g,geo=inspect(key,path)
             if not geo:continue
-            row=summarize(geo);report["creatures"][key]=row
+            if use_checkpoint and g.hash!=approved.get(key):
+                report["errors"].append(f"{key}: missing or mismatched approved checkpoint source SHA")
+                continue
+            row=summarize(geo);row["sourcePath"]=path.relative_to(root).as_posix()
+            report["creatures"][key]=row
             guarded(key+" skin",lambda:need(bool(geo["skinAudits"]),"no actual skinned mesh"))
-            guarded(key+" animation",g.channels)
+            def check_clips():
+                clips=g.g.get("animations",[])
+                need(bool(clips) and all(clip.get("channels") for clip in clips),"missing authored animation channels")
+                g.channels()
+                return len(clips)
+            row["sourceClipCount"]=guarded(key+" animation",check_clips)
             if stats and variant in stats["variants"]:guarded(key+" variant stats",lambda:need(stats["variants"][variant]["triangles"]==geo["triangles"],"creature triangle manifest drift"))
             if suffix=="":near=geo["triangles"]
             elif near is not None:guarded(key+" LOD budget",lambda:need(geo["triangles"]<=near,"farther LOD denser than near"))
     # Media registries are local authored files. IDs/permission remain unresolved;
     # this audit never plays, fetches, invents or uploads sounds/music.
-    d=model/"overhaul_world";soundmeta=json.loads((d/"audio/audio_manifest.json").read_text())
-    for key,row in soundmeta["Cues"].items():
+    d=model/"overhaul_world";audio_path=d/"audio/audio_manifest.json"
+    cues=registry(audio_path,"Cues")
+    sample_rate=guarded("audio sample rate",lambda:json.loads(audio_path.read_text())["SampleRate"]) if cues else None
+    for key,row in cues.items():
         p=d/"audio"/row["File"]
         def inspect_wave():
             need(p.exists() and sha(p)==row["SHA256"] and p.stat().st_size==row["Bytes"],"WAV missing/hash mismatch")
             with wave.open(str(p),"rb") as f:
                 hz=f.getframerate();duration=f.getnframes()/hz
-                need(hz==soundmeta["SampleRate"] and abs(duration-row["Duration"])<.02,"WAV sample rate/duration mismatch")
+                need(hz==sample_rate and abs(duration-row["Duration"])<.02,"WAV sample rate/duration mismatch")
                 need(f.getnchannels() in (1,2) and f.getsampwidth() in (1,2,3,4),"unsupported WAV channels/width")
                 return {"rate":hz,"duration":duration,"channels":f.getnchannels(),"sampleWidth":f.getsampwidth(),"loop":row["Loop"],"templateName":row["TemplateName"],"hasRecordedId":bool(row.get("RobloxSoundId"))}
         report["audio"][key]=guarded(key,inspect_wave)
-    for key,row in json.loads((d/"vfx_textures/vfx_manifest.json").read_text())["Files"].items():
+    # Combined registry is authoritative for all selected texture families,
+    # not just the older base atlas. No remote IDs are looked up or inferred.
+    vfx_path=root/"docs/overhaul/VFX_IMPORT_REGISTRY.json"
+    for key,row in registry(vfx_path,"TextureKeys").items():
         def inspect_png():
-            p=d/"vfx_textures"/row["File"];size,digest=png_size(p)
-            need(size==row["Size"] and digest==row["SHA256"] and p.stat().st_size==row["Bytes"],"PNG metadata mismatch")
+            p=(root/row["File"]).resolve()
+            need(p.is_relative_to(d.resolve()),"VFX source outside approved asset directory")
+            size,digest=png_size(p)
+            need(size==row["Size"] and digest==row["SHA256"] and p.stat().st_size==row["RawPNGBytes"],"PNG metadata mismatch")
             return {"size":size,"hasRecordedId":bool(row.get("RobloxAssetId"))}
         report["vfx"][key]=guarded(key,inspect_png)
-    for key,rows in json.loads((d/"visitor_outfits/outfit_manifest.json").read_text())["Outfits"].items():
+    for key,rows in registry(d/"visitor_outfits/outfit_manifest.json","Outfits",optional=True).items():
         report["outfits"][key]={}
         for category,row in rows.items():
             if category not in ("Shirt","Pants"):continue

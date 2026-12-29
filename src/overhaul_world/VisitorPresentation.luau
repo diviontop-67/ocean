@@ -15,11 +15,12 @@ local function findTemplates()
 	return templates and templates:FindFirstChild("VisitorAvatars") or nil
 end
 local function cleanRig(m)
-	if not m or not m:IsA("Model") or m:GetAttribute("TT_GenuineR15Visitor")~=true then return false end
+	if not m or not m:IsA("Model") or m.Archivable~=true or m:GetAttribute("TT_GenuineR15Visitor")~=true then return false end
 	local h=m:FindFirstChildOfClass("Humanoid");local root=m:FindFirstChild("HumanoidRootPart")
 	if not h or h.RigType~=Enum.HumanoidRigType.R15 or not root or not root:IsA("BasePart") then return false end
 	local joints,meshParts=0,0
 	for _,x in ipairs(m:GetDescendants()) do
+		if x.Archivable~=true then return false end
 		if x:IsA("Motor6D") or x:IsA("AnimationConstraint") then joints+=1 end
 		if x:IsA("MeshPart") then meshParts+=1 end
 	end
@@ -217,13 +218,17 @@ local function makeBillboard(model,head,name,line1,line2,size,offset)
 end
 function Presentation:_makeEntry(index)
 	local folder=self.templatesProvider();if not folder then return nil end
-	local options=visibleNames();local template=nil
+	local options=visibleNames();local template,clone=nil,nil
 	for i=0,#options-1 do
 		local k=options[((index-1+i)%#options)+1];local candidate=folder:FindFirstChild(k)
-		if cleanRig(candidate) then template=candidate;break end
+		if cleanRig(candidate) then
+			local ok,copy=pcall(function()return candidate:Clone()end)
+			if ok and copy and cleanRig(copy) then template=candidate;clone=copy;break end
+			if ok and copy then copy:Destroy()end
+		end
 	end
 	if not template then return nil end
-	local clone=template:Clone();clone.Name=string.format("Visitor%02d",index)
+	clone.Name=string.format("Visitor%02d",index)
 	local h=clone:FindFirstChildOfClass("Humanoid");local root=clone:FindFirstChild("HumanoidRootPart");clone.PrimaryPart=root
 	h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;h.AutoRotate=false;h.WalkSpeed=0
 	local joints={};local bodyRadius=0

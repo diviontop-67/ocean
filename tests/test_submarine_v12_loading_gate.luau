@@ -17,14 +17,15 @@ local pg={GetAttribute=function(_,k)return guiAttrs[k]end}
 local player={GetAttribute=function(_,k)return playerAttrs[k]end,FindFirstChildOfClass=function()return pg end}
 local now,spawned,fade,status=0,{},0,nil
 local telemetry={}
+local interruptPreload,interruptFinalWait
 local functions=luau.load(actual.."\nreturn {Complete=completeGateAndFade,Run=runGameArrivalGate}",{environment={
  Workspace=world,Players={LocalPlayer=player},Lighting={},
  MenuBootLoader={LaunchSignalTimeout=10,WorldReadyTimeout=6,GameContentTimeout=5,QueueSettleTimeout=2,FadeDuration=.2,collectContent=function(_,list)list[#list+1]=true end},
- task={wait=function(d)now+=d or .01 end,spawn=function(fn)spawned[#spawned+1]=fn end},
+ task={wait=function(d)now+=d or .01;if d==.04 and interruptFinalWait then interruptFinalWait();interruptFinalWait=nil end end,spawn=function(fn)spawned[#spawned+1]=fn end},
  os={clock=function()return now end},setPhase=function(ctrl,p)ctrl.Phase=p end,setStatus=function(ctrl,s)status=s end,
  setTelemetry=function(_,k,v)telemetry[k]=v end,setProgress=function(ctrl,p)ctrl.Progress=p end,fadeController=function()fade+=1;return true end,
  destroyController=function(ctrl)ctrl._destroyed=true end,enterArrivalMode=function(ctrl,v)ctrl._arrivalMode=v end,waitForVoyageStarted=function()return true end,
- waitQueueSettle=function()return true end,preloadBatch=function()return true,false end,
+ waitQueueSettle=function()return true end,preloadBatch=function()if interruptPreload then interruptPreload();interruptPreload=nil end;return true,false end,
  -- V12 not permitted to touch legacy ship/tunnel telemetry.
  checkWorldRoots=function()error("legacy world roots must not be consulted")end,checkGameplayTelemetry=function()error("old storm telemetry must not be consulted")end,
  appendTemplateContent=function()end,warn=function()end,
@@ -51,4 +52,20 @@ check(status:find("six aquarium plots")~=nil,"actual full-island admission reaso
 attrs.TT_GameplayExperience=nil
 c=ctrl();functions.Complete(c,"legacy-timeout",true)
 check(c._contentGateReady==true and fade==2,"legacy timeout behavior retained unchanged")
+-- Go ready, then lose readiness during a *successful*, not timed-out, preload.
+attrs.TT_GameplayExperience=mode;attrs.TT_SubmarineRuntimeReady=true;guiAttrs.TT_SubmarineClientReady=true
+playerAttrs.TT_V12AdmissionError=nil;local previousFades=fade
+interruptPreload=function()guiAttrs.TT_SubmarineClientReady=false end
+c=ctrl();reason,timed=functions.Run(c,now+10);check(not timed,"content callback completed successfully")
+functions.Complete(c,reason,timed)
+check(c.Phase=="error" and not c._allowComplete and not c._contentGateReady and fade==previousFades and telemetry.LoadingGateTimedOut==false,"lost admission on success blocks before Ready")
+guiAttrs.TT_SubmarineClientReady=true;spawned[#spawned]()
+check(fade==previousFades+1 and c.Phase=="ready","late matching owner/UI readiness fades once")
+-- Revoke during the very last presentation wait between content and fade.
+c=ctrl();reason,timed=functions.Run(c,now+10)
+interruptFinalWait=function()attrs.TT_SubmarineRuntimeReady=false end
+functions.Complete(c,reason,timed)
+check(c.Phase=="error" and fade==previousFades+1,"lost world before fade remains covered")
+attrs.TT_SubmarineRuntimeReady=true;spawned[#spawned]()
+check(c.Phase=="ready" and fade==previousFades+2,"restored world permits one completion")
 print("V1.2 ACTUAL LOADING GATE",checks,"checks")

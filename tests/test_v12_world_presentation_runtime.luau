@@ -35,9 +35,17 @@ local empty=r.Instance.new("Folder");local ok,missing=B.ValidateTemplates(empty)
 local prod,reason=B.Build(root,{templates=empty})
 chk(not prod and reason:find("WorldAssetsMissing",1,true)~=nil,"no fake production fallback")
 -- Native MeshPart fixtures exercise exact bounds gate only; not real mesh imports.
+-- Metadata-only Lune fixture: use a previously recorded content reference,
+-- not an invented asset ID; no asset is loaded or represented as world art.
+local recordedMesh=require("@lune/serde").decode("json",fs.readFile("records/asset_ids/_asset_ids_menu_frame.json")).frame_model.mesh_id
 local fixture=r.Instance.new("Folder")
-for name in pairs(Meta.Required)do local m=r.Instance.new("MeshPart");m.Name=name;m.Size=Meta.Bounds[name][2]-Meta.Bounds[name][1];m.Parent=fixture end
+for name in pairs(Meta.Required)do local m=r.Instance.new("MeshPart");m.Name=name;m.Size=Meta.Bounds[name][2]-Meta.Bounds[name][1];m.MeshId=recordedMesh;m.MeshSize=m.Size;m.Parent=fixture end
 local good,clean=B.ValidateTemplates(fixture);chk(good and #clean==0,"dimensionally correct native template fixtures pass")
+local candidate=fixture.AquariumRoom_StarterHall
+candidate.MeshId="";chk(not B.ValidateTemplates(fixture),"correct-sized blank mesh rejected");candidate.MeshId=recordedMesh
+local loadedSize=candidate.MeshSize;candidate.MeshSize=v(0,0,0);chk(not B.ValidateTemplates(fixture),"unloaded mesh rejected");candidate.MeshSize=loadedSize
+local dropped=r.Instance.new("Folder");dropped.Archivable=false;dropped.Parent=candidate
+chk(not B.ValidateTemplates(fixture),"uncloneable nested branch rejected");dropped:Destroy()
 fixture.AquariumRoom_StarterHall.Size=v(1,1,1);chk(not B.ValidateTemplates(fixture),"axis/size mismatch rejected")
 fixture.AquariumRoom_StarterHall.Size=Meta.Bounds.AquariumRoom_StarterHall[2]-Meta.Bounds.AquariumRoom_StarterHall[1]
 fixture.AquariumRoom_StarterHall.Archivable=false;chk(not B.ValidateTemplates(fixture),"non-cloneable mesh template rejected")
@@ -160,6 +168,10 @@ chk(not VFactory.IsGenuineRig(visitorRig(false)),"fake block body rejected")
 local rig=visitorRig(true);chk(VFactory.IsGenuineRig(rig),"genuine R15 mesh-and-joint structural fixture")
 local visitorTemplates=r.Instance.new("Folder");rig.Parent=visitorTemplates
 local Visitor=load("VisitorPresentation")
+-- Both malformed initial choices must fall through to the actual usable
+-- third candidate, not exception out of visitor pooling.
+local badRoot=rig:Clone();badRoot.Name="Visitor_Casual_B";badRoot.Archivable=false;badRoot.Parent=visitorTemplates
+local badChild=rig:Clone();badChild.Name="Visitor_Explorer_A";badChild.Humanoid.Archivable=false;badChild.Parent=visitorTemplates
 local poses=0
 local visitors=Visitor.new({mobile=false,worldProvider=function()return world end,templatesProvider=function()return visitorTemplates end,cameraProvider=function()return cam end,poseAdapter=function(m,cf)poses+=1;m.PrimaryPart.CFrame=cf end})
 visitors:Update(.11);eq(visitors.visibleCount,8,"one nearby aquarium cap, not six doubled")
@@ -167,6 +179,7 @@ for i=1,20 do visitors:Update(.08);visitors:ApplyPoses()end
 chk(poses>0,"actual route drives cloned R15 model pivot adapter")
 cam.CFrame=r.CFrame.new(1000,4,1000);for i=1,8 do visitors:Update(.10)end;eq(visitors.visibleCount,0,"distant pool asleep")
 cam.CFrame=r.CFrame.new(W.PlotCenters.Plot02.Position+v(0,4,0));for i=1,8 do visitors:Update(.10)end;eq(visitors.visibleCount,8,"visit second owner without exceeding global cap")
+for _,entry in pairs(visitors.pool)do chk(entry.model~=badRoot and entry.model~=badChild and entry.model:FindFirstChildOfClass("Humanoid")~=nil,"bad rig choices do not suppress real visitor fallback")end
 visitors:Stop();eq(#visitors.pool,0,"visitor teardown")
 local noVisitors=Visitor.new({mobile=true,worldProvider=function()return world end,templatesProvider=function()return empty end,cameraProvider=function()return cam end})
 for i=1,8 do noVisitors:Update(.10)end;eq(noVisitors.visibleCount,0,"no template means no fake block NPC");noVisitors:Stop()
@@ -204,6 +217,10 @@ local now=500
 do
 local creatureFolder=r.Instance.new("Folder")
 for _,key in ipairs({"Fish_Pebblefin_A","Fish_Dartfin_A"})do local m=r.Instance.new("MeshPart");m.Name=key;m.Size=v(5,2,1.5);m.Parent=creatureFolder end
+-- The exact primary may be present but uncloneable; render a genuine
+-- usable fallback instead of throwing or losing the adjacent fish display.
+local brokenPrimary=creatureFolder.Fish_Pebblefin_A;brokenPrimary.Archivable=false
+local alternate=r.Instance.new("MeshPart");alternate.Name="Fish_Pebblefin_A_LOD1";alternate.Size=v(5,2,1.5);alternate.Parent=creatureFolder
 local Exhibit=load("AquariumExhibitPresentation")
 local motionCalls=0;local pivotCalls=0
 local moves={Bounds=function(m)
@@ -216,6 +233,9 @@ exhibit.running=true
 for i=1,14 do now+=.055;exhibit:Update(.055)end
 chk(pivotCalls>0 and motionCalls>0,"actual existing specimen reaches motion adapter")
 local count=0;for _ in pairs(exhibit.entries)do count+=1 end;chk(count>=1 and count<=12,"bounded actual nearby exhibit clones")
+local starterTank=world.Plots.Plot01.Rooms.StarterHall.TankStarterA
+chk(exhibit.entries[starterTank]~=nil and exhibit.entries[starterTank].SourceByIndex[1]==alternate,"uncloneable primary uses alternate LOD")
+brokenPrimary.Archivable=true
 local multiTank=world.Plots.Plot01.Rooms.StarterHall.TankStarterA
 d1.Revision=3
 d1.Tanks.TankStarterA={FishCount=3,Capacity=8,UsedUnits=4,Specimens={{SpeciesId="PEBBLEFIN",SizeClass="Small",Count=2},{SpeciesId="DARTFIN",SizeClass="Large",Count=1,Featured=true}}}

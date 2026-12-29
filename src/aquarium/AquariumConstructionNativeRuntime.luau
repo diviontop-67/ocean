@@ -46,12 +46,13 @@ local function path(root,leaf)
  return if node==root then table.concat(parts,'/')else nil
 end
 local function verifyTemplate(root,row)
- if not model(root)or type(row)~='table'or type(row.Leaves)~='table'or not frame(row.PlotLocalCFrame)then return false end
+ if not model(root)or root.Archivable~=true or type(row)~='table'or type(row.Leaves)~='table'or not frame(row.PlotLocalCFrame)then return false end
  local rootCF=rootFrame(root);if not frame(rootCF)then return false end
  local nodes=root:GetDescendants();if #nodes>256 then return false end
  nodes[#nodes+1]=root
  local found={};local real=0
  for _,node in ipairs(nodes)do
+  if node.Archivable~=true then return false end
   if node:IsA('BasePart')then
    local key=path(root,node);local leaf=key and row.Leaves[key]
    if not leaf or found[key]or not close(node.Size,leaf.Size)or not sameFrame(rootCF:ToObjectSpace(node.CFrame),leaf.LocalCFrame)or node.Anchored~=true or node.CanTouch~=false then return false end
@@ -168,14 +169,19 @@ function R:_installPlot(plot,cf,state)
  local stage={}
  for _,pieceId in ipairs(additions)do
   local row=self:_verified(pieceId);if not row then for _,m in pairs(stage)do m:Destroy()end;return false,'PaidNativePieceUnavailable'end
-  local ok,clone=pcall(function()
-   local m=row.Template:Clone();m.Name=pieceId
+  local clone=nil
+  local ok,verified=pcall(function()
+   clone=row.Template:Clone()
+   -- Reverify the detached clone before changing its root pose; a partial
+   -- or omitted native leaf must not become installed paid geometry.
+   if not verifyTemplate(clone,row.Receipt)then return false end
+   clone.Name=pieceId
    local target=cf*row.Receipt.PlotLocalCFrame
-   if m:IsA('Model')then m:PivotTo(target)else m.CFrame=target end
-   m:SetAttribute('TT_ConstructionPieceId',pieceId);m:SetAttribute('TT_ConstructionGeneration',state.Generation)
-   return m
+   if clone:IsA('Model')then clone:PivotTo(target)else clone.CFrame=target end
+   clone:SetAttribute('TT_ConstructionPieceId',pieceId);clone:SetAttribute('TT_ConstructionGeneration',state.Generation)
+   return true
   end)
-  if not ok or not clone then for _,m in pairs(stage)do m:Destroy()end;return false,'PaidNativeCloneFailed'end
+  if not ok or verified~=true then if clone then clone:Destroy()end;for _,m in pairs(stage)do m:Destroy()end;return false,'PaidNativeCloneFailed'end
   stage[pieceId]=clone
  end
  -- A yielding placement check cannot replace another installation.

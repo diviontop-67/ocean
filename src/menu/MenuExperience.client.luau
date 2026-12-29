@@ -256,6 +256,28 @@ end
 local menu = nil
 local voyaging = false
 local revealed = false
+local titleConnections = {}
+local titleClouds = {}
+local function trackTitle(connection)
+	if connection then
+		if voyaging then connection:Disconnect() else table.insert(titleConnections, connection) end
+	end
+end
+local function suppressTitleCloud(child)
+	if not voyaging and child:IsA("Clouds") and child.Enabled then
+		titleClouds[child] = true
+		child.Enabled = false
+	end
+end
+local function releaseTitleObservers()
+	for _, connection in ipairs(titleConnections) do connection:Disconnect() end
+	table.clear(titleConnections)
+	for cloud in pairs(titleClouds) do
+		if cloud.Parent ~= nil and cloud.Enabled == false then cloud.Enabled = true end
+	end
+	table.clear(titleClouds)
+end
+script.Destroying:Connect(releaseTitleObservers)
 
 -- Runtime mode (contract): Workspace.VoyageRuntimeMode ("Menu" | "Lobby" | "Game")
 -- with the per-player VoyageMode attribute set by the server after validation.
@@ -433,6 +455,7 @@ end
 -- actual screen-space rectangle of the 3D HeroBoard at the current camera.
 local lastPlacementKey = ""
 local function updateBoardPlacement()
+	local camera = Workspace.CurrentCamera
 	if menu == nil or menu.elements == nil or camera == nil or scene == nil then
 		return
 	end
@@ -538,16 +561,21 @@ local function fireVoyage()
 		pcall(function()
 			if sceneController ~= nil then
 				sceneController:restoreLighting()
-				sceneController:restoreGameplayCamera(camera, player.Character)
+				sceneController:restoreGameplayCamera(nil, player.Character)
 				sceneController:setSceneVisible(false)
 			end
 		end)
 		destroyStormVfx()
+		releaseTitleObservers()
 		Workspace:SetAttribute("StormMenuActive", false)
 		handoffFolder:SetAttribute("VoyageStarted", true)
 		pcall(function()
 			voyageEvent:Fire()
 		end)
+		if sceneController ~= nil then
+			pcall(function() sceneController:destroy() end)
+			sceneController = nil
+		end
 		setStage("gameplay")
 		return
 	end
@@ -571,11 +599,12 @@ local function fireVoyage()
 		pcall(function()
 			if sceneController ~= nil then
 				sceneController:restoreLighting()
-				sceneController:restoreGameplayCamera(camera, player.Character)
+				sceneController:restoreGameplayCamera(nil, player.Character)
 				sceneController:setSceneVisible(false)
 			end
 		end)
 		destroyStormVfx()
+		releaseTitleObservers()
 		Workspace:SetAttribute("StormMenuActive", false)
 		handoffFolder:SetAttribute("VoyageStarted", true)
 		pcall(function()
@@ -690,6 +719,7 @@ local function reveal()
 			end
 		end
 	end
+	if voyaging or revealed then return end
 	revealed = true
 	setStage("reveal")
 	local reduced = menu ~= nil and menu:isReducedMotion() or false
@@ -707,6 +737,7 @@ local function reveal()
 	end
 	-- Let the live 3D close-up render beneath the loading art before fading.
 	task.wait(0.12)
+	if voyaging then return end
 	if menu ~= nil then
 		pcall(function()
 			menu:notifyMenuVisible()
@@ -727,6 +758,7 @@ local function reveal()
 	if not reduced then
 		task.wait(pullDuration + 0.12)
 	end
+	if voyaging then return end
 	updateBoardPlacement()
 	if getVoyageMode() == "Lobby" then
 		-- Lobby place: skip the title confirmation and open the Crew Lobby page.
@@ -743,6 +775,7 @@ local function reveal()
 				menu:revealMenuOptions(if reduced then 0 else 0.075, reduced)
 			end)
 			task.wait(0.05)
+			if voyaging then return end
 			updateBoardPlacement()
 		end
 		setStage("title")
@@ -751,32 +784,19 @@ local function reveal()
 end
 
 if menu ~= nil then
-	menu:bindSceneReady(reveal)
+	trackTitle(menu:bindSceneReady(reveal))
 	-- Keep the 2D option overlay locked to the projected 3D board through
 	-- camera pull-back, window resizes, and safe-area updates.
 	local terrain = Workspace:FindFirstChild("Terrain")
-	local function suppressTitleClouds()
-		if terrain == nil then
-			return
-		end
-		for _, child in ipairs(terrain:GetChildren()) do
-			if child:IsA("Clouds") then
-				child.Enabled = false
-			end
-		end
-	end
-	suppressTitleClouds()
 	if terrain ~= nil then
-		terrain.ChildAdded:Connect(function(child)
-			if child:IsA("Clouds") and not voyaging then
-				child.Enabled = false
-			end
-		end)
+		trackTitle(terrain.ChildAdded:Connect(suppressTitleCloud))
+		for _, child in ipairs(terrain:GetChildren()) do suppressTitleCloud(child) end
 	end
 
 	local alignAccum = 0
-	local lastViewport = if camera ~= nil then camera.ViewportSize else Vector2.zero
-	RunService.Heartbeat:Connect(function(dt)
+	local lastCamera = Workspace.CurrentCamera
+	local lastViewport = if lastCamera ~= nil then lastCamera.ViewportSize else Vector2.zero
+	trackTitle(RunService.Heartbeat:Connect(function(dt)
 		if voyaging or menu == nil or sceneController == nil then
 			return
 		end
@@ -784,7 +804,9 @@ if menu ~= nil then
 		-- idle breathing should sway the 3D board only; re-projecting every
 		-- 0.2 s made the buttons creep pixel-by-pixel left/right.
 		if revealed then
-			if camera ~= nil and camera.ViewportSize ~= lastViewport then
+			local camera = Workspace.CurrentCamera
+			if camera ~= nil and (camera ~= lastCamera or camera.ViewportSize ~= lastViewport) then
+				lastCamera = camera
 				lastViewport = camera.ViewportSize
 				updateBoardPlacement()
 			end
@@ -795,7 +817,7 @@ if menu ~= nil then
 			alignAccum = 0
 			updateBoardPlacement()
 		end
-	end)
+	end))
 	-- Safety fallback if the boot loader timed out / signal was missed. It must
 	-- not bypass the loader content gate: wait until the gate is ready (or the
 	-- boot loader is gone) before revealing.
@@ -849,15 +871,15 @@ local function handleVoyageMode(mode: string?)
 end
 
 pcall(function()
-	player:GetAttributeChangedSignal("VoyageMode"):Connect(function()
+	trackTitle(player:GetAttributeChangedSignal("VoyageMode"):Connect(function()
 		handleVoyageMode(getVoyageMode())
-	end)
-	Workspace:GetAttributeChangedSignal("VoyageRuntimeMode"):Connect(function()
+	end))
+	trackTitle(Workspace:GetAttributeChangedSignal("VoyageRuntimeMode"):Connect(function()
 		handleVoyageMode(getVoyageMode())
-	end)
-	Workspace:GetAttributeChangedSignal("VoyageMode"):Connect(function()
+	end))
+	trackTitle(Workspace:GetAttributeChangedSignal("VoyageMode"):Connect(function()
 		handleVoyageMode(getVoyageMode())
-	end)
+	end))
 end)
 
 if getVoyageMode() == "Game" then

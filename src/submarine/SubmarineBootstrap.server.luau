@@ -2,7 +2,8 @@
 -- One ownership root for the V1.2 experience. The old experience remains
 -- the default; no V1.2 data acquisition occurs in menu/lobby servers.
 local Workspace=game:GetService("Workspace")
-if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"or game.PlaceId==98704929584390 or game.GameId==10791409101 then return end
+if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"or game.PlaceId==98704929584390 or game.GameId==10791409101
+	or (game.PlaceId==0)~=(game.GameId==0) then return end
 local Players=game:GetService("Players")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local ServerScriptService=game:GetService("ServerScriptService")
@@ -148,6 +149,7 @@ local metrics=Metrics.new({Now=now})
 local merchantAccess=MerchantAccessService.new({Now=now,Duration=90})
 local merchantPublished={}
 local people,arrivalIds,admitting,nextAdmission,releasing,budgets={},{},{},{},{},{}
+local closing=false
 local terminalAdmissions={};local nextCosmeticRetry={}
 local function uidOf(p)
 	return if QA and p.UserId<0 then 1000000-p.UserId else p.UserId
@@ -461,14 +463,42 @@ local function profileChanged(uid,confirmed,ownerIncluded)
   if not ownerIncluded then send(R.AquariumOwnerState,uid,p)end;publishPass(uid,false);if updatePlot(p.PlotId)then publishPlots()end
  end
 end
+-- A detached plot can be reused immediately; its ordinary profile release
+-- must still be retried until the exact old generation finishes. One record
+-- per departing owner, one backend request in flight and bounded backoff.
+local profileReleases={}
+local function stepRelease(uid,record)
+ if profileReleases[uid]~=record or record.Busy or now()<record.RetryAt then return end
+ record.Busy=true
+ task.spawn(function()
+  local called,done=pcall(function()
+   local leaving=aquarium.Leaving[uid];local reserved=aquarium.Admissions[uid]
+   if leaving and leaving==record.Generation then return aquarium:RetryRelease(uid)end
+   if not reserved or reserved.Generation~=record.Generation then return true end
+   local ok=aquarium:Release(uid,record.Generation)
+   if not closing and not record.PlotPublished and not aquarium:GetAdmission(uid)then
+    record.PlotPublished=true;updatePlot(reserved.PlotId);publishPlots()
+   end
+   return ok
+  end)
+  if profileReleases[uid]~=record then return end
+  record.Busy=false
+  if called and done then
+   profileReleases[uid]=nil;releasing[uid]=nil;nextAdmission[uid]=nil
+  else
+   record.RetryAt=now()+record.Delay;record.Delay=math.min(record.Delay*2,if closing then 2 else 30)
+  end
+ end)
+end
 local function releaseAdmission(uid,a)
 	cosmeticState[uid]=nil;nextCosmeticRetry[uid]=nil
 	if a then removePass(uid,a.Generation)end
-	task.spawn(function()
-		if a then aquarium:Release(uid,a.Generation);updatePlot(a.PlotId);publishPlots()else aquarium:CancelAdmission(uid)end
-		for _=1,8 do if aquarium:RetryRelease(uid)then break end;task.wait(2)end
-		releasing[uid]=nil;nextAdmission[uid]=nil
-	end)
+ if profileReleases[uid]then return end
+ local reservation=a or aquarium.Admissions[uid]
+ local generation=reservation and reservation.Generation or aquarium.Leaving[uid]
+ if not generation then releasing[uid]=nil;nextAdmission[uid]=nil;return end
+ local record={Generation=generation,RetryAt=0,Delay=1}
+ releasing[uid]=true;profileReleases[uid]=record;stepRelease(uid,record)
 end
 -- Terminal token loss is specific, not a transient outage. Do not
 -- mutate or release a replacement profile lease. Discard only this
@@ -865,6 +895,7 @@ capture=Capture.new({Now=now,Spawn=task.spawn,ClearPath=clearPath,Vehicle=vehicl
 		return true
 	end})
 local function authenticated(p)
+	if closing then return nil end
 	local uid=uidOf(p)
 	return if currentPlayer(uid)==p and aquarium:GetAdmission(uid)then uid else nil
 end
@@ -981,7 +1012,7 @@ end)
 local function placeAvatar(p,uid,plot)
 	task.spawn(function()
 		for _=1,60 do
-			if currentPlayer(uid)~=p then return end
+			if closing or currentPlayer(uid)~=p then return end
 			local state=vehicle:GetState(uid)
 			if state and state.Phase=="Docked"and adapter:PlaceAvatar(uid,plot)then return end
 			task.wait(.1)
@@ -989,7 +1020,7 @@ local function placeAvatar(p,uid,plot)
 	end)
 end
 local function admit(p)
-	if not accepted(p)then return end
+	if closing or not accepted(p)then return end
 	local uid=uidOf(p);if uid<=0 or terminalAdmissions[uid]==p or admitting[uid]or releasing[uid]or (nextAdmission[uid]or 0)>now()then return end
 	if people[uid] and people[uid]~=p then return end
 	if QA then
@@ -1017,6 +1048,13 @@ local function admit(p)
 	admitting[uid]=true
 	task.spawn(function()
 		local ok,a=aquarium:Admit(uid)
+		if closing then
+			admitting[uid]=nil
+			if not crashRecords[uid]and not pendingDepartures[uid]and not hasDepartureWork(uid)then
+				releaseAdmission(uid,aquarium:GetAdmission(uid))
+			end
+			return
+		end
 		if currentPlayer(uid)~=p then
 			local retained=aquarium:GetAdmission(uid)
 			if retained and store:TerminalLeaseLoss(uid)then detachTerminalAdmission(uid)
@@ -1093,6 +1131,7 @@ end)
 local accum,poll,environmentTick=0,0,0
 local nextCheckpoint={};local checkpointBusy={}
 Run.Heartbeat:Connect(function(dt)
+	if closing then return end
 	vehicle:Step(dt)
 	accum+=dt;poll+=dt;environmentTick+=dt
 	if accum>=.1 then
@@ -1129,6 +1168,7 @@ Run.Heartbeat:Connect(function(dt)
 	end
 	if poll>=1 then
 		poll=0
+		for uid,record in pairs(profileReleases)do stepRelease(uid,record)end
 		for _,p in ipairs(Players:GetPlayers())do admit(p)end
 		for _,record in pairs(crashRecords)do
 			settleCrash(record)
@@ -1156,6 +1196,8 @@ Run.Heartbeat:Connect(function(dt)
 	end
 end)
 game:BindToClose(function()
+	if closing then return end
+	closing=true
 	local crashDeadline=os.clock()+10
 	while os.clock()<crashDeadline do
 		local pendingCrash=false
@@ -1168,7 +1210,6 @@ game:BindToClose(function()
 	if purchaseFinishedConnection then purchaseFinishedConnection:Disconnect()end
 	for uid,record in pairs(passAdmissions)do removePass(uid,record.Generation)end;passService:Destroy()
 	research:Destroy();environment:Destroy();metrics:Destroy();if visitorTemplates then VisitorFactory.StopMerchants(world);VisitorFactory.Stop(visitorTemplates)end;vehicle:Destroy()
-	local pending=0
 	for uid in pairs(people)do
 		local record=crashRecords[uid]
 		-- Do not release a known death as ordinary old-pod recovery if
@@ -1176,11 +1217,15 @@ game:BindToClose(function()
 		-- advertise settled cargo; complete platform failure before any
 		-- durable write remains an honest persistence limitation.
 		if (not record or record.Settled)and not hasDepartureWork(uid)then
-			pending+=1;task.spawn(function()aquarium:CancelAdmission(uid);aquarium:RetryRelease(uid);pending-=1 end)
+			releaseAdmission(uid,aquarium:GetAdmission(uid))
 		end
 	end
 	local deadline=os.clock()+20
-	while pending>0 and os.clock()<deadline do task.wait(.1)end
+	for _,record in pairs(profileReleases)do record.RetryAt=0;record.Delay=1 end
+	while (next(profileReleases)or next(admitting))and os.clock()<deadline do
+		for uid,record in pairs(profileReleases)do stepRelease(uid,record)end
+		if next(profileReleases)or next(admitting)then task.wait(.1)end
+	end
 end)
 Workspace:SetAttribute("TT_SubmarineRuntimeError",nil)
 Workspace:SetAttribute("TT_SubmarineRuntimeReady",true)

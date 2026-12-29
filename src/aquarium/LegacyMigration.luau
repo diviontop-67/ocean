@@ -6,15 +6,19 @@ M.ProfileStoreName='TempestTide_Player_v1'
 M.FishingStoreName='TempestTideFishing_v1'
 local function cloneLegacy(value)
 	local budget=20000; local bytes=0; local seen={}
+	local function chargeText(v)
+		bytes+=#v
+		if bytes>300000 then error('Legacy text exceeds safe archival budget') end
+	end
 	local function walk(v,depth)
 		budget-=1; if budget<0 or depth>32 then error('Legacy record exceeds safe archival budget') end
 		local t=type(v)
-		if t=='string' then bytes+=#v; if bytes>300000 then error('Legacy text exceeds safe archival budget') end; return v
+		if t=='string' then chargeText(v); return v
 		elseif t=='number' then if v~=v or math.abs(v)==math.huge then error('Nonfinite legacy field') end; return v
 		elseif t=='boolean' then return v
 		elseif t=='table' then
 			if seen[v] then error('Cyclic legacy field') end; seen[v]=true
-			local out={}; for k,w in pairs(v) do if type(k)~='string' and type(k)~='number' then error('Unsupported legacy key') end; if type(k)=='string' then bytes+=#k end; out[k]=walk(w,depth+1) end
+			local out={}; for k,w in pairs(v) do if type(k)~='string' and type(k)~='number' then error('Unsupported legacy key') end; if type(k)=='string' then chargeText(k) end; out[k]=walk(w,depth+1) end
 			seen[v]=nil; return out
 		end
 		error('Unsupported legacy field')

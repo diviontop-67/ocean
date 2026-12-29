@@ -103,24 +103,41 @@ local function runtimeTemplateBounds(src)
 end
 local function cloneable(x)
 	local ok,value=pcall(function()return x.Archivable end)
-	return not ok or value~=false
+	return ok and value==true
+end
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<math.huge end
+local function positiveSize(size)
+	return typeof(size)=="Vector3" and finite(size.X) and finite(size.Y) and finite(size.Z)
+		and math.min(size.X,size.Y,size.Z)>0
+end
+local function meshReference(id)
+	return type(id)=="string" and #id<=40 and id:match("^rbxassetid://[1-9]%d*$")~=nil
 end
 local function meshEvidence(x)
-	if not cloneable(x)then return false end
-	if x:IsA("MeshPart")then return true end
+	if x:IsA("MeshPart")then
+		local ok,result=pcall(function()return meshReference(x.MeshId) and positiveSize(x.MeshSize)end)
+		return ok and result==true
+	end
 	if x:IsA("SpecialMesh")then
-		local ok,result=pcall(function()return x.MeshType==Enum.MeshType.FileMesh and type(x.MeshId)=="string"and x.MeshId~=""end)
+		local ok,result=pcall(function()return x.MeshType==Enum.MeshType.FileMesh and meshReference(x.MeshId)end)
 		return ok and result==true
 	end
 	return false
 end
 local function authoredTemplate(src)
 	if not cloneable(src) or not (src:IsA("Model")or src:IsA("BasePart"))then return false end
-	if meshEvidence(src)then return true end
-	for _,d in ipairs(src:GetDescendants())do if meshEvidence(d)then return true end end
-	-- Dimensions alone cannot authenticate a registry of placeholder blocks.
-	-- Actual Studio import/content permission verification remains separate.
-	return false
+	local hasMesh=meshEvidence(src)
+	if src:IsA("MeshPart")and not hasMesh then return false end
+	for _,d in ipairs(src:GetDescendants())do
+		-- Clone silently omits unarchivable descendant hierarchies.
+		if not cloneable(d)then return false end
+		local evidence=meshEvidence(d)
+		if d:IsA("MeshPart")and not evidence then return false end
+		hasMesh=hasMesh or evidence
+	end
+	-- Neither dimensions nor a blank MeshPart authenticate imported geometry.
+	-- Actual Studio import/content permissions still require a separate witness.
+	return hasMesh
 end
 local function validateTemplate(registry,key)
 	local src=registry and registry:FindFirstChild(key)
@@ -128,7 +145,7 @@ local function validateTemplate(registry,key)
 	if not src or not expected then return false,"Missing:"..key end
 	if not authoredTemplate(src)then return false,"MissingAuthoredMesh:"..key end
 	local ok,size=pcall(runtimeTemplateBounds,src)
-	if not ok or size==nil or size.X<=0 or size.Y<=0 or size.Z<=0 then return false,"InvalidModel:"..key end
+	if not ok or not positiveSize(size) then return false,"InvalidModel:"..key end
 	local req=expected[2]-expected[1]
 	local sx,sy,sz=req.X/size.X,req.Y/size.Y,req.Z/size.Z;local ratio=(sx+sy+sz)/3
 	if math.abs(sx-ratio)>ratio*.12 or math.abs(sy-ratio)>ratio*.12 or math.abs(sz-ratio)>ratio*.12 then return false,"BoundsMismatch:"..key end
@@ -302,13 +319,13 @@ local function worldCF(slot)
 end
 local function artOrFallback(ctx,parent,key,cf,scale,fn)
 	local imported=safeTemplateClone(ctx.registry,key,parent,cf,scale)
-	if imported then ctx.imported+=1;return imported end
+	if imported then ctx.imported+=1;ctx.visualKinds[imported]=true;return imported end
 	if not ctx.allowFallback then error("AuthoredWorldAssetUnavailable:"..key) end
 	local m=model(parent,"Visual",false);m:SetAttribute("TT_ArtKey",key);m:SetAttribute("TT_AuthoredArt",false)
 	-- Keep actual planned placement metadata even in explicit native QA mode;
 	-- it is never marked imported or registered with the runtime LOD pool.
 	m:SetAttribute("TT_AssetOrigin",cf);m:SetAttribute("TT_AssetScale",scale or 1)
-	ctx.fallback+=1;fn(m)
+	ctx.fallback+=1;ctx.visualKinds[m]=false;fn(m)
 	return m
 end
 local function visitorPath(parent,rid,cf)
@@ -897,7 +914,7 @@ function Builder.Build(parent,options)
 	if not catalog and not allowFallback then return nil,"AquariumCatalogMissing" end
 	local world=model(parent,Config.WorldModelName,false)
 	world:SetAttribute("TT_OverhaulWorld",true);world:SetAttribute("WorldVersion",Config.Version)
-	local ctx={registry=registry,catalog=catalog,allowFallback=allowFallback,imported=0,fallback=0,plots={},constructionRuntime=constructionRuntime}
+	local ctx={registry=registry,catalog=catalog,allowFallback=allowFallback,imported=0,fallback=0,plots={},visualKinds={},constructionRuntime=constructionRuntime}
 	world:SetAttribute("QAVisualFallback",allowFallback==true)
 	local ok,buildError=pcall(function()
 	live[world]=ctx
@@ -966,6 +983,50 @@ end
 local function setPropertyIfChanged(x,k,value)
  if x[k]~=value then x[k]=value end
 end
+local function buildDecoration(ctx,entry,record,m)
+	local d=record.Data
+	local cf=entry.cf*CFrame.new(record.Room.Center+record.Socket.Position)*CFrame.Angles(0,math.rad(d.Rotation),0)
+	-- Only exact authored matching known decoration keys; unsupported style remains visual-only procedural plant.
+	local keys={RiverPlant="Decor_RiverPlant",ReefCoral="Decor_ReefCoral",ViewingBench="Decor_ViewingBench",GlowLamp="Decor_GlowLamp"}
+	local key=keys[d.DecorId]
+	if key then artOrFallback(ctx,m,key,cf,1,function(a)
+		if d.DecorId=="RiverPlant" then addPlant(a,cf,.75)
+		elseif d.DecorId=="ReefCoral" then
+			block(a,"CoralStand",cf,0,.16,0,1.55,.32,1.55,"Navy")
+			for i=1,4 do shape(a,"CoralStem",cf*CFrame.new((i-2.5)*.30,.78,0)*CFrame.Angles(0,0,(i-2.5)*.25),v(.3,1.05,.32),"Coral",{Shape=Enum.PartType.Ball}) end
+		elseif d.DecorId=="ViewingBench" then
+			block(a,"ViewingSeat",cf,0,.64,0,1.96,.16,.80,"Timber");block(a,"ViewingBack",cf,0,.98,.39,1.94,.60,.16,"Pearl")
+			for _,x in ipairs({-.62,.62}) do block(a,"ViewingLeg",cf,x,.30,0,.24,.6,.55,"DeepTeal") end
+		elseif d.DecorId=="GlowLamp" then
+			block(a,"LampPedestal",cf,0,.38,0,1.18,.76,1.18,"Navy")
+			shape(a,"GlowGlobe",cf*CFrame.new(0,1.50,0),v(1.14,1.08,1.14),"CyanLight",{Shape=Enum.PartType.Ball,Material=Enum.Material.Neon})
+		end
+	end) end
+end
+-- Count current live authored/fallback visual groups, not historic clones.
+local function destroyPlotVisual(ctx,root)
+	local nodes=root:GetDescendants();nodes[#nodes+1]=root
+	for _,node in ipairs(nodes)do
+		local authored=ctx.visualKinds[node]
+		if authored==true then ctx.imported-=1 elseif authored==false then ctx.fallback-=1 end
+		ctx.visualKinds[node]=nil
+	end
+	root:Destroy()
+end
+local function closeExpiredPresentation(entry,generation,catalog)
+	entry.minGeneration=generation
+	setAttributeIfChanged(entry.model,"Occupied",false)
+	setAttributeIfChanged(entry.model,"OwnerUserId",0)
+	setAttributeIfChanged(entry.model,"VisitorTarget",0)
+	setAttributeIfChanged(entry.model,"VisitorsPerMin",0)
+	setAttributeIfChanged(entry.model,"Prestige",0)
+	setPropertyIfChanged(entry.namelabel,"Text",entry.model.Name.." • AVAILABLE")
+	for _,rm in pairs(entry.roomModels)do
+		for _,tid in ipairs(Config.Rooms[rm.Name].Tanks)do
+			local tank=rm:FindFirstChild(tid);if tank then applyTankDisplay(tank,nil,catalog)end
+		end
+	end
+end
 function Builder.SetPlotState(world,dto)
 	-- ONLY server-authoritative AquariumService:GetPublicPlot DTO is supplied by central bootstrap.
 	-- No external client handler invokes this method.
@@ -976,48 +1037,102 @@ function Builder.SetPlotState(world,dto)
 	local entry=ctx.plots[dto.PlotId];if not entry then return false,"UnknownPlot" end
 	local generation=tonumber(dto.Generation);local revision=tonumber(dto.Revision) or (dto.Occupied~=true and 0 or nil)
 	if not generation or not revision or generation%1~=0 or revision%1~=0 or generation<0 or revision<0 then return false,"InvalidRevision" end
-	if generation<entry.generation or (generation==entry.generation and revision<entry.revision) then return false,"StalePlotState" end
+	if generation<(entry.minGeneration or entry.generation) or (generation==entry.generation and revision<entry.revision) then return false,"StalePlotState" end
 	local owner=tonumber(dto.OwnerUserId) or 0
 	local occupied=dto.Occupied==true and owner>0
 	local oldOwner=entry.model:GetAttribute("OwnerUserId")
 	if generation==entry.generation and oldOwner~=0 and oldOwner~=owner then return false,"OwnerGenerationMismatch" end
 	if generation==entry.generation and revision==entry.revision then return true,"Unchanged" end
-	-- First clear expired ownership's old meshes/labels before any replacement.
-	if generation~=entry.generation then
-		entry.decor:ClearAllChildren();entry.decorModels={}
-		for _,rm in pairs(entry.roomModels) do rm:Destroy() end
-		entry.roomModels={};entry.activeRooms={};entry.generation=generation
-	end
-	entry.revision=revision
+	local newGeneration=generation~=entry.generation
+	if newGeneration then closeExpiredPresentation(entry,generation,ctx.catalog)end
 	local rooms={StarterHall=true}
-	local topologyChanged=false
 	if occupied and type(dto.Rooms)=="table" then
 		for rid,value in pairs(dto.Rooms) do if value==true and Config.Rooms[rid]~=nil then rooms[rid]=true end end
 	end
-	for _,rid in ipairs(Config.RoomOrder) do
-		local unlocked=rooms[rid]==true
-		if not entry.roomModels[rid] or entry.activeRooms[rid]~=unlocked then
-			topologyChanged=true
-			if entry.roomModels[rid] then entry.roomModels[rid]:Destroy() end
-			entry.roomModels[rid]=spawnRoom(ctx,entry,rid,unlocked)
+	local valid={}
+	if occupied and type(dto.Decorations)=="table" then
+		for _,rid in ipairs(Config.RoomOrder) do
+			if rooms[rid] then
+				for _,socket in ipairs(Config.DecorationSockets(rid)) do
+					local d=dto.Decorations[socket.Id]
+					if type(d)=="table" and type(d.DecorId)=="string" and (d.Rotation==0 or d.Rotation==90 or d.Rotation==180 or d.Rotation==270) then
+						valid[socket.Id]={Data=d,Socket=socket,Room=Config.Rooms[rid]}
+					end
+				end
+			end
 		end
-		entry.activeRooms[rid]=unlocked
 	end
-	if topologyChanged then updateLocks(ctx,entry,entry.activeRooms) end
+	-- All authored art work is staged off-world. A lost/uncloneable template
+	-- cannot delete the old room or prematurely acknowledge a revision.
+	local stage=nil
+	local stagedEntry={cf=entry.cf}
+	local function stageRoot()
+		if not stage then stage=folder(nil,"PendingPlotVisuals");stagedEntry.rooms=stage end
+		return stage
+	end
+	local replacingRooms,replacingTanks,replacingDecor={},{},{}
+	local imported,fallback=ctx.imported,ctx.fallback
+	local prepared,prepareError=pcall(function()
+		for _,rid in ipairs(Config.RoomOrder) do
+			local unlocked=rooms[rid]==true
+			local old=entry.roomModels[rid]
+			local rm=old
+			if newGeneration or not old or old.Parent~=entry.rooms or entry.activeRooms[rid]~=unlocked then
+				stageRoot();rm=spawnRoom(ctx,stagedEntry,rid,unlocked)
+				replacingRooms[rid]=rm
+			end
+			if unlocked then
+				for _,tid in ipairs(Config.Rooms[rid].Tanks)do
+					if Config.Tanks[tid].Optional==true then
+						local want=occupied and type(dto.Tanks)=="table" and type(dto.Tanks[tid])=="table"
+						local tank=rm:FindFirstChild(tid);local pad=rm:FindFirstChild("OptionalTankPad_"..tid)
+						if (want and not tank) or (not want and (tank or not pad)) then
+							local roomCF=entry.cf*CFrame.new(Config.Rooms[rid].Center)
+							local nextModel=if want then buildTank(ctx,stageRoot(),tid,roomCF)else optionalPad(ctx,stageRoot(),tid,roomCF)
+							table.insert(replacingTanks,{Room=rm,Model=nextModel,OldTank=tank,OldPad=pad})
+						end
+					end
+				end
+			end
+		end
+		for id,record in pairs(valid) do
+			local old=entry.decorModels[id];local d=record.Data
+			if newGeneration or not old or old.Model.Parent~=entry.decor or old.Id~=d.DecorId or old.Rotation~=d.Rotation then
+				local m=model(stageRoot(),id,true)
+				buildDecoration(ctx,entry,record,m)
+				replacingDecor[id]={Id=d.DecorId,Rotation=d.Rotation,Model=m}
+			end
+		end
+	end)
+	if not prepared then
+		if stage then destroyPlotVisual(ctx,stage)end;ctx.imported,ctx.fallback=imported,fallback
+		return false,"PlotVisualPreparationFailed:"..tostring(prepareError)
+	end
+	if newGeneration then
+		for _,d in pairs(entry.decorModels)do destroyPlotVisual(ctx,d.Model)end;entry.decorModels={}
+		for _,rm in pairs(entry.roomModels) do destroyPlotVisual(ctx,rm) end
+		entry.roomModels={};entry.activeRooms={}
+	end
+	local topologyChanged=next(replacingRooms)~=nil
+	for _,rid in ipairs(Config.RoomOrder)do
+		local fresh=replacingRooms[rid]
+		if fresh then
+			local prior=entry.roomModels[rid];if prior then destroyPlotVisual(ctx,prior)end
+			fresh.Parent=entry.rooms;entry.roomModels[rid]=fresh
+		end
+		entry.activeRooms[rid]=rooms[rid]==true
+	end
+	for _,change in ipairs(replacingTanks)do
+		if change.OldTank then destroyPlotVisual(ctx,change.OldTank)end
+		if change.OldPad then destroyPlotVisual(ctx,change.OldPad)end
+		change.Model.Parent=change.Room
+	end
+	if topologyChanged then entry.locksDirty=true end
 	for _,rid in ipairs(Config.RoomOrder) do
 		local rm=entry.roomModels[rid]
 		if entry.activeRooms[rid] then
 			for _,tid in ipairs(Config.Rooms[rid].Tanks) do
 				local tank=rm:FindFirstChild(tid);local t=occupied and type(dto.Tanks)=="table" and dto.Tanks[tid] or nil
-				if Config.Tanks[tid].Optional==true then
-					local pad=rm:FindFirstChild("OptionalTankPad_"..tid)
-					local roomCF=entry.cf*CFrame.new(Config.Rooms[rid].Center)
-					if type(t)=="table" and not tank then
-						if pad then pad:Destroy() end;tank=buildTank(ctx,rm,tid,roomCF)
-					elseif type(t)~="table" and tank then
-						tank:Destroy();tank=nil;if not pad then optionalPad(ctx,rm,tid,roomCF) end
-					end
-				end
 				if tank then
 					if Config.Tanks[tid].SelectableWater==true and type(t)=="table" and (t.WaterType=="Freshwater" or t.WaterType=="Saltwater") then
 						setAttributeIfChanged(tank,"WaterType",t.WaterType)
@@ -1030,47 +1145,13 @@ function Builder.SetPlotState(world,dto)
 			end
 		end
 	end
-	-- Decorative socket visuals only from validated saved placements. Keep unchanged items.
-	local valid={}
-	if occupied and type(dto.Decorations)=="table" then
-		for _,rid in ipairs(Config.RoomOrder) do
-			if entry.activeRooms[rid] then
-				for _,socket in ipairs(Config.DecorationSockets(rid)) do
-					local d=dto.Decorations[socket.Id]
-					if type(d)=="table" and type(d.DecorId)=="string" and (d.Rotation==0 or d.Rotation==90 or d.Rotation==180 or d.Rotation==270) then
-						valid[socket.Id]={Data=d,Socket=socket,Room=Config.Rooms[rid]}
-					end
-				end
-			end
-		end
+	-- Staged replacements cannot erase still-valid decorations on a failed import.
+	for id,record in pairs(entry.decorModels)do
+		if not valid[id] or replacingDecor[id] then destroyPlotVisual(ctx,record.Model);entry.decorModels[id]=nil end
 	end
-	for id,record in pairs(entry.decorModels) do
-		local want=valid[id]
-		if not want or want.Data.DecorId~=record.Id or want.Data.Rotation~=record.Rotation then record.Model:Destroy();entry.decorModels[id]=nil end
-	end
-	for id,record in pairs(valid) do
-		if not entry.decorModels[id] then
-			local d=record.Data;local m=model(entry.decor,id,true)
-			local cf=entry.cf*CFrame.new(record.Room.Center+record.Socket.Position)*CFrame.Angles(0,math.rad(d.Rotation),0)
-			-- Only exact authored matching known decoration keys; unsupported style remains visual-only procedural plant.
-			local keys={RiverPlant="Decor_RiverPlant",ReefCoral="Decor_ReefCoral",ViewingBench="Decor_ViewingBench",GlowLamp="Decor_GlowLamp"}
-			local key=keys[d.DecorId]
-			if key then artOrFallback(ctx,m,key,cf,1,function(a)
-				if d.DecorId=="RiverPlant" then addPlant(a,cf,.75)
-				elseif d.DecorId=="ReefCoral" then
-					block(a,"CoralStand",cf,0,.16,0,1.55,.32,1.55,"Navy")
-					for i=1,4 do shape(a,"CoralStem",cf*CFrame.new((i-2.5)*.30,.78,0)*CFrame.Angles(0,0,(i-2.5)*.25),v(.3,1.05,.32),"Coral",{Shape=Enum.PartType.Ball}) end
-				elseif d.DecorId=="ViewingBench" then
-					block(a,"ViewingSeat",cf,0,.64,0,1.96,.16,.80,"Timber");block(a,"ViewingBack",cf,0,.98,.39,1.94,.60,.16,"Pearl")
-					for _,x in ipairs({-.62,.62}) do block(a,"ViewingLeg",cf,x,.30,0,.24,.6,.55,"DeepTeal") end
-				elseif d.DecorId=="GlowLamp" then
-					block(a,"LampPedestal",cf,0,.38,0,1.18,.76,1.18,"Navy")
-					shape(a,"GlowGlobe",cf*CFrame.new(0,1.50,0),v(1.14,1.08,1.14),"CyanLight",{Shape=Enum.PartType.Ball,Material=Enum.Material.Neon})
-				end
-			end) end
-			entry.decorModels[id]={Id=d.DecorId,Rotation=d.Rotation,Model=m}
-		end
-	end
+	for id,record in pairs(replacingDecor)do record.Model.Parent=entry.decor;entry.decorModels[id]=record end
+	if stage then stage:Destroy()end
+	if entry.locksDirty then updateLocks(ctx,entry,entry.activeRooms);entry.locksDirty=nil end
 	setAttributeIfChanged(entry.model,"OwnerUserId",occupied and owner or 0)
 	setAttributeIfChanged(entry.model,"PlotGeneration",generation);setAttributeIfChanged(entry.model,"PlotRevision",revision);setAttributeIfChanged(entry.model,"Occupied",occupied)
 	setAttributeIfChanged(entry.model,"VisitorTarget",occupied and math.clamp(math.floor(tonumber(dto.VisibleVisitorTarget) or 0),0,8) or 0)
@@ -1080,6 +1161,7 @@ function Builder.SetPlotState(world,dto)
 	local ownerName=occupied and tostring(dto.Name or "My Aquarium") or "AVAILABLE"
 	setPropertyIfChanged(entry.namelabel,"Text",dto.PlotId.." • "..string.sub(ownerName,1,42))
 	setAttributeIfChanged(world,"AuthoredVisualCount",ctx.imported);setAttributeIfChanged(world,"NativeFallbackCount",ctx.fallback)
+	entry.generation=generation;entry.minGeneration=generation;entry.revision=revision
 	return true
 end
 

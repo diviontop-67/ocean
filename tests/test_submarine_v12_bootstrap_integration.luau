@@ -113,7 +113,8 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture,terrainRequest
  local buildCalls,dataCalls,terrainCalls=0,0,0
  local damageHook,encounterInstance,encounterOptions,motionInstance,metricsInstance,passInstance,aquariumInstance,captureInstance,researchInstance
  local privateBuilds,cosmeticRefreshes,plotUpdates=0,0,0
- local afterUnload
+ local afterUnload,holdNextWrite
+ local admitCount=0
  -- Explicit test-only positive account IDs and in-memory platform responses
  -- exercise private settled-status publication; the actual QA bootstrap's
  -- platform guard still prevents any real lookup or accepted native prompt.
@@ -128,6 +129,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture,terrainRequest
  local StoreFixture={StoreName=Store.StoreName,new=function(opts)
   backend=opts.Backend;local update=backend.UpdateAsync
   backend.UpdateAsync=function(self,key,fn)
+    if holdNextWrite then holdNextWrite(key)end
    if outage[key]then error("fixture persistence temporarily unavailable")end
    local wroteCapture,wroteDecision=false,false
    local result=update(self,key,function(old)
@@ -188,6 +190,8 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture,terrainRequest
  end}
  local AquariumFixture={SamePublicPlot=Aquarium.SamePublicPlot,new=function(opts)
   local a=Aquarium.new(opts);aquariumInstance=a
+  local realAdmit=a.Admit
+  function a:Admit(...)admitCount+=1;return realAdmit(self,...)end
   local read=a.GetOwnerState
   function a:GetOwnerState(uid)privateBuilds+=1;return read(self,uid)end
   local realUnload=a.Unload
@@ -234,8 +238,12 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture,terrainRequest
  }})
  local success,err=pcall(chunk)
  return {Ok=success,Error=err,ActualWorld=actualWorld,TerrainPreflightCalls=terrainCalls,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,Metrics=metricsInstance,PassService=passInstance,PurchaseMock=purchaseMock,
-  Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,Aquarium=aquariumInstance,Capture=captureInstance,Research=researchInstance,
+  Step=step,Spawn=tasks.spawn,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,Aquarium=aquariumInstance,Capture=captureInstance,Research=researchInstance,
   Counts=function()return privateBuilds,cosmeticRefreshes,plotUpdates end,
+  Admits=function()return admitCount end,
+  HoldNextWrite=function(uid,seconds)holdNextWrite=function(key)
+   if key=="User_"..uid then holdNextWrite=nil;tasks.wait(seconds)end
+  end end,
   SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
   AfterNextUnload=function(fn)afterUnload=fn end,
   LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
@@ -1034,4 +1042,38 @@ check(partialTerrain.Ok and partialTerrain.TerrainPreflightCalls==0 and partialT
 check(partialTerrain.ActualWorld:GetAttribute("TT_TerrainAdmissionActive")==false and partialTerrain.ActualWorld:GetAttribute("RadialGeometryReady")==true and partialTerrain.Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true,"partial optional preflight preserves normal old world bootstrap")
 check(partialTerrain.ActualWorld:GetAttribute("TT_TerrainCandidateDigest")==nil and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightVisualNodes")==0 and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightProxyNodes")==0 and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightSourcePassed")==false,"failed current preflight clears stale diagnostic proof")
 partialTerrain.Services.Close()
+-- PlayerRemoving must not abandon a real profile because an outage
+-- outlived eight retries. No same-server rejoin is needed for release.
+for _,child in ipairs(nativeWorldRoot:GetChildren())do child:Destroy()end
+do
+ local f=fixture(true,6,false);check(f.Ok,tostring(f.Error))
+ local leaving,other=f.Players.Players[1],f.Players.Players[2]
+ local uid,otherUid=leaving:GetAttribute("TT_V12OwnerKey"),other:GetAttribute("TT_V12OwnerKey")
+ local generation=f.Aquarium:GetAdmission(uid).Generation
+ local otherToken=f.Durable(otherUid).SessionLock.Token
+ f.SetOutage(uid,true)
+ f.Players.PlayerRemoving:Fire(leaving);rawset(leaving,"_parent",nil);table.remove(f.Players.Players,1)
+ for _=1,24 do f.Step(1)end
+ check(f.Aquarium:GetAdmission(uid)==nil and f.Aquarium.Leaving[uid]==generation,"plot released while profile awaits its own backend")
+ f.SetOutage(uid,false)
+ for _=1,65 do f.Step(1);if f.Aquarium.Leaving[uid]==nil then break end end
+ check(f.Aquarium.Leaving[uid]==nil and f.Aquarium.Store.Entries[uid]==nil and f.Durable(uid).SessionLock==nil,"recovered disconnected profile retires without same-server rejoin")
+ check(f.Durable(otherUid).SessionLock.Token==otherToken and f.Motion:GetState(otherUid)~=nil,"unaffected active owner retains lease and carrier")
+ -- Hold a real server shutdown open with an outstanding ordinary release.
+ local stillPresent=f.Players.Players[1];local heldUid=stillPresent:GetAttribute("TT_V12OwnerKey")
+ f.SetOutage(heldUid,true)
+ f.HoldNextWrite(heldUid,4)
+ local admits=f.Admits()
+ local closeDone=false
+ f.Spawn(function()f.Services.Close();closeDone=true end)
+ f.Step(2)
+ check(not closeDone and f.Aquarium.Leaving[heldUid]~=nil,"shutdown waits for its pending release")
+ check(f.Admits()==admits,"no new admission attempts during yielding final store write")
+ for _,p in ipairs(f.Players.Players)do
+  local key=p:GetAttribute("TT_V12OwnerKey");if key then check(f.Aquarium:GetAdmission(key)==nil,"heartbeat cannot re-admit a present owner during shutdown")end
+ end
+ f.SetOutage(heldUid,false)
+ for _=1,40 do f.Step(1);if closeDone then break end end
+ check(closeDone and f.Aquarium.Leaving[heldUid]==nil and f.Durable(heldUid).SessionLock==nil,"bounded shutdown drain releases exact recovered token")
+end
 print(string.format("V1.2 ACTUAL BOOTSTRAP: %d checks; exact guards, QA native world, genuine first loop, crash/escrow/rejoin/Recover, six concurrent owners + stale rejection",checks))

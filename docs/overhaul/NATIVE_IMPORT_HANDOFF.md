@@ -5,14 +5,30 @@ branch's provisional art contracts and the user's approved title sources are
 separate from the full local authoring workspace. No new Roblox asset ID is
 invented and no upload/publish is implied.
 
-The selected source branch now carries the actual approved local 78 cue
-audio bank and one exploration theme, 19 original VFX PNGs, six previously
-authored water-effect geometry files (including LOD1), and eight
-material-only revised seabed GLBs. All remain unregistered source files.
-Remaining complete fleet, world, title hero and creature art belongs to the
-separate authorized full-art workspace; source and raw-file checks do not
-prove actual Studio import, runtime permissions or native rendering.
+## What is actually in this checkout
 
+- The [approved creature handoff](CREATURE_ART_NATIVE_HANDOFF.md) covers 24
+  genuine sculpts/LOD files in `art/ocean_checkpoint_02/creatures`: 21 current
+  canonical variants (seven species × three) plus three source-only zebra
+  variants. The previously reported 15 missing files described an older
+  provisional folder layout, not the current source inventory.
+- [Aquarium and island checkpoint 10](../../art/ocean_checkpoint_10/README.md)
+  records 34 source families/systems, 884 individual purchase-piece bindings
+  and 1,628 GLB files, including 22 proof-only GLBs. The assembled aquarium
+  cutaway is not a native title template or evidence that 884 pieces were
+  bought, loaded or rendered in Studio.
+- The [reef](../../art/ocean_checkpoint_11/README.md),
+  [marine/river](../../art/ocean_checkpoint_12/README.md) and
+  [deep/open-ocean](../../art/ocean_checkpoint_13/README.md) checkpoints
+  contain 15 + 14 + 13 additional fish families: 126 skinned GLBs with
+  882 authored source clips across the three LODs. These are **not** extra
+  active species or native templates; do not auto-register them.
+- The checkout also includes the original local 78-cue bank and exploration
+  theme, 19 selected VFX PNGs, six water-effect GLBs and eight revised
+  seabed GLBs. Local bytes do not establish Roblox permission or playback.
+- Runtime template paths below describe required Studio Instances, not files
+  to invent or rename. A reviewed source file, an assembled art proof, or a
+  successful raw preflight is not a MeshId, native import, or visual approval.
 
 ## Safe private setup
 - A new **private experience/universe** (not another place of the original
@@ -71,8 +87,17 @@ ReplicatedStorage
   `tools/audit_v12_native_assets.py --root <full-art-root>` additionally
   independently reads actual GLB scene/index/accessor/animation and image
   bytes, real skin weights, world bounds and local media hashes. No network.
-  Provisional strict preflight presently has 15 missing creature GLBs;
-  native appearance, materials, moderation and permissions unverified.
+  To audit this checkout directly, run
+  `python -B tools/audit_v12_native_assets.py --root .`; use
+  `--require-complete` when unresolved native blockers must fail the command.
+  The checked-in source has no full-world/outfit manifests at those authoring
+  paths. Missing required manifests/models are reported individually without
+  discarding other checked assets; corrupt present inputs are errors. The
+  canonical creature fallback checks only exact approved names and source
+  hashes. There is no generic filename search and no promotion of inactive
+  fish or aquarium pieces. Optional outfit assets remain optional. Source
+  appearance, actual native materials, moderation and permissions remain
+  unverified in Studio.
 - Import local original SFX WAVs and VFX PNGs only after approval. Use
   actual registered Roblox IDs and verified permission; set
   `TT_VerifiedCue` on real Sound and `TT_VerifiedVFX` on actual texture only

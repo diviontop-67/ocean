@@ -63,23 +63,69 @@ local function matchesCarrier(model,folder,s)
 		and model:GetAttribute("TT_V12Generation")==s.Generation
 		and model:GetAttribute("TT_V12FrameId")==s.FrameId
 end
-function Client:getModel()
-	local s=self.State
-	if not s or (self.RuntimeCurrent and not self.RuntimeCurrent()) then return nil end
-	local folder=self.World:FindFirstChild("V12Submarines")
-	if not folder or folder.Parent~=self.World then self.Model=nil;self.Root=nil;return nil end
-	if matchesCarrier(self.Model,folder,s)and self.Root and self.Root.Parent==self.Model
-		and self.Model:FindFirstChild("SubRoot")==self.Root and self.Root:IsA("BasePart")then return self.Model,self.Root end
-	self.Model=nil;self.Root=nil
-	local match=nil
-	for _,model in ipairs(folder:GetChildren())do
-		if matchesCarrier(model,folder,s)then
-			if match then return nil end -- ambiguous arrival, never choose an arbitrary carrier
-			match=model
+-- Positive AND ambiguous/absent identity lookups are cached until folder
+-- membership, any carrier identity or the authoritative selection changes.
+-- A late twin must invalidate a warm hit just as it would a cold lookup.
+local ID_ATTRS={"TT_V12VehicleId","TT_V12OwnerUserId","TT_V12Generation","TT_V12FrameId"}
+function Client:_watchFleet(folder)
+	if self.CarrierFolder==folder then return end
+	for _,connection in ipairs(self.FleetConnections or {})do connection:Disconnect()end
+	for _,group in pairs(self.CarrierConnections or {})do
+		for _,connection in ipairs(group)do connection:Disconnect()end
+	end
+	self.CarrierFolder=folder;self.FleetConnections={};self.CarrierConnections={}
+	self.CarrierLookup=nil;self.Model=nil;self.Root=nil
+	-- Native folders have both events. Non-event transports never cache.
+	self.ObservableFleet=folder~=nil and folder.ChildAdded~=nil and folder.ChildRemoved~=nil
+	if not self.ObservableFleet then return end
+	local function dirty()if self.CarrierFolder==folder then self.CarrierLookup=nil end end
+	local function watch(model)
+		if self.CarrierFolder~=folder or model.Parent~=folder or not model:IsA("Model")or self.CarrierConnections[model]then return end
+		dirty()
+		local group={}
+		self.CarrierConnections[model]=group
+		if not model.GetAttributeChangedSignal then self.ObservableFleet=false;return end
+		for _,key in ipairs(ID_ATTRS)do
+			group[#group+1]=model:GetAttributeChangedSignal(key):Connect(dirty)
 		end
 	end
+	self.FleetConnections[1]=folder.ChildAdded:Connect(watch)
+	self.FleetConnections[2]=folder.ChildRemoved:Connect(function(model)
+		if self.CarrierFolder~=folder then return end
+		local group=self.CarrierConnections[model]
+		if group then
+			dirty()
+			for _,connection in ipairs(group)do connection:Disconnect()end
+			self.CarrierConnections[model]=nil
+		end
+	end)
+	for _,model in ipairs(folder:GetChildren())do watch(model)end
+end
+function Client:getModel()
+	local s=self.State
+	if not s or (self.RuntimeCurrent and not self.RuntimeCurrent())then self:_watchFleet(nil);return nil end
+	local folder=self.World:FindFirstChild("V12Submarines")
+	if folder and folder.Parent~=self.World then folder=nil end
+	self:_watchFleet(folder)
+	if not folder then return nil end
+	local cached=self.CarrierLookup
+	if not cached or cached.VehicleId~=s.VehicleId or cached.OwnerUserId~=s.OwnerUserId
+		or cached.Generation~=s.Generation or cached.FrameId~=s.FrameId
+		or (cached.Match and not matchesCarrier(cached.Match,folder,s))then
+		local match=nil
+		for _,model in ipairs(folder:GetChildren())do
+			if matchesCarrier(model,folder,s)then
+				if match then match=nil;break end
+				match=model
+			end
+		end
+		cached={VehicleId=s.VehicleId,OwnerUserId=s.OwnerUserId,Generation=s.Generation,FrameId=s.FrameId,Match=match}
+		if self.ObservableFleet then self.CarrierLookup=cached end
+	end
+	local match=cached.Match
 	local root=match and match:FindFirstChild("SubRoot")
 	if root and root.Parent==match and root:IsA("BasePart")then self.Model=match;self.Root=root;return match,root end
+	self.Model=nil;self.Root=nil
 	return nil
 end
 function Client:getReadyRoot()
@@ -538,10 +584,10 @@ function Client:start()
 	end)
 end
 function Client:destroy()
-	if not self.Started then return end
+	if not self.Started then self:_watchFleet(nil);return end
 	self:_clear(true);self.MapHeld={};self.CommandHeld={};self.Started=false;self:_restoreTouchControls()
 	for _,c in ipairs(self.Connection)do c:Disconnect()end;self.Connection={}
 	if self.RenderName then self.Run:UnbindFromRenderStep(self.RenderName)end
-	self.Camera:destroy()
+	self:_watchFleet(nil);self.Camera:destroy()
 end
 return Client

@@ -24,6 +24,7 @@ local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MenuSceneConfig = require(script.Parent.MenuSceneConfig)
+local MenuTheme = require(script.Parent.MenuTheme)
 
 local ORIGIN = MenuSceneConfig.ORIGIN
 local Palette = MenuSceneConfig.Palette
@@ -1096,9 +1097,7 @@ end
 -- Whole Model clone; preserve separate aquarium/vehicle parts and authored
 -- SurfaceAppearance rather than the legacy first-mesh-only import helper.
 local function cloneOverhaulHero(stats: Stats, cfg: any, parent: Instance): Model?
-	local root = ReplicatedStorage:FindFirstChild("TempestTide")
-	local namespace = root and root:FindFirstChild("V12")
-	local template = ReplicatedStorage:FindFirstChild(cfg.ModelName) or (namespace and namespace:FindFirstChild(cfg.ModelName,true))
+	local template = MenuTheme.resolveTitleHero(ReplicatedStorage, cfg.ModelName)
 	if not template or not (template:IsA("Model") or template:IsA("BasePart")) then
 		warn("[MenuSceneBuilder] V1.2 hero template not imported: " .. cfg.ModelName)
 		return nil

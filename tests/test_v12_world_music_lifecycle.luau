@@ -123,15 +123,27 @@ eq(waitingGui:GetAttribute("TT_SubmarineClientReady"),nil);stopWaiting();joined,
 local menuSource=fs.readFile("src/menu/MenuExperience.client.luau")
 i=assert(menuSource:find("local function fireVoyage()",1,true))
 j=assert(menuSource:find("\n\tif audio ~= nil then",i,true)) -- next non-indented branch
-local early=menuSource:sub(i,j-1).."\nend\nreturn fireVoyage"
-local handoff=r.Instance.new("Folder");local releases=0;local fires=0
+local releaseStart=assert(menuSource:find("local function releaseTitleObservers()",1,true))
+local releaseEnd=assert(menuSource:find("\nscript.Destroying:Connect(releaseTitleObservers)",releaseStart,true))
+-- Include the actual title lifecycle helper, not a no-op stub, so the
+-- isolated handoff fixture retains the real cleanup ordering.
+local early=menuSource:sub(releaseStart,releaseEnd-1).."\n"..menuSource:sub(i,j-1).."\nend\nreturn fireVoyage"
+local handoff=r.Instance.new("Folder");local releases=0;local fires=0;local disconnectedTitles=0
+local cloud=r.Instance.new("Clouds");cloud.Enabled=false;cloud.Parent=handoff
+local titleConnections={{Disconnect=function()disconnectedTitles+=1 end}}
+local titleClouds={[cloud]=true}
 ws:SetAttribute("StormMenuActive",true);ws:SetAttribute("MenuAudioActive",true)
 local actualEarly=luau.load(early,{environment={
  Workspace=ws,handoffFolder=handoff,voyaging=false,menu=nil,sceneController=nil,
+ titleConnections=titleConnections,titleClouds=titleClouds,
  audio={destroy=function()releases+=1;ws:SetAttribute("MenuAudioActive",false)end},
  setStage=function()end,stopStormVfx=function()end,destroyStormVfx=function()end,
- voyageEvent={Fire=function()check(ws:GetAttribute("MenuAudioActive")==false);check(ws:GetAttribute("StormMenuActive")==false);fires+=1 end},
+ voyageEvent={Fire=function()
+  check(ws:GetAttribute("MenuAudioActive")==false);check(ws:GetAttribute("StormMenuActive")==false)
+  eq(disconnectedTitles,1);check(cloud.Enabled);eq(next(titleConnections),nil);eq(next(titleClouds),nil)
+  fires+=1
+ end},
 }})()
-actualEarly();eq(releases,1);eq(fires,1);eq(handoff:GetAttribute("VoyageStarted"),true);actualEarly();eq(releases,1);eq(fires,1)
+actualEarly();eq(releases,1);eq(fires,1);eq(handoff:GetAttribute("VoyageStarted"),true);actualEarly();eq(releases,1);eq(fires,1);eq(disconnectedTitles,1);check(cloud.Enabled)
 handoff:Destroy();p:Destroy();players:Destroy();ws:Destroy()
 print("Actual client binding/title fallback + independent lifecycle total: "..n.." checks passed")

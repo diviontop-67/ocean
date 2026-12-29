@@ -411,13 +411,12 @@ function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { 
 end
 
 local function appendTemplateContent(out: { any }, seenMap: { [string]: boolean })
-    local tide = ReplicatedStorage:FindFirstChild("TempestTide")
-    local v12 = tide and tide:FindFirstChild("V12")
-    local registry = v12 and v12:FindFirstChild("Templates")
     for _, templateName in ipairs(MenuBootLoader.TemplateNames) do
-        local template = ReplicatedStorage:FindFirstChild(templateName)
-        if not template and registry and (templateName == "MenuGuppyModel" or templateName == "MenuAquariumModel") then
-            template = registry:FindFirstChild(templateName)
+        local template
+        if templateName == "MenuGuppyModel" or templateName == "MenuAquariumModel" then
+            if Theme.resolveTitleHero then template = Theme.resolveTitleHero(ReplicatedStorage, templateName) end
+        else
+            template = ReplicatedStorage:FindFirstChild(templateName)
         end
         if template ~= nil then
             MenuBootLoader.collectContent(template, out, seenMap)
@@ -1754,6 +1753,17 @@ local function v12ArrivalMessage(runtimeError: any, admissionError: any, clientE
 	return "Your aquarium is still connecting. Waiting for a safe admission…"
 end
 
+local function v12ArrivalReady(): boolean
+	local p = Players.LocalPlayer
+	local pg = p and p:FindFirstChildOfClass("PlayerGui")
+	return Workspace:GetAttribute("TT_SubmarineRuntimeReady") == true
+		and Workspace:GetAttribute("TT_SubmarineRuntimeError") == nil
+		and Workspace:FindFirstChild("TempestTideV12World") ~= nil
+		and p ~= nil and type(p:GetAttribute("TT_SubmarinePhase")) == "string"
+		and pg ~= nil and pg:GetAttribute("TT_SubmarineClientReady") == true
+		and Workspace:GetAttribute("StormMenuActive") ~= true
+end
+
 local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boolean?)
 	if ctrl == nil or ctrl._destroyed then
 		return
@@ -1772,18 +1782,20 @@ local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boo
 	-- An explicit V1.2 runtime error or uncompleted profile admission must
 	-- not look like the old generic timeout -> Ready fade. Leave an honest
 	-- error and recover naturally if a slow lease/assets later become ready.
-	if didTimeout and ctrl._arrivalMode=="Game"and Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"then
-		local function actualReady(): boolean
-			local p=Players.LocalPlayer;local pg=p and p:FindFirstChildOfClass("PlayerGui")
-			return Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true
-				and Workspace:FindFirstChild("TempestTideV12World")~=nil
-				and p~=nil and type(p:GetAttribute("TT_SubmarinePhase"))=="string"
-				and pg~=nil and pg:GetAttribute("TT_SubmarineClientReady")==true
-				and Workspace:GetAttribute("StormMenuActive")~=true
-		end
-		if not actualReady()then
+	local v12Game = ctrl._arrivalMode == "Game" and Workspace:GetAttribute("TT_GameplayExperience") == "SubmarineV12"
+	if v12Game then
+		-- Content preload, queue settling and the last presentation frame can
+		-- all yield after admission was observed. Check again immediately
+		-- before exposing gameplay on normal completion as well as timeout.
+		task.wait(0.04)
+		if ctrl._destroyed then return end
+		if not v12ArrivalReady() then
+			if not didTimeout then
+				ctrl._gateReason = "blocked:submarine-admission-changed"
+				ctrl._finishReason = "admission-pending"
+			end
 			ctrl._allowComplete=false;ctrl._contentGateReady=false;ctrl._statusLocked=false
-			setTelemetry(ctrl,"LoadingGateTimedOut",true);setTelemetry(ctrl,"LoadingGateReason",ctrl._gateReason)
+			setTelemetry(ctrl,"LoadingGateTimedOut",didTimeout);setTelemetry(ctrl,"LoadingGateReason",ctrl._gateReason)
 			setPhase(ctrl,"error","submarine-runtime-unavailable")
 			local function message(): string
 				local localPlayer=Players.LocalPlayer
@@ -1796,13 +1808,13 @@ local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boo
 			if not ctrl._v12RecoveryPending then
 				ctrl._v12RecoveryPending=true
 				task.spawn(function()
-					while not ctrl._destroyed and not actualReady()do
+					while not ctrl._destroyed and not v12ArrivalReady()do
 						local nextMessage=message()
 						if nextMessage~=lastMessage then lastMessage=nextMessage;setStatus(ctrl,lastMessage,true)end
 						task.wait(.5)
 					end
 					ctrl._v12RecoveryPending=false
-					if not ctrl._destroyed and actualReady()then completeGateAndFade(ctrl,"submarine-ready-late",false)end
+					if not ctrl._destroyed and v12ArrivalReady()then completeGateAndFade(ctrl,"submarine-ready-late",false)end
 				end)
 			end
 			return
@@ -1827,7 +1839,7 @@ local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boo
 	if ctrl._destroyed then
 		return
 	end
-	task.wait(0.04)
+	if not v12Game then task.wait(0.04) end
 	if ctrl._destroyed then
 		return
 	end
@@ -1869,15 +1881,12 @@ local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean
 	if Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12" then
 		setPhase(ctrl,"world-ready","waiting-submarine-world")
 		setStatus(ctrl,"Preparing your aquarium and submarine…",true)
-		local player=Players.LocalPlayer
 		local world: Instance?=nil
 		while not ctrl._destroyed and remaining()>0 do
-			world=Workspace:FindFirstChild("TempestTideV12World")
-			local pg=player and player:FindFirstChildOfClass("PlayerGui")
-			if world and Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true
-				and player and type(player:GetAttribute("TT_SubmarinePhase"))=="string"
-				and pg and pg:GetAttribute("TT_SubmarineClientReady")==true
-				and Workspace:GetAttribute("StormMenuActive")~=true then break end
+			if v12ArrivalReady() then
+				world = Workspace:FindFirstChild("TempestTideV12World")
+				break
+			end
 			if Workspace:GetAttribute("TT_SubmarineRuntimeError")~=nil then return "submarine-runtime-unavailable",true end
 			task.wait(.1)
 		end

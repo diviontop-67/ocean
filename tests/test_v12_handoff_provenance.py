@@ -1,0 +1,36 @@
+"""Check actual handoff bytes, old ledger identity and strict failure cases."""
+from pathlib import Path
+from unittest.mock import patch
+
+from helpers import handoff_successor as handoff
+
+root = Path(__file__).resolve().parents[1]
+rows = handoff.read_successor(root)
+for path in ("src/aquarium/LegacyMigration.luau", "src/aquarium/ProfileStore.luau",
+             "tests/test_v12_handoff_deployment_boundaries.luau"):
+    row = rows[path]
+    data = (root / path).read_bytes()
+    assert handoff.predecessor(rows, path, *handoff.measured(data)) == (row["BaseSHA256"], row["BaseBytes"])
+    if row["BaseSHA256"] is not None:
+        assert handoff.current(rows, path, {"SHA256": row["BaseSHA256"], "Bytes": row["BaseBytes"]}) == row
+    try:
+        handoff.predecessor(rows, path, row["SHA256"], row["Bytes"]+1)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError(f"Wrong postimage length accepted: {path}")
+
+for path in (handoff.PREVIOUS_LEDGER, handoff.OLD_HELPER, handoff.LEDGER,
+             "src/aquarium/LegacyMigration.luau", "tests/test_v12_handoff_deployment_boundaries.luau"):
+    original = handoff.read_file
+    def altered(root_, name):
+        data = original(root_, name)
+        return data+b"\n" if name == path else data
+    with patch.object(handoff, "read_file", altered):
+        try:
+            handoff.read_successor(root)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError(f"Changed bytes accepted: {path}")
+print("PASS exact handoff successor; immediate and older source preimages, live postimages and immutable ledger tamper negatives")
