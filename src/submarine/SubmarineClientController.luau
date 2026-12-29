@@ -184,10 +184,10 @@ function Client:_restoreMouse()
 	end
 	self.MouseMode=nil;self.MousePrevious=nil;self.MouseDelta=Vector2.zero
 end
-function Client:_clear(release)
+function Client:_clear(release,remapping)
 	-- Polling a held stick after a modal closes or focus returns must not
 	-- resume thrust. Require the same neutral sample as streaming recovery.
-	if release and self.Input.GamepadEnabled then self.PadNeedsNeutral=true end
+	if release and not remapping and self.Input.GamepadEnabled then self.PadNeedsNeutral=true end
 	self.Sources={};self.MouseDelta=Vector2.zero;self.Touches={};self.PinchDistance=nil;self:_restoreMouse()
 	local s=self.State
 	if release and s and ACTIVE[s.Phase]and not self.ReleaseLatch then
@@ -268,7 +268,7 @@ function Client:setControlBindings(map,preset)
 	-- A saved remap may arrive while its new key is physically held for
 	-- the binding dialog. Wait for release before the first map toggle.
 	self:_latchMappedKey();self:_latchCommandKeys()
-	self:_clear(true);return true
+	self:_clear(true,true);return true
 end
 function Client:_latchMappedKey()
 	local name=self.Bindings.Map

@@ -384,6 +384,10 @@ ART13_ROPE_PROOF_PATH='art/ocean_checkpoint_13/ocean_import_readiness/Independen
 ART13_OWNER_MANIFESTS={'art/ocean_checkpoint_13/deep_sea_specialty/DEEP_SEA_SIX_ACTUAL_SOURCE_DELIVERY_MANIFEST.json': '772cdc0cad99e887a577aed77dc10d40cb8fdcd2906e2674d26369af4ff015d5', 'art/ocean_checkpoint_13/open_ocean_fish_helm/reports/HELM_MARINE_FISH_FINAL_DELIVERY_MANIFEST.json': '4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e', 'art/ocean_checkpoint_13/open_ocean_fish_helm_repo_safe/HELM_MARINE_REPO_SAFE_TRANSFER_189.json': '84d9149cd421e8ba65edd203bcfdb7b82e6a1e93ac8a3c3939345f68dc0d97c3'}
 ART13_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_13_SUCCESSOR_MANIFEST.json').read_text())
 
+from helpers import runtime_successor as runtime
+RUNTIME_ROWS = runtime.read_successor(ROOT)
+
+
 def art13_verify_deltas(doc,override=None):
     assert doc['BaseCommit']==ART13_BASE and doc['HistoricalArt12SuccessorSHA256']==ART13_PRIOR_ART12_SHA
     assert digest((ROOT/'docs/overhaul/ART_CHECKPOINT_12_SUCCESSOR_MANIFEST.json').read_bytes())==ART13_PRIOR_ART12_SHA
@@ -393,13 +397,14 @@ def art13_verify_deltas(doc,override=None):
     for p,r in by.items():
         assert (r['BaseSHA256'],r['BaseBytes'])==(ART13_TEST_BASE[p]['SHA256'],ART13_TEST_BASE[p]['Bytes']) and r['Reason'] and r['SHA256']!=r['BaseSHA256'],p
         data=override[p]if override and p in override else(ROOT/p).read_bytes()
-        assert (digest(data),len(data))==(r['SHA256'],r['Bytes']),p
+        expected=runtime.current(RUNTIME_ROWS,p,r)
+        assert (digest(data),len(data))==(expected['SHA256'],expected['Bytes']),p
     return by
 ART13_VERIFIER=art13_verify_deltas(ART13_DOC)
 def art13_current(path,old):
     if path not in ART13_VERIFIER:return old
     row=ART13_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
-    return row
+    return runtime.current(RUNTIME_ROWS,path,row)
 
 
 def art12_verify_deltas(doc,override=None):
@@ -454,7 +459,7 @@ def art10_verify_deltas(doc,override=None):
     return by
 ART10_VERIFIER=art10_verify_deltas(ART10_DOC)
 def art10_current(path,old):
-    if path not in ART10_VERIFIER:return old
+    if path not in ART10_VERIFIER:return runtime.current(RUNTIME_ROWS,path,old)
     row=ART10_VERIFIER[path]
     assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
     return art11_current(path,row)
@@ -506,7 +511,7 @@ def exact_multifish(doc,override=None):
     return rows
 MULTI_ROWS=exact_multifish(MULTI_DOC)
 def multi_current(path,old):
-    if path not in MULTI_ROWS:return old
+    if path not in MULTI_ROWS:return runtime.current(RUNTIME_ROWS,path,old)
     row=MULTI_ROWS[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
     return art10_current(path,row)
 
@@ -847,11 +852,13 @@ verify_art10_current_authoring_associations()
 
 ART09_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART09_PREFIX)}
 ART08_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART08_PREFIX)}
-def art09_tree(paths,construction_preimage=False,multi_preimage=False):
+def art09_tree(paths,construction_preimage=False,multi_preimage=False,*,live=False):
     total=count=0;h=hashlib.sha256()
     for p in sorted(paths,key=lambda q:q.relative_to(ROOT).as_posix()):
         assert p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT)
         data=p.read_bytes();name=p.relative_to(ROOT).as_posix();sha,n=digest(data),len(data)
+        if not live:
+            sha,n=runtime.predecessor(RUNTIME_ROWS,name,sha,n)
         if (construction_preimage or multi_preimage)and name in MULTI_ROWS:
             row=MULTI_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
             if row['BaseSHA256'] is None:continue
@@ -866,6 +873,7 @@ def art09_visible(directory):
     return [p for p in (ROOT/directory).rglob('*') if p.is_file() and not ('__pycache__' in p.parts and p.suffix=='.pyc')]
 assert art09_tree(art09_visible('src'),True)==ART09_BASE_SOURCE==CONSTRUCTION_BASE_SOURCE
 assert art09_tree(art09_visible('src'),multi_preimage=True)==CONSTRUCTION_POST_SOURCE==MULTI_BASE_SOURCE
+assert art09_tree(art09_visible('src'),live=True)['SHA256']==runtime.SOURCE_TREE_SHA256
 assert art09_tree(art09_visible('src'))==MULTI_POST_SOURCE
 assert art09_tree(art09_visible('assets'))==ART09_BASE_ASSET==CONSTRUCTION_BASE_ASSET
 assert art09_tree(art09_visible('archive')+[ROOT/p for p in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==ART09_BASE_EXTRA==CONSTRUCTION_BASE_EXTRA
@@ -1219,7 +1227,8 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             row=ART12_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
         if path in ART13_VERIFIER:
             row=ART13_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(sha,n),path;sha,n=row['SHA256'],row['Bytes']
-        assert digest(data)==sha and len(data)==n,path
+        expected=runtime.current(RUNTIME_ROWS,path,{'SHA256':sha,'Bytes':n})
+        assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
     assert set(deltas)<=set(selected)

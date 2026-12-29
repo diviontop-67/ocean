@@ -173,7 +173,8 @@ function Camera:update(dt,state,root,frame,_targetPosition,presentation)
 		if not ok then
 			self.Position=clear;renderPosition=clear
 		elseif corrected~=renderPosition then
-			self.Position=corrected;renderPosition=corrected
+			-- Keep transient shake and its collision correction out of the smoothing history.
+			renderPosition=corrected
 		end
 	end
 	-- Keep the base camera/clearance, orbit, FOV and damage translation

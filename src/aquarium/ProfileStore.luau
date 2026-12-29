@@ -39,7 +39,9 @@ function S:_allowWrite(e,urgent,settlement)
   -- Leave room for one dock or crash settlement. Keep a normal write
   -- possible even when the profile itself exceeds half the budget.
   local limit=S.MaxNonUrgentBytesPerMinute
-  if not urgent and not settlement then limit=math.max(estimated,limit-estimated)end
+  -- Reserve only if two ordinary writes (admission + edit) and the
+  -- settlement fit. Never starve the first edit on a large profile.
+  if not urgent and not settlement and 3*estimated<=limit then limit-=estimated end
   if not urgent and (e.WindowBytes or 0)+estimated>limit then return false end
   e.WindowBytes=(e.WindowBytes or 0)+estimated
  end
