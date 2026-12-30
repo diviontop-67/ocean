@@ -1,0 +1,382 @@
+{
+  "BaseCommit": "cf93422173d991e62917cc61988915f3e6dabf24",
+  "ReviewedRemoteHead": "cf93422173d991e62917cc61988915f3e6dabf24",
+  "PreviousLedgerSHA256": "0e918814ad6e4a7f857c2116f6ac6784dec56b14776c1d87f8210e62a0280c5d",
+  "BaseSourceTreeSHA256": "5c53794735618501fa4942cb525d5ba33114716f6f2dbb43550b9d4276a2de4b",
+  "CurrentSourceTreeSHA256": "e35ca2366da6082fdbc5d06291364bab7a50fc8763f1c153026af56ea0231abc",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "docs/overhaul/OWNER_AQUARIUM_ACTUAL_VISUAL_CANDIDATE_MANIFEST_V1.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "fa9e8bb4e8d7f0773addd5b857a8bc5c860f425266edd9d7f6fea880b5e9d6dc",
+      "Bytes": 1372995
+    },
+    {
+      "Path": "docs/overhaul/OWNER_AQUARIUM_MODULAR_SOURCE_ONLY_HANDOFF.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "08e924b4415b4c618e6add7191663004cbf5427fbf35d337e81275c63c0e1e27",
+      "Bytes": 6030
+    },
+    {
+      "Path": "docs/overhaul/OWNER_LARGE_MODULAR_LAYOUT_POLICY_INPUT_V2.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a5ba54ec6b353de10790c785b86971dbf83fe31fcab494ea8d1d780ae5aad48c",
+      "Bytes": 22440
+    },
+    {
+      "Path": "src/aquarium/AquariumConservationCareHealth.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "c33392313cde42ea36d9ec0fc63289d929edadc9bc6e1575af307067b07ed1e7",
+      "Bytes": 4704
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumActualVisualManifestData.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "72a56f0abba00e456eb41da9171ce43051cf2913bd67f80ae01dd3467800bd1a",
+      "Bytes": 1350768
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumCanonicalDependencies.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0f5b43c9bf7d438cbea83f732ff2b08e6c502859ee7bd4b8bee261aa4b3a8827",
+      "Bytes": 3421
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumDesignServerProjection.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9dd45166d0a7b5e10a2944eff2332154da5ff1e5dc3e760c8faa09a337ace7c2",
+      "Bytes": 6229
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumFloorPresentationPolicy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1ceec833b273d517f2684d75caa4b1c153c27b3e38a3e63ebb7cd94491801b74",
+      "Bytes": 14239
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumModularFloorPolicy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6a866174df56b160338760b488528ba2084e12403a4169f51cf544b37f431584",
+      "Bytes": 22881
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumModularLayoutData.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f187abbcd089aff14e376d77a182be6384e2a4bf21510ca53d84cd0a2ac486bb",
+      "Bytes": 13752
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumSourceIntegration.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ca22dc9f88aadffae449916267e3d4c92a2b8ef31e4078ee8ebb2a0996e73068",
+      "Bytes": 22944
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumUsernameBoard.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "218373bcd03eadb79df57a36fe32d98286818de4199f8552be3fec0a4778c516",
+      "Bytes": 7757
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumDesignController.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b89319592a0a03a6201c12dd4adff5caacba1730c58fe79b4396e61a21b4ab87",
+      "Bytes": 15834
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumDesignGhost.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f1e7839699dca63d06f8a216b5b4d36a6d8a330a5fe8b1bfdf51b27ae990b33b",
+      "Bytes": 7180
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumDesignRules.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6c10a33fe0e8a02b5d565a4c022ffd1073a50b1ca414912666957b45c8716032",
+      "Bytes": 13000
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumDesignView.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9b6f78117ad9f8cbf8284c25e87c38b16f9d685be7320a94ffd355f853940e85",
+      "Bytes": 11687
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumSpecimenStatusRules.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3d0b920cc562702f4a9e9f8a42a091ed385f2c5fceb13ff619092b554557fa17",
+      "Bytes": 3925
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumSpecimenStatusView.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3e2c8906b6b4235db616b9bc3796114b4459a4d7956d2e125b7bf40054df809c",
+      "Bytes": 5951
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulLiftLoadingRules.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "18f1b77f80a08196c0ae1a7c4de9e9e9f7568c9bf8d799d45670e84fb1c7fdf4",
+      "Bytes": 4661
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulLiftLoadingView.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "dcba751f0862e42c5ef65f7345909a372467e6c9c4bb075e28a61bc4d9f892f2",
+      "Bytes": 6494
+    },
+    {
+      "Path": "src/overhaul_ui/OwnerLiftClientPresentationBridge.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "65f15b6e3e4f9b32b9e1d7bd145379be861caec7648dbbd3fcc2fcc096bd6104",
+      "Bytes": 2510
+    },
+    {
+      "Path": "src/overhaul_world/OwnerLiftStreamingPolicy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "811fcbaf181eb545363e3030d9cc17c0529ad21df55d2f6a5878ef0ea901ea02",
+      "Bytes": 18773
+    },
+    {
+      "Path": "src/overhaul_world/OwnerLiftStreamingRuntime.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7e144282a481ce3d9054778af9dd62e2ac1c624a45a602d7f3c0db60b2b2773d",
+      "Bytes": 5237
+    },
+    {
+      "Path": "src/overhaul_world/OwnerTidelightProtectedVisitorGraphData.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "aa9d74e3aa2cbfc77230b76f9646d6a277c0f9b7a17f51d0707b80348563c979",
+      "Bytes": 34337
+    },
+    {
+      "Path": "src/overhaul_world/OwnerTidelightVisitorTourPolicy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e89e9e12580dc727bc49810caa501185d07c1738e50aa2e0d886b99e61622282",
+      "Bytes": 18863
+    },
+    {
+      "Path": "tests/test_owner_aquarium_design_server_projection.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "df38661ad20145c67664314cb91c3653e1a86456396dd97494416601f9541d42",
+      "Bytes": 3890
+    },
+    {
+      "Path": "tests/test_owner_aquarium_exact_bridge_integration.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a497355096521eb9ab8ea06690576dbc80ef0947b24d84e38af9c90e58af8857",
+      "Bytes": 7868
+    },
+    {
+      "Path": "tests/test_owner_aquarium_floor_presentation_policy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "5954e917c1fc7cf9552fff056edc25f994308b46c9f842450bb3cf6e3faed035",
+      "Bytes": 8439
+    },
+    {
+      "Path": "tests/test_owner_aquarium_modular_exact_world_plan.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7adee6ec0a9ebe8f1976603806142a97836f03f845571f674cd0b9a59b1d48b2",
+      "Bytes": 4496
+    },
+    {
+      "Path": "tests/test_owner_aquarium_modular_floor_policy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "58e74e186bd034c87a37da042fd36f606178766f51aed206fdd1e2c39015ae72",
+      "Bytes": 14239
+    },
+    {
+      "Path": "tests/test_owner_aquarium_source_integration.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e383967f7695befffc07df5af72b576e15ef726153b06e6eac6d1ddc5a04cffc",
+      "Bytes": 9049
+    },
+    {
+      "Path": "tests/test_owner_lift_client_presentation_bridge.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f79b02e140973598e1be793b9ff4a9b3344ff9db44449e95c2db469f93ec5403",
+      "Bytes": 3134
+    },
+    {
+      "Path": "tests/test_owner_lift_streaming_policy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "338ab5120360cb77cdfcd381a0bd181a7eed32360a07cf5233e3184cc918d04b",
+      "Bytes": 16072
+    },
+    {
+      "Path": "tests/test_owner_tidelight_visitor_tour_policy.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a57df8f405090e352933db409e6b33e0ae03c1055a862d50d742ed03d82a9ec8",
+      "Bytes": 9908
+    },
+    {
+      "Path": "tests/test_v12_aquarium_conservation_care_health.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "28e57e229494f55ff6c185b910713b71bd1bdee11995d33e03695ab69ea3f14d",
+      "Bytes": 5246
+    },
+    {
+      "Path": "tests/test_v12_aquarium_specimen_status_rules.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4d29832faac4916d7de52a5d074a728723451f458815668394437be22eb0b60d",
+      "Bytes": 3100
+    },
+    {
+      "Path": "tests/test_v12_aquarium_specimen_status_view.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "dd616fa47078dd3db961217deb2401dda423edb08f81c2a5163e0193c77694d8",
+      "Bytes": 3615
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "e34f2bdf201fdba926b6c1e66c4427e733f5bf4390b1cdcef607ff306d90ac5f",
+      "BaseBytes": 154386,
+      "SHA256": "640715173ae66b1133ac753636785e1ab4e9a4ea927d3f9701b86a0fba4c74f9",
+      "Bytes": 154389
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseSHA256": "a8cff7900cd723218d66860364c76616c2a7e746e832f7d88eb2973b24e63caf",
+      "BaseBytes": 8420,
+      "SHA256": "3619b62e1258c5eba54877440c5d5ec36d9576e30ad33816f7ff0da4b5bf6aa0",
+      "Bytes": 9537
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "d02d25604e0d2dcaa286f3669d5ab4a57a0e45f10a731cf91afe9630d6fcb66c",
+      "BaseBytes": 3393,
+      "SHA256": "21787e82c716ff732c883b8ceecfa1b61b5a16999589bab4a9022ecbb7e7b71b",
+      "Bytes": 3470
+    },
+    {
+      "Path": "tests/test_v12_owner_actual_visual_source_integration.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2dbe1b3661f6c6f9e8ecf0351356fb319a883a7b24a7451691f026ed2a059ba0",
+      "Bytes": 3945
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_canonical_dependencies.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "faeeb906f75e8fbaf3dfb0b554033fdaf82aec31bd730d76cb1f5956f8695cfd",
+      "Bytes": 4113
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_design_ui.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b8949a7dc68f4e383887f58b3860d92443cbc93b11466879411028a4544115c6",
+      "Bytes": 21353
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_username_board.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0bff60eee062f3ae998f1f19d661b4e6b4fa3a223fd5d254d96d0daf19cbc838",
+      "Bytes": 4113
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_visual_manifest_generated.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a19ca782481e8935a3424027cb48fc2aabb7957a4dd474757f482bc89571ea08",
+      "Bytes": 531
+    },
+    {
+      "Path": "tests/test_v12_owner_lift_loading_view.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3bf21fb35648e819b5082e5f51961dc049ba1dc795f427e671e7a2fd6034870f",
+      "Bytes": 9173
+    },
+    {
+      "Path": "tests/test_v12_owner_modular_layout_generated.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "79fc2a24a7f608a91e7bbfca4b97e4da0e9c5986aa895169d8ecfd5d6ff01941",
+      "Bytes": 515
+    },
+    {
+      "Path": "tests/test_v12_owner_modular_ui_server_integration.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "66c9ba67b29c5a5e232c55f7750cf88c09282746b16f569e39b9aceeb3ec74d5",
+      "Bytes": 9782
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "48a014acb04c26cd36e604efcd83c6737607a97a5579b3b1616cd7d0298beb83",
+      "BaseBytes": 222818,
+      "SHA256": "a391f1ad4b397d03a913bef03843ac6f9d8fbfe1ea7ed16d46f36eebd9fe7bfa",
+      "Bytes": 222821
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseSHA256": "4c005ee8de6c32358ab08dacc03d5d96c69b2b99a0bfc8a95bfcdd67811aefa3",
+      "BaseBytes": 11230,
+      "SHA256": "7aea5bde6d4b4c1ab63cf68c4954cff3e6d31ccd3eb4ab9bd4e9d5633f0af450",
+      "Bytes": 11667
+    },
+    {
+      "Path": "tools/generate_owner_aquarium_visual_manifest_data.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0761cc130e21177c209d019544d826048b693e3ca2cd1ff4393b1abadbb3f283",
+      "Bytes": 2402
+    },
+    {
+      "Path": "tools/generate_owner_modular_layout_data.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "313405886fef4bf678f01614c3593f2942c9d373407918cf67294390fe01e95a",
+      "Bytes": 2254
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseSHA256": "753fee1e0940c94bb1731cfe1e1c3c6a145ef5499d281e08c1e9c1135dbdea54",
+      "BaseBytes": 32441,
+      "SHA256": "d9b0d0bfa449a175513c00a2575cea5202c2b10875337ce770f7d40521e1591a",
+      "Bytes": 37004
+    }
+  ]
+}

@@ -25,6 +25,19 @@ pass_authority = next(r for r in rows if r[0] == "src/aquarium/PassEntitlementSe
 assert pass_authority == ("src/aquarium/PassEntitlementService.luau","game.ServerScriptService.AquariumServer.PassEntitlementService","ModuleScript")
 errors,_=audit.audit(ROOT,[r for r in rows if r!=pass_authority]+[(pass_authority[0],"game.ReplicatedStorage.AquariumShared.PassEntitlementService","ModuleScript")])
 assert any("Server authority module exposed" in e for e in errors),errors
+# Every new source-only server authority module has one exact destination.
+# A manifest mistake must not replicate private owner/route/care policy.
+for folder,service,shared,names in (
+    ("aquarium","AquariumServer","AquariumShared",("OwnerAquariumModularFloorPolicy","OwnerAquariumFloorPresentationPolicy","OwnerAquariumDesignServerProjection","OwnerAquariumModularLayoutData","AquariumConservationCareHealth","OwnerAquariumSourceIntegration","OwnerAquariumActualVisualManifestData","OwnerAquariumUsernameBoard","OwnerAquariumCanonicalDependencies")),
+    ("overhaul_world","OverhaulWorldServer","OverhaulWorldShared",("OwnerTidelightProtectedVisitorGraphData","OwnerTidelightVisitorTourPolicy")),
+):
+    for name in names:
+        src=f"src/{folder}/{name}.luau"
+        original=(src,f"game.ServerScriptService.{service}.{name}","ModuleScript")
+        assert original in rows
+        wrong=(src,f"game.ReplicatedStorage.{shared}.{name}","ModuleScript")
+        errors,_=audit.audit(ROOT,[r for r in rows if r!=original]+[wrong])
+        assert any("Server authority module exposed" in e for e in errors),errors
 for source,group,name in (("subcapture","SubcaptureShared","CaptureSkillRules"),("submarine","SubmarineShared","SubmarineSoftFocusRules"),("subcapture","SubcaptureShared","CreatureAttackRules"),("subcapture","SubcaptureShared","CreatureLureRules"),("subcapture","SubcaptureShared","SonarCueRules")):
     assert (f"src/{source}/{name}.luau",f"game.ReplicatedStorage.{group}.{name}","ModuleScript") in rows
 for name in ("RetentionQuestRules","MonetizationCatalog"):

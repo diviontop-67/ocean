@@ -17,14 +17,16 @@ CLASSES = {"ModuleScript", "Script", "LocalScript"}
 SERVER_AUTHORITY = {
     "aquarium": {"ProfileStore", "AquariumService", "LegacyMigration",
                  "AquariumConstructionKitData", "AquariumConstructionDomain", "AquariumConstructionNativeRuntime", "AquariumConstructionNativeConfig",
-                 "ResearchProgressionService", "EnvironmentalEventService", "GameplayMetrics", "MerchantAccessService", "PassEntitlementService"},
+                 "ResearchProgressionService", "EnvironmentalEventService", "GameplayMetrics", "MerchantAccessService", "PassEntitlementService",
+                 "OwnerAquariumModularFloorPolicy", "OwnerAquariumFloorPresentationPolicy", "OwnerAquariumDesignServerProjection",
+                 "OwnerAquariumModularLayoutData", "AquariumConservationCareHealth", "OwnerAquariumSourceIntegration", "OwnerAquariumActualVisualManifestData", "OwnerAquariumUsernameBoard", "OwnerAquariumCanonicalDependencies"},
     "subcapture": {"CreatureEncounterService", "SubCaptureService", "ArcadeControlService"},
     "submarine": {"SubmarineSessionService", "SubmarineWorldAdapter", "SubmarineCosmeticGear"},
     # Stage-1 terrain data and exact admission checks are server-only; never
     # ship the dormant ~1.7 MB authored geometry package to mobile clients.
     "overhaul_world": {"VisitorAvatarFactory", "OceanStaticArtAdmission", "OceanStaticArtManifest", "TerrainAdmission", "TerrainConvexRules",
                        "TerrainPlacementValidator", "TerrainGeometryIndex", "TerrainChunkManifest",
-                       "TerrainDataLoader"} |
+                       "TerrainDataLoader", "OwnerTidelightProtectedVisitorGraphData", "OwnerTidelightVisitorTourPolicy"} |
         {f"TerrainConvexPage{i:02d}" for i in range(1, 15)} |
         {f"TerrainArt{tier}_{region}" for tier in ("Near", "LOD1") for region in
          ("Sunlit_and_Apron", "Rootmaze", "DeepGrotto", "SaltglassReach")},

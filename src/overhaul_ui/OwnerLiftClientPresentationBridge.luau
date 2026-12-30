@@ -1,0 +1,31 @@
+--!nonstrict
+-- Standalone local UI/streaming seam. No shared HUD edits, RemoteEvent
+-- registration, render loop, fake progress, native bootstrap or activation.
+-- Future authenticated server transport calls HandleTrustedMessage ONLY.
+local M={NativeActivationAllowed=false};local Bridge={};Bridge.__index=Bridge
+function M.new(o)
+ if type(o)~="table"or type(o.Policy)~="table"or o.Policy.NativeReleaseAllowed~=false or type(o.Policy.newClient)~="function"or type(o.Runtime)~="table"or o.Runtime.NativeReleaseAllowed~=false or type(o.Runtime.NewClientIO)~="function"or type(o.View)~="table"or type(o.View.SetLiftLoadingVisible)~="function"or type(o.View.RetireLiftLoading)~="function"or type(o.Engine)~="table"then return nil,"unverified-local-source-seam"end
+ local engine=o.Engine
+ if type(engine.Schedule)~="function"or engine.ContentProvider==nil or engine.AssetFetchSuccess==nil or type(engine.LeaseMatches)~="function"or type(engine.ObserveCriticalMarker)~="function"or type(engine.SendReadiness)~="function"then return nil,"missing-stream-readiness-seam"end
+ local deps={Schedule=engine.Schedule,ContentProvider=engine.ContentProvider,AssetFetchSuccess=engine.AssetFetchSuccess,LeaseMatches=engine.LeaseMatches,ObserveCriticalMarker=engine.ObserveCriticalMarker,SendReadiness=engine.SendReadiness,SetLiftLoadingVisible=o.View.SetLiftLoadingVisible,RetireLiftLoading=o.View.RetireLiftLoading}
+ local ok,io=pcall(o.Runtime.NewClientIO,deps);if not ok then return nil,"client-io-unavailable"end
+ local made,client=pcall(o.Policy.newClient,io);if not made then return nil,"streaming-client-unavailable"end
+ return setmetatable({Client=client,View=o.View,OwnView=o.OwnView==true,Destroyed=false},Bridge)
+end
+function Bridge:HandleTrustedMessage(event,...)
+ if self.Destroyed then return false end
+ local n=select('#',...)
+ if event=="Warm"and n==4 then return self.Client:StartWarm(...)
+ elseif event=="Overlay"and n==3 then return self.Client:ShowLoading(...)
+ elseif event=="CancelWarm"and n==2 then return self.Client:Cancel(...)end
+ return false
+end
+function Bridge:Step(now)if not self.Destroyed then self.Client:Tick(now)end end
+function Bridge:Destroy()
+ if self.Destroyed then return end
+ local a=self.Client.Active;if a then self.Client:Cancel(a.Token,a.LeaseKey)end
+ self.Destroyed=true
+ if self.OwnView and type(self.View.Destroy)=="function"then self.View:Destroy()end
+end
+function M.BindNative()return nil,"trusted-native-lift-and-ui-transport-commissioning-required"end
+return table.freeze(M)

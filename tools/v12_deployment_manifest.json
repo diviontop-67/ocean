@@ -876,6 +876,116 @@
       "source": "src/overhaul_world/OceanStaticArtManifest.luau",
       "destination": "game.ServerScriptService.OverhaulWorldServer.OceanStaticArtManifest",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumConservationCareHealth.luau",
+      "destination": "game.ServerScriptService.AquariumServer.AquariumConservationCareHealth",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumDesignServerProjection.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumDesignServerProjection",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumFloorPresentationPolicy.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumFloorPresentationPolicy",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumModularFloorPolicy.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumModularFloorPolicy",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumModularLayoutData.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumModularLayoutData",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulAquariumDesignController.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulAquariumDesignController",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulAquariumDesignGhost.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulAquariumDesignGhost",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulAquariumDesignRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulAquariumDesignRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulAquariumDesignView.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulAquariumDesignView",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulAquariumSpecimenStatusRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulAquariumSpecimenStatusRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulAquariumSpecimenStatusView.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulAquariumSpecimenStatusView",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulLiftLoadingRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulLiftLoadingRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulLiftLoadingView.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulLiftLoadingView",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OwnerLiftStreamingPolicy.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.OwnerLiftStreamingPolicy",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OwnerLiftStreamingRuntime.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.OwnerLiftStreamingRuntime",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OwnerTidelightProtectedVisitorGraphData.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.OwnerTidelightProtectedVisitorGraphData",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OwnerTidelightVisitorTourPolicy.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.OwnerTidelightVisitorTourPolicy",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumSourceIntegration.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumSourceIntegration",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumActualVisualManifestData.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumActualVisualManifestData",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OwnerLiftClientPresentationBridge.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OwnerLiftClientPresentationBridge",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumUsernameBoard.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumUsernameBoard",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumCanonicalDependencies.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumCanonicalDependencies",
+      "class": "ModuleScript"
     }
   ]
 }
