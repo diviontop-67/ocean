@@ -133,7 +133,7 @@ for _,device in ipairs({{1366,768,'Keyboard'},{844,390,'Touch'},{720,320,'Touch'
  sampleResearch()
  local screen=instance('ScreenGui');screen.Name='JournalViewFixture';screen.ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets
  local panel=Theme.panel(screen,'JournalModal','solid')
- local s={Model=model,Input=mode,Actions={},Catalog=Catalog,Settings={ReducedMotion=true},Player=player}
+ local s={LastSurvey=nil :: {Id:string,Generation:number,Owner:number,Plot:string,Session:string}?,Model=model,Input=mode,Actions={},Catalog=Catalog,Settings={ReducedMotion=true},Player=player}
  local body=nil;local currentKind=nil;local claimCount,guideCount,mapCount,notifyCount,closeCount=0,0,0,0,0;local denyGuide=true
  function s:now()return time end
  function s:uiCue()end

@@ -884,7 +884,7 @@ connect(Run.Heartbeat,function(dt)
 	if stopped then return end;updateReady()
 	local s=flight:getState();local char=player.Character
 	local root=char and char:FindFirstChild("HumanoidRootPart")
-	local ctx={}
+	local ctx: {[string]: boolean | string | number}={}
 	if s and s.Phase=="Docked"and root and profile then
 		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
 		ctx=Context.Resolve(world,WorldConfig,root.Position,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation,not qa)

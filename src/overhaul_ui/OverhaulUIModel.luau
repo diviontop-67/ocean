@@ -228,7 +228,7 @@ function U:receipt(ack)
  local p=self.Private
  if previous and not self.Pending and ack.Ok==true and p and p.Generation==pending.Generation
   and p.Tutorial and not p.Tutorial.Skipped and type(ack.Result)=="table" and ack.Result.Action==pending.Action then
-  if p.Tutorial.Completed and previous.Id=="Upgrade" and pending.Action~="SkipTutorial" then
+  if previous.Id=="Upgrade" and p.Tutorial.Completed then
    return true,"Your aquarium is growing!"
   end
   if pending.Action=="Exhibit" and (previous.Id=="Choose" or previous.Id=="Income" and previous.Target=="OwnAquarium") then
