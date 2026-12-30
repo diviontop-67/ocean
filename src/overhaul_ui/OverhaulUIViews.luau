@@ -812,6 +812,13 @@ local function settings(s,body)
   note(body,'Text & transparency','Roblox accessibility preferences are also respected.')
  else note(body,'Preferences loading','Wait for your private player settings.')end
 end
+function V.conversation(body,d,choose)
+ note(body,d.Line)
+ for i,key in ipairs({'shop','help','leave'}) do
+  local panel=block(body,58,'Option_'..key)
+  button(panel,'Choice_'..key,d.Role.Options[i],true,function() choose(key) end,if i==1 then 'gold' else 'primary',nil,5,nil,48)
+ end
+end
 function V.render(s,body,kind,l)
  if JournalViews.render(s,body,kind)then return end
  local f=({Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=Collection.visit,Passes=passes,MoneyChoice=moneyChoice,Bait=bait})[kind]

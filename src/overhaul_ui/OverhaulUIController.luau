@@ -2,6 +2,7 @@
 -- Actual V1.2 presentation/input adapter. Bootstrap supplies admitted-session,
 -- world-context and remote/controller actions. Never duplicated network listeners.
 local Players=game:GetService('Players');local UIS=game:GetService('UserInputService');local Run=game:GetService('RunService');local Gui=game:GetService('GuiService');local Http=game:GetService('HttpService')
+local Dialogue=require(script.Parent.HarborDialogue)
 local L=require(script.Parent.OverhaulUILayout);local U=require(script.Parent.OverhaulUIModel);local T=require(script.Parent.OverhaulUITheme);local Views=require(script.Parent.OverhaulUIViews);local MapView=require(script.Parent.OverhaulUIMapView);local MapRules=require(script.Parent.OverhaulUIMapRules);local Mini=require(script.Parent.OverhaulUIMiniMapView);local Hud=require(script.Parent.OverhaulUIHudComponents);local DockRules=require(script.Parent.OverhaulDockReceiptRules);local DockCard=require(script.Parent.OverhaulDockReceiptView);local P=T.Colors
 local Journal=require(script.Parent.OverhaulUIJournalRules);local JournalViews=require(script.Parent.OverhaulUIJournalViews);local CollectionRules=require(script.Parent.OverhaulUICollectionViewRules)
 local C={};C.__index=C
@@ -294,8 +295,10 @@ function C:setViewedPlot(dto)
 end
 function C:_completeMerchantOpen()
  local id=self.PendingMerchant;local state=self.Model.Merchant
- if not id or not self.MerchantRequestedAt or self:now()-self.MerchantRequestedAt>4 or not state or state.Accepted~=true or state.ActiveMerchantId~=id or not self.Model:merchantValid(id) then return false end
+ if not id or self.RequestCharacter~=self.Player.Character or not self.MerchantRequestedAt or self:now()-self.MerchantRequestedAt>4 or not state or state.Accepted~=true or state.ActiveMerchantId~=id or not self.Model:merchantValid(id) then return false end
  self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.Model.SelectedFrame=self.Model.Private.ActiveFrame or self.Model.SelectedFrame;self.Model.SelectedSlot=1;self.ShowroomTab=nil
+ self.Met=self.Met or {}
+ self.Conversation=Dialogue.begin(self.Model,id,self.Met,self.Player.Character)
  return self:open(U.MerchantPanels[id],true)
 end
 function C:applyMerchantState(dto)
@@ -305,7 +308,8 @@ function C:applyMerchantState(dto)
 end
 function C:requestMerchant(id)
  self.Model:setMerchantClock(self:now());if type(self.Actions.openMerchant)~='function' or not self.Model:nearMerchant(id) then return false end
- if self.PendingMerchant==id and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt<2 then return false end
+ if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt<=4 then return false end
+ self.RequestCharacter=self.Player.Character
  self.PendingMerchant=id;self.MerchantRequestedAt=self:now();if self.Actions.openMerchant(id)==false then self.PendingMerchant=nil;self.MerchantRequestedAt=nil;return false end;self:_render();return true
 end
 function C:setContext(c)
@@ -314,6 +318,11 @@ end
 function C:applyOwnerReceipt(ack)
  local pending=self.Model.Pending;local before=self.Model.Private and self.Model.Private.Coins;if not self.Model:receipt(ack) then return false end;local after=self.Model.Private and self.Model.Private.Coins;if before~=after then self:_walletTransition(before,after)end
  local result=ack.Result;self.SaleConfirm=nil
+ local d=self.Conversation
+ if d and d.Browsing and not self.Model.Pending and Dialogue.valid(d,self.Model,self.Player.Character) then
+  d.Motion=if ack.Ok then 'acknowledge' else 'listen'
+  self.MerchantReply=Dialogue.feedback(d.Id,ack)
+ else self.MerchantReply=nil end
  if pending and pending.Action=="UpdatePreferences" and not self.Model.Pending then self.PendingPreference=nil;self:_syncPreferences(self.Model.Private and self.Model.Private.Preferences,true)end
  if pending and pending.Action=='ResolveCrash' then
   if ack.Ok==true then self.RecoveryFailure=nil
@@ -331,10 +340,11 @@ function C:applyOwnerReceipt(ack)
   local exact=DockRules.crashDecision(d);self:notify(if exact then exact.Title elseif recovered then 'CARGO RECOVERED' else 'CARGO LEFT BEHIND',if exact then exact.Body elseif finite(d.Count) then tostring(d.Count)..' fish '..(if recovered then 'returned to your collection' else 'lost on this expedition') else (if recovered then 'Returned to your collection' else 'Cargo lost on this expedition'),'info')
  elseif ack.Ok==true then
   local action=pending.Action;local label=({CollectIncome='TREASURY COLLECTED',BuyAccreditation='ACCREDITATION EARNED!',BuyRoom='NEW AQUARIUM WING!',Exhibit='EXHIBIT OPEN!',Sell='SPECIMEN SOLD',BuyFrame='FRAME UNLOCKED!',LevelFrame='FRAME LEVEL UP!',PromoteFrame='RANK PROMOTED!',ClaimQuest='REWARD CLAIMED!',BuyDecoration='DECORATION PLACED',Feature='FEATURED SPECIMEN UPDATED',BuyTank='NEW TANK INSTALLED',RemoveTank='TANK REMOVED',BuyModule='MODULE UPGRADED',EquipModule='MODULE INSTALLED',RemoveModule='MODULE STORED',BuyWeapon='GEAR ACQUIRED',EquipWeapon='LOADOUT UPDATED',RemoveWeapon='GEAR REMOVED',UpgradeWeapon='GEAR UPGRADED',ClaimDailyReward='DAILY REWARD COLLECTED',SkipTutorial='TUTORIAL SKIPPED',UpdatePreferences='PREFERENCE SAVED'})[action] or 'CHANGE CONFIRMED'
+  if self.MerchantReply then label=self.MerchantReply end
   local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins'..(if result.MoneyMultiplier==2 then ' · 2× Money' else '') elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
   if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactCoins(result.XPAwarded)..' XP' else '+'..U.exactCoins(result.XPAwarded)..' XP' end
   local awarded=type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0;if awarded then local now=self:now();self.WalletReward={Amount=result.CoinsAwarded,At=now,Until=now+1.8};T.pop(self.WalletCoin,'receipt',T.reduced(self.Player,self.Settings))end;local major=action=='BuyAccreditation' or action=='BuyRoom' or action=='BuyFrame' or action=='PromoteFrame';self:notify(label,text,'success',{Icon=if awarded then 'Coin' else receiptIcons[action] or 'Award',Major=major})
- else self:notify(if self.Model.Pending then 'SAVING IN PROGRESS' else 'Could not complete that',reason(ack.Reason),'info')end
+ else self:notify(if self.Model.Pending then 'SAVING IN PROGRESS' else self.MerchantReply or 'Could not complete that',reason(ack.Reason),'info')end
  self:_render();self:refreshModal();return true
 end
 function C:owner(action,payload)
@@ -1016,6 +1026,8 @@ function C:_render()
  if not self.Live or not self.Root then return end
  local delivered=self.DockReceipts:reconcile(self.Model);if delivered and type(self.Actions.onUnloadReceipt)=='function' then self.Actions.onUnloadReceipt(delivered)end
  if self.Model.Panel=='Bait' and not self.Model:lureState(self:now()) then self.Model.Panel=nil;self.LurePanelKey=nil;self.LureError=nil elseif self.Model.Panel=='Passes' and not self.Model:passHarbor() then self.Model.Panel=nil;self.PassPending=nil elseif self.Model.Panel=='MoneyChoice' and not self.Model:moneyChoiceValid() then self.Model.Panel=nil;self.Model.MoneyChoice=nil end
+ if self.PendingMerchant and (self.RequestCharacter~=self.Player.Character or not self.Model:nearMerchant(self.PendingMerchant)) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end
+ if self.Conversation and self.Conversation.Character~=self.Player.Character then self.Model.Panel=nil;self.Conversation=nil end
  self.Model:setMerchantClock(self:now());if self.Model.Panel and journalPanels[self.Model.Panel]and not Journal.canOpen(self.Model)then self.Model.Panel=nil;self.JournalPanelKey=nil;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer)then Gui.SelectedObject=nil end end;if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode or (self.Layout.Challenge~=nil)~=(self:_challengeActive()==true) or self.Layout.GiantCargo~=self:_giantCargo() then self:_layout()end
  local m=self.Layout;local v=self.Model.Vehicle;local c=self.Model.Capture;local p=self.Model.Private;local skill=self:_challengeView();local target=if skill or not c or c.ManualTargetVisible~=true then nil else U.target(c,self:now(),self.Model.Selection and self.Model.Selection.Target);local a=self.Model:primary(self:now());local flight=mode=='Flight' or mode=='Combat' or mode=='Capture' or mode=='Boss';local cap=mode=='Capture' or mode=='Boss';local modal=self.Model.Panel~=nil
  -- Compose desired visibility once; avoid hiding and immediately showing
@@ -1185,6 +1197,8 @@ function C:commitPurchase()
  if self:owner(d.Action,d.Payload) then local back=d.Back;self.Purchase=nil;self:open(back);return true end;return false
 end
 function C:open(kind,userInitiated)
+ self.PendingMerchant=nil;self.MerchantRequestedAt=nil
+ if self.Conversation and kind~=self.Conversation.Panel then self.Conversation=nil end
  self.Model:setMerchantClock(self:now());if kind and (self.Model:mode()=="Crash" or self.Model:mode()=="Recovery") then return false end
  local before=self.Model.Panel;if kind=='Map' and not self:_mapReady() then return false end;if kind and kind~='Map' then self:_hideMini()end;if before=='Map' and kind~='Map' then self:_destroyMapChart();self:_hideMini()end;if kind=='Map' then self:_hideMini()end;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;self.Model.MoneyChoice=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
  if before=='Animals'and self.Model.Panel~='Animals'then self.SaleConfirm=nil;self.AnimalTankFilter=nil;self.AnimalAcceptTank=nil end
@@ -1251,7 +1265,9 @@ function C:refreshModal()
   self.MapChart:SetRect({X=0,Y=0,W=bodyRect.W,H=bodyRect.H});self.MapChart:Update(self:_mapSnapshot())
   if gamepad then Gui.SelectedObject=self.MapChart.Hit or self.Close.Object end;return
  end
- if garage and self.ModalLayout.Wide then
+ local d=self.Conversation
+ local talking=d and not d.Browsing and Dialogue.valid(d,self.Model,self.Player.Character)
+ if garage and self.ModalLayout.Wide and not talking then
   local layout=table.clone(self.ModalLayout)
   if notice then
    if layout.CompactLandscape then
@@ -1290,12 +1306,19 @@ function C:refreshModal()
    o.Object.Position=UDim2.new(col/cols,3,0,3);o.Object.Size=UDim2.new(1/cols,-6,0,71)
    o.Icon.Position=UDim2.new(.5,-17,0,6);o.Icon.Size=UDim2.fromOffset(34,34);o.Text.Position=UDim2.new(0,3,0,44);o.Text.Size=UDim2.new(1,-6,0,23);o.Text.TextSize=14
   end
+ elseif talking then
+  Views.conversation(self.Body,d,function(option)
+   self.Model:setMerchantClock(self:now())
+   if self.Conversation~=d or not Dialogue.choose(d,self.Model,self.Player.Character,option) then return end
+   if option=='leave' then self:open(nil,true);self:notify(U.MerchantNames[d.Id],d.Role.Goodbye,'info')
+   else self:uiCue('UI.PanelOpen');self:refreshModal() end
+  end)
  else Views.render(self,self.Body,kind,self.ModalLayout);if kind=='Bait' then self.LurePanelKey=self:_lureFingerprint()end end
  if kind=='Research'or kind=='Events'then self.JournalPanelKey=JournalViews.fingerprint(self,kind)else self.JournalPanelKey=nil end
  -- Render native GUI descendants above the modal backplate, preserving relative layers.
  for _,d in ipairs(self.Body:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=12 end end
  self.Body.CanvasPosition=prior
- if gamepad then local nextSel=focusAt(self.Body,selectedPath);Gui.SelectedObject=nextSel or self.Close.Object end;self:_tutorialModalFocus(self.Body)
+ if gamepad then local nextSel=focusAt(self.Body,selectedPath);Gui.SelectedObject=nextSel or (talking and self.Body:FindFirstChild('Choice_shop',true)) or self.Close.Object end;self:_tutorialModalFocus(self.Body)
 end
 function C:start()
  if self.Live then return end;self.Live=true;self:_create();self.FrameChosen=false;self:_layout();self:_render()

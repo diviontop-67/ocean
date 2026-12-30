@@ -166,7 +166,7 @@ ambience=ownVisual(WorldAmbience.new({mobile=mobile,reducedMotion=function()retu
 	hullEventProvider=function()return eventVisual:CurrentDescriptor()end,
 	vehicleProvider=function()if not flight then return nil,nil end;local _,root=flight:getModel();return flight:getState(),root end}))
 
-ownVisual(VisitorPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
+ownVisual(VisitorPresentation.new({mobile=mobile,canReact=function()return ui~=nil and not ui.Model.Panel and not ui.PendingMerchant and Workspace:GetAttribute("StormMenuActive")~=true end,reducedMotion=function()return settings.ReducedMotion==true end,
 		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}))
 	local worldLOD=ownVisual(WorldVisualLOD.new({mobile=mobile}))
 	ownVisual(ExhibitPresentation.new({mobile=mobile,Catalog=Catalog,OwnerUserId=uid,ownerProfileProvider=function()return profile end,reducedMotion=function()return settings.ReducedMotion==true end,

@@ -523,6 +523,11 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/overhaul_ui/HarborDialogue.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HarborDialogue",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/overhaul_ui/OverhaulUIJournalRules.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIJournalRules",
       "class": "ModuleScript"

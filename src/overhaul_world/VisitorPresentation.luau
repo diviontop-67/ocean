@@ -43,7 +43,7 @@ function Presentation.new(options)
   return if success then value else nil
  end
 	self.mobile=options.mobile==true;self.reducedMotion=options.reducedMotion or function() return false end
-	self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.elapsed=0;self.scan=.45;self.visibleCount=0
+	self.canReact=options.canReact or function()return true end;self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.elapsed=0;self.scan=.45;self.visibleCount=0
 	self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routes={};self.routeKeys={};self.routeInputs=nil;self.prepared=nil;self.connection=nil;self.poseConnection=nil
 	return self
 end
@@ -380,14 +380,16 @@ function Presentation:Update(dt)
 				-- A reaction only when a visitor actually stops at a populated exhibit.
 				if sample.Inspect and sample.InspectKey~=nil and e.lastInspect~=sample.InspectKey then
 					e.lastInspect=sample.InspectKey
-					if self.elapsed-e.lastCueAt>10 and dist<=18 then
+					if self.elapsed-e.lastCueAt>10 and dist<=18 and self.elapsed>=(self.nextBark or 0) and self.canReact() then
+						self.nextBark=self.elapsed+12
+						self.barkIndex=(self.barkIndex or 0)%4+1
 						e.lastCueAt=self.elapsed
 						e.bubbleUntil=self.elapsed+1.7
-						e.bubbleText.Text=({"Look at those fins!","What a discovery!","Amazing!"})[((i-1)%3)+1]
+						e.bubbleText.Text=({"Look at those fins!","Did you see that turn?","What a swimmer!","I could watch all day!"})[self.barkIndex]
 						if self.onReaction then pcall(self.onReaction,p) end
 					end
 				elseif not sample.Inspect then e.lastInspect=nil end
-				local bubbleEnabled=sample.Inspect and dist<=18 and(e.bubbleUntil or 0)>self.elapsed
+				local bubbleEnabled=sample.Inspect and dist<=18 and(e.bubbleUntil or 0)>self.elapsed and self.canReact()
     if e.bubble.Enabled~=bubbleEnabled then e.bubble.Enabled=bubbleEnabled end
 			end
 		else self:_hide(e) end

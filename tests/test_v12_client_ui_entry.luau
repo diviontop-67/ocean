@@ -337,6 +337,9 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  check(sent.MerchantId=='FrameDealer'and sent.Generation==1 and sent.OwnerUserId==nil and sent.Position==nil,'only exact merchant request identity')
  local mb={WorldSessionId='ui-entry-world',OwnerUserId=7,PlotId='Plot01',Generation=1,Revision=1,Accepted=true,ActiveMerchantId='FrameDealer',NearMerchantId='FrameDealer',MerchantExpiresAt=f.Now()+90}
  R.MerchantState.OnClientEvent:Fire(mb);check(ui.Model.Panel=='Hangar','actual ack opens exactly one dealer')
+ local browse=ui.Body:FindFirstChild('Choice_shop',true)
+ check(browse and ui.Conversation.Id=='FrameDealer','actual dealer offers browse')
+ browse.Activated:Fire()
  local body=ui.Wide or ui.Body;local abilityInfo=body:FindFirstChild('AbilityInfo',true);local tip=body:FindFirstChild('AbilityTooltip',true)
  check(abilityInfo and tip and not tip.Visible and abilityInfo.Size.Y.Offset>=44,'actual garage ability info is compact accessible and initially hidden')
  local remoteBefore=#R.SubAction.Messages;local ownerBefore=#R.AquariumAction.Messages
@@ -612,6 +615,10 @@ do
  check(#R.MerchantOpen.Messages==merchantBefore+1 and talk.MerchantId=='AquariumContractor' and talk.Generation==1 and ui.Model.Panel==nil,'near explicit objective uses existing strict merchant request then waits')
  R.MerchantState.OnClientEvent:Fire({WorldSessionId='ui-entry-world',OwnerUserId=7,PlotId='Plot01',Generation=1,Revision=1,Accepted=true,ActiveMerchantId='AquariumContractor',NearMerchantId='AquariumContractor',MerchantExpiresAt=f.Now()+90})
  check(ui.Model.Panel=='Build'and #R.AquariumAction.Messages==ownerBefore,'only accepted real contractor response opens build, no spend')
+ local choice=ui.Body:FindFirstChild('Choice_shop',true)
+ check(choice and ui.Conversation.Id=='AquariumContractor','accepted greeting before builder')
+ choice.Activated:Fire()
+ check(ui.Conversation.Browsing and not ui.Body:FindFirstChild('Choice_shop',true) and #R.AquariumAction.Messages==ownerBefore,'browse without spending')
  ui:open(nil,true);f.Root.Position=center+Vector3.new(20,3,0);f.Tick(180)
  local collected=acceptedProfile(11,f.Now());check(collected.Aquarium.UnclaimedCoins>0,'actual exhibit income accrued through real profile rules')
  R.AquariumOwnerState.OnClientEvent:Fire(collected);check(ui:_objective()=='COLLECT INCOME'and not ui.Model.Context.NearRegister,'actual earned income objective away from register')
