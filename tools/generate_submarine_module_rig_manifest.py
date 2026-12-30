@@ -36,5 +36,5 @@ def lua(x):
  if isinstance(x,dict):return '{'+','.join('['+lua(k)+']='+lua(v)for k,v in x.items()if v is not None)+'}'
  raise TypeError(type(x))
 out=root/'src/submarine/SubmarineModuleRigManifest.luau'
-out.write_text('--!nonstrict\n-- Generated from exact verified numbered fantasy decorative module artist data. Cosmetic only.\nreturn '+lua(docs)+'\n')
+out.write_text('--!nonstrict\n-- Generated from exact verified numbered fantasy decorative module artist data. Cosmetic only.\nreturn '+lua(docs)+'\n',encoding='utf-8',newline='\n')
 for k,d in docs.items():print(k,'moving leaves',d['LeafCount'],'total meshes',len(d['Meshes']),'animated samples',d['SampleCount'])
