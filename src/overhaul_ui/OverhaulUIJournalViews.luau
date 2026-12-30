@@ -94,7 +94,7 @@ local function allQuests(s,body)
  if not short then header(body,if kind=='Achievements' then tostring(summary.MilestonesClaimed)..' / '..tostring(summary.MilestonesTotal)..' milestones claimed' else tostring(summary.Completed)..' / '..tostring(summary.Total)..' completed',if summary.Ready>0 then tostring(summary.Ready)..' rewards ready' elseif kind=='Archived' then 'Completed rewards are kept' else 'Optional tasks · Earn rewards as you play')end
  local cols=if width>=550 then 3 elseif width>=350 then 2 else 1;local gap=9;local cellW=math.floor((width-17-(cols-1)*gap)/cols);local rowFrame=nil
  local function rewardText(q)
-  local values={};if type(q.Coins)=='number' and q.Coins>0 then table.insert(values,'+'..U.exactCoins(q.Coins)..' Coins')end;if type(q.XP)=='number' and q.XP>0 then table.insert(values,'+'..U.exactCoins(q.XP)..' Aquarium XP')end
+  local values={};if type(q.Coins)=='number' and q.Coins>0 then table.insert(values,'+'..U.exactCoins(q.Coins)..' Coins')end;if type(q.XP)=='number' and q.XP>0 then table.insert(values,'+'..U.exactNumber(q.XP)..' Aquarium XP')end
   return table.concat(values,' · ')
  end
  local compactRows=width>=430 and (body.Size.Y.Offset<235 or s.Input=='Touch' and body.Size.Y.Offset<315)
@@ -150,7 +150,7 @@ local function allQuests(s,body)
   local def=s.Catalog and s.Catalog.Utility and s.Catalog.Utility[offer.Id]
   local name=if def then def.Name else pretty(offer.Id)
   local taskText=if nextGoal.Target=='OwnRegister' then 'Collect coins' elseif nextGoal.Target=='BoardingPoint' then 'Catch another fish' else nextGoal.Title
-  note(body,name..' · '..offer.Cost..' coins',taskText)
+  note(body,name..' · '..U.exactCoins(offer.Cost)..' coins',taskText)
  end
  local guide=s.Model:tutorial();if guide then row(body,'First expedition · '..guide.Step..' / '..guide.Total,guide.Title,if guide.CanSkip then (if s.SkipConfirm then 'CONFIRM SKIP' else 'SKIP TUTORIAL…') else nil,guide.CanSkip and realOwner(s,'SkipTutorial'),if s.SkipConfirm then owner(s,'SkipTutorial',{})else redraw(s,function()s.SkipConfirm=true end),'paper')end
 end

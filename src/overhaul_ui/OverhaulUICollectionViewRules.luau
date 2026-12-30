@@ -3,6 +3,7 @@
 -- private profile, not the gallery row captured by a previous button callback.
 -- A presentation hint is never owner-action authority; the actual controller
 -- must still authorize and revalidate the normal server action on activation.
+local UI=if script and script.Parent then require(script.Parent.OverhaulUIModel) else require('./OverhaulUIModel')
 local R={}
 local MAX=1e12
 local function integer(n,min,max)
@@ -22,14 +23,15 @@ function R.Rate(perMinute)
  -- Per-minute is the actual canonical allocated integer. The per-second
  -- decimal is its rounded display conversion, not a second earning system.
  -- Units are explicit even for a zero estimate.
- local scaled=math.floor((perMinute*100+30)/60)
+ local coins=perMinute*UI.CoinScale
+ local scaled=math.floor(coins/60)*100+math.floor(((coins%60)*100+30)/60)
  local whole=math.floor(scaled/100);local remainder=scaled%100
  local decimals=if remainder==0 then ''elseif remainder%10==0 then '.'..tostring(remainder/10)else string.format('.%02d',remainder)
- local approximate=perMinute%3~=0
+ local approximate=coins%3~=0
  local seconds=(if approximate then '~'else '')..numberText(whole)..decimals
  return {PerMinute=perMinute,PerSecond=perMinute/60,Approximate=approximate,
-  SecondsLabel=seconds..' Coins/s',MinuteLabel=numberText(perMinute)..'/min',ShortLabel=seconds..'/s',
-  Text=seconds..' Coins/s ('..numberText(perMinute)..'/min)'}
+  SecondsLabel=seconds..' Coins/s',MinuteLabel=numberText(coins)..'/min',ShortLabel=seconds..'/s',
+  Text=seconds..' Coins/s ('..numberText(coins)..'/min)'}
 end
 local locations={Stored=true,Exhibited=true,Pod=true,CrashEscrow=true}
 local function specimen(profile,specimenId,catalog)
@@ -88,6 +90,23 @@ function R.Income(profile,specimenId,catalog)
  common.CompactText='Est. base '..rate.SecondsLabel..(if school then ' · school total'else '')
  common.Badge='Est. '..rate.ShortLabel
  return common
+end
+-- ctx is the live TankContext result, already filtered for capacity, fit and ownership.
+function R.DisplayPreview(profile,specimenId,ctx,catalog)
+ local tankId=ctx.ExhibitHereTankId or ctx.GuideTankId
+ local s,a=specimen(profile,specimenId,catalog)
+ if not s or s.Location~='Stored' or not ownedTank(a,catalog,tankId) then return nil end
+ if a.Construction and not dict(a.Construction.PublicTanks)[tankId] then return 'Private tank · open to visitors to earn' end
+ if not integer(a.AttractionPoints,0,MAX) or not integer(a.RoomFlowCap,0,MAX)
+  or not integer(a.Ticket,1,MAX) or not integer(a.LastIncomeAt,0,MAX)
+  or type(a.Decorations)~='table' or type(a.TreatUntil)~='table' then return nil end
+ local visitors=catalog.VisitorRate(a.AttractionPoints,a.RoomFlowCap)
+ if visitors*a.Ticket~=a.CoinsPerMin then return nil end
+ if visitors==a.RoomFlowCap then return 'Visitor limit reached · +0 Coins/s' end
+ local points=a.AttractionPoints+catalog.ExhibitAppeal(a,tankId,s,a.LastIncomeAt)
+ local rate=R.Rate((catalog.VisitorRate(points,a.RoomFlowCap)-visitors)*a.Ticket)
+ if rate then return 'Display · est. aquarium gain +'..rate.SecondsLabel..' (base)' end
+ return nil
 end
 local function validScope(profile,scope)
  return type(scope)=='table'and scope.Mode=='Aquarium'and scope.OwnPlot==true

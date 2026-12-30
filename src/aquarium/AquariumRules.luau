@@ -4,6 +4,7 @@ local C=if script and script.Parent then require(script.Parent:WaitForChild('Aqu
 local P=if script and script.Parent then require(script.Parent:WaitForChild('AquariumProfile')) else require('./AquariumProfile')
 local Gear=if script and script.Parent then require(script.Parent:WaitForChild('GearCatalog')) else require('./GearCatalog')
 local Growth=if script and script.Parent then require(script.Parent:WaitForChild('LateAquariumGrowth')) else require('./LateAquariumGrowth')
+local Merchant=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('MerchantCatalog')) else require('./MerchantCatalog')
 local R={}
 local function count(t) local n=0; for _ in pairs(t) do n+=1 end; return n end
 local function addXP(p,xp) p.Aquarium.XP+=xp; p.Aquarium.Level=C.GetLevel(p.Aquarium.XP) end
@@ -67,23 +68,13 @@ function R.Forecast(p,at,includeShares)
 		for _,sid in ipairs(C.Occupancy.ReadIds(t)or {})do
 		local s=p.Specimens[sid]
 		if s then
-			local species=C.Species[s.SpeciesId]; local room=C.Tanks[id].RoomId
-			local theme=0
-			for socket,d in pairs(a.Decorations) do if C.DecorationSockets[socket]==room then
-				local tag=C.Decorations[d.DecorId].Theme; if tag==species.Water or (tag=='Deep' and species.Deep) then theme+=1 end
-			end end
-			local size=C.SpecimenSize(s.SpeciesId,s.SizeClass)
-			local fit=if size==C.Tanks[id].MaxSize or (size and size+1==C.Tanks[id].MaxSize) then 1 else 0
-			-- School token occupies one slot and has one attraction contribution;
-			-- count metadata never multiplies persistent attraction indefinitely.
-			local contribution=species.Attraction+C.SizeAppeal[s.SizeClass]+fit+math.min(2,theme)
-			if (a.TreatUntil[s.Id] or 0)>at then contribution+=C.Treat.Bonus end
+			local contribution=C.ExhibitAppeal(a,id,s,at)
 			points+=contribution
 			if shares then table.insert(shares,{Id=s.Id,Points=contribution})end
 		end
 		end
 	end
-	local visitors=math.min(cap,math.floor(points/3))
+	local visitors=C.VisitorRate(points,cap)
 	local ticket=Growth.Ticket(p);local rate=visitors*ticket;local allocations=nil
  -- A display-only allocation of the same capped base pool. Integer largest
  -- remainder, with deterministic specimen-id tie breaks; a school counts
@@ -626,7 +617,7 @@ function R.TutorialView(p)
     -- Only quote the wallet gap for an eligible offer. Pending income is not spendable.
     if minimum<math.huge and minimum>p.Coins then
      row.CoinsNeeded=minimum-p.Coins
-     row.Title='Earn '..tostring(row.CoinsNeeded)..(if row.CoinsNeeded==1 then ' coin' else ' coins')
+     row.Title='Earn '..tostring(row.CoinsNeeded*Merchant.CoinsPerUnit)..' coins'
     end
    end
   end

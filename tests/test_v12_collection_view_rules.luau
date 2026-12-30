@@ -18,13 +18,13 @@ end
 for i=0,6000 do
  local a=assert(R.Rate(i));eq(a.PerMinute,i);eq(a.PerSecond,i/60);eq(a.Approximate,i%3~=0)
  local printed=tonumber((a.SecondsLabel:gsub('[~,]',''):gsub(' Coins/s$','')))
- check(printed and math.abs(printed-i/60)<=.005000001,'rate conversion label')
+ check(printed and math.abs(printed-i*100/60)<=.005000001,'rate conversion label')
  check(a.Text:find(a.MinuteLabel,1,true)~=nil and a.MinuteLabel:sub(-4)=='/min','exact minute beside fractional display')
 end
-eq(R.Rate(0).Text,'0 Coins/s (0/min)');eq(R.Rate(3).Text,'0.05 Coins/s (3/min)')
-eq(R.Rate(4).Text,'~0.07 Coins/s (4/min)');eq(R.Rate(6).Text,'0.1 Coins/s (6/min)')
-eq(R.Rate(60).Text,'1 Coins/s (60/min)');eq(R.Rate(1200).Text,'20 Coins/s (1,200/min)')
-eq(R.Rate(1e12).MinuteLabel,'1,000,000,000,000/min')
+eq(R.Rate(0).Text,'0 Coins/s (0/min)');eq(R.Rate(3).Text,'5 Coins/s (300/min)')
+eq(R.Rate(4).Text,'~6.67 Coins/s (400/min)');eq(R.Rate(6).Text,'10 Coins/s (600/min)')
+eq(R.Rate(60).Text,'100 Coins/s (6,000/min)');eq(R.Rate(1200).Text,'2,000 Coins/s (120,000/min)')
+eq(R.Rate(1e12).MinuteLabel,'100,000,000,000,000/min')
 local hostileNumbers:{any}={-1,1.5,1e12+1,math.huge,-math.huge,0/0,'4',false,{}}
 for _,bad in ipairs(hostileNumbers)do eq(R.Rate(bad),nil)end;eq(R.Rate(nil),nil)
 local uid=7;local now=1798317600
@@ -55,8 +55,19 @@ for _,key in ipairs({'OwnerUserId','Generation','PlotId','OwnPlot','Mode'})do
  local r=R.TankContext(d,a,stale,C);eq(r.Status,'ReadOnly');eq(r.ExhibitHereTankId,nil);eq(r.GuideTankId,nil);check(not r.ManageHere)
 end
 local busy=scope('TankStarterA');busy.Busy=true;eq(R.TankContext(d,a,busy,C).Status,'Busy');eq(R.TankContext(d,a,nil,C).Status,'ReadOnly')
+local function preview(x)return R.DisplayPreview(x,a,tc(x,a,'TankStarterA'),C)end
+eq(d.Specimens[a].SaleCoins*100,5000)
+eq(preview(d),'Display · est. aquarium gain +10 Coins/s (base)')
+local limited=P.Copy(d);limited.Aquarium.RoomFlowCap=0
+eq(preview(limited),'Visitor limit reached · +0 Coins/s')
+limited.Aquarium.Construction={PublicTanks={}}
+eq(preview(limited),'Private tank · open to visitors to earn')
+eq(R.DisplayPreview(d,a,R.TankContext(d,a,busy,C),C),nil)
 check(Rules.ApplyOwner(p,'Exhibit',{SpecimenId=a,TankId='TankStarterA'},now+3),'actual owner exhibit')
 d=view();local forecast=Rules.Forecast(p,now+100,true);local income=inc(d,a)
+eq(preview(d),nil)
+local trial=P.Copy(p);local earned,visits=Rules.Accrue(trial,now+63)
+eq(visits,1);eq(earned*100,600);eq(income.Text,'Est. base income: 10 Coins/s (600/min)')
 eq(income.Status,'Displayed');eq(income.TankId,'TankStarterA');eq(income.PerMinute,forecast.EstimatedCoinsPerMin[a]);eq(income.PerSecond,forecast.EstimatedCoinsPerMin[a]/60);eq(income.PoolCoinsPerMin,forecast.CoinsPerMin)
 check(income.Text:find('Est. base income:',1,true)and income.Text:find('Coins/s',1,true)and income.Text:find('/min',1,true),'rate not unlabeled or promised payout')
 eq(tc(d,a,'TankStarterA').Status,'ManageHere');check(tc(d,a,'TankStarterA').ManageHere)

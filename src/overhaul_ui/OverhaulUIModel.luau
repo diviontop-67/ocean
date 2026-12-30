@@ -7,6 +7,7 @@ local diskRequire=require
 local Merchant=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('MerchantCatalog')) else diskRequire('../aquarium/MerchantCatalog')
 local Journal=if script and script.Parent then require(script.Parent.OverhaulUIJournalRules)else require('./OverhaulUIJournalRules')
 local U={};U.__index=U
+U.CoinScale=Merchant.CoinsPerUnit
 local function finite(v)return type(v)=="number" and v==v and math.abs(v)<=1e12 end
 local function number(v,d,l,h)return if finite(v) then math.clamp(v,l,h) else d end
 local function count(t)local n=0;if type(t)=="table" then for _ in pairs(t)do n+=1 end end;return n end
@@ -561,7 +562,7 @@ function U:abilityPresentation(now)
 end
 function U.compactCoinGoal(t)
  local gap=t.CoinsNeeded
- if finite(gap) and gap>=1 and gap<=9999 and gap%1==0 then return tostring(gap).." TO GO" end
+ if finite(gap) and gap>=1 and gap<=9999 and gap%1==0 then return U.coins(gap).." TO GO" end
  return "EARN COINS"
 end
 function U.contractorObjective(t)
@@ -612,7 +613,7 @@ function U:earningChoice(t)
   out.Explore=true;out.Title='Explore while you earn'
  else
   out.Target='BoardingPoint';out.CoinsNeeded=gap
-  out.Title=tostring(gap)..(if gap==1 then ' coin' else ' coins')..' to go'
+  out.Title=U.exactCoins(gap)..' coins'..' to go'
  end
  return out
 end
@@ -834,15 +835,26 @@ function U.captureTimer(s,now)
  local remaining=math.clamp(s.CaptureDeadline-now,0,s.WindowDuration)
  return {Remaining=remaining,Duration=s.WindowDuration,Ratio=remaining/s.WindowDuration,Label=if remaining<3 then string.format('%.1fs',remaining) else tostring(math.ceil(remaining))..'s'}
 end
-function U.coins(v)
- if not finite(v) then return "—" end;v=math.max(0,math.floor(v+.5))
+local function compact(v)
  if v>=1e12 then return string.format("%.1fT",v/1e12) elseif v>=1e9 then return string.format("%.1fB",v/1e9) elseif v>=1e6 then return string.format("%.1fM",v/1e6) elseif v>=10000 then return string.format("%.1fK",v/1000) end
  return tostring(v)
 end
-function U.exactCoins(v)
+function U.coins(v)
  if not finite(v) then return "—" end
- local digits=string.format("%.0f",math.max(0,math.floor(v+.5)));local out=digits:reverse():gsub("(%d%d%d)","%1,"):reverse():gsub("^,","");return out
+ return compact(math.max(0,math.floor(v+.5))*U.CoinScale)
 end
+function U.walletRate(perMinute)
+ if not finite(perMinute) or perMinute<=0 then return '' end
+ local coins=perMinute*U.CoinScale
+ if coins%60~=0 then return '+'..U.coins(perMinute)..'/min' end
+ return '+'..compact(coins/60)..'/s'
+end
+local function grouped(v,scale)
+ if not finite(v) then return "—" end
+ local digits=string.format("%.0f",math.max(0,math.floor(v+.5))*scale);local out=digits:reverse():gsub("(%d%d%d)","%1,"):reverse():gsub("^,","");return out
+end
+function U.exactCoins(v)return grouped(v,U.CoinScale)end
+function U.exactNumber(v)return grouped(v,1)end
 function U.target(s,now,selected)
  local t=if type(s)=="table" then s.Target or selected else nil;if type(t)~="table" or not nonempty(t.Id) then return nil end
  local max=number(t.GuardMax,0,0,1e6);local guard=number(t.Guard,0,0,max);local threshold=number(t.StaggerThreshold,0,0,1e6);local stagger=number(t.Stagger,0,0,threshold)

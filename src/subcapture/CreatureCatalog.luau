@@ -22,7 +22,7 @@ Catalog.Size = {
 	Large = {Scale = 1.18, ValueScale = 1.12, AppealBonus = 1},
 }
 Catalog.Species = {
-	PEBBLEFIN = {CaptureSeconds=8,Name="Pebblefin", Rarity="Common", WaterType="Freshwater", Zones={"SunlitShelf"}, Model="Fish_Pebblefin_A", Sell=40, Attraction=3, Length=3.1, Guard=35, StaggerThreshold=35, StunDuration=3.5, Speed=1.65, Radius=0.75, Behavior="School", Passive=true, CruiseHz=1.8},
+	PEBBLEFIN = {CaptureSeconds=8,Name="Pebblefin", Rarity="Common", WaterType="Freshwater", Zones={"SunlitShelf"}, Model="Fish_Pebblefin_A", Sell=50, Attraction=3, Length=3.1, Guard=35, StaggerThreshold=35, StunDuration=3.5, Speed=1.65, Radius=0.75, Behavior="School", Passive=true, CruiseHz=1.8},
 	DARTFIN = {CaptureSeconds=11,Name="Dartfin", Rarity="Uncommon", WaterType="Freshwater", Zones={"SunlitShelf","Rootmaze"}, Model="Fish_Dartfin_A", Sell=90, Attraction=7, Length=3.6, Guard=60, StaggerThreshold=45, StunDuration=2.8, Speed=4, Radius=0.62, Behavior="Dash", Tell=1.15, Active=.45, Recovery=3.6, ThreatRange=15, HitRange=3.8, Damage=10, CruiseHz=3.2},
 	BRISTLEBACK = {CaptureSeconds=16,Name="Bristleback", Rarity="Rare", WaterType="Freshwater", Zones={"Rootmaze"}, Model="Fish_Bristleback_A", Sell=180, Attraction=14, Length=4.1, Guard=92, StaggerThreshold=65, StunDuration=2.5, Speed=1.8, Radius=1.2, Behavior="Burst", Tell=1.6, Active=.28, Recovery=4.0, ThreatRange=14, HitRange=10, Damage=18, CruiseHz=1.3},
 	NEEDLEFIN = {CaptureSeconds=16,Name="Needlefin", Rarity="Rare", WaterType="Saltwater", Zones={"SaltglassReach"}, Model="Fish_Needlefin_A", Sell=220, Attraction=17, Length=4.8, Guard=72, StaggerThreshold=50, StunDuration=2.8, Speed=3.3, Radius=.7, Behavior="Ranged", Tell=1.45, Active=.80, Recovery=3.2, ThreatRange=28, HitRange=3.2, Damage=20, CruiseHz=2.7},

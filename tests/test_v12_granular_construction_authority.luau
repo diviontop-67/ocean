@@ -99,9 +99,9 @@ eq(R.Forecast(store:Get(uid),at).VisitorsPerMin,0);eq(service:GetPublicPlot('Plo
 local internal=store:ReadConstructionWorldState(uid);eq(internal.Tanks.TankStarterA.FishCount,2);eq(#internal.Tanks.TankStarterA.Specimens,2)
 ck(service:ApplyOwner(uid,cmd(uid,'Store',{SpecimenId=fish2.SpecimenId})).Ok);eq(store:Get(uid).Aquarium.Tanks.TankStarterA.SpecimenId,secured.SpecimenId)
 ctx.NearTankId=nil
-local sale=service:ApplyOwner(uid,cmd(uid,'Sell',{SpecimenId=fish2.SpecimenId}));ck(sale.Ok,tostring(sale.Reason));eq(sale.Result.CoinsAwarded,36);eq(store:Get(uid).Coins,96)
+local sale=service:ApplyOwner(uid,cmd(uid,'Sell',{SpecimenId=fish2.SpecimenId}));ck(sale.Ok,tostring(sale.Reason));eq(sale.Result.CoinsAwarded,45);eq(store:Get(uid).Coins,105)
 for _,key in ipairs(domain.PublicOrder)do if not domain:Decode(store:Get(uid).Aquarium.Construction.PurchasedBits)[key]then local r=service:ApplyOwner(uid,cmd(uid,'BuyConstructionPiece',{PieceId=key}));ck(r.Ok,key..' '..tostring(r.Reason))end end
-eq(store:Get(uid).Coins,6);eq(size(store:Get(uid).Aquarium.Rooms),0);eq(size(store:Get(uid).Aquarium.Construction.PublicRooms),0)
+eq(store:Get(uid).Coins,15);eq(size(store:Get(uid).Aquarium.Rooms),0);eq(size(store:Get(uid).Aquarium.Construction.PublicRooms),0)
 runtime.Proof=proof(uid,{TankStarterA=true},{StarterHall=true},nil,{TankStarterA=true},{Entry=true});rev=store:Get(uid).Revision;local comm,res=service:CommissionConstruction(uid,gens[uid],rev);ck(comm,tostring(res));eq(store:Get(uid).Aquarium.Construction.PublicRooms.StarterHall,true);eq(store:Get(uid).Aquarium.Rooms.StarterHall,nil);ck(R.Forecast(store:Get(uid),at).VisitorsPerMin>0)
 eq(service:GetPublicPlot('Plot01').VisibleVisitorTarget,0);runtime.Public=true;ck(service:GetPublicPlot('Plot01').VisibleVisitorTarget>0)
 -- A fully confirmed poor balance is a rejection with no paid bit/debit.

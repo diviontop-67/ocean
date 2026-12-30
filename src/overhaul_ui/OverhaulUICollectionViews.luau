@@ -21,7 +21,7 @@ local function named(id)return type(id)=='string' and #id>0 and #id<=128 end
 local function species(cat,id)return type(cat)=='table' and type(cat.Species)=='table' and cat.Species[id] or nil end
 local function dict(v)return if type(v)=='table' then v else {} end
 local function pretty(id)return if named(id) then (id:gsub('(%l)(%u)','%1 %2'):gsub('_',' ')) else '—' end
-local function exact(n)return if finite(n) then U.exactCoins(n) else '—' end
+local function exact(n)return if finite(n) then U.exactNumber(n) else '—' end
 function V.formatKg(n)
  if not finite(n) or n<0 then return '—' end
  local clean=string.format('%.3f',n):gsub('0+$',''):gsub('%.$','')
@@ -677,8 +677,8 @@ local function priceText(e)
  if e.Location=='Pod'then return 'Bank before selling'end
  if e.Location=='CrashEscrow'then return 'Recover first'end
  if not e.Sellable or e.SaleCoins==nil then return 'Not for sale'end
- if e.SalePreviewCoins~=nil then return 'Sale: '..exact(e.SalePreviewCoins)..' Coins'..(if e.SalePreviewCoins>e.SaleCoins then ' (2×)'else '')end
- return (if e.SaleBaseOnly then 'Base sale: 'else 'Sale: ')..exact(e.SaleCoins)..' Coins'
+ if e.SalePreviewCoins~=nil then return 'Sale: '..U.exactCoins(e.SalePreviewCoins)..' Coins'..(if e.SalePreviewCoins>e.SaleCoins then ' (2×)'else '')end
+ return (if e.SaleBaseOnly then 'Base sale: 'else 'Sale: ')..U.exactCoins(e.SaleCoins)..' Coins'
 end
 local function summaryCard(s,parent,item,actions)
  local extra=T.textExtra();local o=card(parent,item.Id,if actions then 154+extra*3 else 93+extra*2,s.Model.SelectedSpecimen==item.Id,hue(item.Rarity))
@@ -750,6 +750,7 @@ local tankReason={
 local function inspect(s,body,e)
  local extra=T.textExtra();local width=body.Size.X.Offset;local ctx=tankContext(s,e)
  local income=V.income(s.Model.Private,e,s.Catalog);local a=dict(s.Model.Private.Aquarium)
+ local preview=ViewRules.DisplayPreview(s.Model.Private,e.Id,ctx,s.Catalog)
  local function act(name,text,on,fn,style)return {Name=name,Text=text,On=on==true,Fn=fn,Style=style or 'dark'}end
  local primary={act('CloseSpecimen','‹ COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark')}
  local secondary={};local confirming=false;local banked=e.Location=='Stored'or e.Location=='Exhibited'
@@ -796,7 +797,7 @@ local function inspect(s,body,e)
   fact('Quality',e.Rarity..' · '..e.Quality..' · '..e.WaterType,14,if narrow then 43 else 27,true,hue(e.Rarity)),
   fact('Mass',V.formatKg(e.MassKg)..' · '..exact(e.Count)..' fish · '..locName(e),16,26,true,P.HudText),
   fact('Value',priceText(e),15,25,true,P.Gold),
-  fact('IncomeStatus',V.incomeShareText(income,e),14,38,true,if income.Displayed then P.Mint else P.HudMuted),
+  fact('IncomeStatus',preview or V.incomeShareText(income,e),14,if preview and width<520 then 58 else 38,true,if income.Displayed then P.Mint else P.HudMuted),
  }
  local top=8+rowHeight(primary,width,extra)+3
  local panel=card(body,'SpecimenDetail_'..e.Id,top+factsHeight(body,extra,fields)+12,true,hue(e.Rarity))

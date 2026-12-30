@@ -5,7 +5,7 @@ local function newProfile()
  return {Coins=150,Aquarium={Accreditation=0,LifetimeVisitors=0,Rooms={StarterHall=true},Tanks={}},Specimens={},Milestones={}}
 end
 local p=newProfile()
-check(Growth.Ticket(p)==3,"base unchanged")
+check(Growth.Ticket(p)==6,"starter ticket")
 check(not Growth.View(p).CanBuy,"starter locked")
 check(not Growth.Purchase(p,1),"starter cannot buy")
 check(p.Coins==150,"no mutation locked")

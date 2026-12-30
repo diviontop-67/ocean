@@ -28,7 +28,7 @@ local a,st=setup('first');local joined,ad=a:Admit(uid);check(joined);local gen=a
 local function state()return assert(a:GetOwnerState(uid))end
 local function command(action,payload)local o=state();seq+=1;return {Generation=gen,Sequence=o.NextSequence,RequestId='growth-'..seq,Action=action,Payload=payload or {}}end
 local function apply(action,payload)local c=command(action,payload);return a:ApplyOwner(uid,c)end
-local initial=state();eq(initial.Aquarium.Ticket,3);eq(initial.Aquarium.CoinsPerMin,initial.Aquarium.VisitorsPerMin*3);check(not initial.Aquarium.AccreditationView.CanBuy);eq(apply('BuyAccreditation',{ExpectedTier=1}).Reason,'AccreditationRequirements');eq(state().Coins,0)
+local initial=state();eq(initial.Aquarium.Ticket,6);eq(initial.Aquarium.CoinsPerMin,initial.Aquarium.VisitorsPerMin*6);check(not initial.Aquarium.AccreditationView.CanBuy);eq(apply('BuyAccreditation',{ExpectedTier=1}).Reason,'AccreditationRequirements');eq(state().Coins,0)
 local purchases={};local maxWallet=0
 -- Real persisted checkpoint every 100 seconds (within 120s lease). Collect
 -- at register every 10 minutes and only buy next earned rank, no admin grants.

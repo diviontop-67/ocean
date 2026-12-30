@@ -676,6 +676,7 @@ do
  local plot=f.WorldModel.Plots.Plot01;local marker=plot.Markers.AquariumContractor;local register=plot.Markers.Register
  local center=f.WorldConfig.GetPlot('Plot01').Position;f.Root.Position=center+Vector3.new(20,3,0);f.Tick(.26)
  check(ui.Model:mode()=='Aquarium'and ui.Model.Context.OwnPlot and not ui.Model.Context.NearMerchantId,'actual same-owner aquarium context away from merchant/register')
+ check(ui.WalletText.Text=='15.0K' and ui.WalletRate.Text=='+10/s','real starter wallet and public exhibit average')
  local galleryBefore=#R.AquariumAction.Messages
  check(ui:open('Animals',true),'actual owner aquarium collection opens');local specimenTile=assert(ui.Body:FindFirstChild(fish.SpecimenId,true));local specimenHit=assert(specimenTile:FindFirstChild('Details'));check(specimenHit:IsA('TextButton')and specimenHit.Active and specimenHit.Size==UDim2.fromScale(1,1),'actual whole aquarium specimen card activates')
  specimenHit.Activated:Fire();check(ui.Model.SelectedSpecimen==fish.SpecimenId and ui.Body:FindFirstChild('SpecimenDetail_'..fish.SpecimenId,true)~=nil,'actual exact owned specimen detail selected')

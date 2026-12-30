@@ -3,6 +3,8 @@
 -- not an authorization grant: the server must admit the owner, verify actual
 -- living/docked context, and establish a current proximity-bound interaction.
 local M={}
+-- Persistent balances and receipt amounts retain their original whole units.
+M.CoinsPerUnit = 100
 M.Ids=table.freeze({"FrameDealer","FrameEngineer","UtilityDealer","GearDealer","AquariumContractor"})
 M.Definitions=table.freeze({
  FrameDealer=table.freeze({Name="Submarine Salesman",Category="Frames",OwnPlot=false}),

@@ -278,4 +278,22 @@ function C.Compatible(speciesId: string,sizeClass: string,tankId: string,actualW
 	if (C.SpecimenSize(speciesId,sizeClass) or 999)>t.MaxSize then return false,'LargerTankRequired' end
 	return true,nil
 end
+-- Shared by actual visitor accrual and the selected stored fish preview.
+function C.ExhibitAppeal(a:any,id:string,s:any,at:number):number
+ local species=C.Species[s.SpeciesId]; local room=C.Tanks[id].RoomId
+ local theme=0
+ for socket,d in pairs(a.Decorations) do if C.DecorationSockets[socket]==room then
+  local tag=C.Decorations[d.DecorId].Theme; if tag==species.Water or (tag=='Deep' and species.Deep) then theme+=1 end
+ end end
+ local size=C.SpecimenSize(s.SpeciesId,s.SizeClass)
+ local fit=if size==C.Tanks[id].MaxSize or (size and size+1==C.Tanks[id].MaxSize) then 1 else 0
+ -- School token occupies one slot and has one attraction contribution;
+ -- count metadata never multiplies persistent attraction indefinitely.
+ local contribution=species.Attraction+C.SizeAppeal[s.SizeClass]+fit+math.min(2,theme)
+ if (a.TreatUntil[s.Id] or 0)>at then contribution+=C.Treat.Bonus end
+ return contribution
+end
+function C.VisitorRate(points:number,cap:number):number
+ return math.min(cap,math.floor(points/3))
+end
 return C

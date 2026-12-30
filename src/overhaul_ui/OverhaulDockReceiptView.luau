@@ -108,7 +108,7 @@ function View:apply(data,layout,blocked,comfort)
  local title=if narrow then data.Title:gsub(" ","\n",1)else data.Title
  local bonus=data.BonusText or ""
  if narrow and data.BossReward and type(data.TrophyTitle)=="string"and type(data.CoinsAwarded)=="number"then
-  bonus=data.TrophyTitle..(if data.CoinsAwarded>0 then "\n+"..tostring(data.CoinsAwarded).." Coins"else "")
+  bonus=data.TrophyTitle..(if data.CoinsAwarded>0 then "\n+"..Rules.coinText(data.CoinsAwarded).." Coins"else "")
  end
  put(self.Title,"Text",title)
  put(self.Count,"Text",data.CountText or "")

@@ -57,8 +57,11 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  local goal=R.TutorialView(p)
  assert(goal.Offer and goal.Offer.Cost==cost and goal.Offer.Id=='SonarLens')
  if choice=='Sell' then
-  assert(goal.Target=='BoardingPoint' and goal.Title=='Earn 1 coin' and U.compactCoinGoal(goal)=='1 TO GO')
-  local extra=P.Copy(p)
+  assert(p.Coins==218 and goal.Target=='UtilityDealer')
+  -- Separately exercise a returning wallet one saved unit below the price.
+  local extra=P.Copy(p);extra.Coins=199
+  local short=R.TutorialView(extra)
+  assert(short.Target=='BoardingPoint' and short.Title=='Earn 100 coins' and U.compactCoinGoal(short)=='100 TO GO')
   local secured,catch=R.SecureSpecimen(extra,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',base+561)
   assert(secured and R.Unload(extra,base+562))
   local dto=R.View(extra,base+562);dto.Generation=1;dto.PlotId='Plot01'
@@ -73,13 +76,13 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
   model.ReviewedFish=nil
   dto.Specimens[catch.SpecimenId].Favourite=true;assert(model:profile(dto))
   assert(model:guidance('Gamepad',base+562,C).Target=='Board')
-  local ready=P.Copy(p);ready.Aquarium.UnclaimedCoins=1
+  local ready=P.Copy(p);ready.Coins=199;ready.Aquarium.UnclaimedCoins=1
   local register=R.TutorialView(ready)
   assert(register.Target=='OwnRegister' and register.CoinsNeeded==nil)
   ready.Aquarium.UnclaimedCoins=0;ready.Coins=cost
   assert(R.TutorialView(ready).Target=='UtilityDealer' and R.TutorialView(ready).CoinsNeeded==nil)
  elseif choice=='Exhibit' then
-  assert(goal.Title=='Earn 32 coins' and U.compactCoinGoal(goal)=='32 TO GO')
+  assert(goal.Title=='Earn 1400 coins' and U.compactCoinGoal(goal)=='1400 TO GO')
  else
   assert(goal.CoinsNeeded==nil)
  end
@@ -87,7 +90,7 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  local low=P.Copy(p);low.Coins=0
  assert(not R.ApplyOwner(low,'BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'},base+600))
  assert(not R.TutorialView(low).Completed)
- assert((p.Coins>=cost)==(choice=='Active'))
+ assert((p.Coins>=cost)==(choice~='Exhibit'))
  if p.Coins>=cost then
   local snapshot=R.View(p,base+600)
   local payload={FrameId='GUPPY-01',ModuleId='DriveFin'}

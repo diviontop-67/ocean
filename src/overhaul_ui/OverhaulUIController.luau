@@ -134,7 +134,7 @@ function C:_updateWalletVisual()
  self.WalletText.Text=U.coins(coins);local award=self.WalletReward;if award and now>=award.Until then self.WalletReward=nil;award=nil end
  local income=self.Model:mode()=='Aquarium' and p and p.Aquarium and p.Aquarium.CoinsPerMin;local showRate=self.Layout.Wallet.W>=94 and (award~=nil or finite(income) and income>0)
  show(self.WalletRate,showRate);self.WalletText.Size=UDim2.new(1,-40,if showRate then 0 else 1,if showRate then 24 else -6)
- self.WalletRate.Text=if showRate and award then '+'..U.coins(award.Amount) elseif showRate then '+'..U.coins(income)..'/min' else '';self.WalletRate.TextColor3=if award then P.Gold else P.Mint
+ self.WalletRate.Text=if showRate and award then '+'..U.coins(award.Amount) elseif showRate then U.walletRate(income) else '';self.WalletRate.TextColor3=if award then P.Gold else P.Mint
  local edge=self.WalletEdge;if edge then local pulse=if award and not T.reduced(self.Player,self.Settings) then 1-math.clamp((now-award.At)/.55,0,1) else 0;edge.Color=if award then P.Gold else P.HudEdge;edge.Thickness=1+pulse*1.3;edge.Transparency=.42-pulse*.18 end
 end
 -- A confirmed, local presentation cue, not a damage/attack authority.
@@ -357,7 +357,7 @@ function C:applyOwnerReceipt(ack)
   end
   if moment or self.MerchantReply then label=moment or self.MerchantReply end
   local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins'..(if result.MoneyMultiplier==2 then ' · 2× Money' else '') elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
-  if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactCoins(result.XPAwarded)..' XP' else '+'..U.exactCoins(result.XPAwarded)..' XP' end
+  if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactNumber(result.XPAwarded)..' XP' else '+'..U.exactNumber(result.XPAwarded)..' XP' end
   local awarded=type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0;if awarded then local now=self:now();self.WalletReward={Amount=result.CoinsAwarded,At=now,Until=now+1.8};T.pop(self.WalletCoin,'receipt',T.reduced(self.Player,self.Settings))end;local major=moment~=nil or action=='BuyAccreditation' or action=='BuyRoom' or action=='BuyFrame' or action=='PromoteFrame';self:notify(label,text,'success',{Icon=if awarded then 'Coin' else receiptIcons[action] or 'Award',Major=major})
  else
   local fresh,tip=self.Model:attemptFeedback(pending.RequestId,ack.Reason,self:now(),self.Player.Character)

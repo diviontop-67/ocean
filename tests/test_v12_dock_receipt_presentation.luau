@@ -103,7 +103,7 @@ for _,uid in ipairs({102,103})do
  eq(r.Count,2);eq(r.FishCount,2);eq(r.MassKg,one.MassKg+giant.MassKg);ck(r.BossReward);eq(r.TrophyId,'MiremawKeeper');eq(r.TrophyTitle,C.MiremawTrophyTitle)
  eq(r.CoinsAwarded,if uid==102 then C.MiremawReturnReward else 0)
  local x=D.new();local mm=model(r);ck(x:offer(r,mm));ck(x:reconcile(mm));local display=x:view(mm)
- eq(display.BonusText,r.TrophyTitle..(if r.CoinsAwarded>0 then '  ·  +'..r.CoinsAwarded..' Coins'else ''))
+ eq(display.BonusText,r.TrophyTitle..(if r.CoinsAwarded>0 then '  ·  +60,000 Coins'else ''))
  eq(A:GetOwnerState(uid).Specimens[giant.SpecimenId].Location,'Stored')
 end
 -- Wrong world/owner/generation/plot/trip; conflicting count, mass and

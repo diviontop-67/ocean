@@ -2,7 +2,7 @@
 from pathlib import Path
 from unittest.mock import patch
 
-from helpers import loop_successor as handoff
+from helpers import economy_successor as handoff
 
 root = Path(__file__).resolve().parents[1]
 rows = handoff.read_successor(root)
@@ -21,7 +21,11 @@ for path in ("src/aquarium/LegacyMigration.luau", "src/aquarium/ProfileStore.lua
     else:
         raise AssertionError(f"Wrong postimage length accepted: {path}")
 
+# Include previous ledger, helper and all monetary authority sources.
 for path in ("tests/helpers/objective_successor.py", "docs/overhaul/V12_OBJECTIVE_SUCCESSOR.json",
+             "tests/helpers/loop_successor.py", "docs/overhaul/V12_LOOP_SUCCESSOR.json",
+             "src/aquarium/AquariumRules.luau", "src/aquarium/AquariumCatalog.luau",
+             "src/subcapture/CreatureCatalog.luau", "src/aquarium/LateAquariumGrowth.luau",
              "src/overhaul_world/AquariumExhibitPresentation.luau", "tests/test_loop_metrics.luau",
              "src/aquarium/EnvironmentalEventService.luau", "src/overhaul_ui/OverhaulUICollectionViews.luau",
              ".github/workflows/validate.yml", "tests/helpers/harbor_successor.py", "docs/overhaul/V12_HARBOR_SUCCESSOR.json",

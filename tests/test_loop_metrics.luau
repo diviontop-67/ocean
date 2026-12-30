@@ -50,7 +50,7 @@ for i,route in ipairs({'Sell','Exhibit','Active'}) do
  if route~='Exhibit' then trip(2,if route=='Sell' then 'Exhibit' else 'Sell') end
  while now+60<base+560 do now+=60;assert(a:Checkpoint(uid)) end
  now=base+560;op('CollectIncome',{})
- print(route,owner().Coins)
+ print(route,owner().Coins*100)
  now=base+600
  if owner().Coins>=200 then op('BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'}) end
  local stats=m:Snapshot()
@@ -61,5 +61,5 @@ for i,route in ipairs({'Sell','Exhibit','Active'}) do
  if stats.Metrics.ExpeditionStarted.Count==2 then totals.SecondTrip=(totals.SecondTrip or 0)+1 end
  assert(stats.FirstLoop.Reached[5]==1)
 end
-assert(totals.UpgradePurchased==1 and totals.SecondTrip==2)
+assert(totals.UpgradePurchased==2 and totals.SecondTrip==2)
 for k,v in pairs(totals)do print(k,v,'/ 3');assert(k=='UpgradePurchased' or k=='SecondTrip' or v==3) end

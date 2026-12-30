@@ -231,7 +231,7 @@ local function granularBuild(s,body,a,p)
  end
  if selected.Currency=='Coins' and type(selected.Cost)=='number' and type(p.Coins)=='number' and selected.Cost>p.Coins then
   local gap=selected.Cost-p.Coins
-  row(body,tostring(gap)..(if gap==1 then ' coin to go' else ' coins to go'),'Catch another fish and choose whether to sell it.','FIND SUB',not s.Model.Pending,function()
+  row(body,U.exactCoins(gap)..' coins to go','Catch another fish and choose whether to sell it.','FIND SUB',not s.Model.Pending,function()
    if not s.Model.Pending and s.Model.Private==p and s.Model.Panel=='Build' then
     s:open(nil,true)
     if s.Actions.guideStation then s.Actions.guideStation('Board') end
@@ -290,7 +290,7 @@ accreditation=function(s,body,a,atContractor)
  header(body,'Aquarium accreditation',q.Name..' · '..tostring(q.Tier)..' / '..tostring(q.MaxTier))
  note(body,U.exactCoins(q.Ticket)..' Coins / visitor','Earn higher admission through a developed aquarium.')end
  if not q.NextTier then return end
- local missing={};for _,d in ipairs(q.Missing or {})do table.insert(missing,pretty(d.Kind)..'  '..U.exactCoins(d.Current)..' / '..U.exactCoins(d.Required))end
+ local missing={};for _,d in ipairs(q.Missing or {})do table.insert(missing,pretty(d.Kind)..'  '..U.exactNumber(d.Current)..' / '..U.exactNumber(d.Required))end
  local info=U.exactCoins(q.Cost)..' Coins · '..U.exactCoins(q.NextTicket)..' per visitor'
  if atContractor then row(body,q.NextName,info,if q.CanBuy then 'UPGRADE' else 'LOCKED',q.CanBuy==true and wallet(s,q.Cost) and realOwner(s,'BuyAccreditation'),function()s:confirmPurchase('BuyAccreditation',{ExpectedTier=q.NextTier},q.Cost,q.NextName,'Build')end,'gold')else row(body,q.NextName,info,'FIND CONTRACTOR',type(s.Actions.guideStation)=='function',function()if s.Actions.guideStation('Merchant','AquariumContractor')==true then s:open(nil,true)end end,'paper')end
  if #missing>0 then local card=block(body,44+#missing*24,'AccreditationRequirements');title(card,'Next tier requirements',17);for i,line in ipairs(missing)do desc(card,line,34+(i-1)*24,22)end end
@@ -321,7 +321,7 @@ local function manage(s,body)
  local near=s.Model.Context.NearRegister==true or (a.Construction~=nil and s.Model:merchantValid('AquariumContractor'));local can=near and(a.UnclaimedCoins or 0)>0 and(preview==nil or preview>0)and realOwner(s,'CollectIncome')
  row(body,'Collection register',base,if near then 'COLLECT'else 'FIND REGISTER',if near then can else type(s.Actions.guideStation)=='function',function()if near then s:owner('CollectIncome',{})elseif s.Model:mode()=='Aquarium'and s.Model.Context.OwnPlot and s.Actions.guideStation(if a.Construction~=nil then 'Merchant' else 'Register',if a.Construction~=nil then 'AquariumContractor'else nil)==true then s:open(nil,true)end end,'gold')
  if compact then liveStats()end
- note(body,tostring(a.VisitorsToday or '—')..' visitors today',tostring(a.XP or '—')..' aquarium XP · Income belongs to the shared displayed aquarium pool.')
+ note(body,tostring(a.VisitorsToday or '—')..' visitors today',tostring(a.XP or '—')..' aquarium XP · Rates are averages. Visitors pay when they arrive. Collect at the register.')
  local f=block(body,142,'Rename');title(f,'Aquarium name');local field=T.make('TextBox',f,{Name='NameField',Text=a.Name or '',PlaceholderText='Choose a name',TextColor3=P.White,PlaceholderColor3=P.HudMuted,BackgroundColor3=P.HudBottom,Font=Enum.Font.BuilderSansMedium,TextSize=16,ClearTextOnFocus=false,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,0,44),ZIndex=5,TextXAlignment=Enum.TextXAlignment.Left});T.round(field,12);T.edge(field,P.Edge)
  button(f,'Rename','SAVE NAME',realOwner(s,'RenameAquarium'),function()local n=field.Text:sub(1,40);if #n>0 then s:owner('RenameAquarium',{Name=n})end end,'primary',nil,90,nil,44)
 end
@@ -753,7 +753,7 @@ local function passes(s,body)
  local titleLabel=T.label(f,'2× Money',24,{Name='PassName',Bold=true,Color=P.Gold});titleLabel.Font=Enum.Font.GothamBlack;titleLabel.TextStrokeTransparency=.06;titleLabel.Position=UDim2.fromOffset(83,6);titleLabel.Size=UDim2.new(1,-96,0,34)
  local badge=T.label(f,status,15,{Name='PassStatus',Bold=true,Color=if owned then P.Mint else P.HudText,Wrap=true});badge.Position=UDim2.fromOffset(83,42);badge.Size=UDim2.new(1,-96,0,statusH)
  local effects=T.label(f,effect,15,{Name='PassEffect',Bold=true,Color=P.HudText,Wrap=true});effects.Position=UDim2.fromOffset(13,effectY);effects.Size=UDim2.new(1,-26,0,effectH)
- local price=T.label(f,if owned then 'Already owned' elseif offer.PriceInRobux then U.exactCoins(offer.PriceInRobux)..' Robux' elseif offer.QuoteReceived then 'Unavailable' else 'Checking price…',19,{Name='PassPrice',Bold=true,Color=if owned then P.Mint else P.White,Wrap=true});price.Font=Enum.Font.GothamBlack;price.Position=UDim2.fromOffset(13,priceY);price.Size=UDim2.fromOffset(captionW,if horiz then 44 else 30+extra)
+ local price=T.label(f,if owned then 'Already owned' elseif offer.PriceInRobux then U.exactNumber(offer.PriceInRobux)..' Robux' elseif offer.QuoteReceived then 'Unavailable' else 'Checking price…',19,{Name='PassPrice',Bold=true,Color=if owned then P.Mint else P.White,Wrap=true});price.Font=Enum.Font.GothamBlack;price.Position=UDim2.fromOffset(13,priceY);price.Size=UDim2.fromOffset(captionW,if horiz then 44 else 30+extra)
  local pending=s.PassPending=='DoubleMoney';local action,enabled,style,callback,name
  if owned then action,enabled,style,callback,name='OWNED',false,'hud',function()end,'BuyPass'
  elseif offer.CanPrompt and not pending then action,enabled,style,callback,name='BUY PASS',type(s.Actions.requestPass)=='function','gold',function()s:requestPass('DoubleMoney')end,'BuyPass'

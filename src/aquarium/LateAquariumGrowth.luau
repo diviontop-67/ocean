@@ -1,12 +1,12 @@
 --!nonstrict
--- Optional earned post-core aquarium accreditation. This deliberately leaves
--- all original first-session and six-room progression prices/rates unchanged.
+-- Optional earned post-core aquarium accreditation. Admission starts at six
+-- wallet units per visitor. Higher tiers replace the base ticket.
 -- Currency is imaginary Coins only. One explicit purchased rank at a time.
 local diskRequire=require
 local O=if script and script.Parent then require(script.Parent.AquariumTankOccupancy)else diskRequire('./AquariumTankOccupancy')
 local G={}
 G.MaxCoins=1000000000000
-G.BaseTicket=3
+G.BaseTicket=6
 local tiers={
  {Name="Regional Discovery Centre",Cost=18000,Ticket=18,Visitors=1800,Diversity=4},
  {Name="Marine Research Centre",Cost=100000,Ticket=120,Visitors=4000,Diversity=5},

@@ -42,7 +42,7 @@ local function makeService(job)
  return A.new({Store=store,Clock=function()return now end,AuthorizeOwner=function()return context.Own end,IsDocked=function()return context.Docked end,CanCapture=function()return context.Capture end,FilterName=function(_,_)return 'Filtered Reef' end}),store
 end
 -- Values from single canonical source, exact six GDD ordinary species.
-local expected={PEBBLEFIN={40,3},DARTFIN={90,7},BRISTLEBACK={180,14},NEEDLEFIN={220,17},ANCHORJAW={240,18},GLOWGILL={260,22}}
+local expected={PEBBLEFIN={50,3},DARTFIN={90,7},BRISTLEBACK={180,14},NEEDLEFIN={220,17},ANCHORJAW={240,18},GLOWGILL={260,22}}
 for id,v in pairs(C.Species) do local src=Creature.Species[id]; eq(v.Name,src.Name); eq(v.Water,src.WaterType); eq(v.Coins,src.Sell); eq(v.Attraction,src.Attraction); eq(v.Rarity,src.Rarity); if expected[id] then eq(v.Coins,expected[id][1]);eq(v.Attraction,expected[id][2]) end end
 for id,v in pairs(Creature.Size) do eq(C.SizeValue[id],v.ValueScale);eq(C.SizeAppeal[id],v.AppealBonus) end
 eq(C.MaxPlots,6); eq(C.StartCoins,150); eq(C.OfflineCapSeconds,21600)
@@ -95,7 +95,7 @@ local multiPublic=service:GetPublicPlot('Plot01').Tanks.TankStarterA;eq(multiPub
 check(cmd(uid,'Exhibit',{SpecimenId=captureIds[2],TankId='TankStarterB'}).Ok);eq(service:GetOwnerState(uid).Aquarium.XP,100);eq(service:GetOwnerState(uid).Aquarium.Tanks.TankStarterA.SpecimenId,captureIds[1]);eq(service:GetOwnerState(uid).Aquarium.Tanks.TankStarterA.SpecimenIds,nil)
 check(cmd(uid,'Store',{SpecimenId=captureIds[1]}).Ok);check(cmd(uid,'Exhibit',{SpecimenId=captureIds[1],TankId='TankStarterA'}).Ok);eq(service:GetOwnerState(uid).Aquarium.XP,100)
 check(cmd(uid,'Feature',{SpecimenId=captureIds[1]}).Ok);eq(cmd(uid,'Sell',{SpecimenId=captureIds[1]}).Reason,'ConfirmRareSale')
-local sell=cmd(uid,'Sell',{SpecimenId=captureIds[1],Confirm=true});check(sell.Ok);eq(sell.Result.CoinsAwarded,40);eq(sell.State.Specimens[captureIds[1]],nil);check(sell.State.FishIndex.PEBBLEFIN~=nil)
+local sell=cmd(uid,'Sell',{SpecimenId=captureIds[1],Confirm=true});check(sell.Ok);eq(sell.Result.CoinsAwarded,50);eq(sell.State.Specimens[captureIds[1]],nil);check(sell.State.FishIndex.PEBBLEFIN~=nil)
 -- Before-commit failure and unknown acknowledgement; no optimistic success,
 -- identical retry recovers exactly the one committed sale/award.
 current.FailBefore=true; local s0=service:GetOwnerState(uid); local reqSeq=s0.NextSequence
@@ -112,13 +112,13 @@ compatible,problem=C.Compatible('MIREMAW','Large','TankStarterA');check(not comp
 compatible,problem=C.Compatible('BRISTLEBACK','Large','TankStarterA');check(not compatible);eq(problem,'LargerTankRequired')
 check(C.Compatible('BRISTLEBACK','Large','TankReefA'));check(C.Compatible('NEEDLEFIN','Standard','TankBrineA'))
 -- Honest exact visitor equation, offline cap, collect durable once.
-local forecast=service:GetOwnerState(uid).Aquarium;eq(forecast.VisitorsPerMin,2);eq(forecast.CoinsPerMin,6)
-now+=30;eq(service:GetOwnerState(uid).Aquarium.UnclaimedCoins,3)
-local collect=cmd(uid,'CollectIncome');check(collect.Ok);eq(collect.Result.CoinsAwarded,3)
+local forecast=service:GetOwnerState(uid).Aquarium;eq(forecast.VisitorsPerMin,2);eq(forecast.CoinsPerMin,12)
+now+=30;eq(service:GetOwnerState(uid).Aquarium.UnclaimedCoins,6)
+local collect=cmd(uid,'CollectIncome');check(collect.Ok);eq(collect.Result.CoinsAwarded,6)
 local priorCoins=collect.State.Coins
 check(service:Release(uid,gen));legacyP.FailRead=true;legacyF.FailRead=true
 now+=24*3600
-local rejoin,admission=other:Admit(uid);check(rejoin,tostring(admission));eq(admission.OfflineEarned,2160);local new=other:GetOwnerState(uid);eq(new.Coins,priorCoins);eq(new.Aquarium.UnclaimedCoins,2160);eq(new.Aquarium.Name,'Filtered Reef');eq(new.Specimens[captureIds[2]].Location,'Exhibited'); check(deepEq(current.Data.User_101.Data.Migration.LegacyProfile,oldProfile));eq(legacyP.Writes,0);eq(legacyF.Writes,0)
+local rejoin,admission=other:Admit(uid);check(rejoin,tostring(admission));eq(admission.OfflineEarned,4320);local new=other:GetOwnerState(uid);eq(new.Coins,priorCoins);eq(new.Aquarium.UnclaimedCoins,4320);eq(new.Aquarium.Name,'Filtered Reef');eq(new.Specimens[captureIds[2]].Location,'Exhibited'); check(deepEq(current.Data.User_101.Data.Migration.LegacyProfile,oldProfile));eq(legacyP.Writes,0);eq(legacyF.Writes,0)
 legacyP.FailRead=false;legacyF.FailRead=false
 -- Old owner cannot mutate after freeing slot. Rejoin same account uses new
 -- durable snapshot, not prior object's transient slot/model state.

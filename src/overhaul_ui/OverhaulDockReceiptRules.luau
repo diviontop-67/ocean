@@ -1,7 +1,9 @@
 --!nonstrict
 -- Read-only expedition result presentation. Never reconstruct a catch, payout,
 -- or completion from a prior HUD counter or a newer wallet balance.
+local UI=if script and script.Parent then require(script.Parent.OverhaulUIModel) else require('./OverhaulUIModel')
 local D={};D.__index=D
+D.coinText=UI.exactCoins
 local RETURN={Return=true,EmergencyRecall=true,RecoveredPods=true}
 local function finite(n)return type(n)=="number"and n==n and math.abs(n)<math.huge end
 local function int(n,lo,hi)return finite(n)and n%1==0 and n>=lo and n<=hi end
@@ -77,7 +79,7 @@ local function summary(r)
  return {ReceiptId=r.ReceiptId,PlotId=r.PlotId,Title=if r.ReturnReason=="RecoveredPods"then "CARGO RECOVERED"else "CATCH DELIVERED",
   FishCount=r.FishCount,Count=r.Count,MassKg=r.MassKg,CoinsAwarded=r.CoinsAwarded,BossReward=r.BossReward,
   TrophyTitle=r.TrophyTitle,CountText=tostring(r.FishCount).." fish".."  ·  "..tostring(r.Count)..(if r.Count==1 then " entry"else " entries"),
-  MassText=D.formatKg(r.MassKg).."  ·  Stored safely",BonusText=if r.BossReward then r.TrophyTitle..(if r.CoinsAwarded>0 then "  ·  +"..tostring(r.CoinsAwarded).." Coins"else "")else nil}
+  MassText=D.formatKg(r.MassKg).."  ·  Stored safely",BonusText=if r.BossReward then r.TrophyTitle..(if r.CoinsAwarded>0 then "  ·  +"..D.coinText(r.CoinsAwarded).." Coins"else "")else nil}
 end
 function D.new()
  return setmetatable({Pending={},Current=nil,CurrentView=nil,HighestSerial=0,SeenScope=nil,LastAcceptedRevision=0},D)
@@ -170,8 +172,8 @@ function D.crashDecision(result)
  elseif result.CoinsAwarded~=0 or result.TrophyId~=nil or result.TrophyTitle~=nil then return nil end
  return {Title=if recovered then "CARGO RECOVERED"else "CARGO LEFT BEHIND",Count=result.Count,SpecimenCount=result.SpecimenCount,MassKg=result.MassKg,
   Recovered=recovered,CoinsSpent=result.CoinsSpent,CoinsAwarded=result.CoinsAwarded,TrophyTitle=result.TrophyTitle,
-  Body=tostring(result.Count).." fish · "..D.formatKg(result.MassKg)..(if recovered then " · "..tostring(result.CoinsSpent).." Coins paid"else " · Lost, no fee")..
-  (if recovered and result.BossReward==true then " · "..result.TrophyTitle..(if result.CoinsAwarded>0 then " +"..tostring(result.CoinsAwarded).." Coins"else "")else "")}
+  Body=tostring(result.Count).." fish · "..D.formatKg(result.MassKg)..(if recovered then " · "..D.coinText(result.CoinsSpent).." Coins paid"else " · Lost, no fee")..
+  (if recovered and result.BossReward==true then " · "..result.TrophyTitle..(if result.CoinsAwarded>0 then " +"..D.coinText(result.CoinsAwarded).." Coins"else "")else "")}
 end
 -- Find a free, actually usable compact card lane rather than cover the
 -- existing dock controls or the top status/shortcut row. A transient tiny
