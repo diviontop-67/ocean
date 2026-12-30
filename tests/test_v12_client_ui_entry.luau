@@ -65,6 +65,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  world.CurrentCamera=cam
  local players=instance('Players');local player=add(players,'Player','TestPlayer');players.LocalPlayer=player;player.UserId=7;player:SetAttribute('TT_V12OwnerKey',7);player:SetAttribute('VoyageMode','Game');player.CharacterRemoving=signal()
  local pg=add(player,'PlayerGui','PlayerGui');pg.ScreenOrientation=Enum.ScreenOrientation.Sensor;pg.CurrentScreenOrientation=if mode=='Touch' then Enum.ScreenOrientation.Portrait else Enum.ScreenOrientation.LandscapeLeft;local char=add(world,'Model','Character');player.Character=char
+ local humanoid=add(char,'Humanoid','Humanoid');humanoid.Health=100
  local hrp=add(char,'Part','HumanoidRootPart');hrp.Position=Vector3.new(0,6.5,0);hrp.CFrame=CFrame.new(hrp.Position)
  local input={InputEnded=signal(),InputChanged=signal(),InputBegan=signal(),LastInputTypeChanged=signal(),WindowFocusReleased=signal(),WindowFocused=signal(),TextBoxFocused=signal(),TouchEnabled=mode=='Touch',KeyboardEnabled=mode=='Keyboard',GamepadEnabled=mode=='Gamepad'}
  function input:GetFocusedTextBox()return nil end;function input:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
@@ -583,6 +584,81 @@ for _,trial in ipairs({{Mode='Touch',W=320,H=590},{Mode='Touch',W=900,H=400},{Mo
  print('Actual compact '..trial.Mode..' '..trial.W..'x'..trial.H..(if trial.H>trial.W and trial.Mode=='Touch'then ' transient rotation fallback'else '')..': map route, real selection/clear/close, input safety, bounded collection PASS')
 end
 
+end
+do
+ local P=NativeRequire('../src/aquarium/AquariumProfile')
+ local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local Domain=NativeRequire('../src/aquarium/AquariumConstructionDomain')
+ local domain=Domain.new({PricingApprovalSHA256=Domain.SourceSHA256})
+ for _,size in ipairs({Vector2.new(320,590),Vector2.new(900,400),Vector2.new(1366,768)})do
+  local f=fixture(if size.X<1000 then 'Touch' else 'Keyboard',true,nil,nil,size)
+  local R=f.Remotes;local ui=f.Handle.OverhaulUIController
+  local p=P.New(7,1000,nil,domain)
+  local function send(rev)
+   local dto=Rules.View(p,1010,domain);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=rev
+   R.AquariumOwnerState.OnClientEvent:Fire(dto);f.Tick(.55)
+  end
+  local function click()ui.Buttons.Objective.Object.Activated:Fire()end
+  R.SubState.OnClientEvent:Fire(state(1,'Docked'))
+  R.AquariumPlotsState.OnClientEvent:Fire({{PlotId='Plot01',OwnerUserId=7,Generation=1,Revision=10,Occupied=true,Name='My aquarium'}})
+  local dock=f.WorldModel.BoardingPoint
+  f.Root.Position=dock.Position
+  for i,milestone in ipairs({'Boarded','Moved','Sonar'})do
+   assert(Rules.Milestone(p,milestone,if i==3 then 'PEBBLEFIN' else true,1000+i))
+   send(9+i)
+   local step=({'Move','Sonar','Capture'})[i]
+   local cue=ui.Model:guidance(ui.Input,f.Now(),ui.Catalog)
+   local before=#R.SubAction.Messages
+   local label=ui.Buttons.Objective.Text.Text
+   click()
+   print('reboard',size.X,size.Y,step,label,cue and cue.Widget,#R.SubAction.Messages-before,ui.Model.Panel)
+   check(ui.Model.Panel==nil and ui:_objective()=='BOARD YOUR SUB','unfinished dive must reboard instead of opening quests')
+   check(cue and cue.Widget=='Primary' and label:find('BOARD') and ui.Model:tutorial().Id==step,'reboard cue and saved progress')
+   if i==1 then check(#R.SubAction.Messages==before+1,'objective actually boards')end
+  end
+  R.SubState.OnClientEvent:Fire(state(2,'Flight','sub-entry:trip:1'));f.Tick(.26)
+  check(ui:_objective()=='CATCH A FISH','resume original capture in flight')
+  assert(Rules.SecureSpecimen(p,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',1005))
+  assert(Rules.Unload(p,1006))
+  R.SubState.OnClientEvent:Fire(state(3,'Docked'))
+  local plot=f.WorldModel.Plots.Plot01;local marker=plot.Markers.AquariumContractor
+  f.Root.Position=f.WorldConfig.GetPlot('Plot01').Position+Vector3.new(20,3,0)
+  send(13)
+  local cue=ui.Model:guidance(ui.Input,f.Now(),ui.Catalog)
+  local label=ui.Buttons.Objective.Text.Text
+  check(ui.Model:tutorial().Id=='Choose' and ui:_objective()=='BUILD YOUR TANK' and label:find('BUILD'),'unbuilt starter tank label')
+  check(cue and cue.Target=='Merchant' and cue.TargetId=='AquariumContractor','guide own contractor')
+  local requests=#R.MerchantOpen.Messages;local writes=#R.AquariumAction.Messages
+  click();f.Tick(.55)
+  local route=f.World:FindFirstChild('TT_V12LocalRoute')
+  check(route and (route.Position-marker.Position-Vector3.new(0,3,0)).Magnitude<.01 and #R.MerchantOpen.Messages==requests,'far away only routes')
+  f.Root.Position=marker.Position;f.Tick(.55)
+  local actor=f.Player.Character.Humanoid
+  actor.Health=0;f.Tick(.55);click()
+  check(#R.MerchantOpen.Messages==requests and not ui.Model:guidance(ui.Input,f.Now(),ui.Catalog),'dead actor')
+  actor.Health=100;f.Tick(.55)
+  local ctx=ui.Model.Context
+  ui.Model:setContext({OwnPlot=true,NearMerchantUnavailableId='AquariumContractor'})
+  check(not ui:_openObjective() and not ui.Model:guidance(ui.Input,f.Now(),ui.Catalog),'unavailable merchant')
+  ui.Model:setContext(ctx)
+  plot:SetAttribute('PlotGeneration',2);click();f.Tick(.55)
+  check(#R.MerchantOpen.Messages==requests and not route.RouteMarker.Enabled,'stale generation')
+  plot:SetAttribute('PlotGeneration',1);plot:SetAttribute('OwnerUserId',8);f.Tick(.55);click()
+  check(#R.MerchantOpen.Messages==requests,'other owner')
+  plot:SetAttribute('OwnerUserId',7);f.Tick(.55)
+  marker.Parent=nil;click();f.Tick(.55)
+  check(#R.MerchantOpen.Messages==requests and not route.RouteMarker.Enabled,'lost marker')
+  marker.Parent=plot.Markers;f.Tick(.55)
+  click();click()
+  check(#R.MerchantOpen.Messages==requests+1 and ui.Model.Panel==nil,'one request before greeting')
+  local talk=R.MerchantOpen.Messages[requests+1][1]
+  check(talk.MerchantId=='AquariumContractor' and talk.Generation==1,'own contractor request')
+  R.MerchantState.OnClientEvent:Fire({WorldSessionId='ui-entry-world',OwnerUserId=7,PlotId='Plot01',Generation=1,Revision=1,Accepted=true,ActiveMerchantId='AquariumContractor',NearMerchantId='AquariumContractor',MerchantExpiresAt=f.Now()+90})
+  check(ui.Model.Panel=='Build' and #R.AquariumAction.Messages==writes,'accepted contractor opens without purchase')
+  check(not ui:_openObjective() and not ui.Model:guidance(ui.Input,f.Now(),ui.Catalog),'modal owns input')
+  print('construction',size.X,size.Y,label,cue.TargetId,'one request, zero purchases')
+  f.Script.Destroying:Fire()
+ end
 end
 do
  -- Real post-tutorial aquarium objective callbacks use existing physical

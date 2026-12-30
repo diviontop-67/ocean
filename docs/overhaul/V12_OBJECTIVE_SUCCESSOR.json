@@ -1,0 +1,66 @@
+{
+  "BaseCommit": "10167859b20d4cc3e277ecb12a1fc6b07cc7d395",
+  "PreviousLedgerSHA256": "ac11abd9d96830e72d0976a027f4f36aa46d6c2f4db63c59afd965eb20a2ca37",
+  "BaseSourceTreeSHA256": "68a1e20b090c9267c23960b9c5b9825f9d389693bdd029002e9d4bd8657cc338",
+  "CurrentSourceTreeSHA256": "a0996a119f0a526a279b4aa2c04d4a5bccd637c2430c136f4af8f138e7c6bbee",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": ".github/workflows/validate.yml",
+      "BaseSHA256": "815b12c9f0e143dde4f644f964dcba74af25f3ef1e69b48e9d8768e6358b436e",
+      "BaseBytes": 3550,
+      "SHA256": "bda319e2326c43c8f9eceb0b63a856ef070b43baf2f3fce04c77c68d13ff857c",
+      "Bytes": 4819
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseSHA256": "a13aac7d315040ce9ae6ae74a3423fe925599164b518195ed9a87219f7321263",
+      "BaseBytes": 160580,
+      "SHA256": "db73c1f22a2f7a5ffd5ff603e4595663529576be07dbe2ea6f35f96ad1b162c9",
+      "Bytes": 160884
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseSHA256": "65620e2a1fda2a5e6139c92552c2c807aba342941ca6cc206cc147a060f2cb44",
+      "BaseBytes": 65566,
+      "SHA256": "ff01e3780c3cc464a40818fd02722b6f8fda9b8ea4fb13ebf147c081d7e215c9",
+      "Bytes": 66826
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseSHA256": "0b4b19155cc041a72f06492d219d979a8b9545c7d6ee498bd160f4cbeb9505cb",
+      "BaseBytes": 65170,
+      "SHA256": "05ab8eaddda8cb9070e94b783112c1e048c25c1788e67c5583ea656742252805",
+      "Bytes": 66091
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "c096952ce93c5a5b92a175b395994679be1e98c693e72ac36355bd96f645f671",
+      "BaseBytes": 154382,
+      "SHA256": "8d0f70339f5031799583851bcd3021ceb1d9a7b2a6c99b3d87da1f10e37bee67",
+      "Bytes": 154385
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseSHA256": "b63927b3f5dec90f71eda506988518b12bafe27367d19a47d6c180fcc75c622e",
+      "BaseBytes": 142604,
+      "SHA256": "9a58b88ca27c6a066f007562ff6c1c250a46c0177b251d770a6f0c20192066a8",
+      "Bytes": 147585
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "810297d055a405f73ebe3243431031630c8ccf30248b6555b44ea62c1e8ff0c3",
+      "BaseBytes": 2122,
+      "SHA256": "add4f7af16d228e722ab1820f43430fb906af6fcf29bdc9568221ed17c519175",
+      "Bytes": 2447
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "11d5fe4d7c38711e798c7c6873962271fce152ef3db2eb3a84569f0c961ba25d",
+      "BaseBytes": 222814,
+      "SHA256": "6d2eb40d5fa305999fc1c83454e697bffdcaa0878b4bb6c9a1664bbc4a97986b",
+      "Bytes": 222817
+    }
+  ]
+}

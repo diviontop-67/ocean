@@ -2,7 +2,7 @@
 from pathlib import Path
 from unittest.mock import patch
 
-from helpers import harbor_successor as handoff
+from helpers import objective_successor as handoff
 
 root = Path(__file__).resolve().parents[1]
 rows = handoff.read_successor(root)
@@ -21,7 +21,10 @@ for path in ("src/aquarium/LegacyMigration.luau", "src/aquarium/ProfileStore.lua
     else:
         raise AssertionError(f"Wrong postimage length accepted: {path}")
 
-for path in (handoff.perf.PREVIOUS_LEDGER, handoff.perf.OLD_HELPER,
+for path in (".github/workflows/validate.yml", "tests/helpers/harbor_successor.py", "docs/overhaul/V12_HARBOR_SUCCESSOR.json",
+             "src/overhaul_ui/OverhaulUIController.luau", "src/overhaul_ui/OverhaulUIModel.luau",
+             "src/submarine/SubmarineClient.client.luau", "tests/test_v12_client_ui_entry.luau",
+             handoff.perf.PREVIOUS_LEDGER, handoff.perf.OLD_HELPER,
              "src/overhaul_world/HarborMotion.luau", "src/overhaul_ui/HarborDialogue.luau",
              "src/overhaul_world/HarborScenes.luau", "tools/v12_deployment_manifest.json",
              handoff.RUNTIME_LEDGER, handoff.RUNTIME_HELPER,

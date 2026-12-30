@@ -507,6 +507,29 @@ function U:tutorial()
  local p=self.Private;local t=p and p.Tutorial
  return if type(t)=="table" and t.Completed~=true and t.Skipped~=true and nonempty(t.Id) then t else nil
 end
+-- Objective intent is separate from the nearest physical interaction.
+-- A docked reconnect temporarily changes the route, never the saved step.
+function U:dockObjective()
+ local t,v=self:tutorial(),self.Vehicle
+ if not t or not v or v.Phase~="Docked" then return nil end
+ local mode=self:mode()
+ local available=not self.Panel and mode~="Visit" and mode~="Crash" and mode~="Recovery"
+  and not v.DockBusy and not self.Context.ActorUnavailable
+ if U.contractorObjective(t) then
+  local id="AquariumContractor"
+  return {Action=if self:nearMerchant(id) then "Merchant:Open" else "Guide:Merchant",
+   TargetId=id,Label=string.upper(t.Title or "Build your tank"),Compact="BUILD",
+   Enabled=available and self.Context.NearMerchantUnavailableId~=id and not self.Context.ContractorMissing}
+ end
+ if t.Id=="Board" or t.Id=="Move" or t.Id=="Sonar" or t.Id=="Capture" then
+  local reason=v.BoardReason
+  return {Action=if v.CanBoard then "Board" else "Guide:Board",TargetId="BoardingPoint",
+   Label="BOARD YOUR SUB",Compact="BOARD SUB",Enabled=available and (v.CanBoard==true or
+    (reason~="EquippedVisualUnavailable" and reason~="SubmarineUnavailable" and reason~="FrameUnavailable"
+     and reason~="AdmissionUnavailable" and reason~="DockBusy"))}
+ end
+ return nil
+end
 function U:firstCompatibleTank(catalog)
  local p=self.Private;local a=p and p.Aquarium
  if not a or not catalog or type(catalog.Compatible)~="function" then return nil end
@@ -542,13 +565,14 @@ function U:guidance(input,now,catalog,touchSteer)
   cue.ReviewId=self.ReviewCandidate
   return cue
  end
- if U.contractorObjective(t) and v.Phase=="Docked" then
-  if a.Action=="Merchant:Open" and a.MerchantId=="AquariumContractor" then
-   return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)
-  end
-  if ctx.NearMerchantUnavailableId=="AquariumContractor" then return nil end
-  return worldGuide("Merchant","TALK TO CONTRACTOR","AquariumContractor")
- elseif (step=="Board" or earnAgain or step=="Move" or step=="Sonar" or step=="Capture") and v.Phase=="Docked" then
+ local goal=self:dockObjective()
+ if goal then
+  if not goal.Enabled then return nil end
+  if goal.Action=="Guide:Merchant" then return worldGuide("Merchant","TALK TO CONTRACTOR",goal.TargetId) end
+  if goal.Action=="Guide:Board" then return worldGuide("Board","WALK TO YOUR SUB") end
+  if a.Action~=goal.Action then return uiGuide("Objective",key) end
+  return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)
+ elseif earnAgain and v.Phase=="Docked" then
   if v.CanBoard then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key) end
   if v.BoardReason=="EquippedVisualUnavailable"then return nil end
   if v.BoardReason=="SubmarineUnavailable"or v.BoardReason=="FrameUnavailable"or v.BoardReason=="AdmissionUnavailable"or v.BoardReason=="DockBusy"then return nil end

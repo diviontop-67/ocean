@@ -782,6 +782,13 @@ function C:_openObjective()
   return go('Register')
  end
  if tutorial then
+  local goal=m:dockObjective()
+  if goal then
+   if not goal.Enabled then return false end
+   if goal.Action=='Merchant:Open' then return self:requestMerchant(goal.TargetId) end
+   if goal.Action=='Guide:Merchant' then return go('Merchant',goal.TargetId) end
+   return board()
+  end
   local guidance=m:guidance(self.Input,self:now(),self.Catalog)
   if guidance and guidance.Widget=='Objective' and guidance.Text=='CLAIM REWARD' then return self:open('Quests',true)end
   if guidance and guidance.ReviewId then
@@ -798,10 +805,6 @@ function C:_openObjective()
   if id=='Return'or earnAgain and v and v.Phase=='Flight'and ((p and(p.PodCount or 0)>0)or(c and(c.PodCount or 0)>0)) then
    if v and v.Phase=='Flight'then if v.CanDock==true then return self:invoke('Dock')end;if p then return self:visit(p.PlotId)end end
    return false
-  end
-  if U.contractorObjective(tutorial) then
-   if not v or v.Phase~='Docked' or v.DockBusy or mode=='Visit' then return false end
-   return merchant('AquariumContractor')
   end
   if id=='Choose'or id=='Income'and target=='OwnAquarium'then
    if v and v.Phase=='Docked'then return aquarium()end;return false
@@ -834,6 +837,8 @@ function C:_openObjective()
  return self:open('Quests',true)
 end
 function C:_objective()
+ local goal=self.Model:dockObjective()
+ if goal then return goal.Label end
  local p=self.Model.Private;local v=self.Model.Vehicle;local c=self.Model.Capture;local mode=self.Model:mode()
  if not p then return 'CONNECTING' end
  local tutorial=self.Model:tutorial();if tutorial then if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
@@ -1064,7 +1069,11 @@ function C:_render()
  if (not modal and (m.Map~=nil or self:_autoMini())) or self.MapMiniOpen or self.Model.Panel=='Map' then navigation=self:_mapSnapshot()end
  want(self.Widgets.Map,m.Map~=nil and navigation~=nil and not flight);local safeMenu=flight and m.Touch and m.FlightMenu~=nil and v and v.Phase=='Flight' and (not c or (c.Phase=='IDLE'or c.Phase=='RESULT'or c.Phase=='MISSED')and not c.Hold and not c.Saving);want(self.Widgets.FlightMenu,safeMenu and (not navigation or not self:_autoMini()))
  if not flight then
- local obj=self:_objective();local onboarding=self.Model:tutorial();if m.Compact and m.Objective.W<132 and onboarding then obj=if U.contractorObjective(onboarding) then "BUILD" else ({Board="BOARD SUB",Move="MOVE",Sonar="SCAN",Capture="CATCH FISH",Return="RETURN",Choose="EXHIBIT",Income=if onboarding.Target=="BoardingPoint" then "CATCH FISH" elseif onboarding.Target=="OwnAquarium" then "EXHIBIT" else "COLLECT",Upgrade=if onboarding.Target=="BoardingPoint" then U.compactCoinGoal(onboarding) elseif onboarding.Target=="OwnBuildTerminal" or onboarding.Target=="OwnAquariumContractor" then "BUILD" elseif onboarding.Target=="OwnRegister" then "COLLECT" else "UPGRADE"})[onboarding.Id] or obj end;if m.Compact and m.Objective.W<132 then obj=({["BRING IT HOME"]="RETURN",["DISPLAY A FISH"]="EXHIBIT",["COLLECT INCOME"]="COLLECT",["UNLOCK REEF WING"]="UPGRADE",["LINE UP CAPTURE"]="CAPTURE",["BOARD YOUR SUB"]="BOARD",["FIND A FISH"]="EXPLORE",["LEARN PILOTING"]="PILOT",["SCAN FISH"]="SCAN",["SECURE A FISH"]="CAPTURE",["RETURN HOME"]="RETURN",["EXHIBIT OR SELL"]="EXHIBIT",["FIRST UPGRADE"]="UPGRADE"})[obj] or obj end;self:_setButton('Objective',obj,p~=nil);want(self.Widgets.Objective,true)
+ local goal=self.Model:dockObjective()
+  local obj=if goal then goal.Label else self:_objective()
+  local onboarding=self.Model:tutorial()
+  if goal and m.Compact and m.Objective.W<132 then obj=goal.Compact
+  elseif m.Compact and m.Objective.W<132 and onboarding then obj=({Board="BOARD SUB",Move="MOVE",Sonar="SCAN",Capture="CATCH FISH",Return="RETURN",Choose="EXHIBIT",Income=if onboarding.Target=="BoardingPoint" then "CATCH FISH" elseif onboarding.Target=="OwnAquarium" then "EXHIBIT" else "COLLECT",Upgrade=if onboarding.Target=="BoardingPoint" then U.compactCoinGoal(onboarding) elseif onboarding.Target=="OwnBuildTerminal" or onboarding.Target=="OwnAquariumContractor" then "BUILD" elseif onboarding.Target=="OwnRegister" then "COLLECT" else "UPGRADE"})[onboarding.Id] or obj end;if m.Compact and m.Objective.W<132 then obj=({["BRING IT HOME"]="RETURN",["DISPLAY A FISH"]="EXHIBIT",["COLLECT INCOME"]="COLLECT",["UNLOCK REEF WING"]="UPGRADE",["LINE UP CAPTURE"]="CAPTURE",["BOARD YOUR SUB"]="BOARD",["FIND A FISH"]="EXPLORE",["LEARN PILOTING"]="PILOT",["SCAN FISH"]="SCAN",["SECURE A FISH"]="CAPTURE",["RETURN HOME"]="RETURN",["EXHIBIT OR SELL"]="EXHIBIT",["FIRST UPGRADE"]="UPGRADE"})[obj] or obj end;self:_setButton('Objective',obj,p~=nil and (not goal or goal.Enabled));want(self.Widgets.Objective,true)
  end
  self:_updateWalletVisual();local idx=U.indexCount(p);self.Buttons.Index:setIcon(if flight and not m.VoyageHud then 'Cargo' else 'Index');local total=0;for _ in pairs(self.Catalog.Species or {})do total+=1 end;self:_setButton('Index',if flight and m.VoyageHud then 'INDEX' elseif flight then 'CARGO' elseif idx and total>0 then tostring(idx)..'/'..total else 'INDEX',p~=nil)
  -- Region identity is no longer a permanent flight banner. Honest depth

@@ -379,9 +379,22 @@ local function merchantMarker(world,id)
 	if not profile or not MerchantCatalog.IsMerchant(id)then return nil end
 	return Context.MerchantMarker(world,id,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation)
 end
+local function livingRoot(char)
+ local humanoid=char and char:FindFirstChildOfClass("Humanoid")
+ if not char or not humanoid or humanoid.Health<=0 then return nil end
+ return char:FindFirstChild("HumanoidRootPart")
+end
 local function openMerchant(id)
 	local s=flight and flight:getState()
 	if not profile or not s or s.Phase~="Docked"or s.DockBusy or not MerchantCatalog.IsMerchant(id)then return false end
+	-- Refresh physical authority at the click boundary, even between context ticks.
+	if MerchantCatalog.RequiresOwnPlot(id) then
+		local root=livingRoot(player.Character)
+		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
+		if not root or not merchantMarker(world,id) then return false end
+		local ctx=Context.Resolve(world,WorldConfig,root.Position,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation,not qa)
+		if not ctx.OwnPlot or ctx.NearMerchantId~=id or ctx.NearMerchantUnavailableId==id then return false end
+	end
 	R.MerchantOpen:FireServer({MerchantId=id,Generation=profile.Generation});return true
 end
 local function guideStation(kind,id)
@@ -883,16 +896,18 @@ connect(Run.Heartbeat,function(dt)
 	timer+=dt;if timer<.25 then return end;timer=0
 	if stopped then return end;updateReady()
 	local s=flight:getState();local char=player.Character
-	local root=char and char:FindFirstChild("HumanoidRootPart")
+	local root=livingRoot(char)
 	local ctx: {[string]: boolean | string | number}={}
 	if s and s.Phase=="Docked"and root and profile then
 		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
 		ctx=Context.Resolve(world,WorldConfig,root.Position,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation,not qa)
+		ctx.ContractorMissing=merchantMarker(world,"AquariumContractor")==nil
 		local _,nearest=publicVisitPlot(ctx.ViewedPlotId)
 		local key=nearest and nearest.PlotId..":"..tostring(nearest.Generation)..":"..tostring(nearest.Revision)..":"..tostring(nearest.Occupied)..":"..tostring(nearest.OwnerUserId)..":"..tostring(nearest.Loading)
 		if key~=viewed then viewed=key;ui:setViewedPlot(nearest)end
 	elseif viewed~=nil then viewed=nil;ui:setViewedPlot(nil)end
-	local key=tostring(ctx.NearDock)..":"..tostring(ctx.NearForge)..":"..tostring(ctx.NearHarbor)..":"..tostring(ctx.NearBuild)..":"..tostring(ctx.NearRegister)..":"..tostring(ctx.NearTankId)..":"..tostring(ctx.NearSocketId)..":"..tostring(ctx.NearExpansionRoomId)..":"..tostring(ctx.NearExpansionTankId)..":"..tostring(ctx.OwnPlot)..":"..tostring(ctx.NearMerchantId)..":"..tostring(ctx.NearMerchantUnavailableId)
+	ctx.ActorUnavailable=root==nil
+	local key=tostring(ctx.ActorUnavailable)..":"..tostring(ctx.ContractorMissing)..":"..tostring(ctx.NearDock)..":"..tostring(ctx.NearForge)..":"..tostring(ctx.NearHarbor)..":"..tostring(ctx.NearBuild)..":"..tostring(ctx.NearRegister)..":"..tostring(ctx.NearTankId)..":"..tostring(ctx.NearSocketId)..":"..tostring(ctx.NearExpansionRoomId)..":"..tostring(ctx.NearExpansionTankId)..":"..tostring(ctx.OwnPlot)..":"..tostring(ctx.NearMerchantId)..":"..tostring(ctx.NearMerchantUnavailableId)
 	if key~=lastContext then lastContext=key;ui:setContext(ctx)end
 	local chat=ui.Conversation
 	if chat then

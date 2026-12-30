@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -75,8 +77,31 @@ jobs:
           echo "LUAU_LSP_BIN=$LUAU_LSP_BIN" >> "$GITHUB_ENV"
           echo "LUAU_DEFINITIONS_PATH=$LUAU_DEFINITIONS_PATH" >> "$GITHUB_ENV"
 
+      - name: Compare dock objectives against the original client
+        run: |
+          set -euo pipefail
+          base=10167859b20d4cc3e277ecb12a1fc6b07cc7d395
+          if [[ "$(git rev-parse HEAD^)" == "$base" ]]; then
+            before="$(mktemp -d)"
+            git archive "$base" src tools/v12_deployment_manifest.json | tar -x -C "$before"
+            mkdir "$before/tests"
+            cp tests/test_v12_client_ui_entry.luau "$before/tests/"
+            if (cd "$before" && "$LUNE_BIN" run tests/test_v12_client_ui_entry.luau) >"$before/red.log" 2>&1; then
+              echo 'Expected the old client to fail the reconnect scenario'
+              exit 1
+            fi
+            tail -20 "$before/red.log"
+            grep -F 'unfinished dive must reboard instead of opening quests' "$before/red.log"
+            (cd "$before" && mkdir -p tests && cp "$GITHUB_WORKSPACE/tools/benchmark_harbor.luau" tools/ && "$LUNE_BIN" run tools/benchmark_harbor.luau)
+          fi
+          "$LUNE_BIN" run tests/test_v12_client_ui_entry.luau
+          "$LUNE_BIN" run tests/test_harbor_ten_minutes.luau
+          "$LUNE_BIN" run tools/benchmark_harbor.luau
+          git diff --check HEAD^ HEAD
+
       # One-command gate: repo hygiene, V1.2-only deployment map, source asset-interface
       # verification (full authored art remains a separate native gate), markdown fences, Luau syntax/analyze, Python tests,
       # Lune tests. See docs/QUALITY_GATES.md for rules and baseline policy.
       - name: Run validation gate
+        if: ${{ !cancelled() }}
         run: bash tools/validate.sh
