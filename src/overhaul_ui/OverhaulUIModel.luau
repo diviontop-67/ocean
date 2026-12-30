@@ -27,7 +27,7 @@ function U.new(userId)
 end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
- self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.PendingGuide=nil;self.LastReceipt=nil;self.Panel=nil
+ self.Goal=nil;self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.PendingGuide=nil;self.LastReceipt=nil;self.Panel=nil
  self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil;return true
 end
 function U:vehicle(s)
@@ -67,6 +67,46 @@ function U:capture(s)
  end
  return true
 end
+-- Session-only goals. Re-evaluate on accepted owner data rather than each HUD frame.
+function U:updateGoal()
+ local g,p=self.Goal,self.Private
+ if not g then return end
+ if not p or g.Owner~=p.OwnerUserId or g.World~=self.SessionId or g.Generation~=p.Generation or g.Plot~=p.PlotId then self.Goal=nil;return end
+ if g.Kind=='Survey' then
+  g.Done=p.Surveys and p.Surveys[g.Id]==true
+  g.Action='Survey '..g.Name
+ elseif g.Kind=='Record' then
+  local record=p.FishIndex and p.FishIndex[g.Id]
+  g.Done=record~=nil and (self.Catalog.SizeOrder[record.BestSize] or 0)>g.Baseline
+  g.Action='Beat '..g.Size..' · '..g.Name
+ else
+  g.Done=false;g.Action='Catch '..g.Name
+  for id,item in pairs(p.Specimens or {})do
+   if item.SpeciesId~=g.Id then continue end
+   local tank=item.TankId and p.Aquarium.Tanks[item.TankId]
+   if item.Location=='Exhibited' and tank and self.Catalog.Occupancy.Contains(tank,id) then g.Done=true;break end
+   if item.Location=='Stored' then g.Action='Display '..g.Name end
+  end
+ end
+end
+function U:track(kind,id)
+ local p,cat=self.Private,self.Catalog
+ if not p or not cat or not self.SessionId or not nonempty(id) then return false end
+ local g={Kind=kind,Id=id,Owner=p.OwnerUserId,Generation=p.Generation,World=self.SessionId,Plot=p.PlotId}
+ if kind=='Survey' then
+  local list=Journal.surveys(self,self.Research,self.MerchantClock or 0)
+  for _,row in ipairs(list and list.Rows or {})do
+   if row.Id==id and not row.Completed then g.Name=row.Name end
+  end
+  if not g.Name then return false end
+ elseif kind=='Record' or kind=='Display' then
+  local record=p.FishIndex and p.FishIndex[id];local def=cat.Species[id]
+  if not record or not def or not cat.SizeOrder[record.BestSize] then return false end
+  g.Name=def.Name;g.Size=record.BestSize;g.Baseline=cat.SizeOrder[g.Size]
+  if kind=='Record' and g.Baseline>=cat.SizeOrder.Large then return false end
+ else return false end
+ self.Goal=g;self:updateGoal();return true
+end
 function U:profile(s)
  if type(s)~="table" or s.OwnerUserId~=self.UserId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) then return false end
  if s.SessionId~=nil and s.SessionId~=self.SessionId then return false end
@@ -85,7 +125,7 @@ function U:profile(s)
   end
  end
  if not old or old.Generation~=s.Generation or old.PlotId~=s.PlotId then self.ReviewedFish=nil end
- self.Private=s;return true
+ self.Private=s;self:updateGoal();return true
 end
 -- Retention surfaces only consume accepted private snapshots. The client
 -- cannot select reward quantities, claim currency, or determine ownership.

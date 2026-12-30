@@ -243,6 +243,20 @@ local function research(s,body)
   local b=T.button(tile,'SurveyAction',caption,if enabled then 'primary'else 'hud',nil,function()surveyCTA(s,r.Id)end);b.Object.Position=UDim2.new(0,8,1,-49);b.Object.Size=UDim2.new(1,-16,0,44);b:set(caption,enabled,if enabled then 'primary'else 'hud')
  end
  if #summary>0 and short then summaryBar(body,'SurveySummary',table.concat(summary,'  ·  '))end
+ if type(s.Model.track)=='function' then
+  local goal=s.Model.Goal
+  if goal and goal.Kind=='Survey' then
+   row(body,goal.Name,if goal.Done then 'Survey complete' else 'Follow the survey marker','UNTRACK',true,function()s.Model.Goal=nil;s:refreshModal()end)
+  else
+   for _,entry in ipairs(v.Rows)do
+    if entry.CanGuide then
+     row(body,'My expedition',entry.Name,'TRACK',true,function()s.Model:track('Survey',entry.Id);s:refreshModal()end)
+     break
+    end
+   end
+  end
+ end
+
 end
 local function canChart(s)
  return J.canOpen(s.Model)and type(s._mapReady)=='function'and s:_mapReady()and type(s.Actions.setWaypoint)=='function'

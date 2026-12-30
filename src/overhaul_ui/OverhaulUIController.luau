@@ -824,6 +824,10 @@ function C:_openObjective()
   end
  end
  local obj=self:_objective()
+ if m.Goal and p and (p.PodCount or 0)==0 and (not c or (c.PodCount or 0)==0) and not tutorial then
+  if m.Goal.Kind=='Survey' then return self:open('Research',true) end
+  self.IndexSelectedSpecies=m.Goal.Id;return self:open('Index',true)
+ end
  if obj=='BOARD YOUR SUB'then return board()end
  if obj=='SURVEY' then return self:open('Research',true)end
  -- Read-only route guidance, never movement or an unvalidated purchase.
@@ -851,8 +855,10 @@ function C:_objective()
  if not p then return 'CONNECTING' end
  local tutorial=self.Model:tutorial();if tutorial then if tutorial.Explore then return 'EXPLORE WHILE YOU EARN' end;if tutorial.NoOffer then return 'EXPLORE' end;if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
  if mode=='Capture' or mode=='Boss' then return 'LINE UP CAPTURE' end
- if self.Model:nearResearch(self:now()) then return 'SURVEY' end
  if (p.PodCount or 0)>0 or (c and (c.PodCount or 0)>0) then return if v and v.Phase=='Docked' then 'UNLOAD PODS' else 'BRING IT HOME' end
+ local goal=self.Model.Goal
+ if goal then return if goal.Done then 'GOAL COMPLETE' else string.upper(goal.Action) end
+ if self.Model:nearResearch(self:now()) then return 'SURVEY' end
  -- Only existence matters here; don't copy/sort the entire collection.
  for id,d in pairs(if type(p.Specimens)=='table' then p.Specimens else {})do if type(id)=='string' and id~='' and #id<=128 and type(d)=='table' and d.Location=='Stored' then return 'DISPLAY A FISH'end end
  if U.indexCount(p)==0 then return if mode=='Dock' then 'BOARD YOUR SUB' else 'FIND A FISH' end

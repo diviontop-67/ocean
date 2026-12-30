@@ -578,6 +578,12 @@ function V.index(s,body)
  ensureScope(s)
  local model=V.indexRows(s.Model.Private,s.Catalog);local extra=T.textExtra()
  if not model.Known then note(body,'IndexLoading','Discovery log loading','Your permanent records will appear here.');return end
+ local goal=s.Model.Goal
+ if goal then
+  note(body,'TrackedGoal',if goal.Done then 'Goal complete · choose another' else 'My expedition',goal.Action)
+  local bar=card(body,'GoalControls',52)
+  button(bar,'Untrack','UNTRACK',true,redraw(s,function()s.Model.Goal=nil end,true),'dark',0,4,1,44)
+ end
  local selected=nil;for _,r in ipairs(model.Rows)do if r.Discovered and r.SpeciesId==s.IndexSelectedSpecies then selected=r;break end end
  if not selected then s.IndexSelectedSpecies=nil end
  if selected then
@@ -592,6 +598,14 @@ function V.index(s,body)
   local top=8+rowHeight(acts,body.Size.X.Offset,extra)+3
   local detail=card(body,'DiscoveryDetail',top+factsHeight(body,extra,fields)+12,true,hue(item.Rarity))
   actionsRow(detail,acts,body.Size.X.Offset,8,extra);heroFacts(detail,{View=s,Fish=item},body,top,extra,fields)
+  if type(s.Model.track)=='function' and (item.SpeciesId~='ZEBRAANGELFISH' or Creatures.ZebraEnabled) then
+   local function track(kind,text)
+    local bar=card(body,'Track'..kind,52)
+    button(bar,'Choose'..kind,text,true,redraw(s,function()s.Model:track(kind,item.SpeciesId)end,true),'primary',0,4,1,44)
+   end
+   if item.Displayed==0 then track('Display','TRACK DISPLAY') end
+   if s.Catalog.SizeOrder[item.BestSize]<s.Catalog.SizeOrder.Large then track('Record','TRACK BIGGER CATCH') end
+  end
   local record=card(body,'DiscoveryRecord',85+extra*2,false,hue(item.Rarity))
   simple(record,'Discovery','First recorded: '..V.date(item.FirstAt),14,6,29+extra,false,P.HudMuted,true)
   simple(record,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else 'Habitat: '..habitat(item),15,37+extra,38+extra,true,P.HudText,true)
