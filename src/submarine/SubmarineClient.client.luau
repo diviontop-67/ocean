@@ -122,6 +122,7 @@ local function connect(signal,fn)connections[#connections+1]=signal:Connect(fn)e
 local settings={Sensitivity=1,RollFollow=false,ReducedMotion=false,ReducedShake=false,AimAssist=true,SfxVolume=.8,MusicVolume=.7,AmbienceVolume=.7}
 local audio,ambience,rig,surface
 local routePart,guideGui,cancelPassWork
+local exhibitView
 local visuals={}
 local previousOrientation=nil
 local cleaned=false
@@ -176,7 +177,10 @@ ownVisual(VisitorPresentation.new({mobile=mobile,staffProvider=function()
 		end,canReact=function()return ui~=nil and not ui.Model.Panel and not ui.PendingMerchant and Workspace:GetAttribute("StormMenuActive")~=true end,reducedMotion=function()return settings.ReducedMotion==true end,
 		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}))
 	local worldLOD=ownVisual(WorldVisualLOD.new({mobile=mobile}))
-	ownVisual(ExhibitPresentation.new({mobile=mobile,Catalog=Catalog,OwnerUserId=uid,ownerProfileProvider=function()return profile end,reducedMotion=function()return settings.ReducedMotion==true end,
+	exhibitView=ownVisual(ExhibitPresentation.new({mobile=mobile,actor=function()
+   local char=player.Character;local h=char and char:FindFirstChildOfClass("Humanoid")
+   if h and h.Health>0 and not player:GetAttribute("TT_ReducedMotion") and not game:GetService("GuiService").ReducedMotionEnabled then return char end
+  end,Catalog=Catalog,OwnerUserId=uid,ownerProfileProvider=function()return profile end,reducedMotion=function()return settings.ReducedMotion==true end,
 		onUpgrade=function(position,rid)ambience:Burst("RoomUnlock",position)end,
 		onTreat=function(position)ambience:Burst("Treat",position);audio:PlayCue("Aquarium.Treat",position,nil,.6)end}))
 	local function actorPosition()local state=flight and flight:getState();return state and state.Position end
@@ -666,7 +670,9 @@ local actions={
 	setHeldAxis=function(axis,value,source)return flight and flight:setHeldAxis(axis,value,source)end,
 	setInputEnabled=function(enabled)if flight then flight:setInputEnabled(enabled)end end,
 	setContext=function(ctx)if ctx~="InteractionModal"then rebindAction=nil;clearPassPending()end;if flight then flight:setContext(ctx)end end,
-	capture=captureAction,onUnloadReceipt=function(receipt)audio:OnUnloadReceipt(receipt)end,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
+	capture=captureAction,onFirstExhibit=function(p,id)
+   if exhibitView and exhibitView.Arrive then exhibitView:Arrive(p,id) end
+  end,onUnloadReceipt=function(receipt)audio:OnUnloadReceipt(receipt)end,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
 	openMerchant=openMerchant,refreshPassQuote=refreshPassQuote,requestPass=requestPass,requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
 	setWaypoint=setWaypoint,clearWaypoint=clearWaypoint,getWaypoint=getWaypoint,getNavigationState=getNavigationState,
 	captureBinding=function(action)

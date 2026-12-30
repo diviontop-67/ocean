@@ -627,6 +627,10 @@ function V.index(s,body)
    if s.Catalog.SizeOrder[item.BestSize]<s.Catalog.SizeOrder.Large then track('Record','TRACK BIGGER CATCH') end
   end
   local record=card(body,'DiscoveryRecord',85+extra*2,false,hue(item.Rarity))
+  if s.DiscoveryPulse==item.SpeciesId then
+   s.DiscoveryPulse=nil
+   T.pop(record,'receipt',T.reduced(s.Player,s.Settings))
+  end
   simple(record,'Discovery','First recorded: '..V.date(item.FirstAt),14,6,29+extra,false,P.HudMuted,true)
   simple(record,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else 'Habitat: '..habitat(item),15,37+extra,38+extra,true,P.HudText,true)
   return

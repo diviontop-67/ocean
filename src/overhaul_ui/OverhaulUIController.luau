@@ -212,7 +212,7 @@ function C:_visualStep()
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self.Hunt=nil;self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self.DiscoveryPulse=nil;self.Hunt=nil;self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local hadBait=self.Model:lureState(self:now())~=nil;local prior=self.Model.Vehicle
@@ -242,6 +242,7 @@ function C:applyCapture(v)
  if v.Phase~="TETHER" then table.clear(self.TetherHolds);self.TetherLastIntent=nil end
  local result=v.Result
  if v.Phase=='RESULT' and type(result)=='table' and result.Outcome=='Secured' and type(result.ReceiptId)=='string' and not self.SeenResults[result.ReceiptId] then
+  if result.FirstDiscovery==true then self.DiscoveryPulse=result.SpeciesId end
   self.Model.Failure=nil; self.SeenResults[result.ReceiptId]=true;local d=self.Catalog.Species[result.SpeciesId];local rare=d and (d.Rarity=='Rare' or d.Rarity=='Apex');local major=rare==true or result.FirstDiscovery==true or result.Quality=='Perfect';self:notify(if rare then string.upper(d.Rarity)..' SPECIMEN SECURED!' elseif result.FirstDiscovery==true then 'NEW SPECIES SECURED!' elseif result.Quality=='Perfect' then 'PERFECT CAPTURE!' else 'SPECIMEN SECURED', (d and d.Name or 'Specimen')..' · '..tostring(result.SizeClass)..(result.Count and result.Count>1 and ' ×'..result.Count or '')..' · In your pod','success',{Icon=if rare or result.FirstDiscovery==true then 'Rare' else 'Fish',Major=major})
  elseif prior and v.Phase=='RETRIEVING' then self:notify('STABILIZED','Retracting capture tool','info')
  elseif v.Phase=='MISSED' and (self.LastCapturePhase~='MISSED' or v.Reason~=self.LastCaptureReason and (v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired')) then if v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired' then
@@ -265,7 +266,7 @@ end
 function C:applyProfile(p)
  local priorState=self.Model.Private;local prior=priorState and priorState.Coins
  if not self.Model:profile(p) then return false end
- if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.TripFilter=nil; self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.DecorSocket=nil;self.JournalPanelKey=nil end
+ if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.DiscoveryPulse=nil;self.TripFilter=nil; self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.DecorSocket=nil;self.JournalPanelKey=nil end
  local away=self.Model:offlineReturn();if away then local key=tostring(self.Model.SessionId)..':'..away.PlotId..':'..tostring(away.Generation);if self.OfflineSeenKey~=key then self.OfflineSeenKey=key;self.OfflinePending=away end end
  self:_syncPreferences(p.Preferences)
  if prior~=p.Coins then self:_walletTransition(prior,p.Coins)end
@@ -347,6 +348,9 @@ function C:applyOwnerReceipt(ack)
   local exact=DockRules.crashDecision(d);self:notify(if exact then exact.Title elseif recovered then 'CARGO RECOVERED' else 'CARGO LEFT BEHIND',if exact then exact.Body elseif finite(d.Count) then tostring(d.Count)..' fish '..(if recovered then 'returned to your collection' else 'lost on this expedition') else (if recovered then 'Returned to your collection' else 'Cargo lost on this expedition'),'info')
  elseif ack.Ok==true then
   local action=pending.Action;local label=({CollectIncome='TREASURY COLLECTED',BuyAccreditation='ACCREDITATION EARNED!',BuyRoom='NEW AQUARIUM WING!',Exhibit='EXHIBIT OPEN!',Sell='SPECIMEN SOLD',BuyFrame='FRAME UNLOCKED!',LevelFrame='FRAME LEVEL UP!',PromoteFrame='RANK PROMOTED!',ClaimQuest='REWARD CLAIMED!',BuyDecoration='DECORATION PLACED',Feature='FEATURED SPECIMEN UPDATED',BuyTank='NEW TANK INSTALLED',RemoveTank='TANK REMOVED',BuyModule='MODULE UPGRADED',EquipModule='MODULE INSTALLED',RemoveModule='MODULE STORED',BuyWeapon='GEAR ACQUIRED',EquipWeapon='LOADOUT UPDATED',RemoveWeapon='GEAR REMOVED',UpgradeWeapon='GEAR UPGRADED',ClaimDailyReward='DAILY REWARD COLLECTED',SkipTutorial='TUTORIAL SKIPPED',UpdatePreferences='PREFERENCE SAVED'})[action] or 'CHANGE CONFIRMED'
+  if moment=="Your first fish is home!" and self.Actions.onFirstExhibit then
+   self.Actions.onFirstExhibit(self.Model.Private,result.SpecimenId)
+  end
   if moment or self.MerchantReply then label=moment or self.MerchantReply end
   local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins'..(if result.MoneyMultiplier==2 then ' · 2× Money' else '') elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
   if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactCoins(result.XPAwarded)..' XP' else '+'..U.exactCoins(result.XPAwarded)..' XP' end

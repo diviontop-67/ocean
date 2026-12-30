@@ -734,3 +734,17 @@ chk(not School.CanShow(v(35,0,0),v(-20,0,0),v(0,0,0),false),"actor near phantom 
 chk(School.CanShow(v(90,0,0),v(0,0,0),v(0,0,0),true),"distant ambient school allowed")
 chk(not School.CanShow(v(200,0,0),v(0,0,0),v(0,0,0),true),"mobile far school asleep")
 world:Destroy();print("Actual v1.2 presentation native instances + strict engine-only adapters: "..n.." checks passed")
+
+do
+ local Exhibit=load("AquariumExhibitPresentation")
+ local a={Plot='Plot01',Generation=1,Revision=3,Id='first',Tank='TankStarterA'}
+ local fish={Location='Exhibited',TankId=a.Tank,Count=1,SizeClass='Standard',SpeciesId='PEBBLEFIN'}
+ local profile={Generation=1,PlotId='Plot01',Revision=3,Aquarium={Tanks={TankStarterA={SpecimenId='first'}}},Specimens={first=fish}}
+ local model={Parent=true}
+ local e={Entries={fish},Fish={{Model=model,EntryIndex=1,Species=fish.SpeciesId}}}
+ assert(Exhibit.matchArrival(a,profile,e,Catalog.Occupancy)==model)
+ profile.Generation=2;assert(not Exhibit.matchArrival(a,profile,e,Catalog.Occupancy))
+ profile.Generation=1;profile.Specimens.second=fish;e.Entries[2]=fish
+ profile.Aquarium.Tanks.TankStarterA={SpecimenIds={'first','second'}}
+ assert(not Exhibit.matchArrival(a,profile,e,Catalog.Occupancy))
+end

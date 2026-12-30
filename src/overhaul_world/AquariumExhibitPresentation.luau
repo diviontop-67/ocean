@@ -26,7 +26,7 @@ function Exhibit.new(opts)
 		worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,
 		cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,
 		now=opts.now or function()return workspace:GetServerTimeNow()end,reducedMotion=opts.reducedMotion or function()return false end,vrProvider=opts.vrProvider or vrEnabled,
-		onUpgrade=opts.onUpgrade,onTreat=opts.onTreat,modelOps=opts.modelOps,catalog=opts.Catalog,ownerUserId=opts.OwnerUserId,ownerProfileProvider=opts.ownerProfileProvider,privateCache={},publicRosterCache={},scanEpoch=0,entries={},seenPlots={},last=.6,accum=0,running=false},Exhibit)
+		actor=opts.actor,onUpgrade=opts.onUpgrade,onTreat=opts.onTreat,modelOps=opts.modelOps,catalog=opts.Catalog,ownerUserId=opts.OwnerUserId,ownerProfileProvider=opts.ownerProfileProvider,privateCache={},publicRosterCache={},scanEpoch=0,entries={},seenPlots={},last=.6,accum=0,running=false},Exhibit)
 end
 local function usableSource(m)
 	if not m or m.Archivable~=true or not (m:IsA("Model") or m:IsA("MeshPart"))then return false end
@@ -46,7 +46,63 @@ end
 function Exhibit:_ensureRoot()
 	if not self.root or not self.root.Parent then self.root=Instance.new("Folder");self.root.Name="ClientV12AquariumExhibits";self.root.Parent=workspace end
 end
+function Exhibit:_endArrival()
+ local a=self.arrival
+ if a and a.Light then a.Light:Destroy();a.Accent:Destroy() end
+ self.arrival=nil
+end
+function Exhibit:Arrive(p,id)
+ local actor=self.actor and self.actor()
+ local sp=p and p.Specimens and p.Specimens[id]
+ if not actor or self.reducedMotion() or not sp or sp.Location~='Exhibited' or self.ownerUserId~=p.OwnerUserId then return end
+ local stamp=p.PlotId..'/'..p.Generation..'/'..id
+ if self.arrivalStamp==stamp then return end
+ self:_endArrival();self.arrivalStamp=stamp
+ self.arrival={Actor=actor,Id=id,Tank=sp.TankId,Plot=p.PlotId,Generation=p.Generation,Revision=p.Revision,Until=self.now()+5}
+end
+-- Match the entire projected slot order against the same private revision.
+-- Identical public entries cannot identify a unique model and stay notice-only.
+function Exhibit.matchArrival(a,p,e,o)
+ if not p or p.Generation~=a.Generation or p.PlotId~=a.Plot or p.Revision~=a.Revision or not e.Entries then return nil end
+ local tank=p.Aquarium.Tanks[a.Tank];local ids=tank and o.ReadIds(tank)
+ if not ids or #ids~=#e.Entries then return nil end
+ local slot=table.find(ids,a.Id);if not slot then return nil end
+ for i,id in ipairs(ids)do
+  local sp=p.Specimens[id];local row=e.Entries[i]
+  if not sp or sp.Location~='Exhibited' or sp.TankId~=a.Tank or sp.SpeciesId~=row.SpeciesId or sp.Count~=row.Count or sp.SizeClass~=row.SizeClass then return nil end
+  if i~=slot and row.SpeciesId==e.Entries[slot].SpeciesId then return nil end
+ end
+ for _,fish in ipairs(e.Fish)do
+  if fish.EntryIndex==slot and fish.Species==e.Entries[slot].SpeciesId and fish.Model.Parent then return fish.Model end
+ end
+ return nil
+end
+function Exhibit:_arrivalTick()
+ local a=self.arrival
+ local now=self.now();local p=self.ownerProfileProvider()
+ if now>=a.Until or self.actor()~=a.Actor or self.reducedMotion() or not p or p.OwnerUserId~=self.ownerUserId or p.Revision>a.Revision then self:_endArrival();return end
+ if a.Light then
+  local t=(now-a.Start)/.85
+  if t>=1 or not a.Light.Parent or not a.Model.Parent or not a.PlotModel.Parent or a.PlotModel:GetAttribute('PlotRevision')~=a.Revision or a.PlotModel:GetAttribute('OwnerUserId')~=self.ownerUserId or a.PlotModel:GetAttribute('PlotGeneration')~=a.Generation then self:_endArrival();return end
+  local rise=math.sin(math.pi*t)
+  a.Light.Brightness=.7*rise;a.Accent.OutlineTransparency=1-.55*rise
+  return
+ end
+ for tank,e in pairs(self.entries)do
+  if tank.Name~=a.Tank or e.Asleep or not e.LastRenderedCenter or e.Plot.Name~=a.Plot or e.Generation~=a.Generation
+   or e.Plot:GetAttribute('PlotRevision')~=a.Revision or e.Plot:GetAttribute('OwnerUserId')~=self.ownerUserId then continue end
+  local model=Exhibit.matchArrival(a,p,e,self.catalog.Occupancy)
+  local part=model and model:FindFirstChildWhichIsA('BasePart',true)
+  if not part then return end
+  a.Start=now;a.Model=model;a.TankModel=tank;a.PlotModel=e.Plot
+  local light=Instance.new('PointLight');light.Range=6;light.Brightness=0;light.Color=Color3.fromRGB(158,244,236);light.Parent=part;a.Light=light
+  local accent=Instance.new('Highlight');accent.FillTransparency=1;accent.OutlineTransparency=1;accent.OutlineColor=light.Color
+  accent.DepthMode=Enum.HighlightDepthMode.Occluded;accent.Adornee=model;accent.Parent=model;a.Accent=accent
+  return
+ end
+end
 function Exhibit:_destroy(tank)
+ if self.arrival and self.arrival.TankModel==tank then self:_endArrival() end
 	local e=self.entries[tank];if not e then return end
 	for _,f in ipairs(e.Fish) do if f.Motion and self.motion and self.motion.Reset then pcall(self.motion.Reset,f.Motion) end;if f.Model then f.Model:Destroy() end end
 	self.entries[tank]=nil
@@ -342,7 +398,7 @@ function Exhibit:_scan(cp)
 end
 function Exhibit:Update(dt)
 	if not self.running then return end
-	local cam=self.cameraProvider();if not cam then return end
+	local cam=self.cameraProvider();if not cam then self:_endArrival();return end
 	dt=math.clamp(tonumber(dt) or 0,0,.15)
 	self.last+=dt;self.accum+=dt
 	if self.last>=.6 then self.last=0;self:_scan(cam.CFrame.Position) end
@@ -350,7 +406,7 @@ function Exhibit:Update(dt)
  if due then self.accum=0 end
  -- Retain the original scan/pose clocks even underwater or before assets
  -- arrive, and wake on the exact scan that creates the first visible actor.
- if next(self.entries)==nil then return end
+ if next(self.entries)==nil then if self.arrival then self:_arrivalTick() end;return end
  local now=self.now();local reduced=self.reducedMotion()==true
  local ok,vr=pcall(self.vrProvider);local view=Frustum.Capture(cam,if ok then vr else nil)
  for tank,e in pairs(self.entries) do
@@ -398,12 +454,14 @@ function Exhibit:Update(dt)
   e.Asleep=asleep
  end
  end
+ if self.arrival then self:_arrivalTick() end
 end
 function Exhibit:Start()
 	if self.running then return end;self.running=true
 	self.connection=game:GetService("RunService").Heartbeat:Connect(function(dt) self:Update(dt) end)
 end
 function Exhibit:Stop()
+ self:_endArrival()
 	self.running=false;if self.connection then self.connection:Disconnect();self.connection=nil end
 	for tank in pairs(self.entries) do self:_destroy(tank) end;self.seenPlots={};self.publicRosterCache={};self.privateProfile=nil;self.privateCache={}
 	if self.root then self.root:Destroy();self.root=nil end
