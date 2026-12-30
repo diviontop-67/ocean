@@ -1,0 +1,263 @@
+{
+  "BaseCommit": "2755793acda5de9d00e60420ab0085e2362b36a8",
+  "ReviewedRemoteHead": "2755793acda5de9d00e60420ab0085e2362b36a8",
+  "PreviousLedgerSHA256": "9005c4b53509fc991c1447b3198966b6190ce346d3d8ff27d3455a1a61c5089a",
+  "BaseSourceTreeSHA256": "e35ca2366da6082fdbc5d06291364bab7a50fc8763f1c153026af56ea0231abc",
+  "CurrentSourceTreeSHA256": "2e24db49c83bbdd58b1fc1f5237ff1ca98117ba8052afe209eba27762ee65263",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "art/creature_visual_motion_source_v1/README.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "fafb37cc89c528280c8a099eedd4652317136f621239144b5c2b8dac22cd69a8",
+      "Bytes": 1800
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/catalog/CreatureVisualCurves.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "52c7a241ffc39f70ba727e2d4d0a495cbb804157f609817da4c60738a3cf8cdf",
+      "Bytes": 7816493
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/catalog/CreatureVisualMotionSourceCatalog.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b159713e55662911c37baeead3458a9cbae24a9f8826d2162596c514ee6fe92a",
+      "Bytes": 176917
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/catalog/CreatureVisualSpecimenDisplayCurves.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "377d40ee9fc62e6c5a9a93b2a0006fd91d653fabfed95fe2a53ebcab501aa74f",
+      "Bytes": 2883933
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/catalog/CreatureVisualSpecimenDisplayOverlay.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "38953a17f1891950d8ef8180f37cdf17c26caf349bb91886254ec2a886fdffb7",
+      "Bytes": 69694
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/AmericanLobster_Realistic_LocomotionRig_Lean_RichNatural.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4624d12ddba91713e70636c03cc506c054c2ec2105a84d0ace9089a4183bc3b6",
+      "Bytes": 3468780
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/AtlanticBlueCrab_Realistic_LocomotionRig_Lean_RichNatural.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2fd8618df2e133086a1f22dd453d10e395f85034e66796168130f842a6562bf6",
+      "Bytes": 3396324
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/BigfinReefSquid_Realistic_LOD1_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "446add60573f1f01d03ff652214e23ce6ad2f5eda991bd251476428c2d1f8f79",
+      "Bytes": 4724468
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/BigfinReefSquid_Realistic_LOD2_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a0b077011674e16a081d5187657b2a72ed1e1a8d49117df47f6b4457a8f9ae5a",
+      "Bytes": 4605368
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/BigfinReefSquid_Realistic_Near_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d40dff7ce1cd1918b36321a62127b4a7fee6877d3012a63260da1a9d69948ca4",
+      "Bytes": 4923516
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/CommonBottlenoseDolphin_Realistic_SwimRig_RichNatural.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0f96b449e1ac1cf12ac57f086feeeac4f1189ba9c7edfcc04661791d7812e4fc",
+      "Bytes": 3298256
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/CommonCuttlefish_Realistic_LOD1_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9cbfd46fc6ffd202ab7ea68955ac77fb348e19f7ab63938c4538a72b58870490",
+      "Bytes": 5801516
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/CommonCuttlefish_Realistic_LOD2_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "69c337860942b014314a34ceddb55faa2f20573ba0d4be82d399e1da2d850e90",
+      "Bytes": 5683584
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/CommonCuttlefish_Realistic_Near_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b51064b4475519256583e7cb614011394aa7499f3f32c76e67e638f7058c5299",
+      "Bytes": 5995024
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/DumboOctopus_Realistic_LOD1_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "5edcd9f3670c09c3b194de71205544125851cd7a4577d2d3543da89c477b8c61",
+      "Bytes": 4599640
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/DumboOctopus_Realistic_LOD2_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3b67808a1a2ed40dbb763e428e7a24acfb5ca0be54d4c4712a69a3e73069d500",
+      "Bytes": 4489456
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/DumboOctopus_Realistic_Near_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e37e39d13dc20c00855278b91fb12adcc5685c008b1366a1d08a7fdeb01e03c1",
+      "Bytes": 4785948
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/GiantPacificOctopus_Realistic_LOD1_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "329c46934f476f29def82a78b52294960bbcff0e3415bbfad27a9deff6216273",
+      "Bytes": 5426692
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/GiantPacificOctopus_Realistic_LOD2_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a3ea28c340f3eae4ff500aaa954da96308c6ea9ac207ba423a94d24cb94a85cd",
+      "Bytes": 5306596
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/GiantPacificOctopus_Realistic_Near_RichPigment.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "50cd9c7c695360cc8ca6839f6cee687a4fd5d7710ba9dc40124008cfda91b663",
+      "Bytes": 5644380
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/GreenTurtle_Chosen_GuidedAndHistorical_LOD1.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7b1cf32a2eeb2d7ec89248b6a9e065b71b5dc4528c574ed3da1ceae60fde87c5",
+      "Bytes": 7995268
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/GreenTurtle_Chosen_GuidedAndHistorical_LOD2.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0b6d9943ef67e53cbe06e74d2529dba74f40e06261f0ac84cf750b5b0a02bf40",
+      "Bytes": 7949820
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/GreenTurtle_Chosen_GuidedAndHistorical_Near.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ba3d026eb1812c131c4f9d774772535cbb6234bae1bdeb3edeab0357bac03a5b",
+      "Bytes": 8079144
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/raw/HarborSeal_Realistic_SwimRig_RichNatural.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f5a70c4584446cef1ee839558fccb125690b0f4cc4f1f2f6a0b4c26621d8cf77",
+      "Bytes": 5297936
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/reports/INDEPENDENT_ACTUAL_CREATURE_RAW_SKIN_VISUAL_CURVE_INTEGRITY_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f4dbe3b28fb9766800f3581677e3194f0cdde63c147a31d1bd4bad56a101c553",
+      "Bytes": 78637
+    },
+    {
+      "Path": "art/creature_visual_motion_source_v1/reports/PORTABLE_ACTUAL_CREATURE_VISUAL_SOURCE_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6c17a4b121abd5196cb255edcc4e77f95331e0673c6dde395bf73fdb89dedd7d",
+      "Bytes": 66296
+    },
+    {
+      "Path": "src/overhaul_world/CreatureVisualMotionSourceResolver.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "caaa95dc3176dcb4a7f19c1e4e4fb008994fdb308bb72d928edafcb231907ef7",
+      "Bytes": 6279
+    },
+    {
+      "Path": "src/overhaul_world/OwnerLiftStreamingPolicy.luau",
+      "BaseSHA256": "811fcbaf181eb545363e3030d9cc17c0529ad21df55d2f6a5878ef0ea901ea02",
+      "BaseBytes": 18773,
+      "SHA256": "c3f94e602057b6d905f0381b58e86e72b2984211e1b018a2686379cb2afb650b",
+      "Bytes": 18772
+    },
+    {
+      "Path": "tests/test_creature_visual_motion_source.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6cc04813c2b329dfb80b27718bbce625261fd2fbb3ceb2dbbfe2ca502984efc5",
+      "Bytes": 2481
+    },
+    {
+      "Path": "tests/test_creature_visual_specimen_display_source.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9f74f8245276745f9a5f7555e0e6c214d20c6abdf0ba085283473219ecc1cff6",
+      "Bytes": 2171
+    },
+    {
+      "Path": "tests/test_owner_lift_streaming_policy.luau",
+      "BaseSHA256": "338ab5120360cb77cdfcd381a0bd181a7eed32360a07cf5233e3184cc918d04b",
+      "BaseBytes": 16072,
+      "SHA256": "0ce634251e551ecbedd501c546615daff380b78acd4017f52d5b853d78537492",
+      "Bytes": 16071
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "640715173ae66b1133ac753636785e1ab4e9a4ea927d3f9701b86a0fba4c74f9",
+      "BaseBytes": 154389,
+      "SHA256": "357fa5a46ad9e9c80196c86b249291b6d665fece42174887ca1706e2f1458034",
+      "Bytes": 155701
+    },
+    {
+      "Path": "tests/test_v12_creature_visual_source_inventory.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f6a72dc760a8da0457b390f32d09470987b29710ac1f467144e632bcbf282182",
+      "Bytes": 10597
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "21787e82c716ff732c883b8ceecfa1b61b5a16999589bab4a9022ecbb7e7b71b",
+      "BaseBytes": 3470,
+      "SHA256": "a23f42d79ef0f04fe1e2143382396446f86a7a63844fa1854afa2111709562a5",
+      "Bytes": 3580
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "a391f1ad4b397d03a913bef03843ac6f9d8fbfe1ea7ed16d46f36eebd9fe7bfa",
+      "BaseBytes": 222821,
+      "SHA256": "65885e2f26b5a30a234d2d76ada2161a1b76bb6bb715b2f5387a6b3bd69fb674",
+      "Bytes": 224133
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseSHA256": "d9b0d0bfa449a175513c00a2575cea5202c2b10875337ce770f7d40521e1591a",
+      "BaseBytes": 37004,
+      "SHA256": "3110f1538518e45444a4c03e1efc1b63ddaa33a27e15f18fa9276aa25dd2fc04",
+      "Bytes": 37227
+    }
+  ]
+}

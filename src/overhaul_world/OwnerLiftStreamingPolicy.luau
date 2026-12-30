@@ -132,7 +132,7 @@ local function sampleValid(r,s)
  return type(s)=="table" and s.Token==r.Token and s.LeaseKey==r.LeaseKey and s.PhysicalSampleVerified==true and s.ReturnPinIntact==true
 end
 local function motionStopOK(s,r)
- return s.MotionStopFloor==r.Target and finite(s.MotionStopY) and math.abs(s.MotionStopY-r.MotionStopY)<=.04 and s.CabSpeedZero==true and s.CabSealed==true and s.GuardInterlockVerified==true 
+ return s.MotionStopFloor==r.Target and finite(s.MotionStopY) and math.abs(s.MotionStopY-r.MotionStopY)<=.04 and s.CabSpeedZero==true and s.CabSealed==true and s.GuardInterlockVerified==true
 end
 local function dockOK(s,f,zone,y)
  return s.DockedFloor==f and s.DockedZoneId==zone and finite(s.CabDeckY) and math.abs(s.CabDeckY-y)<=.04 and s.CabSpeedZero==true and s.SupportVerified==true and s.DoorAlignmentVerified==true and s.GuardInterlockVerified==true and s.LandingRefugeVerified==true

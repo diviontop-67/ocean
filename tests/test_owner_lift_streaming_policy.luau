@@ -7,7 +7,7 @@ local function ctx(plot,actor,target,origin,actors)
  return {PlotId=plot,PlotGeneration=2,RouteRevision=6,SourceSHA256=string.rep('a',64),LayoutSHA256=string.rep('b',64),ActorIds=actors or {actor},CurrentFloor=origin or 'F01',DestinationFloor=target,BoardingVerified=true,AllPassengersAuthorized=true,CurrentDockVerified=true,ReturnRefugeVerified=true,DestinationPermitted=true,CriticalMarkerIds={'Landing:'..target,'Doors:'..target},CriticalAssetIds={'rbxassetid://123'},DestinationPosition={X=128,Y=32,Z=-400},OriginZoneId=plot..":"..(origin or "F01"),DestinationZoneId=plot..":"..target,OriginDockY=11,MotionStopY=72,DestinationDockY=72,ProtectedArrivalVerified=true,TravelMode="StackPhysical"}
 end
 local function fixture(multi)
- local calls,contexts,samples={}, {}, {};local fail:{[string]:boolean}={} 
+ local calls,contexts,samples={}, {}, {};local fail:{[string]:boolean}={}
  local function add(s)calls[#calls+1]=s end
  contexts.a=ctx('P1','a','F04','F01',multi and {'a','b'} or nil)
  contexts.c=ctx('P2','c','F05','F02')

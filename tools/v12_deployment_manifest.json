@@ -986,6 +986,11 @@
       "source": "src/aquarium/OwnerAquariumCanonicalDependencies.luau",
       "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumCanonicalDependencies",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/CreatureVisualMotionSourceResolver.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.CreatureVisualMotionSourceResolver",
+      "class": "ModuleScript"
     }
   ]
 }

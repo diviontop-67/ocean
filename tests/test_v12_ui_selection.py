@@ -1124,7 +1124,7 @@ ART13_ROPE_PROOF_PATH='art/ocean_checkpoint_13/ocean_import_readiness/Independen
 ART13_OWNER_MANIFESTS={'art/ocean_checkpoint_13/deep_sea_specialty/DEEP_SEA_SIX_ACTUAL_SOURCE_DELIVERY_MANIFEST.json': '772cdc0cad99e887a577aed77dc10d40cb8fdcd2906e2674d26369af4ff015d5', 'art/ocean_checkpoint_13/open_ocean_fish_helm/reports/HELM_MARINE_FISH_FINAL_DELIVERY_MANIFEST.json': '4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e', 'art/ocean_checkpoint_13/open_ocean_fish_helm_repo_safe/HELM_MARINE_REPO_SAFE_TRANSFER_189.json': '84d9149cd421e8ba65edd203bcfdb7b82e6a1e93ac8a3c3939345f68dc0d97c3'}
 ART13_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_13_SUCCESSOR_MANIFEST.json').read_text())
 
-from helpers import owner_modular_successor as runtime
+from helpers import creature_visual_successor as runtime
 RUNTIME_ROWS = runtime.read_successor(ROOT)
 
 
@@ -1307,6 +1307,25 @@ def observe_art08():
         if not f.is_file() or ('__pycache__' in f.parts and f.suffix=='.pyc' and not relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX,ART11_PREFIX,ART12_PREFIX,ART13_PREFIX))):continue
         assert not f.is_symlink() and f.resolve().is_relative_to(ROOT),relative
         data=f.read_bytes();observed[relative]=(digest(data),len(data))
+        if relative in runtime.NEW_ART:
+            # This is only an exact new approved source-art path. Actual live
+            # bytes, immutable predecessor and private/raw safety checks are
+            # required; no directory/prefix exemption for unknown additions.
+            assert runtime.predecessor(RUNTIME_ROWS, relative, digest(data), len(data)) == (None, None), relative
+            assert not private.search(data), relative
+            if f.suffix=='.glb':
+                assert data[:4]==b'glTF' and struct.unpack_from('<I',data,4)[0]==2 and struct.unpack_from('<I',data,8)[0]==len(data)
+                length=struct.unpack_from('<I',data,12)[0];assert data[16:20]==b'JSON';gltf=json.loads(data[20:20+length]);acc=gltf['accessors'];counts=[]
+                for mesh in gltf['meshes']:
+                    triangles=0
+                    for primitive in mesh['primitives']:
+                        assert primitive.get('mode',4)==4
+                        n=acc[primitive['indices']]['count'] if 'indices' in primitive else acc[primitive['attributes']['POSITION']]['count']
+                        assert n%3==0;triangles+=n//3
+                    counts.append(triangles)
+                assert counts and max(counts)<20000,relative
+            del observed[relative]
+            continue
         if relative.startswith((ART08_PREFIX,ART09_PREFIX,ART10_PREFIX,ART11_PREFIX,ART12_PREFIX,ART13_PREFIX)):
             assert not private.search(data),relative
             if f.suffix=='.glb':
