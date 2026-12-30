@@ -111,8 +111,8 @@ function C.SchoolHistogram(sizeClass,count,schoolSizes)
  if counts[1]+counts[2]+counts[3]~=count or counts[C.SizeOrder[sizeClass]]<1 then return nil end
  return counts
 end
-function C.SpecimenMassGrams(speciesId,sizeClass,count,schoolSizes)
- local species=C.Species[speciesId];local hist=C.SchoolHistogram(sizeClass,count or 1,schoolSizes)
+function C.SpecimenMassGrams(speciesId:string,sizeClass:string,count:number?,schoolSizes:string?):any
+ local species:any=C.Species[speciesId];local hist=C.SchoolHistogram(sizeClass,count or 1,schoolSizes)
  if not species or not hist or (species.Apex and (count or 1)~=1) then return nil end
  local mass=0;for i,size in ipairs(sizeNames)do mass+=hist[i]*math.floor(species.MassGrams*massScales[size]/100+.5)end
  return mass
@@ -121,10 +121,52 @@ function C.SchoolBestSize(sizeClass,count,schoolSizes)
  local hist=C.SchoolHistogram(sizeClass,count,schoolSizes);if not hist then return nil end
  for i=3,1,-1 do if hist[i]>0 then return sizeNames[i]end end;return nil
 end
-function C.SchoolSaleCoins(speciesId,sizeClass,count,schoolSizes)
- local species=C.Species[speciesId];local hist=C.SchoolHistogram(sizeClass,count,schoolSizes)
+-- These bounds are fictional game weights, not real animal masses.
+-- Return a fresh description of the currently admitted exact weight tiers.
+type WeightLimits={MinGrams:number,StandardGrams:number,MaxGrams:number,Sellable:boolean}
+function C.SpeciesWeightLimits(speciesId:string):WeightLimits?
+ local species:any=C.Species[speciesId];if not species then return nil end
+ local min=math.floor(species.MassGrams*massScales.Small/100+.5)
+ local standard=math.floor(species.MassGrams*massScales.Standard/100+.5)
+ local max=math.floor(species.MassGrams*massScales.Large/100+.5)
+ return {MinGrams=min,StandardGrams=standard,MaxGrams=max,Sellable=not species.Apex and species.Coins>0}
+end
+local function weightUnitPrice(species:any,limits:WeightLimits,grams:number):number?
+ if grams<limits.MinGrams or grams>limits.MaxGrams then return nil end
+ -- Weight determines value. Preserve the approved existing light,
+ -- standard and heavy price anchors, conservatively interpolating
+ -- between them only if finer-grained weights are admitted in future.
+ local multiplier
+ if grams<=limits.StandardGrams then
+  multiplier=C.SizeValue.Small+(1-C.SizeValue.Small)*(grams-limits.MinGrams)/(limits.StandardGrams-limits.MinGrams)
+ else
+  multiplier=1+(C.SizeValue.Large-1)*(grams-limits.StandardGrams)/(limits.MaxGrams-limits.StandardGrams)
+ end
+ return math.floor(species.Coins*multiplier+.5)
+end
+function C.SpecimenWeightSaleCoins(speciesId:string,sizeClass:string,count:number,schoolSizes:string?,actualMassGrams:any):number?
+ local species:any=C.Species[speciesId];local hist=C.SchoolHistogram(sizeClass,count,schoolSizes)
  if not species or species.Apex or not hist or species.Coins<=0 then return nil end
- local total=0;for i,size in ipairs(sizeNames)do total+=hist[i]*math.floor(species.Coins*C.SizeValue[size]+.5)end;return total
+ -- Only an exact stored server-authoritative mass with the canonical
+ -- specimen/school histogram is eligible. No caller-supplied price or
+ -- inferred client weight is accepted, including NaN/fractional mass.
+ local expected=C.SpecimenMassGrams(speciesId,sizeClass,count,schoolSizes)
+ if not expected or type(actualMassGrams)~='number' or actualMassGrams~=expected then return nil end
+ local limits=assert(C.SpeciesWeightLimits(speciesId))
+ if count==1 then return weightUnitPrice(species,limits,actualMassGrams) end
+ -- A mixed-size school is one durable specimen, but sale value remains
+ -- the sum of each admitted member weight, not aggregate rounding.
+ local total=0
+ for i,size in ipairs(sizeNames)do
+  local mass=math.floor(species.MassGrams*massScales[size]/100+.5)
+  total+=hist[i]*assert(weightUnitPrice(species,limits,mass))
+ end
+ return total
+end
+-- Read-only canonical quotation for deterministic size/histogram callers.
+-- Actual sale and owner view always pass the existing stored mass above.
+function C.SchoolSaleCoins(speciesId:string,sizeClass:string,count:number,schoolSizes:string?):number?
+ return C.SpecimenWeightSaleCoins(speciesId,sizeClass,count,schoolSizes,C.SpecimenMassGrams(speciesId,sizeClass,count,schoolSizes))
 end
 function C.GetPodMassCapacity(frameId,owned)
  local f=C.Frames[frameId];if not f or not owned then return 0,0 end

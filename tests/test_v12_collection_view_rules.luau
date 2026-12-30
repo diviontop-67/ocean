@@ -56,7 +56,9 @@ for _,key in ipairs({'OwnerUserId','Generation','PlotId','OwnPlot','Mode'})do
 end
 local busy=scope('TankStarterA');busy.Busy=true;eq(R.TankContext(d,a,busy,C).Status,'Busy');eq(R.TankContext(d,a,nil,C).Status,'ReadOnly')
 local function preview(x)return R.DisplayPreview(x,a,tc(x,a,'TankStarterA'),C)end
-eq(d.Specimens[a].SaleCoins*100,5000)
+-- Latest intentional catalogue rebalance: Standard Pebblefin 53 whole units, UI denomination 100.
+eq(d.Specimens[a].SaleCoins, C.SchoolSaleCoins('PEBBLEFIN','Standard',1,nil))
+eq(d.Specimens[a].SaleCoins*100,5300)
 eq(preview(d),'Display · est. aquarium gain +10 Coins/s (base)')
 local limited=P.Copy(d);limited.Aquarium.RoomFlowCap=0
 eq(preview(limited),'Visitor limit reached · +0 Coins/s')

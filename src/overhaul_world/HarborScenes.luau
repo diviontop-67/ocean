@@ -23,16 +23,20 @@ function S.new(adapter)
   if not current or token and current~=token then return false end
   local old=current;current=nil
   if old.Camera then
-   old.Camera.CFrame=old.Start
-   old.Camera.CameraSubject=old.Subject
-   old.Camera.CameraType=old.Mode
+   -- A streamed/destroyed subject or replaced camera may reject one property.
+   -- Still attempt every other restoration, particularly CameraType, so a
+   -- failed subject write cannot trap the currently used camera Scriptable.
+   pcall(function()old.Camera.CFrame=old.Start end)
+   pcall(function()old.Camera.CameraSubject=old.Subject end)
+   pcall(function()old.Camera.CameraType=old.Mode end)
   end
-  adapter.clear(old.Key)
+  pcall(adapter.clear,old.Key)
   return true
  end
  local function update(token,now)
   if not current or token~=current then return false end
   local s=current;local def=S.Shots[s.Key]
+  if type(now)~="number"or now~=now or math.abs(now)==math.huge then stop(s);return false end
   local elapsed=now-s.At
   if elapsed<0 or elapsed>=def.Duration or not adapter.valid(s.Owner,s.Character)
    or s.Camera and adapter.camera()~=s.Camera then stop(s);return false end
@@ -57,18 +61,28 @@ function S.new(adapter)
  end
  local function begin(key,owner,character,now,reduced)
   local d=S.Shots[key]
-  if not d or seen[key] or not adapter.valid(owner,character) then return nil end
+  if not d or seen[key] or type(now)~="number" or now~=now or math.abs(now)==math.huge then return nil end
+  local valid,allowed=pcall(adapter.valid,owner,character)
+  if not valid or not allowed then return nil end
   stop()
   seen[key]=true
   local token={Key=key,Owner=owner,Character=character,At=now}
-  local cam=adapter.camera()
-  if reduced or not cam and not d.Inline then adapter.toast(d.Text);return nil end
+  local function fallback()pcall(adapter.toast,d.Text);return nil end
+  if reduced then return fallback() end
   if not d.Inline then
-   token.Camera=cam;token.Mode=cam.CameraType;token.Subject=cam.CameraSubject;token.Start=cam.CFrame
-   cam.CameraType=adapter.scriptable
-  end
-  current=token
-  if not tick(token,now) then adapter.toast(d.Text);return nil end
+   local got,cam=pcall(adapter.camera)
+   if not got or not cam then return fallback() end
+   local captured=pcall(function()
+    token.Mode=cam.CameraType;token.Subject=cam.CameraSubject;token.Start=cam.CFrame
+   end)
+   if not captured then return fallback() end
+   token.Camera=cam
+   -- Own the token before mode assignment so even a failing adapter can
+   -- roll back captured properties instead of leaving a partial camera mode.
+   current=token
+   if not pcall(function()cam.CameraType=adapter.scriptable end)then stop(token);return fallback()end
+  else current=token end
+  if not tick(token,now) then return fallback() end
   return token
  end
  return {begin=begin,tick=tick,skip=stop,close=function()stop();table.clear(seen)end}

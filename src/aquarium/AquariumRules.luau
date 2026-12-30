@@ -127,7 +127,7 @@ local function clearTank(p,s)
 	p.Aquarium.TreatUntil[s.Id]=nil; s.TankId=nil
 end
 function R.SpecimenPrice(s)
-	return C.SchoolSaleCoins(s.SpeciesId,s.SizeClass,s.Count,s.SchoolSizes)
+	return C.SpecimenWeightSaleCoins(s.SpeciesId,s.SizeClass,s.Count,s.SchoolSizes,s.MassGrams)
 end
 -- Keep any capped, one-time boss award until a committed spend frees space.
 local function settleMiremaw(p)

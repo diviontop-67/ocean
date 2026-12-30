@@ -133,11 +133,49 @@ check(failed);eq(recalled,0);recallEvent:Destroy()
 print('Actual V12 research and shared environmental events: '..checks..' assertions, '..starts..' scheduled event starts, '..#proofs..' genuine participation proofs')
 
 do
- local e=setmetatable({Event={EventId='test'},Participants={[7]={Generation=1,Seconds=3}},Actors={[7]={Generation=1}},Completed={}},Event)
+ local e=setmetatable({Event={EventId='test'},Participants={[7]={Generation=1,Seconds=3}},Actors={[7]={Generation=1}},Completed={},Proofs={}},Event)
  local saved=false
  local tracker={recordedEvent=function()return saved end}
  assert(e:ownerReport(7,tracker).Progress=='Participating' and e:ownerReport(8,tracker).Progress==nil)
- e.Completed[7]=true;assert(e:ownerReport(7,tracker).Progress=='Pending')
+ e.Completed[7]=true;e.Proofs[7]={EventId='test',OwnerUserId=7,VehicleGeneration=1}
+ assert(e:ownerReport(7,tracker).Progress=='Pending')
  saved=true;assert(e:ownerReport(7,tracker).Progress=='Confirmed')
  e.Actors[7].Generation=2;assert(e:ownerReport(7,tracker).Progress==nil)
+ e.Participants[7]={Generation=2,Seconds=3};assert(e:ownerReport(7,tracker).Progress==nil)
+ e.Participants[7]={Generation=1,Seconds=3};e.Actors[7].Generation=1
+ e.Proofs[7].EventId='prior';assert(e:ownerReport(7,tracker).Progress==nil)
+end
+
+-- Isolated event save lifecycle: the durable admission receipt remains
+-- exact while the vehicle-owner row is absent/replaced, never crossing
+-- a replacement admission, never becoming confirmed before the save.
+do
+ local admitted={Generation=7};local ready=false;local pending=nil;local t=100
+ local a={}
+ function a:GetAdmission(_uid)return admitted end
+ function a:AwardMilestone(_uid,_generation,_key,_kind,_value)
+  if ready then return true,{} end
+  return false,'SavePending'
+ end
+ local tracker=Research.new({Aquarium=a,Vehicle={},World=W,WorldId='receipt-world',Now=function()return t end,
+  Spawn=function(f)assert(pending==nil);pending=f end})
+ local key='research/event/receipt-world/accepted'
+ assert(tracker:_queue(7,key,'Event','Stormfront'))
+ assert(not tracker:recordedEvent(7,'accepted'))
+ assert(tracker.Owners[7]==nil);local run=pending;pending=nil;run()
+ assert(not tracker:recordedEvent(7,'accepted') and tracker:HasPending(7))
+ ready=true;t+=2;tracker:_drain(7)
+ run=pending;pending=nil;run()
+ assert(tracker:recordedEvent(7,'accepted') and not tracker:HasPending(7))
+ assert(not tracker:recordedEvent(7,'unrelated') and not tracker:recordedEvent(8,'accepted'))
+ tracker.Owners[7]={PlotGeneration=7,VehicleGeneration=1}
+ tracker:Remove(7);tracker.Owners[7]={PlotGeneration=7,VehicleGeneration=2}
+ assert(tracker:recordedEvent(7,'accepted'))
+ admitted={Generation=8}
+ assert(not tracker:recordedEvent(7,'accepted'))
+ tracker:Step({});assert(tracker.ConfirmedEvents[7]==nil)
+ assert(tracker:_queue(7,'research/event/receipt-world/later','Event','SiltBloom'))
+ admitted={Generation=9};run=pending;pending=nil;run()
+ assert(not tracker:recordedEvent(7,'later') and tracker.ConfirmedEvents[7]==nil)
+ tracker:Destroy()
 end

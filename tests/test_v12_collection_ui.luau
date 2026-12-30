@@ -152,7 +152,7 @@ do
  model.Private=old;model.Panel=nil;model:setContext(ctx);s.AnimalWater='All';s.Width=366;s.Height=790
 end
 s:refreshModal();check(viewports()==0,'no unapproved row clones');check(not textContains('9.225 kg') and not textContains('Sale:') and textContains('On display')and textContains('Stored') and textContains('Coins/s') and #widgets('IncomeEstimateBadge')==1,'gallery keeps rarity/location, one actual estimate badge, sale detail separate');check(#widgets('FishSymbol_PEBBLEFIN')==1 and #widgets('RoundBody')==1 and #widgets('FishSymbol_BRISTLEBACK')==1 and #widgets('DorsalSpine1')==1 and #widgets('NeedleSnout')==1,'distinct native known silhouettes actually rendered');checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
-click('Details',mixed);check(textContains('1 small · 0 standard · 1 large') and textContains('9.225 kg') and textContains('Perfect') and textContains('Sale: 36,400 Coins') and textContains('Income: 0 Coins/s') and textContains('Base appeal: 14')and not button('Details'),'contextual exact detail without gallery, mixed histogram, mass, price, zero stored income and once-counted appeal');check(not button('ExhibitHere') or button('ExhibitHere').Active==false,'no impossible tank action');check(viewports()==0,'unapproved detail still glyph')
+click('Details',mixed);check(textContains('1 small · 0 standard · 1 large') and textContains('9.225 kg') and textContains('Perfect') and textContains('Sale: 37,000 Coins') and textContains('Income: 0 Coins/s') and textContains('Base appeal: 14')and not button('Details'),'contextual exact detail without gallery, mixed histogram, mass, price, zero stored income and once-counted appeal');check(not button('ExhibitHere') or button('ExhibitHere').Active==false,'no impossible tank action');check(viewports()==0,'unapproved detail still glyph')
 click('CloseSpecimen');check(model.SelectedSpecimen==nil,'detail closes')
 click('FilterMenu_AnimalWater');click('Option_3');check(s.AnimalWater=='Saltwater'and textContains('Needlefin')and not textContains('Bristleback'),'actual water filter callback')
 click('FilterMenu_AnimalWater');click('Option_1');click('FilterMenu_AnimalRarity');click('Option_4');check(s.AnimalRarity=='Rare'and textContains('Bristleback')and textContains('Needlefin')and not textContains('Pebblefin'),'actual rarity callback')
@@ -288,7 +288,17 @@ do
  s.AnimalWater='All';s.AnimalSpecies='All';s.AnimalRarity='All';s.RealModal=true
  shot('collection_owner_multi_tank_landscape',844,390);check(textContains('2 fish · 2 / 8 space')and #widgets('Details')==2,'real exact count and space in current tank')
  checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
- click('TankAddFish');check(#widgets('Details')==1 and s.AnimalAcceptTank=='TankStarterA','actual only compatible stored fish')
+ -- Global category already Exhibited: selecting a tank changes only the
+ -- contextual filter; that must still repaint the real native gallery.
+ s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalFilter='Exhibited';s.AnimalPage=1
+ s:refreshModal();check(button('FilterMenu_AnimalWater')~=nil,'global exhibited filter before tank view')
+ local priorTankBody=s.Body
+ click('TankViewFish');check(s.Body~=priorTankBody and s.AnimalTankFilter=='TankStarterA' and not button('FilterMenu_AnimalWater'),'tank scope-only change refreshes displayed fish gallery')
+ -- Global category already Stored: Add Fish must apply its actual compatible
+ -- tank filter and refresh even if the category and page are unchanged.
+ s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalFilter='Stored';s.AnimalPage=1;s:refreshModal()
+ local priorStoredBody=s.Body
+ click('TankAddFish');check(s.Body~=priorStoredBody and #widgets('Details')==1 and s.AnimalAcceptTank=='TankStarterA' and not button('FilterMenu_AnimalWater'),'actual tank add filter scope change repaints compatible stored fish')
  click('Details',y3.SpecimenId);local earlier=#s.Commands;click('ExhibitHere')
  check(#s.Commands==earlier+1 and s.Commands[#s.Commands].Action=='Exhibit'and s.Commands[#s.Commands].Data.SpecimenId==y3.SpecimenId and s.Commands[#s.Commands].Data.TankId=='TankStarterA','exact independently caught fish callback')
  check(Rules.ApplyOwner(own,'Exhibit',{SpecimenId=y3.SpecimenId,TankId='TankStarterA'},now+8));own.Revision+=1
@@ -371,7 +381,7 @@ do
  s.Panel='Animals';s.Model.SelectedSpecimen=nil;s.AnimalPage=1;s.AnimalFilter='All';s.AnimalSpecies='All';s.AnimalWater='All';s.AnimalRarity='All'
  model:setContext({OwnPlot=true,NearTankId='TankStarterA'})
  shot('collection_zebra_animals_landscape',844,390);check(#widgets('CollectionImage_ZEBRAANGELFISH')==1 and #widgets('Details')==1,'actual stored item uses verified image')
- click('Details',receipt.SpecimenId);shot('collection_zebra_specimen_detail_landscape',844,390);check(textContains('Zebra Angelfish') and textContains('2.4 kg')and textContains('Sale: 7,500 Coins')and textContains('Display · est. aquarium gain +20 Coins/s'),'real extension specimen action detail, mass/price and possible display gain')
+ click('Details',receipt.SpecimenId);shot('collection_zebra_specimen_detail_landscape',844,390);check(textContains('Zebra Angelfish') and textContains('2.4 kg')and textContains('Sale: 8,300 Coins')and textContains('Display · est. aquarium gain +20 Coins/s'),'real extension specimen action detail, mass/price and possible display gain')
  check(button('ExhibitHere')~=nil,'actual compatible tank action');local before=#s.Commands;click('ExhibitHere');check(#s.Commands==before+1 and s.Commands[#s.Commands].Action=='Exhibit'and s.Commands[#s.Commands].Data.SpecimenId==receipt.SpecimenId,'actual exact stored specimen callback')
  check(Creature.ZebraEnabled==false,'fixture leaves release disabled')
 end

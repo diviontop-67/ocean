@@ -57,7 +57,10 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  local goal=R.TutorialView(p)
  assert(goal.Offer and goal.Offer.Cost==cost and goal.Offer.Id=='SonarLens')
  if choice=='Sell' then
-  assert(p.Coins==218 and goal.Target=='UtilityDealer')
+  -- Last approved catalog: 53 for one standard Pebblefin plus three
+  -- paid visitor admissions at 6 units each, starting from 150.
+  assert(C.Species.PEBBLEFIN.Coins==53)
+  assert(p.Coins==150+53+3*6 and goal.Target=='UtilityDealer')
   -- Separately exercise a returning wallet one saved unit below the price.
   local extra=P.Copy(p);extra.Coins=199
   local short=R.TutorialView(extra)

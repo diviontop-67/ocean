@@ -319,20 +319,22 @@ local function releaseStaff(self)
  if not actor then return end
  self.staff=nil
  for name,joint in pairs(actor.joints) do
-  if joint.Parent then joint.Transform=actor.rest[name] end
+  if joint.Parent then pcall(function()joint.Transform=actor.rest[name]end) end
  end
 end
 local function applyStaff(actor,name,x,y,z)
  local joint=actor.joints[name]
- if joint and joint.Parent then joint.Transform=actor.rest[name]*CFrame.Angles(x or 0,y or 0,z or 0) end
+ if joint and joint.Parent then pcall(function()joint.Transform=actor.rest[name]*CFrame.Angles(x or 0,y or 0,z or 0)end) end
 end
-local function staffPose(self)
- local model,chat=self.staffProvider()
+local function staffPose(self,reduced)
+ if reduced then releaseStaff(self);return end
+ local ok,model,chat=pcall(self.staffProvider)
+ if not ok then releaseStaff(self);return end
  local actor=self.staff
- if actor and (actor.model~=model or actor.chat~=chat or not model.Parent or self.reducedMotion()) then
+ if actor and (actor.model~=model or actor.chat~=chat or not model.Parent) then
   releaseStaff(self);actor=nil
  end
- if not model or not model.Parent or not chat or self.reducedMotion() then return end
+ if not model or not model.Parent or not chat then return end
  if not actor then
   if chat.UnavailableRig==model then return end
   local joints,rest={},{}
@@ -345,7 +347,7 @@ local function staffPose(self)
   actor={model=model,chat=chat,joints=joints,rest=rest,pose={}}
   self.staff=actor
  end
- if actor.intent~=chat.Motion then
+ if not actor.clip or actor.intent~=chat.Motion then
   actor.intent=chat.Motion;actor.clip=gestures[chat.Motion] or "listen";actor.at=self.elapsed
  end
  local clip=Motion.Clips[actor.clip]
@@ -360,9 +362,13 @@ local function staffPose(self)
  applyStaff(actor,"RightElbow",pose.RightElbow,0,0)
 end
 function Presentation:ApplyPoses()
- if self.staffProvider then staffPose(self) end
+ if self.visibleCount==0 and not self.staffProvider then return end
+ local ok,reduced=pcall(self.reducedMotion)
+ reduced=not ok or reduced==true
+ -- A temporarily unavailable merchant rig/provider must never suppress
+ -- independent visitor pose commits.
+ if self.staffProvider and not pcall(staffPose,self,reduced) then releaseStaff(self)end
 	if self.visibleCount==0 then return end
-	local reduced=self.reducedMotion()==true
 	for _,e in pairs(self.pool) do if e.active and e.sample and e.poseAwake~=false then
 		local sample=e.sample
 		local stride=sample.Walking and math.sin(e.stateTime*7.8) or 0

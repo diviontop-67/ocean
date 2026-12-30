@@ -89,6 +89,12 @@ function E:ownerReport(uid,research)
  if not participant or not actor or actor.Generation~=participant.Generation then return report end
  report.ProgressOwner=uid;report.ProgressGeneration=participant.Generation
  if self.Completed[uid] then
+  -- The owner can only see an accepted proof from this exact participant
+  -- generation; a replacement vehicle's new participation is not that proof.
+  local proof=self.Proofs[uid]
+  if not proof or proof.EventId~=report.EventId or proof.OwnerUserId~=uid or proof.VehicleGeneration~=participant.Generation then
+   report.ProgressOwner=nil;report.ProgressGeneration=nil;return report
+  end
   report.Progress=if research:recordedEvent(uid,report.EventId) then 'Confirmed' else 'Pending'
  elseif participant.Failed then report.Progress='Interrupted'
  elseif participant.Seconds>0 then report.Progress='Participating' end

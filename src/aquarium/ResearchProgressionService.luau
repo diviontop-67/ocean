@@ -23,7 +23,7 @@ function R.new(o)
  }
  assert(o.World.CanOccupy('MANTA-02',sites[1].Position),'Salt survey unreachable')
  assert(o.World.CanOccupy('GUPPY-01',sites[2].Position),'Pre-KRAKEN survey unreachable')
- return setmetatable({O=o,Sites=sites,Owners={},Queues={},NextOrder=0,LostProgress={},Live=true},R)
+ return setmetatable({O=o,Sites=sites,Owners={},Queues={},NextOrder=0,LostProgress={},ConfirmedEvents={},Live=true},R)
 end
 function R:_actor(uid)
  local s=self.O.Vehicle:GetState(uid);local a=self.O.Aquarium:GetAdmission(uid)
@@ -149,9 +149,11 @@ function R:_drain(uid)
   local called,ok,result=pcall(self.O.Aquarium.AwardMilestone,self.O.Aquarium,uid,item.Generation,item.Key,item.Kind,P.Copy(item.Value))
   q.Busy=false
   if called and ok then
-   local owner=self.Owners[uid]
-   if item.Kind=='Event' and owner and owner.PlotGeneration==item.Generation and self.Queues[uid]==q then
-    owner.ConfirmedEvent=item.Key
+   -- A durable event receipt belongs to the admitted owner, not the
+   -- transient vehicle/survey row (which can be replaced while saving).
+   local admission=self.O.Aquarium:GetAdmission(uid)
+   if item.Kind=='Event' and admission and admission.Generation==item.Generation and self.Queues[uid]==q then
+    self.ConfirmedEvents[uid]={Key=item.Key,Generation=item.Generation}
    end
    q.RetryAt=0;self:_finishItem(uid,q,item)
    if self.O.OnChanged then pcall(self.O.OnChanged,uid,result) end
@@ -237,8 +239,10 @@ function R:OnSonar(uid,proof)
  return true
 end
 function R:recordedEvent(uid,id)
- local owner=self.Owners[uid]
- return owner~=nil and owner.ConfirmedEvent=='research/event/'..self.O.WorldId..'/'..id
+ local receipt=self.ConfirmedEvents[uid]
+ local admission=self.O.Aquarium:GetAdmission(uid)
+ return receipt~=nil and admission~=nil and receipt.Generation==admission.Generation
+  and receipt.Key=='research/event/'..self.O.WorldId..'/'..id
 end
 function R:OnEventCompleted(uid,proof)
  if not self.Live or type(proof)~='table' or proof.OwnerUserId~=uid or proof.WorldSessionId~=self.O.WorldId or not knownEvents[proof.Kind] or not P.Id(proof.EventId) or not finite(proof.ParticipatedSeconds) or proof.ParticipatedSeconds<15 or not finite(proof.CompletedAt) or proof.CompletedAt>self.O.Now()+1 then return false,'InvalidEventProof' end
@@ -288,6 +292,10 @@ function R:Step(ids)
  if not self.Live then return end
  local seen={};for _,uid in ipairs(ids or {})do seen[uid]=true;self:_drain(uid);self:_update(uid) end
  for uid in pairs(self.Owners)do if not seen[uid]then self.Owners[uid]=nil end end
+ for uid,receipt in pairs(self.ConfirmedEvents)do
+  local admission=self.O.Aquarium:GetAdmission(uid)
+  if not admission or admission.Generation~=receipt.Generation then self.ConfirmedEvents[uid]=nil end
+ end
  -- A normal disconnected player may still own the exact retained admission
  -- under the departure barrier. Drain accepted proof even without a vehicle;
  -- no arbitrary 180-second loss timer. Global/per-owner queues stay bounded.
@@ -295,5 +303,5 @@ function R:Step(ids)
 end
 function R:Snapshot(uid)local row=self.Owners[uid];return if row and row.Snapshot then P.Copy(row.Snapshot)else nil end
 function R:Remove(uid)self.Owners[uid]=nil end
-function R:Destroy()self.Live=false;table.clear(self.Owners);table.clear(self.Queues)end
+function R:Destroy()self.Live=false;table.clear(self.Owners);table.clear(self.Queues);table.clear(self.ConfirmedEvents)end
 return R

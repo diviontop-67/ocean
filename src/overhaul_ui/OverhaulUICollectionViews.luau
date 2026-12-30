@@ -387,7 +387,7 @@ local function heroArt(s,p,item,x,y,w,h)
  if not imageArt(s,f,item) then glyph(f,false,item.Rarity,item.Quality,item.SpeciesId);pendingArt(f)end;return f
 end
 local function flags(s)
- return table.concat({tostring(s.Model.Goal),tostring(s.IndexSelectedSpecies),tostring(s.IndexFilter),tostring(s.AnimalFilter),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
+ return table.concat({tostring(s.Model.Goal),tostring(s.IndexSelectedSpecies),tostring(s.IndexFilter),tostring(s.AnimalFilter),tostring(s.AnimalTankFilter),tostring(s.AnimalAcceptTank),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
 end
 local function redraw(s,fn,toTop)
  return function()local old=flags(s);fn();if old~=flags(s)then s:uiCue('UI.Select');s:refreshModal();if toTop and s.Body then s.Body.CanvasPosition=Vector2.zero end end end

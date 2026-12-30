@@ -123,25 +123,33 @@ end
 -- One channel per target. Finish and cancellation restore through the same adapter.
 function Motion.effects(limit)
  local active,count={},0
+ local capacity=if type(limit)=="number" and limit==limit and limit>=0 and limit<math.huge then math.floor(limit) else 0
  local function cancel(target)
   local slot=active[target]
-  if slot then active[target]=nil;count-=1;slot.Restore(target) end
+  if not slot then return false end
+  -- Remove the lease before invoking a local adapter. A failed restoration
+  -- must not prevent other targets from ticking or releasing.
+  active[target]=nil;count-=1
+  local ok=pcall(slot.Restore,target);return ok
  end
  local function play(target,key,now,apply,restore,reduced,reverse)
   local c=Motion.Clips[key]
-  if not target or not c or c.Layer~="Effect" or not apply or not restore then return false end
+  if not target or not c or c.Layer~="Effect" or type(now)~="number" or now~=now or math.abs(now)==math.huge or type(apply)~="function" or type(restore)~="function" then return false end
   cancel(target)
-  if reduced or count>=limit then return false end
+  if reduced or count>=capacity or active[target] then return false end
   active[target]={Key=key,At=now,Apply=apply,Restore=restore,Reverse=reverse,Pose={}}
   count+=1
   return true
  end
  local function tick(now)
+  if type(now)~="number" or now~=now or math.abs(now)==math.huge then return end
   for target,slot in pairs(active) do
    local duration=Motion.Clips[slot.Key].Duration
    local t=math.clamp(now-slot.At,0,duration)
    Motion.sample(slot.Key,if slot.Reverse then duration-t else t,slot.Pose,false)
-   if slot.Apply(target,slot.Pose)==false or t>=duration then cancel(target) end
+   local ok,playing=pcall(slot.Apply,target,slot.Pose)
+   -- A callback may cancel/replace its own lease; never release the new one.
+   if active[target]==slot and (not ok or playing==false or t>=duration) then cancel(target) end
   end
  end
  return {play=play,tick=tick,cancel=cancel,clear=function()for target in pairs(active)do cancel(target)end end}
