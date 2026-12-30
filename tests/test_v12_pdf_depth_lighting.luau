@@ -101,6 +101,39 @@ for _,kind in ipairs({'Stormfront','SiltBloom','Whirlpool'})do
  ck(math.max(lighting.FogColor.R,lighting.FogColor.G,lighting.FogColor.B)<.14,'weather cannot illuminate dark water')
  ck(lighting.FogEnd<55,'deep event fog does not increase visibility')
 end
+-- Owner's blue-water art direction: actual evaluated Fog/Atmosphere/Ambient
+-- use blue rather than an olive/gray cast. Former verified deep baseline is
+-- retained as an independent luminance ceiling; sunlight and distance never
+-- loosen. These are source/native-shaped fixtures, not Roblox GPU captures.
+local function luminance(c)return .2126*c.R+.7152*c.G+.0722*c.B end
+local function blue(c,label)
+ ck(c.B>c.G and c.G>c.R,label..' is blue-dominant')
+end
+local paletteSamples={{'Sunlit',v(245,-11,95)},{'Saltglass',v(285,-24,-260)},{'Rootmaze',v(175,-35,303.1)},{'DeepGrotto',v(150,-83,480)}}
+local _,elevation=O.RefractedSunDirection(v(.2,.95,.1))
+local previousFogLuminance=math.huge
+for _,row in ipairs(paletteSamples)do
+ local key,pos=row[1],row[2];grade(key,pos)
+ blue(lighting.FogColor,key..' fog');blue(at.Color,key..' atmosphere');blue(lighting.Ambient,key..' ambient');blue(lighting.OutdoorAmbient,key..' outdoor ambient')
+ ck(luminance(lighting.FogColor)<previousFogLuminance,key..' depth contrast retained');previousFogLuminance=luminance(lighting.FogColor)
+ local depth=O.DepthPresentation(-pos.Y,elevation,nil,0,false,false)
+ near(lighting.Brightness,baseline.Brightness*depth.Sunlight,.0015)
+ near(lighting.EnvironmentDiffuseScale,baseline.EnvironmentDiffuseScale*depth.DiffuseFactor,.0015)
+ near(lighting.EnvironmentSpecularScale,baseline.EnvironmentSpecularScale*depth.SpecularFactor,.0015)
+ if key=='DeepGrotto'then
+  local oldFog=r.Color3.fromRGB(60,111,126):Lerp(r.Color3.fromRGB(5,13,18),.95)
+  ck(luminance(lighting.FogColor)<=luminance(oldFog)+.0005,'blue deep hue never raises former approved deep visibility')
+  ck(luminance(lighting.Ambient)<=luminance(r.Color3.fromRGB(4,11,14))+.0005)
+  ck(luminance(lighting.OutdoorAmbient)<=luminance(r.Color3.fromRGB(7,16,20))+.0005)
+  near(lighting.Brightness,0,.001);eq(depth.Sunlight,0);eq(O.CausticTransmission(83,elevation,nil,0),0)
+  for _,weather in ipairs({{'Stormfront',r.Color3.fromRGB(7,18,25),.48},{'SiltBloom',r.Color3.fromRGB(18,25,15),.64},{'Whirlpool',r.Color3.fromRGB(8,21,24),.30}})do
+   grade('DeepGrotto',pos,{Kind=weather[1],Intensity=1})
+   blue(lighting.FogColor,weather[1]..' deep fog')
+   ck(luminance(lighting.FogColor)<=luminance(oldFog:Lerp(weather[2],weather[3]))+.0005,'weather cannot lift approved deep luminance')
+   near(lighting.Brightness,0,.001);ck(lighting.FogEnd<55)
+  end
+ end
+end
 grade('DeepGrotto',v(150,-83,480))
 
 amb:_syncOpticsTextures()

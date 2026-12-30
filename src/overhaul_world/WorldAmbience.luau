@@ -10,10 +10,10 @@ local function rgb(r,g,b)return Color3.fromRGB(r,g,b)end
 local BLENDS={
 	Dock={Fog=rgb(194,219,218),FogEnd=460,Tint=rgb(255,250,238),Bright=.03,Sat=-.04,Density=.13,Haze=.30},
 	Aquarium={Fog=rgb(204,224,216),FogEnd=360,Tint=rgb(255,247,231),Bright=.045,Sat=-.04,Density=.06,Haze=.12},
-	Sunlit={Fog=rgb(104,166,151),FogEnd=182,Tint=rgb(221,245,231),Bright=.022,Sat=-.08,Density=.17,Haze=.47,Ambient=rgb(80,108,93),Outdoor=rgb(114,143,126)},
-	Rootmaze={Fog=rgb(84,139,116),FogEnd=156,Tint=rgb(206,233,216),Bright=-.012,Sat=-.09,Density=.21,Haze=.60,Ambient=rgb(62,93,76),Outdoor=rgb(92,119,101)},
+	Sunlit={Fog=rgb(84,166,214),FogEnd=182,Tint=rgb(214,236,251),Bright=.022,Sat=-.08,Density=.17,Haze=.47,Ambient=rgb(64,108,143),Outdoor=rgb(95,143,178)},
+	Rootmaze={Fog=rgb(65,139,181),FogEnd=156,Tint=rgb(199,222,247),Bright=-.012,Sat=-.09,Density=.21,Haze=.60,Ambient=rgb(49,92,128),Outdoor=rgb(75,119,155)},
 	DeepGrotto={Fog=rgb(60,111,126),FogEnd=135,Tint=rgb(209,231,239),Bright=-.020,Sat=-.10,Density=.24,Haze=.69,Ambient=rgb(52,78,92),Outdoor=rgb(72,107,119)},
-	Saltglass={Fog=rgb(82,158,175),FogEnd=192,Tint=rgb(211,239,244),Bright=.016,Sat=-.045,Density=.17,Haze=.46,Ambient=rgb(65,107,120),Outdoor=rgb(94,147,154)},
+	Saltglass={Fog=rgb(74,157,207),FogEnd=192,Tint=rgb(206,233,252),Bright=.016,Sat=-.045,Density=.17,Haze=.46,Ambient=rgb(53,107,149),Outdoor=rgb(81,147,185)},
 }
 local function finite(n)return type(n)=="number" and n==n and n~=math.huge and n~=-math.huge end
 -- Avoid repeated native setters on immutable/unchanged local visual props.
@@ -276,11 +276,11 @@ function A:_grade(key,impact,dt,surfaceStorm,cp,region)
   end
  end
  -- Weather may add turbidity and hue, never luminous fog to sunless water.
- -- Preserve the accepted shallow palette; attenuate event fog color in
+ -- Preserve the blue shallow palette; attenuate event fog color in
  -- the same transition to the dark layer.
  local weatherDark=if profile then math.clamp((Config.WaterlineY-cp.Y-30)/35,0,1)else 0
  if impact and impact.Kind=="Stormfront" then fog=fog:Lerp(rgb(65,121,148):Lerp(rgb(7,18,25),weatherDark),intensity*.48);tint=tint:Lerp(rgb(169,204,220),intensity*.42);brightness-=intensity*.045;fogEnd*=1-intensity*.24;density+=intensity*.06
- elseif impact and impact.Kind=="SiltBloom" then fog=fog:Lerp(rgb(132,146,112):Lerp(rgb(18,25,15),weatherDark),intensity*.64);tint=tint:Lerp(rgb(215,217,179),intensity*.43);fogEnd=math.max(profile and 32 or 88,fogEnd*(1-intensity*.42));density+=intensity*.055;haze+=intensity*.23
+ elseif impact and impact.Kind=="SiltBloom" then fog=fog:Lerp(rgb(111,132,150):Lerp(rgb(17,22,24),weatherDark),intensity*.64);tint=tint:Lerp(rgb(198,214,230),intensity*.43);fogEnd=math.max(profile and 32 or 88,fogEnd*(1-intensity*.42));density+=intensity*.055;haze+=intensity*.23
  elseif impact and impact.Kind=="Whirlpool" then fog=fog:Lerp(rgb(83,165,180):Lerp(rgb(8,21,24),weatherDark),intensity*.30);fogEnd*=1-intensity*.09 end
 	-- Exterior storm grade is separate from the underwater current/optics
 	-- intensity, so an above-water camera can see an actual approaching storm.

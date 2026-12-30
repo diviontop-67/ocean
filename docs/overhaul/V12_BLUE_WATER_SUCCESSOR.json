@@ -1,0 +1,46 @@
+{
+  "BaseCommit": "3f0c4a2b69a376523cb3698094c136ed520915c9",
+  "ReviewedRemoteHead": "3f0c4a2b69a376523cb3698094c136ed520915c9",
+  "PreviousLedgerSHA256": "d64812906a2450e737060da0bf16d7b9797b99f0df45fdd11dccddcd2663102d",
+  "BaseSourceTreeSHA256": "b274e6922d1b65ac2a072bdd4954118b17b1e65987a439c47bb73847a39adb40",
+  "CurrentSourceTreeSHA256": "5c53794735618501fa4942cb525d5ba33114716f6f2dbb43550b9d4276a2de4b",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "BaseSHA256": "8b95eb8eedc9c8a23b60b5f2002522fe5dfff6d0e042e7be75f5cd2f9d18336d",
+      "BaseBytes": 82134,
+      "SHA256": "33df88ef3a71d7991e83acd8419525227161bba0eba5c05f42d13601040e6205",
+      "Bytes": 82130
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "bb45341d74e08eeecfc74225db982ce47b5feaf84ca7f5bc053a1e34d9421b98",
+      "BaseBytes": 154388,
+      "SHA256": "e34f2bdf201fdba926b6c1e66c4427e733f5bf4390b1cdcef607ff306d90ac5f",
+      "Bytes": 154386
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "6b580612b8e548f03edf172ba5e377a5b9431021054da48e965e4872ec2973c9",
+      "BaseBytes": 3253,
+      "SHA256": "d02d25604e0d2dcaa286f3669d5ab4a57a0e45f10a731cf91afe9630d6fcb66c",
+      "Bytes": 3393
+    },
+    {
+      "Path": "tests/test_v12_pdf_depth_lighting.luau",
+      "BaseSHA256": "2ee4cdf9860cfc2a59ef12a40b8b1669249066d1bcf2d4372d63812186181114",
+      "BaseBytes": 13518,
+      "SHA256": "e4a900dd18f9c0d090c35b6fdbe699818fc4f3edbcc32534673a501c31266ee7",
+      "Bytes": 15907
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "2f4f5316ded40100b6761df276425da906f74f9419c273e40ca7fa93ca64b9bd",
+      "BaseBytes": 222820,
+      "SHA256": "48a014acb04c26cd36e604efcd83c6737607a97a5579b3b1616cd7d0298beb83",
+      "Bytes": 222818
+    }
+  ]
+}
