@@ -44,7 +44,7 @@ function Presentation.new(options)
   return if success then value else nil
  end
 	self.mobile=options.mobile==true;self.reducedMotion=options.reducedMotion or function() return false end
-	self.canReact=options.canReact or function()return true end;self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.elapsed=0;self.scan=.45;self.visibleCount=0
+	self.staffProvider=options.staffProvider;self.canReact=options.canReact or function()return true end;self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.elapsed=0;self.scan=.45;self.visibleCount=0
 	self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routes={};self.routeKeys={};self.routeInputs=nil;self.prepared=nil;self.connection=nil;self.poseConnection=nil
 	return self
 end
@@ -313,7 +313,54 @@ local function setJoint(entry,name,x,y,z)
 	local j=entry.joints[name]
 	if j and j.Parent then pcall(function() j.Transform=CFrame.Angles(x or 0,y or 0,z or 0) end) end
 end
+local gestures={greet="reception",point="point",listen="listen",acknowledge="acknowledge"}
+local function releaseStaff(self)
+ local actor=self.staff
+ if not actor then return end
+ self.staff=nil
+ for name,joint in pairs(actor.joints) do
+  if joint.Parent then joint.Transform=actor.rest[name] end
+ end
+end
+local function applyStaff(actor,name,x,y,z)
+ local joint=actor.joints[name]
+ if joint and joint.Parent then joint.Transform=actor.rest[name]*CFrame.Angles(x or 0,y or 0,z or 0) end
+end
+local function staffPose(self)
+ local model,chat=self.staffProvider()
+ local actor=self.staff
+ if actor and (actor.model~=model or actor.chat~=chat or not model.Parent or self.reducedMotion()) then
+  releaseStaff(self);actor=nil
+ end
+ if not model or not model.Parent or not chat or self.reducedMotion() then return end
+ if not actor then
+  if chat.UnavailableRig==model then return end
+  local joints,rest={},{}
+  for _,joint in ipairs(model:GetDescendants()) do
+   if (joint.Name=="Neck" or joint.Name=="Waist" or joint.Name=="RightShoulder" or joint.Name=="RightElbow") and (joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")) then
+    joints[joint.Name]=joint;rest[joint.Name]=joint.Transform
+   end
+  end
+  if not joints.Neck or not joints.RightShoulder or not joints.RightElbow then chat.UnavailableRig=model;return end
+  actor={model=model,chat=chat,joints=joints,rest=rest,pose={}}
+  self.staff=actor
+ end
+ if actor.intent~=chat.Motion then
+  actor.intent=chat.Motion;actor.clip=gestures[chat.Motion] or "listen";actor.at=self.elapsed
+ end
+ local clip=Motion.Clips[actor.clip]
+ if not clip.Loop and self.elapsed-actor.at>=clip.Duration then
+  actor.clip="listen";actor.at=self.elapsed
+ end
+ local pose=actor.pose
+ Motion.sample(actor.clip,self.elapsed-actor.at,pose,false)
+ applyStaff(actor,"Neck",pose.NeckX,pose.NeckY,0)
+ applyStaff(actor,"Waist",pose.WaistX,pose.WaistY,pose.WaistZ)
+ applyStaff(actor,"RightShoulder",pose.RightShoulder,0,pose.RightRoll)
+ applyStaff(actor,"RightElbow",pose.RightElbow,0,0)
+end
 function Presentation:ApplyPoses()
+ if self.staffProvider then staffPose(self) end
 	if self.visibleCount==0 then return end
 	local reduced=self.reducedMotion()==true
 	for _,e in pairs(self.pool) do if e.active and e.sample and e.poseAwake~=false then
@@ -407,6 +454,7 @@ function Presentation:Start()
 	self.poseConnection=run.PreSimulation:Connect(function() self:ApplyPoses() end)
 end
 function Presentation:Stop()
+ releaseStaff(self)
 	if self.connection then self.connection:Disconnect();self.connection=nil end
 	if self.poseConnection then self.poseConnection:Disconnect();self.poseConnection=nil end
 	for _,entry in pairs(self.pool) do entry.model:Destroy() end

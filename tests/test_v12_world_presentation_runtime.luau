@@ -168,6 +168,23 @@ chk(not VFactory.IsGenuineRig(visitorRig(false)),"fake block body rejected")
 local rig=visitorRig(true);chk(VFactory.IsGenuineRig(rig),"genuine R15 mesh-and-joint structural fixture")
 local visitorTemplates=r.Instance.new("Folder");rig.Parent=visitorTemplates
 local Visitor=load("VisitorPresentation")
+do
+ local chat={Motion="greet"}
+ local active=true
+ local actor=visitorRig(true);actor.Parent=world
+ local shoulder=actor:FindFirstChild("RightShoulder",true)
+ for _,joint in ipairs(actor:GetDescendants()) do
+  if joint:IsA("Motor6D") then joint.Transform=r.CFrame.new() end
+ end
+ local staff=Visitor.new({staffProvider=function()if active then return actor,chat end;return nil,nil end})
+ staff:ApplyPoses();staff.elapsed=.6;staff:ApplyPoses()
+ chk(shoulder.Transform~=r.CFrame.new(),"greeting without a visitor crowd")
+ staff.elapsed=2;staff:ApplyPoses();eq(staff.staff.clip,"listen")
+ chat.Motion="point";staff:ApplyPoses();eq(staff.staff.clip,"point")
+ active=false;staff:ApplyPoses()
+ eq(shoulder.Transform,r.CFrame.new(),"merchant rest restored")
+ staff:Stop();actor:Destroy()
+end
 -- Both malformed initial choices must fall through to the actual usable
 -- third candidate, not exception out of visitor pooling.
 local badRoot=rig:Clone();badRoot.Name="Visitor_Casual_B";badRoot.Archivable=false;badRoot.Parent=visitorTemplates

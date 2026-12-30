@@ -166,7 +166,14 @@ ambience=ownVisual(WorldAmbience.new({mobile=mobile,reducedMotion=function()retu
 	hullEventProvider=function()return eventVisual:CurrentDescriptor()end,
 	vehicleProvider=function()if not flight then return nil,nil end;local _,root=flight:getModel();return flight:getState(),root end}))
 
-ownVisual(VisitorPresentation.new({mobile=mobile,canReact=function()return ui~=nil and not ui.Model.Panel and not ui.PendingMerchant and Workspace:GetAttribute("StormMenuActive")~=true end,reducedMotion=function()return settings.ReducedMotion==true end,
+ownVisual(VisitorPresentation.new({mobile=mobile,staffProvider=function()
+			local chat=ui and ui.Conversation
+			if chat and ui.Live and chat.Character==player.Character and chat.Panel==ui.Model.Panel and not chat.Closed
+				and ui.Model:merchantValid(chat.Id) and Workspace:GetAttribute("StormMenuActive")~=true then
+				return chat.Rig,chat
+			end
+			return nil,nil
+		end,canReact=function()return ui~=nil and not ui.Model.Panel and not ui.PendingMerchant and Workspace:GetAttribute("StormMenuActive")~=true end,reducedMotion=function()return settings.ReducedMotion==true end,
 		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}))
 	local worldLOD=ownVisual(WorldVisualLOD.new({mobile=mobile}))
 	ownVisual(ExhibitPresentation.new({mobile=mobile,Catalog=Catalog,OwnerUserId=uid,ownerProfileProvider=function()return profile end,reducedMotion=function()return settings.ReducedMotion==true end,
@@ -887,6 +894,18 @@ connect(Run.Heartbeat,function(dt)
 	elseif viewed~=nil then viewed=nil;ui:setViewedPlot(nil)end
 	local key=tostring(ctx.NearDock)..":"..tostring(ctx.NearForge)..":"..tostring(ctx.NearHarbor)..":"..tostring(ctx.NearBuild)..":"..tostring(ctx.NearRegister)..":"..tostring(ctx.NearTankId)..":"..tostring(ctx.NearSocketId)..":"..tostring(ctx.NearExpansionRoomId)..":"..tostring(ctx.NearExpansionTankId)..":"..tostring(ctx.OwnPlot)..":"..tostring(ctx.NearMerchantId)..":"..tostring(ctx.NearMerchantUnavailableId)
 	if key~=lastContext then lastContext=key;ui:setContext(ctx)end
+	local chat=ui.Conversation
+	if chat then
+		chat.Rig=nil
+		if profile and ctx.NearMerchantId==chat.Id then
+			local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
+			local marker=merchantMarker(world,chat.Id)
+			if Context.MerchantAvatarReady(marker,chat.Id) then
+				local parent=if MerchantCatalog.RequiresOwnPlot(chat.Id) then marker.Parent.Parent else marker.Parent
+				chat.Rig=parent:FindFirstChild("MerchantAvatar_"..chat.Id)
+			end
+		end
+	end
 
 	-- Suppress the manual route during tutorial; preserve its chosen pin.
 	-- A chart/modal owns the screen until closed, with no duplicate marker
