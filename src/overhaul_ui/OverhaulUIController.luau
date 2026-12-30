@@ -428,6 +428,17 @@ end
 function C:applyResearchState(snapshot)return self:applyResearch(snapshot)end
 function C:applyWorldEvent(snapshot)
  if not self.Model:worldEvent(snapshot,self.WorldConfig,self:now())then return false end
+ local e=self.Model.WorldEvent
+ local identity=e.EventId and e.WorldSessionId..'/'..e.EventId
+ if identity and self.EventWarning~=identity and e.Phase=='Warning' then
+  local view=Journal.eventView(self.Model,e,self:now())
+  if view and view.Live then
+   self.EventWarning=identity
+   if not self.Model.Panel and not self.Model:tutorial() and not self.Notice and self.Model:mode()=='Flight' then
+    self:notify(view.Live.Name,view.Live.Advice,'info')
+   end
+  end
+ end
  self:_render();self:_refreshJournalPanel();return true
 end
 -- One deliberate physical source may hold an exact current attempt. A

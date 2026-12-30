@@ -285,6 +285,16 @@ local function events(s,body)
   else b.Object.Position=UDim2.new(0,9,1,-49);b.Object.Size=UDim2.new(1,-18,0,44)end
   b:set('VIEW CHART',able,'primary')
  else summaryBar(body,'OceanEventStatus',if v.Status=='No active event'then 'NO ACTIVE EVENT'else 'AWAITING OCEAN REPORT')end
+ local event=s.Model.WorldEvent
+ if event and event.EventId and event.WorldSessionId==s.Model.SessionId then
+  local progress=event.ProgressGeneration==(s.Model.Vehicle and s.Model.Vehicle.Generation) and event.Progress
+  local status=({Confirmed='Participation saved',Pending='Verifying participation',Interrupted='Attempt interrupted',Participating='Participating'})[progress]
+  if live then
+   note(body,status or 'How to join','Stay in the zone for '..(if live.Kind=='Whirlpool' then '15' else '20')..' seconds. Travel 24 studs or use sonar. Survive or leave safely for 5 seconds.')
+  elseif event.Phase=='Ended' then
+   row(body,if progress=='Confirmed' or progress=='Pending' then status else 'Event ended','Explore an unfinished survey','SURVEYS',true,function()s:open('Research',true)end)
+  end
+ end
  -- History is the owner's durable first-recorded status, never progress
  -- or a claim for the current global event.
  header(body,'Event records','Previously recorded events')
@@ -312,7 +322,7 @@ function V.fingerprint(s,kind)
   return table.concat(keys,'|')
  elseif kind=='Events'then
   local v=eventView(s);if not v then return 'events:none'end
-  local a=v.Live;local keys={'events',v.Status,if a then a.Kind..':'..a.RegionId..':'..a.Phase else '',tostring(s.Model.WorldEvent and s.Model.WorldEvent.EventId)}
+  local a=v.Live;local keys={'events',tostring(s.Model.WorldEvent and s.Model.WorldEvent.Progress),v.Status,if a then a.Kind..':'..a.RegionId..':'..a.Phase else '',tostring(s.Model.WorldEvent and s.Model.WorldEvent.EventId)}
   for _,r in ipairs(v.History)do keys[#keys+1]=r.Kind..':'..r.Status end
   return table.concat(keys,'|')
  end

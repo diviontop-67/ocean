@@ -1160,9 +1160,8 @@ Run.Heartbeat:Connect(function(dt)
 		environmentTick%=.5
 		local ids=vehicle:GetAdmittedOwnerIds()
 		environment:Step();research:Step(ids)
-		local event=environment:Snapshot()
 		for _,uid in ipairs(ids)do
-			send(R.WorldEventState,uid,event);local doc=research:Snapshot(uid);if doc then send(R.ResearchState,uid,doc)end
+			send(R.WorldEventState,uid,environment:ownerReport(uid,research));local doc=research:Snapshot(uid);if doc then send(R.ResearchState,uid,doc)end
 			local admission=aquarium:GetAdmission(uid)
 			if admission then sendMerchant(uid,admission,merchantContext(uid,admission))end
 		end

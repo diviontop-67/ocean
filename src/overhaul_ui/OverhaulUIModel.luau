@@ -189,6 +189,14 @@ function U:research(s,world,now)
 end
 function U:worldEvent(s,world,now)
  local accepted=Journal.acceptEvent(s,self.SessionId,world,now,self.WorldEvent);if not accepted then return false end
+ local prior=self.WorldEvent
+ if accepted.EventId and s.ProgressOwner==self.UserId and self.Vehicle and s.ProgressGeneration==self.Vehicle.Generation then
+  local ranks={Participating=1,Interrupted=2,Pending=3,Confirmed=4}
+  local old=prior and prior.EventId==accepted.EventId and prior.ProgressGeneration==s.ProgressGeneration and prior.Progress
+  accepted.ProgressGeneration=s.ProgressGeneration
+  if ranks[old] and ranks[old]>(ranks[s.Progress] or 0) then accepted.Progress=old
+  elseif ranks[s.Progress] then accepted.Progress=s.Progress end
+ end
  self.WorldEvent=accepted;return true
 end
 function U:nearResearch(now)

@@ -131,3 +131,13 @@ for _=1,440 do recallTime+=.5;recallEvent:Step();local event=recallEvent:Snapsho
 end
 check(failed);eq(recalled,0);recallEvent:Destroy()
 print('Actual V12 research and shared environmental events: '..checks..' assertions, '..starts..' scheduled event starts, '..#proofs..' genuine participation proofs')
+
+do
+ local e=setmetatable({Event={EventId='test'},Participants={[7]={Generation=1,Seconds=3}},Actors={[7]={Generation=1}},Completed={}},Event)
+ local saved=false
+ local tracker={recordedEvent=function()return saved end}
+ assert(e:ownerReport(7,tracker).Progress=='Participating' and e:ownerReport(8,tracker).Progress==nil)
+ e.Completed[7]=true;assert(e:ownerReport(7,tracker).Progress=='Pending')
+ saved=true;assert(e:ownerReport(7,tracker).Progress=='Confirmed')
+ e.Actors[7].Generation=2;assert(e:ownerReport(7,tracker).Progress==nil)
+end

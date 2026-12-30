@@ -149,6 +149,10 @@ function R:_drain(uid)
   local called,ok,result=pcall(self.O.Aquarium.AwardMilestone,self.O.Aquarium,uid,item.Generation,item.Key,item.Kind,P.Copy(item.Value))
   q.Busy=false
   if called and ok then
+   local owner=self.Owners[uid]
+   if item.Kind=='Event' and owner and owner.PlotGeneration==item.Generation and self.Queues[uid]==q then
+    owner.ConfirmedEvent=item.Key
+   end
    q.RetryAt=0;self:_finishItem(uid,q,item)
    if self.O.OnChanged then pcall(self.O.OnChanged,uid,result) end
   elseif called and item.Kind=='HabitatScan'and(result=='QuestPeriodExpired'or result=='QuestProofUnavailable'or result=='QuestProofAlreadyRecorded')then
@@ -231,6 +235,10 @@ function R:OnSonar(uid,proof)
  if site then row.ScanSite=site.Id;row.ScanAt=self.O.Now();row.StartedAt=nil;row.LastAt=nil end
  self:_drain(uid)
  return true
+end
+function R:recordedEvent(uid,id)
+ local owner=self.Owners[uid]
+ return owner~=nil and owner.ConfirmedEvent=='research/event/'..self.O.WorldId..'/'..id
 end
 function R:OnEventCompleted(uid,proof)
  if not self.Live or type(proof)~='table' or proof.OwnerUserId~=uid or proof.WorldSessionId~=self.O.WorldId or not knownEvents[proof.Kind] or not P.Id(proof.EventId) or not finite(proof.ParticipatedSeconds) or proof.ParticipatedSeconds<15 or not finite(proof.CompletedAt) or proof.CompletedAt>self.O.Now()+1 then return false,'InvalidEventProof' end

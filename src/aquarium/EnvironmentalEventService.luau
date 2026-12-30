@@ -80,6 +80,20 @@ function E:Snapshot()
  if not self.Event then return {WorldSessionId=self.O.WorldId,Phase='Idle',Revision=self.Revision,NextWarningAt=self.NextAt} end
  return copy(self.Event)
 end
+-- Only the requesting owner's evidence accompanies the public weather snapshot.
+function E:ownerReport(uid,research)
+ local report=self:Snapshot()
+ if not report.EventId then return report end
+ local participant=self.Participants[uid]
+ local actor=self.Actors[uid]
+ if not participant or not actor or actor.Generation~=participant.Generation then return report end
+ report.ProgressOwner=uid;report.ProgressGeneration=participant.Generation
+ if self.Completed[uid] then
+  report.Progress=if research:recordedEvent(uid,report.EventId) then 'Confirmed' else 'Pending'
+ elseif participant.Failed then report.Progress='Interrupted'
+ elseif participant.Seconds>0 then report.Progress='Participating' end
+ return report
+end
 function E:ExternalCurrent(uid,generation,position)
  local e=self.Event;local a=self.Actors[uid];local now=self.O.Now()
  if not self.Live or not e or e.Phase~='Active' or now<e.StartsAt or now>=e.EndsAt or not active(a) or a.Generation~=generation or not self:_inside(e,position) then return zero end
