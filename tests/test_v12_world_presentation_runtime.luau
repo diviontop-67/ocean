@@ -327,6 +327,17 @@ chk(not audio:PlayCue("NoInventedSound",nil,"missing"),"missing source never fak
 audio:SetRegion("Freshwater",1);eq(played,2);chk(audio.SetEngine==nil,"peaceful movement has no engine API");chk(not audio:PlayCue("Sub.EngineLoop",nil,"retired"),"obsolete verified engine never plays")
 audio:Update(.1);chk(audio.loops.Region.Sound.Volume>0 and audio.oneshots[1].Sound.Volume<=.34*.25+.001,"separate verified loop/oneshot gain")
 audio:Stop();eq(#audio.oneshots,0,"cue cleanup")
+do
+ local p={OwnerUserId=77,PlotId="Plot01",Generation=1,Revision=3,Surveys={SaltwaterSurvey=false}}
+ local q=table.clone(p);q.Revision=4;q.Surveys={SaltwaterSurvey=true}
+ chk(not audio:OnSurveyChange(nil,q),"silent saved discoveries")
+ chk(not audio:SceneCue("unsupported","x"),"no unregistered scene sound")
+ chk(audio:OnSurveyChange(p,q),"new verified survey")
+ now+=1
+ chk(not audio:OnSurveyChange(p,q),"late duplicate survey")
+ q.Generation=2;chk(not audio:OnSurveyChange(p,q),"new lease silent")
+ audio:Stop()
+end
 -- Actual accepted state transitions, durable receipts and stale duplicates.
 local before=played
 local state0={VehicleId="Boat1",Generation=1,Revision=1,Phase="Flight",Hull=100,Shield=50,ShieldMax=50,Position=v(240,-11,95),WaterType="Freshwater"}

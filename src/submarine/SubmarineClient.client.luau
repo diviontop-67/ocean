@@ -800,6 +800,7 @@ local function syncAcceptedProfile()
     local state=ui.Model.Private
     if not state then return end
     local prior=profile;profile=state
+    if audio.OnSurveyChange then audio:OnSurveyChange(prior,state) end
     if prior and (prior.Generation~=state.Generation or prior.PlotId~=state.PlotId)then
         acceptedPass=nil;passQuotes={};quoteBusy={};clearPassPending();if ui.Model.Panel=="Passes"then ui:open(nil,false)end
     end

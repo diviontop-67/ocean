@@ -335,6 +335,30 @@ function Audio:OnCaptureView(view,vehicle)
 end
 local pendingReason={SavePending=true,SaveUnavailable=true,Retry=true,ProfileBusy=true,ProfileUnavailable=true,LeaseExpired=true,LeaseLost=true,RateLimited=true,LoadPending=true,CrashSettlementPending=true}
 local durableConfirm={BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true,ClaimQuest=true,ClaimDailyReward=true,BuyDecoration=true,Feature=true,Store=true,RemoveTank=true}
+-- Local presentation only. Never play a catch-up chorus on join or owner change.
+local sceneCues={
+ Greeting={"Aquarium.VisitorReact",.34,1.05},
+ Discovery={"Reward.Discovery",.48,1},
+ Exhibit={"UI.Confirm",.5,1},
+ Lift={"Aquarium.RoomUnlock",.38,1.1},
+ Water={"Fish.BubbleChirp",.24,.9},
+}
+function Audio:SceneCue(name,id,position)
+ local cue=sceneCues[name]
+ if not cue or type(id)~="string" or #id<1 or #id>96 then return false end
+ return self:PlayCue(cue[1],position,"Presentation:"..name..":"..id,cue[2],cue[3])
+end
+function Audio:OnSurveyChange(before,after)
+ if not before or not after or before.OwnerUserId~=after.OwnerUserId or before.Generation~=after.Generation
+  or before.PlotId~=after.PlotId or not finite(before.Revision) or not finite(after.Revision)
+  or after.Revision<=before.Revision or type(before.Surveys)~="table" or type(after.Surveys)~="table" then return false end
+ for _,site in ipairs({"SaltwaterSurvey","DeepGrottoSurvey"})do
+  if before.Surveys[site]==false and after.Surveys[site]==true then
+   return self:SceneCue("Discovery",tostring(after.OwnerUserId)..":"..site)
+  end
+ end
+ return false
+end
 function Audio:OnOwnerReceipt(ack)
  -- Central dispatch already validates the currently pending owner request.
  -- A first acknowledged durable retry is a real confirmation even when it

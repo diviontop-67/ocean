@@ -1311,7 +1311,7 @@ function C:refreshModal()
    self.Model:setMerchantClock(self:now())
    if self.Conversation~=d or not Dialogue.choose(d,self.Model,self.Player.Character,option) then return end
    if option=='leave' then self:open(nil,true);self:notify(U.MerchantNames[d.Id],d.Role.Goodbye,'info')
-   else self:uiCue('UI.PanelOpen');self:refreshModal() end
+   else self:uiCue('UI.Select');self:refreshModal() end
   end)
  else Views.render(self,self.Body,kind,self.ModalLayout);if kind=='Bait' then self.LurePanelKey=self:_lureFingerprint()end end
  if kind=='Research'or kind=='Events'then self.JournalPanelKey=JournalViews.fingerprint(self,kind)else self.JournalPanelKey=nil end
