@@ -1109,6 +1109,11 @@ do
  check(audio.UnloadCalls==nil,'banked owner data but DockBusy still cannot promote result')
  R.SubState.OnClientEvent:Fire(scoped(3,'Docked',false));check(audio.UnloadCalls==1 and audio.LastUnload.ReceiptId==result.ReceiptId and audio.LastUnload.FishCount==fish.Count,'actual exact receipt promotion gives one sound only after real confirmed profile and completed dock')
  R.AquariumUnloadResult.OnClientEvent:Fire(result);check(audio.UnloadCalls==1,'duplicate actual delivery no repeated sound')
+ local ui=f.Handle.OverhaulUIController
+ check(ui.DockReceiptView.Object.Visible,'settled receipt has an actionable card')
+ ui.DockReceiptView.Go.Object.Activated:Fire()
+ check(ui.Model.Panel=='Inventory' and ui.Body:FindFirstChild('Trip_'..fish.SpecimenId,true),'View catch opens this receipt collection')
+ ui:open(nil,true);check(not ui.TripFilter and audio.UnloadCalls==1,'trip exit clears temporary filter without replay')
  local stale=table.clone(result);stale.PlotGeneration=2;stale.ReceiptId=vehicleId..':dock:2';stale.Revision=12
  R.AquariumUnloadResult.OnClientEvent:Fire(stale);check(audio.UnloadCalls==1,'foreign plot generation denied before promotion')
  R.SubState.OnClientEvent:Fire(scoped(4,'Flight',false,vehicleId..':trip:2'));R.AquariumUnloadResult.OnClientEvent:Fire(result)

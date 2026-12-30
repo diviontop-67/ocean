@@ -144,6 +144,14 @@ local function allQuests(s,body)
  end
  end
  if summary.Total==0 then note(body,'No tasks in this tab','Optional tasks appear when ready.')end
+ local nextGoal=s.Model:tutorial()
+ if nextGoal and nextGoal.Offer then
+  local offer=nextGoal.Offer
+  local def=s.Catalog and s.Catalog.Utility and s.Catalog.Utility[offer.Id]
+  local name=if def then def.Name else pretty(offer.Id)
+  local taskText=if nextGoal.Target=='OwnRegister' then 'Collect coins' elseif nextGoal.Target=='BoardingPoint' then 'Catch another fish' else nextGoal.Title
+  note(body,name..' · '..offer.Cost..' coins',taskText)
+ end
  local guide=s.Model:tutorial();if guide then row(body,'First expedition · '..guide.Step..' / '..guide.Total,guide.Title,if guide.CanSkip then (if s.SkipConfirm then 'CONFIRM SKIP' else 'SKIP TUTORIAL…') else nil,guide.CanSkip and realOwner(s,'SkipTutorial'),if s.SkipConfirm then owner(s,'SkipTutorial',{})else redraw(s,function()s.SkipConfirm=true end),'paper')end
 end
 local function dailyRewards(s,body)

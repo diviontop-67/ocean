@@ -229,6 +229,15 @@ local function granularBuild(s,body,a,p)
  else
   local data={PieceId=selected.PieceId};row(body,titleText,constructionPieceCost(selected),if ready then 'BUY ONE PIECE'else 'PREVIEW PENDING',ready and selected.CanBuy==true and realOwner(s,'BuyConstructionPiece',data),function()buy(nil)end,'gold')
  end
+ if selected.Currency=='Coins' and type(selected.Cost)=='number' and type(p.Coins)=='number' and selected.Cost>p.Coins then
+  local gap=selected.Cost-p.Coins
+  row(body,tostring(gap)..(if gap==1 then ' coin to go' else ' coins to go'),'Catch another fish and choose whether to sell it.','FIND SUB',not s.Model.Pending,function()
+   if not s.Model.Pending and s.Model.Private==p and s.Model.Panel=='Build' then
+    s:open(nil,true)
+    if s.Actions.guideStation then s.Actions.guideStation('Board') end
+   end
+  end)
+ end
  if #v.Next>1 then
   header(body,'Next pieces','Choose one verified component.')
   for _,rowData in ipairs(v.Next)do
@@ -300,7 +309,7 @@ local function manage(s,body)
   s.AnimalSpecies='All';s.AnimalRarity='All';s.AnimalWater='All';s.ShowFullAnimals=true;s.Model.SelectedSpecimen=nil
   s:open('Animals',true)
  end)
- if show.Species>=3 then header(body,'Three different species',tostring(show.Species)..' species on display') end
+ if show.Theme then header(body,'Three different species',tostring(show.Species)..' / 3 on display') end
  local stats={{'Level','Award',tostring(a.Level or '—')},{'Visitors/min','Fish',tostring(a.VisitorsPerMin or '—')},{'Coins/min','Coin',U.coins(a.CoinsPerMin)}}
  local function liveStats()
  local f=block(body,83,'AquariumLiveStats');local width=body:GetAttribute('ContentWidth')or 320;local cellW=math.floor((width-18)/3)

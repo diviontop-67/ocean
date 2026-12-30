@@ -592,6 +592,25 @@ function V.showcase(p,cat)
    if key==a.FeaturedSpecimenId then out.Feature=row end
   end
  end
+ -- Offer a collection challenge only with a concrete packing of owned fish.
+ -- Trial tanks are local copies and never used to submit an action.
+ out.Theme=out.Species>=3
+ if not out.Theme and out.Capacity>=3 then
+  local trials={};local possible=out.Species
+  for _,entry in ipairs(V.specimenRows(p,cat))do
+   if entry.Location~='Stored' or seen[entry.SpeciesId] then continue end
+   for id,tank in pairs(a.Tanks)do
+    local trial=trials[id] or table.clone(tank)
+    if cat.Occupancy.CanAccept(id,trial,p.Specimens,p.Specimens[entry.Id],cat) then
+     local ids=cat.Occupancy.ReadIds(trial);table.insert(ids,entry.Id)
+     if cat.Occupancy.WriteIds(trial,ids) then
+      trials[id]=trial;seen[entry.SpeciesId]=true;possible+=1;break
+     end
+    end
+   end
+   if possible>=3 then out.Theme=true;break end
+  end
+ end
  return out
 end
 function V.index(s,body)

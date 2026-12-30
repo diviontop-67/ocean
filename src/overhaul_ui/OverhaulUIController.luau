@@ -212,11 +212,15 @@ function C:_visualStep()
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self.DiscoveryPulse=nil;self.Hunt=nil;self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self.TripStart=nil;self.DiscoveryPulse=nil;self.Hunt=nil;self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local hadBait=self.Model:lureState(self:now())~=nil;local prior=self.Model.Vehicle
  if not self.Model:vehicle(v) then return false end
+ if prior and prior.Phase=='Docked' and v.Phase=='Flight' and prior.Generation==v.Generation and self.Model.Private then
+  local p=self.Model.Private
+  self.TripStart={Expedition=v.ExpeditionId,Owner=p.OwnerUserId,Generation=p.Generation,Index=p.FishIndex}
+ end
  if not impactSame(prior,v) or (not impactActive(v) and v.Phase~='Crash') then self:_clearDamageFeedback()end
  local kind,ratio=impactLoss(prior,v)
  if kind then self.DamageUntil=self:now()+1.25;self.DamageKind=kind;self:_startImpact(kind,ratio)end
@@ -592,6 +596,7 @@ function C:_destination()
  end
  if list and list.Live then
   for _,row in ipairs(list.Rows)do
+   if row.Status=='Locked' and not lock then lock=row.Detail end
    if row.CanGuide then
     local site=m.Research.SitesById[row.Id]
     local pick=candidate(site.Position,row.Name,'Survey '..row.Id)
@@ -928,11 +933,12 @@ function C:_objective()
  if goal then return goal.Label end
  local p=self.Model.Private;local v=self.Model.Vehicle;local c=self.Model.Capture;local mode=self.Model:mode()
  if not p then return 'CONNECTING' end
- local tutorial=self.Model:tutorial();if tutorial then if tutorial.Explore then return 'EXPLORE WHILE YOU EARN' end;if tutorial.NoOffer then return 'EXPLORE' end;if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
+ local tutorial=self.Model:tutorial();if tutorial then if tutorial.Explore then return string.upper(tutorial.Title) end;
+ if tutorial.Target=='BoardingPoint' and (tutorial.Id=='Upgrade' or tutorial.BuildFunds) and mode=='Aquarium' and self.Model.ReviewCandidate and self.Model.ReviewCandidate~=self.Model.ReviewedFish and (p.PodCount or 0)==0 then return 'REVIEW FISH' end;if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
  if mode=='Capture' or mode=='Boss' then return 'LINE UP CAPTURE' end
  if (p.PodCount or 0)>0 or (c and (c.PodCount or 0)>0) then return if v and v.Phase=='Docked' then 'UNLOAD PODS' else 'BRING IT HOME' end
- local goal=self.Model.Goal
- if goal then return if goal.Done then 'GOAL COMPLETE' else string.upper(goal.Action) end
+ local tracked=self.Model.Goal
+ if tracked then return if tracked.Done then 'GOAL COMPLETE' else string.upper(tracked.Action) end
  if self.Model:nearResearch(self:now()) then return 'SURVEY' end
  -- Only existence matters here; don't copy/sort the entire collection.
  for id,d in pairs(if type(p.Specimens)=='table' then p.Specimens else {})do if type(id)=='string' and id~='' and #id<=128 and type(d)=='table' and d.Location=='Stored' then return 'DISPLAY A FISH'end end
@@ -1130,7 +1136,21 @@ function C:_hudKeyHints(a,skill)
 end
 function C:_render()
  if not self.Live or not self.Root then return end
- local delivered=self.DockReceipts:reconcile(self.Model);if delivered or self.TripFilter and self.Model:mode()~="Dock" and self.Model:mode()~="Aquarium" then self.TripFilter=nil end;if delivered and type(self.Actions.onUnloadReceipt)=='function' then self.Actions.onUnloadReceipt(delivered)end
+ local delivered=self.DockReceipts:reconcile(self.Model)
+ if delivered then
+  local start=self.TripStart;self.TripStart=nil
+  local p=self.Model.Private
+  if start and start.Expedition and start.Expedition==delivered.ExpeditionId and start.Owner==p.OwnerUserId and start.Generation==p.Generation and start.Index and p.FishIndex and not delivered.BossReward and delivered.ReturnReason~='RecoveredPods' then
+   for _,id in ipairs(delivered.UnloadedIds)do
+    local fish=p.Specimens and p.Specimens[id]
+    if fish and fish.ExpeditionId==start.Expedition and not start.Index[fish.SpeciesId] and p.FishIndex[fish.SpeciesId] then
+     self.DockReceipts.CurrentView.Title='NEW DISCOVERY'
+     break
+    end
+   end
+  end
+ end
+ if delivered or self.TripFilter and self.Model:mode()~="Dock" and self.Model:mode()~="Aquarium" then self.TripFilter=nil end;if delivered and type(self.Actions.onUnloadReceipt)=='function' then self.Actions.onUnloadReceipt(delivered)end
  if self.Model.Panel=='Bait' and not self.Model:lureState(self:now()) then self.Model.Panel=nil;self.LurePanelKey=nil;self.LureError=nil elseif self.Model.Panel=='Passes' and not self.Model:passHarbor() then self.Model.Panel=nil;self.PassPending=nil elseif self.Model.Panel=='MoneyChoice' and not self.Model:moneyChoiceValid() then self.Model.Panel=nil;self.Model.MoneyChoice=nil end
  if self.PendingMerchant and (self.RequestCharacter~=self.Player.Character or not self.Model:nearMerchant(self.PendingMerchant)) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end
  if self.Conversation and self.Conversation.Character~=self.Player.Character then self.Model.Panel=nil;self.Conversation=nil end
@@ -1161,7 +1181,8 @@ function C:_render()
  local goal=self.Model:dockObjective()
   local obj=if goal then goal.Label else self:_objective()
   local onboarding=self.Model:tutorial()
-  if goal and m.Compact and m.Objective.W<132 then obj=goal.Compact
+  if obj=='REVIEW FISH' and m.Compact and m.Objective.W<132 then obj='REVIEW'
+  elseif goal and m.Compact and m.Objective.W<132 then obj=goal.Compact
   elseif m.Compact and m.Objective.W<132 and onboarding and onboarding.Explore then obj='EXPLORE'
   elseif m.Compact and m.Objective.W<132 and onboarding then obj=({Board="BOARD SUB",Move="MOVE",Sonar="SCAN",Capture="CATCH FISH",Return="RETURN",Choose="EXHIBIT",Income=if onboarding.Target=="BoardingPoint" then "CATCH FISH" elseif onboarding.Target=="OwnAquarium" then "EXHIBIT" else "COLLECT",Upgrade=if onboarding.Target=="BoardingPoint" then U.compactCoinGoal(onboarding) elseif onboarding.Target=="OwnBuildTerminal" or onboarding.Target=="OwnAquariumContractor" then "BUILD" elseif onboarding.Target=="OwnRegister" then "COLLECT" else "UPGRADE"})[onboarding.Id] or obj end;if m.Compact and m.Objective.W<132 then obj=({["BRING IT HOME"]="RETURN",["DISPLAY A FISH"]="EXHIBIT",["COLLECT INCOME"]="COLLECT",["UNLOCK REEF WING"]="UPGRADE",["LINE UP CAPTURE"]="CAPTURE",["BOARD YOUR SUB"]="BOARD",["FIND A FISH"]="EXPLORE",["LEARN PILOTING"]="PILOT",["SCAN FISH"]="SCAN",["SECURE A FISH"]="CAPTURE",["RETURN HOME"]="RETURN",["EXHIBIT OR SELL"]="EXHIBIT",["FIRST UPGRADE"]="UPGRADE"})[obj] or obj end;self:_setButton('Objective',obj,p~=nil and (not goal or goal.Enabled));want(self.Widgets.Objective,true)
  end
@@ -1381,7 +1402,7 @@ function C:refreshModal()
   end})
   self.NextStop=T.button(self.Body,'WhereNext','WHERE NEXT','primary',nil,function()
    local nextStop=self:_destination()
-   if not nextStop then self:open('Research',true);return end
+   if not nextStop or type(self.Actions.setWaypoint)~='function' then self:open('Research',true);return end
    if nextStop.Key~=self.StopKey then self:_syncStop();return end
    local ok,why=self.Actions.setWaypoint(nextStop.Position,nextStop.Name)
    if ok then self:_updateMaps();self:uiCue('UI.Select') else self:notify('Route unavailable',reason(why),'info') end

@@ -55,7 +55,6 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  report(560,'income')
  local cost=C.Utility.DriveFin.GradePrices[1]
  local goal=R.TutorialView(p)
- print(goal.Offer)
  assert(goal.Offer and goal.Offer.Cost==cost and goal.Offer.Id=='SonarLens')
  if choice=='Sell' then
   assert(goal.Target=='BoardingPoint' and goal.Title=='Earn 1 coin' and U.compactCoinGoal(goal)=='1 TO GO')
@@ -112,4 +111,45 @@ do
  assert(model:tutorial().CoinsNeeded==1)
  model.Private.Tutorial={Id='Income',Target='OwnRegister'}
  assert(model:tutorial().Explore)
+end
+-- Identical assigned catches with the granular starter and a synthetic install proof.
+-- This exercises pricing and readiness rules only. No native claim.
+do
+ local D=require('../src/aquarium/AquariumConstructionDomain')
+ local domain=D.new({PricingApprovalSHA256=D.SourceSHA256})
+ for _,route in ipairs({'Sell','Exhibit','Active'})do
+  local p=P.New(7,base,nil,domain)
+  for _,key in ipairs(domain.CoreOrder) do assert(domain:Purchase(p,key)) end
+  assert(p.Coins==60)
+  local proof={OwnerUserId=7,Generation=1,PlotId='Plot01',Revision=p.Revision,CatalogVersion=D.CatalogVersion,
+   TemporaryBarriersVerified=true,PrivateTanks={TankStarterA=true},PublicRooms={},CompleteRooms={},PublicTanks={},Doors={}}
+  assert(domain:Commission(p,proof))
+  local function trip(at,action)
+   local ok,fish=R.SecureSpecimen(p,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',base+at)
+   assert(ok and R.Unload(p,base+at+60))
+   assert(R.ApplyOwner(p,action,{SpecimenId=fish.SpecimenId,TankId='TankStarterA',Confirm=true},base+at+80))
+  end
+  trip(100,if route=='Sell' then 'Sell' else 'Exhibit')
+  if route~='Exhibit' then trip(280,if route=='Sell' then 'Exhibit' else 'Sell')end
+  assert(R.TutorialView(p).Target=='OwnAquariumContractor')
+  for _,key in ipairs(domain.PublicOrder)do
+   if not domain:Decode(p.Aquarium.Construction.PurchasedBits)[key] then
+    local ok,why=domain:Purchase(p,key)
+    if not ok then assert(why=='InsufficientCoins',why);break end
+   end
+  end
+  if route=='Exhibit' then
+   assert(not domain:Candidate(p).Public.StarterHall)
+   local model=U.new(7);model.Private=R.View(p,base+560,domain);assert(model:tutorial().BuildFunds and model:tutorial().Target=='BoardingPoint')
+   print('Granular',route,'private only',p.Coins)
+  else
+   proof.PublicRooms.StarterHall=true;proof.PublicTanks.TankStarterA=true;proof.Doors.Entry=true;proof.Revision=p.Revision
+   assert(domain:Commission(p,proof))
+   R.Accrue(p,base+560)
+   assert(R.ApplyOwner(p,'CollectIncome',{},base+560))
+   local goal=R.TutorialView(p)
+   assert(goal.Offer and goal.CoinsNeeded==goal.Offer.Cost-p.Coins)
+   print('Granular',route,p.Coins,goal.Offer.Id,goal.CoinsNeeded)
+  end
+ end
 end

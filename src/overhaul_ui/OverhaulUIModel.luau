@@ -115,8 +115,9 @@ function U:profile(s)
  if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Failure=nil;self.Pending=nil;self.PendingCrashExpedition=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
  -- Resolve once per accepted snapshot, never during the HUD render loop.
  self.ReviewCandidate=nil
- local goal=s.Tutorial
- if type(goal)=="table" and goal.Id=="Upgrade" and goal.Target=="BoardingPoint" and finite(goal.CoinsNeeded)
+ self.Private=s
+ local goal=self:tutorial()
+ if type(goal)=="table" and (goal.Id=="Upgrade" or goal.BuildFunds) and goal.Target=="BoardingPoint" and finite(goal.CoinsNeeded)
   and goal.CoinsNeeded>0 and type(s.Specimens)=="table" then
   for id,fish in pairs(s.Specimens) do
    if nonempty(id) and type(fish)=="table" and fish.Location=="Stored" and fish.Sellable==true
@@ -125,7 +126,7 @@ function U:profile(s)
   end
  end
  if not old or old.Generation~=s.Generation or old.PlotId~=s.PlotId then self.ReviewedFish=nil end
- self.Private=s;self:updateGoal();return true
+ self:updateGoal();return true
 end
 -- Retention surfaces only consume accepted private snapshots. The client
 -- cannot select reward quantities, claim currency, or determine ownership.
@@ -567,9 +568,31 @@ function U.contractorObjective(t)
  return t~=nil and (t.Id=="Choose" or t.Id=="Income") and t.Target=="OwnAquariumContractor"
 end
 -- Project only confirmed owner quotes. Never mutate the replicated tutorial.
+local function buildGap(p)
+ local plan=p.Aquarium and p.Aquarium.ConstructionView
+ if not plan or not plan.PrivateStarter or plan.PublicStarter or not finite(p.Coins) then return nil end
+ local least=nil
+ for _,piece in ipairs(plan.Next or {})do
+  if piece.CanBuy then return nil end
+  if piece.Currency=='Coins' and finite(piece.Cost) then least=math.min(least or piece.Cost,piece.Cost) end
+ end
+ return if least and least>p.Coins then least-p.Coins else nil
+end
 function U:earningChoice(t)
  local p=self.Private
  if not p or not t or (t.Id~='Income' and t.Id~='Upgrade') then return t end
+ if t.Id=='Income' and U.contractorObjective(t) then
+  local gap=buildGap(p)
+  if gap then
+   local choice=table.clone(t)
+   choice.Title=if (p.PodCount or 0)>0 then 'Return home' else 'Catch another fish'
+   choice.Target='BoardingPoint';choice.CoinsNeeded=gap;choice.BuildFunds=true
+   return choice
+  end
+ end
+ if t.NoOffer then
+  local choice=table.clone(t);choice.Explore=true;choice.Title='Explore';return choice
+ end
  local income=t.Id=='Income' and t.Target=='OwnRegister'
  local gap=t.CoinsNeeded
  if t.Offer and finite(t.Offer.Cost) and finite(p.Coins) then gap=t.Offer.Cost-p.Coins end
@@ -649,13 +672,13 @@ function U:guidance(input,now,catalog,touchSteer)
   local action=if slot==1 then "GadgetLeft"else "GadgetRight";local fallback=if slot==1 then "J"else "K"
   return uiGuide(widget,(if a.Intent=="Hold"then "HOLD "else "PRESS ")..string.upper(bindings[action] or fallback))
  end
- if step=="Upgrade" and earnAgain and mode=="Aquarium" and ctx.OwnPlot and v.Phase=="Docked"
+ if (step=="Upgrade" or t.BuildFunds) and earnAgain and mode=="Aquarium" and ctx.OwnPlot and v.Phase=="Docked"
   and not v.DockBusy and not self.Pending and (p.PodCount or 0)==0 and self.ReviewCandidate and self.ReviewCandidate~=self.ReviewedFish then
   local cue=uiGuide("Objective","REVIEW FISH")
   cue.ReviewId=self.ReviewCandidate
   return cue
  end
- if t.Explore then return uiGuide("Objective","EXPLORE") end
+ if t.Explore then return if v.Phase=="Docked" then uiGuide("Objective","EXPLORE") else nil end
  local goal=self:dockObjective()
  if goal then
   if not goal.Enabled then return nil end

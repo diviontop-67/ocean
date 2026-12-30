@@ -139,6 +139,7 @@ do
  model.Private=Profile.Copy(old);model.Private.Specimens=many.Specimens;model.Panel='Animals';model:setContext({OwnPlot=true})
  s.AnimalWater='Freshwater'
  for _,dim in ipairs({{320,590},{640,360},{844,390},{900,400},{1366,768}})do
+  gui.PreferredTextSize='Largest'
   s.Width=dim[1];s.Height=dim[2];s:refreshModal()
   local field=assert(button('SpeciesQuery'));local go=assert(button('FindFish'))
   field.Text='pebble';local before=s.Cue
@@ -147,6 +148,7 @@ do
   click('ClearFishSearch')
   check(not s.AnimalSearch and s.AnimalWater=='Freshwater','clear preserves category')
  end
+ gui.PreferredTextSize='Normal'
  model.Private=old;model.Panel=nil;model:setContext(ctx);s.AnimalWater='All';s.Width=366;s.Height=790
 end
 s:refreshModal();check(viewports()==0,'no unapproved row clones');check(not textContains('9.225 kg') and not textContains('Sale:') and textContains('On display')and textContains('Stored') and textContains('Coins/s') and #widgets('IncomeEstimateBadge')==1,'gallery keeps rarity/location, one actual estimate badge, sale detail separate');check(#widgets('FishSymbol_PEBBLEFIN')==1 and #widgets('RoundBody')==1 and #widgets('FishSymbol_BRISTLEBACK')==1 and #widgets('DorsalSpine1')==1 and #widgets('NeedleSnout')==1,'distinct native known silhouettes actually rendered');checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
@@ -194,6 +196,12 @@ click('IndexFilter_Found');check(#widgets('UnknownArtwork')==0 and #widgets('Col
 s.Body.CanvasPosition=Vec2.new(0,72);click('InspectDiscovery','Discovery_PEBBLEFIN');check(textContains('Lifetime: 2') and textContains('1 owned') and textContains('1 displayed')and textContains('UTC')and #widgets('InspectDiscovery')==0,'actual contextual index record only')
 click('CloseDiscovery');check(s.Body.CanvasPosition.Y==72 and #widgets('InspectDiscovery')==3,'back restores actual gallery scroll')
 click('InspectDiscovery','Discovery_PEBBLEFIN');shot('collection_index_detail_phone',390,844);shot('collection_index_detail_small',280,653);shot('collection_index_detail_landscape',844,390);s.IndexSelectedSpecies=nil
+do
+ model.Catalog=Cat;s.IndexSelectedSpecies='PEBBLEFIN';s:refreshModal()
+ click('ChooseRecord');check(model.Goal and model.Goal.Id=='PEBBLEFIN' and button('Untrack'),'index Track actually updates progress')
+ click('Untrack');check(not model.Goal,'goal clears locally')
+ s.IndexSelectedSpecies=nil
+end
 s.Panel='Animals';s.Model.SelectedSpecimen=nil;shot('collection_animals_phone',390,844);shot('collection_animals_small',280,653)
 s.Model.SelectedSpecimen=second;shot('collection_display_income_phone',390,844);check(textContains('Est. base income:'),'displayed specimen detail explicitly estimated base share');s.Model.SelectedSpecimen=mixed
 shot('collection_animals_detail_phone',390,844);shot('collection_animals_detail_small',280,653);shot('collection_animals_detail_desktop',900,650);shot('collection_animals_detail_landscape',844,390);gui.PreferredTextSize='Largest';shot('collection_animals_detail_large_text',390,844);shot('collection_animals_detail_landscape_large_text',844,390);gui.PreferredTextSize='Normal'
@@ -251,6 +259,13 @@ shot('collection_public_visit_landscape',844,390);shot('collection_public_visit_
 check(#widgets('CollectionImage_PEBBLEFIN')==1 and #widgets('CollectionImage_DARTFIN')==1 and #widgets('CollectionImage_MIREMAW')==0 and textContains('Featured')and textContains('READ ONLY'),'public only actual displayed species/art')
 check(not textContains('PRIVATE')and not textContains('9876543')and not textContains('444444')and not textContains('Coins/s')and not textContains('Sale:')and #widgets('IncomeEstimateBadge')==0,'public gallery never reads own or foreign private income/IDs')
 for _,w in ipairs(s.Body:GetDescendants())do check((not w:IsA('GuiButton')or w.Name:match('^Hunt_')or w.Name=='VisitHome')and not w:IsA('ViewportFrame'),'only local quiz and home actions on public artwork')end
+do
+ local sent=#s.Commands;model.Panel='Visit'
+ click('Hunt_DARTFIN');check(button('Hunt_Next'),'featured public answer')
+ click('Hunt_Next');click('Hunt_PEBBLEFIN')
+ check(button('Hunt_Next') and #s.Commands==sent,'public rotation without owner writes')
+ model.Panel=nil
+end
 -- Same actual tank, two independent catches, both public visual rows.
 check(Rules.ApplyOwner(neighbor,'Exhibit',{SpecimenId=nB.SpecimenId,TankId='TankStarterA'},now+8));neighbor.Revision+=1
 local multiPublic=Rules.PublicPlotView(neighbor,now+100,now+100);multiPublic.PlotId='Plot02';multiPublic.Generation=1;multiPublic.Occupied=true
@@ -362,3 +377,13 @@ do
 end
 if process.args[1]then fs.writeFile(process.args[1],serde.encode('json',shots))end
 print('V12 collection UI authoritative rows, callbacks and geometry checks:',n,'fixtures:',(function()local total=0;for _ in pairs(shots)do total+=1 end;return total end)())
+do
+ local rare=Profile.New(16,now)
+ local ok,res=Rules.SecureSpecimen(rare,'BRISTLEBACK','Small','GUPPY-01',1,'Secure',now)
+ assert(ok,tostring(res))
+ assert(Rules.Unload(rare,now+10))
+ assert(Rules.ApplyOwner(rare,'Exhibit',{SpecimenId=res.SpecimenId,TankId='TankStarterA'},now+11))
+ local coins=rare.Coins
+ for _=1,2 do assert(Rules.ApplyOwner(rare,'Feature',{SpecimenId=res.SpecimenId},now+12))end
+ assert(rare.Quests.Achievements.Counters.FeaturedRare==2 and rare.Coins==coins)
+end

@@ -180,6 +180,7 @@ ownVisual(VisitorPresentation.new({mobile=mobile,staffProvider=function()
 	exhibitView=ownVisual(ExhibitPresentation.new({mobile=mobile,actor=function()
    local char=player.Character;local h=char and char:FindFirstChildOfClass("Humanoid")
    if h and h.Health>0 and not player:GetAttribute("TT_ReducedMotion") and not game:GetService("GuiService").ReducedMotionEnabled then return char end
+   return nil
   end,Catalog=Catalog,OwnerUserId=uid,ownerProfileProvider=function()return profile end,reducedMotion=function()return settings.ReducedMotion==true end,
 		onUpgrade=function(position,rid)ambience:Burst("RoomUnlock",position)end,
 		onTreat=function(position)ambience:Burst("Treat",position);audio:PlayCue("Aquarium.Treat",position,nil,.6)end}))
