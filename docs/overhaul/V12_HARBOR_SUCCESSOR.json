@@ -2,7 +2,7 @@
   "BaseCommit": "2d67d107ccc1c981c50a3adbdb32907e1d63e4c0",
   "PreviousLedgerSHA256": "9574765d60d9464f838aeb323b2b578ddd6ea4958d993c8c1aa7a774b27e2812",
   "BaseSourceTreeSHA256": "75ecf94de6684ec36f0407b9c1842daf6ad1ace76888d0efe206dbdee23f8a1b",
-  "CurrentSourceTreeSHA256": "5451435410371ae8bd5b8b9f26ba43879f00d03c8cad5a3bbd99edb93da3c4b3",
+  "CurrentSourceTreeSHA256": "68a1e20b090c9267c23960b9c5b9825f9d389693bdd029002e9d4bd8657cc338",
   "SourceOnly": true,
   "NativeStudioVerified": false,
   "Files": [
@@ -52,8 +52,8 @@
       "Path": "src/overhaul_ui/OverhaulUIController.luau",
       "BaseSHA256": "bd54a1f59253d994ca6aef61454acec0c3e7c73867d983d789aec83636aa23d5",
       "BaseBytes": 157978,
-      "SHA256": "9c769dd4395d51c8c15c02055a9c631350f60864a160ef39ff8011accb6ee2d1",
-      "Bytes": 160032
+      "SHA256": "a13aac7d315040ce9ae6ae74a3423fe925599164b518195ed9a87219f7321263",
+      "Bytes": 160580
     },
     {
       "Path": "src/overhaul_ui/OverhaulUIJournalViews.luau",
@@ -66,8 +66,8 @@
       "Path": "src/overhaul_ui/OverhaulUIModel.luau",
       "BaseSHA256": "5f6bc27034bf80e497f6e9b175c28623de947b8106aca8949babeda60a533c6c",
       "BaseBytes": 62604,
-      "SHA256": "43b01b0a76173cd1a256f594c7764cf85878440806ad1fbb08666db88ee66b26",
-      "Bytes": 64482
+      "SHA256": "65620e2a1fda2a5e6139c92552c2c807aba342941ca6cc206cc147a060f2cb44",
+      "Bytes": 65566
     },
     {
       "Path": "src/overhaul_ui/OverhaulUIViews.luau",
@@ -143,8 +143,8 @@
       "Path": "tests/test_harbor_ten_minutes.luau",
       "BaseSHA256": null,
       "BaseBytes": null,
-      "SHA256": "7dcc3361bb7d3edd47e4fcc2877dc72b3d35013e84f852493df6e115e2806539",
-      "Bytes": 3873
+      "SHA256": "d2e4fd55ebf0e096d60f91c93460e1a98c2fb0a3b4ed0892c7bf1bd02138f32d",
+      "Bytes": 4796
     },
     {
       "Path": "tests/test_overhaul_v12_ui.luau",

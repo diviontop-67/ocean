@@ -57,6 +57,21 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  local goal=R.TutorialView(p)
  if choice=='Sell' then
   assert(goal.Target=='BoardingPoint' and goal.Title=='Earn 1 coin' and U.compactCoinGoal(goal)=='1 TO GO')
+  local extra=P.Copy(p)
+  local secured,catch=R.SecureSpecimen(extra,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',base+561)
+  assert(secured and R.Unload(extra,base+562))
+  local dto=R.View(extra,base+562);dto.Generation=1;dto.PlotId='Plot01'
+  local model=U.new(7);model:setSession('review');assert(model:profile(dto))
+  model.Vehicle={Phase='Docked'};model.Context={OwnPlot=true}
+  model.ViewedPlot={PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true}
+  local cue=model:guidance('Touch',base+562,C)
+  assert(cue and cue.Widget=='Objective' and cue.Text=='REVIEW FISH' and cue.ReviewId==catch.SpecimenId)
+  assert(not model.Pending and extra.Coins==199)
+  model.ReviewedFish=cue.ReviewId
+  assert(model:guidance('Keyboard',base+562,C).Target=='Board')
+  model.ReviewedFish=nil
+  dto.Specimens[catch.SpecimenId].Favourite=true;assert(model:profile(dto))
+  assert(model:guidance('Gamepad',base+562,C).Target=='Board')
   local ready=P.Copy(p);ready.Aquarium.UnclaimedCoins=1
   local register=R.TutorialView(ready)
   assert(register.Target=='OwnRegister' and register.CoinsNeeded==nil)

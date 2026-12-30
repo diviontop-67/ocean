@@ -784,6 +784,14 @@ function C:_openObjective()
  if tutorial then
   local guidance=m:guidance(self.Input,self:now(),self.Catalog)
   if guidance and guidance.Widget=='Objective' and guidance.Text=='CLAIM REWARD' then return self:open('Quests',true)end
+  if guidance and guidance.ReviewId then
+   -- Show the normal specimen detail. Only an explicit sale can open confirmation.
+   self.AnimalTankFilter=nil;self.AnimalAcceptTank=nil;self.AnimalFilterMenu=nil
+   self.AnimalSearch=nil;self.AnimalFilter='Stored';self.AnimalSpecies='All';self.AnimalWater='All';self.AnimalRarity='All'
+   self.ShowFullAnimals=true;self.SaleConfirm=nil;m.SelectedSpecimen=guidance.ReviewId
+   if self:open('Animals',true) then m.ReviewedFish=guidance.ReviewId;return true end
+   m.SelectedSpecimen=nil;return false
+  end
   local id,target=tutorial.Id,tutorial.Target
   local earnAgain=(id=='Income'or id=='Upgrade')and target=='BoardingPoint'
   if id=='Board'or earnAgain and v and v.Phase=='Docked'then return board()end

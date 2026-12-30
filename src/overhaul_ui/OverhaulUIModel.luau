@@ -73,6 +73,18 @@ function U:profile(s)
  local old=self.Private
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
  if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.PendingCrashExpedition=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
+ -- Resolve once per accepted snapshot, never during the HUD render loop.
+ self.ReviewCandidate=nil
+ local goal=s.Tutorial
+ if type(goal)=="table" and goal.Id=="Upgrade" and goal.Target=="BoardingPoint" and finite(goal.CoinsNeeded)
+  and goal.CoinsNeeded>0 and type(s.Specimens)=="table" then
+  for id,fish in pairs(s.Specimens) do
+   if nonempty(id) and type(fish)=="table" and fish.Location=="Stored" and fish.Sellable==true
+    and not fish.Favourite and fish.Rarity=="Common" and finite(fish.SaleCoins) and fish.SaleCoins>=goal.CoinsNeeded
+    and (not self.ReviewCandidate or id<self.ReviewCandidate) then self.ReviewCandidate=id end
+  end
+ end
+ if not old or old.Generation~=s.Generation or old.PlotId~=s.PlotId then self.ReviewedFish=nil end
  self.Private=s;return true
 end
 -- Retention surfaces only consume accepted private snapshots. The client
@@ -523,6 +535,12 @@ function U:guidance(input,now,catalog,touchSteer)
   if input=="Touch"then return uiGuide(widget,if a.Intent=="Hold"then "HOLD"else "TAP")end
   local action=if slot==1 then "GadgetLeft"else "GadgetRight";local fallback=if slot==1 then "J"else "K"
   return uiGuide(widget,(if a.Intent=="Hold"then "HOLD "else "PRESS ")..string.upper(bindings[action] or fallback))
+ end
+ if step=="Upgrade" and earnAgain and mode=="Aquarium" and ctx.OwnPlot and v.Phase=="Docked"
+  and not v.DockBusy and not self.Pending and (p.PodCount or 0)==0 and self.ReviewCandidate and self.ReviewCandidate~=self.ReviewedFish then
+  local cue=uiGuide("Objective","REVIEW FISH")
+  cue.ReviewId=self.ReviewCandidate
+  return cue
  end
  if U.contractorObjective(t) and v.Phase=="Docked" then
   if a.Action=="Merchant:Open" and a.MerchantId=="AquariumContractor" then
