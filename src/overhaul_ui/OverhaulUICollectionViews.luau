@@ -898,6 +898,34 @@ function V.animals(s,body)
 end
 function V.visit(s,body)
  local p=s.Model.ViewedPlot;local data=ViewRules.PublicExhibits(p,s.Catalog);local extra=T.textExtra()
+ if s.Model.Private and p and p.OwnerUserId~=s.Model.Private.OwnerUserId then
+  local hunt,item=ViewRules.hunt(p,data.Rows,s.Hunt,false)
+  s.Hunt=hunt
+  local function current()return s.Model.Panel=='Visit' and s.Model.ViewedPlot==p and s.Hunt==hunt end
+  if item then
+   local won=hunt.Answer==item.SpeciesId
+   note(body,'SpotSpecies',if won then item.Name else 'Spot the species',
+    if won then item.WaterType..' · '..item.Rarity..' · '..item.Count..' on display here'
+    else (if hunt.Answer then 'Try again · ' else '')..pretty(item.TankId)..' · fish '..item.DisplayIndex..' · '..item.SizeClass)
+   local function choice(id,title,fn)
+    local f=card(body,'HuntRow_'..id,52)
+    button(f,'Hunt_'..id,title,true,function()if current()then fn();s:refreshModal()end end,'primary',0,4,1,44)
+   end
+   if won then
+    if #data.Rows>1 then choice('Next','FIND ANOTHER',function()s.Hunt=ViewRules.hunt(p,data.Rows,hunt,true)end) end
+   else
+    local choices={[item.SpeciesId]=item.Name};local n=1
+    for _,other in ipairs(data.Rows)do
+     if not choices[other.SpeciesId] then choices[other.SpeciesId]=other.Name;n+=1 end
+     if n==3 then break end
+    end
+    local keys={};for id in pairs(choices)do table.insert(keys,id)end;table.sort(keys)
+    for _,id in ipairs(keys)do choice(id,choices[id],function()hunt.Answer=id end) end
+   end
+  end
+  local home=card(body,'HuntExit',52)
+  button(home,'VisitHome','BACK HOME',true,function()if current() then s:visit(s.Model.Private.PlotId) end end,'dark',0,4,1,44)
+ end
  if not data.Ready then note(body,'VisitLoading','Aquarium unavailable','Wait for the confirmed public exhibit list.');return end
  local info=card(body,'PublicExhibitSummary',86+extra*2)
  label(info,'PublicAquariumName',p.Name or 'Aquarium',21,0,4,1,29+extra,{Bold=true,Color=P.HudText,Wrap=true})

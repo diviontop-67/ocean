@@ -212,7 +212,7 @@ function C:_visualStep()
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self.Hunt=nil;self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local hadBait=self.Model:lureState(self:now())~=nil;local prior=self.Model.Vehicle
@@ -291,7 +291,8 @@ function C:applyPublicPlots(rows)
 end
 function C:setViewedPlot(dto)
  local mode=self.Model:mode();local prior=self.Model.ViewedPlot;if not self.Model:viewPlot(dto) then return false end;local nextMode=self.Model:mode()
- if mode~=nextMode then self:open(nil)elseif self.Model.Panel=="Visit" and (not prior or not self.Model.ViewedPlot or prior.Revision~=self.Model.ViewedPlot.Revision) then self:refreshModal()end;self:_render();return true
+ if not dto or not dto.Occupied or dto.Loading or not prior or prior.Generation~=dto.Generation or prior.OwnerUserId~=dto.OwnerUserId or prior.PlotId~=dto.PlotId then self.Hunt=nil end
+ if mode~=nextMode then self:open(nil)elseif self.Model.Panel=="Visit" and (not prior or not self.Model.ViewedPlot or prior.Revision~=self.Model.ViewedPlot.Revision or prior.Generation~=dto.Generation or prior.OwnerUserId~=dto.OwnerUserId or prior.PlotId~=dto.PlotId) then self:refreshModal()end;self:_render();return true
 end
 function C:_completeMerchantOpen()
  local id=self.PendingMerchant;local state=self.Model.Merchant

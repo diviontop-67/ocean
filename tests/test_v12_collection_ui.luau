@@ -235,7 +235,7 @@ check(model:viewPlot(public),'actual accepted public neighbor');s.Panel='Visit';
 shot('collection_public_visit_landscape',844,390);shot('collection_public_visit_small',720,320);shot('collection_public_visit_desktop',1000,600)
 check(#widgets('CollectionImage_PEBBLEFIN')==1 and #widgets('CollectionImage_DARTFIN')==1 and #widgets('CollectionImage_MIREMAW')==0 and textContains('Featured')and textContains('READ ONLY'),'public only actual displayed species/art')
 check(not textContains('PRIVATE')and not textContains('9876543')and not textContains('444444')and not textContains('Coins/s')and not textContains('Sale:')and #widgets('IncomeEstimateBadge')==0,'public gallery never reads own or foreign private income/IDs')
-for _,w in ipairs(s.Body:GetDescendants())do check(not w:IsA('GuiButton')and not w:IsA('ViewportFrame'),'public static artworks only, no mutation or repeated model')end
+for _,w in ipairs(s.Body:GetDescendants())do check((not w:IsA('GuiButton')or w.Name:match('^Hunt_')or w.Name=='VisitHome')and not w:IsA('ViewportFrame'),'only local quiz and home actions on public artwork')end
 -- Same actual tank, two independent catches, both public visual rows.
 check(Rules.ApplyOwner(neighbor,'Exhibit',{SpecimenId=nB.SpecimenId,TankId='TankStarterA'},now+8));neighbor.Revision+=1
 local multiPublic=Rules.PublicPlotView(neighbor,now+100,now+100);multiPublic.PlotId='Plot02';multiPublic.Generation=1;multiPublic.Occupied=true

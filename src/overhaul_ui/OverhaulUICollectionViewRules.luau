@@ -159,4 +159,24 @@ function R.PublicExhibits(plot,catalog)
  table.sort(out.Rows,function(a,b)if a.Featured~=b.Featured then return a.Featured end;return if a.TankId==b.TankId then a.DisplayIndex<b.DisplayIndex else a.TankId<b.TankId end)
  return out
 end
+-- No private identifier or interaction assertion. The quiz is scoped to a public slot.
+function R.hunt(plot,rows,prior,nextRound)
+ if not plot or not plot.Occupied or plot.Loading or #rows==0 then return nil end
+ local h=prior
+ if not h or h.Owner~=plot.OwnerUserId or h.Generation~=plot.Generation or h.Plot~=plot.PlotId then
+  h={Owner=plot.OwnerUserId,Generation=plot.Generation,Plot=plot.PlotId,Seen={}}
+ end
+ local available={}
+ for _,item in ipairs(rows)do
+  local key=item.TankId..'/'..item.DisplayIndex..'/'..item.SpeciesId
+  if key==h.Key and not nextRound then return h,item end
+  if not h.Seen[key] then table.insert(available,item) end
+ end
+ if h.Key and not nextRound then return nil end
+ if #available==0 then h.Seen={};available=rows end
+ local item=available[1]
+ h.Key=item.TankId..'/'..item.DisplayIndex..'/'..item.SpeciesId
+ h.Seen[h.Key]=true;h.Answer=nil
+ return h,item
+end
 return R
