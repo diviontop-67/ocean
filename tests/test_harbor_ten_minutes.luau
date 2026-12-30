@@ -54,6 +54,20 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  assert(R.ApplyOwner(p,'CollectIncome',{},base+560))
  report(560,'income')
  local cost=C.Utility.DriveFin.GradePrices[1]
+ local goal=R.TutorialView(p)
+ if choice=='Sell' then
+  assert(goal.Target=='BoardingPoint' and goal.Title=='Earn 1 coin' and U.compactCoinGoal(goal)=='1 TO GO')
+  local ready=P.Copy(p);ready.Aquarium.UnclaimedCoins=1
+  local register=R.TutorialView(ready)
+  assert(register.Target=='OwnRegister' and register.CoinsNeeded==nil)
+  ready.Aquarium.UnclaimedCoins=0;ready.Coins=cost
+  assert(R.TutorialView(ready).Target=='UtilityDealer' and R.TutorialView(ready).CoinsNeeded==nil)
+ elseif choice=='Exhibit' then
+  assert(goal.Title=='Earn 32 coins' and U.compactCoinGoal(goal)=='32 TO GO')
+ else
+  assert(goal.CoinsNeeded==nil)
+ end
+ assert(U.compactCoinGoal({})=='EARN COINS' and U.compactCoinGoal({CoinsNeeded=math.huge})=='EARN COINS')
  local low=P.Copy(p);low.Coins=0
  assert(not R.ApplyOwner(low,'BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'},base+600))
  assert(not R.TutorialView(low).Completed)

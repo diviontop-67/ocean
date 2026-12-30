@@ -483,6 +483,11 @@ function U:abilityPresentation(now)
   Remaining=math.max(0,v.AbilityReadyAt-now),ActiveRemaining=if active then math.max(0,v.AbilityEndsAt-now)else 0,
   Enabled=v.AbilityReady==true and now>=v.AbilityReadyAt and active==nil}
 end
+function U.compactCoinGoal(t)
+ local gap=t.CoinsNeeded
+ if finite(gap) and gap>=1 and gap<=9999 and gap%1==0 then return tostring(gap).." TO GO" end
+ return "EARN COINS"
+end
 function U.contractorObjective(t)
  return t~=nil and (t.Id=="Choose" or t.Id=="Income") and t.Target=="OwnAquariumContractor"
 end

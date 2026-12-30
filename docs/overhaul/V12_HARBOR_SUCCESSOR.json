@@ -2,7 +2,7 @@
   "BaseCommit": "2d67d107ccc1c981c50a3adbdb32907e1d63e4c0",
   "PreviousLedgerSHA256": "9574765d60d9464f838aeb323b2b578ddd6ea4958d993c8c1aa7a774b27e2812",
   "BaseSourceTreeSHA256": "75ecf94de6684ec36f0407b9c1842daf6ad1ace76888d0efe206dbdee23f8a1b",
-  "CurrentSourceTreeSHA256": "37bea8be00fa1de93b995d241b45377732a89883a154a4271ac5d8f04ca0bb42",
+  "CurrentSourceTreeSHA256": "5451435410371ae8bd5b8b9f26ba43879f00d03c8cad5a3bbd99edb93da3c4b3",
   "SourceOnly": true,
   "NativeStudioVerified": false,
   "Files": [
@@ -24,8 +24,8 @@
       "Path": "src/aquarium/AquariumRules.luau",
       "BaseSHA256": "28392915b83333e7ce74b23019927a9c855c789a82628e0eff2c2cc4d2422246",
       "BaseBytes": 58171,
-      "SHA256": "0c037666ab9bed32feef755fc9f0bdd948652432b91c3cd4b4d847fb2c6110e9",
-      "Bytes": 58152
+      "SHA256": "bfb1053e17e28cd63fae63b0d48d9a7634c47814c00b5e0674b9121b869eb279",
+      "Bytes": 58494
     },
     {
       "Path": "src/menu/MenuSceneBuilder.luau",
@@ -52,8 +52,8 @@
       "Path": "src/overhaul_ui/OverhaulUIController.luau",
       "BaseSHA256": "bd54a1f59253d994ca6aef61454acec0c3e7c73867d983d789aec83636aa23d5",
       "BaseBytes": 157978,
-      "SHA256": "ab469d879f3667fe88f46813d1a8b5142d6cf0a27c7cc86bf18251ebbd9600b9",
-      "Bytes": 160015
+      "SHA256": "9c769dd4395d51c8c15c02055a9c631350f60864a160ef39ff8011accb6ee2d1",
+      "Bytes": 160032
     },
     {
       "Path": "src/overhaul_ui/OverhaulUIJournalViews.luau",
@@ -66,8 +66,8 @@
       "Path": "src/overhaul_ui/OverhaulUIModel.luau",
       "BaseSHA256": "5f6bc27034bf80e497f6e9b175c28623de947b8106aca8949babeda60a533c6c",
       "BaseBytes": 62604,
-      "SHA256": "da8d05dbd20e3d513a23f41ab749d0f3c02aa8495b7e80b05fda9493150d38db",
-      "Bytes": 64308
+      "SHA256": "43b01b0a76173cd1a256f594c7764cf85878440806ad1fbb08666db88ee66b26",
+      "Bytes": 64482
     },
     {
       "Path": "src/overhaul_ui/OverhaulUIViews.luau",
@@ -143,8 +143,8 @@
       "Path": "tests/test_harbor_ten_minutes.luau",
       "BaseSHA256": null,
       "BaseBytes": null,
-      "SHA256": "a41ca723d393e352958382033031afc39b4c5900b923ea0c77cf57962405d3ef",
-      "Bytes": 3137
+      "SHA256": "7dcc3361bb7d3edd47e4fcc2877dc72b3d35013e84f852493df6e115e2806539",
+      "Bytes": 3873
     },
     {
       "Path": "tests/test_overhaul_v12_ui.luau",

@@ -618,11 +618,18 @@ function R.TutorialView(p)
   end
   if not chosen then
    if (a.UnclaimedCoins or 0)>0 and p.Coins+(a.UnclaimedCoins or 0)>=minimum then row.Target='OwnRegister';row.Title='Collect more coins';row.Hint='Use your register.'
-   else row.Target='BoardingPoint';row.Title='Earn more coins';row.Hint='Catch and sell fish.' end
+   else
+    row.Target='BoardingPoint';row.Title='Earn more coins';row.Hint='Catch and sell fish.'
+    -- Only quote the wallet gap for an eligible offer. Pending income is not spendable.
+    if minimum<math.huge and minimum>p.Coins then
+     row.CoinsNeeded=minimum-p.Coins
+     row.Title='Earn '..tostring(row.CoinsNeeded)..(if row.CoinsNeeded==1 then ' coin' else ' coins')
+    end
+   end
   end
  end
  local returning=p.LegacyReturning==true or (p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true))
- return {Step=nextIndex or #steps,Total=#steps,Id=if row then row.Id else 'Complete',Title=if row then row.Title else 'Find new fish',Hint=if row then row.Hint else 'Choose a fish, room or fleet goal.',Target=if row then row.Target else nil,CanSkip=not p.Tutorial.Skipped and nextIndex~=nil and (boarded or scanned or caught or returning)==true,Completed=nextIndex==nil,Skipped=p.Tutorial.Skipped==true}
+ return {Step=nextIndex or #steps,Total=#steps,CoinsNeeded=if row then row.CoinsNeeded else nil,Id=if row then row.Id else 'Complete',Title=if row then row.Title else 'Find new fish',Hint=if row then row.Hint else 'Choose a fish, room or fleet goal.',Target=if row then row.Target else nil,CanSkip=not p.Tutorial.Skipped and nextIndex~=nil and (boarded or scanned or caught or returning)==true,Completed=nextIndex==nil,Skipped=p.Tutorial.Skipped==true}
 end
 function R.DailyRewardView(p,now)
  local day=P.Day(now);local q=p.DailyRewards;local index=q.Claims%#C.DailyRewards+1;local claimed=q.LastClaimDay==day;local done=q.Claims%#C.DailyRewards
