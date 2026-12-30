@@ -1,0 +1,49 @@
+{
+  "Schema": "ExactActualV3EnclosedRoomGroupedVisualReviewV1",
+  "ExactFinalActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactRenderScriptSHA256": "297f1abf3752dfc62942c1a77fa0b4d240b187614e127c58c63e083df059e467",
+  "GroupedImage": "TIDELIGHT_ACTUAL_FULL_HEIGHT_ENCLOSED_ROOM_REVIEW.png",
+  "GroupedImageSHA256": "63a1a2c6b2b9409f10998dc209dd77ed34777a0d60ad2bce79c684a19254bf6e",
+  "ActualRenderedImageInputs": [
+    {
+      "Image": "ACTUAL_ENCLOSED_F01_FULL_PARTITIONS_CUTAWAY.png",
+      "SHA256": "06bfcf14de5e80381da5f87a78b20f401328d63bb59a61db0d0ee31b799fc886",
+      "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+      "Label": "01  \u2022  Room partitions (section detail)"
+    },
+    {
+      "Image": "ACTUAL_ENCLOSED_F01_DISCOVERY_ROOM_DOOR_EYE.png",
+      "SHA256": "699afb855afac6650c8bca302d8174ab81f05fc7afb9b4fc006ff02b1a4b7e2f",
+      "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+      "Label": "01  \u2022  Harbor Discovery"
+    },
+    {
+      "Image": "ACTUAL_ENCLOSED_F02_SPECIES_ROOM_WALL_EYE.png",
+      "SHA256": "6cc9c18d132a3d578ee7fac3d14afe1f74e7d898d706df0ddb2ddef8dfaf9b73",
+      "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+      "Label": "02  \u2022  Species observation"
+    },
+    {
+      "Image": "ACTUAL_ENCLOSED_F03_BRINE_ROOM_DOOR_EYE.png",
+      "SHA256": "7052e9bbbd2970a32ef5b11e9e2acd7366d0f9e765e4237c4acc2184b409c41a",
+      "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+      "Label": "03  \u2022  River & Brine"
+    },
+    {
+      "Image": "ACTUAL_ENCLOSED_F04_DEEP_RESEARCH_ROOM_DOOR_EYE.png",
+      "SHA256": "36fa2da5d21d0ec40f8d9d64fced8e6c2ba7a459418cd45ab81e63517dc10268",
+      "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+      "Label": "04  \u2022  Deep Research"
+    },
+    {
+      "Image": "ACTUAL_ENCLOSED_F05_PANORAMA_ROOM_DOOR_EYE.png",
+      "SHA256": "d2254912a3717a3dc522a9e77c7e23c79934ad7d9039333c1aba97c73a400c5b",
+      "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+      "Label": "05  \u2022  Ocean Panorama"
+    }
+  ],
+  "RenderedSectionIsDeliberateCloseDetail": true,
+  "NoNativeActivationOrModelChange": true,
+  "OmittedPotentialMisleadingPriorOptionalLabelRiverEye": true,
+  "OwnerVisualApprovalPending": true
+}

@@ -1,0 +1,7 @@
+# Owner-approved enclosed aquarium room walls, source only (V3)
+
+Ten exact original shared Near/Far source GLBs: five floors, each an opaque neutral wall structure and a separate printed nonphysical sign group. No duplicated previous raw geometry. Source remains an inactive additive candidate; no runtime registry has been updated. The existing canonical 884 historical bits, ten tank IDs, prices and receipts are unmodified. The exact dormant physical/layout witness revision contains eleven lawful same-payer alternative decoration fit witnesses; it does not move an existing player or grant anything.
+
+The final V3 file contains a measured 12-stud F01 doorway. Its extra viewing connector is conditional on verified installed geometry, not a new permanent no-build area or paid requirement. Printed signs have no physics. Near/Far use the same source bytes by design. Native import, physical wall support, route commissioning and user profile migration are distinct unavailable operations. The original source model is digest-bound but not duplicated here. Historical source proof fields preserve their as-recorded pending visual status; the owner subsequently approved the room system. Later lighting and tunnel presentation changes are separate.
+
+Original source artifacts in this package are retained byte-exact. No native asset IDs, live gameplay activation or historical receipt changes are authorized by this package.

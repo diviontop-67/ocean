@@ -1016,6 +1016,16 @@
       "source": "src/overhaul_ui/OwnerLiftCriticalMarkerReader.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.OwnerLiftCriticalMarkerReader",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/VisitorNativeRosterAdmission.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.VisitorNativeRosterAdmission",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/VisitorNativeRosterSourceData.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.VisitorNativeRosterSourceData",
+      "class": "ModuleScript"
     }
   ]
 }

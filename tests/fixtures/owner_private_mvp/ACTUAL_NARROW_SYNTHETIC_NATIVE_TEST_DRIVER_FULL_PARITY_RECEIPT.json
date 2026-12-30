@@ -1,0 +1,574 @@
+{
+  "BaseCommit": "624a4658ffe58361b7c6818e4da894fd0df943be",
+  "ConditionalPaidFinishFirstEligibleCoreCount": 5,
+  "EquivalentActionCount": 79,
+  "ExactAssertions": 833,
+  "ExactCanonicalReceiptReplayParity": true,
+  "FinalCoins": 24,
+  "FinalExhibitedFish": 1,
+  "FinalGeneration": 3,
+  "FinalPaidBits": 74,
+  "IdenticalEveryProfileAndMemoryEnvelope": true,
+  "IdenticalEveryProjectedSnapshot": true,
+  "NativeGameplayActivated": false,
+  "NativeService": "StrictPrivateSyntheticOnly",
+  "NativeStudioVerified": false,
+  "NoFullMixedServiceInNativeTest": true,
+  "NoRealProfileOrDataStore": true,
+  "Rows": [
+    {
+      "Coins": 147,
+      "Generation": 1,
+      "PublicCore": 1,
+      "Revision": 1,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 144,
+      "Generation": 1,
+      "PublicCore": 2,
+      "Revision": 2,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 141,
+      "Generation": 1,
+      "PublicCore": 3,
+      "Revision": 3,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 138,
+      "Generation": 1,
+      "PublicCore": 4,
+      "Revision": 4,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 135,
+      "Generation": 1,
+      "PublicCore": 5,
+      "Revision": 5,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 132,
+      "Generation": 1,
+      "PublicCore": 6,
+      "Revision": 6,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 129,
+      "Generation": 1,
+      "PublicCore": 7,
+      "Revision": 7,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 126,
+      "Generation": 1,
+      "PublicCore": 8,
+      "Revision": 8,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 123,
+      "Generation": 1,
+      "PublicCore": 9,
+      "Revision": 9,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 119,
+      "Generation": 1,
+      "PublicCore": 10,
+      "Revision": 10,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 116,
+      "Generation": 1,
+      "PublicCore": 11,
+      "Revision": 11,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 113,
+      "Generation": 1,
+      "PublicCore": 12,
+      "Revision": 12,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 110,
+      "Generation": 1,
+      "PublicCore": 13,
+      "Revision": 13,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 107,
+      "Generation": 1,
+      "PublicCore": 14,
+      "Revision": 14,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 104,
+      "Generation": 1,
+      "PublicCore": 15,
+      "Revision": 15,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 100,
+      "Generation": 1,
+      "PublicCore": 16,
+      "Revision": 16,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 96,
+      "Generation": 1,
+      "PublicCore": 17,
+      "Revision": 17,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 92,
+      "Generation": 1,
+      "PublicCore": 18,
+      "Revision": 18,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 88,
+      "Generation": 1,
+      "PublicCore": 19,
+      "Revision": 19,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 84,
+      "Generation": 1,
+      "PublicCore": 20,
+      "Revision": 20,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 80,
+      "Generation": 1,
+      "PublicCore": 21,
+      "Revision": 21,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 76,
+      "Generation": 1,
+      "PublicCore": 22,
+      "Revision": 22,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 72,
+      "Generation": 1,
+      "PublicCore": 23,
+      "Revision": 23,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 69,
+      "Generation": 1,
+      "PublicCore": 24,
+      "Revision": 24,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 66,
+      "Generation": 1,
+      "PublicCore": 25,
+      "Revision": 25,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 63,
+      "Generation": 1,
+      "PublicCore": 26,
+      "Revision": 26,
+      "Stage": "BuildPrivate"
+    },
+    {
+      "Coins": 60,
+      "Generation": 1,
+      "PublicCore": 27,
+      "Revision": 28,
+      "Stage": "ExhibitStarter"
+    },
+    {
+      "Coins": 60,
+      "Generation": 1,
+      "PublicCore": 27,
+      "Revision": 29,
+      "Stage": "SellSample"
+    },
+    {
+      "Coins": 108,
+      "Generation": 1,
+      "PublicCore": 27,
+      "Revision": 30,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 106,
+      "Generation": 1,
+      "PublicCore": 28,
+      "Revision": 31,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 104,
+      "Generation": 1,
+      "PublicCore": 29,
+      "Revision": 32,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 102,
+      "Generation": 1,
+      "PublicCore": 30,
+      "Revision": 33,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 100,
+      "Generation": 1,
+      "PublicCore": 31,
+      "Revision": 34,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 98,
+      "Generation": 1,
+      "PublicCore": 32,
+      "Revision": 35,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 96,
+      "Generation": 1,
+      "PublicCore": 33,
+      "Revision": 36,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 94,
+      "Generation": 1,
+      "PublicCore": 34,
+      "Revision": 37,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 92,
+      "Generation": 1,
+      "PublicCore": 35,
+      "Revision": 38,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 90,
+      "Generation": 1,
+      "PublicCore": 36,
+      "Revision": 39,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 88,
+      "Generation": 1,
+      "PublicCore": 37,
+      "Revision": 40,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 86,
+      "Generation": 1,
+      "PublicCore": 38,
+      "Revision": 41,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 84,
+      "Generation": 1,
+      "PublicCore": 39,
+      "Revision": 42,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 82,
+      "Generation": 1,
+      "PublicCore": 40,
+      "Revision": 43,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 80,
+      "Generation": 1,
+      "PublicCore": 41,
+      "Revision": 44,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 78,
+      "Generation": 1,
+      "PublicCore": 42,
+      "Revision": 45,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 76,
+      "Generation": 1,
+      "PublicCore": 43,
+      "Revision": 46,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 74,
+      "Generation": 1,
+      "PublicCore": 44,
+      "Revision": 47,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 72,
+      "Generation": 1,
+      "PublicCore": 45,
+      "Revision": 48,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 70,
+      "Generation": 1,
+      "PublicCore": 46,
+      "Revision": 49,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 68,
+      "Generation": 1,
+      "PublicCore": 47,
+      "Revision": 50,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 67,
+      "Generation": 1,
+      "PublicCore": 48,
+      "Revision": 51,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 65,
+      "Generation": 1,
+      "PublicCore": 49,
+      "Revision": 52,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 63,
+      "Generation": 1,
+      "PublicCore": 50,
+      "Revision": 53,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 61,
+      "Generation": 1,
+      "PublicCore": 51,
+      "Revision": 54,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 59,
+      "Generation": 1,
+      "PublicCore": 52,
+      "Revision": 55,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 57,
+      "Generation": 1,
+      "PublicCore": 53,
+      "Revision": 56,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 55,
+      "Generation": 1,
+      "PublicCore": 54,
+      "Revision": 57,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 53,
+      "Generation": 1,
+      "PublicCore": 55,
+      "Revision": 58,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 51,
+      "Generation": 1,
+      "PublicCore": 56,
+      "Revision": 59,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 49,
+      "Generation": 1,
+      "PublicCore": 57,
+      "Revision": 60,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 48,
+      "Generation": 1,
+      "PublicCore": 58,
+      "Revision": 61,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 46,
+      "Generation": 1,
+      "PublicCore": 59,
+      "Revision": 62,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 44,
+      "Generation": 1,
+      "PublicCore": 60,
+      "Revision": 63,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 42,
+      "Generation": 1,
+      "PublicCore": 61,
+      "Revision": 64,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 40,
+      "Generation": 1,
+      "PublicCore": 62,
+      "Revision": 65,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 39,
+      "Generation": 1,
+      "PublicCore": 63,
+      "Revision": 66,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 37,
+      "Generation": 1,
+      "PublicCore": 64,
+      "Revision": 67,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 35,
+      "Generation": 1,
+      "PublicCore": 65,
+      "Revision": 68,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 33,
+      "Generation": 1,
+      "PublicCore": 66,
+      "Revision": 69,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 31,
+      "Generation": 1,
+      "PublicCore": 67,
+      "Revision": 70,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 29,
+      "Generation": 1,
+      "PublicCore": 68,
+      "Revision": 71,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 27,
+      "Generation": 1,
+      "PublicCore": 69,
+      "Revision": 72,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 25,
+      "Generation": 1,
+      "PublicCore": 70,
+      "Revision": 73,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 23,
+      "Generation": 1,
+      "PublicCore": 71,
+      "Revision": 74,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 21,
+      "Generation": 1,
+      "PublicCore": 72,
+      "Revision": 75,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 19,
+      "Generation": 1,
+      "PublicCore": 73,
+      "Revision": 76,
+      "Stage": "BuildPublic"
+    },
+    {
+      "Coins": 18,
+      "Generation": 1,
+      "PublicCore": 74,
+      "Revision": 78,
+      "Stage": "AwaitIncome"
+    },
+    {
+      "Coins": 24,
+      "Generation": 1,
+      "PublicCore": 74,
+      "Revision": 79,
+      "Stage": "SaveTest"
+    },
+    {
+      "Coins": 24,
+      "Generation": 1,
+      "PublicCore": 74,
+      "Revision": 80,
+      "Stage": "ReloadTest"
+    },
+    {
+      "Coins": 24,
+      "Generation": 3,
+      "PublicCore": 74,
+      "Revision": 81,
+      "Stage": "Complete"
+    }
+  ],
+  "SourceOnly": true
+}

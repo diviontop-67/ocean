@@ -1,0 +1,1510 @@
+{
+  "Schema": "TidelightActualFullHeightEnclosedRoomPartitionPlanV3",
+  "ExactImmutableCP17SourceSHA256": "5ecdfcbfb1916b32bba32a81e677684b4a2aed8fb43ed792a5d602b5d33d41fc",
+  "ExactActualCP17ObjectSurveySHA256": "c5a28ed2475703962ab97faac333206f1baf320ae3ef03a8b7cfa7226e7d415c",
+  "ExactOriginalProtectedLayoutSHA256": "7f9b5019961a83db9c3bd6ec474331dcaa855ca82c93772741e350b5ba9d2603",
+  "ExactOriginalConnectedRoomPlanSHA256": "23424bd052fcbccacf2d20a543c62b87dc5e1da7fd828e53f0e12df8bc3b9072",
+  "FullHeightDividerRows": [
+    {
+      "FloorIndex": 1,
+      "FullDividerId": "F01_NurseryAndStudyFullDivider",
+      "ConstantAxis": "z",
+      "ConstantCoordinate": -15.5,
+      "AlongExtent": [
+        -58,
+        58
+      ],
+      "ActualWallThickness": 0.42,
+      "DeckTopY": 0.2,
+      "NeutralActualUpperSeatY": 23.74,
+      "SolidGroundedIntervals": [
+        [
+          -49.935,
+          -36.0
+        ],
+        [
+          -24.0,
+          -7.0
+        ],
+        [
+          7.0,
+          49.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -58,
+            -49.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -7.0,
+            7.0
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "RIVER STUDY & NURSERY",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            49.935,
+            58
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 3,
+          "AlongInterval": [
+            -36.0,
+            -24.0
+          ],
+          "ClearWidth": 12.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "RIVER STUDY & NURSERY",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true,
+          "PreservesExactOldTankStarterCCanonicalViewingAccess": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          -49.935,
+          -15.71,
+          -36.0,
+          -15.29
+        ],
+        [
+          -24.0,
+          -15.71,
+          -7.0,
+          -15.29
+        ],
+        [
+          7.0,
+          -15.71,
+          49.935,
+          -15.29
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.6368103448275862
+    },
+    {
+      "FloorIndex": 1,
+      "FullDividerId": "F01_WestDiscoveryRoomFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": -7.0,
+      "AlongExtent": [
+        -15.29,
+        52
+      ],
+      "ActualWallThickness": 0.56,
+      "DeckTopY": 0.2,
+      "NeutralActualUpperSeatY": 23.74,
+      "SolidGroundedIntervals": [
+        [
+          -15.29,
+          -12.475
+        ],
+        [
+          1.5250000000000004,
+          18.5
+        ],
+        [
+          29.5,
+          37.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -12.475,
+            1.5250000000000004
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "FRESHWATER DISCOVERY",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            18.5,
+            29.5
+          ],
+          "ClearWidth": 11.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "HARBOR LAGOON",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            37.935,
+            52
+          ],
+          "ClearWidth": 14.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          -7.28,
+          -15.29,
+          -6.72,
+          -12.475
+        ],
+        [
+          -7.28,
+          1.5250000000000004,
+          -6.72,
+          18.5
+        ],
+        [
+          -7.28,
+          29.5,
+          -6.72,
+          37.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.4194531133898054
+    },
+    {
+      "FloorIndex": 1,
+      "FullDividerId": "F01_EastObservationRoomFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": 7.0,
+      "AlongExtent": [
+        -15.29,
+        52
+      ],
+      "ActualWallThickness": 0.56,
+      "DeckTopY": 0.2,
+      "NeutralActualUpperSeatY": 23.74,
+      "SolidGroundedIntervals": [
+        [
+          -15.29,
+          -12.475
+        ],
+        [
+          1.5250000000000004,
+          37.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -12.475,
+            1.5250000000000004
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "NURSERY OBSERVATION",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            37.935,
+            52
+          ],
+          "ClearWidth": 14.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          6.72,
+          -15.29,
+          7.28,
+          -12.475
+        ],
+        [
+          6.72,
+          1.5250000000000004,
+          7.28,
+          37.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.5829246544806064
+    },
+    {
+      "FloorIndex": 2,
+      "FullDividerId": "F02_ReefToEcologyFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": -8,
+      "AlongExtent": [
+        -56,
+        56
+      ],
+      "ActualWallThickness": 0.6,
+      "DeckTopY": 24.2,
+      "NeutralActualUpperSeatY": 49.74,
+      "SolidGroundedIntervals": [
+        [
+          -47.935,
+          -34.5
+        ],
+        [
+          -21.5,
+          -12.475
+        ],
+        [
+          1.5250000000000004,
+          41.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -56,
+            -47.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -34.5,
+            -21.5
+          ],
+          "ClearWidth": 13.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "REEF ECOLOGY",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            -12.475,
+            1.5250000000000004
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "SPECIES OBSERVATION",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 3,
+          "AlongInterval": [
+            41.935,
+            56
+          ],
+          "ClearWidth": 14.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          -8.3,
+          -47.935,
+          -7.7,
+          -34.5
+        ],
+        [
+          -8.3,
+          -21.5,
+          -7.7,
+          -12.475
+        ],
+        [
+          -8.3,
+          1.5250000000000004,
+          -7.7,
+          41.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.5613392857142857
+    },
+    {
+      "FloorIndex": 3,
+      "FullDividerId": "F03_FreshwaterWestFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": -10,
+      "AlongExtent": [
+        -60,
+        60
+      ],
+      "ActualWallThickness": 0.6,
+      "DeckTopY": 50.2,
+      "NeutralActualUpperSeatY": 77.74,
+      "SolidGroundedIntervals": [
+        [
+          -51.935,
+          -14.475
+        ],
+        [
+          3.5250000000000004,
+          22.5
+        ],
+        [
+          33.5,
+          51.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -60,
+            -51.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -14.475,
+            3.5250000000000004
+          ],
+          "ClearWidth": 18.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "RIVER FRESHWATER",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            22.5,
+            33.5
+          ],
+          "ClearWidth": 11.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "RIVER LEARNING",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 3,
+          "AlongInterval": [
+            51.935,
+            60
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          -10.3,
+          -51.935,
+          -9.7,
+          -14.475
+        ],
+        [
+          -10.3,
+          3.5250000000000004,
+          -9.7,
+          22.5
+        ],
+        [
+          -10.3,
+          33.5,
+          -9.7,
+          51.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.6239166666666667
+    },
+    {
+      "FloorIndex": 3,
+      "FullDividerId": "F03_SaltwaterEastFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": 10,
+      "AlongExtent": [
+        -60,
+        60
+      ],
+      "ActualWallThickness": 0.6,
+      "DeckTopY": 50.2,
+      "NeutralActualUpperSeatY": 77.74,
+      "SolidGroundedIntervals": [
+        [
+          -51.935,
+          -14.475
+        ],
+        [
+          3.5250000000000004,
+          51.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -60,
+            -51.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -14.475,
+            3.5250000000000004
+          ],
+          "ClearWidth": 18.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "BRINE SALTWATER",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            51.935,
+            60
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          9.7,
+          -51.935,
+          10.3,
+          -14.475
+        ],
+        [
+          9.7,
+          3.5250000000000004,
+          10.3,
+          51.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.7155833333333333
+    },
+    {
+      "FloorIndex": 4,
+      "FullDividerId": "F04_DeepWestFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": -12,
+      "AlongExtent": [
+        -56,
+        56
+      ],
+      "ActualWallThickness": 0.6,
+      "DeckTopY": 78.2,
+      "NeutralActualUpperSeatY": 109.74,
+      "SolidGroundedIntervals": [
+        [
+          -47.935,
+          -33.0
+        ],
+        [
+          -19.0,
+          -12.475
+        ],
+        [
+          1.5250000000000004,
+          47.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -56,
+            -47.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -33.0,
+            -19.0
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "QUIET OBSERVATION",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            -12.475,
+            1.5250000000000004
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "DEEP OBSERVATORY",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 3,
+          "AlongInterval": [
+            47.935,
+            56
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          -12.3,
+          -47.935,
+          -11.7,
+          -33.0
+        ],
+        [
+          -12.3,
+          -19.0,
+          -11.7,
+          -12.475
+        ],
+        [
+          -12.3,
+          1.5250000000000004,
+          -11.7,
+          47.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.6059821428571429
+    },
+    {
+      "FloorIndex": 4,
+      "FullDividerId": "F04_DeepResearchEastFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": 6.5,
+      "AlongExtent": [
+        -56,
+        56
+      ],
+      "ActualWallThickness": 0.42,
+      "DeckTopY": 78.2,
+      "NeutralActualUpperSeatY": 109.74,
+      "SolidGroundedIntervals": [
+        [
+          -47.935,
+          -12.475
+        ],
+        [
+          1.5250000000000004,
+          41.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -56,
+            -47.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -12.475,
+            1.5250000000000004
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "DEEP RESEARCH",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            41.935,
+            56
+          ],
+          "ClearWidth": 14.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          6.29,
+          -47.935,
+          6.71,
+          -12.475
+        ],
+        [
+          6.29,
+          1.5250000000000004,
+          6.71,
+          41.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.6774107142857143
+    },
+    {
+      "FloorIndex": 5,
+      "FullDividerId": "F05_TunnelToPanoramaFullDivider",
+      "ConstantAxis": "x",
+      "ConstantCoordinate": 8,
+      "AlongExtent": [
+        -60,
+        60
+      ],
+      "ActualWallThickness": 0.6,
+      "DeckTopY": 110.2,
+      "NeutralActualUpperSeatY": 141.74,
+      "SolidGroundedIntervals": [
+        [
+          -51.935,
+          -12.475
+        ],
+        [
+          1.5250000000000004,
+          45.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            -60,
+            -51.935
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            -12.475,
+            1.5250000000000004
+          ],
+          "ClearWidth": 14.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "OCEAN PANORAMA",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 2,
+          "AlongInterval": [
+            45.935,
+            60
+          ],
+          "ClearWidth": 14.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          7.7,
+          -51.935,
+          8.3,
+          -12.475
+        ],
+        [
+          7.7,
+          1.5250000000000004,
+          8.3,
+          45.935
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.6989166666666667
+    },
+    {
+      "FloorIndex": 5,
+      "FullDividerId": "F05_PanoramaToReturnFullDivider",
+      "ConstantAxis": "z",
+      "ConstantCoordinate": 5.6,
+      "AlongExtent": [
+        8.3,
+        76
+      ],
+      "ActualWallThickness": 0.6,
+      "DeckTopY": 110.2,
+      "NeutralActualUpperSeatY": 141.74,
+      "SolidGroundedIntervals": [
+        [
+          8.3,
+          19.0
+        ],
+        [
+          31.0,
+          67.935
+        ]
+      ],
+      "SupportedOpenDoorwayIntervals": [
+        {
+          "DoorwayIndex": 0,
+          "AlongInterval": [
+            19.0,
+            31.0
+          ],
+          "ClearWidth": 12.0,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "OCEAN CROWN RETURN GALLERY",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        },
+        {
+          "DoorwayIndex": 1,
+          "AlongInterval": [
+            67.935,
+            76
+          ],
+          "ClearWidth": 8.064999999999998,
+          "ClearHeight": 12.5,
+          "EntryIdentity": "GALLERY PASSAGE",
+          "OpenPhysicalConnectionNoClosingLeafOrNewGate": true,
+          "AllFrameGeometryWithinSolidWallFootprintOrAboveClearHeight": true
+        }
+      ],
+      "NewFixedNoBuildFootprintsOnly": [
+        [
+          8.3,
+          5.3,
+          19.0,
+          5.8999999999999995
+        ],
+        [
+          31.0,
+          5.3,
+          67.935,
+          5.8999999999999995
+        ]
+      ],
+      "FullHeightOpaqueArchitecturalWallAndDoorHeaders": true,
+      "NoAlteredPhysicalTankOrHistoricalRights": true,
+      "PreservedFullProtectedPathUnion": true,
+      "SolidCoverageFraction": 0.7036189069423929
+    }
+  ],
+  "AdditionalSixWideInteriorConnectors": {
+    "5": [
+      {
+        "Id": "F05_NewReturnGalleryInteriorConnector",
+        "PointsXZ": [
+          [
+            25,
+            -5.475
+          ],
+          [
+            25,
+            10.5
+          ]
+        ],
+        "Radius": 3
+      }
+    ],
+    "1": [
+      {
+        "Id": "F01_StarterCCanonicalViewingAndOptionalRiverStudyPortalConnector",
+        "PointsXZ": [
+          [
+            -30,
+            -18.82
+          ],
+          [
+            -30,
+            -5.475
+          ]
+        ],
+        "Radius": 3,
+        "OptionalInstalledLivingWallTourEdgeConditionalOnExactCurrentPhysicalGeometry": true,
+        "NoForcedPlayerDefaultOrNewPurchaseAuthority": true
+      }
+    ]
+  },
+  "ArchiveOnlySupersededCP17OptionalFreestandingPortalObjectNames": [
+    "F01_WelcomeToDiscovery_GroundedPortalHeel_-1",
+    "F01_WelcomeToDiscovery_SculptedPortalJamb_-1",
+    "F01_WelcomeToDiscovery_GroundedPortalHeel_1",
+    "F01_WelcomeToDiscovery_SculptedPortalJamb_1",
+    "F01_WelcomeToDiscovery_ActualSculptedEntryHeader",
+    "F01_WelcomeToDiscovery_RecessedWarmHeaderEdge_-1",
+    "F01_WelcomeToDiscovery_RecessedWarmHeaderEdge_1",
+    "F01_WelcomeToDiscovery_PartitionGroundBase_0",
+    "F01_WelcomeToDiscovery_ArchitecturalMineralPartitionWing_0",
+    "F01_WelcomeToDiscovery_PartitionClearClerestory_0",
+    "F01_WelcomeToDiscovery_PartitionSlimHeader_0",
+    "F01_WelcomeToDiscovery_PartitionGroundBase_1",
+    "F01_WelcomeToDiscovery_ArchitecturalMineralPartitionWing_1",
+    "F01_WelcomeToDiscovery_PartitionClearClerestory_1",
+    "F01_WelcomeToDiscovery_PartitionSlimHeader_1",
+    "F01_DiscoveryToStudy_GroundedPortalHeel_-1",
+    "F01_DiscoveryToStudy_SculptedPortalJamb_-1",
+    "F01_DiscoveryToStudy_GroundedPortalHeel_1",
+    "F01_DiscoveryToStudy_SculptedPortalJamb_1",
+    "F01_DiscoveryToStudy_ActualSculptedEntryHeader",
+    "F01_DiscoveryToStudy_RecessedWarmHeaderEdge_-1",
+    "F01_DiscoveryToStudy_RecessedWarmHeaderEdge_1",
+    "F01_DiscoveryToStudy_PartitionGroundBase_0",
+    "F01_DiscoveryToStudy_ArchitecturalMineralPartitionWing_0",
+    "F01_DiscoveryToStudy_PartitionClearClerestory_0",
+    "F01_DiscoveryToStudy_PartitionSlimHeader_0",
+    "F01_DiscoveryToStudy_PartitionGroundBase_1",
+    "F01_DiscoveryToStudy_ArchitecturalMineralPartitionWing_1",
+    "F01_DiscoveryToStudy_PartitionClearClerestory_1",
+    "F01_DiscoveryToStudy_PartitionSlimHeader_1",
+    "F01_WelcomeToDiscovery_IntegratedEntryIdentity_-1",
+    "F01_WelcomeToDiscovery_IntegratedEntryIdentity_1",
+    "F01_DiscoveryToStudy_IntegratedEntryIdentity_-1",
+    "F01_DiscoveryToStudy_IntegratedEntryIdentity_1",
+    "F02_GrandToEcology_GroundedPortalHeel_-1",
+    "F02_GrandToEcology_SculptedPortalJamb_-1",
+    "F02_GrandToEcology_GroundedPortalHeel_1",
+    "F02_GrandToEcology_SculptedPortalJamb_1",
+    "F02_GrandToEcology_ActualSculptedEntryHeader",
+    "F02_GrandToEcology_RecessedWarmHeaderEdge_-1",
+    "F02_GrandToEcology_RecessedWarmHeaderEdge_1",
+    "F02_GrandToEcology_PartitionGroundBase_0",
+    "F02_GrandToEcology_ArchitecturalMineralPartitionWing_0",
+    "F02_GrandToEcology_PartitionClearClerestory_0",
+    "F02_GrandToEcology_PartitionSlimHeader_0",
+    "F02_GrandToEcology_PartitionGroundBase_1",
+    "F02_GrandToEcology_ArchitecturalMineralPartitionWing_1",
+    "F02_GrandToEcology_PartitionClearClerestory_1",
+    "F02_GrandToEcology_PartitionSlimHeader_1",
+    "F02_GrandToEcology_IntegratedEntryIdentity_-1",
+    "F02_GrandToEcology_IntegratedEntryIdentity_1",
+    "F03_RiverEntrance_GroundedPortalHeel_-1",
+    "F03_RiverEntrance_SculptedPortalJamb_-1",
+    "F03_RiverEntrance_GroundedPortalHeel_1",
+    "F03_RiverEntrance_SculptedPortalJamb_1",
+    "F03_RiverEntrance_ActualSculptedEntryHeader",
+    "F03_RiverEntrance_RecessedWarmHeaderEdge_-1",
+    "F03_RiverEntrance_RecessedWarmHeaderEdge_1",
+    "F03_RiverEntrance_PartitionGroundBase_0",
+    "F03_RiverEntrance_ArchitecturalMineralPartitionWing_0",
+    "F03_RiverEntrance_PartitionClearClerestory_0",
+    "F03_RiverEntrance_PartitionSlimHeader_0",
+    "F03_RiverEntrance_PartitionGroundBase_1",
+    "F03_RiverEntrance_ArchitecturalMineralPartitionWing_1",
+    "F03_RiverEntrance_PartitionClearClerestory_1",
+    "F03_RiverEntrance_PartitionSlimHeader_1",
+    "F03_BrineEntrance_GroundedPortalHeel_-1",
+    "F03_BrineEntrance_SculptedPortalJamb_-1",
+    "F03_BrineEntrance_GroundedPortalHeel_1",
+    "F03_BrineEntrance_SculptedPortalJamb_1",
+    "F03_BrineEntrance_ActualSculptedEntryHeader",
+    "F03_BrineEntrance_RecessedWarmHeaderEdge_-1",
+    "F03_BrineEntrance_RecessedWarmHeaderEdge_1",
+    "F03_BrineEntrance_PartitionGroundBase_0",
+    "F03_BrineEntrance_ArchitecturalMineralPartitionWing_0",
+    "F03_BrineEntrance_PartitionClearClerestory_0",
+    "F03_BrineEntrance_PartitionSlimHeader_0",
+    "F03_BrineEntrance_PartitionGroundBase_1",
+    "F03_BrineEntrance_ArchitecturalMineralPartitionWing_1",
+    "F03_BrineEntrance_PartitionClearClerestory_1",
+    "F03_BrineEntrance_PartitionSlimHeader_1",
+    "F03_RiverEntrance_IntegratedEntryIdentity_-1",
+    "F03_RiverEntrance_IntegratedEntryIdentity_1",
+    "F03_BrineEntrance_IntegratedEntryIdentity_-1",
+    "F03_BrineEntrance_IntegratedEntryIdentity_1",
+    "F04_DeepResearchEntrance_GroundedPortalHeel_-1",
+    "F04_DeepResearchEntrance_SculptedPortalJamb_-1",
+    "F04_DeepResearchEntrance_GroundedPortalHeel_1",
+    "F04_DeepResearchEntrance_SculptedPortalJamb_1",
+    "F04_DeepResearchEntrance_ActualSculptedEntryHeader",
+    "F04_DeepResearchEntrance_RecessedWarmHeaderEdge_-1",
+    "F04_DeepResearchEntrance_RecessedWarmHeaderEdge_1",
+    "F04_DeepResearchEntrance_PartitionGroundBase_0",
+    "F04_DeepResearchEntrance_ArchitecturalMineralPartitionWing_0",
+    "F04_DeepResearchEntrance_PartitionClearClerestory_0",
+    "F04_DeepResearchEntrance_PartitionSlimHeader_0",
+    "F04_DeepResearchEntrance_PartitionGroundBase_1",
+    "F04_DeepResearchEntrance_ArchitecturalMineralPartitionWing_1",
+    "F04_DeepResearchEntrance_PartitionClearClerestory_1",
+    "F04_DeepResearchEntrance_PartitionSlimHeader_1",
+    "F04_QuietReturn_GroundedPortalHeel_-1",
+    "F04_QuietReturn_SculptedPortalJamb_-1",
+    "F04_QuietReturn_GroundedPortalHeel_1",
+    "F04_QuietReturn_SculptedPortalJamb_1",
+    "F04_QuietReturn_ActualSculptedEntryHeader",
+    "F04_QuietReturn_RecessedWarmHeaderEdge_-1",
+    "F04_QuietReturn_RecessedWarmHeaderEdge_1",
+    "F04_QuietReturn_PartitionGroundBase_0",
+    "F04_QuietReturn_ArchitecturalMineralPartitionWing_0",
+    "F04_QuietReturn_PartitionClearClerestory_0",
+    "F04_QuietReturn_PartitionSlimHeader_0",
+    "F04_QuietReturn_PartitionGroundBase_1",
+    "F04_QuietReturn_ArchitecturalMineralPartitionWing_1",
+    "F04_QuietReturn_PartitionClearClerestory_1",
+    "F04_QuietReturn_PartitionSlimHeader_1",
+    "F04_DeepResearchEntrance_IntegratedEntryIdentity_-1",
+    "F04_DeepResearchEntrance_IntegratedEntryIdentity_1",
+    "F04_QuietReturn_IntegratedEntryIdentity_-1",
+    "F04_QuietReturn_IntegratedEntryIdentity_1",
+    "F05_PanoramicExitGallery_GroundedPortalHeel_-1",
+    "F05_PanoramicExitGallery_SculptedPortalJamb_-1",
+    "F05_PanoramicExitGallery_GroundedPortalHeel_1",
+    "F05_PanoramicExitGallery_SculptedPortalJamb_1",
+    "F05_PanoramicExitGallery_ActualSculptedEntryHeader",
+    "F05_PanoramicExitGallery_RecessedWarmHeaderEdge_-1",
+    "F05_PanoramicExitGallery_RecessedWarmHeaderEdge_1",
+    "F05_PanoramicExitGallery_PartitionGroundBase_0",
+    "F05_PanoramicExitGallery_ArchitecturalMineralPartitionWing_0",
+    "F05_PanoramicExitGallery_PartitionClearClerestory_0",
+    "F05_PanoramicExitGallery_PartitionSlimHeader_0",
+    "F05_PanoramicExitGallery_PartitionGroundBase_1",
+    "F05_PanoramicExitGallery_ArchitecturalMineralPartitionWing_1",
+    "F05_PanoramicExitGallery_PartitionClearClerestory_1",
+    "F05_PanoramicExitGallery_PartitionSlimHeader_1",
+    "F05_PanoramicExitGallery_IntegratedEntryIdentity_-1",
+    "F05_PanoramicExitGallery_IntegratedEntryIdentity_1"
+  ],
+  "ActualOptionalFurnishingRigidMoveProposals": [
+    {
+      "FloorIndex": 1,
+      "SourceGroupId": "F01_PurposefulFurnished_004_EducationPod",
+      "ActualMemberNames": [
+        "F01_PurposefulFurnished_004_EducationPod_00",
+        "F01_PurposefulFurnished_004_EducationPod_01",
+        "F01_PurposefulFurnished_004_EducationPod_02",
+        "F01_PurposefulFurnished_004_EducationPod_03",
+        "F01_PurposefulFurnished_004_EducationPod_04"
+      ],
+      "ExactOldBoundsXZ": [
+        -9.319364547729492,
+        16.261287689208984,
+        -6.680629730224609,
+        19.73869514465332
+      ],
+      "CandidateNewBoundsXZ": [
+        -10.319364547729492,
+        16.261287689208984,
+        -7.680629730224609,
+        19.73869514465332
+      ],
+      "RigidPlotXZDelta": [
+        -1.0,
+        0.0
+      ],
+      "SamePayerCompatibleBuildZone": "F01_StarterHall_BUILD_WN_02",
+      "ConflictingFullDividers": [
+        "F01_WestDiscoveryRoomFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 1,
+      "SourceGroupId": "F01_PurposefulFurnished_006_InterpretationTable",
+      "ActualMemberNames": [
+        "F01_PurposefulFurnished_006_InterpretationTable_00",
+        "F01_PurposefulFurnished_006_InterpretationTable_01",
+        "F01_PurposefulFurnished_006_InterpretationTable_02",
+        "F01_PurposefulFurnished_006_InterpretationTable_03",
+        "F01_PurposefulFurnished_006_InterpretationTable_04",
+        "F01_PurposefulFurnished_006_InterpretationTable_05",
+        "F01_PurposefulFurnished_006_InterpretationTable_06",
+        "F01_PurposefulFurnished_006_InterpretationTable_07"
+      ],
+      "ExactOldBoundsXZ": [
+        7.118009090423584,
+        0.6089556217193604,
+        12.881987571716309,
+        7.391055583953857
+      ],
+      "CandidateNewBoundsXZ": [
+        7.618009090423584,
+        0.6089556217193604,
+        13.381987571716309,
+        7.391055583953857
+      ],
+      "RigidPlotXZDelta": [
+        0.5,
+        0.0
+      ],
+      "SamePayerCompatibleBuildZone": "F01_StarterHall_BUILD_EN_04",
+      "ConflictingFullDividers": [
+        "F01_EastObservationRoomFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 1,
+      "SourceGroupId": "F01_PurposefulFurnished_007_EducationPod",
+      "ActualMemberNames": [
+        "F01_PurposefulFurnished_007_EducationPod_00",
+        "F01_PurposefulFurnished_007_EducationPod_01",
+        "F01_PurposefulFurnished_007_EducationPod_02",
+        "F01_PurposefulFurnished_007_EducationPod_03",
+        "F01_PurposefulFurnished_007_EducationPod_04"
+      ],
+      "ExactOldBoundsXZ": [
+        24.024198532104492,
+        -15.499283790588379,
+        27.975799560546875,
+        -12.50072193145752
+      ],
+      "CandidateNewBoundsXZ": [
+        24.024198532104492,
+        -14.999283790588379,
+        27.975799560546875,
+        -12.00072193145752
+      ],
+      "RigidPlotXZDelta": [
+        0.0,
+        0.5
+      ],
+      "SamePayerCompatibleBuildZone": "F01_StarterHall_BUILD_ES_05",
+      "ConflictingFullDividers": [
+        "F01_NurseryAndStudyFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 2,
+      "SourceGroupId": "F02_PurposefulFurnished_015_InterpretationTable",
+      "ActualMemberNames": [
+        "F02_PurposefulFurnished_015_InterpretationTable_00",
+        "F02_PurposefulFurnished_015_InterpretationTable_01",
+        "F02_PurposefulFurnished_015_InterpretationTable_02",
+        "F02_PurposefulFurnished_015_InterpretationTable_03",
+        "F02_PurposefulFurnished_015_InterpretationTable_04",
+        "F02_PurposefulFurnished_015_InterpretationTable_05",
+        "F02_PurposefulFurnished_015_InterpretationTable_06",
+        "F02_PurposefulFurnished_015_InterpretationTable_07"
+      ],
+      "ExactOldBoundsXZ": [
+        -12.57719898223877,
+        -0.19031238555908203,
+        -7.4228034019470215,
+        4.190311431884766
+      ],
+      "CandidateNewBoundsXZ": [
+        -13.57719898223877,
+        -0.19031238555908203,
+        -8.422803401947021,
+        4.190311431884766
+      ],
+      "RigidPlotXZDelta": [
+        -1.0,
+        0.0
+      ],
+      "SamePayerCompatibleBuildZone": "F02_ReefWing_BUILD_WN_01",
+      "ConflictingFullDividers": [
+        "F02_ReefToEcologyFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 3,
+      "SourceGroupId": "F03_PurposefulFurnished_026_InterpretationTable",
+      "ActualMemberNames": [
+        "F03_PurposefulFurnished_026_InterpretationTable_00",
+        "F03_PurposefulFurnished_026_InterpretationTable_01",
+        "F03_PurposefulFurnished_026_InterpretationTable_02",
+        "F03_PurposefulFurnished_026_InterpretationTable_03",
+        "F03_PurposefulFurnished_026_InterpretationTable_04",
+        "F03_PurposefulFurnished_026_InterpretationTable_05",
+        "F03_PurposefulFurnished_026_InterpretationTable_06",
+        "F03_PurposefulFurnished_026_InterpretationTable_07"
+      ],
+      "ExactOldBoundsXZ": [
+        -14.881996154785156,
+        -51.39104461669922,
+        -9.118016242980957,
+        -44.608943939208984
+      ],
+      "CandidateNewBoundsXZ": [
+        -16.381996154785156,
+        -51.39104461669922,
+        -10.618016242980957,
+        -44.608943939208984
+      ],
+      "RigidPlotXZDelta": [
+        -1.5,
+        0.0
+      ],
+      "SamePayerCompatibleBuildZone": "F03_RiverGallery_BUILD_WS_03",
+      "ConflictingFullDividers": [
+        "F03_FreshwaterWestFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 3,
+      "SourceGroupId": "F03_PurposefulFurnished_029_EducationPod",
+      "ActualMemberNames": [
+        "F03_PurposefulFurnished_029_EducationPod_00",
+        "F03_PurposefulFurnished_029_EducationPod_01",
+        "F03_PurposefulFurnished_029_EducationPod_02",
+        "F03_PurposefulFurnished_029_EducationPod_03",
+        "F03_PurposefulFurnished_029_EducationPod_04"
+      ],
+      "ExactOldBoundsXZ": [
+        -11.499287605285645,
+        18.024206161499023,
+        -8.500725746154785,
+        21.975805282592773
+      ],
+      "CandidateNewBoundsXZ": [
+        -13.499287605285645,
+        18.024206161499023,
+        -10.500725746154785,
+        21.975805282592773
+      ],
+      "RigidPlotXZDelta": [
+        -2.0,
+        0.0
+      ],
+      "SamePayerCompatibleBuildZone": "F03_RiverGallery_BUILD_WN_01",
+      "ConflictingFullDividers": [
+        "F03_FreshwaterWestFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 4,
+      "SourceGroupId": "F04_PurposefulFurnished_039_EducationPod",
+      "ActualMemberNames": [
+        "F04_PurposefulFurnished_039_EducationPod_00",
+        "F04_PurposefulFurnished_039_EducationPod_01",
+        "F04_PurposefulFurnished_039_EducationPod_02",
+        "F04_PurposefulFurnished_039_EducationPod_03",
+        "F04_PurposefulFurnished_039_EducationPod_04",
+        "F04_PurposefulFurnished_039_EducationPod_05"
+      ],
+      "ExactOldBoundsXZ": [
+        6.500728130340576,
+        -15.975802421569824,
+        9.49929141998291,
+        -12.024201393127441
+      ],
+      "CandidateNewBoundsXZ": [
+        7.000728130340576,
+        -15.975802421569824,
+        9.99929141998291,
+        -12.024201393127441
+      ],
+      "RigidPlotXZDelta": [
+        0.5,
+        0.0
+      ],
+      "SamePayerCompatibleBuildZone": "F04_DeepDome_BUILD_ES_05",
+      "ConflictingFullDividers": [
+        "F04_DeepResearchEastFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 4,
+      "SourceGroupId": "F04_PurposefulFurnished_040_EducationPod",
+      "ActualMemberNames": [
+        "F04_PurposefulFurnished_040_EducationPod_00",
+        "F04_PurposefulFurnished_040_EducationPod_01",
+        "F04_PurposefulFurnished_040_EducationPod_02",
+        "F04_PurposefulFurnished_040_EducationPod_03",
+        "F04_PurposefulFurnished_040_EducationPod_04",
+        "F04_PurposefulFurnished_040_EducationPod_05"
+      ],
+      "ExactOldBoundsXZ": [
+        6.500728130340576,
+        10.024199485778809,
+        9.49929141998291,
+        13.975800514221191
+      ],
+      "CandidateNewBoundsXZ": [
+        7.000728130340576,
+        9.024199485778809,
+        9.99929141998291,
+        12.975800514221191
+      ],
+      "RigidPlotXZDelta": [
+        0.5,
+        -1.0
+      ],
+      "SamePayerCompatibleBuildZone": "F04_DeepDome_BUILD_EN_04",
+      "ConflictingFullDividers": [
+        "F04_DeepResearchEastFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    },
+    {
+      "FloorIndex": 5,
+      "SourceGroupId": "F05_PurposefulFurnished_043_ViewingLounge",
+      "ActualMemberNames": [
+        "F05_PurposefulFurnished_043_ViewingLounge_00",
+        "F05_PurposefulFurnished_043_ViewingLounge_01",
+        "F05_PurposefulFurnished_043_ViewingLounge_02",
+        "F05_PurposefulFurnished_043_ViewingLounge_03",
+        "F05_PurposefulFurnished_043_ViewingLounge_04",
+        "F05_PurposefulFurnished_043_ViewingLounge_05",
+        "F05_PurposefulFurnished_043_ViewingLounge_06",
+        "F05_PurposefulFurnished_043_ViewingLounge_07",
+        "F05_PurposefulFurnished_043_ViewingLounge_08"
+      ],
+      "ExactOldBoundsXZ": [
+        7.771324157714844,
+        -0.2291879653930664,
+        16.228668212890625,
+        8.22918701171875
+      ],
+      "CandidateNewBoundsXZ": [
+        8.771324157714844,
+        6.270812034606934,
+        17.228668212890625,
+        14.72918701171875
+      ],
+      "RigidPlotXZDelta": [
+        1.0,
+        6.5
+      ],
+      "SamePayerCompatibleBuildZone": "F05_ApexHall_BUILD_EN_05",
+      "ConflictingFullDividers": [
+        "F05_TunnelToPanoramaFullDivider",
+        "F05_PanoramaToReturnFullDivider"
+      ],
+      "AllExistingObjectMeshGeometryAndScaleUnchanged": true,
+      "NoHistoricalAliasOrForcedDefault": true
+    }
+  ],
+  "UnresolvedFurnishingCandidates": [],
+  "ConservativeNonFurnishingActualSourceIntersectionCandidates": [],
+  "HistoricalFitWitnessConflicts": [
+    {
+      "Floor": 1,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_StarterHall_03",
+      "OriginalBoundsXZ": [
+        23.5,
+        -17.6,
+        28.5,
+        -14.4
+      ],
+      "Dividers": [
+        "F01_NurseryAndStudyFullDivider"
+      ]
+    },
+    {
+      "Floor": 2,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_ReefWing_02",
+      "OriginalBoundsXZ": [
+        -12.5,
+        0.3999999999999999,
+        -7.5,
+        3.6
+      ],
+      "Dividers": [
+        "F02_ReefToEcologyFullDivider"
+      ]
+    },
+    {
+      "Floor": 3,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_RiverGallery_01",
+      "OriginalBoundsXZ": [
+        -14.5,
+        0.3999999999999999,
+        -9.5,
+        3.6
+      ],
+      "Dividers": [
+        "F03_FreshwaterWestFullDivider"
+      ]
+    },
+    {
+      "Floor": 3,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_RiverGallery_03",
+      "OriginalBoundsXZ": [
+        -14.5,
+        -23.6,
+        -9.5,
+        -20.4
+      ],
+      "Dividers": [
+        "F03_FreshwaterWestFullDivider"
+      ]
+    },
+    {
+      "Floor": 3,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_BrineGallery_03",
+      "OriginalBoundsXZ": [
+        9.5,
+        0.3999999999999999,
+        14.5,
+        3.6
+      ],
+      "Dividers": [
+        "F03_SaltwaterEastFullDivider"
+      ]
+    },
+    {
+      "Floor": 3,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_BrineGallery_04",
+      "OriginalBoundsXZ": [
+        9.5,
+        24.4,
+        14.5,
+        27.6
+      ],
+      "Dividers": [
+        "F03_SaltwaterEastFullDivider"
+      ]
+    },
+    {
+      "Floor": 4,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_DeepDome_02",
+      "OriginalBoundsXZ": [
+        -12.5,
+        0.3999999999999999,
+        -7.5,
+        3.6
+      ],
+      "Dividers": [
+        "F04_DeepWestFullDivider"
+      ]
+    },
+    {
+      "Floor": 5,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_ApexHall_03",
+      "OriginalBoundsXZ": [
+        7.5,
+        0.3999999999999999,
+        12.5,
+        3.6
+      ],
+      "Dividers": [
+        "F05_TunnelToPanoramaFullDivider"
+      ]
+    },
+    {
+      "Floor": 5,
+      "Kind": "RelocatableHistoricalDecorationSocket",
+      "Id": "Decor_ApexHall_04",
+      "OriginalBoundsXZ": [
+        7.5,
+        24.4,
+        12.5,
+        27.6
+      ],
+      "Dividers": [
+        "F05_TunnelToPanoramaFullDivider"
+      ]
+    }
+  ],
+  "NoNativePublicationOrGameplayActivation": true,
+  "NoTankWaterOrHistoricalReceiptChange": true,
+  "NoPriorCP17FileModification": true,
+  "ExactPriorMeasuredPlanSHA256": "871b2085ad324f42a49262c3c09a456ae27c6510406c42437154d89ef3fc6120",
+  "ExactChangedOnlyF01WestWallOpening": {
+    "FormerSolidInterval": [
+      -49.935,
+      -7.0
+    ],
+    "Exact12StudDoorwayXZ": [
+      -36.0,
+      -24.0
+    ],
+    "ConstantZ": -15.5,
+    "Height": 12.5,
+    "PreserveCanonicalTankStarterCFootprintAndViewingApproach": true
+  }
+}

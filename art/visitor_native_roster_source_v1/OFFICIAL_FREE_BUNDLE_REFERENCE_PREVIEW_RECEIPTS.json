@@ -1,0 +1,325 @@
+{
+  "SourceOnly": true,
+  "AllTheseCompleteBundleListingsPreviouslyVerifiedFromDirectOfficialCatalogReturns": true,
+  "CreatorId": 1,
+  "IsFree": true,
+  "IsForSale": true,
+  "PriceInRobux": 0,
+  "IndividuallyOffsaleOrPaidItemsNeverSelectedSeparately": true,
+  "CurrentOutfitDetailServiceRateLimited": true,
+  "Scope": "Native official bundle IDs and matching UserOutfit IDs actually returned by official catalog endpoint in earlier verified direct reads. Full detailed per-outfit coverage is explicitly pending except entries separately verified in the full catalog receipt. Public platform thumbnail references may still be obtained as native official source images; no claim of runtime rig/asset coverage where unverified.",
+  "Rows": [
+    {
+      "BundleId": 125,
+      "Name": "Oakley",
+      "CompleteOfficialOutfitId": 131830046,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/125",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/125/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830046/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": true,
+      "ActualRigType": "R15",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Oakley_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "5ccaa0a65b8928271bf027fad2eab8dd765bb63917acd9b81a9ebdc4261a21da",
+        "Bytes": 49009,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-36C68305A5D6383B9A7AA9B4E744ACC6-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 126,
+      "Name": "John",
+      "CompleteOfficialOutfitId": 131830047,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/126",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/126/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830047/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/John_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "8e7e96be98520e0ed4c25c89dce9c243d8bb92975c0d28d337f786a0803bac40",
+        "Bytes": 42383,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-8AAD36FDAB12265A503610FA5067280F-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 127,
+      "Name": "Casey",
+      "CompleteOfficialOutfitId": 131830048,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/127",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/127/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830048/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": true,
+      "ActualRigType": "R15",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Casey_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "a531b2bfc73669e3e1bba344de5606633a17fd2e567cf80d8c4690a68d8df223",
+        "Bytes": 56121,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-22DA6D8D2BE9A2E31B4ED40C5F9B2FE3-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 128,
+      "Name": "Claire",
+      "CompleteOfficialOutfitId": 131830049,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/128",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/128/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830049/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Claire_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "421f7996dcf32b0fb3bed596aa8424bdb0d33e2c2893110b0adb20aec49d128e",
+        "Bytes": 48650,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-0DD11F7D8B8C8FADDF49275DF0891F8A-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 129,
+      "Name": "Serena",
+      "CompleteOfficialOutfitId": 131929363,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/129",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/129/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131929363/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Serena_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "1c25fa6eeab00ad01fb4242d2173c500862d8149932d6edef659a7fb6cac6707",
+        "Bytes": 47808,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-89ADC0B7A72E866D3FFC74DDD35760BD-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 130,
+      "Name": "Lin",
+      "CompleteOfficialOutfitId": 131929365,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/130",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/130/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131929365/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Lin_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "25090b0f1458fd2c533667f54dc504ce4631f55577e5980cc43f21cbe137a98b",
+        "Bytes": 51396,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-91C37D767CE8C90F675E19744F3ABB55-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 605,
+      "Name": "Dennis",
+      "CompleteOfficialOutfitId": 2219390889,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/605",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/605/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/2219390889/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Dennis_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "d3c8eb9f17cca44f28843a2d35ebc3e5d0fbc5beb6d41f6261e5e46e9d8fe6c2",
+        "Bytes": 58965,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-5C4F81FBCAA494B7AD20886108EB73B7-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 606,
+      "Name": "Cindy",
+      "CompleteOfficialOutfitId": 2273580660,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/606",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/606/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/2273580660/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Cindy_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "1cae05212101a4cfb8d9af63d2092e62459205f0d02b86a6cbcd03863dab01b8",
+        "Bytes": 60415,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-DCDE2EA61E8C5E8A55508DFB3F104B95-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 607,
+      "Name": "Lindsey",
+      "CompleteOfficialOutfitId": 1992514177,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/607",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/607/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/1992514177/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Lindsey_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "db351728db30ae2d30859e07bae74e09108e44136d0540b287574e513be6f69b",
+        "Bytes": 55720,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-C1180ED0121D2DB9C46416205A54D093-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 608,
+      "Name": "Kenneth",
+      "CompleteOfficialOutfitId": 1992500252,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/608",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/608/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/1992500252/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Kenneth_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "908ecd366348405dd6cb5e9fccca0afcf4ed4c8d1310e35ec54c92dd0afedd70",
+        "Bytes": 48001,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-FE07B96D323E96298D54DF1048450AA5-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 722,
+      "Name": "Denny",
+      "CompleteOfficialOutfitId": 4793835913,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/722",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/722/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/4793835913/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Denny_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "9965b1c644be6227589b671c570f1748b65bd8eb51fe5fe3ba439e686bb0fae2",
+        "Bytes": 36989,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-468BDF8E6115C20D65CD393B5A5327ED-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 741,
+      "Name": "Linlin",
+      "CompleteOfficialOutfitId": 4886052516,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/741",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/741/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/4886052516/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Linlin_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "134253eecfe3c1167c5a004431bb98e8c5bc49d04e7729da0350ee2c79038918",
+        "Bytes": 34762,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-5D21ACA516FCCCF29FBF00B83D41AE13-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    }
+  ]
+}

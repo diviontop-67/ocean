@@ -1,0 +1,227 @@
+{
+  "Status": "PASS independent actual final physical source all11 changed dormant witness locations",
+  "ExactFinalSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactFinalDormatSpecSHA256": "492031c5ce8765f927ff806bff032b72e57e83f26f9d81eae0e8d6933e2ee165",
+  "ExactMeasuredPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+  "ExactRelocationReceiptSHA256": "fcc5b45af61afca377cd0f0e3fe6045b8e8f3e50ffe2d7f0f3e6fdff6a81c564",
+  "ExactChangedFromShippedCanonicalWitnessCount": 11,
+  "ActualLowVisibleMeshRows": 1513,
+  "ActualAll11Rows": [
+    {
+      "HistoricalSocketId": "Decor_ApexHall_01",
+      "PayerRoom": "ApexHall",
+      "ActualConservativeRectXZ": [
+        15.5,
+        0.0,
+        20.5,
+        4.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.3000001907348633,
+      "ClosestObstacleSource": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546892053026e-06,
+      "MaxActualFinishNominalResidual": 3.051757815342171e-06
+    },
+    {
+      "HistoricalSocketId": "Decor_ApexHall_03",
+      "PayerRoom": "ApexHall",
+      "ActualConservativeRectXZ": [
+        9.5,
+        0.0,
+        14.5,
+        4.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.1999998092651367,
+      "ClosestObstacleSource": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546892053026e-06,
+      "MaxActualFinishNominalResidual": 3.051757815342171e-06
+    },
+    {
+      "HistoricalSocketId": "Decor_ApexHall_04",
+      "PayerRoom": "ApexHall",
+      "ActualConservativeRectXZ": [
+        9.5,
+        24.0,
+        14.5,
+        28.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.1999998092651367,
+      "ClosestObstacleSource": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546892053026e-06,
+      "MaxActualFinishNominalResidual": 3.051757815342171e-06
+    },
+    {
+      "HistoricalSocketId": "Decor_BrineGallery_03",
+      "PayerRoom": "BrineGallery",
+      "ActualConservativeRectXZ": [
+        13.5,
+        0.0,
+        18.5,
+        4.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 0.5699996948242188,
+      "ClosestObstacleSource": "ModularExample_F03_035_BoldGalleryShell.001_Recovery",
+      "ClosestCategory": "HistoricalServiceOrGalleryCandidate",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546820998752e-06,
+      "MaxActualFinishNominalResidual": 7.629394502828291e-07
+    },
+    {
+      "HistoricalSocketId": "Decor_BrineGallery_04",
+      "PayerRoom": "BrineGallery",
+      "ActualConservativeRectXZ": [
+        11.5,
+        24.0,
+        16.5,
+        28.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.1999998092651367,
+      "ClosestObstacleSource": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546820998752e-06,
+      "MaxActualFinishNominalResidual": 7.629394502828291e-07
+    },
+    {
+      "HistoricalSocketId": "Decor_DeepDome_02",
+      "PayerRoom": "DeepDome",
+      "ActualConservativeRectXZ": [
+        -18.5,
+        0.0,
+        -13.5,
+        4.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.1999998092651367,
+      "ClosestObstacleSource": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546892053026e-06,
+      "MaxActualFinishNominalResidual": 3.051757815342171e-06
+    },
+    {
+      "HistoricalSocketId": "Decor_DeepDome_04",
+      "PayerRoom": "DeepDome",
+      "ActualConservativeRectXZ": [
+        13.5,
+        0.0,
+        18.5,
+        4.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 6.123523580023622,
+      "ClosestObstacleSource": "F04_PurposefulFurnished_040_EducationPod_00",
+      "ClosestCategory": "PurposefulTallGroupedVisitorFurnishing",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546892053026e-06,
+      "MaxActualFinishNominalResidual": 3.051757815342171e-06
+    },
+    {
+      "HistoricalSocketId": "Decor_ReefWing_02",
+      "PayerRoom": "ReefWing",
+      "ActualConservativeRectXZ": [
+        -14.5,
+        6.0,
+        -9.5,
+        10.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 0.5,
+      "ClosestObstacleSource": "F02_ReefGrandLagoon_Foot",
+      "ClosestCategory": "PurposefulGroundedTubBase",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 7.629394360719743e-08,
+      "MaxActualFinishNominalResidual": 7.629394538355427e-07
+    },
+    {
+      "HistoricalSocketId": "Decor_RiverGallery_01",
+      "PayerRoom": "RiverGallery",
+      "ActualConservativeRectXZ": [
+        -16.5,
+        6.0,
+        -11.5,
+        10.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.1999998092651367,
+      "ClosestObstacleSource": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546820998752e-06,
+      "MaxActualFinishNominalResidual": 7.629394502828291e-07
+    },
+    {
+      "HistoricalSocketId": "Decor_RiverGallery_03",
+      "PayerRoom": "RiverGallery",
+      "ActualConservativeRectXZ": [
+        -16.5,
+        -24.0,
+        -11.5,
+        -20.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 1.1999998092651367,
+      "ClosestObstacleSource": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "ClosestCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 1.8310546820998752e-06,
+      "MaxActualFinishNominalResidual": 7.629394502828291e-07
+    },
+    {
+      "HistoricalSocketId": "Decor_StarterHall_03",
+      "PayerRoom": "StarterHall",
+      "ActualConservativeRectXZ": [
+        27.5,
+        6.0,
+        32.5,
+        10.0
+      ],
+      "ActualMinimumLowObstacleDistanceStuds": 0.8041629791259766,
+      "ClosestObstacleSource": "F01_PurposefulFurnished_001_ViewingLounge_02",
+      "ClosestCategory": "PurposefulTallGroupedVisitorFurnishing",
+      "ActualPositiveAABBOverlap": [],
+      "ActualNeutralSupportAndFinishQueries": 99,
+      "NeutralSupportMiss": 0,
+      "FinishTopMiss": 0,
+      "MaxActualNeutralSupportNominalResidual": 7.629394532804312e-08,
+      "MaxActualFinishNominalResidual": 4.172325135387567e-08
+    }
+  ],
+  "Issues": [],
+  "AllClearConservativeActualAABBAndNeutralSupport": true,
+  "AllPreviousTenCanonicalTankAnd24HistoricalSocketIdsPreserved": true,
+  "SourceOnly": true,
+  "NativeGameplayActivated": false,
+  "NoOldProfileOrReceiptMutation": true,
+  "Qualification": "Conservative actual visible low geometry source bounds, all actual floor support/finish samples. Not native instance collision, actual ownership, new default activation, or automatic migration."
+}

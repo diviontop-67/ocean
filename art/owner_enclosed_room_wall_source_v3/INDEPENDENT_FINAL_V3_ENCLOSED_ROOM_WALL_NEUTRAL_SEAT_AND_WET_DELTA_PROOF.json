@@ -1,0 +1,4259 @@
+{
+  "Schema": "IndependentActualEnclosedRoomExactPriorDeltaAndNeutralSupportSourceQA_V1",
+  "ExactPriorCP17SourceSHA256": "5ecdfcbfb1916b32bba32a81e677684b4a2aed8fb43ed792a5d602b5d33d41fc",
+  "ExactActualNewSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactSourceBindingSHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+  "ExactMeasuredPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+  "ActualPriorMeshCount": 9020,
+  "ActualCurrentMeshCount": 9127,
+  "ActualNewMeshCount": 107,
+  "ExactArchivalOptionalMeshCount": 136,
+  "ExactRigidOptionalFurnishingMemberCount": 60,
+  "ActualOldWetBodyCrownExactUnchangedCounts": {
+    "PurposefulActualWetHabitatInsert": 132,
+    "PurposefulActualSubstrate": 11,
+    "PurposefulActualClearTubSide": 11,
+    "PurposefulActualClosedWater": 11,
+    "ConnectedGalleryActualWetNaturalHabitat": 107,
+    "ConnectedGalleryActualSlimUpperAcrylicSeal": 11,
+    "ConnectedGalleryOriginalScaleBodyOnlyPreview": 111,
+    "ConnectedWallActualUninterruptedClearViewingPane": 9,
+    "ConnectedWallActualClosedWetVolume": 9,
+    "ConnectedWallActualSeatedSubstrate": 9,
+    "ApexCurvedActualClosedWetVolume": 1,
+    "ApexCurvedActualExpandedHabitatSubstrate": 2,
+    "ApexCurvedOpaqueExteriorShell": 1,
+    "PurposefulActualReusedBodyPreview": 16,
+    "ApexCurvedGroundedExternalShellBase": 2,
+    "ApexCurvedOpaqueTerminalCover": 2,
+    "ApexCurvedOpaqueStructuralRim": 2,
+    "ApexCurvedOpaqueExteriorRib": 3,
+    "OptionalRichActualWetRootOrReeds": 10,
+    "ConditionalIllustrativeExistingSpecimenBody": 24,
+    "HistoricalCanonicalApexEquivalentCandidate": 37,
+    "ConnectedCrownActualOpaqueOriginalTexturedArchitecture": 13
+  },
+  "ActualOldWetBodyCrownExactUnchangedMeshCount": 534,
+  "SourceDeltaAndNewWetShapeProtectionIssues": [],
+  "ActualNewOpaqueGroundAndHeaderRows": [
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999076128006,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -49.935001373291016,
+        -36.0
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 138.47491951543938
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000001788139343,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999076128006,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -24.0,
+        -7.0
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 168.93242911869865
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000004768371582,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999076128006,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        7.0,
+        49.935001373291016
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 426.6537691885128
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000004768371582,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -58.0,
+        -49.935001373291016
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 37.39579229613762
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -7.0,
+        7.0
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 64.91521156768795
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        49.935001373291016,
+        58.0
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 37.395792296137564
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_03",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -36.0,
+        -24.0
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 55.6416099151611
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999821186066,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -15.289999961853027,
+        -12.475000381469727
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 37.297646029940765
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000001788139343,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999821186066,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        1.524999976158142,
+        18.5
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 224.9121266871663
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000001788139343,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999821186066,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        29.5,
+        37.935001373291016
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 111.76047686665531
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000001788139343,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -12.475000381469727,
+        1.524999976158142
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 86.55366676788474
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        18.5,
+        29.5
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 68.00645072326643
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        37.935001373291016,
+        52.0
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 86.95551236637228
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999821186066,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -15.289999961853027,
+        -12.475000381469727
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 37.297646029940786
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000001788139343,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 0.07999999821186066,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        1.524999976158142,
+        37.935001373291016
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 482.41831136436593
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          1.7881393449270533e-09,
+          1.7881393449270533e-09
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000001788139343,
+          -0.11999998807907104
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        -12.475000381469727,
+        1.524999976158142
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 86.55366676788469
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 12.699999809265137,
+      "ActualTopY": 23.739999771118164,
+      "ActualSpan": [
+        37.935001373291016,
+        52.0
+      ],
+      "WallWidth": 0.5600004196166992,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 86.95551236637225
+      },
+      "Opacity": [
+        [
+          "EnclosedF01_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF01_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF01_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF01_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499999809265137
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.2888183437430598e-07,
+        -2.2888183437430598e-07
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 24.079999923706055,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        -47.935001373291016,
+        -34.5
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 206.8454267970134
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          7.629394360719743e-08,
+          7.629394360719743e-08
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 24.079999923706055,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        -21.5,
+        -12.475000381469727
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 138.94899197025507
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          7.629394360719743e-08,
+          7.629394360719743e-08
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 24.079999923706055,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        1.524999976158142,
+        41.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 622.1528196100472
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          7.629394360719743e-08,
+          7.629394360719743e-08
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 36.70000076293945,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        -56.0,
+        -47.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 63.10059380385905
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.500000762939454
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 36.70000076293945,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        -34.5,
+        -21.5
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 101.71207180786587
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.500000762939454
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 36.70000076293945,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        -12.475000381469727,
+        1.524999976158142
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 109.53608012963032
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.500000762939454
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_03",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 36.70000076293945,
+      "ActualTopY": 49.7400016784668,
+      "ActualSpan": [
+        41.935001373291016,
+        56.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 110.044626945951
+      },
+      "Opacity": [
+        [
+          "EnclosedF02_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF02_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF02_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF02_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.500000762939454
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        1.6784667948854803e-06,
+        1.6784667948854803e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 50.08000183105469,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        -51.935001373291016,
+        -14.475000381469727
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 621.6864825489325
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 50.08000183105469,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        3.5250000953674316,
+        22.5
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 314.9092534635247
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 50.08000183105469,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        33.5,
+        51.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 305.94743342500925
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        -60.0,
+        -51.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 72.77857984968621
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        -14.475000381469727,
+        3.5250000953674316
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 162.43207626340947
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        22.5,
+        33.5
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 99.26404397581791
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_03",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        51.935001373291016,
+        60.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 72.77857984968621
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 50.08000183105469,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        -51.935001373291016,
+        -14.475000381469727
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 621.6864825489323
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 50.08000183105469,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        3.5250000953674316,
+        51.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 803.4127767704144
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.12000076293945483,
+          -0.12000076293945483
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        -60.0,
+        -51.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 72.77857984968617
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        -14.475000381469727,
+        3.5250000953674316
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 162.43207626340947
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 62.70000076293945,
+      "ActualTopY": 77.73999786376953,
+      "ActualSpan": [
+        51.935001373291016,
+        60.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 72.77857984968621
+      },
+      "Opacity": [
+        [
+          "EnclosedF03_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF03_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF03_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF03_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.50000076293945
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 78.08000183105469,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -47.935001373291016,
+        -33.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 283.7054309111327
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 78.08000183105469,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -19.0,
+        -12.475000381469727
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 123.94895602625462
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 78.08000183105469,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        1.524999976158142,
+        47.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 881.6048365758129
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -56.0,
+        -47.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 92.13460731932821
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -33.0,
+        -19.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 159.9361093750049
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -12.475000381469727,
+        1.524999976158142
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 159.9361134605475
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_03",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        47.935001373291016,
+        56.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 92.13460731932832
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 78.08000183105469,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -47.935001373291016,
+        -12.475000381469727
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 471.51875175530034
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 78.08000183105469,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        1.524999976158142,
+        41.935001373291016
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 537.3399008533804
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -56.0,
+        -47.935001373291016
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 64.49419583474553
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        -12.475000381469727,
+        1.524999976158142
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 111.95522858009453
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 90.69999694824219,
+      "ActualTopY": 109.73999786376953,
+      "ActualSpan": [
+        41.935001373291016,
+        56.0
+      ],
+      "WallWidth": 0.4200000762939453,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 112.47500685769471
+      },
+      "Opacity": [
+        [
+          "EnclosedF04_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF04_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF04_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF04_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -2.1362304636340923e-06,
+        -2.1362304636340923e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 110.08000183105469,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        -51.935001373291016,
+        -12.475000381469727
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 749.5827421163118
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 110.08000183105469,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        1.524999976158142,
+        45.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 843.6130204748779
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 122.69999694824219,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        -60.0,
+        -51.935001373291016
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 92.13464423798523
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 122.69999694824219,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        -12.475000381469727,
+        1.524999976158142
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 159.93617754750542
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_02",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 122.69999694824219,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        45.935001373291016,
+        60.0
+      ],
+      "WallWidth": 0.6000003814697266,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 160.6787185788249
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 110.08000183105469,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        8.300000190734863,
+        19.0
+      ],
+      "WallWidth": 0.5999999046325684,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 203.2571875806776
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "Role": "Ground",
+      "ActualTriangles": 92,
+      "ActualBottomY": 110.08000183105469,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        31.0,
+        67.93499755859375
+      ],
+      "WallWidth": 0.5999999046325684,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 701.6171832599811
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualNeutralBaseQueries": 27,
+        "NeutralSupportMisses": 0,
+        "NeutralGapMinMax": [
+          -1.8310546892053026e-06,
+          -1.8310546892053026e-06
+        ],
+        "DecorativeFinishGapMinMax": [
+          -0.1199969482421892,
+          -0.1199969482421892
+        ]
+      },
+      "ActualNeutralRoofQueries": 27,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_00",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 122.69999694824219,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        19.0,
+        31.0
+      ],
+      "WallWidth": 0.5999999046325684,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 137.08803973387694
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_01",
+      "Role": "Header",
+      "ActualTriangles": 44,
+      "ActualBottomY": 122.69999694824219,
+      "ActualTopY": 141.74000549316406,
+      "ActualSpan": [
+        67.93499755859375,
+        76.0
+      ],
+      "WallWidth": 0.5999999046325684,
+      "Topology": {
+        "Degenerate": 0,
+        "Nonmanifold": 0,
+        "OrientationMismatch": 0,
+        "SignedVolume": 92.1346145951092
+      },
+      "Opacity": [
+        [
+          "EnclosedF05_LightFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_DeepFacing_OriginalMarineMineral",
+          1.0
+        ],
+        [
+          "EnclosedF05_GraphiteMarineWainscot",
+          1.0
+        ],
+        [
+          "EnclosedF05_SubtleRecessedBronze",
+          1.0
+        ],
+        [
+          "EnclosedF05_DoorwayLetterWarmIvory",
+          1.0
+        ]
+      ],
+      "FootOrHeader": {
+        "ActualClearHeight": 12.499996948242185
+      },
+      "ActualNeutralRoofQueries": 11,
+      "NeutralRoofMisses": 0,
+      "NeutralRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "DecorativeRoofGapMinMax": [
+        -4.5068359497690835e-06,
+        -4.5068359497690835e-06
+      ],
+      "ActualWetBroadphaseCandidates": []
+    }
+  ],
+  "ActualNewWallClosedTopologyIssues": [],
+  "ActualNewPrintedSignRows": [
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.0078125,
+        0.1416015625,
+        0.4921875,
+        0.1708984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999579971952749,
+        0.010000424871875219
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.0078125,
+        0.1416015625,
+        0.4921875,
+        0.1708984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999983744529012,
+        0.010000026551842262
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.0078125,
+        0.70361328125,
+        0.4921875,
+        0.73388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999429508861873,
+        0.010000577987100606
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.0458984375,
+        0.64111328125,
+        0.4541015625,
+        0.67138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999974593427802,
+        0.010000033783785306
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.0078125,
+        0.1416015625,
+        0.4921875,
+        0.1708984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999579971952749,
+        0.010000424871875219
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_03"
+      ]
+    },
+    {
+      "Name": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.0078125,
+        0.1416015625,
+        0.4921875,
+        0.1708984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999983744529012,
+        0.010000026551842262
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_03"
+      ]
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.5068359375,
+        0.7666015625,
+        0.9931640625,
+        0.7958984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.0099999629493992,
+        0.010000401278488669
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_00"
+      ]
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.5068359375,
+        0.7666015625,
+        0.9931640625,
+        0.7958984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.00999996025851968,
+        0.01000039858760915
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_00"
+      ]
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.57421875,
+        0.64111328125,
+        0.92529296875,
+        0.67138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.01000001892664426,
+        0.01000034261034366
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.57421875,
+        0.64111328125,
+        0.92529296875,
+        0.67138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000018926664689,
+        0.010000342610364088
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.57421875,
+        0.64111328125,
+        0.92529296875,
+        0.67138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999957542728533,
+        0.010000405105382137
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.6357421875,
+        0.82861328125,
+        0.8642578125,
+        0.85888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000034429311855,
+        0.010000324498118163
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.509765625,
+        0.57861328125,
+        0.98974609375,
+        0.60888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999972473664132,
+        0.010000389027910339
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_00"
+      ]
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.509765625,
+        0.57861328125,
+        0.98974609375,
+        0.60888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.00999997250909801,
+        0.010000389063343329
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_00"
+      ]
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.02734375,
+        0.57861328125,
+        0.47265625,
+        0.60888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999916835201406,
+        0.010000446155654652
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.509765625,
+        0.57861328125,
+        0.98974609375,
+        0.60888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999893360448597,
+        0.010000469336685969
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.10009765625,
+        0.32861328125,
+        0.39990234375,
+        0.35888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000027416901258,
+        0.010000298699415933
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.10009765625,
+        0.32861328125,
+        0.39990234375,
+        0.35888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000024690619835,
+        0.010000295973133622
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.02099609375,
+        0.07861328125,
+        0.47900390625,
+        0.10888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999967686597,
+        0.010000354464206052
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_02"
+      ]
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.02099609375,
+        0.07861328125,
+        0.47900390625,
+        0.10888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999968925829716,
+        0.010000355703438768
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_02"
+      ]
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.56005859375,
+        0.32861328125,
+        0.939453125,
+        0.35888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999947061148984,
+        0.010000379643096136
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_02"
+      ]
+    },
+    {
+      "Name": "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.02099609375,
+        0.07861328125,
+        0.47900390625,
+        0.10888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999895705532336,
+        0.010000430509147062
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_02"
+      ]
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.04931640625,
+        0.20361328125,
+        0.45068359375,
+        0.23388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999992400156199,
+        0.010000333716160992
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.04931640625,
+        0.20361328125,
+        0.45068359375,
+        0.23388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999989673874776,
+        0.010000330989879569
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.58203125,
+        0.20361328125,
+        0.91796875,
+        0.23388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000016547185464,
+        0.01000030719691375
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_02"
+      ]
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.58203125,
+        0.20361328125,
+        0.91796875,
+        0.23388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000016193122019,
+        0.010000306842848528
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_02"
+      ]
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.53173828125,
+        0.14111328125,
+        0.9677734375,
+        0.17138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999912693502477,
+        0.01000041557734016
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00"
+      ]
+    },
+    {
+      "Name": "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.6181640625,
+        0.2666015625,
+        0.88134765625,
+        0.2958984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000000032360401,
+        0.01000032040540405
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00"
+      ]
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.56689453125,
+        0.95361328125,
+        0.93310546875,
+        0.98388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999999499105183,
+        0.01000032654638866
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.56689453125,
+        0.95361328125,
+        0.93310546875,
+        0.98388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999996843647108,
+        0.010000323890930585
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.1171875,
+        0.9541015625,
+        0.38232421875,
+        0.9833984375
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000000668816622,
+        0.010000327504123885
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.04931640625,
+        0.89111328125,
+        0.4501953125,
+        0.92138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999918837602817,
+        0.010000401991835883
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.04248046875,
+        0.388671875,
+        0.45703125,
+        0.423828125
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999972094662024,
+        0.010000345630362173
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.04248046875,
+        0.388671875,
+        0.45703125,
+        0.423828125
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999973156864794,
+        0.010000346692563167
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.546875,
+        0.89111328125,
+        0.953125,
+        0.92138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999985726085125,
+        0.010000340354829274
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_02"
+      ]
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.546875,
+        0.89111328125,
+        0.953125,
+        0.92138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999983035206494,
+        0.010000337663950642
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_02"
+      ]
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.546875,
+        0.89111328125,
+        0.953125,
+        0.92138671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999918935524488,
+        0.010000409286377743
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02"
+      ]
+    },
+    {
+      "Name": "F04_DeepWestFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.5947265625,
+        0.388671875,
+        0.90478515625,
+        0.423828125
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999962604925028,
+        0.010000356608906469
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02"
+      ]
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.08544921875,
+        0.82861328125,
+        0.41455078125,
+        0.85888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999870031466046,
+        0.010000148182788465
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.08544921875,
+        0.82861328125,
+        0.41455078125,
+        0.85888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999870031466046,
+        0.010000148182788465
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.08544921875,
+        0.82861328125,
+        0.41455078125,
+        0.85888671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999817360545088,
+        0.010000201964853489
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.03369140625,
+        0.26611328125,
+        0.4658203125,
+        0.29638671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.00999976558877333,
+        0.010000251533559962
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.06103515625,
+        0.45361328125,
+        0.43896484375,
+        0.48388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.00999998701840693,
+        0.010000337964905459
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.06103515625,
+        0.45361328125,
+        0.43896484375,
+        0.48388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999985425131197,
+        0.010000336371629726
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_01"
+      ]
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.09814453125,
+        0.51611328125,
+        0.4013671875,
+        0.54638671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999958468097259,
+        0.010000364564385411
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.55810546875,
+        0.70361328125,
+        0.94189453125,
+        0.73388671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.00999991697719943,
+        0.010000405076111829
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.5048828125,
+        0.51953125,
+        0.99462890625,
+        0.54345703125
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999276465108065,
+        0.010000274174028878
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_00"
+      ]
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.5048828125,
+        0.51953125,
+        0.99462890625,
+        0.54345703125
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000044734727542,
+        0.010000080793147792
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_00"
+      ]
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_A",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.505859375,
+        0.45458984375,
+        0.994140625,
+        0.48291015625
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.009999129052302547,
+        0.010000422050803703
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    },
+    {
+      "Name": "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_B",
+      "ActualTriangles": 2,
+      "ActualUVCell": [
+        0.00537109375,
+        0.76611328125,
+        0.49462890625,
+        0.79638671875
+      ],
+      "ExactPackedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+      "ActualPlaneDistanceFromWallMinMax": [
+        0.010000031813887145,
+        0.010000091004244649
+      ],
+      "ActualAdjacentWallHeaderCandidates": [
+        "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_01"
+      ]
+    }
+  ],
+  "ActualSignAttachmentIssues": [],
+  "ActualNewArchitectureTriangles": 3808,
+  "ActualMaxIndividualNewMeshTriangles": 92,
+  "ActualWallPositiveWetBroadphaseCandidates": [],
+  "NeutralPhysicalSeatIssues": [],
+  "ActualNewWallSourceGeometryPassWithoutSeatQualification": true,
+  "NeutralSourceSeatAndCeilingStrictPass": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "OwnerVisualApprovalPending": true,
+  "NoStructuralEngineeringCertification": true,
+  "ExactEdgeRayMicroRetryToleranceStuds": 4.3e-05,
+  "Qualification": "Direct geometry checks only; actual new source walls all illustrative until approved. A fixed neutral partition must have actual neutral structural footing/roof contact independently of historical paid finish; decorative surface contact alone does not confer physical authority. Broadphase positive wet overlaps need explicit actual triangle review. Old protected route/side layout and native commissioning remain separate."
+}

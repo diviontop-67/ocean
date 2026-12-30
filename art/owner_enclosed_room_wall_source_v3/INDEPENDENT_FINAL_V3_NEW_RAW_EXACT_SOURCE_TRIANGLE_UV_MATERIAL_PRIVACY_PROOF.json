@@ -1,0 +1,228 @@
+{
+  "ActualNewOnlyMeshes": 107,
+  "ActualNewOnlyRawGroups": 10,
+  "ActualNewOnlyTriangles": 3808,
+  "ExactFinalV3SourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactOriginalRoundtripReceiptSHA256": "b4032fcece7ade2a332184625c0585fa5cabd53f04b80f9e407946d172db6cc3",
+  "ExactV3BindingsSHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+  "MaximumDirectRawUVResidual": 4.284083843231201e-08,
+  "MaximumDirectRawWorldVertexResidual": 3.6954879760742188e-06,
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoOriginalOwnerExteriorOrArchiveRawDuplication": true,
+  "NoSourcePrivateReferenceOrExternalURI": true,
+  "Pass": true,
+  "RawRows": [
+    {
+      "ActualMaterialModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "ActualSourceMeshes": 17,
+      "ActualTriangles": 1132,
+      "EmbeddedImages": [
+        {
+          "Bytes": 240615,
+          "Name": "EnclosedF01_LightFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "d6ad759d28196e69d281d6b3d57c5e111306bde03bdf63da3ee1967c148403d9"
+        },
+        {
+          "Bytes": 240611,
+          "Name": "EnclosedF01_DeepFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "4d63bbdab73dc7b4972d1ed06b4bb66a4f29fe6ff9122b5b3677a7bed01147cd"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "8403fd230817261323d01a83eea09a799029f3b35357b1034fa54ece2022e304",
+      "SourceRelativeFile": "raw_final_v3/F01_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "BLEND"
+      ],
+      "ActualSourceMeshes": 16,
+      "ActualTriangles": 32,
+      "EmbeddedImages": [
+        {
+          "Bytes": 184967,
+          "Name": "OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_RGBA",
+          "SHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "44e6847a21c5de5603d761049086467bbf992956ba5e3a34026fd1b03ed150bd",
+      "SourceRelativeFile": "raw_final_v3/F01_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "ActualSourceMeshes": 7,
+      "ActualTriangles": 452,
+      "EmbeddedImages": [
+        {
+          "Bytes": 239880,
+          "Name": "EnclosedF02_LightFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "5af5a501d2a9196662a036fa0ba594f8b4db77e9aa60d085ee915d778f696783"
+        },
+        {
+          "Bytes": 241316,
+          "Name": "EnclosedF02_DeepFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "e6b596b29dcd0e401e53c4e21ed9ec6347c85469631e92861520b303aa101581"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "3a8c9d0b5e105aca8476aba09104ae52a31c35b7b1976fd25d09b1c2f443125b",
+      "SourceRelativeFile": "raw_final_v3/F02_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "BLEND"
+      ],
+      "ActualSourceMeshes": 6,
+      "ActualTriangles": 12,
+      "EmbeddedImages": [
+        {
+          "Bytes": 184967,
+          "Name": "OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_RGBA",
+          "SHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "f789ebbf739877609c70b76665e87f5db910e47582d55042ae5086a75820e483",
+      "SourceRelativeFile": "raw_final_v3/F02_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "ActualSourceMeshes": 12,
+      "ActualTriangles": 768,
+      "EmbeddedImages": [
+        {
+          "Bytes": 240118,
+          "Name": "EnclosedF03_LightFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "89da1f6b9f650bec81f1f5d556d231c4231543bbbdff556b003698bbf57b84ef"
+        },
+        {
+          "Bytes": 241254,
+          "Name": "EnclosedF03_DeepFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "47321acae050e0e253c3711b0562006b8cabc38496b570787d63553552027de4"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "e5c0f35406d7d850f99f401d69efcddb3ff83434452da458c536f5d44f37796b",
+      "SourceRelativeFile": "raw_final_v3/F03_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "BLEND"
+      ],
+      "ActualSourceMeshes": 10,
+      "ActualTriangles": 20,
+      "EmbeddedImages": [
+        {
+          "Bytes": 184967,
+          "Name": "OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_RGBA",
+          "SHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "c0f609f9f186be3a964663fb0c40ed7baec8b1007d84fbd99617b42b0e8735b2",
+      "SourceRelativeFile": "raw_final_v3/F03_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "ActualSourceMeshes": 12,
+      "ActualTriangles": 768,
+      "EmbeddedImages": [
+        {
+          "Bytes": 240535,
+          "Name": "EnclosedF04_LightFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "eaa1216c5412faf88b5138ea1dcb3df170d985157f2336742bc5c6191f858e80"
+        },
+        {
+          "Bytes": 240548,
+          "Name": "EnclosedF04_DeepFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "86688c4293dca27b02bc00cb6ab7efbe4664702a84c4a32030d87054b502c6c1"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "1196899adca5cacfbe42ecb76e0fe8c3950088cf55b18984540824161839a150",
+      "SourceRelativeFile": "raw_final_v3/F04_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "BLEND"
+      ],
+      "ActualSourceMeshes": 10,
+      "ActualTriangles": 20,
+      "EmbeddedImages": [
+        {
+          "Bytes": 184967,
+          "Name": "OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_RGBA",
+          "SHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "595ba287eeca8d27b7bc1c1ccd7461972dc26aa5a7654efc5c8999ed77ad30e3",
+      "SourceRelativeFile": "raw_final_v3/F04_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "ActualSourceMeshes": 9,
+      "ActualTriangles": 588,
+      "EmbeddedImages": [
+        {
+          "Bytes": 241374,
+          "Name": "EnclosedF05_LightFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "c9da6496476d7cc0f02044eae7b6ff4c5b7ce2a41d969c07a8ef1c8000b38cb9"
+        },
+        {
+          "Bytes": 240915,
+          "Name": "EnclosedF05_DeepFacing_OriginalMarineMineral_Atlas512",
+          "SHA256": "54a68efcbaa5ea5b5a75e1b85cc173da7df62f7f7db6ebd707055d919f0e30cb"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "0016591be4932539538e50addb784e32220cc9013198863a3abed32d9037be32",
+      "SourceRelativeFile": "raw_final_v3/F05_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb"
+    },
+    {
+      "ActualMaterialModes": [
+        "BLEND"
+      ],
+      "ActualSourceMeshes": 8,
+      "ActualTriangles": 16,
+      "EmbeddedImages": [
+        {
+          "Bytes": 184967,
+          "Name": "OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_RGBA",
+          "SHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66"
+        }
+      ],
+      "NoExternalURIOrExtras": true,
+      "RawSHA256": "3a3a27c14bb0b14e83065614bea7eca87dc0be462f1774fa9fa833dd47324dd1",
+      "SourceRelativeFile": "raw_final_v3/F05_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb"
+    }
+  ],
+  "SourceOnly": true
+}

@@ -1,0 +1,742 @@
+{
+  "Schema": "ActualEnclosedModularRoomLiftDockAndPitProofV1",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "ExactMergedArchitectureSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactArchitectureBindingsSHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+  "ExactLiftSourceManifestSHA256": "2d6a344d71e235470ecff66d9561cd47ffe368701b7b125ce737fbea4eb4e988",
+  "ExactSharedLayoutSHA256": "7f9b5019961a83db9c3bd6ec474331dcaa855ca82c93772741e350b5ba9d2603",
+  "ExplicitHiddenArchivedPriorShowcaseMeshesExcluded": 2736,
+  "ActualConditionalGuardsNotExcluded": true,
+  "AllExact136NewlyArchivedPortalNodesExcluded": true,
+  "ActualSourceWholeStackBoundsXYZ": [
+    [
+      -76.45999908447266,
+      -0.8399999737739563,
+      -60.459999084472656
+    ],
+    [
+      76.45999908447266,
+      142.0800018310547,
+      60.459999084472656
+    ]
+  ],
+  "CandidateReserveXYZ": [
+    [
+      -80,
+      -1,
+      -64
+    ],
+    [
+      80,
+      145,
+      64
+    ]
+  ],
+  "ActualSourceObjectsOutsideCandidateReserve": [],
+  "ConservativeActualRoomTriangleCabinSweepCandidates": [],
+  "ActualPositiveAreaRoomCabinSweepIntrusions": [],
+  "ActualPitSeatSamples": 361,
+  "ActualPitSeatMissing": 0,
+  "ActualPitSeatMaximumGap": 1.907348634588857e-08,
+  "ActualBothLiftTiersWithSameCanonicalRoomPhysicalSource": [
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F01",
+      "DeckY": 0.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F01",
+      "DeckY": 0.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F02",
+      "DeckY": 24.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F02",
+      "DeckY": 24.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F03",
+      "DeckY": 50.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F03",
+      "DeckY": 50.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F04",
+      "DeckY": 78.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F04",
+      "DeckY": 78.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F05",
+      "DeckY": 110.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "Near",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F05",
+      "DeckY": 110.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F01",
+      "DeckY": 0.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F01",
+      "DeckY": 0.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F02",
+      "DeckY": 24.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F02",
+      "DeckY": 24.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F03",
+      "DeckY": 50.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F03",
+      "DeckY": 50.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F04",
+      "DeckY": 78.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F04",
+      "DeckY": 78.2
+    },
+    {
+      "Mode": "ClosedApproach",
+      "Samples": 2000,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 0,
+      "SeamExamples": [],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 108,
+      "ContinuousMinimumClearance": 3.1029991149902343,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F05",
+      "DeckY": 110.2
+    },
+    {
+      "Mode": "DockedOpen",
+      "Samples": 3975,
+      "MissingOutsideExactSeam": 0,
+      "MissingExamples": [],
+      "MeasuredIntentionalSeamRays": 25,
+      "SeamExamples": [
+        [
+          41.02215189873418,
+          -5.475
+        ],
+        [
+          41.018962287302685,
+          -3.9749999999999996
+        ],
+        [
+          41.018962287302685,
+          -6.975000000000001
+        ],
+        [
+          41.017405063291136,
+          -5.475
+        ],
+        [
+          41.017405063291136,
+          -2.8769237886466836
+        ],
+        [
+          41.017405063291136,
+          -8.073076211353316
+        ],
+        [
+          41.015810257575396,
+          -4.725
+        ],
+        [
+          41.015810257575396,
+          -6.2250000000000005
+        ]
+      ],
+      "HeadHits": 0,
+      "HeadExamples": [],
+      "ContinuousActualTriangleCylinderTests": 0,
+      "ContinuousMinimumClearance": null,
+      "Intrusions": [],
+      "IntrusionCount": 0,
+      "LiftTier": "LOD1",
+      "RoomPhysicalSourceTier": "ExactCanonicalArchitecture",
+      "Floor": "F05",
+      "DeckY": 110.2
+    }
+  ],
+  "TotalSupportHeadroomSamples": 59750,
+  "TotalContinuousTriangleChecks": 1080,
+  "AllSourceDockAndLandingGeometryPass": true,
+  "IntentionalPhysicalDockSeamStuds": 0.1,
+  "DockSeamNativeR15TraversalStillRequired": true,
+  "NoFarRoomVisualClaim": true,
+  "NoRuntimeOrActivation": true
+}

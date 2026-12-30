@@ -1,0 +1,1247 @@
+{
+  "Schema": "OwnerEnclosedRoomV3NewActualRawSourceExportAndFreshRoundTripProofV1",
+  "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactBindingSHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+  "SourceOnlyNoNativeOrEconomyActivation": true,
+  "AllPriorRawSourceAssetsExcludedFromNewExport": true,
+  "ActualNewOnlySharedNearFarRawCount": 10,
+  "ActualExportedNewMeshCount": 107,
+  "ActualExportedNewTriangles": 3808,
+  "OriginalPrintedAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+  "NoHistoricalSourceOrOriginalOwnerExteriorRawDuplication": true,
+  "PhysicalWallMeshSourceOnlyNativeCollisionCommissioningRequired": true,
+  "RawGroups": [
+    {
+      "FloorIndex": 1,
+      "SourceRole": "OpaqueNeutralWallStructure",
+      "File": "raw_final_v3/F01_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "8403fd230817261323d01a83eea09a799029f3b35357b1034fa54ece2022e304",
+      "Bytes": 582136,
+      "ActualNodeNames": [
+        "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_00",
+        "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_01",
+        "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_02",
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_00",
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_01",
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_02",
+        "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_03",
+        "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_02",
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_00",
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_01",
+        "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_02"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": false,
+      "ActualTriangles": 1132
+    },
+    {
+      "FloorIndex": 1,
+      "SourceRole": "PrintedSignsVisualOnly",
+      "File": "raw_final_v3/F01_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "44e6847a21c5de5603d761049086467bbf992956ba5e3a34026fd1b03ed150bd",
+      "Bytes": 200852,
+      "ActualNodeNames": [
+        "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_A",
+        "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_B",
+        "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_A",
+        "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_B",
+        "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_A",
+        "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_B",
+        "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_A",
+        "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_B",
+        "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_A",
+        "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_B",
+        "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_A",
+        "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_B",
+        "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_A",
+        "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_B",
+        "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_A",
+        "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_B"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": true,
+      "ActualTriangles": 32
+    },
+    {
+      "FloorIndex": 2,
+      "SourceRole": "OpaqueNeutralWallStructure",
+      "File": "raw_final_v3/F02_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "3a8c9d0b5e105aca8476aba09104ae52a31c35b7b1976fd25d09b1c2f443125b",
+      "Bytes": 523692,
+      "ActualNodeNames": [
+        "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_02",
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_00",
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_01",
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_02",
+        "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_03"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": false,
+      "ActualTriangles": 452
+    },
+    {
+      "FloorIndex": 2,
+      "SourceRole": "PrintedSignsVisualOnly",
+      "File": "raw_final_v3/F02_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "f789ebbf739877609c70b76665e87f5db910e47582d55042ae5086a75820e483",
+      "Bytes": 192000,
+      "ActualNodeNames": [
+        "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_A",
+        "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_B",
+        "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_A",
+        "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_B",
+        "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_A",
+        "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_B"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": true,
+      "ActualTriangles": 12
+    },
+    {
+      "FloorIndex": 3,
+      "SourceRole": "OpaqueNeutralWallStructure",
+      "File": "raw_final_v3/F03_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "e5c0f35406d7d850f99f401d69efcddb3ff83434452da458c536f5d44f37796b",
+      "Bytes": 551808,
+      "ActualNodeNames": [
+        "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_00",
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_01",
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_02",
+        "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_03",
+        "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_00",
+        "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_01",
+        "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_02"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": false,
+      "ActualTriangles": 768
+    },
+    {
+      "FloorIndex": 3,
+      "SourceRole": "PrintedSignsVisualOnly",
+      "File": "raw_final_v3/F03_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "c0f609f9f186be3a964663fb0c40ed7baec8b1007d84fbd99617b42b0e8735b2",
+      "Bytes": 196120,
+      "ActualNodeNames": [
+        "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_A",
+        "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_B",
+        "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_A",
+        "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_B",
+        "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_A",
+        "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_B",
+        "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_A",
+        "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_B",
+        "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_A",
+        "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_B"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": true,
+      "ActualTriangles": 20
+    },
+    {
+      "FloorIndex": 4,
+      "SourceRole": "OpaqueNeutralWallStructure",
+      "File": "raw_final_v3/F04_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "1196899adca5cacfbe42ecb76e0fe8c3950088cf55b18984540824161839a150",
+      "Bytes": 551472,
+      "ActualNodeNames": [
+        "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_00",
+        "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_01",
+        "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_02",
+        "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_00",
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_01",
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_02",
+        "F04_DeepWestFullDivider_ActualSupportedDoorHeader_03"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": false,
+      "ActualTriangles": 768
+    },
+    {
+      "FloorIndex": 4,
+      "SourceRole": "PrintedSignsVisualOnly",
+      "File": "raw_final_v3/F04_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "595ba287eeca8d27b7bc1c1ccd7461972dc26aa5a7654efc5c8999ed77ad30e3",
+      "Bytes": 196068,
+      "ActualNodeNames": [
+        "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_A",
+        "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_B",
+        "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_A",
+        "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_B",
+        "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_A",
+        "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_B",
+        "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_A",
+        "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_B",
+        "F04_DeepWestFullDivider_IntegratedRoomIdentity_A",
+        "F04_DeepWestFullDivider_IntegratedRoomIdentity_B"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": true,
+      "ActualTriangles": 20
+    },
+    {
+      "FloorIndex": 5,
+      "SourceRole": "OpaqueNeutralWallStructure",
+      "File": "raw_final_v3/F05_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "0016591be4932539538e50addb784e32220cc9013198863a3abed32d9037be32",
+      "Bytes": 537472,
+      "ActualNodeNames": [
+        "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_00",
+        "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_01",
+        "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_00",
+        "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+        "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_00",
+        "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_01",
+        "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_02"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": false,
+      "ActualTriangles": 588
+    },
+    {
+      "FloorIndex": 5,
+      "SourceRole": "PrintedSignsVisualOnly",
+      "File": "raw_final_v3/F05_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "3a3a27c14bb0b14e83065614bea7eca87dc0be462f1774fa9fa833dd47324dd1",
+      "Bytes": 194216,
+      "ActualNodeNames": [
+        "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_A",
+        "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_B",
+        "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_A",
+        "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_B",
+        "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_A",
+        "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_B",
+        "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_A",
+        "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_B"
+      ],
+      "ActualSourceOnlySharedNearFarNoDuplicateRaw": true,
+      "NoNativeAssetIdentityOrActivation": true,
+      "NoPhysicsFromPrintedSigns": true,
+      "ActualTriangles": 16
+    }
+  ],
+  "ActualFreshReimportProof": [
+    {
+      "File": "raw_final_v3/F01_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 17,
+      "ActualXYZMaxError": 0.0,
+      "ActualUVMaxError": 3.632158041000366e-08,
+      "ActualEmbeddedImages": 2,
+      "ActualMaterialAlphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.5390257835388184e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.5390257835388184e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.632158041000366e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.632158041000366e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_02",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.632158041000366e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_03",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.5390257835388184e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.5390257835388184e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_02",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 3.5390257835388184e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F01_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 16,
+      "ActualXYZMaxError": 1.9073486328125e-06,
+      "ActualUVMaxError": 0.0,
+      "ActualEmbeddedImages": 1,
+      "ActualMaterialAlphaModes": [
+        "BLEND"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_A",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_B",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_A",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_A",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F02_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 7,
+      "ActualXYZMaxError": 0.0,
+      "ActualUVMaxError": 4.284083843231201e-08,
+      "ActualEmbeddedImages": 2,
+      "ActualMaterialAlphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 4.284083843231201e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 4.284083843231201e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_02",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 4.284083843231201e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_03",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F02_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 6,
+      "ActualXYZMaxError": 4.76837158203125e-07,
+      "ActualUVMaxError": 0.0,
+      "ActualEmbeddedImages": 1,
+      "ActualMaterialAlphaModes": [
+        "BLEND"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F03_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 12,
+      "ActualXYZMaxError": 0.0,
+      "ActualUVMaxError": 2.9802322387695312e-08,
+      "ActualEmbeddedImages": 2,
+      "ActualMaterialAlphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_03",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F03_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 10,
+      "ActualXYZMaxError": 9.5367431640625e-07,
+      "ActualUVMaxError": 0.0,
+      "ActualEmbeddedImages": 1,
+      "ActualMaterialAlphaModes": [
+        "BLEND"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F04_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 12,
+      "ActualXYZMaxError": 0.0,
+      "ActualUVMaxError": 2.9802322387695312e-08,
+      "ActualEmbeddedImages": 2,
+      "ActualMaterialAlphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_03",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F04_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 10,
+      "ActualXYZMaxError": 1.9073486328125e-06,
+      "ActualUVMaxError": 0.0,
+      "ActualEmbeddedImages": 1,
+      "ActualMaterialAlphaModes": [
+        "BLEND"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_A",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 9.5367431640625e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F04_DeepWestFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F05_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 9,
+      "ActualXYZMaxError": 0.0,
+      "ActualUVMaxError": 2.9802322387695312e-08,
+      "ActualEmbeddedImages": 2,
+      "ActualMaterialAlphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_00",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+          "ActualTriangles": 92,
+          "XYZError": 0.0,
+          "UVError": 2.9802322387695312e-08,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_00",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_01",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_02",
+          "ActualTriangles": 44,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": true
+        }
+      ]
+    },
+    {
+      "File": "raw_final_v3/F05_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "ActualRoundTripSourceNodeCount": 8,
+      "ActualXYZMaxError": 1.9073486328125e-06,
+      "ActualUVMaxError": 0.0,
+      "ActualEmbeddedImages": 1,
+      "ActualMaterialAlphaModes": [
+        "BLEND"
+      ],
+      "Nodes": [
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_A",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_B",
+          "ActualTriangles": 2,
+          "XYZError": 0.0,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_A",
+          "ActualTriangles": 2,
+          "XYZError": 4.76837158203125e-07,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        },
+        {
+          "ActualNodeName": "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_B",
+          "ActualTriangles": 2,
+          "XYZError": 1.9073486328125e-06,
+          "UVError": 0.0,
+          "NoDegenerateTriangles": true,
+          "ClosedWeldedManifoldIfOpaque": false
+        }
+      ]
+    }
+  ],
+  "Issues": [],
+  "Pass": true
+}

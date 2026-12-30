@@ -1,0 +1,2507 @@
+{
+  "ActualSmallMassGrams": 1500,
+  "CanonicalOrdinaryFixtureSpeciesId": "PEBBLEFIN",
+  "CanonicalStarterTank": "TankStarterA",
+  "ExactCatalogEditionSHA256": "8f8c019e49eb1458316e1ca3eee775b2d0e85d8e33ed2e3ab22bce6f6c06a12b",
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoNewPriceOrGrant": true,
+  "PrivateCoreCoinBudget": 90,
+  "PrivateCoreRows": [
+    {
+      "Id": "StarterHall:Bay:01_02:Foundation",
+      "Index": 849,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "FoundationSlab",
+        "Id": "StarterHall:Bay:01_02:Foundation",
+        "RequiresAll": {},
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:Foundation",
+      "Index": 865,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "FoundationSlab",
+        "Id": "StarterHall:Bay:02_01:Foundation",
+        "RequiresAll": {},
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:Foundation",
+      "Index": 873,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "FoundationSlab",
+        "Id": "StarterHall:Bay:02_02:Foundation",
+        "RequiresAll": {},
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:01",
+      "Index": 861,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:01",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:02",
+      "Index": 862,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:02",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:03",
+      "Index": 863,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:03",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:04",
+      "Index": 864,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:04",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:FloorTile:01",
+      "Index": 869,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_02:FloorTile:01",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:FloorTile:03",
+      "Index": 871,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_02:FloorTile:03",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:BasePlate",
+      "Index": 390,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankBasePlate",
+        "Id": "Exhibit:TankStarterA:BasePlate",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:FloorTile:01",
+          "StarterHall:Bay:02_01:FloorTile:02",
+          "StarterHall:Bay:02_01:FloorTile:03",
+          "StarterHall:Bay:02_01:FloorTile:04",
+          "StarterHall:Bay:02_01:Foundation",
+          "StarterHall:Bay:02_02:FloorTile:01",
+          "StarterHall:Bay:02_02:FloorTile:03",
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Pedestal",
+      "Index": 411,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankPedestal",
+        "Id": "Exhibit:TankStarterA:Pedestal",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:BasePlate"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:LifeSupport",
+      "Index": 403,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualVisibleTankLifeSupport",
+        "Id": "Exhibit:TankStarterA:LifeSupport",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Pedestal"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:LowerFrame",
+      "Index": 409,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankLowerFrame",
+        "Id": "Exhibit:TankStarterA:LowerFrame",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Pedestal"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:01",
+      "Index": 414,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:01",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:03",
+      "Index": 416,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:03",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:01",
+      "Index": 391,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:01",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:02",
+      "Index": 392,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:02",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:03",
+      "Index": 393,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:03",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:04",
+      "Index": 394,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:04",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:05",
+      "Index": 395,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:05",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:06",
+      "Index": 396,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:06",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:07",
+      "Index": 397,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:07",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:08",
+      "Index": 398,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:08",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:UpperFrame",
+      "Index": 418,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankUpperFrame",
+        "Id": "Exhibit:TankStarterA:UpperFrame",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Glass:01",
+          "Exhibit:TankStarterA:Glass:02",
+          "Exhibit:TankStarterA:Glass:03",
+          "Exhibit:TankStarterA:Glass:04",
+          "Exhibit:TankStarterA:Glass:05",
+          "Exhibit:TankStarterA:Glass:06",
+          "Exhibit:TankStarterA:Glass:07",
+          "Exhibit:TankStarterA:Glass:08",
+          "Exhibit:TankStarterA:LowerFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:02",
+      "Index": 415,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:02",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:UpperFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:04",
+      "Index": 417,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:04",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:UpperFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:WaterFill",
+      "Index": 420,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWaterPresentation",
+        "Id": "Exhibit:TankStarterA:WaterFill",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Glass:01",
+          "Exhibit:TankStarterA:Glass:02",
+          "Exhibit:TankStarterA:Glass:03",
+          "Exhibit:TankStarterA:Glass:04",
+          "Exhibit:TankStarterA:Glass:05",
+          "Exhibit:TankStarterA:Glass:06",
+          "Exhibit:TankStarterA:Glass:07",
+          "Exhibit:TankStarterA:Glass:08",
+          "Exhibit:TankStarterA:LifeSupport",
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:02",
+          "Exhibit:TankStarterA:Support:03",
+          "Exhibit:TankStarterA:Support:04",
+          "Exhibit:TankStarterA:UpperFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    }
+  ],
+  "PublicAdditionalCoinBudget": 90,
+  "PublicCoreRows": [
+    {
+      "Id": "StarterHall:Bay:01_02:Foundation",
+      "Index": 849,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "FoundationSlab",
+        "Id": "StarterHall:Bay:01_02:Foundation",
+        "RequiresAll": {},
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:Foundation",
+      "Index": 865,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "FoundationSlab",
+        "Id": "StarterHall:Bay:02_01:Foundation",
+        "RequiresAll": {},
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:Foundation",
+      "Index": 873,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "FoundationSlab",
+        "Id": "StarterHall:Bay:02_02:Foundation",
+        "RequiresAll": {},
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Portal:Entry:Frame",
+      "Index": 485,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualPortalFrame",
+        "Id": "Portal:Entry:Frame",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "StarterHall:Bay:01_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:-12.0000:-5.0000",
+      "Index": 593,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:-12.0000:-5.0000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ApexHall:Bay:01_01:Foundation",
+            "RiverGallery:Bay:01_02:Foundation",
+            "StarterHall:Bay:02_01:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ApexHall",
+          "RiverGallery",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:-15.0000:-5.0000",
+      "Index": 596,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:-15.0000:-5.0000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ReefWing:Bay:02_02:Foundation",
+            "RiverGallery:Bay:01_02:Foundation",
+            "StarterHall:Bay:02_01:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ReefWing",
+          "RiverGallery",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:-2.9100:-5.0000",
+      "Index": 598,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:-2.9100:-5.0000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ApexHall:Bay:01_01:Foundation",
+            "StarterHall:Bay:02_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:-4.1100:-33.8500",
+      "Index": 608,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:-4.1100:-33.8500",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "StarterHall:Bay:01_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:-5.0000:-33.8500",
+      "Index": 609,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:-5.0000:-33.8500",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "StarterHall:Bay:01_01:Foundation",
+            "StarterHall:Bay:01_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:-5.0000:-5.0000",
+      "Index": 610,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:-5.0000:-5.0000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ApexHall:Bay:01_01:Foundation",
+            "StarterHall:Bay:02_01:Foundation",
+            "StarterHall:Bay:02_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:2.9100:-5.0000",
+      "Index": 619,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:2.9100:-5.0000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ApexHall:Bay:01_02:Foundation",
+            "StarterHall:Bay:02_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:4.1100:-33.8500",
+      "Index": 629,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:4.1100:-33.8500",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "StarterHall:Bay:01_02:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:5.0000:-33.8500",
+      "Index": 630,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:5.0000:-33.8500",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "StarterHall:Bay:01_02:Foundation",
+            "StarterHall:Bay:01_03:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:h:5.0000:-5.0000",
+      "Index": 631,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:h:5.0000:-5.0000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ApexHall:Bay:01_02:Foundation",
+            "StarterHall:Bay:02_02:Foundation",
+            "StarterHall:Bay:02_03:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:v:-15.0000:-10.6000",
+      "Index": 641,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:v:-15.0000:-10.6000",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ReefWing:Bay:02_02:Foundation",
+            "StarterHall:Bay:02_01:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:v:-15.0000:-16.0900",
+      "Index": 642,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:v:-15.0000:-16.0900",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ReefWing:Bay:02_02:Foundation",
+            "StarterHall:Bay:02_01:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Post:v:-15.0000:-5.1100",
+      "Index": 646,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualStructuralPost",
+        "Id": "Shell:Post:v:-15.0000:-5.1100",
+        "RequiresAll": {},
+        "RequiresAnyGroups": [
+          [
+            "ReefWing:Bay:02_02:Foundation",
+            "StarterHall:Bay:02_01:Foundation"
+          ]
+        ],
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:FloorTile:01",
+      "Index": 845,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:01_02:FloorTile:01",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:FloorTile:02",
+      "Index": 846,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:01_02:FloorTile:02",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:FloorTile:03",
+      "Index": 847,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:01_02:FloorTile:03",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:FloorTile:04",
+      "Index": 848,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:01_02:FloorTile:04",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:RoofFrame",
+      "Index": 851,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "OverheadFrameSection",
+        "Id": "StarterHall:Bay:01_02:RoofFrame",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:Foundation",
+          "Portal:Entry:Frame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:01",
+      "Index": 861,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:01",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:02",
+      "Index": 862,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:02",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:03",
+      "Index": 863,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:03",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:FloorTile:04",
+      "Index": 864,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_01:FloorTile:04",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:FloorTile:01",
+      "Index": 869,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_02:FloorTile:01",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:FloorTile:02",
+      "Index": 870,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_02:FloorTile:02",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:FloorTile:03",
+      "Index": 871,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_02:FloorTile:03",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:FloorTile:04",
+      "Index": 872,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 1,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualFloorTile",
+        "Id": "StarterHall:Bay:02_02:FloorTile:04",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:BasePlate",
+      "Index": 390,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankBasePlate",
+        "Id": "Exhibit:TankStarterA:BasePlate",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:FloorTile:01",
+          "StarterHall:Bay:02_01:FloorTile:02",
+          "StarterHall:Bay:02_01:FloorTile:03",
+          "StarterHall:Bay:02_01:FloorTile:04",
+          "StarterHall:Bay:02_01:Foundation",
+          "StarterHall:Bay:02_02:FloorTile:01",
+          "StarterHall:Bay:02_02:FloorTile:03",
+          "StarterHall:Bay:02_02:Foundation"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Portal:Entry:LeftDoorLeaf",
+      "Index": 486,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualSlidingDoorLeaf",
+        "Id": "Portal:Entry:LeftDoorLeaf",
+        "RequiresAll": [
+          "Portal:Entry:Frame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Portal:Entry:RightDoorLeaf",
+      "Index": 487,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualSlidingDoorLeaf",
+        "Id": "Portal:Entry:RightDoorLeaf",
+        "RequiresAll": [
+          "Portal:Entry:Frame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:006:HeaderBeam",
+      "Index": 693,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:006:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:h:-4.1100:-33.8500",
+          "Shell:Post:h:-5.0000:-33.8500"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:007:HeaderBeam",
+      "Index": 695,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:007:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:h:4.1100:-33.8500",
+          "Shell:Post:h:5.0000:-33.8500"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:047:HeaderBeam",
+      "Index": 775,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:047:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:h:-12.0000:-5.0000",
+          "Shell:Post:h:-15.0000:-5.0000"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "RiverGallery",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:048:HeaderBeam",
+      "Index": 777,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:048:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:h:-12.0000:-5.0000",
+          "Shell:Post:h:-5.0000:-5.0000"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:RoofFrame",
+      "Index": 867,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "OverheadFrameSection",
+        "Id": "StarterHall:Bay:02_01:RoofFrame",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:Foundation",
+          "Shell:Span:048:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:049:HeaderBeam",
+      "Index": 779,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:049:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:h:-2.9100:-5.0000",
+          "Shell:Post:h:-5.0000:-5.0000"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:050:HeaderBeam",
+      "Index": 781,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:050:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:h:2.9100:-5.0000",
+          "Shell:Post:h:5.0000:-5.0000"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:RoofFrame",
+      "Index": 875,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 1,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "OverheadFrameSection",
+        "Id": "StarterHall:Bay:02_02:RoofFrame",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:Foundation",
+          "Shell:Span:050:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:057:HeaderBeam",
+      "Index": 795,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:057:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:v:-15.0000:-10.6000",
+          "Shell:Post:v:-15.0000:-16.0900"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:058:HeaderBeam",
+      "Index": 797,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWallBeam",
+        "Id": "Shell:Span:058:HeaderBeam",
+        "RequiresAll": [
+          "Shell:Post:v:-15.0000:-10.6000",
+          "Shell:Post:v:-15.0000:-5.1100"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:RoofSection",
+      "Index": 852,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "RoofCladdingSection",
+        "Id": "StarterHall:Bay:01_02:RoofSection",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:RoofFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:RoofSection",
+      "Index": 868,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "RoofCladdingSection",
+        "Id": "StarterHall:Bay:02_01:RoofSection",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:RoofFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:RoofSection",
+      "Index": 876,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 1,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "RoofCladdingSection",
+        "Id": "StarterHall:Bay:02_02:RoofSection",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:RoofFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Pedestal",
+      "Index": 411,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankPedestal",
+        "Id": "Exhibit:TankStarterA:Pedestal",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:BasePlate"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Shell:Span:006:WallPanel",
+      "Index": 694,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:006:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:006:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:007:WallPanel",
+      "Index": 696,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:007:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:007:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:047:WallPanel",
+      "Index": 776,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:047:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:047:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "RiverGallery",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:048:WallPanel",
+      "Index": 778,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:048:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:048:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:049:WallPanel",
+      "Index": 780,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:049:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:049:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:050:WallPanel",
+      "Index": 782,
+      "Price": {
+        "BossCredit": 1,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": true,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:050:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:050:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ApexHall",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:057:WallPanel",
+      "Index": 796,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:057:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:057:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Shell:Span:058:WallPanel",
+      "Index": 798,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualOpaqueWallPanel",
+        "Id": "Shell:Span:058:WallPanel",
+        "RequiresAll": [
+          "Shell:Span:058:HeaderBeam"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "ReefWing",
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:01_02:LightFixture",
+      "Index": 850,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualCeilingLight",
+        "Id": "StarterHall:Bay:01_02:LightFixture",
+        "RequiresAll": [
+          "StarterHall:Bay:01_02:RoofSection"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_01:LightFixture",
+      "Index": 866,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 2,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualCeilingLight",
+        "Id": "StarterHall:Bay:02_01:LightFixture",
+        "RequiresAll": [
+          "StarterHall:Bay:02_01:RoofSection"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "StarterHall:Bay:02_02:LightFixture",
+      "Index": 874,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 1,
+        "Group": "StarterPublicAdditional"
+      },
+      "PrivateCore": false,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualCeilingLight",
+        "Id": "StarterHall:Bay:02_02:LightFixture",
+        "RequiresAll": [
+          "StarterHall:Bay:02_02:RoofSection"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ]
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:LifeSupport",
+      "Index": 403,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualVisibleTankLifeSupport",
+        "Id": "Exhibit:TankStarterA:LifeSupport",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Pedestal"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:LowerFrame",
+      "Index": 409,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankLowerFrame",
+        "Id": "Exhibit:TankStarterA:LowerFrame",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Pedestal"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:01",
+      "Index": 414,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:01",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:03",
+      "Index": 416,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:03",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:01",
+      "Index": 391,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:01",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:02",
+      "Index": 392,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:02",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:03",
+      "Index": 393,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:03",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:04",
+      "Index": 394,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:04",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:05",
+      "Index": 395,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:05",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:06",
+      "Index": 396,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:06",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:07",
+      "Index": 397,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:07",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Glass:08",
+      "Index": 398,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 4,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankGlassPanel",
+        "Id": "Exhibit:TankStarterA:Glass:08",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:03"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:UpperFrame",
+      "Index": 418,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankUpperFrame",
+        "Id": "Exhibit:TankStarterA:UpperFrame",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Glass:01",
+          "Exhibit:TankStarterA:Glass:02",
+          "Exhibit:TankStarterA:Glass:03",
+          "Exhibit:TankStarterA:Glass:04",
+          "Exhibit:TankStarterA:Glass:05",
+          "Exhibit:TankStarterA:Glass:06",
+          "Exhibit:TankStarterA:Glass:07",
+          "Exhibit:TankStarterA:Glass:08",
+          "Exhibit:TankStarterA:LowerFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:02",
+      "Index": 415,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:02",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:UpperFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:Support:04",
+      "Index": 417,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualTankSupport",
+        "Id": "Exhibit:TankStarterA:Support:04",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:UpperFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    },
+    {
+      "Id": "Exhibit:TankStarterA:WaterFill",
+      "Index": 420,
+      "Price": {
+        "BossCredit": 0,
+        "Coins": 3,
+        "Group": "StarterPrivateCore"
+      },
+      "PrivateCore": true,
+      "Row": {
+        "Apex": false,
+        "BudgetGroup": "StarterHall",
+        "Category": "IndividualWaterPresentation",
+        "Id": "Exhibit:TankStarterA:WaterFill",
+        "RequiresAll": [
+          "Exhibit:TankStarterA:Glass:01",
+          "Exhibit:TankStarterA:Glass:02",
+          "Exhibit:TankStarterA:Glass:03",
+          "Exhibit:TankStarterA:Glass:04",
+          "Exhibit:TankStarterA:Glass:05",
+          "Exhibit:TankStarterA:Glass:06",
+          "Exhibit:TankStarterA:Glass:07",
+          "Exhibit:TankStarterA:Glass:08",
+          "Exhibit:TankStarterA:LifeSupport",
+          "Exhibit:TankStarterA:LowerFrame",
+          "Exhibit:TankStarterA:Support:01",
+          "Exhibit:TankStarterA:Support:02",
+          "Exhibit:TankStarterA:Support:03",
+          "Exhibit:TankStarterA:Support:04",
+          "Exhibit:TankStarterA:UpperFrame"
+        ],
+        "RequiresAnyGroups": {},
+        "Rooms": [
+          "StarterHall"
+        ],
+        "TankId": "TankStarterA"
+      }
+    }
+  ],
+  "SourceOnly": true
+}

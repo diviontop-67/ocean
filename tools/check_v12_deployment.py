@@ -26,7 +26,8 @@ SERVER_AUTHORITY = {
     # ship the dormant ~1.7 MB authored geometry package to mobile clients.
     "overhaul_world": {"VisitorAvatarFactory", "OceanStaticArtAdmission", "OceanStaticArtManifest", "TerrainAdmission", "TerrainConvexRules",
                        "TerrainPlacementValidator", "TerrainGeometryIndex", "TerrainChunkManifest",
-                       "TerrainDataLoader", "OwnerTidelightProtectedVisitorGraphData", "OwnerTidelightVisitorTourPolicy"} |
+                       "TerrainDataLoader", "OwnerTidelightProtectedVisitorGraphData", "OwnerTidelightVisitorTourPolicy",
+                       "VisitorNativeRosterAdmission", "VisitorNativeRosterSourceData"} |
         {f"TerrainConvexPage{i:02d}" for i in range(1, 15)} |
         {f"TerrainArt{tier}_{region}" for tier in ("Near", "LOD1") for region in
          ("Sunlit_and_Apron", "Rootmaze", "DeepGrotto", "SaltglassReach")},

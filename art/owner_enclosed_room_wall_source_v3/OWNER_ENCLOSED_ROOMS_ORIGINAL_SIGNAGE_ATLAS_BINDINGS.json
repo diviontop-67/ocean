@@ -1,0 +1,418 @@
+{
+  "Schema": "OriginalRoomWayfindingTypographyAtlasV1",
+  "ExactAtlasSHA256": "4fb49dd29ac8b8d82caf4e25b3f9abb9c994af52ef39cd62b7a15a3a20fa4d66",
+  "Dimensions": [
+    2048,
+    2048
+  ],
+  "ExactOriginalSourceTexts": {
+    "BRINE ENTRY": {
+      "CellUV": [
+        0.1171875,
+        0.9541015625,
+        0.38232421875,
+        0.9833984375
+      ],
+      "TightGlyphPixelRect": [
+        240,
+        34,
+        783,
+        94
+      ]
+    },
+    "BRINE SALTWATER": {
+      "CellUV": [
+        0.56689453125,
+        0.95361328125,
+        0.93310546875,
+        0.98388671875
+      ],
+      "TightGlyphPixelRect": [
+        1161,
+        33,
+        1911,
+        95
+      ]
+    },
+    "BRINE \u2022 SALTWATER": {
+      "CellUV": [
+        0.04931640625,
+        0.89111328125,
+        0.4501953125,
+        0.92138671875
+      ],
+      "TightGlyphPixelRect": [
+        101,
+        161,
+        922,
+        223
+      ]
+    },
+    "DEEP OBSERVATORY": {
+      "CellUV": [
+        0.546875,
+        0.89111328125,
+        0.953125,
+        0.92138671875
+      ],
+      "TightGlyphPixelRect": [
+        1120,
+        161,
+        1952,
+        223
+      ]
+    },
+    "DEEP RESEARCH": {
+      "CellUV": [
+        0.08544921875,
+        0.82861328125,
+        0.41455078125,
+        0.85888671875
+      ],
+      "TightGlyphPixelRect": [
+        175,
+        289,
+        849,
+        351
+      ]
+    },
+    "DISCOVERY": {
+      "CellUV": [
+        0.6357421875,
+        0.82861328125,
+        0.8642578125,
+        0.85888671875
+      ],
+      "TightGlyphPixelRect": [
+        1302,
+        289,
+        1770,
+        351
+      ]
+    },
+    "EXIT & RETURN GALLERY": {
+      "CellUV": [
+        0.00537109375,
+        0.76611328125,
+        0.49462890625,
+        0.79638671875
+      ],
+      "TightGlyphPixelRect": [
+        11,
+        417,
+        1013,
+        479
+      ]
+    },
+    "FRESHWATER DISCOVERY": {
+      "CellUV": [
+        0.5068359375,
+        0.7666015625,
+        0.9931640625,
+        0.7958984375
+      ],
+      "TightGlyphPixelRect": [
+        1038,
+        418,
+        2034,
+        478
+      ]
+    },
+    "FRESHWATER LEARNING": {
+      "CellUV": [
+        0.0078125,
+        0.70361328125,
+        0.4921875,
+        0.73388671875
+      ],
+      "TightGlyphPixelRect": [
+        16,
+        545,
+        1008,
+        607
+      ]
+    },
+    "GRAND PANORAMA": {
+      "CellUV": [
+        0.55810546875,
+        0.70361328125,
+        0.94189453125,
+        0.73388671875
+      ],
+      "TightGlyphPixelRect": [
+        1143,
+        545,
+        1929,
+        607
+      ]
+    },
+    "HARBOR DISCOVERY": {
+      "CellUV": [
+        0.0458984375,
+        0.64111328125,
+        0.4541015625,
+        0.67138671875
+      ],
+      "TightGlyphPixelRect": [
+        94,
+        673,
+        930,
+        735
+      ]
+    },
+    "HARBOR LAGOON": {
+      "CellUV": [
+        0.57421875,
+        0.64111328125,
+        0.92529296875,
+        0.67138671875
+      ],
+      "TightGlyphPixelRect": [
+        1176,
+        673,
+        1895,
+        735
+      ]
+    },
+    "NURSERY & LEARNING": {
+      "CellUV": [
+        0.02734375,
+        0.57861328125,
+        0.47265625,
+        0.60888671875
+      ],
+      "TightGlyphPixelRect": [
+        56,
+        801,
+        968,
+        863
+      ]
+    },
+    "NURSERY OBSERVATION": {
+      "CellUV": [
+        0.509765625,
+        0.57861328125,
+        0.98974609375,
+        0.60888671875
+      ],
+      "TightGlyphPixelRect": [
+        1044,
+        801,
+        2027,
+        863
+      ]
+    },
+    "OCEAN CROWN": {
+      "CellUV": [
+        0.09814453125,
+        0.51611328125,
+        0.4013671875,
+        0.54638671875
+      ],
+      "TightGlyphPixelRect": [
+        201,
+        929,
+        822,
+        991
+      ]
+    },
+    "OCEAN CROWN RETURN GALLERY": {
+      "CellUV": [
+        0.5048828125,
+        0.51953125,
+        0.99462890625,
+        0.54345703125
+      ],
+      "TightGlyphPixelRect": [
+        1034,
+        935,
+        2037,
+        984
+      ]
+    },
+    "OCEAN PANORAMA": {
+      "CellUV": [
+        0.06103515625,
+        0.45361328125,
+        0.43896484375,
+        0.48388671875
+      ],
+      "TightGlyphPixelRect": [
+        125,
+        1057,
+        899,
+        1119
+      ]
+    },
+    "PANORAMIC OBSERVATION": {
+      "CellUV": [
+        0.505859375,
+        0.45458984375,
+        0.994140625,
+        0.48291015625
+      ],
+      "TightGlyphPixelRect": [
+        1036,
+        1059,
+        2036,
+        1117
+      ]
+    },
+    "QUIET OBSERVATION": {
+      "CellUV": [
+        0.04248046875,
+        0.388671875,
+        0.45703125,
+        0.423828125
+      ],
+      "TightGlyphPixelRect": [
+        87,
+        1180,
+        936,
+        1252
+      ]
+    },
+    "QUIET VIEWING": {
+      "CellUV": [
+        0.5947265625,
+        0.388671875,
+        0.90478515625,
+        0.423828125
+      ],
+      "TightGlyphPixelRect": [
+        1218,
+        1180,
+        1853,
+        1252
+      ]
+    },
+    "REEF ECOLOGY": {
+      "CellUV": [
+        0.10009765625,
+        0.32861328125,
+        0.39990234375,
+        0.35888671875
+      ],
+      "TightGlyphPixelRect": [
+        205,
+        1313,
+        819,
+        1375
+      ]
+    },
+    "REEF ECOSYSTEMS": {
+      "CellUV": [
+        0.56005859375,
+        0.32861328125,
+        0.939453125,
+        0.35888671875
+      ],
+      "TightGlyphPixelRect": [
+        1147,
+        1313,
+        1924,
+        1375
+      ]
+    },
+    "RESEARCH & SPECIES": {
+      "CellUV": [
+        0.03369140625,
+        0.26611328125,
+        0.4658203125,
+        0.29638671875
+      ],
+      "TightGlyphPixelRect": [
+        69,
+        1441,
+        954,
+        1503
+      ]
+    },
+    "RIVER ENTRY": {
+      "CellUV": [
+        0.6181640625,
+        0.2666015625,
+        0.88134765625,
+        0.2958984375
+      ],
+      "TightGlyphPixelRect": [
+        1266,
+        1442,
+        1805,
+        1502
+      ]
+    },
+    "RIVER FRESHWATER": {
+      "CellUV": [
+        0.04931640625,
+        0.20361328125,
+        0.45068359375,
+        0.23388671875
+      ],
+      "TightGlyphPixelRect": [
+        101,
+        1569,
+        923,
+        1631
+      ]
+    },
+    "RIVER LEARNING": {
+      "CellUV": [
+        0.58203125,
+        0.20361328125,
+        0.91796875,
+        0.23388671875
+      ],
+      "TightGlyphPixelRect": [
+        1192,
+        1569,
+        1880,
+        1631
+      ]
+    },
+    "RIVER STUDY & NURSERY": {
+      "CellUV": [
+        0.0078125,
+        0.1416015625,
+        0.4921875,
+        0.1708984375
+      ],
+      "TightGlyphPixelRect": [
+        16,
+        1698,
+        1008,
+        1758
+      ]
+    },
+    "RIVER \u2022 FRESHWATER": {
+      "CellUV": [
+        0.53173828125,
+        0.14111328125,
+        0.9677734375,
+        0.17138671875
+      ],
+      "TightGlyphPixelRect": [
+        1089,
+        1697,
+        1982,
+        1759
+      ]
+    },
+    "SPECIES OBSERVATION": {
+      "CellUV": [
+        0.02099609375,
+        0.07861328125,
+        0.47900390625,
+        0.10888671875
+      ],
+      "TightGlyphPixelRect": [
+        43,
+        1825,
+        981,
+        1887
+      ]
+    }
+  },
+  "Typeface": "DejaVu Sans Bold, open font, original room names",
+  "LiveNativeAssetIdsNone": true
+}

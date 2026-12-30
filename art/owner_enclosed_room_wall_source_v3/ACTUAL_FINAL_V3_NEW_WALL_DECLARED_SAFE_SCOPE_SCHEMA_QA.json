@@ -1,0 +1,1406 @@
+{
+  "ActualNew107Meshes": [
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_IntegratedDoorIdentity_00_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_EastObservationRoomFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualGroundedFloorToCeilingWall_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_ActualSupportedDoorHeader_03"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_IntegratedDoorIdentity_03_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_NurseryAndStudyFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_ActualGroundedFloorToCeilingWall_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_00_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F01_WestDiscoveryRoomFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualGroundedFloorToCeilingWall_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_ActualSupportedDoorHeader_03"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_IntegratedDoorIdentity_02_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F02_ReefToEcologyFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_ActualSupportedDoorHeader_03"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_IntegratedDoorIdentity_02_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_FreshwaterWestFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F03_SaltwaterEastFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepResearchEastFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_ActualSupportedDoorHeader_03"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_IntegratedDoorIdentity_02_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F04_DeepWestFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_IntegratedDoorIdentity_00_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_PanoramaToReturnFullDivider_IntegratedRoomIdentity_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_00"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_01"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_ActualSupportedDoorHeader_02"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_IntegratedDoorIdentity_01_B"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_A"
+    },
+    {
+      "ActualScopePass": true,
+      "AnyHistoricalPaidAlias": false,
+      "ExactActualDeclaredFlags": {
+        "ExactMeasuredPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+        "IllustrativeConfigurationOnly": true,
+        "NativeStudioVerified": false,
+        "NoForcedPlayerDefault": true,
+        "NoHistoricalAliasOrPurchaseOrNewGate": true,
+        "SourceOnlyNoNativeOrEconomyActivation": null
+      },
+      "ObjectName": "F05_TunnelToPanoramaFullDivider_IntegratedRoomIdentity_B"
+    }
+  ],
+  "ActualNewSourceDeclaredFlagSchema": "IllustrativeConfigurationOnly + NoHistoricalAliasOrPurchaseOrNewGate + NoForcedPlayerDefault + NativeStudioVerified false; source scene ActualEnclosedRoomOptionalShowcaseOnly and NoNewGrantOrPriceOrCapacity true",
+  "ActualNoEmbeddedScriptTextsOrLibraries": true,
+  "ActualSceneNativeReadyFalse": true,
+  "ExactActualFinalSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactFinalBindingSHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+  "GameplayActivated": false,
+  "Issues": [],
+  "NativeStudioVerified": false,
+  "Pass": true,
+  "PrequalificationOldScopeFlagNameMismatchSHA256": "e35ea899d3e8d52f71e9362519247d4feffc9c74ab37059b2465211b4595b642",
+  "SourceOnly": true
+}

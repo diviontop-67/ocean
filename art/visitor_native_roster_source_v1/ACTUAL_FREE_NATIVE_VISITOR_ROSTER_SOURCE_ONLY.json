@@ -1,0 +1,4102 @@
+{
+  "Schema": "Tidelight.NativeRobloxFreeVisitorRoster.v1",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NoGameActivated": true,
+  "NoCustomMeshes": true,
+  "NoPurchaseOrAccountChanges": true,
+  "NoRawAvatarAssetExtraction": true,
+  "ExactCatalogReceiptsSHA256": "29f06f7bb104caa9c893939f89b4291f47fce73ab07d14248ca404406dfc9804",
+  "ExactOfficialFreeBundleSeedAndPreviewReceiptSHA256": "fe1c369afde565f7fa93156225f338ac0ec1b6916615adacd27ba7c759d227a9",
+  "PoolDesign": "36 distinct candidate views, never 36 simultaneous NPCs. Keep existing native visitor visible caps and merchant R15 baseline; no spawn/lease logic change.",
+  "NativeRigPolicy": "Original R6 preference remains explicit. R15 alternatives match user-approved authentic native appearance style; never silently substitute R15, apply a dynamic head to R6, or claim a reference image shows R6. Studio import/fit/rig and approval must be checked.",
+  "R6DefaultFacePolicy": "Use Roblox default built-in classic body/face when individually verified free classic marketplace face is not available. No offsale standalone classic face IDs or unverified dynamic heads on R6.",
+  "R15BodyPolicy": "Use verified currently free official bundle outfit ID with Players:GetHumanoidDescriptionFromOutfitIdAsync, not private player ID. Free bundled members are used only through their actually available zero-Robux complete bundle; no separate offsale acquisition. Actual public preview is exact only for unchanged outfits. Full outfit detail endpoint rate-limited broader asset-by-asset verification; seeded bundle outfits with incomplete coverage are explicitly blocked until reverified; no offsale standalone asset acquisition. For custom overrides, inspect real native assembled rig in private Studio.",
+  "ActualOfficialFreeCompleteOutfitReferenceThumbnailCount": 12,
+  "ActualFullR15OutfitCoverageCurrentlyVerifiedCount": 2,
+  "OfficialFreeBundleSeedCount": 12,
+  "CuratedRosterSlotCount": 36,
+  "UsedIndividuallyFreeAssetCount": 36,
+  "ActualMinimumDistinctWardrobeFieldsBetweenR6Recipes": 2,
+  "OfficialPublicBundleReferences": [
+    {
+      "BundleId": 125,
+      "Name": "Oakley",
+      "CompleteOfficialOutfitId": 131830046,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/125",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/125/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830046/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": true,
+      "ActualRigType": "R15",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Oakley_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "5ccaa0a65b8928271bf027fad2eab8dd765bb63917acd9b81a9ebdc4261a21da",
+        "Bytes": 49009,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-36C68305A5D6383B9A7AA9B4E744ACC6-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 128,
+      "Name": "Claire",
+      "CompleteOfficialOutfitId": 131830049,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/128",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/128/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830049/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Claire_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "421f7996dcf32b0fb3bed596aa8424bdb0d33e2c2893110b0adb20aec49d128e",
+        "Bytes": 48650,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-0DD11F7D8B8C8FADDF49275DF0891F8A-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 126,
+      "Name": "John",
+      "CompleteOfficialOutfitId": 131830047,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/126",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/126/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830047/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/John_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "8e7e96be98520e0ed4c25c89dce9c243d8bb92975c0d28d337f786a0803bac40",
+        "Bytes": 42383,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-8AAD36FDAB12265A503610FA5067280F-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 129,
+      "Name": "Serena",
+      "CompleteOfficialOutfitId": 131929363,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/129",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/129/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131929363/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Serena_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "1c25fa6eeab00ad01fb4242d2173c500862d8149932d6edef659a7fb6cac6707",
+        "Bytes": 47808,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-89ADC0B7A72E866D3FFC74DDD35760BD-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 127,
+      "Name": "Casey",
+      "CompleteOfficialOutfitId": 131830048,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/127",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/127/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131830048/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": true,
+      "ActualRigType": "R15",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Casey_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "a531b2bfc73669e3e1bba344de5606633a17fd2e567cf80d8c4690a68d8df223",
+        "Bytes": 56121,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-22DA6D8D2BE9A2E31B4ED40C5F9B2FE3-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 130,
+      "Name": "Lin",
+      "CompleteOfficialOutfitId": 131929365,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/130",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/130/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/131929365/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Lin_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "25090b0f1458fd2c533667f54dc504ce4631f55577e5980cc43f21cbe137a98b",
+        "Bytes": 51396,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-91C37D767CE8C90F675E19744F3ABB55-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 605,
+      "Name": "Dennis",
+      "CompleteOfficialOutfitId": 2219390889,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/605",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/605/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/2219390889/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Dennis_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "d3c8eb9f17cca44f28843a2d35ebc3e5d0fbc5beb6d41f6261e5e46e9d8fe6c2",
+        "Bytes": 58965,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-5C4F81FBCAA494B7AD20886108EB73B7-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 606,
+      "Name": "Cindy",
+      "CompleteOfficialOutfitId": 2273580660,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/606",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/606/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/2273580660/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Cindy_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "1cae05212101a4cfb8d9af63d2092e62459205f0d02b86a6cbcd03863dab01b8",
+        "Bytes": 60415,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-DCDE2EA61E8C5E8A55508DFB3F104B95-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 607,
+      "Name": "Lindsey",
+      "CompleteOfficialOutfitId": 1992514177,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/607",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/607/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/1992514177/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Lindsey_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "db351728db30ae2d30859e07bae74e09108e44136d0540b287574e513be6f69b",
+        "Bytes": 55720,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-C1180ED0121D2DB9C46416205A54D093-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 608,
+      "Name": "Kenneth",
+      "CompleteOfficialOutfitId": 1992500252,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/608",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/608/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/1992500252/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Kenneth_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "908ecd366348405dd6cb5e9fccca0afcf4ed4c8d1310e35ec54c92dd0afedd70",
+        "Bytes": 48001,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-FE07B96D323E96298D54DF1048450AA5-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 722,
+      "Name": "Denny",
+      "CompleteOfficialOutfitId": 4793835913,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/722",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/722/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/4793835913/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Denny_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "9965b1c644be6227589b671c570f1748b65bd8eb51fe5fe3ba439e686bb0fae2",
+        "Bytes": 36989,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-468BDF8E6115C20D65CD393B5A5327ED-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 741,
+      "Name": "Linlin",
+      "CompleteOfficialOutfitId": 4886052516,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/741",
+      "DirectOfficialBundleAPI": "https://catalog.roblox.com/v1/bundles/741/details",
+      "OfficialOutfitAPI": "https://avatar.roblox.com/v1/outfits/4886052516/details",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "VerifiedCompleteOutfitAssetCoverage": false,
+      "ActualRigType": "PendingNativeOutfitDetailReview",
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Linlin_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "134253eecfe3c1167c5a004431bb98e8c5bc49d04e7729da0350ee2c79038918",
+        "Bytes": 34762,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-5D21ACA516FCCCF29FBF00B83D41AE13-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    }
+  ],
+  "Roster": [
+    {
+      "StableRosterKey": "Visitor_01",
+      "DisplayStyleName": "Harbor Denim",
+      "R6SourceId": "Visitor_R6_01",
+      "R15SourceId": "Visitor_R15_01",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398633584,
+          "Pants": 398633812,
+          "GraphicTShirt": 0,
+          "HatAccessory": "1772336109",
+          "HairAccessory": "",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          245,
+          211,
+          178
+        ],
+        "AssetIds": [
+          398633584,
+          398633812,
+          1772336109,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 125,
+        "OfficialFreeOutfitId": 131830046,
+        "BaseCompleteOutfitName": "Oakley",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Oakley_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "5ccaa0a65b8928271bf027fad2eab8dd765bb63917acd9b81a9ebdc4261a21da",
+          "Bytes": 49009,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-36C68305A5D6383B9A7AA9B4E744ACC6-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": true,
+        "ActualOfficialPresetRigObserved": "R15",
+        "PendingNativeOutfitCoverageVerification": false,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398633584,
+          "Name": "Denim Jacket with White Hoodie",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633584",
+          "VerifiedReceiptSHA256": "66ae220ced29fbb547e89ac03ee6f327a50b4ec20dfd0bf9afa9e87c861bd88b"
+        },
+        {
+          "AssetId": 398633812,
+          "Name": "Black Jeans with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633812",
+          "VerifiedReceiptSHA256": "0881f5dfb81db73e1a4325720acd5c05c597a23821c86fd78c4fab05e3be8fa4"
+        },
+        {
+          "AssetId": 1772336109,
+          "Name": "Down to Earth Hair",
+          "Field": "HatAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/1772336109",
+          "VerifiedReceiptSHA256": "5698dc54df0d47c900b94e206f3ac39cdb0f0c50d6e71c454a37bed1341a54f5"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_02",
+      "DisplayStyleName": "Tidewalk Plaid",
+      "R6SourceId": "Visitor_R6_02",
+      "R15SourceId": "Visitor_R15_02",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398635081,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376548738",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          154,
+          106,
+          75
+        ],
+        "AssetIds": [
+          398635081,
+          144076760,
+          376548738
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 128,
+        "OfficialFreeOutfitId": 131830049,
+        "BaseCompleteOutfitName": "Claire",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Claire_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "421f7996dcf32b0fb3bed596aa8424bdb0d33e2c2893110b0adb20aec49d128e",
+          "Bytes": 48650,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-0DD11F7D8B8C8FADDF49275DF0891F8A-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398635081,
+          "Name": "Blue Plaid Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635081",
+          "VerifiedReceiptSHA256": "2007dcbf286f6d8af3b292a642941a7df923cfda5cf7f0c77db6474ab4473849"
+        },
+        {
+          "AssetId": 144076760,
+          "Name": "Dark Green Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076760",
+          "VerifiedReceiptSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70"
+        },
+        {
+          "AssetId": 376548738,
+          "Name": "Brown Charmer Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376548738",
+          "VerifiedReceiptSHA256": "3ced81f03a12da551b1a12bb769787f06b878f673b9540ce0e4c4546230905b6"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_03",
+      "DisplayStyleName": "Starburst Gallery",
+      "R6SourceId": "Visitor_R6_03",
+      "R15SourceId": "Visitor_R15_03",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398634295,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244148336",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          210,
+          159,
+          119
+        ],
+        "AssetIds": [
+          398634295,
+          398634487,
+          9244148336,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 126,
+        "OfficialFreeOutfitId": 131830047,
+        "BaseCompleteOutfitName": "John",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/John_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "8e7e96be98520e0ed4c25c89dce9c243d8bb92975c0d28d337f786a0803bac40",
+          "Bytes": 42383,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-8AAD36FDAB12265A503610FA5067280F-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398634295,
+          "Name": "Pastel Starburst Top with Gray Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634295",
+          "VerifiedReceiptSHA256": "4398d8708ca2080cd670727c80590eb9a2be8f983820c40a04ac03dd19a7f2bc"
+        },
+        {
+          "AssetId": 398634487,
+          "Name": "Beautiful You Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634487",
+          "VerifiedReceiptSHA256": "313d1312388da2b5cfa4126b82c7290af83763cc00e04c7ccaa748d4f93d8d0a"
+        },
+        {
+          "AssetId": 9244148336,
+          "Name": "Braided Hair - Blonde",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/9244148336",
+          "VerifiedReceiptSHA256": "2c401a23c9f5279ee69f91065d6caedb5d27adebb3cb1d50084ec80cc5bc14c5"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_04",
+      "DisplayStyleName": "Green Weekend",
+      "R6SourceId": "Visitor_R6_04",
+      "R15SourceId": "Visitor_R15_04",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382538059,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "62234425",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          220,
+          178,
+          137
+        ],
+        "AssetIds": [
+          382538059,
+          382538503,
+          62234425,
+          376526673
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 129,
+        "OfficialFreeOutfitId": 131929363,
+        "BaseCompleteOutfitName": "Serena",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Serena_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "1c25fa6eeab00ad01fb4242d2173c500862d8149932d6edef659a7fb6cac6707",
+          "Bytes": 47808,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-89ADC0B7A72E866D3FFC74DDD35760BD-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382538059,
+          "Name": "Green Jersey",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538059",
+          "VerifiedReceiptSHA256": "6dcf0126488a17782be8cbb4f5738a2f07dcca7693fd516baae8ca3fc475e384"
+        },
+        {
+          "AssetId": 382538503,
+          "Name": "Black Jeans with Sneakers",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538503",
+          "VerifiedReceiptSHA256": "7a372bda9fd02052f87299587581c7d83d1cd0b14916d760db83e8c59818b89a"
+        },
+        {
+          "AssetId": 62234425,
+          "Name": "Brown Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/62234425",
+          "VerifiedReceiptSHA256": "39b876888dcc5d72b6872f47a7cc57ba84bad7c802a547181ad8c56b13b71859"
+        },
+        {
+          "AssetId": 376526673,
+          "Name": "Stylish Aviators",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526673",
+          "VerifiedReceiptSHA256": "e9d311db448ee343f70c569b0d394afde543189be03cdeeeedcba30ebe6766e2"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_05",
+      "DisplayStyleName": "Lavender Tide",
+      "R6SourceId": "Visitor_R6_05",
+      "R15SourceId": "Visitor_R15_05",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047886060,
+          "Pants": 382537569,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "451220849",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          114,
+          75,
+          54
+        ],
+        "AssetIds": [
+          4047886060,
+          382537569,
+          451220849
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 127,
+        "OfficialFreeOutfitId": 131830048,
+        "BaseCompleteOutfitName": "Casey",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Casey_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "a531b2bfc73669e3e1bba344de5606633a17fd2e567cf80d8c4690a68d8df223",
+          "Bytes": 56121,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-22DA6D8D2BE9A2E31B4ED40C5F9B2FE3-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": true,
+        "ActualOfficialPresetRigObserved": "R15",
+        "PendingNativeOutfitCoverageVerification": false,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047886060,
+          "Name": "Purple and Teal Top",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047886060",
+          "VerifiedReceiptSHA256": "b66c644705d4857f1163941d873d6609d8aebcf8a056302461e4859a4c92613b"
+        },
+        {
+          "AssetId": 382537569,
+          "Name": "Black Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537569",
+          "VerifiedReceiptSHA256": "bfc59a9079cd67cc28a9d8532937b0dd2ac29044e1cfe956f4f0fe69e77a0f9b"
+        },
+        {
+          "AssetId": 451220849,
+          "Name": "Lavender Updo",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/451220849",
+          "VerifiedReceiptSHA256": "2bc9f5b30c512f9acbe969dea629862f54f37a5feddd1c813f7021f565ca69a5"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_06",
+      "DisplayStyleName": "Striped Denim",
+      "R6SourceId": "Visitor_R6_06",
+      "R15SourceId": "Visitor_R15_06",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 144076436,
+          "Pants": 398633812,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "63690008",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          237,
+          190,
+          158
+        ],
+        "AssetIds": [
+          144076436,
+          398633812,
+          63690008
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 130,
+        "OfficialFreeOutfitId": 131929365,
+        "BaseCompleteOutfitName": "Lin",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Lin_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "25090b0f1458fd2c533667f54dc504ce4631f55577e5980cc43f21cbe137a98b",
+          "Bytes": 51396,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-91C37D767CE8C90F675E19744F3ABB55-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 144076436,
+          "Name": "Grey Striped Shirt with Denim Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076436",
+          "VerifiedReceiptSHA256": "02f38fd542be9a1250a28846a4ee943886fb319aaa8dc72aa92e94c80cc2c39a"
+        },
+        {
+          "AssetId": 398633812,
+          "Name": "Black Jeans with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633812",
+          "VerifiedReceiptSHA256": "0881f5dfb81db73e1a4325720acd5c05c597a23821c86fd78c4fab05e3be8fa4"
+        },
+        {
+          "AssetId": 63690008,
+          "Name": "Pal Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/63690008",
+          "VerifiedReceiptSHA256": "31f5bd3ac5f8547538d5f7e869f1feb7dc2e4d209d5b5fd4155b7049196d01c5"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_07",
+      "DisplayStyleName": "Blue Guitar",
+      "R6SourceId": "Visitor_R6_07",
+      "R15SourceId": "Visitor_R15_07",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047884046,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "451221329",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          190,
+          141,
+          103
+        ],
+        "AssetIds": [
+          4047884046,
+          398635338,
+          451221329
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 605,
+        "OfficialFreeOutfitId": 2219390889,
+        "BaseCompleteOutfitName": "Dennis",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Dennis_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "d3c8eb9f17cca44f28843a2d35ebc3e5d0fbc5beb6d41f6261e5e46e9d8fe6c2",
+          "Bytes": 58965,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-5C4F81FBCAA494B7AD20886108EB73B7-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047884046,
+          "Name": "Guitar Tee with Black Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047884046",
+          "VerifiedReceiptSHA256": "50836e2f074efd6798cb9ee581d7153a5f47f6e2ddc6fc756d1e9e62247813ec"
+        },
+        {
+          "AssetId": 398635338,
+          "Name": "Ripped Skater Pants",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635338",
+          "VerifiedReceiptSHA256": "6654c1ce2623c58ab1d96eb5163037a77625ae8d1311a071f962c3acc11f7c14"
+        },
+        {
+          "AssetId": 451221329,
+          "Name": "True Blue Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/451221329",
+          "VerifiedReceiptSHA256": "f7a6cadc26fc9ca62fac91779261185e78e4906126bede676627973dc4a4f8a1"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_08",
+      "DisplayStyleName": "Teal Pier",
+      "R6SourceId": "Visitor_R6_08",
+      "R15SourceId": "Visitor_R15_08",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382537702,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193454569",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          83,
+          56,
+          41
+        ],
+        "AssetIds": [
+          382537702,
+          382537950,
+          7193454569,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 606,
+        "OfficialFreeOutfitId": 2273580660,
+        "BaseCompleteOutfitName": "Cindy",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Cindy_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "1cae05212101a4cfb8d9af63d2092e62459205f0d02b86a6cbcd03863dab01b8",
+          "Bytes": 60415,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-DCDE2EA61E8C5E8A55508DFB3F104B95-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382537702,
+          "Name": "Teal Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537702",
+          "VerifiedReceiptSHA256": "8d494fda7d95441ba914eecd9ba831fb828e4a60d6b10f80be2f9377404d90ca"
+        },
+        {
+          "AssetId": 382537950,
+          "Name": "Jean Shorts with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537950",
+          "VerifiedReceiptSHA256": "af30d1a7c5298bf8ac8475f52c12bf29b36e5ce05bca4058c78d08301cfbc147"
+        },
+        {
+          "AssetId": 7193454569,
+          "Name": "Braided Hair - Black",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/7193454569",
+          "VerifiedReceiptSHA256": "5bf7f4b143eb90ccd0f362d7f5fdc987f70f078782b832a005b28ffd213787d3"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_09",
+      "DisplayStyleName": "Copper Plaid",
+      "R6SourceId": "Visitor_R6_09",
+      "R15SourceId": "Visitor_R15_09",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398635081,
+          "Pants": 382537569,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "2956239660",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          220,
+          178,
+          137
+        ],
+        "AssetIds": [
+          398635081,
+          382537569,
+          2956239660
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 607,
+        "OfficialFreeOutfitId": 1992514177,
+        "BaseCompleteOutfitName": "Lindsey",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Lindsey_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "db351728db30ae2d30859e07bae74e09108e44136d0540b287574e513be6f69b",
+          "Bytes": 55720,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-C1180ED0121D2DB9C46416205A54D093-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398635081,
+          "Name": "Blue Plaid Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635081",
+          "VerifiedReceiptSHA256": "2007dcbf286f6d8af3b292a642941a7df923cfda5cf7f0c77db6474ab4473849"
+        },
+        {
+          "AssetId": 382537569,
+          "Name": "Black Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537569",
+          "VerifiedReceiptSHA256": "bfc59a9079cd67cc28a9d8532937b0dd2ac29044e1cfe956f4f0fe69e77a0f9b"
+        },
+        {
+          "AssetId": 2956239660,
+          "Name": "Belle Of Belfast Long Red Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/2956239660",
+          "VerifiedReceiptSHA256": "29deff3723f2b598cb3433c52a48320422419713cb01b4d3c77d08ce9b890c93"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_10",
+      "DisplayStyleName": "Beanie and Denim",
+      "R6SourceId": "Visitor_R6_10",
+      "R15SourceId": "Visitor_R15_10",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398633584,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "1103003368",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          114,
+          75,
+          54
+        ],
+        "AssetIds": [
+          398633584,
+          398635338,
+          1103003368
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 608,
+        "OfficialFreeOutfitId": 1992500252,
+        "BaseCompleteOutfitName": "Kenneth",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Kenneth_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "908ecd366348405dd6cb5e9fccca0afcf4ed4c8d1310e35ec54c92dd0afedd70",
+          "Bytes": 48001,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-FE07B96D323E96298D54DF1048450AA5-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398633584,
+          "Name": "Denim Jacket with White Hoodie",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633584",
+          "VerifiedReceiptSHA256": "66ae220ced29fbb547e89ac03ee6f327a50b4ec20dfd0bf9afa9e87c861bd88b"
+        },
+        {
+          "AssetId": 398635338,
+          "Name": "Ripped Skater Pants",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635338",
+          "VerifiedReceiptSHA256": "6654c1ce2623c58ab1d96eb5163037a77625ae8d1311a071f962c3acc11f7c14"
+        },
+        {
+          "AssetId": 1103003368,
+          "Name": "Orange Beanie with Black Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/1103003368",
+          "VerifiedReceiptSHA256": "328a9037a3e4f4d340971e04a598dfabd37e468b18205fd510df03f2de0b5535"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_11",
+      "DisplayStyleName": "Pastel Promenade",
+      "R6SourceId": "Visitor_R6_11",
+      "R15SourceId": "Visitor_R15_11",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398634295,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          237,
+          190,
+          158
+        ],
+        "AssetIds": [
+          398634295,
+          144076760,
+          9244150641,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 722,
+        "OfficialFreeOutfitId": 4793835913,
+        "BaseCompleteOutfitName": "Denny",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Denny_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "9965b1c644be6227589b671c570f1748b65bd8eb51fe5fe3ba439e686bb0fae2",
+          "Bytes": 36989,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-468BDF8E6115C20D65CD393B5A5327ED-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398634295,
+          "Name": "Pastel Starburst Top with Gray Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634295",
+          "VerifiedReceiptSHA256": "4398d8708ca2080cd670727c80590eb9a2be8f983820c40a04ac03dd19a7f2bc"
+        },
+        {
+          "AssetId": 144076760,
+          "Name": "Dark Green Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076760",
+          "VerifiedReceiptSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70"
+        },
+        {
+          "AssetId": 9244150641,
+          "Name": "Braided Hair - Cool Brown",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/9244150641",
+          "VerifiedReceiptSHA256": "0fbfb6302dac77daca91c1969d070b71f0dde341ff7482976c53bde8114bdbac"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_12",
+      "DisplayStyleName": "Lavender Coast",
+      "R6SourceId": "Visitor_R6_12",
+      "R15SourceId": "Visitor_R15_12",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047886060,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376526888",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          190,
+          141,
+          103
+        ],
+        "AssetIds": [
+          4047886060,
+          398634487,
+          376526888
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 741,
+        "OfficialFreeOutfitId": 4886052516,
+        "BaseCompleteOutfitName": "Linlin",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": true,
+        "OverrideClassicWardrobeAndRigidAccessories": {},
+        "OverrideAssetIds": [],
+        "ActualMatchingOfficialPresetImage": {
+          "Path": "official_preview/Linlin_OFFICIAL_NATIVE_OUTFIT.png",
+          "ExactSHA256": "134253eecfe3c1167c5a004431bb98e8c5bc49d04e7729da0350ee2c79038918",
+          "Bytes": 34762,
+          "ActualDimensions": [
+            420,
+            420
+          ],
+          "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-5D21ACA516FCCCF29FBF00B83D41AE13-Png/420/420/Avatar/Png/noFilter",
+          "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830047,131830049,131929363,131929365,2219390889,2273580660,1992514177,1992500252,4793835913,4886052516&size=420x420&format=Png&isCircular=false",
+          "ThumbnailResponseSHA256": "fa2783c51747c19cc16b6372af7a4a2a855323fcd493e234e74fb6f5a0aea181",
+          "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+        },
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": false,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047886060,
+          "Name": "Purple and Teal Top",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047886060",
+          "VerifiedReceiptSHA256": "b66c644705d4857f1163941d873d6609d8aebcf8a056302461e4859a4c92613b"
+        },
+        {
+          "AssetId": 398634487,
+          "Name": "Beautiful You Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634487",
+          "VerifiedReceiptSHA256": "313d1312388da2b5cfa4126b82c7290af83763cc00e04c7ccaa748d4f93d8d0a"
+        },
+        {
+          "AssetId": 376526888,
+          "Name": "Straight Blonde Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526888",
+          "VerifiedReceiptSHA256": "4cc974d21d12a7163ea55da16f5781d1707ec907c86d66e2c2ae5bcdf4423799"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_13",
+      "DisplayStyleName": "Sunny Jersey",
+      "R6SourceId": "Visitor_R6_13",
+      "R15SourceId": "Visitor_R15_13",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382538059,
+          "Pants": 382537806,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376524487",
+          "FaceAccessory": "376527500",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          83,
+          56,
+          41
+        ],
+        "AssetIds": [
+          382538059,
+          382537806,
+          376524487,
+          376527500
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 125,
+        "OfficialFreeOutfitId": 131830046,
+        "BaseCompleteOutfitName": "Oakley",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 382538059,
+          "Pants": 382537806,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376524487",
+          "FaceAccessory": "376527500",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          382538059,
+          382537806,
+          376524487,
+          376527500
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": true,
+        "ActualOfficialPresetRigObserved": "R15",
+        "PendingNativeOutfitCoverageVerification": false,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382538059,
+          "Name": "Green Jersey",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538059",
+          "VerifiedReceiptSHA256": "6dcf0126488a17782be8cbb4f5738a2f07dcca7693fd516baae8ca3fc475e384"
+        },
+        {
+          "AssetId": 382537806,
+          "Name": "Jean Shorts",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537806",
+          "VerifiedReceiptSHA256": "fb3fb1e6cf4f9425e0300df87ee8bfcd0c6f3be71f739511e53d890c2f8a2950"
+        },
+        {
+          "AssetId": 376524487,
+          "Name": "Blonde Spiked Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376524487",
+          "VerifiedReceiptSHA256": "cc32ae85178c642756db945137db05f2b25a57e9c29f26e218ccd5339579e102"
+        },
+        {
+          "AssetId": 376527500,
+          "Name": "Orange Shades",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527500",
+          "VerifiedReceiptSHA256": "159dc04a77d105d1c6fadeab15487632cf3662ea54b0639dbcba60ac222e68f8"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_14",
+      "DisplayStyleName": "Indigo Music",
+      "R6SourceId": "Visitor_R6_14",
+      "R15SourceId": "Visitor_R15_14",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047884046,
+          "Pants": 398633812,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376548738",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          245,
+          211,
+          178
+        ],
+        "AssetIds": [
+          4047884046,
+          398633812,
+          376548738,
+          376526673
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 128,
+        "OfficialFreeOutfitId": 131830049,
+        "BaseCompleteOutfitName": "Claire",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 4047884046,
+          "Pants": 398633812,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376548738",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          4047884046,
+          398633812,
+          376548738,
+          376526673
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047884046,
+          "Name": "Guitar Tee with Black Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047884046",
+          "VerifiedReceiptSHA256": "50836e2f074efd6798cb9ee581d7153a5f47f6e2ddc6fc756d1e9e62247813ec"
+        },
+        {
+          "AssetId": 398633812,
+          "Name": "Black Jeans with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633812",
+          "VerifiedReceiptSHA256": "0881f5dfb81db73e1a4325720acd5c05c597a23821c86fd78c4fab05e3be8fa4"
+        },
+        {
+          "AssetId": 376548738,
+          "Name": "Brown Charmer Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376548738",
+          "VerifiedReceiptSHA256": "3ced81f03a12da551b1a12bb769787f06b878f673b9540ce0e4c4546230905b6"
+        },
+        {
+          "AssetId": 376526673,
+          "Name": "Stylish Aviators",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526673",
+          "VerifiedReceiptSHA256": "e9d311db448ee343f70c569b0d394afde543189be03cdeeeedcba30ebe6766e2"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_15",
+      "DisplayStyleName": "Stripe and Shell",
+      "R6SourceId": "Visitor_R6_15",
+      "R15SourceId": "Visitor_R15_15",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 144076436,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193455510",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          154,
+          106,
+          75
+        ],
+        "AssetIds": [
+          144076436,
+          382537950,
+          7193455510,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 126,
+        "OfficialFreeOutfitId": 131830047,
+        "BaseCompleteOutfitName": "John",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 144076436,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193455510",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          144076436,
+          382537950,
+          7193455510,
+          376527115
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 144076436,
+          "Name": "Grey Striped Shirt with Denim Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076436",
+          "VerifiedReceiptSHA256": "02f38fd542be9a1250a28846a4ee943886fb319aaa8dc72aa92e94c80cc2c39a"
+        },
+        {
+          "AssetId": 382537950,
+          "Name": "Jean Shorts with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537950",
+          "VerifiedReceiptSHA256": "af30d1a7c5298bf8ac8475f52c12bf29b36e5ce05bca4058c78d08301cfbc147"
+        },
+        {
+          "AssetId": 7193455510,
+          "Name": "Braided Hair - Red",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/7193455510",
+          "VerifiedReceiptSHA256": "c3f3cae1d77c96a2186f64c77531e7396a8bd3ad40c99c07b65c4216326d6669"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_16",
+      "DisplayStyleName": "Lagoon Tee",
+      "R6SourceId": "Visitor_R6_16",
+      "R15SourceId": "Visitor_R15_16",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382537702,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376526888",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          210,
+          159,
+          119
+        ],
+        "AssetIds": [
+          382537702,
+          382538503,
+          376526888
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 129,
+        "OfficialFreeOutfitId": 131929363,
+        "BaseCompleteOutfitName": "Serena",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 382537702,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376526888",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          382537702,
+          382538503,
+          376526888
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382537702,
+          "Name": "Teal Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537702",
+          "VerifiedReceiptSHA256": "8d494fda7d95441ba914eecd9ba831fb828e4a60d6b10f80be2f9377404d90ca"
+        },
+        {
+          "AssetId": 382538503,
+          "Name": "Black Jeans with Sneakers",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538503",
+          "VerifiedReceiptSHA256": "7a372bda9fd02052f87299587581c7d83d1cd0b14916d760db83e8c59818b89a"
+        },
+        {
+          "AssetId": 376526888,
+          "Name": "Straight Blonde Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526888",
+          "VerifiedReceiptSHA256": "4cc974d21d12a7163ea55da16f5781d1707ec907c86d66e2c2ae5bcdf4423799"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_17",
+      "DisplayStyleName": "Charcoal Jacket",
+      "R6SourceId": "Visitor_R6_17",
+      "R15SourceId": "Visitor_R15_17",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 607785314,
+          "Pants": 382537569,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "62234425",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          190,
+          141,
+          103
+        ],
+        "AssetIds": [
+          607785314,
+          382537569,
+          62234425,
+          376526673
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 127,
+        "OfficialFreeOutfitId": 131830048,
+        "BaseCompleteOutfitName": "Casey",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 607785314,
+          "Pants": 382537569,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "62234425",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          607785314,
+          382537569,
+          62234425,
+          376526673
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": true,
+        "ActualOfficialPresetRigObserved": "R15",
+        "PendingNativeOutfitCoverageVerification": false,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 607785314,
+          "Name": "ROBLOX Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/607785314",
+          "VerifiedReceiptSHA256": "2dc37190fdb17aa5af2268a4679e855c89d904cf1e7c535f4778e4f52ea6b09b"
+        },
+        {
+          "AssetId": 382537569,
+          "Name": "Black Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537569",
+          "VerifiedReceiptSHA256": "bfc59a9079cd67cc28a9d8532937b0dd2ac29044e1cfe956f4f0fe69e77a0f9b"
+        },
+        {
+          "AssetId": 62234425,
+          "Name": "Brown Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/62234425",
+          "VerifiedReceiptSHA256": "39b876888dcc5d72b6872f47a7cc57ba84bad7c802a547181ad8c56b13b71859"
+        },
+        {
+          "AssetId": 376526673,
+          "Name": "Stylish Aviators",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526673",
+          "VerifiedReceiptSHA256": "e9d311db448ee343f70c569b0d394afde543189be03cdeeeedcba30ebe6766e2"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_18",
+      "DisplayStyleName": "Pattern and Lilac",
+      "R6SourceId": "Visitor_R6_18",
+      "R15SourceId": "Visitor_R15_18",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 3670737444,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "451220849",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          83,
+          56,
+          41
+        ],
+        "AssetIds": [
+          3670737444,
+          398634487,
+          451220849
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 130,
+        "OfficialFreeOutfitId": 131929365,
+        "BaseCompleteOutfitName": "Lin",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 3670737444,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "451220849",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          3670737444,
+          398634487,
+          451220849
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 3670737444,
+          "Name": "Roblox Shirt - Simple Pattern",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/3670737444",
+          "VerifiedReceiptSHA256": "0f01108ca764439bd7b1ec636d1c5c2969ea302efb066fb0354534ee4a9496f5"
+        },
+        {
+          "AssetId": 398634487,
+          "Name": "Beautiful You Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634487",
+          "VerifiedReceiptSHA256": "313d1312388da2b5cfa4126b82c7290af83763cc00e04c7ccaa748d4f93d8d0a"
+        },
+        {
+          "AssetId": 451220849,
+          "Name": "Lavender Updo",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/451220849",
+          "VerifiedReceiptSHA256": "2bc9f5b30c512f9acbe969dea629862f54f37a5feddd1c813f7021f565ca69a5"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_19",
+      "DisplayStyleName": "Denim Sunshine",
+      "R6SourceId": "Visitor_R6_19",
+      "R15SourceId": "Visitor_R15_19",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398633584,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376524487",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          245,
+          211,
+          178
+        ],
+        "AssetIds": [
+          398633584,
+          382538503,
+          376524487
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 605,
+        "OfficialFreeOutfitId": 2219390889,
+        "BaseCompleteOutfitName": "Dennis",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 398633584,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376524487",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          398633584,
+          382538503,
+          376524487
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398633584,
+          "Name": "Denim Jacket with White Hoodie",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633584",
+          "VerifiedReceiptSHA256": "66ae220ced29fbb547e89ac03ee6f327a50b4ec20dfd0bf9afa9e87c861bd88b"
+        },
+        {
+          "AssetId": 382538503,
+          "Name": "Black Jeans with Sneakers",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538503",
+          "VerifiedReceiptSHA256": "7a372bda9fd02052f87299587581c7d83d1cd0b14916d760db83e8c59818b89a"
+        },
+        {
+          "AssetId": 376524487,
+          "Name": "Blonde Spiked Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376524487",
+          "VerifiedReceiptSHA256": "cc32ae85178c642756db945137db05f2b25a57e9c29f26e218ccd5339579e102"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_20",
+      "DisplayStyleName": "Reef Colors",
+      "R6SourceId": "Visitor_R6_20",
+      "R15SourceId": "Visitor_R15_20",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047886060,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          154,
+          106,
+          75
+        ],
+        "AssetIds": [
+          4047886060,
+          382537950,
+          9244150641,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 606,
+        "OfficialFreeOutfitId": 2273580660,
+        "BaseCompleteOutfitName": "Cindy",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 4047886060,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          4047886060,
+          382537950,
+          9244150641,
+          376527115
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047886060,
+          "Name": "Purple and Teal Top",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047886060",
+          "VerifiedReceiptSHA256": "b66c644705d4857f1163941d873d6609d8aebcf8a056302461e4859a4c92613b"
+        },
+        {
+          "AssetId": 382537950,
+          "Name": "Jean Shorts with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537950",
+          "VerifiedReceiptSHA256": "af30d1a7c5298bf8ac8475f52c12bf29b36e5ce05bca4058c78d08301cfbc147"
+        },
+        {
+          "AssetId": 9244150641,
+          "Name": "Braided Hair - Cool Brown",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/9244150641",
+          "VerifiedReceiptSHA256": "0fbfb6302dac77daca91c1969d070b71f0dde341ff7482976c53bde8114bdbac"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_21",
+      "DisplayStyleName": "Coral Starburst",
+      "R6SourceId": "Visitor_R6_21",
+      "R15SourceId": "Visitor_R15_21",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398634295,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "2956239660",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          210,
+          159,
+          119
+        ],
+        "AssetIds": [
+          398634295,
+          382537950,
+          2956239660
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 607,
+        "OfficialFreeOutfitId": 1992514177,
+        "BaseCompleteOutfitName": "Lindsey",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 398634295,
+          "Pants": 382537950,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "2956239660",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          398634295,
+          382537950,
+          2956239660
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398634295,
+          "Name": "Pastel Starburst Top with Gray Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634295",
+          "VerifiedReceiptSHA256": "4398d8708ca2080cd670727c80590eb9a2be8f983820c40a04ac03dd19a7f2bc"
+        },
+        {
+          "AssetId": 382537950,
+          "Name": "Jean Shorts with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537950",
+          "VerifiedReceiptSHA256": "af30d1a7c5298bf8ac8475f52c12bf29b36e5ce05bca4058c78d08301cfbc147"
+        },
+        {
+          "AssetId": 2956239660,
+          "Name": "Belle Of Belfast Long Red Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/2956239660",
+          "VerifiedReceiptSHA256": "29deff3723f2b598cb3433c52a48320422419713cb01b4d3c77d08ce9b890c93"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_22",
+      "DisplayStyleName": "Skater Green",
+      "R6SourceId": "Visitor_R6_22",
+      "R15SourceId": "Visitor_R15_22",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382538059,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "63690008",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          220,
+          178,
+          137
+        ],
+        "AssetIds": [
+          382538059,
+          398635338,
+          63690008
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 608,
+        "OfficialFreeOutfitId": 1992500252,
+        "BaseCompleteOutfitName": "Kenneth",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 382538059,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "63690008",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          382538059,
+          398635338,
+          63690008
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382538059,
+          "Name": "Green Jersey",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538059",
+          "VerifiedReceiptSHA256": "6dcf0126488a17782be8cbb4f5738a2f07dcca7693fd516baae8ca3fc475e384"
+        },
+        {
+          "AssetId": 398635338,
+          "Name": "Ripped Skater Pants",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635338",
+          "VerifiedReceiptSHA256": "6654c1ce2623c58ab1d96eb5163037a77625ae8d1311a071f962c3acc11f7c14"
+        },
+        {
+          "AssetId": 63690008,
+          "Name": "Pal Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/63690008",
+          "VerifiedReceiptSHA256": "31f5bd3ac5f8547538d5f7e869f1feb7dc2e4d209d5b5fd4155b7049196d01c5"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_23",
+      "DisplayStyleName": "Beanie Stripe",
+      "R6SourceId": "Visitor_R6_23",
+      "R15SourceId": "Visitor_R15_23",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 144076436,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "1103003368",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          114,
+          75,
+          54
+        ],
+        "AssetIds": [
+          144076436,
+          144076760,
+          1103003368
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 722,
+        "OfficialFreeOutfitId": 4793835913,
+        "BaseCompleteOutfitName": "Denny",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 144076436,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "1103003368",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          144076436,
+          144076760,
+          1103003368
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 144076436,
+          "Name": "Grey Striped Shirt with Denim Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076436",
+          "VerifiedReceiptSHA256": "02f38fd542be9a1250a28846a4ee943886fb319aaa8dc72aa92e94c80cc2c39a"
+        },
+        {
+          "AssetId": 144076760,
+          "Name": "Dark Green Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076760",
+          "VerifiedReceiptSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70"
+        },
+        {
+          "AssetId": 1103003368,
+          "Name": "Orange Beanie with Black Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/1103003368",
+          "VerifiedReceiptSHA256": "328a9037a3e4f4d340971e04a598dfabd37e468b18205fd510df03f2de0b5535"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_24",
+      "DisplayStyleName": "Warm Plaid",
+      "R6SourceId": "Visitor_R6_24",
+      "R15SourceId": "Visitor_R15_24",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398635081,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          237,
+          190,
+          158
+        ],
+        "AssetIds": [
+          398635081,
+          398634487,
+          9244150641,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 741,
+        "OfficialFreeOutfitId": 4886052516,
+        "BaseCompleteOutfitName": "Linlin",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 398635081,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          398635081,
+          398634487,
+          9244150641,
+          376527115
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398635081,
+          "Name": "Blue Plaid Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635081",
+          "VerifiedReceiptSHA256": "2007dcbf286f6d8af3b292a642941a7df923cfda5cf7f0c77db6474ab4473849"
+        },
+        {
+          "AssetId": 398634487,
+          "Name": "Beautiful You Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634487",
+          "VerifiedReceiptSHA256": "313d1312388da2b5cfa4126b82c7290af83763cc00e04c7ccaa748d4f93d8d0a"
+        },
+        {
+          "AssetId": 9244150641,
+          "Name": "Braided Hair - Cool Brown",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/9244150641",
+          "VerifiedReceiptSHA256": "0fbfb6302dac77daca91c1969d070b71f0dde341ff7482976c53bde8114bdbac"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_25",
+      "DisplayStyleName": "Earth Music",
+      "R6SourceId": "Visitor_R6_25",
+      "R15SourceId": "Visitor_R15_25",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047884046,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "1772336109",
+          "HairAccessory": "",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          154,
+          106,
+          75
+        ],
+        "AssetIds": [
+          4047884046,
+          382538503,
+          1772336109
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 125,
+        "OfficialFreeOutfitId": 131830046,
+        "BaseCompleteOutfitName": "Oakley",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 4047884046,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "1772336109",
+          "HairAccessory": "",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          4047884046,
+          382538503,
+          1772336109
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": true,
+        "ActualOfficialPresetRigObserved": "R15",
+        "PendingNativeOutfitCoverageVerification": false,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047884046,
+          "Name": "Guitar Tee with Black Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047884046",
+          "VerifiedReceiptSHA256": "50836e2f074efd6798cb9ee581d7153a5f47f6e2ddc6fc756d1e9e62247813ec"
+        },
+        {
+          "AssetId": 382538503,
+          "Name": "Black Jeans with Sneakers",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538503",
+          "VerifiedReceiptSHA256": "7a372bda9fd02052f87299587581c7d83d1cd0b14916d760db83e8c59818b89a"
+        },
+        {
+          "AssetId": 1772336109,
+          "Name": "Down to Earth Hair",
+          "Field": "HatAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/1772336109",
+          "VerifiedReceiptSHA256": "5698dc54df0d47c900b94e206f3ac39cdb0f0c50d6e71c454a37bed1341a54f5"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_26",
+      "DisplayStyleName": "Cyan Weekend",
+      "R6SourceId": "Visitor_R6_26",
+      "R15SourceId": "Visitor_R15_26",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382537702,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "451221329",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          210,
+          159,
+          119
+        ],
+        "AssetIds": [
+          382537702,
+          144076760,
+          451221329
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 128,
+        "OfficialFreeOutfitId": 131830049,
+        "BaseCompleteOutfitName": "Claire",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 382537702,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "451221329",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          382537702,
+          144076760,
+          451221329
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382537702,
+          "Name": "Teal Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537702",
+          "VerifiedReceiptSHA256": "8d494fda7d95441ba914eecd9ba831fb828e4a60d6b10f80be2f9377404d90ca"
+        },
+        {
+          "AssetId": 144076760,
+          "Name": "Dark Green Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076760",
+          "VerifiedReceiptSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70"
+        },
+        {
+          "AssetId": 451221329,
+          "Name": "True Blue Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/451221329",
+          "VerifiedReceiptSHA256": "f7a6cadc26fc9ca62fac91779261185e78e4906126bede676627973dc4a4f8a1"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_27",
+      "DisplayStyleName": "Pattern Walk",
+      "R6SourceId": "Visitor_R6_27",
+      "R15SourceId": "Visitor_R15_27",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 3670737444,
+          "Pants": 382537806,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376548738",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          220,
+          178,
+          137
+        ],
+        "AssetIds": [
+          3670737444,
+          382537806,
+          376548738,
+          376526673
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 126,
+        "OfficialFreeOutfitId": 131830047,
+        "BaseCompleteOutfitName": "John",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 3670737444,
+          "Pants": 382537806,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376548738",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          3670737444,
+          382537806,
+          376548738,
+          376526673
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 3670737444,
+          "Name": "Roblox Shirt - Simple Pattern",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/3670737444",
+          "VerifiedReceiptSHA256": "0f01108ca764439bd7b1ec636d1c5c2969ea302efb066fb0354534ee4a9496f5"
+        },
+        {
+          "AssetId": 382537806,
+          "Name": "Jean Shorts",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537806",
+          "VerifiedReceiptSHA256": "fb3fb1e6cf4f9425e0300df87ee8bfcd0c6f3be71f739511e53d890c2f8a2950"
+        },
+        {
+          "AssetId": 376548738,
+          "Name": "Brown Charmer Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376548738",
+          "VerifiedReceiptSHA256": "3ced81f03a12da551b1a12bb769787f06b878f673b9540ce0e4c4546230905b6"
+        },
+        {
+          "AssetId": 376526673,
+          "Name": "Stylish Aviators",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526673",
+          "VerifiedReceiptSHA256": "e9d311db448ee343f70c569b0d394afde543189be03cdeeeedcba30ebe6766e2"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_28",
+      "DisplayStyleName": "Night Denim",
+      "R6SourceId": "Visitor_R6_28",
+      "R15SourceId": "Visitor_R15_28",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 144076358,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193454569",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          114,
+          75,
+          54
+        ],
+        "AssetIds": [
+          144076358,
+          398635338,
+          7193454569
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 129,
+        "OfficialFreeOutfitId": 131929363,
+        "BaseCompleteOutfitName": "Serena",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 144076358,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193454569",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          144076358,
+          398635338,
+          7193454569
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 144076358,
+          "Name": "Blue and Black Motorcycle Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076358",
+          "VerifiedReceiptSHA256": "f3aba1d2c8299fb595bbfe44bf4bc9ed76524af8471a4094ac20294c38fd2a28"
+        },
+        {
+          "AssetId": 398635338,
+          "Name": "Ripped Skater Pants",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635338",
+          "VerifiedReceiptSHA256": "6654c1ce2623c58ab1d96eb5163037a77625ae8d1311a071f962c3acc11f7c14"
+        },
+        {
+          "AssetId": 7193454569,
+          "Name": "Braided Hair - Black",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/7193454569",
+          "VerifiedReceiptSHA256": "5bf7f4b143eb90ccd0f362d7f5fdc987f70f078782b832a005b28ffd213787d3"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_29",
+      "DisplayStyleName": "Reef and Copper",
+      "R6SourceId": "Visitor_R6_29",
+      "R15SourceId": "Visitor_R15_29",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047886060,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193455510",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          237,
+          190,
+          158
+        ],
+        "AssetIds": [
+          4047886060,
+          144076760,
+          7193455510,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 127,
+        "OfficialFreeOutfitId": 131830048,
+        "BaseCompleteOutfitName": "Casey",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 4047886060,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193455510",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          4047886060,
+          144076760,
+          7193455510,
+          376527115
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": true,
+        "ActualOfficialPresetRigObserved": "R15",
+        "PendingNativeOutfitCoverageVerification": false,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047886060,
+          "Name": "Purple and Teal Top",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047886060",
+          "VerifiedReceiptSHA256": "b66c644705d4857f1163941d873d6609d8aebcf8a056302461e4859a4c92613b"
+        },
+        {
+          "AssetId": 144076760,
+          "Name": "Dark Green Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076760",
+          "VerifiedReceiptSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70"
+        },
+        {
+          "AssetId": 7193455510,
+          "Name": "Braided Hair - Red",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/7193455510",
+          "VerifiedReceiptSHA256": "c3f3cae1d77c96a2186f64c77531e7396a8bd3ad40c99c07b65c4216326d6669"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_30",
+      "DisplayStyleName": "Meadow Weekend",
+      "R6SourceId": "Visitor_R6_30",
+      "R15SourceId": "Visitor_R15_30",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382538059,
+          "Pants": 398633812,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376526888",
+          "FaceAccessory": "376527500",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          190,
+          141,
+          103
+        ],
+        "AssetIds": [
+          382538059,
+          398633812,
+          376526888,
+          376527500
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 130,
+        "OfficialFreeOutfitId": 131929365,
+        "BaseCompleteOutfitName": "Lin",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 382538059,
+          "Pants": 398633812,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "376526888",
+          "FaceAccessory": "376527500",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          382538059,
+          398633812,
+          376526888,
+          376527500
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382538059,
+          "Name": "Green Jersey",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538059",
+          "VerifiedReceiptSHA256": "6dcf0126488a17782be8cbb4f5738a2f07dcca7693fd516baae8ca3fc475e384"
+        },
+        {
+          "AssetId": 398633812,
+          "Name": "Black Jeans with White Shoes",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633812",
+          "VerifiedReceiptSHA256": "0881f5dfb81db73e1a4325720acd5c05c597a23821c86fd78c4fab05e3be8fa4"
+        },
+        {
+          "AssetId": 376526888,
+          "Name": "Straight Blonde Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526888",
+          "VerifiedReceiptSHA256": "4cc974d21d12a7163ea55da16f5781d1707ec907c86d66e2c2ae5bcdf4423799"
+        },
+        {
+          "AssetId": 376527500,
+          "Name": "Orange Shades",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527500",
+          "VerifiedReceiptSHA256": "159dc04a77d105d1c6fadeab15487632cf3662ea54b0639dbcba60ac222e68f8"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_31",
+      "DisplayStyleName": "Starburst and Braids",
+      "R6SourceId": "Visitor_R6_31",
+      "R15SourceId": "Visitor_R15_31",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398634295,
+          "Pants": 382537569,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193454569",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          83,
+          56,
+          41
+        ],
+        "AssetIds": [
+          398634295,
+          382537569,
+          7193454569,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 605,
+        "OfficialFreeOutfitId": 2219390889,
+        "BaseCompleteOutfitName": "Dennis",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 398634295,
+          "Pants": 382537569,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "7193454569",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          398634295,
+          382537569,
+          7193454569,
+          376527115
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398634295,
+          "Name": "Pastel Starburst Top with Gray Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634295",
+          "VerifiedReceiptSHA256": "4398d8708ca2080cd670727c80590eb9a2be8f983820c40a04ac03dd19a7f2bc"
+        },
+        {
+          "AssetId": 382537569,
+          "Name": "Black Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537569",
+          "VerifiedReceiptSHA256": "bfc59a9079cd67cc28a9d8532937b0dd2ac29044e1cfe956f4f0fe69e77a0f9b"
+        },
+        {
+          "AssetId": 7193454569,
+          "Name": "Braided Hair - Black",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/7193454569",
+          "VerifiedReceiptSHA256": "5bf7f4b143eb90ccd0f362d7f5fdc987f70f078782b832a005b28ffd213787d3"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_32",
+      "DisplayStyleName": "Coastal Stripe",
+      "R6SourceId": "Visitor_R6_32",
+      "R15SourceId": "Visitor_R15_32",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 144076436,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "2956239660",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          245,
+          211,
+          178
+        ],
+        "AssetIds": [
+          144076436,
+          398634487,
+          2956239660
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 606,
+        "OfficialFreeOutfitId": 2273580660,
+        "BaseCompleteOutfitName": "Cindy",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 144076436,
+          "Pants": 398634487,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "2956239660",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          144076436,
+          398634487,
+          2956239660
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 144076436,
+          "Name": "Grey Striped Shirt with Denim Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076436",
+          "VerifiedReceiptSHA256": "02f38fd542be9a1250a28846a4ee943886fb319aaa8dc72aa92e94c80cc2c39a"
+        },
+        {
+          "AssetId": 398634487,
+          "Name": "Beautiful You Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398634487",
+          "VerifiedReceiptSHA256": "313d1312388da2b5cfa4126b82c7290af83763cc00e04c7ccaa748d4f93d8d0a"
+        },
+        {
+          "AssetId": 2956239660,
+          "Name": "Belle Of Belfast Long Red Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/2956239660",
+          "VerifiedReceiptSHA256": "29deff3723f2b598cb3433c52a48320422419713cb01b4d3c77d08ce9b890c93"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_33",
+      "DisplayStyleName": "Sunlit Denim",
+      "R6SourceId": "Visitor_R6_33",
+      "R15SourceId": "Visitor_R15_33",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398633584,
+          "Pants": 382537806,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          114,
+          75,
+          54
+        ],
+        "AssetIds": [
+          398633584,
+          382537806,
+          9244150641
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 607,
+        "OfficialFreeOutfitId": 1992514177,
+        "BaseCompleteOutfitName": "Lindsey",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 398633584,
+          "Pants": 382537806,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244150641",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          398633584,
+          382537806,
+          9244150641
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398633584,
+          "Name": "Denim Jacket with White Hoodie",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398633584",
+          "VerifiedReceiptSHA256": "66ae220ced29fbb547e89ac03ee6f327a50b4ec20dfd0bf9afa9e87c861bd88b"
+        },
+        {
+          "AssetId": 382537806,
+          "Name": "Jean Shorts",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537806",
+          "VerifiedReceiptSHA256": "fb3fb1e6cf4f9425e0300df87ee8bfcd0c6f3be71f739511e53d890c2f8a2950"
+        },
+        {
+          "AssetId": 9244150641,
+          "Name": "Braided Hair - Cool Brown",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/9244150641",
+          "VerifiedReceiptSHA256": "0fbfb6302dac77daca91c1969d070b71f0dde341ff7482976c53bde8114bdbac"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_34",
+      "DisplayStyleName": "Teal and Skate",
+      "R6SourceId": "Visitor_R6_34",
+      "R15SourceId": "Visitor_R15_34",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 382537702,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "62234425",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          237,
+          190,
+          158
+        ],
+        "AssetIds": [
+          382537702,
+          398635338,
+          62234425,
+          376526673
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 608,
+        "OfficialFreeOutfitId": 1992500252,
+        "BaseCompleteOutfitName": "Kenneth",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 382537702,
+          "Pants": 398635338,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "62234425",
+          "FaceAccessory": "376526673",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          382537702,
+          398635338,
+          62234425,
+          376526673
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 382537702,
+          "Name": "Teal Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382537702",
+          "VerifiedReceiptSHA256": "8d494fda7d95441ba914eecd9ba831fb828e4a60d6b10f80be2f9377404d90ca"
+        },
+        {
+          "AssetId": 398635338,
+          "Name": "Ripped Skater Pants",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635338",
+          "VerifiedReceiptSHA256": "6654c1ce2623c58ab1d96eb5163037a77625ae8d1311a071f962c3acc11f7c14"
+        },
+        {
+          "AssetId": 62234425,
+          "Name": "Brown Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/62234425",
+          "VerifiedReceiptSHA256": "39b876888dcc5d72b6872f47a7cc57ba84bad7c802a547181ad8c56b13b71859"
+        },
+        {
+          "AssetId": 376526673,
+          "Name": "Stylish Aviators",
+          "Field": "FaceAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376526673",
+          "VerifiedReceiptSHA256": "e9d311db448ee343f70c569b0d394afde543189be03cdeeeedcba30ebe6766e2"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_35",
+      "DisplayStyleName": "Plaid Beanie",
+      "R6SourceId": "Visitor_R6_35",
+      "R15SourceId": "Visitor_R15_35",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 398635081,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "1103003368",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          190,
+          141,
+          103
+        ],
+        "AssetIds": [
+          398635081,
+          382538503,
+          1103003368
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 722,
+        "OfficialFreeOutfitId": 4793835913,
+        "BaseCompleteOutfitName": "Denny",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 398635081,
+          "Pants": 382538503,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "1103003368",
+          "FaceAccessory": "",
+          "NeckAccessory": "",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          398635081,
+          382538503,
+          1103003368
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 398635081,
+          "Name": "Blue Plaid Shirt",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/398635081",
+          "VerifiedReceiptSHA256": "2007dcbf286f6d8af3b292a642941a7df923cfda5cf7f0c77db6474ab4473849"
+        },
+        {
+          "AssetId": 382538503,
+          "Name": "Black Jeans with Sneakers",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/382538503",
+          "VerifiedReceiptSHA256": "7a372bda9fd02052f87299587581c7d83d1cd0b14916d760db83e8c59818b89a"
+        },
+        {
+          "AssetId": 1103003368,
+          "Name": "Orange Beanie with Black Hair",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/1103003368",
+          "VerifiedReceiptSHA256": "328a9037a3e4f4d340971e04a598dfabd37e468b18205fd510df03f2de0b5535"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    },
+    {
+      "StableRosterKey": "Visitor_36",
+      "DisplayStyleName": "Warm Guitar",
+      "R6SourceId": "Visitor_R6_36",
+      "R15SourceId": "Visitor_R15_36",
+      "R6Recipe": {
+        "RigType": "R6",
+        "NativeClassicBodyAndDefaultFace": true,
+        "HumanoidDescription": {
+          "Head": 0,
+          "Face": 0,
+          "Torso": 0,
+          "LeftArm": 0,
+          "RightArm": 0,
+          "LeftLeg": 0,
+          "RightLeg": 0,
+          "Shirt": 4047884046,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244148336",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "BodyPartColorRGB": [
+          83,
+          56,
+          41
+        ],
+        "AssetIds": [
+          4047884046,
+          144076760,
+          9244148336,
+          376527115
+        ],
+        "NoNativeFittingVerified": true
+      },
+      "R15Candidate": {
+        "RigType": "R15",
+        "OfficialFreeBundleId": 741,
+        "OfficialFreeOutfitId": 4886052516,
+        "BaseCompleteOutfitName": "Linlin",
+        "UseOfficialBundleBodyAndFaceOnlyWhenNativeRigExplicitlyR15": true,
+        "ExactExistingOfficialPreset": false,
+        "OverrideClassicWardrobeAndRigidAccessories": {
+          "Shirt": 4047884046,
+          "Pants": 144076760,
+          "GraphicTShirt": 0,
+          "HatAccessory": "",
+          "HairAccessory": "9244148336",
+          "FaceAccessory": "",
+          "NeckAccessory": "376527115",
+          "BackAccessory": "",
+          "FrontAccessory": "",
+          "ShouldersAccessory": "",
+          "WaistAccessory": ""
+        },
+        "OverrideAssetIds": [
+          4047884046,
+          144076760,
+          9244148336,
+          376527115
+        ],
+        "ActualMatchingOfficialPresetImage": null,
+        "FullOutfitAssetCoverageVerified": false,
+        "ActualOfficialPresetRigObserved": "PendingNativeOutfitDetailReview",
+        "PendingNativeOutfitCoverageVerification": true,
+        "NativeStudioVerified": false,
+        "CustomCombinationNativePreviewPending": true,
+        "NoNativeFittingVerified": true
+      },
+      "WardrobeReceipts": [
+        {
+          "AssetId": 4047884046,
+          "Name": "Guitar Tee with Black Jacket",
+          "Field": "Shirt",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/4047884046",
+          "VerifiedReceiptSHA256": "50836e2f074efd6798cb9ee581d7153a5f47f6e2ddc6fc756d1e9e62247813ec"
+        },
+        {
+          "AssetId": 144076760,
+          "Name": "Dark Green Jeans",
+          "Field": "Pants",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/144076760",
+          "VerifiedReceiptSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70"
+        },
+        {
+          "AssetId": 9244148336,
+          "Name": "Braided Hair - Blonde",
+          "Field": "HairAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/9244148336",
+          "VerifiedReceiptSHA256": "2c401a23c9f5279ee69f91065d6caedb5d27adebb3cb1d50084ec80cc5bc14c5"
+        },
+        {
+          "AssetId": 376527115,
+          "Name": "Jade Necklace with Shell Pendant",
+          "Field": "NeckAccessory",
+          "PriceInRobux": 0,
+          "OfficialSourceURL": "https://www.roblox.com/catalog/376527115",
+          "VerifiedReceiptSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0"
+        }
+      ],
+      "NoPrivatePlayerIdentityOrUserId": true
+    }
+  ],
+  "OfficialDocumentation": [
+    "https://create.roblox.com/docs/reference/engine/classes/Players",
+    "https://create.roblox.com/docs/reference/engine/classes/HumanoidDescription",
+    "https://create.roblox.com/docs/projects/assets/api"
+  ],
+  "NativeAcceptanceRequired": [
+    "Verify current catalog eligibility and exact outfit asset list at commissioning",
+    "Actual native selected RigType and expected joints",
+    "Actual approved asset IDs loaded and all accessory welds attached; no unintended faces, clipping or empty clothing",
+    "Actual garment/appearance preview and animation fit once in private authorized game",
+    "Pool with existing visible cap, no player-identity copying or account changes"
+  ]
+}

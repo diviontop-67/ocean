@@ -1,0 +1,150 @@
+{
+  "Schema": "IndependentEnclosedRoomsActualWholePublicGraphAndTileFinishV1",
+  "ExactSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactOriginalPhysicalGraphParentSHA256": "10783344875b3bfe612cd2a7406a0f62ff7a6329ea426ca6386f01c95b4787b1",
+  "ExactConnectedRoomPlanSHA256": "23424bd052fcbccacf2d20a543c62b87dc5e1da7fd828e53f0e12df8bc3b9072",
+  "NewLivingWallLoopConnectorEdges": 45,
+  "OriginalProtectedEdges": 48,
+  "AdditionalActualInteriorConnectorEdges": 2,
+  "AllExact136NewlyArchivedPortalNodesExcluded": true,
+  "ExactEnclosedRoomPartitionPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+  "ExactEnclosedRoomBindingsSHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+  "NoNativeClaim": true,
+  "ExcludedExplicitHiddenPriorShowcaseMeshCount": 2736,
+  "ActualConditionalGuardsNotExcluded": true,
+  "Rows": [
+    {
+      "Floor": "1",
+      "ActualSupportAndStandingHeadroomSamples": 46000,
+      "ActualContinuousClippedTriangleChecks": 0,
+      "MinimumExactCandidateDistance": null,
+      "UnsupportedExamples": [],
+      "StandingHeadroomObstructionExamples": [],
+      "ActualSupportTopRelativeRange": [
+        -7.152557374157098e-08,
+        4.768371580921027e-08
+      ],
+      "StandingSupportToleranceStuds": 0.161,
+      "ActualContinuousIntrusions": []
+    },
+    {
+      "Floor": "2",
+      "ActualSupportAndStandingHeadroomSamples": 51225,
+      "ActualContinuousClippedTriangleChecks": 0,
+      "MinimumExactCandidateDistance": null,
+      "UnsupportedExamples": [],
+      "StandingHeadroomObstructionExamples": [],
+      "ActualSupportTopRelativeRange": [
+        7.629394538355427e-07,
+        7.629394538355427e-07
+      ],
+      "StandingSupportToleranceStuds": 0.161,
+      "ActualContinuousIntrusions": []
+    },
+    {
+      "Floor": "3",
+      "ActualSupportAndStandingHeadroomSamples": 51900,
+      "ActualContinuousClippedTriangleChecks": 36,
+      "MinimumExactCandidateDistance": 3.0452931213378918,
+      "UnsupportedExamples": [],
+      "StandingHeadroomObstructionExamples": [],
+      "ActualSupportTopRelativeRange": [
+        7.629394502828291e-07,
+        7.629394502828291e-07
+      ],
+      "StandingSupportToleranceStuds": 0.161,
+      "ActualContinuousIntrusions": []
+    },
+    {
+      "Floor": "4",
+      "ActualSupportAndStandingHeadroomSamples": 50325,
+      "ActualContinuousClippedTriangleChecks": 0,
+      "MinimumExactCandidateDistance": null,
+      "UnsupportedExamples": [],
+      "StandingHeadroomObstructionExamples": [],
+      "ActualSupportTopRelativeRange": [
+        -3.051757815342171e-06,
+        -3.051757815342171e-06
+      ],
+      "StandingSupportToleranceStuds": 0.161,
+      "ActualContinuousIntrusions": []
+    },
+    {
+      "Floor": "5",
+      "ActualSupportAndStandingHeadroomSamples": 53250,
+      "ActualContinuousClippedTriangleChecks": 0,
+      "MinimumExactCandidateDistance": null,
+      "UnsupportedExamples": [],
+      "StandingHeadroomObstructionExamples": [],
+      "ActualSupportTopRelativeRange": [
+        -3.051757815342171e-06,
+        0.05279235839843466
+      ],
+      "StandingSupportToleranceStuds": 0.161,
+      "ActualContinuousIntrusions": []
+    }
+  ],
+  "FinishRows": [
+    {
+      "Floor": "1",
+      "FinishCollectionFound": true,
+      "VisibleTileMaterialSets": {
+        "('F01_ContinuousSatinFogTile',)": 320
+      },
+      "MateriallessFinishMeshes": [],
+      "UniformTileThemeWithinFloor": true
+    },
+    {
+      "Floor": "2",
+      "FinishCollectionFound": true,
+      "VisibleTileMaterialSets": {
+        "('F02_ContinuousSatinFogTile',)": 285
+      },
+      "MateriallessFinishMeshes": [],
+      "UniformTileThemeWithinFloor": true
+    },
+    {
+      "Floor": "3",
+      "FinishCollectionFound": true,
+      "VisibleTileMaterialSets": {
+        "('F03_ContinuousSatinFogTile',)": 346
+      },
+      "MateriallessFinishMeshes": [],
+      "UniformTileThemeWithinFloor": true
+    },
+    {
+      "Floor": "4",
+      "FinishCollectionFound": true,
+      "VisibleTileMaterialSets": {
+        "('F04_ContinuousSatinFogTile',)": 338
+      },
+      "MateriallessFinishMeshes": [],
+      "UniformTileThemeWithinFloor": true
+    },
+    {
+      "Floor": "5",
+      "FinishCollectionFound": true,
+      "VisibleTileMaterialSets": {
+        "('F05_ContinuousSatinFogTile',)": 479
+      },
+      "MateriallessFinishMeshes": [],
+      "UniformTileThemeWithinFloor": true
+    }
+  ],
+  "AllActualPublicRoutePass": true,
+  "AllVisibleFloorTileThemeUniform": true,
+  "TotalActualSupportStandingHeadroomSamples": 252700,
+  "TotalActualContinuousChecks": 36,
+  "ActualSourceBoundsXYZ": [
+    [
+      -76.45999908447266,
+      -0.8399999737739563,
+      -60.459999084472656
+    ],
+    [
+      76.45999908447266,
+      142.0800018310547,
+      60.459999084472656
+    ]
+  ]
+}

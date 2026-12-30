@@ -1,0 +1,959 @@
+{
+  "SourceOnly": true,
+  "NoPurchaseOrAccountModification": true,
+  "VerifiedAtUTC": "2026-12-30T20:28:31.508323+00:00",
+  "IndividualAssets": [
+    {
+      "AssetId": 398633584,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Denim Jacket with White Hoodie",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/398633584",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/398633584/details",
+      "SourceResponseSHA256": "66ae220ced29fbb547e89ac03ee6f327a50b4ec20dfd0bf9afa9e87c861bd88b",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 398635081,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Blue Plaid Shirt",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/398635081",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/398635081/details",
+      "SourceResponseSHA256": "2007dcbf286f6d8af3b292a642941a7df923cfda5cf7f0c77db6474ab4473849",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 398634295,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Pastel Starburst Top with Gray Jacket",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/398634295",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/398634295/details",
+      "SourceResponseSHA256": "4398d8708ca2080cd670727c80590eb9a2be8f983820c40a04ac03dd19a7f2bc",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 382538059,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Green Jersey",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/382538059",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/382538059/details",
+      "SourceResponseSHA256": "6dcf0126488a17782be8cbb4f5738a2f07dcca7693fd516baae8ca3fc475e384",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 4047886060,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Purple and Teal Top",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/4047886060",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/4047886060/details",
+      "SourceResponseSHA256": "b66c644705d4857f1163941d873d6609d8aebcf8a056302461e4859a4c92613b",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 144076436,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Grey Striped Shirt with Denim Jacket",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/144076436",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/144076436/details",
+      "SourceResponseSHA256": "02f38fd542be9a1250a28846a4ee943886fb319aaa8dc72aa92e94c80cc2c39a",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 4047884046,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Guitar Tee with Black Jacket",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/4047884046",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/4047884046/details",
+      "SourceResponseSHA256": "50836e2f074efd6798cb9ee581d7153a5f47f6e2ddc6fc756d1e9e62247813ec",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 382537702,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Teal Shirt",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/382537702",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/382537702/details",
+      "SourceResponseSHA256": "8d494fda7d95441ba914eecd9ba831fb828e4a60d6b10f80be2f9377404d90ca",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 3670737444,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Roblox Shirt - Simple Pattern",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/3670737444",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/3670737444/details",
+      "SourceResponseSHA256": "0f01108ca764439bd7b1ec636d1c5c2969ea302efb066fb0354534ee4a9496f5",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 144076358,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "Blue and Black Motorcycle Shirt",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/144076358",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/144076358/details",
+      "SourceResponseSHA256": "f3aba1d2c8299fb595bbfe44bf4bc9ed76524af8471a4094ac20294c38fd2a28",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 607785314,
+      "DescriptionField": "Shirt",
+      "AssetTypeId": 11,
+      "Name": "ROBLOX Jacket",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/607785314",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/607785314/details",
+      "SourceResponseSHA256": "2dc37190fdb17aa5af2268a4679e855c89d904cf1e7c535f4778e4f52ea6b09b",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 398633812,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Black Jeans with White Shoes",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/398633812",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/398633812/details",
+      "SourceResponseSHA256": "0881f5dfb81db73e1a4325720acd5c05c597a23821c86fd78c4fab05e3be8fa4",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 398634487,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Beautiful You Jeans",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/398634487",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/398634487/details",
+      "SourceResponseSHA256": "313d1312388da2b5cfa4126b82c7290af83763cc00e04c7ccaa748d4f93d8d0a",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 398635338,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Ripped Skater Pants",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/398635338",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/398635338/details",
+      "SourceResponseSHA256": "6654c1ce2623c58ab1d96eb5163037a77625ae8d1311a071f962c3acc11f7c14",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 144076760,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Dark Green Jeans",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/144076760",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/144076760/details",
+      "SourceResponseSHA256": "8d1ba78a6362e5ae241a64bea61ac363485aab8d060db85864ddce4e3da12c70",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 382538503,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Black Jeans with Sneakers",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/382538503",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/382538503/details",
+      "SourceResponseSHA256": "7a372bda9fd02052f87299587581c7d83d1cd0b14916d760db83e8c59818b89a",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 382537950,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Jean Shorts with White Shoes",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/382537950",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/382537950/details",
+      "SourceResponseSHA256": "af30d1a7c5298bf8ac8475f52c12bf29b36e5ce05bca4058c78d08301cfbc147",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 382537569,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Black Jeans",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/382537569",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/382537569/details",
+      "SourceResponseSHA256": "bfc59a9079cd67cc28a9d8532937b0dd2ac29044e1cfe956f4f0fe69e77a0f9b",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 382537806,
+      "DescriptionField": "Pants",
+      "AssetTypeId": 12,
+      "Name": "Jean Shorts",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/382537806",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/382537806/details",
+      "SourceResponseSHA256": "fb3fb1e6cf4f9425e0300df87ee8bfcd0c6f3be71f739511e53d890c2f8a2950",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 1772336109,
+      "DescriptionField": "HatAccessory",
+      "AssetTypeId": 8,
+      "Name": "Down to Earth Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/1772336109",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/1772336109/details",
+      "SourceResponseSHA256": "5698dc54df0d47c900b94e206f3ac39cdb0f0c50d6e71c454a37bed1341a54f5",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 376548738,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Brown Charmer Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/376548738",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/376548738/details",
+      "SourceResponseSHA256": "3ced81f03a12da551b1a12bb769787f06b878f673b9540ce0e4c4546230905b6",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 9244148336,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Braided Hair - Blonde",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/9244148336",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/9244148336/details",
+      "SourceResponseSHA256": "2c401a23c9f5279ee69f91065d6caedb5d27adebb3cb1d50084ec80cc5bc14c5",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 62234425,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Brown Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/62234425",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/62234425/details",
+      "SourceResponseSHA256": "39b876888dcc5d72b6872f47a7cc57ba84bad7c802a547181ad8c56b13b71859",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 451220849,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Lavender Updo",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/451220849",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/451220849/details",
+      "SourceResponseSHA256": "2bc9f5b30c512f9acbe969dea629862f54f37a5feddd1c813f7021f565ca69a5",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 63690008,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Pal Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/63690008",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/63690008/details",
+      "SourceResponseSHA256": "31f5bd3ac5f8547538d5f7e869f1feb7dc2e4d209d5b5fd4155b7049196d01c5",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 451221329,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "True Blue Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/451221329",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/451221329/details",
+      "SourceResponseSHA256": "f7a6cadc26fc9ca62fac91779261185e78e4906126bede676627973dc4a4f8a1",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 7193454569,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Braided Hair - Black",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/7193454569",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/7193454569/details",
+      "SourceResponseSHA256": "5bf7f4b143eb90ccd0f362d7f5fdc987f70f078782b832a005b28ffd213787d3",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 2956239660,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Belle Of Belfast Long Red Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/2956239660",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/2956239660/details",
+      "SourceResponseSHA256": "29deff3723f2b598cb3433c52a48320422419713cb01b4d3c77d08ce9b890c93",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 1103003368,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Orange Beanie with Black Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/1103003368",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/1103003368/details",
+      "SourceResponseSHA256": "328a9037a3e4f4d340971e04a598dfabd37e468b18205fd510df03f2de0b5535",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 9244150641,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Braided Hair - Cool Brown",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/9244150641",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/9244150641/details",
+      "SourceResponseSHA256": "0fbfb6302dac77daca91c1969d070b71f0dde341ff7482976c53bde8114bdbac",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 376526888,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Straight Blonde Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/376526888",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/376526888/details",
+      "SourceResponseSHA256": "4cc974d21d12a7163ea55da16f5781d1707ec907c86d66e2c2ae5bcdf4423799",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 376524487,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Blonde Spiked Hair",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/376524487",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/376524487/details",
+      "SourceResponseSHA256": "cc32ae85178c642756db945137db05f2b25a57e9c29f26e218ccd5339579e102",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 7193455510,
+      "DescriptionField": "HairAccessory",
+      "AssetTypeId": 41,
+      "Name": "Braided Hair - Red",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/7193455510",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/7193455510/details",
+      "SourceResponseSHA256": "c3f3cae1d77c96a2186f64c77531e7396a8bd3ad40c99c07b65c4216326d6669",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 376527500,
+      "DescriptionField": "FaceAccessory",
+      "AssetTypeId": 42,
+      "Name": "Orange Shades",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/376527500",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/376527500/details",
+      "SourceResponseSHA256": "159dc04a77d105d1c6fadeab15487632cf3662ea54b0639dbcba60ac222e68f8",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 376526673,
+      "DescriptionField": "FaceAccessory",
+      "AssetTypeId": 42,
+      "Name": "Stylish Aviators",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/376526673",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/376526673/details",
+      "SourceResponseSHA256": "e9d311db448ee343f70c569b0d394afde543189be03cdeeeedcba30ebe6766e2",
+      "ActualFreeIndividuallyEligible": true
+    },
+    {
+      "AssetId": 376527115,
+      "DescriptionField": "NeckAccessory",
+      "AssetTypeId": 43,
+      "Name": "Jade Necklace with Shell Pendant",
+      "Creator": "Roblox",
+      "CreatorId": 1,
+      "IsForSale": true,
+      "PriceInRobux": 0,
+      "SaleLocationType": 5,
+      "IsPublicDomain": false,
+      "IsLimited": false,
+      "IsLimitedUnique": false,
+      "OfficialMarketplace": "https://www.roblox.com/catalog/376527115",
+      "OfficialAPI": "https://economy.roblox.com/v2/assets/376527115/details",
+      "SourceResponseSHA256": "443e558333f23f59ad86ae32ef77bb77e58f74439e47663fdb89c5c85f86bab0",
+      "ActualFreeIndividuallyEligible": true
+    }
+  ],
+  "OfficialCompleteOutfits": [
+    {
+      "BundleId": 125,
+      "Name": "Oakley",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "IsFree": true,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/125",
+      "BundleSourceAPI": "https://catalog.roblox.com/v1/bundles/125/details",
+      "BundleResponseSHA256": "febbc772499cecd5e723d4b6779ecfb7c58b92ab702786857c8d76f68f2df1ef",
+      "CompleteOfficialOutfitId": 131830046,
+      "OutfitAPI": "https://avatar.roblox.com/v1/outfits/131830046/details",
+      "OutfitResponseSHA256": "b7da00292d9acf0b8b360dede264396f9060b41ed9d4837df95c0fec1d53920d",
+      "ActualRigType": "R15",
+      "BodyColors": {
+        "headColorId": 125,
+        "torsoColorId": 125,
+        "rightArmColorId": 125,
+        "leftArmColorId": 125,
+        "rightLegColorId": 125,
+        "leftLegColorId": 125
+      },
+      "Scale": {
+        "height": 1.0,
+        "width": 1.0,
+        "head": 1.0,
+        "depth": 1.0,
+        "proportion": 0.0,
+        "bodyType": 0.0
+      },
+      "ExactAssets": [
+        {
+          "AssetId": 14532846222,
+          "Name": "Skeptic - Head",
+          "AssetType": {
+            "id": 79,
+            "name": "DynamicHead"
+          }
+        },
+        {
+          "AssetId": 14532855772,
+          "Name": "Skeptic - Mood",
+          "AssetType": {
+            "id": 78,
+            "name": "MoodAnimation"
+          }
+        },
+        {
+          "AssetId": 301826032,
+          "Name": "XBOX_M Torso",
+          "AssetType": {
+            "id": 27,
+            "name": "Torso"
+          }
+        },
+        {
+          "AssetId": 301824684,
+          "Name": "XBOX_M Left Arm",
+          "AssetType": {
+            "id": 29,
+            "name": "LeftArm"
+          }
+        },
+        {
+          "AssetId": 301825492,
+          "Name": "XBOX_M Right Arm",
+          "AssetType": {
+            "id": 28,
+            "name": "RightArm"
+          }
+        },
+        {
+          "AssetId": 301825699,
+          "Name": "XBOX_M Left Leg",
+          "AssetType": {
+            "id": 30,
+            "name": "LeftLeg"
+          }
+        },
+        {
+          "AssetId": 301825891,
+          "Name": "XBOX_M Right Leg",
+          "AssetType": {
+            "id": 31,
+            "name": "RightLeg"
+          }
+        },
+        {
+          "AssetId": 301819935,
+          "Name": "Oakley's Hair",
+          "AssetType": {
+            "id": 41,
+            "name": "HairAccessory"
+          }
+        },
+        {
+          "AssetId": 301810204,
+          "Name": "Oakley Shirt",
+          "AssetType": {
+            "id": 11,
+            "name": "Shirt"
+          }
+        },
+        {
+          "AssetId": 301811432,
+          "Name": "Oakley Pants",
+          "AssetType": {
+            "id": 12,
+            "name": "Pants"
+          }
+        },
+        {
+          "AssetId": 301820724,
+          "Name": "Oakley's Glasses",
+          "AssetType": {
+            "id": 42,
+            "name": "FaceAccessory"
+          }
+        }
+      ],
+      "AllOutfitAssetsCoveredByFreeBundle": true,
+      "NoIndividualOffsaleAssetAcquisition": true,
+      "ExistingOfficialNativeOutfitReference": true,
+      "Eligible": true,
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Oakley_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "5ccaa0a65b8928271bf027fad2eab8dd765bb63917acd9b81a9ebdc4261a21da",
+        "Bytes": 49009,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-36C68305A5D6383B9A7AA9B4E744ACC6-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 127,
+      "Name": "Casey",
+      "CreatorId": 1,
+      "PriceInRobux": 0,
+      "IsForSale": true,
+      "IsFree": true,
+      "OfficialMarketplace": "https://www.roblox.com/bundles/127",
+      "BundleSourceAPI": "https://catalog.roblox.com/v1/bundles/127/details",
+      "BundleResponseSHA256": "3df9e622379ae1023261edd43a7c2b0bca7cbcb2cece4c46cbf3cd7742970194",
+      "CompleteOfficialOutfitId": 131830048,
+      "OutfitAPI": "https://avatar.roblox.com/v1/outfits/131830048/details",
+      "OutfitResponseSHA256": "2906b810b0da13cbc4bfc70b2dc3995edfa5b3d7680c4a7184036f13c8b85195",
+      "ActualRigType": "R15",
+      "BodyColors": {
+        "headColorId": 5,
+        "torsoColorId": 5,
+        "rightArmColorId": 5,
+        "leftArmColorId": 5,
+        "rightLegColorId": 5,
+        "leftLegColorId": 5
+      },
+      "Scale": {
+        "height": 1.0,
+        "width": 1.0,
+        "head": 1.0,
+        "depth": 1.0,
+        "proportion": 0.0,
+        "bodyType": 0.0
+      },
+      "ExactAssets": [
+        {
+          "AssetId": 14532846222,
+          "Name": "Skeptic - Head",
+          "AssetType": {
+            "id": 79,
+            "name": "DynamicHead"
+          }
+        },
+        {
+          "AssetId": 14532855772,
+          "Name": "Skeptic - Mood",
+          "AssetType": {
+            "id": 78,
+            "name": "MoodAnimation"
+          }
+        },
+        {
+          "AssetId": 301826032,
+          "Name": "XBOX_M Torso",
+          "AssetType": {
+            "id": 27,
+            "name": "Torso"
+          }
+        },
+        {
+          "AssetId": 301824684,
+          "Name": "XBOX_M Left Arm",
+          "AssetType": {
+            "id": 29,
+            "name": "LeftArm"
+          }
+        },
+        {
+          "AssetId": 301825492,
+          "Name": "XBOX_M Right Arm",
+          "AssetType": {
+            "id": 28,
+            "name": "RightArm"
+          }
+        },
+        {
+          "AssetId": 301825699,
+          "Name": "XBOX_M Left Leg",
+          "AssetType": {
+            "id": 30,
+            "name": "LeftLeg"
+          }
+        },
+        {
+          "AssetId": 301825891,
+          "Name": "XBOX_M Right Leg",
+          "AssetType": {
+            "id": 31,
+            "name": "RightLeg"
+          }
+        },
+        {
+          "AssetId": 301819154,
+          "Name": "Casey's Hair",
+          "AssetType": {
+            "id": 41,
+            "name": "HairAccessory"
+          }
+        },
+        {
+          "AssetId": 301809497,
+          "Name": "Casey Shirt",
+          "AssetType": {
+            "id": 11,
+            "name": "Shirt"
+          }
+        },
+        {
+          "AssetId": 301811027,
+          "Name": "Casey Pants",
+          "AssetType": {
+            "id": 12,
+            "name": "Pants"
+          }
+        },
+        {
+          "AssetId": 301820642,
+          "Name": "Casey\u2019s Shades",
+          "AssetType": {
+            "id": 42,
+            "name": "FaceAccessory"
+          }
+        }
+      ],
+      "AllOutfitAssetsCoveredByFreeBundle": true,
+      "NoIndividualOffsaleAssetAcquisition": true,
+      "ExistingOfficialNativeOutfitReference": true,
+      "Eligible": true,
+      "OfficialUnmodifiedImage": {
+        "Path": "official_preview/Casey_OFFICIAL_NATIVE_OUTFIT.png",
+        "ExactSHA256": "a531b2bfc73669e3e1bba344de5606633a17fd2e567cf80d8c4690a68d8df223",
+        "Bytes": 56121,
+        "ActualDimensions": [
+          420,
+          420
+        ],
+        "SourceCDN": "https://tr.rbxcdn.com/30DAY-Avatar-22DA6D8D2BE9A2E31B4ED40C5F9B2FE3-Png/420/420/Avatar/Png/noFilter",
+        "ThumbnailAPI": "https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=131830046,131830048&size=420x420&format=Png&isCircular=false",
+        "ThumbnailResponseSHA256": "4557041581cfdeec0b80092d23b1fe31ea6bd87cde2de204445db311909135b1",
+        "ActualExistingOfficialOutfitOnlyNotNewRecipe": true
+      }
+    },
+    {
+      "BundleId": 573,
+      "Name": "Oliver",
+      "Eligible": false,
+      "Reason": "Incomplete or not all outfit assets covered by free bundle",
+      "AllAssetTypes": [
+        11,
+        27,
+        28,
+        29,
+        30,
+        31,
+        41,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        76,
+        78,
+        79
+      ],
+      "NotCovered": []
+    }
+  ]
+}

@@ -29,7 +29,7 @@ assert any("Server authority module exposed" in e for e in errors),errors
 # A manifest mistake must not replicate private owner/route/care policy.
 for folder,service,shared,names in (
     ("aquarium","AquariumServer","AquariumShared",("OwnerAquariumModularFloorPolicy","OwnerAquariumFloorPresentationPolicy","OwnerAquariumDesignServerProjection","OwnerAquariumModularLayoutData","AquariumConservationCareHealth","OwnerAquariumSourceIntegration","OwnerAquariumActualVisualManifestData","OwnerAquariumUsernameBoard","OwnerAquariumCanonicalDependencies", "OwnerAquariumDesignPreviewBridge")),
-    ("overhaul_world","OverhaulWorldServer","OverhaulWorldShared",("OwnerTidelightProtectedVisitorGraphData","OwnerTidelightVisitorTourPolicy")),
+    ("overhaul_world","OverhaulWorldServer","OverhaulWorldShared",("OwnerTidelightProtectedVisitorGraphData","OwnerTidelightVisitorTourPolicy","VisitorNativeRosterAdmission","VisitorNativeRosterSourceData")),
 ):
     for name in names:
         src=f"src/{folder}/{name}.luau"
@@ -38,6 +38,12 @@ for folder,service,shared,names in (
         wrong=(src,f"game.ReplicatedStorage.{shared}.{name}","ModuleScript")
         errors,_=audit.audit(ROOT,[r for r in rows if r!=original]+[wrong])
         assert any("Server authority module exposed" in e for e in errors),errors
+# The roster is inert server-only source, never an executable entrypoint.
+for roster_name in ("VisitorNativeRosterAdmission", "VisitorNativeRosterSourceData"):
+    roster=(f"src/overhaul_world/{roster_name}.luau",f"game.ServerScriptService.OverhaulWorldServer.{roster_name}","ModuleScript")
+    for wrong_class in ("Script","LocalScript"):
+        errors,_=audit.audit(ROOT,[r for r in rows if r!=roster]+[(roster[0],roster[1],wrong_class)])
+        assert any("Server authority module exposed or wrong class" in e for e in errors),errors
 for source,group,name in (("subcapture","SubcaptureShared","CaptureSkillRules"),("submarine","SubmarineShared","SubmarineSoftFocusRules"),("subcapture","SubcaptureShared","CreatureAttackRules"),("subcapture","SubcaptureShared","CreatureLureRules"),("subcapture","SubcaptureShared","SonarCueRules")):
     assert (f"src/{source}/{name}.luau",f"game.ReplicatedStorage.{group}.{name}","ModuleScript") in rows
 for name in ("RetentionQuestRules","MonetizationCatalog"):

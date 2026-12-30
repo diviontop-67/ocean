@@ -1,0 +1,155 @@
+{
+  "ExactActualWallSourceBlendSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactDormantCandidateLayoutSHA256": "4b87b7b4df70d6f1bfd0e6e46a3d510c63601e61637915ba2b821c6917ce5c00",
+  "ExactFiles": [
+    {
+      "Bytes": 48846,
+      "Path": "OWNER_ENCLOSED_ROOMS_FINAL_V3_NEW_RAW_SOURCE_EXPORT_AND_ROUNDTRIP_PROOF.json",
+      "SHA256": "b4032fcece7ade2a332184625c0585fa5cabd53f04b80f9e407946d172db6cc3"
+    },
+    {
+      "Bytes": 45228,
+      "Path": "OWNER_ENCLOSED_ROOM_PARTITION_MEASURED_PLAN_V3.json",
+      "SHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59"
+    },
+    {
+      "Bytes": 337710,
+      "Path": "OWNER_TIDELIGHT_FULL_HEIGHT_ENCLOSED_ROOMS_FINAL_V3_ACTUAL_BINDINGS.json",
+      "SHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5"
+    },
+    {
+      "Bytes": 7285,
+      "Path": "OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_BINDINGS.json",
+      "SHA256": "114408692a4854b18efc566ab882bdf42e5669e50a7176b9ca21554b0472cc85"
+    },
+    {
+      "Bytes": 2531,
+      "Path": "ACTUAL_ENCLOSED_ROOM_V3_GROUPED_REVIEW_RECEIPT.json",
+      "SHA256": "7e39adcaa655622e79728cb17441d899676ff992ea74af6b1649a7f0b343dd63"
+    },
+    {
+      "Bytes": 582136,
+      "Path": "raw_final_v3/F01_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "8403fd230817261323d01a83eea09a799029f3b35357b1034fa54ece2022e304"
+    },
+    {
+      "Bytes": 200852,
+      "Path": "raw_final_v3/F01_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "44e6847a21c5de5603d761049086467bbf992956ba5e3a34026fd1b03ed150bd"
+    },
+    {
+      "Bytes": 523692,
+      "Path": "raw_final_v3/F02_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "3a8c9d0b5e105aca8476aba09104ae52a31c35b7b1976fd25d09b1c2f443125b"
+    },
+    {
+      "Bytes": 192000,
+      "Path": "raw_final_v3/F02_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "f789ebbf739877609c70b76665e87f5db910e47582d55042ae5086a75820e483"
+    },
+    {
+      "Bytes": 551808,
+      "Path": "raw_final_v3/F03_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "e5c0f35406d7d850f99f401d69efcddb3ff83434452da458c536f5d44f37796b"
+    },
+    {
+      "Bytes": 196120,
+      "Path": "raw_final_v3/F03_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "c0f609f9f186be3a964663fb0c40ed7baec8b1007d84fbd99617b42b0e8735b2"
+    },
+    {
+      "Bytes": 551472,
+      "Path": "raw_final_v3/F04_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "1196899adca5cacfbe42ecb76e0fe8c3950088cf55b18984540824161839a150"
+    },
+    {
+      "Bytes": 196068,
+      "Path": "raw_final_v3/F04_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "595ba287eeca8d27b7bc1c1ccd7461972dc26aa5a7654efc5c8999ed77ad30e3"
+    },
+    {
+      "Bytes": 537472,
+      "Path": "raw_final_v3/F05_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "SHA256": "0016591be4932539538e50addb784e32220cc9013198863a3abed32d9037be32"
+    },
+    {
+      "Bytes": 194216,
+      "Path": "raw_final_v3/F05_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "SHA256": "3a3a27c14bb0b14e83065614bea7eca87dc0be462f1774fa9fa833dd47324dd1"
+    },
+    {
+      "Bytes": 24872,
+      "Path": "OWNER_FULL_HEIGHT_ROOM_WALL_V3_FINAL_ACTUAL_WITNESS_DORMANT_POLICY_PROPOSAL.json",
+      "SHA256": "492031c5ce8765f927ff806bff032b72e57e83f26f9d81eae0e8d6933e2ee165"
+    },
+    {
+      "Bytes": 18663,
+      "Path": "OWNER_ENCLOSED_WALL_V3_FINAL_ACTUAL_HISTORICAL_WITNESS_RELOCATION_PROOF.json",
+      "SHA256": "fcc5b45af61afca377cd0f0e3fe6045b8e8f3e50ffe2d7f0f3e6fdff6a81c564"
+    },
+    {
+      "Bytes": 1430,
+      "Path": "ACTUAL_FINAL_SOURCE_BOUND_V3_EXTENDED_CANONICAL_ACCEPTANCE_PROOF.json",
+      "SHA256": "0ec6205178ef014fa54a0b8453875c7fb77da36f58323e192dcca42bcb53e289"
+    },
+    {
+      "Bytes": 1458,
+      "Path": "ACTUAL_FINAL_SOURCE_BOUND_WALL_V3_CANONICAL_DORMANT_POLICY_BFS_PROOF.json",
+      "SHA256": "e7d416e16410f0d1c1aef5804fc4f3da993422a658be156bc529a9a9a5aec09e"
+    },
+    {
+      "Bytes": 9024,
+      "Path": "ACTUAL_FINAL_V3_ELEVEN_REVISED_HISTORICAL_DECOR_SOURCE_CLEARANCE_QA.json",
+      "SHA256": "a97d38ea9c95db60dd380cbe6e212c99045badac7a3ed72caa064777b8407545"
+    },
+    {
+      "Bytes": 2678,
+      "Path": "INDEPENDENT_FINAL_V3_WALL_HISTORICAL_GEOMETRY_PARTITION_QA.json",
+      "SHA256": "250135ac1b242249bc61634778d68cb670baf47e01cf167363b3445a109b2b02"
+    },
+    {
+      "Bytes": 60196,
+      "Path": "ACTUAL_FINAL_V3_NEW_WALL_DECLARED_SAFE_SCOPE_SCHEMA_QA.json",
+      "SHA256": "d9c1707f9668e622464fedf8447cf82acfa008b3622a989ce4a776a06f84c5a4"
+    },
+    {
+      "Bytes": 8825,
+      "Path": "INDEPENDENT_FINAL_V3_ELEVEN_RELOCATED_HISTORICAL_WITNESS_ACTUAL_CLEARANCE_PROOF.json",
+      "SHA256": "61b1f9720386421ad8e3f1c0a265bcf8b8c8284a21c0e9624828d6fa68a982d0"
+    },
+    {
+      "Bytes": 115671,
+      "Path": "INDEPENDENT_FINAL_V3_ENCLOSED_ROOM_WALL_NEUTRAL_SEAT_AND_WET_DELTA_PROOF.json",
+      "SHA256": "543fd13c336524e881f9e1cde2b51a00fb970812240b260d21606d0994a84105"
+    },
+    {
+      "Bytes": 4856,
+      "Path": "INDEPENDENT_ENCLOSED_V3_ALL95_ACTUAL_GRAPH_AND_TILE_PROOF.json",
+      "SHA256": "27de226bb9f841d5e14b9fd885871dea18dd7f3e9ce7cc84ae06cc99cdfbc934"
+    },
+    {
+      "Bytes": 18320,
+      "Path": "INDEPENDENT_ENCLOSED_V3_ACTUAL_BOTH_LIFT_TIERS_DOCK_PROOF.json",
+      "SHA256": "4bee4d211f1e1efbb5d27a67ba9ef86e00ebc26e61ee4d711e190cd573d998ed"
+    },
+    {
+      "Bytes": 8141,
+      "Path": "INDEPENDENT_FINAL_V3_NEW_RAW_EXACT_SOURCE_TRIANGLE_UV_MATERIAL_PRIVACY_PROOF.json",
+      "SHA256": "ff4e60c02a9212b9a2ee1f6550f7cd09ce898b6f6f1de67e572c8f1e7c15ed6b"
+    }
+  ],
+  "ExactMeasuredRoomPlanSHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+  "ExactOwnerExteriorSourceSHA256": "522ef9d48e11d0ed820aad983e219045658522b574ed14c6b74b243bf7784215",
+  "HistoricalDomainReceiptsRetained": 884,
+  "LaterLightingAndTunnelChangesSeparate": true,
+  "LogicalTanksRetained": 10,
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoForcedMigration": true,
+  "NoNewPurchaseOrGrant": true,
+  "NoPriorRawOrCurrentRuntimeGeometryReplacement": true,
+  "OwnerApprovedWallRoomSystemSourceOnly": true,
+  "Schema": "OwnerApprovedEnclosedRoomWallSourceV3PortableAdditive",
+  "SourceOnly": true,
+  "VerifiedBaseCommit": "624a4658ffe58361b7c6818e4da894fd0df943be"
+}

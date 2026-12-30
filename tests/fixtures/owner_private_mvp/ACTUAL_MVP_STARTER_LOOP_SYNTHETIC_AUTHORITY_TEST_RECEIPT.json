@@ -1,0 +1,334 @@
+{
+  "ActualCanonicalReceiptsPreservedAcrossReload": true,
+  "ActualMemoryBackendWrites": 83,
+  "ActualMissingReadinessDenial": "ConstructionWorldUnavailable",
+  "ActualPhysicalPublicCommissionRequired": true,
+  "ActualSaleCoins": 48,
+  "AllOriginalDomainKeys": 884,
+  "Assertions": 7773,
+  "BaseCommit": "624a4658ffe58361b7c6818e4da894fd0df943be",
+  "CatalogEditionSHA256": "8f8c019e49eb1458316e1ca3eee775b2d0e85d8e33ed2e3ab22bce6f6c06a12b",
+  "CollectedAfter60SyntheticSeconds": 6,
+  "ExactPaidOrder": [
+    {
+      "PieceId": "StarterHall:Bay:01_02:Foundation",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:Foundation",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:Foundation",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:01",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:02",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:03",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:04",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:01",
+      "Spent": 3
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:03",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:BasePlate",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Pedestal",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:LifeSupport",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:LowerFrame",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Support:01",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Support:03",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:01",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:02",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:03",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:04",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:05",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:06",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:07",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Glass:08",
+      "Spent": 4
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:UpperFrame",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Support:02",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:Support:04",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Exhibit:TankStarterA:WaterFill",
+      "Spent": 3
+    },
+    {
+      "PieceId": "Portal:Entry:Frame",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:-12.0000:-5.0000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:-15.0000:-5.0000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:-2.9100:-5.0000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:-4.1100:-33.8500",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:-5.0000:-33.8500",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:-5.0000:-5.0000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:2.9100:-5.0000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:4.1100:-33.8500",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:5.0000:-33.8500",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:h:5.0000:-5.0000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:v:-15.0000:-10.6000",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:v:-15.0000:-16.0900",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Post:v:-15.0000:-5.1100",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:01",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:02",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:03",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:04",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:RoofFrame",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:02",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:04",
+      "Spent": 1
+    },
+    {
+      "PieceId": "Portal:Entry:LeftDoorLeaf",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Portal:Entry:RightDoorLeaf",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:006:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:007:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:047:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:048:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:RoofFrame",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:049:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:050:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:RoofFrame",
+      "Spent": 1
+    },
+    {
+      "PieceId": "Shell:Span:057:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:058:HeaderBeam",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:RoofSection",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:RoofSection",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:RoofSection",
+      "Spent": 1
+    },
+    {
+      "PieceId": "Shell:Span:006:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:007:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:047:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:048:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:049:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:050:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:057:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "Shell:Span:058:WallPanel",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:LightFixture",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:LightFixture",
+      "Spent": 2
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:LightFixture",
+      "Spent": 1
+    }
+  ],
+  "FinalCoins": 24,
+  "FinalExhibitedFish": 1,
+  "FinalStoredFish": 0,
+  "FinalVisibleVisitorTarget": 1,
+  "FinalVisitorsPerMin": 1,
+  "InitialCoins": 150,
+  "InitialGeneration": 1,
+  "InitialPlot": "Plot02",
+  "MassGrams": 1500,
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "OldOtherRightsOrEconomyChanged": false,
+  "PrivatePaid": 90,
+  "PrivatePieces": 27,
+  "PublicAdditionalPaid": 90,
+  "PublicAdditionalPieces": 47,
+  "RealDataStoreAccessed": false,
+  "RejoinGeneration": 3,
+  "ReplayedTransforms": 166,
+  "SampleSpecies": "PEBBLEFIN",
+  "SeedSamples": 2,
+  "SourceOnly": true,
+  "SyntheticFixtureOnly": true,
+  "TotalPaidBits": 74
+}

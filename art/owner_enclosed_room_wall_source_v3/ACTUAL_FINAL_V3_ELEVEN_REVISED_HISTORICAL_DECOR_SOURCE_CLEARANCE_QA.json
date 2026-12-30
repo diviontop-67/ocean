@@ -1,0 +1,241 @@
+{
+  "ActualFinalSourceVisibleLowFootprintRows": 1513,
+  "AllElevenChangedDefaultsSameHistoricalPayerZoneAndSourceAsset": true,
+  "ExactActualFinalLowOccupancyBoundsSHA256": "1c29e5d307f05fea154e4e71832e6e974f83e9f3d37cbcc7e13b83467d13aa34",
+  "ExactActualFinalV3SourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactFinalRevisedDormantV3SpecSHA256": "492031c5ce8765f927ff806bff032b72e57e83f26f9d81eae0e8d6933e2ee165",
+  "ExactInheritedHistoricalContinuitySourceSHA256": "250135ac1b242249bc61634778d68cb670baf47e01cf167363b3445a109b2b02",
+  "ExactMeasuredWitnessProposalSHA256": "fcc5b45af61afca377cd0f0e3fe6045b8e8f3e50ffe2d7f0f3e6fdff6a81c564",
+  "GameplayActivated": false,
+  "Issues": [],
+  "NativeStudioVerified": false,
+  "Pass": true,
+  "PriorActualTwoPlaqueConflictWitnessProofSHA256": "c3b9ec60b6b2d2ad0715840899f1f2e6f7db4f4d988146730e7527d9a3493edb",
+  "ResolvedPriorCarriedOverPlaqueOverlapSockets": [
+    "Decor_RiverGallery_01",
+    "Decor_BrineGallery_03"
+  ],
+  "Rows": [
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.3000001907348633,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        15.5,
+        0.0,
+        20.5,
+        4.0
+      ],
+      "ExactCompatibleBuildSubzone": "F05_ApexHall_BUILD_EN_05",
+      "ExactSamePayerRoom": "ApexHall",
+      "HistoricalSocketId": "Decor_ApexHall_01",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F05_PanoramaToReturnFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "NewDefaultWitnessCenterXZStuds": [
+        18.0,
+        2.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.1999998092651367,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        9.5,
+        0.0,
+        14.5,
+        4.0
+      ],
+      "ExactCompatibleBuildSubzone": "F05_ApexHall_BUILD_EN_05",
+      "ExactSamePayerRoom": "ApexHall",
+      "HistoricalSocketId": "Decor_ApexHall_03",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "NewDefaultWitnessCenterXZStuds": [
+        12.0,
+        2.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.1999998092651367,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        9.5,
+        24.0,
+        14.5,
+        28.0
+      ],
+      "ExactCompatibleBuildSubzone": "F05_ApexHall_BUILD_EN_05",
+      "ExactSamePayerRoom": "ApexHall",
+      "HistoricalSocketId": "Decor_ApexHall_04",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F05_TunnelToPanoramaFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "NewDefaultWitnessCenterXZStuds": [
+        12.0,
+        26.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 0.5699996948242188,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        13.5,
+        0.0,
+        18.5,
+        4.0
+      ],
+      "ExactCompatibleBuildSubzone": "F03_BrineGallery_BUILD_EN_01",
+      "ExactSamePayerRoom": "BrineGallery",
+      "HistoricalSocketId": "Decor_BrineGallery_03",
+      "NearestActualFinalSourceCategory": "HistoricalServiceOrGalleryCandidate",
+      "NearestActualFinalSourceObject": "ModularExample_F03_035_BoldGalleryShell.001_Recovery",
+      "NewDefaultWitnessCenterXZStuds": [
+        16.0,
+        2.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.199999809265137,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        11.5,
+        24.0,
+        16.5,
+        28.0
+      ],
+      "ExactCompatibleBuildSubzone": "F03_BrineGallery_BUILD_EN_01",
+      "ExactSamePayerRoom": "BrineGallery",
+      "HistoricalSocketId": "Decor_BrineGallery_04",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F03_SaltwaterEastFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "NewDefaultWitnessCenterXZStuds": [
+        14.0,
+        26.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.1999998092651367,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        -18.5,
+        0.0,
+        -13.5,
+        4.0
+      ],
+      "ExactCompatibleBuildSubzone": "F04_DeepDome_BUILD_WN_01",
+      "ExactSamePayerRoom": "DeepDome",
+      "HistoricalSocketId": "Decor_DeepDome_02",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F04_DeepWestFullDivider_ActualGroundedFloorToCeilingWall_02",
+      "NewDefaultWitnessCenterXZStuds": [
+        -16.0,
+        2.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 6.123523580023622,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        13.5,
+        0.0,
+        18.5,
+        4.0
+      ],
+      "ExactCompatibleBuildSubzone": "F04_DeepDome_BUILD_EN_04",
+      "ExactSamePayerRoom": "DeepDome",
+      "HistoricalSocketId": "Decor_DeepDome_04",
+      "NearestActualFinalSourceCategory": "PurposefulTallGroupedVisitorFurnishing",
+      "NearestActualFinalSourceObject": "F04_PurposefulFurnished_040_EducationPod_00",
+      "NewDefaultWitnessCenterXZStuds": [
+        16.0,
+        2.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 0.5,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        -14.5,
+        6.0,
+        -9.5,
+        10.0
+      ],
+      "ExactCompatibleBuildSubzone": "F02_ReefWing_BUILD_WN_01",
+      "ExactSamePayerRoom": "ReefWing",
+      "HistoricalSocketId": "Decor_ReefWing_02",
+      "NearestActualFinalSourceCategory": "PurposefulGroundedTubBase",
+      "NearestActualFinalSourceObject": "F02_ReefGrandLagoon_Foot",
+      "NewDefaultWitnessCenterXZStuds": [
+        -12.0,
+        8.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.1999998092651367,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        -16.5,
+        6.0,
+        -11.5,
+        10.0
+      ],
+      "ExactCompatibleBuildSubzone": "F03_RiverGallery_BUILD_WN_01",
+      "ExactSamePayerRoom": "RiverGallery",
+      "HistoricalSocketId": "Decor_RiverGallery_01",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_01",
+      "NewDefaultWitnessCenterXZStuds": [
+        -14.0,
+        8.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 1.1999998092651367,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        -16.5,
+        -24.0,
+        -11.5,
+        -20.0
+      ],
+      "ExactCompatibleBuildSubzone": "F03_RiverGallery_BUILD_WS_03",
+      "ExactSamePayerRoom": "RiverGallery",
+      "HistoricalSocketId": "Decor_RiverGallery_03",
+      "NearestActualFinalSourceCategory": "EnclosedRoomActualGroundToCeilingOpaquePartition",
+      "NearestActualFinalSourceObject": "F03_FreshwaterWestFullDivider_ActualGroundedFloorToCeilingWall_00",
+      "NewDefaultWitnessCenterXZStuds": [
+        -14.0,
+        -22.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    },
+    {
+      "ActualFinalVisibleLowSourceMinAABBSeparationStuds": 0.8041629791259766,
+      "ActualSourceAABBOverlapPositiveRows": [],
+      "ConservativeAllOwnedDecoratorFootprintXZStuds": [
+        27.5,
+        6.0,
+        32.5,
+        10.0
+      ],
+      "ExactCompatibleBuildSubzone": "F01_StarterHall_BUILD_EN_04",
+      "ExactSamePayerRoom": "StarterHall",
+      "HistoricalSocketId": "Decor_StarterHall_03",
+      "NearestActualFinalSourceCategory": "PurposefulTallGroupedVisitorFurnishing",
+      "NearestActualFinalSourceObject": "F01_PurposefulFurnished_001_ViewingLounge_02",
+      "NewDefaultWitnessCenterXZStuds": [
+        30.0,
+        8.0
+      ],
+      "NoForcedSavedMoveOrGrant": true
+    }
+  ],
+  "SourceOnly": true
+}

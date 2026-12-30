@@ -1,0 +1,368 @@
+{
+  "BaseCommit": "624a4658ffe58361b7c6818e4da894fd0df943be",
+  "ReviewedRemoteHead": "624a4658ffe58361b7c6818e4da894fd0df943be",
+  "PreviousLedgerSHA256": "3ebf8ab10df92ce2258c7b8f3fb9aebf390d161c133b17fa5add2c7bc91b9b3d",
+  "BaseSourceTreeSHA256": "93ab5dd7752bca13afaa0c62c51131c2eac6d9ad814af638f071f23a49f78696",
+  "CurrentSourceTreeSHA256": "409ee32623f796afd8a00b03694aec2217d46d9b45ffd9a1913691b3887e31b7",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/ACTUAL_ENCLOSED_ROOM_V3_GROUPED_REVIEW_RECEIPT.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7e39adcaa655622e79728cb17441d899676ff992ea74af6b1649a7f0b343dd63",
+      "Bytes": 2531
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/ACTUAL_FINAL_SOURCE_BOUND_V3_EXTENDED_CANONICAL_ACCEPTANCE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0ec6205178ef014fa54a0b8453875c7fb77da36f58323e192dcca42bcb53e289",
+      "Bytes": 1430
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/ACTUAL_FINAL_SOURCE_BOUND_WALL_V3_CANONICAL_DORMANT_POLICY_BFS_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e7d416e16410f0d1c1aef5804fc4f3da993422a658be156bc529a9a9a5aec09e",
+      "Bytes": 1458
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/ACTUAL_FINAL_V3_ELEVEN_REVISED_HISTORICAL_DECOR_SOURCE_CLEARANCE_QA.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a97d38ea9c95db60dd380cbe6e212c99045badac7a3ed72caa064777b8407545",
+      "Bytes": 9024
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/ACTUAL_FINAL_V3_NEW_WALL_DECLARED_SAFE_SCOPE_SCHEMA_QA.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d9c1707f9668e622464fedf8447cf82acfa008b3622a989ce4a776a06f84c5a4",
+      "Bytes": 60196
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/INDEPENDENT_ENCLOSED_V3_ACTUAL_BOTH_LIFT_TIERS_DOCK_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4bee4d211f1e1efbb5d27a67ba9ef86e00ebc26e61ee4d711e190cd573d998ed",
+      "Bytes": 18320
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/INDEPENDENT_ENCLOSED_V3_ALL95_ACTUAL_GRAPH_AND_TILE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "27de226bb9f841d5e14b9fd885871dea18dd7f3e9ce7cc84ae06cc99cdfbc934",
+      "Bytes": 4856
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/INDEPENDENT_FINAL_V3_ELEVEN_RELOCATED_HISTORICAL_WITNESS_ACTUAL_CLEARANCE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "61b1f9720386421ad8e3f1c0a265bcf8b8c8284a21c0e9624828d6fa68a982d0",
+      "Bytes": 8825
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/INDEPENDENT_FINAL_V3_ENCLOSED_ROOM_WALL_NEUTRAL_SEAT_AND_WET_DELTA_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "543fd13c336524e881f9e1cde2b51a00fb970812240b260d21606d0994a84105",
+      "Bytes": 115671
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/INDEPENDENT_FINAL_V3_NEW_RAW_EXACT_SOURCE_TRIANGLE_UV_MATERIAL_PRIVACY_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ff4e60c02a9212b9a2ee1f6550f7cd09ce898b6f6f1de67e572c8f1e7c15ed6b",
+      "Bytes": 8141
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/INDEPENDENT_FINAL_V3_WALL_HISTORICAL_GEOMETRY_PARTITION_QA.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "250135ac1b242249bc61634778d68cb670baf47e01cf167363b3445a109b2b02",
+      "Bytes": 2678
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/OWNER_ENCLOSED_ROOMS_FINAL_V3_NEW_RAW_SOURCE_EXPORT_AND_ROUNDTRIP_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b4032fcece7ade2a332184625c0585fa5cabd53f04b80f9e407946d172db6cc3",
+      "Bytes": 48846
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/OWNER_ENCLOSED_ROOMS_ORIGINAL_SIGNAGE_ATLAS_BINDINGS.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "114408692a4854b18efc566ab882bdf42e5669e50a7176b9ca21554b0472cc85",
+      "Bytes": 7285
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/OWNER_ENCLOSED_ROOM_PARTITION_MEASURED_PLAN_V3.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "430bd61574a34bd4a44cca9ac02e6229938e8a35ded3268c36fa37a002a42f59",
+      "Bytes": 45228
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/OWNER_ENCLOSED_WALL_V3_FINAL_ACTUAL_HISTORICAL_WITNESS_RELOCATION_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "fcc5b45af61afca377cd0f0e3fe6045b8e8f3e50ffe2d7f0f3e6fdff6a81c564",
+      "Bytes": 18663
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/OWNER_FULL_HEIGHT_ROOM_WALL_V3_FINAL_ACTUAL_WITNESS_DORMANT_POLICY_PROPOSAL.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "492031c5ce8765f927ff806bff032b72e57e83f26f9d81eae0e8d6933e2ee165",
+      "Bytes": 24872
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/OWNER_TIDELIGHT_FULL_HEIGHT_ENCLOSED_ROOMS_FINAL_V3_ACTUAL_BINDINGS.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "883da5a754145f071b89b206e5d9c1e04b8e7765447ab5048c62e668a208e3b5",
+      "Bytes": 337710
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/PORTABLE_EXACT_WALL_SOURCE_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "286240e995cec3299165c5f7647a3291b1490a4aff1001980c7346b32d0c685f",
+      "Bytes": 6590
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/README.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ba65971f3161ba9885fc4c36e48c918a8596c9836a860cc19d0faec8bc482ca9",
+      "Bytes": 1428
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F01_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "8403fd230817261323d01a83eea09a799029f3b35357b1034fa54ece2022e304",
+      "Bytes": 582136
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F01_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "44e6847a21c5de5603d761049086467bbf992956ba5e3a34026fd1b03ed150bd",
+      "Bytes": 200852
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F02_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3a8c9d0b5e105aca8476aba09104ae52a31c35b7b1976fd25d09b1c2f443125b",
+      "Bytes": 523692
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F02_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f789ebbf739877609c70b76665e87f5db910e47582d55042ae5086a75820e483",
+      "Bytes": 192000
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F03_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e5c0f35406d7d850f99f401d69efcddb3ff83434452da458c536f5d44f37796b",
+      "Bytes": 551808
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F03_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "c0f609f9f186be3a964663fb0c40ed7baec8b1007d84fbd99617b42b0e8735b2",
+      "Bytes": 196120
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F04_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1196899adca5cacfbe42ecb76e0fe8c3950088cf55b18984540824161839a150",
+      "Bytes": 551472
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F04_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "595ba287eeca8d27b7bc1c1ccd7461972dc26aa5a7654efc5c8999ed77ad30e3",
+      "Bytes": 196068
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F05_EnclosedGallery_OpaqueNeutralWallStructure_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0016591be4932539538e50addb784e32220cc9013198863a3abed32d9037be32",
+      "Bytes": 537472
+    },
+    {
+      "Path": "art/owner_enclosed_room_wall_source_v3/raw_final_v3/F05_EnclosedGallery_PrintedSignsVisualOnly_NearFarSameSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3a3a27c14bb0b14e83065614bea7eca87dc0be462f1774fa9fa833dd47324dd1",
+      "Bytes": 194216
+    },
+    {
+      "Path": "art/visitor_native_roster_source_v1/ACTUAL_FREE_NATIVE_VISITOR_ROSTER_SOURCE_ONLY.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4c794cb06b82ac10750ef8ba51877e43b789df6487b7c9c18acfafd72db1968b",
+      "Bytes": 149560
+    },
+    {
+      "Path": "art/visitor_native_roster_source_v1/NATIVE_VISITOR_ROSTER_36_INERT_DESCRIPTION_DATA_TEST_ONLY.rbxmx",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f33a2424787e2d8b85313ab2b63eb3c9dc7f991e70645856bb4deb339badfd6b",
+      "Bytes": 128078
+    },
+    {
+      "Path": "art/visitor_native_roster_source_v1/OFFICIAL_FREE_BUNDLE_REFERENCE_PREVIEW_RECEIPTS.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "fe1c369afde565f7fa93156225f338ac0ec1b6916615adacd27ba7c759d227a9",
+      "Bytes": 16667
+    },
+    {
+      "Path": "art/visitor_native_roster_source_v1/OFFICIAL_PUBLIC_NATIVE_ROSTER_CATALOG_RECEIPTS.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "29f06f7bb104caa9c893939f89b4291f47fce73ab07d14248ca404406dfc9804",
+      "Bytes": 32110
+    },
+    {
+      "Path": "src/overhaul_world/VisitorNativeRosterAdmission.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "03b28f8ad92f4ba996d304d0fc165b7947784578d567cdf9d4687e0a35006c7d",
+      "Bytes": 24514
+    },
+    {
+      "Path": "src/overhaul_world/VisitorNativeRosterSourceData.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "77e1aa07bad73aa1323972054a94c4f439d55ea5802f8e5564e6f3b2063e4781",
+      "Bytes": 60956
+    },
+    {
+      "Path": "tests/fixtures/owner_private_mvp/ACTUAL_CANONICAL_STARTER_CORE_27_PUBLIC_74_SOURCE_REQUIREMENTS.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9564a0184fb7da430c39bd752b4f10a7e94258a63876957752f75e42286615d8",
+      "Bytes": 63478
+    },
+    {
+      "Path": "tests/fixtures/owner_private_mvp/ACTUAL_MVP_STARTER_LOOP_SYNTHETIC_AUTHORITY_TEST_RECEIPT.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7cbec6b75049640acfe97e21a1b67fcf5679a3942f94182bfc5452c970c30c2c",
+      "Bytes": 7117
+    },
+    {
+      "Path": "tests/fixtures/owner_private_mvp/ACTUAL_NARROW_SYNTHETIC_NATIVE_TEST_DRIVER_FULL_PARITY_RECEIPT.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ae89beba38cc49edffd327c90df9578ac7adc253922303790a089f3ebbfab3b7",
+      "Bytes": 10931
+    },
+    {
+      "Path": "tests/fixtures/owner_private_mvp/OwnerMVPNarrowSyntheticAuthority.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2704e66856a79840c20cb4e8ed95bd97f3bdec0167fe3ad7eab19c6f469201fb",
+      "Bytes": 8765
+    },
+    {
+      "Path": "tests/fixtures/owner_private_mvp/OwnerMVPStarterLoopSyntheticFixture.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "20cbe76b58214de4ef965d5cf7f706ab0f708513213603c46139aa8c9f3bca0a",
+      "Bytes": 17228
+    },
+    {
+      "Path": "tests/fixtures/owner_private_mvp/README.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3cb5136c0d9d5c510c11615a22a81bcd5b49e2936b55dbc3ee2cf95bc1627f23",
+      "Bytes": 967
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "3d2db51e82237d9fa319caede72fefca4d5cbde6efd2f4520a6498be3712405e",
+      "BaseBytes": 157590,
+      "SHA256": "38d5c1add5d9ccfaacd725adc693fc4842327ed5884c588f29a5772f2c25ea16",
+      "Bytes": 157594
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseSHA256": "504a9066886ffe6fc69f8db8358af6565a881781adfa9c8bc3b36d65b6d4a54b",
+      "BaseBytes": 9573,
+      "SHA256": "8e9c65173533c2062a2e1202b19ce80a15e785fd0843927dc3a8446316c4420b",
+      "Bytes": 10175
+    },
+    {
+      "Path": "tests/test_v12_enclosed_wall_source_only.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d00e5b7055cdcea907894de110bbb81d24297b8cd6591c4e1f483a8dc711d9fb",
+      "Bytes": 5029
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "439aa4f6f36544c4ae4e1438a7617c5227246b11e86e91dfaaa808a40e998b85",
+      "BaseBytes": 3662,
+      "SHA256": "dadb6ff7762e483d53be75a993c0e9aede1ee05e0f7456c4ba2246ed9bca6546",
+      "Bytes": 3751
+    },
+    {
+      "Path": "tests/test_v12_native_visitor_roster_admission.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "21fcdca3e4f9eb31fca2d096f728657b8e1bd08f62b46240379fd7c4d204a9e2",
+      "Bytes": 19708
+    },
+    {
+      "Path": "tests/test_v12_private_mvp_narrow_parity.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "738810d4748499985f0ed039101f411c21e4c5fffeba887bc3ea5ee6b14e9dc1",
+      "Bytes": 4199
+    },
+    {
+      "Path": "tests/test_v12_private_mvp_starter_loop.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "005bdb68e5859862f2655bdc1051bd90ee83c3f2e7a8bb9a7c439fbab6dba8a9",
+      "Bytes": 13183
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "aff53366419a0fa61fc9802549fb745272747d04e805e49cbaeb1fce54bc78f2",
+      "BaseBytes": 225016,
+      "SHA256": "422ee10c37fcbbc5d254574e3de07d3c3de5f4649e3eaceb16fb8c92297572a4",
+      "Bytes": 225020
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseSHA256": "549b72d479529aa05250d66f0209e48f666df464e9b71cdcb5469a6372b55815",
+      "BaseBytes": 11703,
+      "SHA256": "b26777f5a3a6dd49fa0bba07b660ec326cd52e2e5fbb64b6dd0937bf3c117831",
+      "Bytes": 11791
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseSHA256": "8e7602d583b6892ffff69b92b36d84f77f50ea8c8efa92c7e0cf429a42ec0001",
+      "BaseBytes": 38297,
+      "SHA256": "b7cffa6cb3cccf75156db7f35950d723d9133553a629efe470b3a8113d705289",
+      "Bytes": 38725
+    }
+  ]
+}
