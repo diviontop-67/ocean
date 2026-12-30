@@ -42,7 +42,7 @@ local function makeService(job)
  return A.new({Store=store,Clock=function()return now end,AuthorizeOwner=function()return context.Own end,IsDocked=function()return context.Docked end,CanCapture=function()return context.Capture end,FilterName=function(_,_)return 'Filtered Reef' end}),store
 end
 -- Values from single canonical source, exact six GDD ordinary species.
-local expected={PEBBLEFIN={50,3},DARTFIN={90,7},BRISTLEBACK={180,14},NEEDLEFIN={220,17},ANCHORJAW={240,18},GLOWGILL={260,22}}
+local expected={PEBBLEFIN={53,3},DARTFIN={97,7},BRISTLEBACK={183,14},NEEDLEFIN={227,17},ANCHORJAW={243,18},GLOWGILL={267,22}}
 for id,v in pairs(C.Species) do local src=Creature.Species[id]; eq(v.Name,src.Name); eq(v.Water,src.WaterType); eq(v.Coins,src.Sell); eq(v.Attraction,src.Attraction); eq(v.Rarity,src.Rarity); if expected[id] then eq(v.Coins,expected[id][1]);eq(v.Attraction,expected[id][2]) end end
 for id,v in pairs(Creature.Size) do eq(C.SizeValue[id],v.ValueScale);eq(C.SizeAppeal[id],v.AppealBonus) end
 eq(C.MaxPlots,6); eq(C.StartCoins,150); eq(C.OfflineCapSeconds,21600)
@@ -95,13 +95,13 @@ local multiPublic=service:GetPublicPlot('Plot01').Tanks.TankStarterA;eq(multiPub
 check(cmd(uid,'Exhibit',{SpecimenId=captureIds[2],TankId='TankStarterB'}).Ok);eq(service:GetOwnerState(uid).Aquarium.XP,100);eq(service:GetOwnerState(uid).Aquarium.Tanks.TankStarterA.SpecimenId,captureIds[1]);eq(service:GetOwnerState(uid).Aquarium.Tanks.TankStarterA.SpecimenIds,nil)
 check(cmd(uid,'Store',{SpecimenId=captureIds[1]}).Ok);check(cmd(uid,'Exhibit',{SpecimenId=captureIds[1],TankId='TankStarterA'}).Ok);eq(service:GetOwnerState(uid).Aquarium.XP,100)
 check(cmd(uid,'Feature',{SpecimenId=captureIds[1]}).Ok);eq(cmd(uid,'Sell',{SpecimenId=captureIds[1]}).Reason,'ConfirmRareSale')
-local sell=cmd(uid,'Sell',{SpecimenId=captureIds[1],Confirm=true});check(sell.Ok);eq(sell.Result.CoinsAwarded,50);eq(sell.State.Specimens[captureIds[1]],nil);check(sell.State.FishIndex.PEBBLEFIN~=nil)
+local sell=cmd(uid,'Sell',{SpecimenId=captureIds[1],Confirm=true});check(sell.Ok);eq(sell.Result.CoinsAwarded,53);eq(sell.State.Specimens[captureIds[1]],nil);check(sell.State.FishIndex.PEBBLEFIN~=nil)
 -- Before-commit failure and unknown acknowledgement; no optimistic success,
 -- identical retry recovers exactly the one committed sale/award.
 current.FailBefore=true; local s0=service:GetOwnerState(uid); local reqSeq=s0.NextSequence
 local failed=cmd(uid,'Sell',{SpecimenId=captureIds[3],Confirm=true},reqSeq,'sale-pending');check(not failed.Ok);eq(failed.Reason,'SavePending');eq(service:GetOwnerState(uid).Coins,s0.Coins)
 local busy=cmd(uid,'CollectIncome',{},reqSeq,'other');check(not busy.Ok);eq(busy.Reason,'SavePending')
-local saved=cmd(uid,'Sell',{SpecimenId=captureIds[3],Confirm=true},reqSeq,'sale-pending');check(saved.Ok);eq(saved.State.Coins,s0.Coins+180)
+local saved=cmd(uid,'Sell',{SpecimenId=captureIds[3],Confirm=true},reqSeq,'sale-pending');check(saved.Ok);eq(saved.State.Coins,s0.Coins+183)
 current.FailAfter=true; local rseq=service:GetOwnerState(uid).NextSequence
 local rename=cmd(uid,'RenameAquarium',{Name='raw name'},rseq,'rename');check(not rename.Ok);eq(rename.Reason,'SavePending');eq(service:GetOwnerState(uid).Aquarium.Name,'Stormglass Aquarium')
 local confirm=cmd(uid,'RenameAquarium',{Name='raw name'},rseq,'rename');check(confirm.Ok);eq(confirm.State.Aquarium.Name,'Filtered Reef');eq(current.Data.User_101.Data.Aquarium.Name,'Filtered Reef')

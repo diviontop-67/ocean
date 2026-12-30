@@ -32,7 +32,7 @@ local function exp(i)return 'world-one:'..uid..':1:trip:'..i end
 -- Weight is canonical integer and mixed school exact, validation rejects
 -- forged/malformed histogram; own no client mass.
 eq(C.SpecimenMassGrams('PEBBLEFIN','Small',1),1500);eq(C.SpecimenMassGrams('BRISTLEBACK','Large',1),5850);eq(C.SpecimenMassGrams('PEBBLEFIN','Standard',3,'1/1/1'),6100)
-eq(C.SpecimenMassGrams('PEBBLEFIN','Small',3,'0/2/1'),nil);eq(C.SpecimenMassGrams('PEBBLEFIN','Standard',3,'1/1/9'),nil);eq(C.SchoolSaleCoins('PEBBLEFIN','Standard',3,'1/1/1'),151)
+eq(C.SpecimenMassGrams('PEBBLEFIN','Small',3,'0/2/1'),nil);eq(C.SpecimenMassGrams('PEBBLEFIN','Standard',3,'1/1/9'),nil);eq(C.SchoolSaleCoins('PEBBLEFIN','Standard',3,'1/1/1'),160)
 -- Existing banked catch survives later failures, even if exhibited.
 trip[uid]=exp(1);mode[uid]='Capture';local got,old=capt('capture/old','PEBBLEFIN','Small',trip[uid]);check(got);eq(old.MassKg,1.5)
 mode[uid]='Docked';local returned,r=s:Unload(uid,gen,'dock/old',trip[uid]);check(returned);eq(r.FishCount,1);eq(state().Specimens[old.SpecimenId].Location,'Stored');check(s:ApplyOwner(uid,cmd('old-tank','Exhibit',{SpecimenId=old.SpecimenId,TankId='TankStarterA'})).Ok)

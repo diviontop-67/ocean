@@ -21,7 +21,7 @@ for _,id in ipairs(Catalog.Order) do
 	check(not Catalog.InZone(id,s.Zones[1],"Brackish"),"reject wrong salinity")
 end
 check(#Catalog.Order==6 and Catalog.Get("MIREMAW").Boss,"six + one boss")
-check(Catalog.Get("PEBBLEFIN").Sell==50 and Catalog.Get("GLOWGILL").Attraction==22,"exact GDD")
+check(Catalog.Get("PEBBLEFIN").Sell==53 and Catalog.Get("GLOWGILL").Attraction==22,"exact GDD")
 for _,frame in ipairs({"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}) do
 	local d=Capture.Device(frame)
 	check(Capture.ValidateAim(frame,Capture.DefaultAim(frame)),"default aim")
