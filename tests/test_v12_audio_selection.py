@@ -384,7 +384,7 @@ ART13_ROPE_PROOF_PATH='art/ocean_checkpoint_13/ocean_import_readiness/Independen
 ART13_OWNER_MANIFESTS={'art/ocean_checkpoint_13/deep_sea_specialty/DEEP_SEA_SIX_ACTUAL_SOURCE_DELIVERY_MANIFEST.json': '772cdc0cad99e887a577aed77dc10d40cb8fdcd2906e2674d26369af4ff015d5', 'art/ocean_checkpoint_13/open_ocean_fish_helm/reports/HELM_MARINE_FISH_FINAL_DELIVERY_MANIFEST.json': '4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e', 'art/ocean_checkpoint_13/open_ocean_fish_helm_repo_safe/HELM_MARINE_REPO_SAFE_TRANSFER_189.json': '84d9149cd421e8ba65edd203bcfdb7b82e6a1e93ac8a3c3939345f68dc0d97c3'}
 ART13_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_13_SUCCESSOR_MANIFEST.json').read_text())
 
-from helpers import performance_successor as runtime
+from helpers import harbor_successor as runtime
 RUNTIME_ROWS = runtime.read_successor(ROOT)
 
 
@@ -550,9 +550,9 @@ def construction_current(path,old):
     row=CONSTRUCTION_ROWS[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
     return multi_current(path,row)
 def construction_prior_sources():
-    # Only the exact four verified new source files are removed when
+    # Only the exact ledger-verified new source files are removed when
     # reconstructing older milestones. No unknown source/addition is ignored.
-    return [p for p in (ROOT/'src').rglob('*') if p.is_file() and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE|MULTI_NEW_SOURCE]
+    return [p for p in (ROOT/'src').rglob('*') if p.is_file() and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE|MULTI_NEW_SOURCE|runtime.NEW_SOURCE]
 
 
 
@@ -859,6 +859,9 @@ def art09_tree(paths,construction_preimage=False,multi_preimage=False,*,live=Fal
         data=p.read_bytes();name=p.relative_to(ROOT).as_posix();sha,n=digest(data),len(data)
         if not live:
             sha,n=runtime.predecessor(RUNTIME_ROWS,name,sha,n)
+            if sha is None:
+                assert name in runtime.NEW_SOURCE
+                continue
         if (construction_preimage or multi_preimage)and name in MULTI_ROWS:
             row=MULTI_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
             if row['BaseSHA256'] is None:continue
