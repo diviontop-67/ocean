@@ -35,6 +35,14 @@ for key,data in pairs(acting) do
  register(key,data[1],key=="listen","Upper",data[2],"accent")
  Motion.Clips[key].Batch="B"
 end
+register("tankLight",30,false,"Effect",21,"warm")
+register("unlock",18,false,"Effect",12,"visible")
+register("arrival",15,false,"Effect",10,"settle")
+register("coins",16,false,"Effect",6,"count")
+register("discovery",14,false,"Effect",5,"accent")
+register("lift",21,false,"Effect",9,"chime")
+register("focus",4,false,"Effect",2,"outline")
+register("shop",6,false,"Effect",4,"ready")
 local function ease(t)
  t=math.clamp(t,0,1)
  return t*t*(3-2*t)
@@ -50,7 +58,18 @@ function Motion.sample(key,time,out,reduced)
  local a=u*math.pi*2
  local weight=arc(u,.32,.66)
  if reduced then return true end
- if key=="idle" then
+ if clip.Layer=="Effect" then
+  local v=ease(u)
+  out.Alpha=1;out.Scale=1;out.Offset=0
+  if key=="tankLight" then out.Intensity=.25+.75*v;out.Alpha=out.Intensity
+  elseif key=="unlock" then out.Alpha=v;out.Scale=.96+.04*v
+  elseif key=="arrival" then out.Alpha=.35+.65*v;out.Offset=14*(1-v)
+  elseif key=="coins" then out.Count=1-(1-u)^3;out.Scale=1+.07*arc(u,.36,.4);out.Sparkle=weight
+  elseif key=="discovery" then out.Scale=1+.055*arc(u,.34,.38)
+  elseif key=="lift" then out.Intensity=arc(u,.42,.55);out.Alpha=.6+.4*out.Intensity
+  elseif key=="focus" then out.Scale=1+.025*v;out.Outline=v
+  elseif key=="shop" then out.Offset=18*(1-v);out.Alpha=.74+.26*v end
+ elseif key=="idle" then
   out.WaistX=.022*math.sin(a);out.WaistZ=.025*math.sin(a-.6)
   out.NeckX=-.015*math.sin(a-.25);out.RightElbow=-.07-.03*math.cos(a)
  elseif key=="walk" or key=="brisk" or key=="start" or key=="stop" then
@@ -99,6 +118,33 @@ function Motion.sample(key,time,out,reduced)
   out.NeckY=-.33*arc(u,.21,.72);out.WaistY=-.13*weight
  end
  return true
+end
+-- Bind only after the caller has confirmed a visible local target.
+-- One channel per target. Finish and cancellation restore through the same adapter.
+function Motion.effects(limit)
+ local active,count={},0
+ local function cancel(target)
+  local slot=active[target]
+  if slot then active[target]=nil;count-=1;slot.Restore(target) end
+ end
+ local function play(target,key,now,apply,restore,reduced,reverse)
+  local c=Motion.Clips[key]
+  if not target or not c or c.Layer~="Effect" or not apply or not restore then return false end
+  cancel(target)
+  if reduced or count>=limit then return false end
+  active[target]={Key=key,At=now,Apply=apply,Restore=restore,Reverse=reverse,Pose={}}
+  count+=1
+  return true
+ end
+ local function tick(now)
+  for target,slot in pairs(active) do
+   local duration=Motion.Clips[slot.Key].Duration
+   local t=math.clamp(now-slot.At,0,duration)
+   Motion.sample(slot.Key,if slot.Reverse then duration-t else t,slot.Pose,false)
+   if slot.Apply(target,slot.Pose)==false or t>=duration then cancel(target) end
+  end
+ end
+ return {play=play,tick=tick,cancel=cancel,clear=function()for target in pairs(active)do cancel(target)end end}
 end
 function Motion.new(rig)
  if rig~="R15" then return nil end
