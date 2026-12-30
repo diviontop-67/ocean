@@ -16,7 +16,7 @@ for key,c in pairs(M.Clips) do
  end
  assert(M.sample(key,0,q,true) and next(q)==nil)
 end
-assert(n>=8 and not M.new("R6"))
+assert(n>=18 and not M.new("R6"))
 local s=M.new("R15")
 assert(not M.play(s,"missing",0))
 M.play(s,"start",0);M.step(s,.41);assert(s.Base=="walk")

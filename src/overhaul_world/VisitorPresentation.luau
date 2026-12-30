@@ -2,6 +2,7 @@
 -- Client-only genuine R15 visitor pool. A single currently visited aquarium,
 -- not 6 plot populations. No reward or pathfinding transaction per NPC.
 local Rules=require(script.Parent.VisitorRouteRules)
+local Motion=require(script.Parent.HarborMotion)
 local Config=require(script.Parent.WorldConfig)
 local Frustum=require(script.Parent.VisualFrustum)
 local Presentation={};Presentation.__index=Presentation
@@ -245,7 +246,7 @@ function Presentation:_makeEntry(index)
 	local head=clone:FindFirstChild("Head")
 	local label=makeBillboard(clone,head,"VisitorLabel",tostring(template:GetAttribute("DisplayName") or "Visitor"),tostring(template:GetAttribute("VisitorType") or "Guest"),UDim2.fromOffset(128,33),Vector3.new(0,1.26,0))
 	local bubble,bubbleText=makeBillboard(clone,head,"VisitorReaction","Look at that!",nil,UDim2.fromOffset(145,27),Vector3.new(0,2.06,0))
-	local entry={model=clone,root=root,joints=joints,label=label,bubble=bubble,bubbleText=bubbleText,active=false,
+	local entry={poseBuffer={},model=clone,root=root,joints=joints,label=label,bubble=bubble,bubbleText=bubbleText,active=false,
 		groundOffset=math.clamp(tonumber(template:GetAttribute("TT_VisitorGroundOffset")) or 2.8,1.3,4.5),
 		-- Conservative root sphere includes stretched limbs, accessories, and
   -- the two billboards; uncertain/oversized rigs simply fail open.
@@ -326,13 +327,16 @@ function Presentation:ApplyPoses()
 		setJoint(e,"RightKnee",math.max(0,step)*.46,0,0)
 		setJoint(e,"LeftAnkle",-stride*.13,0,0);setJoint(e,"RightAnkle",stride*.13,0,0)
 		local inspect=sample.Inspect
-		local inspectPose=inspect and math.sin(math.clamp(sample.SegmentProgress,0,1)*math.pi) or 0
-		setJoint(e,"LeftShoulder",-stride*.40,0,-.055-inspectPose*.16)
-		setJoint(e,"RightShoulder",stride*.40-inspectPose*(e.typeName=="Collector" and .95 or .65),0,.055+inspectPose*.18)
-		setJoint(e,"RightElbow",-inspectPose*(e.typeName=="Collector" and .92 or .43),0,0)
-		setJoint(e,"LeftElbow",inspectPose*-.16,0,0)
-		setJoint(e,"Waist",inspectPose*.04,step*.035,0)
-		setJoint(e,"Neck",inspectPose*-.08,inspectPose*.055,0)
+		local pose=e.poseBuffer
+		local key=if inspect then (if e.typeName=="Collector" then "study" elseif e.typeName=="Explorer" then "showFish" else "lean") else "idle"
+		local clock=if inspect then math.clamp(sample.SegmentProgress,0,1)*Motion.Clips[key].Duration else e.stateTime
+		Motion.sample(key,clock,pose,reduced or sample.Walking)
+		setJoint(e,"LeftShoulder",-stride*.40+(pose.LeftShoulder or 0),0,-.055+(pose.LeftRoll or 0))
+		setJoint(e,"RightShoulder",stride*.40+(pose.RightShoulder or 0),0,.055+(pose.RightRoll or 0))
+		setJoint(e,"RightElbow",pose.RightElbow or 0,0,0)
+		setJoint(e,"LeftElbow",pose.LeftElbow or 0,0,0)
+		setJoint(e,"Waist",pose.WaistX or 0,step*.035,pose.WaistZ or 0)
+		setJoint(e,"Neck",pose.NeckX or 0,pose.NeckY or 0)
 	end end
 end
 function Presentation:Update(dt)

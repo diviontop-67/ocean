@@ -17,6 +17,24 @@ register("stop",15,false,"Body",8,"settle")
 register("look",75,false,"Upper",42,"turn right")
 register("wave",51,false,"Upper",20,"wave")
 register("point",48,false,"Upper",18,"indicate")
+-- Individual timing and pose targets. Positive shoulder pitch raises the arm.
+-- frames, emphasis, chest pitch, gaze yaw, shoulder, elbow, outward roll
+local acting={
+ reception={54,19,-.04,.12,1.78,-.84,.45},
+ beckon={45,24,.055,-.06,.92,-.52,.31},
+ listen={87,49,-.015,.09,.05,-.14,.04},
+ study={78,38,-.05,-.3,.68,-1.25,.22},
+ lean={72,32,-.16,.21,.14,-.32,.12},
+ delight={42,15,.12,.13,1.05,-1.05,.31},
+ showFish={63,26,-.06,-.44,1.48,-.19,.22},
+ inspect={81,37,-.08,.08,.75,-1.05,.17},
+ acknowledge={39,16,-.035,.07,1.02,-.31,.09},
+ celebrate={57,22,.09,.14,2.33,-.41,.49},
+}
+for key,data in pairs(acting) do
+ register(key,data[1],key=="listen","Upper",data[2],"accent")
+ Motion.Clips[key].Batch="B"
+end
 local function ease(t)
  t=math.clamp(t,0,1)
  return t*t*(3-2*t)
@@ -50,6 +68,25 @@ function Motion.sample(key,time,out,reduced)
   out.RightElbow=out.LeftElbow+.12*swing
   out.WaistY=.085*swing;out.WaistZ=.035*math.sin(a)*w
   out.WaistX=-(if fast then .14 else .035)*w-.05*weight*(if key=="start" or key=="stop" then 1 else 0)
+ elseif acting[key] then
+  local d=acting[key]
+  local peak=d[2]/d[1]
+  local reach=arc(u,peak,.74)
+  local lead=arc(u,peak*.72,.8)
+  local settle=arc(u,peak+.1,.78)
+  out.WaistX=d[3]*reach+.035*arc(u,.09,.12)*(1-ease(u/.3))
+  out.NeckY=d[4]*lead;out.NeckX=-.06*lead
+  out.RightShoulder=d[5]*reach;out.RightElbow=d[6]*settle;out.RightRoll=d[7]*lead
+  if key=="reception" then out.RightRoll+=.23*math.sin(a*3)*reach
+  elseif key=="beckon" then out.RightElbow-=.61*reach*math.sin(a*2)^2
+  elseif key=="listen" or key=="acknowledge" then out.NeckX-=.19*arc(u,peak,peak+.04)*ease((1-u)/.35)
+  elseif key=="study" then out.NeckX-=.21*settle
+  elseif key=="lean" then out.NeckX+=.09*reach
+  elseif key=="showFish" then out.NeckY+=.86*ease((u-.5)/.18)*lead
+  elseif key=="celebrate" or key=="inspect" or key=="delight" then
+   out.LeftShoulder=d[5]*.94*settle;out.LeftElbow=d[6]*lead;out.LeftRoll=-d[7]*reach
+   out.NeckX+=(if key=="inspect" then -.29 else .18)*lead
+  end
  elseif key=="look" then
   out.NeckY=(.53-1.04*ease((u-.4)/.22))*arc(u,.2,.77)
   out.WaistY=.23*out.NeckY
