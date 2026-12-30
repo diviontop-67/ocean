@@ -22,7 +22,7 @@ function O.LightTransmission(depth,sunElevation,eventKind,intensity)
 	if not finite(depth) or not finite(sunElevation) then return 0 end
 	depth=math.max(0,depth);local light=math.clamp(sunElevation,0,1)
 	if light<=.035 then return 0 end
-	local k=math.clamp(tonumber(intensity) or 0,0,1)
+	local numeric=tonumber(intensity);local k=math.clamp(finite(numeric) and numeric or 0,0,1)
 	local weather=1
 	if eventKind=="Stormfront" then weather=1-.62*k elseif eventKind=="SiltBloom" then weather=1-.72*k elseif eventKind=="Whirlpool" then weather=1-.12*k end
 	return math.clamp((.25+.75*light)*math.exp(-depth/26)*weather,0,1)
@@ -30,6 +30,54 @@ end
 function O.CausticTransmission(depth,sunElevation,eventKind,intensity)
 	if not finite(depth) or depth>=55 then return 0 end
 	return O.LightTransmission(depth,sunElevation,eventKind,intensity)*math.clamp(1-depth/55,0,1)^.78
+end
+-- Camera-only depth appearance. No custom shader, shared illumination or
+-- collision/game state is inferred from this artistic attenuation curve.
+local function smooth(x)x=math.clamp(x,0,1);return x*x*(3-2*x)end
+function O.DepthPresentation(depth,sunElevation,eventKind,intensity,mobile,reduced)
+ if not finite(depth) or not finite(sunElevation) then return nil end
+ depth=math.max(0,depth)
+ -- Solar reach softly disappears between 40 and 65 studs. No diffuse
+ -- daylight survives the true dark layer; authored lamps/emissive surfaces
+ -- remain independent. A faint cool silhouette floor preserves orientation.
+ local sunlight=O.LightTransmission(depth,sunElevation,eventKind,intensity)*(1-smooth((depth-40)/25))
+ local dark=math.max(1-sunlight,smooth((depth-8)/57))
+ local gain=math.clamp(1-dark,0,1)
+ local glow=smooth((depth-20)/45)
+ return {
+  Sunlight=sunlight,Darkness=dark,DiffuseFactor=.025+.70*sunlight,SpecularFactor=.085+.70*sunlight,
+  FogDistance=.34+.66*gain,FogStart=1.7+3.3*gain,DensityAdd=.16*dark,HazeAdd=.64*dark,
+  GradeBrightness=-.045*dark,GradeContrast=.035+.075*dark,
+  BloomIntensity=glow*(mobile and .10 or .23)*(reduced and .78 or 1),
+  BloomSize=mobile and 14 or 22,BloomThreshold=1.18-.26*glow,
+ }
+end
+-- Particulate light response, not additive emissive fog. Reallocate the
+-- existing live-particle budget in silt, never grow the total emission rate.
+function O.ParticleMediumProfile(depth,eventKind,intensity,mobile,reduced)
+ if not finite(depth)then return nil end
+ local dark=smooth((depth-10)/55)
+ local numeric=tonumber(intensity);local silt=if eventKind=="SiltBloom"then math.clamp(finite(numeric)and numeric or 0,0,1)else 0
+ local quiet=reduced and .5 or 1
+ local shift=(mobile and .50 or 1.15)*silt
+ return {MoteRate=((mobile and 2.1 or 4.4)+shift)*quiet,
+  BubbleRate=((mobile and 1.1 or 2.7)-shift)*quiet,
+  MoteInfluence=.25+.56*dark,BubbleInfluence=.25+.40*dark,
+  MoteEmission=.16-.13*dark,BubbleEmission=.16-.10*dark}
+end
+-- Two anchored counterflow caustic phases. Advance the same shared phase
+-- across adjacent verified cards; changing ReducedMotion changes velocity,
+-- never rephases the pattern from wall-clock time.
+function O.AdvanceCausticPhase(prior,now,reduced)
+ if not finite(now) then return prior end
+ local speed=reduced and .06 or .32
+ local p=prior
+ if not p or not finite(p.At) or not finite(p.CoarseU) or not finite(p.CoarseV) or not finite(p.FineU) or not finite(p.FineV) then
+  return {At=now,CoarseU=(now*speed)%15,CoarseV=(now*speed*.63)%15,FineU=(-now*speed*.47)%21,FineV=(now*speed*.30)%21}
+ end
+ local dt=math.clamp(now-p.At,0,.5)
+ return {At=now,CoarseU=(p.CoarseU+dt*speed)%15,CoarseV=(p.CoarseV+dt*speed*.63)%15,
+  FineU=(p.FineU-dt*speed*.47)%21,FineV=(p.FineV+dt*speed*.30)%21}
 end
 -- Approximate water/air Schlick Fresnel. No shader or mirror pass:
 -- drive only local visual alpha; shared collision and water stay untouched.

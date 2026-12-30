@@ -131,6 +131,19 @@ local function verifiedGlow(mesh,key,appearance)
  local ok,strength=pcall(function()return s.EmissiveStrength end)
  return ok and finite(strength)and strength>0,s
 end
+-- The two existing actual GLB variants use the exact Body node, whose
+-- four authored marine materials carry emissive factors. Native import
+-- is independent: an absent/non-emissive SurfaceAppearance never gets a
+-- synthetic light. Split-triangle importer suffixes are permitted only
+-- on this exact named body, not arbitrary décor. The verified jelly
+-- source and existing rig validator remain the admission gate.
+local function verifiedJellyGlow(mesh,key,appearance)
+ if not visibleMesh(mesh)or mesh.Name:gsub("%.%d%d%d$","")~=key.."_Body" then return false end
+ local s=appearance or mesh:FindFirstChildOfClass("SurfaceAppearance")
+ if not s or s.Parent~=mesh then return false end
+ local ok,strength=pcall(function()return s.EmissiveStrength end)
+ return ok and finite(strength)and strength>0,s
+end
 function P.new(opts)
  opts=opts or {}
  local mobile=opts.mobile==true
@@ -142,7 +155,7 @@ function P.new(opts)
   actorPositionProvider=opts.actorPositionProvider or function()return nil end,schoolCount=opts.schoolCount or function()return 0 end,
   visibleArtProvider=opts.visibleArtProvider or function()return nil end,reducedMotion=opts.reducedMotion or function()return false end,
   now=opts.now or function()return workspace:GetServerTimeNow()end,vrProvider=opts.vrProvider or function()return game:GetService("VRService").VREnabled end,
-  modelOps=opts.modelOps,slots={},lights={},glowCandidates={},scan=.8,tick=0,clock=0,retryAt=0,stats={Visible=0,Bones=0,Lights=0,PoseWrites=0,BoneWrites=0,Clones=0,Scans=0}},P)
+  modelOps=opts.modelOps,slots={},lights={},lightKinds={},glowCandidates={},scan=.8,tick=0,clock=0,retryAt=0,stats={Visible=0,Bones=0,Lights=0,PoseWrites=0,BoneWrites=0,Clones=0,Scans=0,JellyLights=0,CrystalLights=0,GlowAssignments=0}},P)
 end
 function P:_root()
  local ok,parent=pcall(function()return self.root and self.root.Parent end)
@@ -172,7 +185,14 @@ function P:_clone(source,key)
  if not ok or not rig then model:Destroy();return nil end
  model:SetAttribute("TT_BackgroundOnly",true)
  self.stats.Clones+=1
- return {Model=model,Rig=rig,Force=true}
+ -- Resolve at most one genuine emissive body per validated local clone;
+ -- no descendant scan in the update loop and no light on the template.
+ local anchor,appearance
+ for _,p in ipairs(model:GetDescendants())do
+  local verified,app=verifiedJellyGlow(p,key)
+  if verified and (not anchor or p.Name<anchor.Name)then anchor=p;appearance=app end
+ end
+ return {Model=model,Rig=rig,Force=true,JellyGlowMesh=anchor,JellyGlowAppearance=appearance}
 end
 function P:_source()
  local reg=self.templatesProvider()
@@ -232,27 +252,48 @@ function P:_scanJelly(cp,actor,room,world)
   end
  end
 end
-function P:_setLight(i,mesh)
+function P:_setLight(i,mesh,kind)
  local light=self.lights[i]
  if not mesh then
   if light then pcall(function()if light.Parent then light.Enabled=false;light.Parent=nil end end)end
   return
  end
+ kind=kind or "Crystal"
  local function attach()
-  if light.Parent~=mesh then light.Enabled=false;light.Parent=mesh end
+  local changed=light.Parent~=mesh or self.lightKinds[i]~=kind
+  if changed then
+   if light.Enabled then light.Enabled=false end
+   -- Reuse exactly the same global glow pool. Gentle, non-shadowing
+   -- jelly accent rather than a second light or a neon halo.
+   if self.lightKinds[i]~=kind then
+    local jelly=kind=="Jelly"
+    light.Name=if jelly then "TT_LocalJellyAccent"else "TT_LocalCrystalAccent"
+    light.Color=if jelly then Color3.fromRGB(103,218,207)else Color3.fromRGB(42,151,255)
+    light.Range=if jelly then 7 else 12
+    light.Brightness=if jelly then .24 else .65
+    light.Shadows=false
+    self.lightKinds[i]=kind
+   end
+   if light.Parent~=mesh then light.Parent=mesh end
+   self.stats.GlowAssignments+=1
+  end
   if not light.Enabled then light.Enabled=true end
  end
  -- A streamed/destroyed source also destroys its client child. Reuse the
  -- owned light whenever possible; replace only if that instance is dead.
  if light and pcall(attach)then return end
  if light then pcall(function()light:Destroy()end)end
- light=Instance.new("PointLight");light.Name="TT_LocalCrystalAccent";light.Color=Color3.fromRGB(42,151,255);light.Range=12;light.Brightness=.65;light.Shadows=false;light.Enabled=false
- self.lights[i]=light
- if not pcall(attach)then light:Destroy();self.lights[i]=nil end
+ light=Instance.new("PointLight");light.Enabled=false
+ self.lights[i]=light;self.lightKinds[i]=nil
+ if not pcall(attach)then light:Destroy();self.lights[i]=nil;self.lightKinds[i]=nil end
 end
 function P:_scanGlow(cp,world)
  local candidates={}
- local zone=cp and Config.RegionAt(cp)and Config.ZoneFootprintAt(cp)
+ local retained={}
+ for _,item in pairs(self.glowCandidates)do if item.Kind=="Jelly"then retained[item.Slot]=true end end
+ local jellyProfile=false
+ local region=cp and Config.RegionAt(cp)
+ local zone=region and Config.ZoneFootprintAt(cp)
  -- Deep habitat only, below water; actual art may not yet be imported.
  if world and zone and zone.Id=="DeepGrotto"and cp.Y<0 then
   local habitats=world:FindFirstChild("Habitats");local deep=habitats and habitats:FindFirstChild("DeepGrotto")
@@ -267,17 +308,34 @@ function P:_scanGlow(cp,world)
      -- floating blue lights. Exact named mesh is a genuine imported anchor.
      local mesh=art:FindFirstChild(key.."_Crystal_1",true)
      local ok,appearance=verifiedGlow(mesh,key)
-     if ok then candidates[#candidates+1]={Mesh=mesh,Key=key,Appearance=appearance,Art=art,Source=source,World=world,Distance=(mesh.Position-cp).Magnitude}end
+     if ok then candidates[#candidates+1]={Kind="Crystal",Mesh=mesh,Key=key,Appearance=appearance,Art=art,Source=source,World=world,Distance=(mesh.Position-cp).Magnitude,Tie=site.Id}end
     end
    end
   end end
+ elseif world and region and region.WaterType=="Saltwater"and cp.Y<0 then
+  jellyProfile=true
+  for _,slot in ipairs(self.slots)do
+   local mesh=slot.JellyGlowMesh
+   local d=slot.LastCenter and (slot.LastCenter-cp).Magnitude
+   local safe,ok,app=pcall(function()
+    if slot.Site and not slot.Asleep and slot.Model.Parent==self.root and d and d<=(self.mobile and 105 or 135)and mesh and mesh:IsDescendantOf(slot.Model)then
+     return verifiedJellyGlow(mesh,self.sourceKey,slot.JellyGlowAppearance)
+    end
+    return false
+   end)
+   if safe and ok then candidates[#candidates+1]={Kind="Jelly",Mesh=mesh,Key=self.sourceKey,Appearance=app,Slot=slot,World=world,Distance=d-(retained[slot]and 5 or 0),Tie=slot.Site.Id}end
+  end
  end
- table.sort(candidates,function(x,y)return x.Distance<y.Distance end)
+ table.sort(candidates,function(x,y)return if x.Distance==y.Distance then x.Tie<y.Tie else x.Distance<y.Distance end)
  self.glowCandidates={}
+ -- Existing emissive material/bloom remains visible on every verified
+ -- jelly. Only the nearest one/two bodies receive actual local lights,
+ -- half the already-existing total cap, not a separate budget.
+ local limit=if jellyProfile then (self.mobile and 1 or 2)else self.limits.Glow
  for i=1,self.limits.Glow do
-  local item=candidates[i]
+  local item=i<=limit and candidates[i]or nil
   if item then self.glowCandidates[i]=item end
-  self:_setLight(i,item and item.Mesh)
+  self:_setLight(i,item and item.Mesh,item and item.Kind)
  end
 end
 function P:Update(dt)
@@ -294,9 +352,10 @@ function P:Update(dt)
   self:_clearSlots();self.worldRef=world;self.scan=.8
   if self.root then pcall(function()self.root:Destroy()end);self.root=nil end
  end
- if self.scan>=.8 then
+ local scanDue=self.scan>=.8
+ if scanDue then
   self.scan=0;self.stats.Scans+=1
-  self:_scanJelly(cp,actor,room,world);self:_scanGlow(cp,world)
+  self:_scanJelly(cp,actor,room,world)
  end
  local due=self.tick>=1/self.limits.Hz;if due then self.tick=0 end
  local reduced=self.reducedMotion()==true;local visible,bones=0,0
@@ -335,19 +394,34 @@ function P:Update(dt)
  end end
  for i=#self.slots,1,-1 do if failed[self.slots[i]]then pcall(function()self.slots[i].Model:Destroy()end);table.remove(self.slots,i)end end
  self.stats.Visible=visible;self.stats.Bones=bones
- local lights=0
- local glowWater=world and cp and next(self.glowCandidates)and Config.RegionAt(cp)
+ -- Scan accents only after a genuine clone has completed this update's
+ -- pose and admission. Immediate visibility validation still runs on
+ -- the tiny owned pool between discovery scans.
+ if scanDue then self:_scanGlow(cp,world)end
+ local lights,jellyLights,crystalLights=0,0,0
+ local glowWater=world and cp and next(self.glowCandidates)and(cameraRegion or Config.RegionAt(cp))
+ local glowZone;local zoneChecked=false
  for i=1,self.limits.Glow do
   local item=self.glowCandidates[i]
-  -- A source, LOD replica or its child may have streamed away between
-  -- scans. Lune raises on destroyed handles; native may return nil.
   local ok,valid=pcall(function()
-   return item and glowWater and cp.Y<0 and item.World==world and item.Art.Parent and self.visibleArtProvider(item.Source)==item.Art and (item.Mesh.Position-cp).Magnitude<=(self.mobile and 49 or 66)and verifiedGlow(item.Mesh,item.Key,item.Appearance)and self.lights[i]and self.lights[i].Parent==item.Mesh
+   if not(item and glowWater and cp.Y<0 and item.World==world and self.lights[i]and self.lights[i].Parent==item.Mesh)then return false end
+   if item.Kind=="Jelly" then
+    local slot=item.Slot
+    return sourceValid and validWater and glowWater.WaterType=="Saltwater"and slot.Site and not slot.Asleep and slot.Model.Parent==self.root
+     and slot.LastCenter and (slot.LastCenter-cp).Magnitude<=(self.mobile and 111 or 141)
+     and item.Mesh:IsDescendantOf(slot.Model)and verifiedJellyGlow(item.Mesh,item.Key,item.Appearance)
+   end
+   if not zoneChecked then glowZone=Config.ZoneFootprintAt(cp);zoneChecked=true end
+   return glowZone and glowZone.Id=="DeepGrotto"and item.Art.Parent and self.visibleArtProvider(item.Source)==item.Art
+    and (item.Mesh.Position-cp).Magnitude<=(self.mobile and 49 or 66)and verifiedGlow(item.Mesh,item.Key,item.Appearance)
   end)
-  if ok and valid then lights+=1
+  if ok and valid then
+   lights+=1
+   if item.Kind=="Jelly"then jellyLights+=1 else crystalLights+=1 end
   else self:_setLight(i,nil);self.glowCandidates[i]=nil end
  end
- self.stats.Lights=lights
+ self.stats.Lights=lights;self.stats.JellyLights=jellyLights;self.stats.CrystalLights=crystalLights
+
 end
 function P:Measure()return table.clone(self.stats)end
 function P:Start()
@@ -358,7 +432,7 @@ function P:Stop()
  if self.connection then self.connection:Disconnect();self.connection=nil end
  self:_clearSlots();self.source=nil;self.sourceKey=nil;self.worldRef=nil;self.glowCandidates={}
  for _,light in pairs(self.lights)do pcall(function()light:Destroy()end)end
- self.lights={};self.stats.Lights=0
+ self.lights={};self.lightKinds={};self.stats.Lights=0;self.stats.JellyLights=0;self.stats.CrystalLights=0
  if self.root then pcall(function()self.root:Destroy()end);self.root=nil end
  self.scan=.8;self.tick=0;self.retryAt=0
 end

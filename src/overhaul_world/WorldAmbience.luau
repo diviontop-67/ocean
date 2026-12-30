@@ -10,10 +10,10 @@ local function rgb(r,g,b)return Color3.fromRGB(r,g,b)end
 local BLENDS={
 	Dock={Fog=rgb(194,219,218),FogEnd=460,Tint=rgb(255,250,238),Bright=.03,Sat=-.04,Density=.13,Haze=.30},
 	Aquarium={Fog=rgb(204,224,216),FogEnd=360,Tint=rgb(255,247,231),Bright=.045,Sat=-.04,Density=.06,Haze=.12},
-	Sunlit={Fog=rgb(87,173,175),FogEnd=182,Tint=rgb(205,244,233),Bright=.025,Sat=-.04,Density=.19,Haze=.50},
-	Rootmaze={Fog=rgb(73,135,136),FogEnd=156,Tint=rgb(187,228,216),Bright=-.015,Sat=-.08,Density=.24,Haze=.62},
-	DeepGrotto={Fog=rgb(58,96,125),FogEnd=135,Tint=rgb(171,203,231),Bright=-.025,Sat=-.10,Density=.27,Haze=.72},
-	Saltglass={Fog=rgb(76,166,201),FogEnd=192,Tint=rgb(197,231,251),Bright=.02,Sat=-.02,Density=.18,Haze=.46},
+	Sunlit={Fog=rgb(104,166,151),FogEnd=182,Tint=rgb(221,245,231),Bright=.022,Sat=-.08,Density=.17,Haze=.47,Ambient=rgb(80,108,93),Outdoor=rgb(114,143,126)},
+	Rootmaze={Fog=rgb(84,139,116),FogEnd=156,Tint=rgb(206,233,216),Bright=-.012,Sat=-.09,Density=.21,Haze=.60,Ambient=rgb(62,93,76),Outdoor=rgb(92,119,101)},
+	DeepGrotto={Fog=rgb(60,111,126),FogEnd=135,Tint=rgb(209,231,239),Bright=-.020,Sat=-.10,Density=.24,Haze=.69,Ambient=rgb(52,78,92),Outdoor=rgb(72,107,119)},
+	Saltglass={Fog=rgb(82,158,175),FogEnd=192,Tint=rgb(211,239,244),Bright=.016,Sat=-.045,Density=.17,Haze=.46,Ambient=rgb(65,107,120),Outdoor=rgb(94,147,154)},
 }
 local function finite(n)return type(n)=="number" and n==n and n~=math.huge and n~=-math.huge end
 -- Avoid repeated native setters on immutable/unchanged local visual props.
@@ -26,6 +26,9 @@ local function write(obj,key,value,epsilon)
   if math.max(math.abs(old.R-value.R),math.abs(old.G-value.G),math.abs(old.B-value.B))>epsilon then obj[key]=value end
  elseif old~=value then obj[key]=value end
 end
+-- Capture and restore only this client's underwater lighting properties.
+-- Do not change native lighting style, clock, shadows, or authored effects.
+local DEPTH_LIGHT_KEYS={"Ambient","OutdoorAmbient","Brightness","EnvironmentDiffuseScale","EnvironmentSpecularScale"}
 local function hidePart(p)
  if p.Transparency<1 then p.Transparency=1 end
 end
@@ -50,12 +53,30 @@ function A.new(opts)
 end
 function A:_init()
 	if self.root and self.root.Parent then return end
-	self.root=Instance.new("Folder");self.root.Name="ClientV12WorldAmbience";self.root.Parent=workspace
-	local light=game:GetService("Lighting");self.lighting=light;self.saved={FogColor=light.FogColor,FogStart=light.FogStart,FogEnd=light.FogEnd}
+ if self.grade then self:_restoreLocalGrade();self.grade:Destroy();self.grade=nil end
+ if self.depthBloom then self.depthBloom:Destroy();self.depthBloom=nil end
+ self.root=Instance.new("Folder");self.root.Name="ClientV12WorldAmbience";self.root.Parent=workspace
+	local light=game:GetService("Lighting");self.lighting=light;self.saved={FogColor=light.FogColor,FogStart=light.FogStart,FogEnd=light.FogEnd,DepthLight={}}
+ for _,key in ipairs(DEPTH_LIGHT_KEYS)do
+  local ok,value=pcall(function()return light[key]end)
+  if ok and (finite(value) or typeof(value)=="Color3")then self.saved.DepthLight[key]=value end
+ end
+ self.depthLightingActive=false
+ -- Local restrained bloom only when no authored one exists. No fake
+ -- emissive asset or extra illumination; keep existing effects intact.
+ if not light:FindFirstChildOfClass("BloomEffect")then
+  local ok,bloom=pcall(function()
+   local effect=Instance.new("BloomEffect");effect.Name="TT_V12DepthGlow"
+   effect.Enabled=false;effect.Intensity=0;effect.Size=self.mobile and 14 or 22;effect.Threshold=1.18
+   effect.Parent=light;return effect
+  end)
+  if ok then self.depthBloom=bloom end
+ end
 	self.atmosphere=light:FindFirstChildOfClass("Atmosphere")
 	if self.atmosphere then local at=self.atmosphere;self.saved.Atmosphere={Density=at.Density,Offset=at.Offset,Color=at.Color,Decay=at.Decay,Haze=at.Haze,Glare=at.Glare} end
 	local cc=Instance.new("ColorCorrectionEffect");cc.Name="TT_V12WaterGrade";cc.TintColor=Color3.new(1,1,1);cc.Brightness=0;cc.Saturation=0;cc.Contrast=0;cc.Parent=light;self.grade=cc
 	local vfx=self.vfxTemplates();local rayTexture=actualTexture(vfx,"FX_GodRay_Gradient");local caustic=actualTexture(vfx,"FX_CausticPattern")
+ self.lampShaftTexture=rayTexture;self.lampShafts={};self.lampShaftNext=nil
 	for i=1,(self.mobile and 4 or 8) do
 		local a=part(self.root,"RayTop_"..i);local b=part(self.root,"RayBottom_"..i)
 		local aa=Instance.new("Attachment");aa.Parent=a;local ab=Instance.new("Attachment");ab.Parent=b
@@ -87,7 +108,8 @@ local function styleAt(pos)
 		return "Dock",nil,nil
 	end
 	local region=Config.RegionAt(pos);local zone=Config.ZoneAt(pos)
-	if region and region.WaterType=="Saltwater" then return "Saltglass",zone,region end
+ if not region then return "Dock",nil,nil end
+	if region.WaterType=="Saltwater" then return "Saltglass",zone,region end
 	if zone and zone.Id=="DeepGrotto" or region and pos.Y< -62 then return "DeepGrotto",zone,region end
 	if zone and zone.Id=="Rootmaze" then return "Rootmaze",zone,region end
 	-- Any camera outside authored water yet below Y0 should remain clear rather than
@@ -170,20 +192,99 @@ function A:_regionCue(pos,now)
 	if candidate~=self.audioRegion and now-(self.audioCandidateAt or now)>=.30 then self.audioRegion=candidate end
 	self.audio:SetRegion(self.audioRegion,self.audioRegion and 1 or 0)
 end
-function A:_grade(key,impact,dt,surfaceStorm,cp)
-	local p=BLENDS[key];local intensity=impact and math.clamp(tonumber(impact.Intensity) or 0,0,1) or 0
-	local fog,tint,brightness,fogEnd,density,haze=p.Fog,p.Tint,p.Bright,p.FogEnd,p.Density,p.Haze
-	if impact and impact.Kind=="Stormfront" then fog=fog:Lerp(rgb(65,121,148),intensity*.48);tint=tint:Lerp(rgb(169,204,220),intensity*.42);brightness-=intensity*.045;fogEnd*=1-intensity*.24;density+=intensity*.06
-	elseif impact and impact.Kind=="SiltBloom" then fog=fog:Lerp(rgb(132,146,112),intensity*.64);tint=tint:Lerp(rgb(215,217,179),intensity*.43);fogEnd=math.max(88,fogEnd*(1-intensity*.42));density+=intensity*.055;haze+=intensity*.23
-	elseif impact and impact.Kind=="Whirlpool" then fog=fog:Lerp(rgb(83,165,180),intensity*.30);fogEnd*=1-intensity*.09 end
+function A:_restoreDepthLights()
+ local light=self.lighting;local saved=self.saved and self.saved.DepthLight
+ if light and saved then for _,key in ipairs(DEPTH_LIGHT_KEYS)do
+  if saved[key]~=nil then pcall(function()write(light,key,saved[key])end)end
+ end end
+ self.depthLightingActive=false
+ if self.depthBloom then write(self.depthBloom,"Enabled",false);write(self.depthBloom,"Intensity",0)end
+end
+function A:_restoreLocalGrade()
+ self:_restoreDepthLights()
+ local light=self.lighting;local saved=self.saved
+ if light and saved then
+  light.FogColor=saved.FogColor;light.FogStart=saved.FogStart;light.FogEnd=saved.FogEnd
+  if self.atmosphere and self.atmosphere.Parent==light and saved.Atmosphere then
+   for k,value in pairs(saved.Atmosphere)do self.atmosphere[k]=value end
+  end
+ end
+ if self.grade then
+  write(self.grade,"TintColor",Color3.new(1,1,1));write(self.grade,"Brightness",0)
+  write(self.grade,"Saturation",0);write(self.grade,"Contrast",0)
+ end
+end
+function A:_applyDepthLights(profile,p,alpha)
+ local light=self.lighting;local saved=self.saved and self.saved.DepthLight
+ if not light or not saved then return end
+ local targets=saved
+ if profile then
+  self.depthLightingActive=true
+  local dark=profile.Darkness
+  targets={
+   Ambient=p.Ambient:Lerp(rgb(4,11,14),dark),
+   OutdoorAmbient=p.Outdoor:Lerp(rgb(7,16,20),dark),
+   Brightness=saved.Brightness and math.max(0,saved.Brightness*profile.Sunlight),
+   EnvironmentDiffuseScale=saved.EnvironmentDiffuseScale and saved.EnvironmentDiffuseScale*profile.DiffuseFactor,
+   EnvironmentSpecularScale=saved.EnvironmentSpecularScale and saved.EnvironmentSpecularScale*profile.SpecularFactor,
+  }
+ end
+ if profile or self.depthLightingActive then
+  local settled=true
+  for _,key in ipairs(DEPTH_LIGHT_KEYS)do
+   local target=targets[key]
+   if saved[key]~=nil and target~=nil then
+    local ok,old=pcall(function()return light[key]end)
+    if ok then pcall(function()
+     if typeof(old)=="Color3" and typeof(target)=="Color3"then
+      local difference=math.max(math.abs(old.R-target.R),math.abs(old.G-target.G),math.abs(old.B-target.B))
+      if difference>.0005 then settled=false;light[key]=old:Lerp(target,alpha)
+      elseif not profile and old~=target then light[key]=target end
+     elseif finite(old) and finite(target)then
+      if math.abs(old-target)>.001 then settled=false;light[key]=old+(target-old)*alpha
+      elseif not profile and old~=target then light[key]=target end
+     end
+    end)end
+   end
+  end
+  if not profile and settled then self.depthLightingActive=false end
+ end
+ local bloom=self.depthBloom
+ if bloom and bloom.Parent==light then
+  -- A newly streamed authored bloom also suppresses ours. Never stack.
+  local foreign=false
+  for _,child in ipairs(light:GetChildren())do if child~=bloom and child:IsA("BloomEffect")then foreign=true;break end end
+  local target=if profile and not foreign then profile.BloomIntensity else 0
+  local nextValue=bloom.Intensity+(target-bloom.Intensity)*alpha
+  if foreign or (not profile and nextValue<.001)then nextValue=0 end
+  write(bloom,"Intensity",nextValue,.0001);write(bloom,"Enabled",nextValue>.001)
+  if profile and not foreign then write(bloom,"Size",profile.BloomSize);write(bloom,"Threshold",profile.BloomThreshold,.0001)end
+ end
+end
+function A:_grade(key,impact,dt,surfaceStorm,cp,region)
+	local p=BLENDS[key];local numeric=tonumber(impact and impact.Intensity);local intensity=math.clamp(finite(numeric)and numeric or 0,0,1)
+ local fog,tint,brightness,fogEnd,density,haze=p.Fog,p.Tint,p.Bright,p.FogEnd,p.Density,p.Haze
+ local profile
+ if region and cp.Y<-.15 and p.Ambient then
+  local ok,sun=pcall(function()return self.sunProvider and self.sunProvider() or self.lighting:GetSunDirection()end)
+  local _,elevation=Optics.RefractedSunDirection(ok and sun or nil)
+  profile=Optics.DepthPresentation(math.max(0,Config.WaterlineY-cp.Y),elevation or 0,impact and impact.Kind,intensity,self.mobile,self.reducedMotion()==true)
+  if profile then
+   fog=fog:Lerp(rgb(5,13,18),profile.Darkness*.95);tint=tint:Lerp(rgb(209,235,237),profile.Darkness*.35)
+   brightness+=profile.GradeBrightness;fogEnd=math.max(32,fogEnd*profile.FogDistance)
+   density+=profile.DensityAdd;haze+=profile.HazeAdd
+  end
+ end
+ -- Weather may add turbidity and hue, never luminous fog to sunless water.
+ -- Preserve the accepted shallow palette; attenuate event fog color in
+ -- the same transition to the dark layer.
+ local weatherDark=if profile then math.clamp((Config.WaterlineY-cp.Y-30)/35,0,1)else 0
+ if impact and impact.Kind=="Stormfront" then fog=fog:Lerp(rgb(65,121,148):Lerp(rgb(7,18,25),weatherDark),intensity*.48);tint=tint:Lerp(rgb(169,204,220),intensity*.42);brightness-=intensity*.045;fogEnd*=1-intensity*.24;density+=intensity*.06
+ elseif impact and impact.Kind=="SiltBloom" then fog=fog:Lerp(rgb(132,146,112):Lerp(rgb(18,25,15),weatherDark),intensity*.64);tint=tint:Lerp(rgb(215,217,179),intensity*.43);fogEnd=math.max(profile and 32 or 88,fogEnd*(1-intensity*.42));density+=intensity*.055;haze+=intensity*.23
+ elseif impact and impact.Kind=="Whirlpool" then fog=fog:Lerp(rgb(83,165,180):Lerp(rgb(8,21,24),weatherDark),intensity*.30);fogEnd*=1-intensity*.09 end
 	-- Exterior storm grade is separate from the underwater current/optics
 	-- intensity, so an above-water camera can see an actual approaching storm.
 	local skyStorm=math.clamp(tonumber(surfaceStorm)or 0,0,1)
-	if cp.Y<-.15 and Config.RegionAt(cp) and key~="DeepGrotto" then
-  local clarity=math.clamp(1+cp.Y/45,0,1)
-  fog=fog:Lerp(rgb(105,194,190),clarity*.20);tint=tint:Lerp(rgb(224,252,236),clarity*.26)
-  fogEnd+=clarity*37;brightness+=clarity*.026
- end
  if skyStorm>0 then
 		fog=fog:Lerp(rgb(78,101,118),skyStorm*.72);tint=tint:Lerp(rgb(168,193,207),skyStorm*.68)
 		brightness-=skyStorm*.19;fogEnd*=1-skyStorm*.42;density+=skyStorm*.095;haze+=skyStorm*.44
@@ -192,18 +293,19 @@ function A:_grade(key,impact,dt,surfaceStorm,cp)
  write(self.grade,"TintColor",self.grade.TintColor:Lerp(tint,alpha),.0001)
  write(self.grade,"Brightness",self.grade.Brightness+(brightness-self.grade.Brightness)*alpha,.00005)
  write(self.grade,"Saturation",self.grade.Saturation+(p.Sat-self.grade.Saturation)*alpha,.00005)
- write(self.grade,"Contrast",self.grade.Contrast+(.035-self.grade.Contrast)*alpha,.00005)
+ write(self.grade,"Contrast",self.grade.Contrast+((profile and profile.GradeContrast or .035)-self.grade.Contrast)*alpha,.00005)
  write(light,"FogColor",light.FogColor:Lerp(fog,alpha),.0001)
- write(light,"FogStart",math.max(0,light.FogStart+(12-light.FogStart)*alpha),.005)
+ write(light,"FogStart",math.max(0,light.FogStart+((profile and profile.FogStart or 12)-light.FogStart)*alpha),.005)
+ self:_applyDepthLights(profile,p,alpha)
  write(light,"FogEnd",light.FogEnd+(fogEnd-light.FogEnd)*alpha,.01)
 	-- Roblox ignores Fog* when Atmosphere exists. Change only supported properties
 	-- of the captured instance and restore them on teardown.
 	if self.atmosphere and self.atmosphere.Parent==light then
 		local at=self.atmosphere
   write(at,"Color",at.Color:Lerp(fog,alpha),.0001);write(at,"Decay",at.Decay:Lerp(tint,alpha),.0001)
-  write(at,"Density",at.Density+(math.clamp(density,0,.35)-at.Density)*alpha,.00005)
-  write(at,"Haze",at.Haze+(haze-at.Haze)*alpha,.00005)
-  write(at,"Glare",at.Glare+(.05-at.Glare)*alpha,.00005);write(at,"Offset",at.Offset+(.08-at.Offset)*alpha,.00005)
+  write(at,"Density",at.Density+(math.clamp(density,0,profile and .48 or .35)-at.Density)*alpha,.00005)
+  write(at,"Haze",at.Haze+(math.clamp(haze,0,1.5)-at.Haze)*alpha,.00005)
+  write(at,"Glare",at.Glare+((profile and .05*profile.Sunlight or .05)-at.Glare)*alpha,.00005);write(at,"Offset",at.Offset+(.08-at.Offset)*alpha,.00005)
 	end
 end
 -- Local-only native sky changes. Never replace any authored Sky, lighting
@@ -564,17 +666,20 @@ function A:_rays(cp,zone,region,impact,now)
 	-- texture offsets at visual rate. No screen-space overlay.
  if visible and localFloor and cp.Y-localFloor<42 then self:_projectCaustics(cp,zone,now,habitats,region)
  elseif self.causticGrid~=nil then self:_clearCausticWork()end
-	for _,c in ipairs(self.caustics) do
-		if c.Texture and c.Valid and visible then
+	self.causticPhase=Optics.AdvanceCausticPhase(self.causticPhase,now,reduced)
+ local phase=self.causticPhase
+ for _,c in ipairs(self.caustics) do
+  if c.Texture and c.Valid and visible and phase then
 			local transmission=Optics.CausticTransmission(c.Depth,sunElevation or 0,k,intensity)
    write(c.Part,"Transparency",transmission>.018 and .995 or 1)
    write(c.Texture,"Color3",rgb(198,244,238))
    write(c.Texture,"Transparency",math.clamp(.99-.67*transmission^.60,.34,1),.0005)
-   local speed=reduced and .06 or .32
-   c.Texture.OffsetStudsU=((c.WorldX or 0)+now*speed)%15;c.Texture.OffsetStudsV=((c.WorldZ or 0)+now*speed*.63)%15
+   write(c.Texture,"OffsetStudsU",((c.WorldX or 0)+phase.CoarseU)%15,.0005)
+   write(c.Texture,"OffsetStudsV",((c.WorldZ or 0)+phase.CoarseV)%15,.0005)
    if c.Texture2 then
     write(c.Texture2,"Color3",rgb(177,226,237));write(c.Texture2,"Transparency",math.clamp(.99-.37*transmission^.72,.60,1),.0005)
-    c.Texture2.OffsetStudsU=((c.WorldX or 0)-now*speed*.47)%21;c.Texture2.OffsetStudsV=((c.WorldZ or 0)+now*speed*.30)%21
+    write(c.Texture2,"OffsetStudsU",((c.WorldX or 0)+phase.FineU)%21,.0005)
+    write(c.Texture2,"OffsetStudsV",((c.WorldZ or 0)+phase.FineV)%21,.0005)
    end
 		else
 			hidePart(c.Part);if c.Texture then write(c.Texture,"Transparency",1)end;if c.Texture2 then write(c.Texture2,"Transparency",1)end
@@ -605,12 +710,17 @@ function A:_waterMotes(cp,region,impact,now)
   write(self.ambientEmitterRoot,"Position",center);write(self.ambientEmitterRoot,"Size",extent)
   if self.moteId and not self.moteEmitter then self.moteEmitter=self:_opticEmitter(self.ambientEmitterRoot,"WaterMicroParticles",self.moteId,"mote")end
   if self.bubbleId and not self.bubbleEmitter then self.bubbleEmitter=self:_opticEmitter(self.ambientEmitterRoot,"SmallRisingBubbles",self.bubbleId,"bubble")end
-  local used=false;local quiet=reduced and .5 or 1
-  if self.moteId and self.moteEmitter then
-   local e=self.moteEmitter;write(e,"Texture",self.moteId);write(e,"Rate",(self.mobile and 2.1 or 4.4)*quiet);write(e,"Enabled",true);used=true
+  local used=false
+  local medium=Optics.ParticleMediumProfile(math.max(0,-cp.Y),impact and impact.Kind,impact and impact.Intensity,self.mobile,reduced)
+  if self.moteId and self.moteEmitter and medium then
+   local e=self.moteEmitter;write(e,"Texture",self.moteId);write(e,"Rate",medium.MoteRate,.01)
+   write(e,"LightInfluence",medium.MoteInfluence,.001);write(e,"LightEmission",medium.MoteEmission,.001)
+   write(e,"Enabled",true);used=true
   else self:_emitterOff(self.moteEmitter)end
-  if self.bubbleId and self.bubbleEmitter then
-   local e=self.bubbleEmitter;write(e,"Texture",self.bubbleId);write(e,"Rate",(self.mobile and 1.1 or 2.7)*quiet);write(e,"Enabled",true);used=true
+  if self.bubbleId and self.bubbleEmitter and medium then
+   local e=self.bubbleEmitter;write(e,"Texture",self.bubbleId);write(e,"Rate",medium.BubbleRate,.01)
+   write(e,"LightInfluence",medium.BubbleInfluence,.001);write(e,"LightEmission",medium.BubbleEmission,.001)
+   write(e,"Enabled",true);used=true
   else self:_emitterOff(self.bubbleEmitter)end
   if used then for _,p in ipairs(self.bubbles)do hidePart(p)end;return end
  else self:_emitterOff(self.moteEmitter);self:_emitterOff(self.bubbleEmitter)end
@@ -738,6 +848,92 @@ function A:_setObserverLampTarget(row)
  end
  prior.Lights=self:_reconcileLampMap(prior.Root,prior.Lights,true)
 end
+-- Visible local navigation-lamp scatter in thick water. Reuse verified
+-- gradient texture and the real lamp emitter; this is only a soft Beam,
+-- never a dynamic light, target scan, hit effect or physics query outside
+-- the same visual habitat geometry. Two/one pooled proxy endpoints.
+function A:_hideLampShafts()
+ for _,row in pairs(self.lampShafts or {})do write(row.Beam,"Enabled",false);row.Path=nil end
+ self.lampShaftNext=nil
+end
+local function clearLampDistance(origin,direction,distance,region)
+ -- Conservative whole visual corridor (+ margin) must stay in authored
+ -- water above its highest true seabed, including radial transitions.
+ for _=1,4 do
+  local finish=origin+direction*distance
+  local margin=math.min(2.1,distance*.085)
+  local extent=Vector3.new(math.abs(finish.X-origin.X)*.5+margin,0,math.abs(finish.Z-origin.Z)*.5+margin)
+  local center=(origin+finish)*.5
+  if distance>=3 and math.max(origin.Y,finish.Y)<-margin-.12 and Config.RegionContainsBox(region.Id,center,extent) then
+   local floor=Config.MaxFloorInBox(center,extent)
+   if floor and math.min(origin.Y,finish.Y)>floor+margin+.12 then return distance end
+  end
+  distance*=.60
+ end
+ return nil
+end
+function A:_lampVolumes(root,on,bright,cp,now)
+ if not on or not self.lampShaftTexture or not self.root or cp.Y> -12 or not finite(now) then self:_hideLampShafts();return end
+ local world=self.worldProvider();local habitats=world and world:FindFirstChild("Habitats")
+ local viewer=Config.RegionAt(cp)
+ if not viewer or not habitats or not habitats.Parent then self:_hideLampShafts();return end
+ local reduced=self.reducedMotion()==true;local cap=if self.mobile or reduced then 1 else 2
+ local due=not self.lampShaftNext or now>=self.lampShaftNext
+ if due then self.lampShaftNext=now+(self.mobile and .18 or .12)end
+ local used={}
+ local names={"Searchlight_L","Searchlight_R"}
+ local live=0
+ for _,name in ipairs(names)do
+  local socket=root:FindFirstChild(name)
+  local lamp=socket and self.searchlightByAttachment and self.searchlightByAttachment[socket]
+  local emitter=lamp and lamp.Parent
+  if live>=cap or not lamp or not lamp.Enabled or not emitter or emitter.Parent~=socket or not validLampMarker(root,socket)then continue end
+  live+=1;used[name]=true
+  local row=self.lampShafts[name]
+  if not row then
+   local endpoint=part(self.root,"LocalLampScatterEnd_"..name)
+   local attachment=Instance.new("Attachment");attachment.Parent=endpoint
+   local beam=Instance.new("Beam");beam.Name="LocalLampWaterScatter";beam.FaceCamera=true;beam.Enabled=false
+   beam.Width0=.14;beam.Width1=1;beam.Segments=3;beam.TextureMode=Enum.TextureMode.Stretch;beam.TextureSpeed=0;beam.TextureLength=1
+   beam.Color=ColorSequence.new(rgb(237,241,224),rgb(153,211,210));beam.Attachment0=emitter;beam.Attachment1=attachment;beam.Texture=self.lampShaftTexture
+   beam.LightEmission=.12;beam.LightInfluence=0;beam.Brightness=.50;beam.Parent=endpoint
+   row={End=endpoint,Beam=beam};self.lampShafts[name]=row
+  end
+  local pose=root.CFrame*socket.CFrame*emitter.CFrame
+  local origin,direction=pose.Position,pose.LookVector
+  local region=Config.RegionAt(origin)
+  if not region or region.Id~=viewer.Id then row.Path=nil;write(row.Beam,"Enabled",false);continue end
+  local path=row.Path
+  if path and (path.Emitter~=emitter or path.Habitats~=habitats or path.Bright~=bright or self.opticalDirty or (path.Origin-origin).Magnitude>1.7 or path.Direction:Dot(direction)<.985 or (path.Hit and not validHit(path,habitats))) then row.Path=nil;path=nil end
+  if due then
+   local distance=clearLampDistance(origin,direction,if bright then (self.mobile and 22 or 28)else 11,region)
+   row.Path=nil
+   if distance then
+    local hit=self:_opticalCast(origin,direction*distance,habitats)
+    if hit and typeof(hit.Position)=="Vector3"then distance=math.clamp((hit.Position-origin):Dot(direction)-.2,0,distance)end
+    if distance>=3 then
+     local instance=hit and hit.Instance
+     row.Path={Emitter=emitter,Habitats=habitats,Bright=bright,Origin=origin,Direction=direction,End=origin+direction*distance,
+      Distance=distance,Hit=instance,Signature=instance and hitSignature(instance)or nil}
+     path=row.Path
+    else path=nil end
+   else path=nil end
+  end
+  if path then
+   local beam=row.Beam
+   write(row.End,"Position",path.End);write(beam,"Attachment0",emitter);write(beam,"Texture",self.lampShaftTexture)
+   write(beam,"Width1",math.min(4.2,path.Distance*.17),.005)
+   local dark=math.clamp((-cp.Y-12)/46,0,1)
+   local opacity=(.055+.095*dark)*(bright and 1 or .38)*(reduced and .70 or 1)
+   if row.Opacity==nil or math.abs(row.Opacity-opacity)>.002 then
+    row.Opacity=opacity
+    beam.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.18,1-opacity),NumberSequenceKeypoint.new(.68,1-opacity*.42),NumberSequenceKeypoint.new(1,1)})
+   end
+   write(beam,"Enabled",true)
+  else write(row.Beam,"Enabled",false)end
+ end
+ for name,row in pairs(self.lampShafts)do if not used[name]then write(row.Beam,"Enabled",false);row.Path=nil end end
+end
 function A:_headlights(state,root,cp,fresh)
  local m=lampAvailable(root,cp,self.mobile and 65 or 88)
  local active=fresh and state and m and activeMotion(state.Phase)
@@ -746,6 +942,7 @@ function A:_headlights(state,root,cp,fresh)
   and state.VehicleId==m:GetAttribute("TT_V12VehicleId")and state.Generation==m:GetAttribute("TT_V12Generation")
   and type(state.SearchLightBright)=="boolean"
  self:_setLampMap(root,self.searchlightByAttachment,active,state and state.SearchLightBright==true)
+ self:_lampVolumes(root,active,state and state.SearchLightBright==true,cp,self.now())
  local observer=self.observerLamp
  if observer then
   local other=lampAvailable(observer.Root,cp,42)
@@ -917,7 +1114,7 @@ function A:_motionStep(dt,cp,now)
  end
 end
 function A:_clearMotionEffects()
- self:_setLampMap(nil,self.searchlightByAttachment,false,false);self:_clearObserverLamps()
+ self:_setLampMap(nil,self.searchlightByAttachment,false,false);self:_clearObserverLamps();self:_hideLampShafts()
  for _,pool in ipairs({self.trails,self.surfaceWakes,self.bursts})do for _,e in ipairs(pool)do hideMotion(e)end end
  self.observerActive={};self.observerSamples={};self.observerAt=0;self.spawnRate=0;self.observerCarry=0;self.crashCarry=0;self.crash=nil;self.localMotionState=nil;self.localMotionAt=nil
 end
@@ -1129,6 +1326,8 @@ end
 function A:_syncOpticsTextures()
 	local reg=self.vfxTemplates();local rayId=actualTexture(reg,"FX_GodRay_Gradient");local causticId=actualTexture(reg,"FX_CausticPattern")
  local fineId=actualTexture(reg,"FX_CausticFine")or causticId
+ self.lampShaftTexture=rayId
+ if not rayId then self:_hideLampShafts()end
  self.moteId=actualTexture(reg,"FX_WaterMote");self.bubbleId=actualTexture(reg,"FX_AquaBubble");self.rainId=actualTexture(reg,"FX_RainStreak")
 	for _,r in ipairs(self.rays)do
 		if r.Beam.Texture~=(rayId or "")then
@@ -1165,7 +1364,7 @@ function A:Update(dt)
  if not camera then
   if not self.CameraHidden then
    self.CameraHidden=true;self.gradeKey=nil;self.gradeElapsed=0
-   self:_hideOptics();self:_clearMotionEffects();self:_restoreStormSky()
+   self:_hideOptics();self:_clearMotionEffects();self:_restoreStormSky();self:_restoreLocalGrade()
    for _,p in ipairs(self.rain)do hidePart(p)end
    if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0)end;self.lastHullSample=nil
   end
@@ -1179,7 +1378,7 @@ function A:Update(dt)
  self.gradeElapsed=(self.gradeElapsed or 0)+dt
  local gradeKey=key..":"..tostring(impact and impact.EventId)..":"..tostring(impact and impact.Phase)..":"..tostring(surfaceStorm>0)
  if self.gradeKey~=gradeKey or self.gradeElapsed>=(self.mobile and .07 or .045)then
-  self:_grade(key,impact,self.gradeElapsed,surfaceStorm,cp);self.gradeElapsed=0;self.gradeKey=gradeKey
+  self:_grade(key,impact,self.gradeElapsed,surfaceStorm,cp,region);self.gradeElapsed=0;self.gradeKey=gradeKey
  end
  if self.audio then
   self:_regionCue(cp,now)
@@ -1205,11 +1404,10 @@ function A:Stop()
 	for m,e in pairs(self.buoys)do if m.Parent then self:_setPivot(m,e.Rest)end end;self.buoys={}
 	clearLampMap(self.searchlightByAttachment);self:_clearObserverLamps();self.searchlights={};self.searchlightByAttachment={};self.markerCache={};self.lastRoot=nil;self.markerRetryAt=0
 	self:_restoreStormSky()
-	if self.grade then self.grade:Destroy();self.grade=nil end
-	if self.lighting and self.saved then
-		self.lighting.FogColor=self.saved.FogColor;self.lighting.FogStart=self.saved.FogStart;self.lighting.FogEnd=self.saved.FogEnd
-		if self.atmosphere and self.atmosphere.Parent==self.lighting and self.saved.Atmosphere then for k,value in pairs(self.saved.Atmosphere) do self.atmosphere[k]=value end end
-	end
+ self:_restoreLocalGrade()
+ if self.grade then self.grade:Destroy();self.grade=nil end
+ if self.depthBloom then self.depthBloom:Destroy();self.depthBloom=nil end
+ self.causticPhase=nil;self.lampShafts={};self.lampShaftTexture=nil;self.lampShaftNext=nil
 	if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0) end;self.lastHullSample=nil
 	if self.root then self.root:Destroy();self.root=nil end
 	self.rays={};self.caustics={};self.bubbles={};self.trails={};self.surfaceWakes={};self.bursts={};self.rain={}

@@ -1,0 +1,67 @@
+{
+  "BaseCommit": "d744d6600066f4790f0970833a29d67f84fe2149",
+  "ReviewedRemoteHead": "d744d6600066f4790f0970833a29d67f84fe2149",
+  "PreviousLedgerSHA256": "eb2742e7eab50166489fcb25aa858b136d122558520bb15d882abb2d71cf8161",
+  "BaseSourceTreeSHA256": "540adfaa6f878d8d22ba11773b00e1e8816f9d6a716115b00f504400b695a9c8",
+  "CurrentSourceTreeSHA256": "b274e6922d1b65ac2a072bdd4954118b17b1e65987a439c47bb73847a39adb40",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "src/overhaul_world/OceanDecorativePresentation.luau",
+      "BaseSHA256": "7478ce8c8499339f7d1ad599b9126cdfb3cf4d2e2fc88d8a50491bb09cd3159d",
+      "BaseBytes": 20074,
+      "SHA256": "8e7a9c928e1a689d14091f5582cf212fb1b08f7ad1d687c5f37a266fb86d0df6",
+      "Bytes": 24208
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "BaseSHA256": "8bf2ac2892454f4db8b6836a21c673bb0986101292dc601c3d73f8a203744017",
+      "BaseBytes": 70754,
+      "SHA256": "8b95eb8eedc9c8a23b60b5f2002522fe5dfff6d0e042e7be75f5cd2f9d18336d",
+      "Bytes": 82134
+    },
+    {
+      "Path": "src/overhaul_world/WorldOpticsRules.luau",
+      "BaseSHA256": "c71b8cfc6cf9268cba15d9f0ba59cdd7bd7b38e46507971eea37a37acb28a9a8",
+      "BaseBytes": 6108,
+      "SHA256": "9ab699b196da104533ff52ee3351dce7d53255fc2ab7b893bfcde155d6dcbd7e",
+      "Bytes": 8914
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "f6b47a77061ce6414a7bed9e4815ed8424c933066e6f5032db106cb32b651c33",
+      "BaseBytes": 154387,
+      "SHA256": "bb45341d74e08eeecfc74225db982ce47b5feaf84ca7f5bc053a1e34d9421b98",
+      "Bytes": 154388
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "183103e20d00797a44af75cfd2fa30c649c00e9c281dcffe89c8e9e91fc34cbd",
+      "BaseBytes": 3215,
+      "SHA256": "6b580612b8e548f03edf172ba5e377a5b9431021054da48e965e4872ec2973c9",
+      "Bytes": 3253
+    },
+    {
+      "Path": "tests/test_v12_ocean_decorative_presentation.luau",
+      "BaseSHA256": "b0be0d17544d9421594ae51b29bdf98923d40b5797b70b63a9b2ecc7ee327b8d",
+      "BaseBytes": 12740,
+      "SHA256": "e185a6fa3c3fad12781dd74d82585fb9af6a1ff14f89a84373f92c42067e1040",
+      "Bytes": 16524
+    },
+    {
+      "Path": "tests/test_v12_pdf_depth_lighting.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2ee4cdf9860cfc2a59ef12a40b8b1669249066d1bcf2d4372d63812186181114",
+      "Bytes": 13518
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "2469ff8472c28044df8939c0a44a09228853710d5fe1a8613033aeb5f4040390",
+      "BaseBytes": 222819,
+      "SHA256": "2f4f5316ded40100b6761df276425da906f74f9419c273e40ca7fa93ca64b9bd",
+      "Bytes": 222820
+    }
+  ]
+}
