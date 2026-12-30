@@ -79,22 +79,36 @@ local function rowOf(id,s,cat)
  return {Id=id,SpeciesId=s.SpeciesId,Name=d.Name,Rarity=d.Rarity,WaterType=d.Water,SizeClass=s.SizeClass,BestSize=best,Count=s.Count,Histogram=hist,SchoolSizes=s.SchoolSizes,MassKg=mass,Quality=if s.Quality=='Perfect' then 'Perfect' elseif s.Quality=='Secure' then 'Secure' else 'Not recorded',Location=s.Location,TankId=s.TankId,ExpeditionId=s.ExpeditionId,CapturedAt=s.CapturedAt,SaleCoins=if finite(s.SaleCoins) and s.SaleCoins>=0 then s.SaleCoins else nil,SalePreviewCoins=if int(s.SalePreviewCoins,0,1e12) then s.SalePreviewCoins else nil,EstimatedCoinsPerMin=if int(s.EstimatedCoinsPerMin,0,1e12) then s.EstimatedCoinsPerMin else nil,Sellable=s.Sellable==true and not d.Apex,Favourite=s.Favourite==true,AttractionPoints=if finite(s.AttractionPoints) then s.AttractionPoints else nil,Apex=d.Apex==true}
 end
 local function matches(value,filter)return not named(filter) or filter=='All' or value==filter end
+function V.filtered(allRows,profile,cat,filters)
+ local f=dict(filters)
+ local query=if type(f.Search)=='string' then f.Search:lower():match('^%s*(.-)%s*$') else ''
+ local rows={}
+ for _,e in ipairs(allRows) do
+  if (query=='' or string.find(e.Name:lower(),query,1,true) or string.find(e.SpeciesId:lower(),query,1,true)) and matches(e.Location,f.Location)and matches(e.WaterType,f.Water)and matches(e.Rarity,f.Rarity)and matches(e.SpeciesId,f.Species)and matches(e.TankId,f.TankId)then
+   local tank=f.AcceptTankId and dict(dict(profile).Aquarium).Tanks and dict(profile.Aquarium.Tanks)[f.AcceptTankId]
+   if not f.AcceptTankId or tank and e.Location=='Stored'and cat.Occupancy.CanAccept(f.AcceptTankId,tank,profile.Specimens,profile.Specimens[e.Id],cat)then table.insert(rows,e)end
+  end
+ end
+ return rows
+end
 function V.specimenRows(profile,cat,filters)
- local rows={};local f=dict(filters)
+ local rows={}
  for id,s in pairs(dict(dict(profile).Specimens)) do
   local e=rowOf(id,s,cat);local benefit=type(profile)=='table' and profile.MoneyBenefit;if e and benefit and benefit.Status~='Disabled' and e.SalePreviewCoins==nil then e.SaleBaseOnly=true end
-  if e and matches(e.Location,f.Location)and matches(e.WaterType,f.Water)and matches(e.Rarity,f.Rarity)and matches(e.SpeciesId,f.Species)and matches(e.TankId,f.TankId)then
-   local tank=f.AcceptTankId and dict(dict(profile).Aquarium).Tanks and dict(profile.Aquarium.Tanks)[f.AcceptTankId]
-   if not f.AcceptTankId or tank and s.Location=='Stored'and cat.Occupancy.CanAccept(f.AcceptTankId,tank,profile.Specimens,s,cat)then table.insert(rows,e)end
-  end
+  if e then table.insert(rows,e) end
  end
  table.sort(rows,function(a,b)
   if a.Location~=b.Location then return a.Location<b.Location end
-  if a.SpeciesId~=b.SpeciesId then return (rank[a.SpeciesId]or 99)<(rank[b.SpeciesId]or 99) end
-  if a.CapturedAt~=b.CapturedAt and finite(a.CapturedAt) and finite(b.CapturedAt) then return a.CapturedAt>b.CapturedAt end
+  if a.SpeciesId~=b.SpeciesId then
+   local x,y=rank[a.SpeciesId] or 99,rank[b.SpeciesId] or 99
+   if x==y then return a.SpeciesId<b.SpeciesId end
+   return x<y
+  end
+  local x,y=if finite(a.CapturedAt) then a.CapturedAt else -math.huge,if finite(b.CapturedAt) then b.CapturedAt else -math.huge
+  if x~=y then return x>y end
   return a.Id<b.Id
  end)
- return rows
+ return if filters then V.filtered(rows,profile,cat,filters) else rows
 end
 function V.page(rows,page,selected)
  local pages=math.max(1,math.ceil(#rows/V.PageSize));page=if finite(page) then math.clamp(math.floor(page),1,pages) else 1
@@ -422,7 +436,7 @@ end
 local function ensureScope(s)
  local p=s.Model.Private;local scope=tostring(s.Model.SessionId)..'/'..tostring(p and p.Generation)..'/'..tostring(p and p.PlotId)
  if s.CollectionScope and s.CollectionScope~=scope then
-  s.IndexSelectedSpecies=nil;s.IndexFilter='All';s.IndexGalleryScroll=nil;s.AnimalGalleryScroll=nil;s.AnimalFilter='All';s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
+  s.IndexSelectedSpecies=nil;s.IndexFilter='All';s.IndexGalleryScroll=nil;s.AnimalGalleryScroll=nil;s.AnimalFilter='All';s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalSearch=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
  end
  s.CollectionScope=scope
 end
@@ -794,7 +808,9 @@ function V.animals(s,body)
   button(compact,'TankAllFish','ALL FISH',true,redraw(s,function()s.ShowFullAnimals=true;s.AnimalFilter='All';s.AnimalSpecies='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalPage=1;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end,true),'dark',2/3,y,1/3,44+extra,4,-13)
  end
  resetIfStale(s,allRows)
- local rows=V.specimenRows(p,s.Catalog,filterModel(s));local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
+ local filters=filterModel(s)
+ if not contextual then filters.Search=s.AnimalSearch end
+ local rows=V.filtered(allRows,p,s.Catalog,filters);local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
  s.AnimalPage=result.Page;s.Model.SelectedSpecimen=result.Selected
  if not result.Selected then s.SaleConfirm=nil end
  if result.Hero then inspect(s,body,result.Hero);return end
@@ -807,6 +823,21 @@ function V.animals(s,body)
   label(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',19,0,4,if wide then .48 else 1,31+extra,{Bold=true,Color=P.HudText,Wrap=true})
   label(top,'AquariumIncome',V.poolRateText(V.income(p,nil,s.Catalog).PoolCoinsPerMin),13,if wide then .48 else 0,if wide then 4 else 34+extra,if wide then .52 else 1,31+extra,{Bold=true,Color=P.Mint,Offset=if wide then 2 else 12,Width=if wide then -10 else -24,Wrap=true})
   renderFilters(s,body,allRows)
+  if #allRows>V.PageSize or s.AnimalSearch then
+   local bar=card(body,'FishSearch',56+extra)
+   local input=T.make('TextBox',bar,{Name='SpeciesQuery',PlaceholderText='Fish name',Text=s.AnimalSearch or '',ClearTextOnFocus=false,
+    TextSize=16+extra,Font=Enum.Font.GothamBold,TextColor3=P.HudText,PlaceholderColor3=P.HudMuted,BackgroundColor3=P.Deep,
+    Size=UDim2.new(1,-101,0,44+extra),Position=UDim2.fromOffset(7,6),Selectable=true,ZIndex=6})
+   local function submit()
+    if s.Body~=body or s.Model.Private~=p or s.Model.Panel~='Animals' then return end
+    local q=input.Text:match('^%s*(.-)%s*$')
+    if q=='' then q=nil end
+    if q==s.AnimalSearch then return end
+    s.AnimalSearch=q;resetPage(s);s:uiCue('UI.Select');s:refreshModal()
+   end
+   button(bar,'FindFish','FIND',true,submit,'primary',1,6,0,44+extra,-88,80)
+   if input.FocusLost then input.FocusLost:Connect(function(enter)if enter then submit()end end) end
+  end
  end
  galleryRows(body,result.Items,'SpecimenGallery',function(row,e,layout,col)
   galleryTile(s,row,e.Id,e,layout,col,'Details',openGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=e.Id;s.SaleConfirm=nil end),false)

@@ -26,7 +26,19 @@ check(exhibitIncome.Text:find('Coins/s',1,true)and exhibitIncome.Text:find('/min
 check(V.poolRateText(3)=='Aquarium avg: 0.05 Coins/s (3/min)' and V.poolRateText(2)=='Aquarium avg: ~0.03 Coins/s (2/min)' and V.poolRateText(60)=='Aquarium avg: 1 Coins/s' and V.poolRateText(nil)=='Aquarium income updating','average rate exact when terminating, otherwise labeled approx and true per-minute')
 local kinds={};for _,id in ipairs(V.SpeciesOrder)do local k=V.symbolKind(id,true);check(k~='Unknown'and not kinds[k],'all seven known silhouettes distinct');kinds[k]=true;check(V.symbolKind(id,false)=='Unknown','undiscovered always hides silhouette')end
 local mixed=catch('BRISTLEBACK','Small',2,'Perfect','TORTOISE-03','1/0/1',nextTrip)
-local dto=view(p);local rows=V.specimenRows(dto,Cat,{Species='BRISTLEBACK'})
+local dto=view(p)
+do
+ local all=V.specimenRows(dto,Cat)
+ local fish=all[1]
+ local found=V.filtered(all,dto,Cat,{Search='  '..fish.Name:upper()..' '})
+ check(found[1].Id==fish.Id,'case-insensitive common name search')
+ check(#V.filtered(all,dto,Cat,{Search='[%.'})==0,'literal search, no malformed patterns')
+ local many={Specimens={}}
+ for i=1,120 do local item=table.clone(dto.Specimens[fish.Id]);item.CapturedAt=if i%2==0 then i else nil;many.Specimens[tostring(i)]=item end
+ local large=V.specimenRows(many,Cat,{Search=fish.Name})
+ check(#large==120 and large[1].Id=='120' and V.page(large,1,'2').Page==5,'120 stable rows with missing dates and retained focus')
+end
+local rows=V.specimenRows(dto,Cat,{Species='BRISTLEBACK'})
 check(#rows==1 and rows[1].Id==mixed and rows[1].Count==2 and rows[1].BestSize=='Large'and rows[1].Histogram[1]==1 and rows[1].Histogram[3]==1 and rows[1].Quality=='Perfect','real mixed school identity')
 check(rows[1].MassKg==assert(Cat.SpecimenMassGrams('BRISTLEBACK','Small',2,'1/0/1'),'canonical mixed mass')/1000,'exact authoritative mixed mass')
 local schoolIncome=V.income(dto,rows[1],Cat);check(not schoolIncome.Displayed and schoolIncome.SpecimenCoinsPerSecond==0 and schoolIncome.BaseAppeal==14,'one school token base appeal, zero income while sealed')
