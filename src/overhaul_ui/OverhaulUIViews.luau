@@ -292,6 +292,15 @@ local function manage(s,body)
  if selected=='Tanks'then tankDetails(s,body,a,p,false);return elseif selected=='Prestige'then accreditation(s,body,a,false);return end
  local compact=body.Size.Y.Offset>0 and body.Size.Y.Offset<300
  if not compact then header(body,a.Name or 'My aquarium','Owner-only aquarium management.')end
+ local show=Collection.showcase(p,s.Catalog)
+ local feature=show.Feature
+ local detail=if feature then feature.Name..' · '..feature.BestSize..' · '..tostring(feature.TankId)..' · '..feature.WaterType else 'Select an exhibited fish, then use Feature at its tank.'
+ row(body,"Today’s showcase",detail,'CHOOSE',show.Count>0,function()
+  s.AnimalFilter='Exhibited';s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalSearch=nil
+  s.AnimalSpecies='All';s.AnimalRarity='All';s.AnimalWater='All';s.ShowFullAnimals=true;s.Model.SelectedSpecimen=nil
+  s:open('Animals',true)
+ end)
+ if show.Species>=3 then header(body,'Three different species',tostring(show.Species)..' species on display') end
  local stats={{'Level','Award',tostring(a.Level or '—')},{'Visitors/min','Fish',tostring(a.VisitorsPerMin or '—')},{'Coins/min','Coin',U.coins(a.CoinsPerMin)}}
  local function liveStats()
  local f=block(body,83,'AquariumLiveStats');local width=body:GetAttribute('ContentWidth')or 320;local cellW=math.floor((width-18)/3)

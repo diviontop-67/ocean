@@ -14,6 +14,13 @@ local first=catch('PEBBLEFIN','Small',1,'Secure',nil,nil,trip);local second=catc
 check(Rules.Unload(p,now+4,trip),'real unload');check(Rules.ApplyOwner(p,'Sell',{SpecimenId=first,Confirm=true},now+5),'actual sale');check(Rules.ApplyOwner(p,'Exhibit',{SpecimenId=second,TankId='TankStarterA'},now+6),'actual exhibit')
 check(#V.tripRows(view(p),Cat,{[first]=true})==0,'sold catch absent')
 check(#V.tripRows(view(p),Cat,{[first]=true,[second]=true})==1,'current receipt IDs only')
+do
+ local dto=view(p);dto.Aquarium.FeaturedSpecimenId=second
+ local show=V.showcase(dto,Cat)
+ check(show.Species==1 and show.Feature.Id==second,'showcase counts matching tank once')
+ dto.Specimens[second].Location='Stored'
+ check(not V.showcase(dto,Cat).Feature,'no stale feature')
+end
 local idx=V.indexRows(view(p),Cat);check(idx.Total==6 and idx.Count==1 and not idx.ApexDiscovered and #idx.Rows==7,'six regular and one undiscovered apex')
 local row=idx.Rows[1];check(row.Name=='Pebblefin'and row.Lifetime==2 and row.Owned==1 and row.Displayed==1 and row.BestSize=='Standard' and row.FirstAt==now+2,'lifetime != owned or exhibited, sold discovery persists')
 check(idx.Rows[2].Name==nil and idx.Rows[2].Rarity==nil and idx.Rows[2].Zones==nil and idx.Rows[7].Name==nil,'no undiscovered detail leak')

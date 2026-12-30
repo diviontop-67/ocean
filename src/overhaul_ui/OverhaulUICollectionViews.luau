@@ -574,6 +574,26 @@ end
 local function fact(name,text,size,height,bold,color)
  return {Name=name,Text=text,Size=size,Height=height,Bold=bold,Color=color}
 end
+function V.showcase(p,cat)
+ local a=p.Aquarium
+ local out={Count=0,Species=0,Capacity=0}
+ local seen={}
+ for id,tank in pairs(a.Tanks or {})do
+  local plan=cat.Occupancy.Plan(id,tank,p.Specimens,cat)
+  if not plan then continue end
+  out.Capacity+=plan.Capacity
+  for _,key in ipairs(cat.Occupancy.ReadIds(tank) or {})do
+   local fish=p.Specimens[key]
+   if not fish or fish.Location~='Exhibited' or fish.TankId~=id then continue end
+   local row=rowOf(key,fish,cat)
+   if not row then continue end
+   out.Count+=row.Count
+   if not seen[row.SpeciesId] then seen[row.SpeciesId]=true;out.Species+=1 end
+   if key==a.FeaturedSpecimenId then out.Feature=row end
+  end
+ end
+ return out
+end
 function V.index(s,body)
  ensureScope(s)
  local model=V.indexRows(s.Model.Private,s.Catalog);local extra=T.textExtra()
@@ -761,6 +781,19 @@ local function inspect(s,body,e)
  if #secondary>0 then
   local f=card(body,'CollectionActions',rowHeight(secondary,width,extra)+12)
   actionsRow(f,secondary,width,7,extra)
+ end
+ if e.Location=='Stored' and s.Model:mode()=='Aquarium' then
+  local profile=s.Model.Private
+  local id=s.Model.Context.NearTankId or ctx.GuideTankId
+  local tank=id and a.Tanks[id]
+  if tank then
+   local plan=s.Catalog.Occupancy.Plan(id,tank,profile.Specimens,s.Catalog)
+   local ok,why=s.Catalog.Occupancy.CanAccept(id,tank,profile.Specimens,profile.Specimens[e.Id],s.Catalog)
+   if plan then
+    local info=tostring(tank.WaterType)..' · '..plan.FreeUnits..' free · '..e.BestSize
+    note(body,'WhyTank','Why this tank?',info..' · '..(if ok then 'Fits' else tankReason[why] or pretty(why)))
+   end
+  end
  end
  if e.Location=='Pod'then note(body,'PodReadOnly','In a sealed pod','Return and unload at your dock before managing this specimen.')
  elseif e.Location=='CrashEscrow'then note(body,'EscrowReadOnly','Awaiting recovery','Resolve the actual crash recovery offer first.')
