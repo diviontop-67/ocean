@@ -43,9 +43,9 @@ do
  check(found[1].Id==fish.Id,'case-insensitive common name search')
  check(#V.filtered(all,dto,Cat,{Search='[%.'})==0,'literal search, no malformed patterns')
  local many={Specimens={}}
- for i=1,120 do local item=table.clone(dto.Specimens[fish.Id]);item.CapturedAt=if i%2==0 then i else nil;many.Specimens[tostring(i)]=item end
+ for i=1,140 do local item=table.clone(dto.Specimens[fish.Id]);item.CapturedAt=if i%2==0 then i else nil;many.Specimens[tostring(i)]=item end
  local large=V.specimenRows(many,Cat,{Search=fish.Name})
- check(#large==120 and large[1].Id=='120' and V.page(large,1,'2').Page==5,'120 stable rows with missing dates and retained focus')
+ check(#large==140 and large[1].Id=='140' and V.page(large,1,'2').Page==6,'140 stable rows with missing dates and retained focus')
 end
 local rows=V.specimenRows(dto,Cat,{Species='BRISTLEBACK'})
 check(#rows==1 and rows[1].Id==mixed and rows[1].Count==2 and rows[1].BestSize=='Large'and rows[1].Histogram[1]==1 and rows[1].Histogram[3]==1 and rows[1].Quality=='Perfect','real mixed school identity')
@@ -84,7 +84,7 @@ local crashIndex=V.indexRows(view(pflight),Cat);check(crashIndex.Rows[1].Discove
 local Vec2,Vec3,UDim,UDim2,Color3,ColorSequence,CF=rb.Vector2,rb.Vector3,rb.UDim,rb.UDim2,rb.Color3,rb.ColorSequence,rb.CFrame
 local Enum=rb.Enum;local function signal()local s={Fns={}};function s:Connect(fn)table.insert(self.Fns,fn);return {Disconnect=function()end}end;function s:Fire(...)for _,fn in ipairs(table.clone(self.Fns))do fn(...)end end;return s end
 local guiClasses={Frame=true,TextLabel=true,TextButton=true,ViewportFrame=true,ScrollingFrame=true,ImageLabel=true}
-local signals={Activated=true,SelectionGained=true,SelectionLost=true};local methods,mt={},{}
+local signals={FocusLost=true,Activated=true,SelectionGained=true,SelectionLost=true};local methods,mt={},{}
 function methods:IsA(c)return self.ClassName==c or c=='GuiObject'and guiClasses[self.ClassName]==true or c=='GuiButton'and self.ClassName=='TextButton'or c=='BasePart'and(self.ClassName=='Part'or self.ClassName=='MeshPart')end
 function methods:GetChildren()return table.clone(self.Children)end
 function methods:GetDescendants()local a={};local function rec(o)for _,x in ipairs(o.Children)do table.insert(a,x);rec(x)end end;rec(self);return a end
@@ -133,6 +133,21 @@ local function checkBounds(root,w,h)
   if not root:IsA('ScrollingFrame') and o.Name~='Fill' then check(x>=-.1 and y>=-.1 and x+ow<=w+.1 and y+oh<=h+.1 and ow>=0 and oh>=0,'relative card bounds '..o.Name..' in '..root.Name..' '..tostring(ow)..' '..tostring(oh))end
   checkBounds(o,ow,oh)
  end end
+end
+do
+ local old=model.Private;local ctx=model.Context
+ model.Private=Profile.Copy(old);model.Private.Specimens=many.Specimens;model.Panel='Animals';model:setContext({OwnPlot=true})
+ s.AnimalWater='Freshwater'
+ for _,dim in ipairs({{320,590},{640,360},{844,390},{900,400},{1366,768}})do
+  s.Width=dim[1];s.Height=dim[2];s:refreshModal()
+  local field=assert(button('SpeciesQuery'));local go=assert(button('FindFish'))
+  field.Text='pebble';local before=s.Cue
+  field.FocusLost:Fire(true);go.Activated:Fire()
+  check(s.Cue==before+1 and s.AnimalSearch=='pebble','Enter + stale Find submits once')
+  click('ClearFishSearch')
+  check(not s.AnimalSearch and s.AnimalWater=='Freshwater','clear preserves category')
+ end
+ model.Private=old;model.Panel=nil;model:setContext(ctx);s.AnimalWater='All';s.Width=366;s.Height=790
 end
 s:refreshModal();check(viewports()==0,'no unapproved row clones');check(not textContains('9.225 kg') and not textContains('Sale:') and textContains('On display')and textContains('Stored') and textContains('Coins/s') and #widgets('IncomeEstimateBadge')==1,'gallery keeps rarity/location, one actual estimate badge, sale detail separate');check(#widgets('FishSymbol_PEBBLEFIN')==1 and #widgets('RoundBody')==1 and #widgets('FishSymbol_BRISTLEBACK')==1 and #widgets('DorsalSpine1')==1 and #widgets('NeedleSnout')==1,'distinct native known silhouettes actually rendered');checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
 click('Details',mixed);check(textContains('1 small · 0 standard · 1 large') and textContains('9.225 kg') and textContains('Perfect') and textContains('Sale: 364 Coins') and textContains('Income: 0 Coins/s') and textContains('Base appeal: 14')and not button('Details'),'contextual exact detail without gallery, mixed histogram, mass, price, zero stored income and once-counted appeal');check(not button('ExhibitHere') or button('ExhibitHere').Active==false,'no impossible tank action');check(viewports()==0,'unapproved detail still glyph')

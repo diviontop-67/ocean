@@ -1356,7 +1356,12 @@ function C:refreshModal()
  local hg=self.ModalHeader:FindFirstChildOfClass('UIGradient');if hg then hg.Color=ColorSequence.new(accents[1],accents[2])end
  local rim=self.ModalHeader:FindFirstChildOfClass('UIStroke');if rim then rim.Color=P.Outline;rim.Thickness=3.3;rim.Transparency=0 end
  self.ModalTitle.TextSize=if self.ModalLayout.Title.W<250 then 20 else 25
- self.ModalTitle.Text=title;if kind=='Map'and self.ModalLayout.ChartMenu then softHudText(self.ModalTitle)else self.ModalTitle.TextStrokeColor3=P.Outline;self.ModalTitle.TextStrokeTransparency=.05 end;local same=self.RenderedPanelKind==kind;local prior=if same and self.Body and self.Body:IsA('ScrollingFrame') then self.Body.CanvasPosition else Vector2.new();local gamepad=self.Input=='Gamepad';local oldContent=self.Wide or self.Body;local selected=Gui.SelectedObject;local selectedPath=if same then focusPath(oldContent,selected) else nil;self.RenderedPanelKind=kind
+ self.ModalTitle.Text=title;if kind=='Map'and self.ModalLayout.ChartMenu then softHudText(self.ModalTitle)else self.ModalTitle.TextStrokeColor3=P.Outline;self.ModalTitle.TextStrokeTransparency=.05 end;local same=self.RenderedPanelKind==kind;local prior=if same and self.Body and self.Body:IsA('ScrollingFrame') then self.Body.CanvasPosition else Vector2.new();local gamepad=self.Input=='Gamepad';local oldContent=self.Wide or self.Body;local selected=Gui.SelectedObject;local selectedPath=if same and selected and selected.Name~='ConfirmPermanentSale' and selected.Name~='SellSpecimen' then focusPath(oldContent,selected) else nil
+ self.RestoreFish=nil
+ if same and gamepad and kind=='Animals' and selected and selected.Name=='Details' and selected.Parent and selected:IsDescendantOf(oldContent) then
+  self.RestoreFish=selected.Parent.Name
+ end
+ self.RenderedPanelKind=kind
  if self.Body then self.Body:Destroy();self.Body=nil end
  if self.Wide then self.Wide:Destroy();self.Wide=nil end
  local bodyRect=self.ModalLayout.Body;local notice=if kind=='Map' or (kind=='Passes' and self.Notice and self.Notice.Kind=='success') or (kind=='Bait' and self.Notice and (self.Notice.Kind=='success' or self.Notice.Title=='BAIT DEPLOYED')) then nil else self.Notice and not self.Notice.Offline and self.Notice.Until>self:now() and self.Notice or nil
@@ -1439,7 +1444,13 @@ function C:refreshModal()
  -- Render native GUI descendants above the modal backplate, preserving relative layers.
  for _,d in ipairs(self.Body:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=12 end end
  self.Body.CanvasPosition=prior
- if gamepad then local nextSel=focusAt(self.Body,selectedPath);Gui.SelectedObject=nextSel or (talking and self.Body:FindFirstChild('Choice_shop',true)) or self.Close.Object end;self:_tutorialModalFocus(self.Body)
+ if gamepad then
+  local nextSel=focusAt(self.Body,selectedPath)
+  if self.RestoreFish then
+   local tile=self.Body:FindFirstChild(self.RestoreFish,true)
+   nextSel=tile and tile:FindFirstChild('Details')
+  end
+  Gui.SelectedObject=nextSel or (talking and self.Body:FindFirstChild('Choice_shop',true)) or self.Close.Object end;self:_tutorialModalFocus(self.Body)
 end
 function C:start()
  if self.Live then return end;self.Live=true;self:_create();self.FrameChosen=false;self:_layout();self:_render()
@@ -1449,6 +1460,7 @@ function C:start()
  self:_connect(UIS.InputEnded,function(i)local attackPointer=self.AttackPointerHeld[i];if attackPointer then self.AttackPointerHeld[i]=nil;local a=self.Model:attackPresentation(self:now(),attackPointer.RequestedSlot);local v=self.Model.Vehicle;if not attackPointer.Enabled or not v or attackPointer.Trip~=v.ExpeditionId or attackPointer.VehicleId~=v.VehicleId or attackPointer.Generation~=v.Generation or attackPointer.Epoch~=v.InputEpoch or not a or not a.Enabled or attackPointer.Session~=self.Model.SessionId or attackPointer.Phase~=(self.Model.Capture and self.Model.Capture.Phase) or attackPointer.TargetId~=a.TargetId or attackPointer.Slot~=a.Slot or attackPointer.WeaponId~=a.WeaponId or a.Intent=='Hold' then if attackPointer.RequestedSlot then self.SuppressWeaponUntil[attackPointer.RequestedSlot]=self:now()+.20 else self.SuppressAttackUntil=self:now()+.20 end end end;local heldPointer=self.PrimaryPointerHeld[i];if heldPointer then self.PrimaryPointerHeld[i]=nil;local phase=self.Model.Capture and self.Model.Capture.Phase;local presented=self.PrimaryPresentation;local v=self.Model.Vehicle;if not v or heldPointer.Trip~=v.ExpeditionId or heldPointer.VehicleId~=v.VehicleId or heldPointer.Generation~=v.Generation or heldPointer.Epoch~=v.InputEpoch or heldPointer.Session~=self.Model.SessionId or heldPointer.Phase~=phase or phase=='CHALLENGE' or heldPointer.Action~=(presented and presented.Action) or heldPointer.TargetId~=(presented and presented.TargetId) then self.SuppressPrimaryUntil=self:now()+.20 end end;local skillSource=self.ChallengePointer[i];if skillSource then self.ChallengePointer[i]=nil;self.SuppressPrimaryUntil=self:now()+.20;self:challengeIntent(false,skillSource)end;local source=self.TetherPointer and self.TetherPointer[i];if source then self.TetherPointer[i]=nil;self.TetherHolds[source]=nil;if source=='Pointer:Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:_reel(true)end;local control=self.ControlPointer and self.ControlPointer[i];if control then self.ControlPointer[i]=nil;if attackPointer then if attackPointer.RequestedSlot then self.SuppressWeaponUntil[attackPointer.RequestedSlot]=self:now()+.20 else self.SuppressAttackUntil=self:now()+.20 end else self.SuppressPrimaryUntil=self:now()+.20 end;self:controlIntent(false,control)end;for name,j in pairs(self.Joysticks)do if j.Input==i then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end;for name,h in pairs(self.Held)do if h.Input==i then h.Input=nil;h.AimDepth=nil;self:_setAxis(h.Axis,0,'Touch:'..name)end end end)
  self:_connect(UIS.WindowFocusReleased,function()self:_releaseAll()end)
  self:_connect(UIS.InputBegan,function(i,handled)
+  if UIS:GetFocusedTextBox() then return end
   if self.Model.Panel=='Map' and self.MapChart and (i.KeyCode==Enum.KeyCode.Delete or i.KeyCode==Enum.KeyCode.Backspace) and not UIS:GetFocusedTextBox() then self.MapChart:ClearWaypoint();return end
   if self.Model.Panel=='Map' and self.MapChart and i.UserInputType==Enum.UserInputType.Gamepad1 then
    local v=({[Enum.KeyCode.DPadUp]={0,-1},[Enum.KeyCode.DPadDown]={0,1},[Enum.KeyCode.DPadLeft]={-1,0},[Enum.KeyCode.DPadRight]={1,0}})[i.KeyCode]

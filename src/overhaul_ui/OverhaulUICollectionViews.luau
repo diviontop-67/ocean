@@ -387,7 +387,7 @@ local function heroArt(s,p,item,x,y,w,h)
  if not imageArt(s,f,item) then glyph(f,false,item.Rarity,item.Quality,item.SpeciesId);pendingArt(f)end;return f
 end
 local function flags(s)
- return table.concat({tostring(s.IndexSelectedSpecies),tostring(s.IndexFilter),tostring(s.AnimalFilter),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
+ return table.concat({tostring(s.Model.Goal),tostring(s.IndexSelectedSpecies),tostring(s.IndexFilter),tostring(s.AnimalFilter),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
 end
 local function redraw(s,fn,toTop)
  return function()local old=flags(s);fn();if old~=flags(s)then s:uiCue('UI.Select');s:refreshModal();if toTop and s.Body then s.Body.CanvasPosition=Vector2.zero end end end
@@ -861,7 +861,11 @@ function V.animals(s,body)
  resetIfStale(s,allRows)
  local filters=filterModel(s)
  if not contextual then filters.Search=s.AnimalSearch end
- local rows=V.filtered(allRows,p,s.Catalog,filters);local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
+ local rows=V.filtered(allRows,p,s.Catalog,filters)
+ if s.RestoreFish and not s.Model.SelectedSpecimen then
+  s.AnimalPage=V.page(rows,s.AnimalPage,s.RestoreFish).Page
+ end
+ local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
  s.AnimalPage=result.Page;s.Model.SelectedSpecimen=result.Selected
  if not result.Selected then s.SaleConfirm=nil end
  if result.Hero then inspect(s,body,result.Hero);return end
@@ -878,7 +882,7 @@ function V.animals(s,body)
    local bar=card(body,'FishSearch',56+extra)
    local input=T.make('TextBox',bar,{Name='SpeciesQuery',PlaceholderText='Fish name',Text=s.AnimalSearch or '',ClearTextOnFocus=false,
     TextSize=16+extra,Font=Enum.Font.GothamBold,TextColor3=P.HudText,PlaceholderColor3=P.HudMuted,BackgroundColor3=P.Deep,
-    Size=UDim2.new(1,-101,0,44+extra),Position=UDim2.fromOffset(7,6),Selectable=true,ZIndex=6})
+    Size=UDim2.new(1,if s.AnimalSearch then -151 else -101,0,44+extra),Position=UDim2.fromOffset(7,6),Selectable=true,ZIndex=6})
    local function submit()
     if s.Body~=body or s.Model.Private~=p or s.Model.Panel~='Animals' then return end
     local q=input.Text:match('^%s*(.-)%s*$')
@@ -886,7 +890,13 @@ function V.animals(s,body)
     if q==s.AnimalSearch then return end
     s.AnimalSearch=q;resetPage(s);s:uiCue('UI.Select');s:refreshModal()
    end
-   button(bar,'FindFish','FIND',true,submit,'primary',1,6,0,44+extra,-88,80)
+   button(bar,'FindFish','FIND',true,submit,'primary',1,6,0,44+extra,if s.AnimalSearch then -73 else -88,if s.AnimalSearch then 66 else 80)
+   if s.AnimalSearch then
+    button(bar,'ClearFishSearch','CLEAR',true,function()
+     if s.Body~=body or s.Model.Panel~='Animals' then return end
+     s.AnimalSearch=nil;resetPage(s);s:uiCue('UI.Select');s:refreshModal()
+    end,'dark',1,6,0,44+extra,-142,64)
+   end
    if input.FocusLost then input.FocusLost:Connect(function(enter)if enter then submit()end end) end
   end
  end
