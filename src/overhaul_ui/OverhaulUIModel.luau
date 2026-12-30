@@ -483,6 +483,9 @@ function U:abilityPresentation(now)
   Remaining=math.max(0,v.AbilityReadyAt-now),ActiveRemaining=if active then math.max(0,v.AbilityEndsAt-now)else 0,
   Enabled=v.AbilityReady==true and now>=v.AbilityReadyAt and active==nil}
 end
+function U.contractorObjective(t)
+ return t~=nil and (t.Id=="Choose" or t.Id=="Income") and t.Target=="OwnAquariumContractor"
+end
 function U:tutorial()
  local p=self.Private;local t=p and p.Tutorial
  return if type(t)=="table" and t.Completed~=true and t.Skipped~=true and nonempty(t.Id) then t else nil
@@ -516,7 +519,7 @@ function U:guidance(input,now,catalog,touchSteer)
   local action=if slot==1 then "GadgetLeft"else "GadgetRight";local fallback=if slot==1 then "J"else "K"
   return uiGuide(widget,(if a.Intent=="Hold"then "HOLD "else "PRESS ")..string.upper(bindings[action] or fallback))
  end
- if (step=="Choose" or step=="Income") and t.Target=="OwnAquariumContractor" and v.Phase=="Docked" then
+ if U.contractorObjective(t) and v.Phase=="Docked" then
   if a.Action=="Merchant:Open" and a.MerchantId=="AquariumContractor" then
    return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)
   end

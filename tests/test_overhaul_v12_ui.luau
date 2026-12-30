@@ -101,6 +101,7 @@ do
   guideModel.Private.Tutorial={Id=id,Target='OwnAquariumContractor'}
   guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true})
   local cue=guideModel:guidance('Touch',now,C)
+  check(U.contractorObjective(guideModel:tutorial()) and not U.contractorObjective({Id=id,Target='OwnAquarium'}),'compact build objective only for contractor')
   check(cue.Target=='Merchant' and cue.TargetId=='AquariumContractor' and cue.Text=='TALK TO CONTRACTOR','build before exhibit/income')
   guideModel:setContext({OwnPlot=true,NearMerchantId='AquariumContractor',NearRegister=true,NearTankId='TankStarterA'})
   check(guideModel:guidance('Touch',now,C).Text=='TAP' and guideModel:primary(now).Action=='Merchant:Open','contractor before overlapping controls')
