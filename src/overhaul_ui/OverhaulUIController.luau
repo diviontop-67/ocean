@@ -242,9 +242,14 @@ function C:applyCapture(v)
  if v.Phase~="TETHER" then table.clear(self.TetherHolds);self.TetherLastIntent=nil end
  local result=v.Result
  if v.Phase=='RESULT' and type(result)=='table' and result.Outcome=='Secured' and type(result.ReceiptId)=='string' and not self.SeenResults[result.ReceiptId] then
-  self.SeenResults[result.ReceiptId]=true;local d=self.Catalog.Species[result.SpeciesId];local rare=d and (d.Rarity=='Rare' or d.Rarity=='Apex');local major=rare==true or result.FirstDiscovery==true or result.Quality=='Perfect';self:notify(if rare then string.upper(d.Rarity)..' SPECIMEN SECURED!' elseif result.FirstDiscovery==true then 'NEW SPECIES SECURED!' elseif result.Quality=='Perfect' then 'PERFECT CAPTURE!' else 'SPECIMEN SECURED', (d and d.Name or 'Specimen')..' · '..tostring(result.SizeClass)..(result.Count and result.Count>1 and ' ×'..result.Count or '')..' · In your pod','success',{Icon=if rare or result.FirstDiscovery==true then 'Rare' else 'Fish',Major=major})
+  self.Model.Failure=nil; self.SeenResults[result.ReceiptId]=true;local d=self.Catalog.Species[result.SpeciesId];local rare=d and (d.Rarity=='Rare' or d.Rarity=='Apex');local major=rare==true or result.FirstDiscovery==true or result.Quality=='Perfect';self:notify(if rare then string.upper(d.Rarity)..' SPECIMEN SECURED!' elseif result.FirstDiscovery==true then 'NEW SPECIES SECURED!' elseif result.Quality=='Perfect' then 'PERFECT CAPTURE!' else 'SPECIMEN SECURED', (d and d.Name or 'Specimen')..' · '..tostring(result.SizeClass)..(result.Count and result.Count>1 and ' ×'..result.Count or '')..' · In your pod','success',{Icon=if rare or result.FirstDiscovery==true then 'Rare' else 'Fish',Major=major})
  elseif prior and v.Phase=='RETRIEVING' then self:notify('STABILIZED','Retracting capture tool','info')
- elseif v.Phase=='MISSED' and (self.LastCapturePhase~='MISSED' or v.Reason~=self.LastCaptureReason and (v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired')) then if v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired' then self:notify('GOT AWAY','Find another fish','info')else self:notify('Try again',reason(v.Reason),'info')end end
+ elseif v.Phase=='MISSED' and (self.LastCapturePhase~='MISSED' or v.Reason~=self.LastCaptureReason and (v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired')) then if v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired' then
+  self:notify('GOT AWAY',if v.Reason=='SkillFailed' then 'Line up the next catch.' else 'Try a closer approach.','info')
+ else
+  local fresh,tip=self.Model:attemptFeedback(v.AttemptId or v.Revision,v.Reason,self:now(),self.Player.Character)
+  if fresh then self:notify('Try again',tip or reason(v.Reason),'info') end
+ end end
  self.LastCapturePhase=v.Phase;self.LastCaptureReason=v.Reason;self:_lureUpdate(v);self:_render();self:_refreshLurePanel()
  if self.Model.Panel=='More' and hadBait~=(self.Model:lureState(self:now())~=nil) then self:refreshModal()end
  if self.Model.Panel=='Inventory' then
@@ -318,6 +323,7 @@ function C:setContext(c)
 end
 function C:applyOwnerReceipt(ack)
  local pending=self.Model.Pending;local before=self.Model.Private and self.Model.Private.Coins;local accepted,moment=self.Model:receipt(ack);if not accepted then return false end;local after=self.Model.Private and self.Model.Private.Coins;if before~=after then self:_walletTransition(before,after)end
+ if ack.Ok then self.Model.Failure=nil end
  local result=ack.Result;self.SaleConfirm=nil
  local conversation=self.Conversation
  if conversation and conversation.Browsing and not self.Model.Pending and Dialogue.valid(conversation,self.Model,self.Player.Character) then
@@ -345,7 +351,10 @@ function C:applyOwnerReceipt(ack)
   local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins'..(if result.MoneyMultiplier==2 then ' · 2× Money' else '') elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
   if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactCoins(result.XPAwarded)..' XP' else '+'..U.exactCoins(result.XPAwarded)..' XP' end
   local awarded=type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0;if awarded then local now=self:now();self.WalletReward={Amount=result.CoinsAwarded,At=now,Until=now+1.8};T.pop(self.WalletCoin,'receipt',T.reduced(self.Player,self.Settings))end;local major=moment~=nil or action=='BuyAccreditation' or action=='BuyRoom' or action=='BuyFrame' or action=='PromoteFrame';self:notify(label,text,'success',{Icon=if awarded then 'Coin' else receiptIcons[action] or 'Award',Major=major})
- else self:notify(if self.Model.Pending then 'SAVING IN PROGRESS' else self.MerchantReply or 'Could not complete that',reason(ack.Reason),'info')end
+ else
+  local fresh,tip=self.Model:attemptFeedback(pending.RequestId,ack.Reason,self:now(),self.Player.Character)
+  if fresh then self:notify(if self.Model.Pending then 'SAVING IN PROGRESS' else self.MerchantReply or 'Could not complete that',tip or reason(ack.Reason),'info') end
+ end
  self:_render();self:refreshModal();return true
 end
 function C:owner(action,payload)

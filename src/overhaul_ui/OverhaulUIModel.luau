@@ -27,7 +27,7 @@ function U.new(userId)
 end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
- self.Goal=nil;self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.PendingGuide=nil;self.LastReceipt=nil;self.Panel=nil
+ self.Failure=nil;self.Goal=nil;self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.PendingGuide=nil;self.LastReceipt=nil;self.Panel=nil
  self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil;return true
 end
 function U:vehicle(s)
@@ -112,7 +112,7 @@ function U:profile(s)
  if s.SessionId~=nil and s.SessionId~=self.SessionId then return false end
  local old=self.Private
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.PendingCrashExpedition=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
+ if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Failure=nil;self.Pending=nil;self.PendingCrashExpedition=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
  -- Resolve once per accepted snapshot, never during the HUD render loop.
  self.ReviewCandidate=nil
  local goal=s.Tutorial
@@ -263,6 +263,21 @@ function U:viewPlot(dto)
  local prior=self.ViewedPlot;if prior and prior.PlotId==row.PlotId and not publicAtLeast(row,prior) then return false end
  for _,canonical in ipairs(self.PublicPlots or {})do if canonical.PlotId==row.PlotId and not publicAtLeast(row,canonical) then return false end end
  self.ViewedPlot=row;return true
+end
+local nextSteps={
+ TooFar='Move closer and try again.',OutOfRange='Move closer and try again.',
+ PodsFull='Pods full · Return home.',CargoFull='Cargo full · Return home.',
+ CargoWeightFull='Weight limit reached · Return home.',ContainmentFull='No space · Return home.',
+ IncompatibleWater='Choose a tank with matching water.',TankFull='Choose another tank or store a fish.',
+ LargerTankRequired='Choose a bigger tank for this school.',InsufficientCoins='Collect income or review stored fish.',
+ CaptureWindowExpired='Try a closer approach.',SkillFailed='Line up the next catch.',TimeExpired='Try a closer approach.',
+ MerchantUnavailable='Wait for the dealer to appear.',DockBusy='Wait for unloading to finish.',
+}
+function U:attemptFeedback(attempt,why,now,character)
+ local previous=self.Failure
+ if previous and previous.Id==attempt and previous.Reason==why and previous.Actor==character and now<previous.Until then return false end
+ self.Failure={Id=attempt,Reason=why,Actor=character,Until=now+4.5}
+ return true,if self.Pending then 'Still saving · Retry only this request.' else nextSteps[why]
 end
 function U:receipt(ack)
  if type(ack)~="table" or not self.Pending or ack.RequestId~=self.Pending.RequestId or ack.Sequence~=self.Pending.Sequence then return false end

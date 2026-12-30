@@ -45,3 +45,14 @@ for uid=1,6 do
  assert(b:Release(uid))
 end
 print("Six double sessions, eighteen lost acknowledgements, six mutations")
+do
+ local m=require('../src/overhaul_ui/OverhaulUIModel').new(7)
+ local accepted,tip=m:attemptFeedback('A','PodsFull',1,7)
+ assert(accepted and tip:find('Return home'))
+ assert(not m:attemptFeedback('A','PodsFull',2,7))
+ assert(m:attemptFeedback('A','PodsFull',6,7))
+ m.Pending={RequestId='B'}
+ local ok,msg=m:attemptFeedback('B','Busy',7,7)
+ assert(ok and msg:find('Still saving') and m.Pending.RequestId=='B')
+ m:setSession('new');assert(not m.Failure)
+end
