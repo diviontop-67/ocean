@@ -212,7 +212,7 @@ function C:_visualStep()
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self.TripFilter=nil;self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local hadBait=self.Model:lureState(self:now())~=nil;local prior=self.Model.Vehicle
@@ -260,7 +260,7 @@ end
 function C:applyProfile(p)
  local priorState=self.Model.Private;local prior=priorState and priorState.Coins
  if not self.Model:profile(p) then return false end
- if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.DecorSocket=nil;self.JournalPanelKey=nil end
+ if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.TripFilter=nil; self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.DecorSocket=nil;self.JournalPanelKey=nil end
  local away=self.Model:offlineReturn();if away then local key=tostring(self.Model.SessionId)..':'..away.PlotId..':'..tostring(away.Generation);if self.OfflineSeenKey~=key then self.OfflineSeenKey=key;self.OfflinePending=away end end
  self:_syncPreferences(p.Preferences)
  if prior~=p.Coins then self:_walletTransition(prior,p.Coins)end
@@ -627,7 +627,13 @@ function C:_create()
  end
  self.HudTransparencyNodes=nil
  self.Root=T.make('Frame',self.Screen,{Name='HUD',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=false})
- self.DockReceiptView=DockCard.new(self.Root,{GoAquarium=function(plot,id)local current=self.DockReceipts:view(self.Model);if current and current.ReceiptId==id and current.PlotId==plot and not self.Model.Panel and self:visit(plot)then self.DockReceipts:dismiss();self:_render()end end,Dismiss=function(id)local current=self.DockReceipts:view(self.Model);if current and current.ReceiptId==id then self.DockReceipts:dismiss();self:_render();self:uiCue('UI.Select')end end})
+ self.DockReceiptView=DockCard.new(self.Root,{GoAquarium=function(plot,id)local current=self.DockReceipts:view(self.Model);if current and current.ReceiptId==id and current.PlotId==plot and not self.Model.Panel then
+   local receipt=self.DockReceipts.Current
+   local ids={}
+   for _,key in ipairs(receipt.UnloadedIds)do ids[key]=true end
+   self.TripFilter=ids
+   if self:open('Inventory',true) then self.DockReceipts:dismiss();self:_render() else self.TripFilter=nil end
+  end end,Dismiss=function(id)local current=self.DockReceipts:view(self.Model);if current and current.ReceiptId==id then self.DockReceipts:dismiss();self:_render();self:uiCue('UI.Select')end end})
 
  local objective=self:_button('Objective','OBJECTIVES','hud','Quest',function()self:_openObjective()end);objective.Text.TextSize=12
  local w=self:_panel('Wallet','hud');T.instrumentLabel(w);self.WalletEdge=w:FindFirstChildOfClass('UIStroke');local ic=T.icon(w,'Coin',P.Gold);self.WalletCoin=ic;ic.Position=UDim2.fromOffset(6,8);ic.Size=UDim2.fromOffset(28,28);self.WalletText=T.label(w,'—',19,{Bold=true,Color=P.HudText});self.WalletText.TextStrokeColor3=P.Outline;self.WalletText.Font=Enum.Font.GothamBlack;self.WalletText.TextStrokeTransparency=.08;self.WalletText.Position=UDim2.fromOffset(36,3);self.WalletText.Size=UDim2.new(1,-40,1,-6);self.WalletRate=T.label(w,'',12,{Bold=true,Color=P.Mint});self.WalletRate.TextStrokeColor3=P.Outline;self.WalletRate.TextStrokeTransparency=.06;self.WalletRate.Position=UDim2.fromOffset(36,25);self.WalletRate.Size=UDim2.new(1,-40,0,15);self.WalletRate.Visible=false
@@ -1043,7 +1049,7 @@ function C:_hudKeyHints(a,skill)
 end
 function C:_render()
  if not self.Live or not self.Root then return end
- local delivered=self.DockReceipts:reconcile(self.Model);if delivered and type(self.Actions.onUnloadReceipt)=='function' then self.Actions.onUnloadReceipt(delivered)end
+ local delivered=self.DockReceipts:reconcile(self.Model);if delivered or self.TripFilter and self.Model:mode()~="Dock" and self.Model:mode()~="Aquarium" then self.TripFilter=nil end;if delivered and type(self.Actions.onUnloadReceipt)=='function' then self.Actions.onUnloadReceipt(delivered)end
  if self.Model.Panel=='Bait' and not self.Model:lureState(self:now()) then self.Model.Panel=nil;self.LurePanelKey=nil;self.LureError=nil elseif self.Model.Panel=='Passes' and not self.Model:passHarbor() then self.Model.Panel=nil;self.PassPending=nil elseif self.Model.Panel=='MoneyChoice' and not self.Model:moneyChoiceValid() then self.Model.Panel=nil;self.Model.MoneyChoice=nil end
  if self.PendingMerchant and (self.RequestCharacter~=self.Player.Character or not self.Model:nearMerchant(self.PendingMerchant)) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end
  if self.Conversation and self.Conversation.Character~=self.Player.Character then self.Model.Panel=nil;self.Conversation=nil end
@@ -1225,6 +1231,7 @@ function C:open(kind,userInitiated)
  if self.Conversation and kind~=self.Conversation.Panel then self.Conversation=nil end
  self.Model:setMerchantClock(self:now());if kind and (self.Model:mode()=="Crash" or self.Model:mode()=="Recovery") then return false end
  local before=self.Model.Panel;if kind=='Map' and not self:_mapReady() then return false end;if kind and kind~='Map' then self:_hideMini()end;if before=='Map' and kind~='Map' then self:_destroyMapChart();self:_hideMini()end;if kind=='Map' then self:_hideMini()end;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;self.Model.MoneyChoice=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
+ if self.Model.Panel~='Inventory' then self.TripFilter=nil end
  if before=='Animals'and self.Model.Panel~='Animals'then self.SaleConfirm=nil;self.AnimalTankFilter=nil;self.AnimalAcceptTank=nil end
  if kind=='Visit' and self.Model:mode()~='Visit' then self.Model.Panel=nil end
  if kind=='Plots' and type(self.Actions.requestPlots)=='function' then self.Actions.requestPlots()end

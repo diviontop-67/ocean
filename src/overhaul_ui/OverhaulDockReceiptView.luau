@@ -34,7 +34,7 @@ function View.new(parent,actions)
  local mass=line(card,"StoredMass","",14,P.HudMuted)
  local bonus=line(card,"ActualApexReward","",14,P.Gold)
  local self=setmetatable({Object=card,Icon=icon,Title=title,Count=count,Mass=mass,Bonus=bonus,Actions=actions},View)
- local go=Theme.button(card,"GuideAquarium","GO TO AQUARIUM","primary",nil,function()
+ local go=Theme.button(card,"GuideAquarium","VIEW CATCH","primary",nil,function()
   local v=self.Data;if self.Object.Visible and v and type(actions.GoAquarium)=="function"then actions.GoAquarium(v.PlotId,v.ReceiptId)end
  end)
  local close=Theme.button(card,"DismissCatch","X","dark",nil,function()

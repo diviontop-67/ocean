@@ -895,8 +895,42 @@ local function cargoGrid(s,body,rows)
   label(tile,'CargoCountMass',exact(item.Count)..' fish · '..V.formatKg(item.MassKg),if width<126 then 11 else 13,0,y,1,factsH,{Bold=true,Color=P.White,Offset=3,Width=-6,X=Enum.TextXAlignment.Center})
  end
 end
+function V.tripRows(p,cat,ids)
+ local rows={}
+ for _,entry in ipairs(V.specimenRows(p,cat))do
+  if ids[entry.Id] and (entry.Location=='Stored' or entry.Location=='Exhibited') then table.insert(rows,entry) end
+ end
+ return rows
+end
 function V.inventory(s,body)
  ensureScope(s)
+ if s.TripFilter then
+  local p=s.Model.Private
+  local entries=V.tripRows(p,s.Catalog,s.TripFilter)
+  if #entries==0 then note(body,'TripEmpty','This trip','No fish from this delivery remain in your collection.');return end
+  local count=0
+  for _,item in ipairs(entries)do count+=item.Count end
+  note(body,'TripSummary','This trip · '..count..' fish',#entries..' collection entries')
+  for _,item in ipairs(entries)do
+   local destination=item.TankId and pretty(item.TankId)
+   if not destination then
+    local options={}
+    for id,tank in pairs(p.Aquarium.Tanks)do
+     if s.Catalog.Occupancy.CanAccept(id,tank,p.Specimens,p.Specimens[item.Id],s.Catalog)then table.insert(options,id)end
+    end
+    table.sort(options)
+    destination=if options[1] then 'Fits '..pretty(options[1]) else 'Stored · no matching space'
+   end
+   note(body,'Trip_'..item.Id,item.Name..' × '..item.Count,item.BestSize..' · '..destination)
+  end
+  local f=card(body,'TripAction',52)
+  button(f,'TripHome','MY AQUARIUM',true,function()
+   if s.Model.Private==p then
+    if s.Model:mode()=='Aquarium' then s:open('Animals',true) else s:visit(p.PlotId) end
+   end
+  end,'primary',0,4,1,44)
+  return
+ end
  local c=V.cargo(s.Model.Private,s.Model.Vehicle,s.Model.Capture,s.Catalog);local extra=T.textExtra()
  if not c.Active then note(body,'NoActiveCargo','No active expedition','Board your submarine to view its sealed cargo.');return end
  if not c.Ready then note(body,'CargoLoading','Cargo loading','Waiting for your current expedition manifest.');return end
