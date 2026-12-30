@@ -1,0 +1,126 @@
+{
+  "Schema": "OwnerApprovedElevenLabsGiantNoncommercialSFXSourceV1",
+  "License": "Noncommercial only, generated under ElevenLabs free plan. Attribution elevenlabs.io in distributed/import title and release credits. No commercial release without new licensed replacement.",
+  "LicenseSource": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+  "Generator": "ElevenLabs SFX v3",
+  "OwnerAuthorizedNoncommercial": true,
+  "NativeActivationAllowed": false,
+  "NoNativeAssetIds": true,
+  "NoOriginalMusic": true,
+  "Sources": {
+    "Wildlife.LargeDistantCall": {
+      "Original": {
+        "File": "Giant_Fish_Distant_Call_elevenlabs.io.mp3",
+        "SHA256": "826f7ea698938346f772c5d48f55b1e03f47ca2373eddfb3a74a875947cabbf6",
+        "Bytes": 65244,
+        "OriginalSampleRate": 44100,
+        "Channels": 2,
+        "Codec": "mp3"
+      },
+      "DecodedFloat32Stereo": {
+        "File": "Giant_Fish_Distant_Call_elevenlabs.io.pcm32le",
+        "SHA256": "0c6c96bd921662b96847bb27ddeb5ed47f33f674f53043836319694c295132bd",
+        "Bytes": 1536000,
+        "Frames": 192000,
+        "SampleRate": 48000
+      },
+      "Master": {
+        "File": "Giant_Fish_Distant_Call_elevenlabs.io.wav",
+        "SHA256": "095a738775c7ccf1a6c27089ba0f8d187071079b89e09cc8f5d1cbe61518d5a1",
+        "Bytes": 384044,
+        "Frames": 192000,
+        "Duration": 4.0,
+        "Channels": 1,
+        "Format": "Signed PCM16 LE WAV",
+        "PeakDbFS": -12.5,
+        "RmsDbFS": -25.96,
+        "DC": 1.0617898088522102e-07,
+        "GainDb": -1.6798298052089577,
+        "FadeInSeconds": 0.04,
+        "FadeOutSeconds": 0.14,
+        "Loop": false,
+        "ImportTitle": "Giant Fish Distant Call elevenlabs.io",
+        "TemplateName": "Wildlife_LargeDistantCall",
+        "RobloxSoundId": null,
+        "Purpose": "Fictional distant large-creature noncombat vocal-style ambience from an actual already-visible approved encounter presentation, only if its authored presentation explicitly supports this ambient call. Never warning, targeting, hidden-location signal or biological species-call claim."
+      },
+      "Edit": "Actual stereo decode, mono fold, DC removal, endpoint fades and scalar gain only; no pitch/time/music/added audio."
+    },
+    "Wildlife.LargeCloseBreath": {
+      "Original": {
+        "File": "Giant_Fish_Close_Breath_elevenlabs.io.mp3",
+        "SHA256": "92da6185cbda548f21275e621ac40dba6298d60ae5d30cccae5dbe2bc53eaf0b",
+        "Bytes": 40585,
+        "OriginalSampleRate": 44100,
+        "Channels": 2,
+        "Codec": "mp3"
+      },
+      "DecodedFloat32Stereo": {
+        "File": "Giant_Fish_Close_Breath_elevenlabs.io.pcm32le",
+        "SHA256": "143bf63fc8c2e9cdfce4d1964fe7caabde83f5c7febecc7d78f8e50fc85dd07e",
+        "Bytes": 952320,
+        "Frames": 119040,
+        "SampleRate": 48000
+      },
+      "Master": {
+        "File": "Giant_Fish_Close_Breath_elevenlabs.io.wav",
+        "SHA256": "400d5cf67d1379a977d579ab03be7de78e93fc2343850dd7a7bb895683705fd3",
+        "Bytes": 238124,
+        "Frames": 119040,
+        "Duration": 2.48,
+        "Channels": 1,
+        "Format": "Signed PCM16 LE WAV",
+        "PeakDbFS": -13.0,
+        "RmsDbFS": -29.76,
+        "DC": 3.3071973474432294e-08,
+        "GainDb": -12.135463334165564,
+        "FadeInSeconds": 0.03,
+        "FadeOutSeconds": 0.12,
+        "Loop": false,
+        "ImportTitle": "Giant Fish Close Breath elevenlabs.io",
+        "TemplateName": "Wildlife_LargeCloseBreath",
+        "RobloxSoundId": null,
+        "Purpose": "Fictional close breath noncombat ambience only from a verified actual visible authored air-breathing large-creature surface exhale presentation; never underwater engine, health or attack."
+      },
+      "Edit": "Actual stereo decode, mono fold, DC removal, endpoint fades and scalar gain only; no pitch/time/music/added audio."
+    },
+    "Wildlife.LargePassingWater": {
+      "Original": {
+        "File": "Giant_Fish_Passing_Water_elevenlabs.io.mp3",
+        "SHA256": "2d5bc72932d4b5b1f61edab0a4b595b0ee16584480524c9b392580a975e778e2",
+        "Bytes": 56885,
+        "OriginalSampleRate": 44100,
+        "Channels": 2,
+        "Codec": "mp3"
+      },
+      "DecodedFloat32Stereo": {
+        "File": "Giant_Fish_Passing_Water_elevenlabs.io.pcm32le",
+        "SHA256": "424c80daf3e034177eaaa5e949508f0ce085b23b99e340df62730667b153f5fb",
+        "Bytes": 1336320,
+        "Frames": 167040,
+        "SampleRate": 48000
+      },
+      "Master": {
+        "File": "Giant_Fish_Passing_Water_elevenlabs.io.wav",
+        "SHA256": "7e5087bbe3ae546ba51a99b53de386651b7e015ffd1d49572359f868a7d9ad0b",
+        "Bytes": 334124,
+        "Frames": 167040,
+        "Duration": 3.48,
+        "Channels": 1,
+        "Format": "Signed PCM16 LE WAV",
+        "PeakDbFS": -12.0,
+        "RmsDbFS": -33.89,
+        "DC": 4.256952052147675e-08,
+        "GainDb": -8.320401161170885,
+        "FadeInSeconds": 0.04,
+        "FadeOutSeconds": 0.12,
+        "Loop": false,
+        "ImportTitle": "Giant Fish Passing Water elevenlabs.io",
+        "TemplateName": "Wildlife_LargePassingWater",
+        "RobloxSoundId": null,
+        "Purpose": "Noncombat large creature water passage ambience only from its verified actual visible swimming presentation, never movement authority, target, weapon, hit, warning or proximity detector."
+      },
+      "Edit": "Actual stereo decode, mono fold, DC removal, endpoint fades and scalar gain only; no pitch/time/music/added audio."
+    }
+  }
+}

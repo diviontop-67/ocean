@@ -1,0 +1,157 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "AllActualRawTopologyAndExactBindProofPass": true,
+  "ActualGenerationManifestSHA256": "dedf1dd12a62ca9db26ba3272ad7e114509f7eaba1e0dffb686c382f95759c1e",
+  "Rows": [
+    {
+      "Tier": "Near",
+      "ActualRawSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "OriginalRawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "Triangles": 17284,
+      "MaxMeshTriangles": 11956,
+      "Components": 146,
+      "ComponentRoles": {
+        "MainParametricBody": 1,
+        "PleatedMandible": 1,
+        "PectoralHydrofoil_1": 1,
+        "PelvicHydrofoil_1": 1,
+        "PectoralHydrofoil_-1": 1,
+        "PelvicHydrofoil_-1": 1,
+        "DorsalSweptBlade": 1,
+        "AnalSweptBlade": 1,
+        "CaudalForkedLobe": 1,
+        "Scute": 74,
+        "CrownKeratinShield": 8,
+        "OrbitalDarkSocket_L": 1,
+        "AmberIrisCornea_L": 1,
+        "AngularOrbitalBrow_L": 1,
+        "ForwardOrbitalCrest_L": 1,
+        "OrbitalDarkSocket_R": 1,
+        "AmberIrisCornea_R": 1,
+        "AngularOrbitalBrow_R": 1,
+        "ForwardOrbitalCrest_R": 1,
+        "SeatedBarnacleCorallite": 32,
+        "AttachedCoralGrowth": 3,
+        "AttachedBranch": 6,
+        "TrailingVentralSensoryFilament": 6
+      },
+      "MinTriangleArea": 3.6263460060581565e-05,
+      "ActualBoundsGLTFAxes": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.188685417175293
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.188685417175293
+        ]
+      ],
+      "AllWeightAndNormalChecksPass": true,
+      "OneOpaqueMaterialThreeOriginalTextureMaps": true,
+      "OriginalRigAndHistoricalMotionSamplesExactlyPreserved": true,
+      "TopologyErrors": []
+    },
+    {
+      "Tier": "LOD1",
+      "ActualRawSHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "OriginalRawSHA256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+      "Triangles": 9170,
+      "MaxMeshTriangles": 6818,
+      "Components": 103,
+      "ComponentRoles": {
+        "MainParametricBody": 1,
+        "PleatedMandible": 1,
+        "PectoralHydrofoil_1": 1,
+        "PelvicHydrofoil_1": 1,
+        "PectoralHydrofoil_-1": 1,
+        "PelvicHydrofoil_-1": 1,
+        "DorsalSweptBlade": 1,
+        "AnalSweptBlade": 1,
+        "CaudalForkedLobe": 1,
+        "Scute": 49,
+        "CrownKeratinShield": 8,
+        "OrbitalDarkSocket_L": 1,
+        "AmberIrisCornea_L": 1,
+        "AngularOrbitalBrow_L": 1,
+        "ForwardOrbitalCrest_L": 1,
+        "OrbitalDarkSocket_R": 1,
+        "AmberIrisCornea_R": 1,
+        "AngularOrbitalBrow_R": 1,
+        "ForwardOrbitalCrest_R": 1,
+        "SeatedBarnacleCorallite": 16,
+        "AttachedCoralGrowth": 3,
+        "AttachedBranch": 6,
+        "TrailingVentralSensoryFilament": 4
+      },
+      "MinTriangleArea": 0.00023137428797781467,
+      "ActualBoundsGLTFAxes": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.182596206665039
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.182596206665039
+        ]
+      ],
+      "AllWeightAndNormalChecksPass": true,
+      "OneOpaqueMaterialThreeOriginalTextureMaps": true,
+      "OriginalRigAndHistoricalMotionSamplesExactlyPreserved": true,
+      "TopologyErrors": []
+    },
+    {
+      "Tier": "LOD2",
+      "ActualRawSHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "OriginalRawSHA256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+      "Triangles": 3886,
+      "MaxMeshTriangles": 2830,
+      "Components": 47,
+      "ComponentRoles": {
+        "MainParametricBody": 1,
+        "PleatedMandible": 1,
+        "PectoralHydrofoil_1": 1,
+        "PelvicHydrofoil_1": 1,
+        "PectoralHydrofoil_-1": 1,
+        "PelvicHydrofoil_-1": 1,
+        "DorsalSweptBlade": 1,
+        "AnalSweptBlade": 1,
+        "CaudalForkedLobe": 1,
+        "Scute": 22,
+        "CrownKeratinShield": 2,
+        "OrbitalDarkSocket_L": 1,
+        "AmberIrisCornea_L": 1,
+        "AngularOrbitalBrow_L": 1,
+        "ForwardOrbitalCrest_L": 1,
+        "OrbitalDarkSocket_R": 1,
+        "AmberIrisCornea_R": 1,
+        "AngularOrbitalBrow_R": 1,
+        "ForwardOrbitalCrest_R": 1,
+        "SeatedBarnacleCorallite": 4,
+        "TrailingVentralSensoryFilament": 2
+      },
+      "MinTriangleArea": 0.00014113378711044788,
+      "ActualBoundsGLTFAxes": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.195080757141113
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.195080757141113
+        ]
+      ],
+      "AllWeightAndNormalChecksPass": true,
+      "OneOpaqueMaterialThreeOriginalTextureMaps": true,
+      "OriginalRigAndHistoricalMotionSamplesExactlyPreserved": true,
+      "TopologyErrors": []
+    }
+  ]
+}

@@ -1,0 +1,2877 @@
+{
+  "SourceOnly": true,
+  "GameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoOriginalSourceEdits": true,
+  "VisualOnlyAsset": true,
+  "ReferenceBiology": [
+    "https://www.fisheries.noaa.gov/feature-story/whale-story-necropsy-reveals-health-species-and-ocean",
+    "https://www.fisheries.noaa.gov/feature-story/12-shark-facts-may-surprise-you",
+    "https://cd2-www.fisheries.noaa.gov/new-england-mid-atlantic/atlantic-highly-migratory-species/shark-identification-cooperative-shark-0",
+    "https://oceanexplorer.noaa.gov/ocean-fact/coral-water/"
+  ],
+  "SkillsApplied": {
+    "FieldkitArt": "Stud axes, exact skin/pivot, actual mesh budget, UV gutters and OpenGL normal, fresh import and camera review",
+    "ConceptArtProvided": "Bold coherent silhouette; limited navy/amber art palette; meaningful geometric facets. User texture/detail requirement supersedes flat-only concept guidance.",
+    "BlenderReferenceMatch": "Inspect biological source and owner reference, compare actual head/side/three-quarter staged silhouette and iterate",
+    "BlenderProcedural": "Editable analytic PCHIP profile surfaces, controlled surface-seated organic scutes, real hydrofoil sections and articulated ventral pleats; authored atlas maps."
+  },
+  "Rows": [
+    {
+      "Tier": "Near",
+      "OriginalSourceSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "RawPath": "raw/Miremaw_OriginalVisual_Near.glb",
+      "RawSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "Bytes": 7291584,
+      "SourceSkinBindMatricesByteExact": true,
+      "SourceNodeHierarchyExactlyUnchanged": true,
+      "HistoricalMotionRecordsAndSamplesUnchanged": true,
+      "TextureSize": 2048,
+      "TotalTriangles": 17284,
+      "Bounds": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.188685417175293
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.188685417175293
+        ]
+      ],
+      "Components": [
+        {
+          "Name": "Body",
+          "Triangles": 5328,
+          "Vertices": 2740,
+          "Bounds": [
+            [
+              -25.350000381469727,
+              -6.993765354156494,
+              -9.430000305175781
+            ],
+            [
+              30.040000915527344,
+              7.980000019073486,
+              9.430000305175781
+            ]
+          ],
+          "Components": [
+            {
+              "Role": "MainParametricBody",
+              "VertexStart": 0,
+              "VertexCount": 2740,
+              "TriangleStart": 0,
+              "Triangles": 5328,
+              "SignedVolume": 6458.9191299752665,
+              "FacetingBlend": 0
+            }
+          ]
+        },
+        {
+          "Name": "Details",
+          "Triangles": 11956,
+          "Vertices": 15179,
+          "Bounds": [
+            [
+              -30.0,
+              -8.699999809265137,
+              -10.188685417175293
+            ],
+            [
+              29.649999618530273,
+              9.550000190734863,
+              10.188685417175293
+            ]
+          ],
+          "Components": [
+            {
+              "Role": "PleatedMandible",
+              "VertexStart": 0,
+              "VertexCount": 1847,
+              "TriangleStart": 0,
+              "Triangles": 3608,
+              "SignedVolume": 1208.2113223593105,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PectoralHydrofoil_1",
+              "VertexStart": 1847,
+              "VertexCount": 77,
+              "TriangleStart": 3608,
+              "Triangles": 140,
+              "SignedVolume": 15.13908451892822,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PelvicHydrofoil_1",
+              "VertexStart": 1924,
+              "VertexCount": 54,
+              "TriangleStart": 3748,
+              "Triangles": 96,
+              "SignedVolume": 6.970191292918506,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PectoralHydrofoil_-1",
+              "VertexStart": 1978,
+              "VertexCount": 77,
+              "TriangleStart": 3844,
+              "Triangles": 140,
+              "SignedVolume": 15.034855242470806,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PelvicHydrofoil_-1",
+              "VertexStart": 2055,
+              "VertexCount": 54,
+              "TriangleStart": 3984,
+              "Triangles": 96,
+              "SignedVolume": 6.953526376429674,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "DorsalSweptBlade",
+              "VertexStart": 2109,
+              "VertexCount": 54,
+              "TriangleStart": 4080,
+              "Triangles": 96,
+              "SignedVolume": 11.133580000000002,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AnalSweptBlade",
+              "VertexStart": 2163,
+              "VertexCount": 54,
+              "TriangleStart": 4176,
+              "Triangles": 96,
+              "SignedVolume": 7.8732000000000015,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "CaudalForkedLobe",
+              "VertexStart": 2217,
+              "VertexCount": 47,
+              "TriangleStart": 4272,
+              "Triangles": 90,
+              "SignedVolume": 20.672191909624257,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2264,
+              "VertexCount": 126,
+              "TriangleStart": 4362,
+              "Triangles": 42,
+              "SignedVolume": 0.30761042919140547,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2390,
+              "VertexCount": 126,
+              "TriangleStart": 4404,
+              "Triangles": 42,
+              "SignedVolume": 0.8317987899639722,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2516,
+              "VertexCount": 126,
+              "TriangleStart": 4446,
+              "Triangles": 42,
+              "SignedVolume": 1.726541970160201,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2642,
+              "VertexCount": 126,
+              "TriangleStart": 4488,
+              "Triangles": 42,
+              "SignedVolume": 2.853305816361433,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2768,
+              "VertexCount": 126,
+              "TriangleStart": 4530,
+              "Triangles": 42,
+              "SignedVolume": 2.7956106375667087,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2894,
+              "VertexCount": 126,
+              "TriangleStart": 4572,
+              "Triangles": 42,
+              "SignedVolume": 3.1909606968207154,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3020,
+              "VertexCount": 126,
+              "TriangleStart": 4614,
+              "Triangles": 42,
+              "SignedVolume": 3.4335030386836762,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3146,
+              "VertexCount": 126,
+              "TriangleStart": 4656,
+              "Triangles": 42,
+              "SignedVolume": 3.609782834449554,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3272,
+              "VertexCount": 126,
+              "TriangleStart": 4698,
+              "Triangles": 42,
+              "SignedVolume": 3.4705954764907516,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3398,
+              "VertexCount": 126,
+              "TriangleStart": 4740,
+              "Triangles": 42,
+              "SignedVolume": 3.4462643314520705,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3524,
+              "VertexCount": 126,
+              "TriangleStart": 4782,
+              "Triangles": 42,
+              "SignedVolume": 0.2088805830090766,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3650,
+              "VertexCount": 126,
+              "TriangleStart": 4824,
+              "Triangles": 42,
+              "SignedVolume": 0.49583721489598975,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3776,
+              "VertexCount": 126,
+              "TriangleStart": 4866,
+              "Triangles": 42,
+              "SignedVolume": 0.9586323990948316,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3902,
+              "VertexCount": 126,
+              "TriangleStart": 4908,
+              "Triangles": 42,
+              "SignedVolume": 1.5089324728746716,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4028,
+              "VertexCount": 126,
+              "TriangleStart": 4950,
+              "Triangles": 42,
+              "SignedVolume": 1.6512214358471233,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4154,
+              "VertexCount": 126,
+              "TriangleStart": 4992,
+              "Triangles": 42,
+              "SignedVolume": 1.6717983395977918,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4280,
+              "VertexCount": 126,
+              "TriangleStart": 5034,
+              "Triangles": 42,
+              "SignedVolume": 1.7307899436279939,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4406,
+              "VertexCount": 126,
+              "TriangleStart": 5076,
+              "Triangles": 42,
+              "SignedVolume": 1.9107250841655183,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4532,
+              "VertexCount": 126,
+              "TriangleStart": 5118,
+              "Triangles": 42,
+              "SignedVolume": 1.93874544711312,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4658,
+              "VertexCount": 126,
+              "TriangleStart": 5160,
+              "Triangles": 42,
+              "SignedVolume": 2.1344690667863326,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4784,
+              "VertexCount": 126,
+              "TriangleStart": 5202,
+              "Triangles": 42,
+              "SignedVolume": 2.290063050530607,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4910,
+              "VertexCount": 126,
+              "TriangleStart": 5244,
+              "Triangles": 42,
+              "SignedVolume": 0.23783853261420043,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5036,
+              "VertexCount": 126,
+              "TriangleStart": 5286,
+              "Triangles": 42,
+              "SignedVolume": 0.5429951625351089,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5162,
+              "VertexCount": 126,
+              "TriangleStart": 5328,
+              "Triangles": 42,
+              "SignedVolume": 1.0168291644631757,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5288,
+              "VertexCount": 126,
+              "TriangleStart": 5370,
+              "Triangles": 42,
+              "SignedVolume": 1.5539059783814402,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5414,
+              "VertexCount": 126,
+              "TriangleStart": 5412,
+              "Triangles": 42,
+              "SignedVolume": 1.6042892000786544,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5540,
+              "VertexCount": 126,
+              "TriangleStart": 5454,
+              "Triangles": 42,
+              "SignedVolume": 1.6176216062849278,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5666,
+              "VertexCount": 126,
+              "TriangleStart": 5496,
+              "Triangles": 42,
+              "SignedVolume": 1.8476303407427046,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5792,
+              "VertexCount": 126,
+              "TriangleStart": 5538,
+              "Triangles": 42,
+              "SignedVolume": 1.912344723980637,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5918,
+              "VertexCount": 126,
+              "TriangleStart": 5580,
+              "Triangles": 42,
+              "SignedVolume": 1.9932901181303553,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6044,
+              "VertexCount": 126,
+              "TriangleStart": 5622,
+              "Triangles": 42,
+              "SignedVolume": 2.281535111798125,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6170,
+              "VertexCount": 126,
+              "TriangleStart": 5664,
+              "Triangles": 42,
+              "SignedVolume": 2.438112038592679,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6296,
+              "VertexCount": 126,
+              "TriangleStart": 5706,
+              "Triangles": 42,
+              "SignedVolume": 0.19826017199426568,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6422,
+              "VertexCount": 126,
+              "TriangleStart": 5748,
+              "Triangles": 42,
+              "SignedVolume": 0.4242759561385843,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6548,
+              "VertexCount": 126,
+              "TriangleStart": 5790,
+              "Triangles": 42,
+              "SignedVolume": 0.7417775360737501,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6674,
+              "VertexCount": 126,
+              "TriangleStart": 5832,
+              "Triangles": 42,
+              "SignedVolume": 0.9613142042260151,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6800,
+              "VertexCount": 126,
+              "TriangleStart": 5874,
+              "Triangles": 42,
+              "SignedVolume": 1.066992998072444,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6926,
+              "VertexCount": 126,
+              "TriangleStart": 5916,
+              "Triangles": 42,
+              "SignedVolume": 1.1645208840121395,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7052,
+              "VertexCount": 126,
+              "TriangleStart": 5958,
+              "Triangles": 42,
+              "SignedVolume": 1.2129354157087786,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7178,
+              "VertexCount": 126,
+              "TriangleStart": 6000,
+              "Triangles": 42,
+              "SignedVolume": 1.2789014998838855,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7304,
+              "VertexCount": 126,
+              "TriangleStart": 6042,
+              "Triangles": 42,
+              "SignedVolume": 1.4296719499245694,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7430,
+              "VertexCount": 126,
+              "TriangleStart": 6084,
+              "Triangles": 42,
+              "SignedVolume": 1.4667022212913523,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7556,
+              "VertexCount": 126,
+              "TriangleStart": 6126,
+              "Triangles": 42,
+              "SignedVolume": 1.5994369364550671,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7682,
+              "VertexCount": 126,
+              "TriangleStart": 6168,
+              "Triangles": 42,
+              "SignedVolume": 0.23226374466837876,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7808,
+              "VertexCount": 126,
+              "TriangleStart": 6210,
+              "Triangles": 42,
+              "SignedVolume": 0.4641851151317926,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7934,
+              "VertexCount": 126,
+              "TriangleStart": 6252,
+              "Triangles": 42,
+              "SignedVolume": 0.814085557765256,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8060,
+              "VertexCount": 126,
+              "TriangleStart": 6294,
+              "Triangles": 42,
+              "SignedVolume": 1.0853350180166463,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8186,
+              "VertexCount": 126,
+              "TriangleStart": 6336,
+              "Triangles": 42,
+              "SignedVolume": 1.1011583233897746,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8312,
+              "VertexCount": 126,
+              "TriangleStart": 6378,
+              "Triangles": 42,
+              "SignedVolume": 1.1143610878680894,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8438,
+              "VertexCount": 126,
+              "TriangleStart": 6420,
+              "Triangles": 42,
+              "SignedVolume": 1.2055557926794689,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8564,
+              "VertexCount": 126,
+              "TriangleStart": 6462,
+              "Triangles": 42,
+              "SignedVolume": 1.3870993726315521,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8690,
+              "VertexCount": 126,
+              "TriangleStart": 6504,
+              "Triangles": 42,
+              "SignedVolume": 1.335528690857447,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8816,
+              "VertexCount": 126,
+              "TriangleStart": 6546,
+              "Triangles": 42,
+              "SignedVolume": 1.5827138700368633,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 8942,
+              "VertexCount": 126,
+              "TriangleStart": 6588,
+              "Triangles": 42,
+              "SignedVolume": 1.6670870780818892,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9068,
+              "VertexCount": 126,
+              "TriangleStart": 6630,
+              "Triangles": 42,
+              "SignedVolume": 0.2664084612978887,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9194,
+              "VertexCount": 126,
+              "TriangleStart": 6672,
+              "Triangles": 42,
+              "SignedVolume": 0.4932346532748573,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9320,
+              "VertexCount": 126,
+              "TriangleStart": 6714,
+              "Triangles": 42,
+              "SignedVolume": 0.9742029971098217,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9446,
+              "VertexCount": 126,
+              "TriangleStart": 6756,
+              "Triangles": 42,
+              "SignedVolume": 1.0252836195955464,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9572,
+              "VertexCount": 126,
+              "TriangleStart": 6798,
+              "Triangles": 42,
+              "SignedVolume": 1.1612638229356769,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9698,
+              "VertexCount": 126,
+              "TriangleStart": 6840,
+              "Triangles": 42,
+              "SignedVolume": 1.282980400094112,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9824,
+              "VertexCount": 126,
+              "TriangleStart": 6882,
+              "Triangles": 42,
+              "SignedVolume": 1.226977662771078,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 9950,
+              "VertexCount": 126,
+              "TriangleStart": 6924,
+              "Triangles": 42,
+              "SignedVolume": 1.3289484429293938,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10076,
+              "VertexCount": 126,
+              "TriangleStart": 6966,
+              "Triangles": 42,
+              "SignedVolume": 1.2676567446108724,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10202,
+              "VertexCount": 126,
+              "TriangleStart": 7008,
+              "Triangles": 42,
+              "SignedVolume": 1.4018620893314566,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10328,
+              "VertexCount": 126,
+              "TriangleStart": 7050,
+              "Triangles": 42,
+              "SignedVolume": 0.2663163245281816,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10454,
+              "VertexCount": 126,
+              "TriangleStart": 7092,
+              "Triangles": 42,
+              "SignedVolume": 0.6004361587032289,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10580,
+              "VertexCount": 126,
+              "TriangleStart": 7134,
+              "Triangles": 42,
+              "SignedVolume": 0.9146168419183315,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10706,
+              "VertexCount": 126,
+              "TriangleStart": 7176,
+              "Triangles": 42,
+              "SignedVolume": 1.002393612213253,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10832,
+              "VertexCount": 126,
+              "TriangleStart": 7218,
+              "Triangles": 42,
+              "SignedVolume": 1.1979653245275605,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 10958,
+              "VertexCount": 126,
+              "TriangleStart": 7260,
+              "Triangles": 42,
+              "SignedVolume": 1.2432422694814111,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 11084,
+              "VertexCount": 126,
+              "TriangleStart": 7302,
+              "Triangles": 42,
+              "SignedVolume": 1.2655743030571092,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 11210,
+              "VertexCount": 126,
+              "TriangleStart": 7344,
+              "Triangles": 42,
+              "SignedVolume": 1.3454059116967934,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 11336,
+              "VertexCount": 126,
+              "TriangleStart": 7386,
+              "Triangles": 42,
+              "SignedVolume": 1.2769311237902183,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 11462,
+              "VertexCount": 126,
+              "TriangleStart": 7428,
+              "Triangles": 42,
+              "SignedVolume": 1.4947051996031213,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 11588,
+              "VertexCount": 126,
+              "TriangleStart": 7470,
+              "Triangles": 42,
+              "SignedVolume": 2.2418288677293248,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 11714,
+              "VertexCount": 126,
+              "TriangleStart": 7512,
+              "Triangles": 42,
+              "SignedVolume": 1.8117450117673943,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 11840,
+              "VertexCount": 126,
+              "TriangleStart": 7554,
+              "Triangles": 42,
+              "SignedVolume": 0.9495082474710775,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 11966,
+              "VertexCount": 126,
+              "TriangleStart": 7596,
+              "Triangles": 42,
+              "SignedVolume": 2.343911419192841,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 12092,
+              "VertexCount": 126,
+              "TriangleStart": 7638,
+              "Triangles": 42,
+              "SignedVolume": 1.6596478371146912,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 12218,
+              "VertexCount": 126,
+              "TriangleStart": 7680,
+              "Triangles": 42,
+              "SignedVolume": 0.9551689029318619,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 12344,
+              "VertexCount": 126,
+              "TriangleStart": 7722,
+              "Triangles": 42,
+              "SignedVolume": 0.8570571151209995,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 12470,
+              "VertexCount": 126,
+              "TriangleStart": 7764,
+              "Triangles": 42,
+              "SignedVolume": 0.796463375109716,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "OrbitalDarkSocket_L",
+              "VertexStart": 12596,
+              "VertexCount": 78,
+              "TriangleStart": 7806,
+              "Triangles": 144,
+              "SignedVolume": 0.8576869634004515,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AmberIrisCornea_L",
+              "VertexStart": 12674,
+              "VertexCount": 102,
+              "TriangleStart": 7950,
+              "Triangles": 192,
+              "SignedVolume": 0.7656581582687304,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AngularOrbitalBrow_L",
+              "VertexStart": 12776,
+              "VertexCount": 126,
+              "TriangleStart": 8142,
+              "Triangles": 42,
+              "SignedVolume": 1.4330575539703354,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "ForwardOrbitalCrest_L",
+              "VertexStart": 12902,
+              "VertexCount": 108,
+              "TriangleStart": 8184,
+              "Triangles": 36,
+              "SignedVolume": 0.5900122313148793,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "OrbitalDarkSocket_R",
+              "VertexStart": 13010,
+              "VertexCount": 78,
+              "TriangleStart": 8220,
+              "Triangles": 144,
+              "SignedVolume": 0.8576869634005888,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AmberIrisCornea_R",
+              "VertexStart": 13088,
+              "VertexCount": 102,
+              "TriangleStart": 8364,
+              "Triangles": 192,
+              "SignedVolume": 0.7656581582685801,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AngularOrbitalBrow_R",
+              "VertexStart": 13190,
+              "VertexCount": 126,
+              "TriangleStart": 8556,
+              "Triangles": 42,
+              "SignedVolume": 1.4321039470902353,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "ForwardOrbitalCrest_R",
+              "VertexStart": 13316,
+              "VertexCount": 108,
+              "TriangleStart": 8598,
+              "Triangles": 36,
+              "SignedVolume": 0.6330756350966075,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13424,
+              "VertexCount": 42,
+              "TriangleStart": 8634,
+              "Triangles": 80,
+              "SignedVolume": 0.08005033098367102,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13466,
+              "VertexCount": 42,
+              "TriangleStart": 8714,
+              "Triangles": 80,
+              "SignedVolume": 0.08297063596848527,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13508,
+              "VertexCount": 42,
+              "TriangleStart": 8794,
+              "Triangles": 80,
+              "SignedVolume": 0.048361064929994535,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13550,
+              "VertexCount": 42,
+              "TriangleStart": 8874,
+              "Triangles": 80,
+              "SignedVolume": 0.13746653634561856,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13592,
+              "VertexCount": 42,
+              "TriangleStart": 8954,
+              "Triangles": 80,
+              "SignedVolume": 0.07129848830254111,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13634,
+              "VertexCount": 42,
+              "TriangleStart": 9034,
+              "Triangles": 80,
+              "SignedVolume": 0.11914561595684307,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13676,
+              "VertexCount": 42,
+              "TriangleStart": 9114,
+              "Triangles": 80,
+              "SignedVolume": 0.14431981797200025,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13718,
+              "VertexCount": 42,
+              "TriangleStart": 9194,
+              "Triangles": 80,
+              "SignedVolume": 0.11142199731381557,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13760,
+              "VertexCount": 42,
+              "TriangleStart": 9274,
+              "Triangles": 80,
+              "SignedVolume": 0.04896853836324591,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13802,
+              "VertexCount": 42,
+              "TriangleStart": 9354,
+              "Triangles": 80,
+              "SignedVolume": 0.06536244742976711,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13844,
+              "VertexCount": 42,
+              "TriangleStart": 9434,
+              "Triangles": 80,
+              "SignedVolume": 0.16593338698986554,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13886,
+              "VertexCount": 42,
+              "TriangleStart": 9514,
+              "Triangles": 80,
+              "SignedVolume": 0.09081138027396897,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13928,
+              "VertexCount": 42,
+              "TriangleStart": 9594,
+              "Triangles": 80,
+              "SignedVolume": 0.08386925255107053,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 13970,
+              "VertexCount": 42,
+              "TriangleStart": 9674,
+              "Triangles": 80,
+              "SignedVolume": 0.14271622735297518,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14012,
+              "VertexCount": 42,
+              "TriangleStart": 9754,
+              "Triangles": 80,
+              "SignedVolume": 0.10279436338473692,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14054,
+              "VertexCount": 42,
+              "TriangleStart": 9834,
+              "Triangles": 80,
+              "SignedVolume": 0.034431486226328294,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14096,
+              "VertexCount": 42,
+              "TriangleStart": 9914,
+              "Triangles": 80,
+              "SignedVolume": 0.10698377722002068,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14138,
+              "VertexCount": 42,
+              "TriangleStart": 9994,
+              "Triangles": 80,
+              "SignedVolume": 0.13481642835337002,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14180,
+              "VertexCount": 42,
+              "TriangleStart": 10074,
+              "Triangles": 80,
+              "SignedVolume": 0.06885147648587135,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14222,
+              "VertexCount": 42,
+              "TriangleStart": 10154,
+              "Triangles": 80,
+              "SignedVolume": 0.13753464260683765,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14264,
+              "VertexCount": 42,
+              "TriangleStart": 10234,
+              "Triangles": 80,
+              "SignedVolume": 0.0715322292239552,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14306,
+              "VertexCount": 42,
+              "TriangleStart": 10314,
+              "Triangles": 80,
+              "SignedVolume": 0.06459190517161455,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14348,
+              "VertexCount": 42,
+              "TriangleStart": 10394,
+              "Triangles": 80,
+              "SignedVolume": 0.10024122753636493,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14390,
+              "VertexCount": 42,
+              "TriangleStart": 10474,
+              "Triangles": 80,
+              "SignedVolume": 0.07296707223562487,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14432,
+              "VertexCount": 42,
+              "TriangleStart": 10554,
+              "Triangles": 80,
+              "SignedVolume": 0.07070183021143134,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14474,
+              "VertexCount": 42,
+              "TriangleStart": 10634,
+              "Triangles": 80,
+              "SignedVolume": 0.07918875357195303,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14516,
+              "VertexCount": 42,
+              "TriangleStart": 10714,
+              "Triangles": 80,
+              "SignedVolume": 0.0398523691767442,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14558,
+              "VertexCount": 42,
+              "TriangleStart": 10794,
+              "Triangles": 80,
+              "SignedVolume": 0.06800443836658741,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14600,
+              "VertexCount": 42,
+              "TriangleStart": 10874,
+              "Triangles": 80,
+              "SignedVolume": 0.0491894923884283,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14642,
+              "VertexCount": 42,
+              "TriangleStart": 10954,
+              "Triangles": 80,
+              "SignedVolume": 0.062405937119912186,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14684,
+              "VertexCount": 42,
+              "TriangleStart": 11034,
+              "Triangles": 80,
+              "SignedVolume": 0.11137701509135035,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 14726,
+              "VertexCount": 42,
+              "TriangleStart": 11114,
+              "Triangles": 80,
+              "SignedVolume": 0.040875552617399905,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedCoralGrowth",
+              "VertexStart": 14768,
+              "VertexCount": 23,
+              "TriangleStart": 11194,
+              "Triangles": 42,
+              "SignedVolume": 0.04686492536567229,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 14791,
+              "VertexCount": 20,
+              "TriangleStart": 11236,
+              "Triangles": 36,
+              "SignedVolume": 0.015748926153201632,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 14811,
+              "VertexCount": 20,
+              "TriangleStart": 11272,
+              "Triangles": 36,
+              "SignedVolume": 0.01844720156312059,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedCoralGrowth",
+              "VertexStart": 14831,
+              "VertexCount": 23,
+              "TriangleStart": 11308,
+              "Triangles": 42,
+              "SignedVolume": 0.04617901102081993,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 14854,
+              "VertexCount": 20,
+              "TriangleStart": 11350,
+              "Triangles": 36,
+              "SignedVolume": 0.015216057550920703,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 14874,
+              "VertexCount": 20,
+              "TriangleStart": 11386,
+              "Triangles": 36,
+              "SignedVolume": 0.017621605810941004,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedCoralGrowth",
+              "VertexStart": 14894,
+              "VertexCount": 23,
+              "TriangleStart": 11422,
+              "Triangles": 42,
+              "SignedVolume": 0.05174139029575853,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 14917,
+              "VertexCount": 20,
+              "TriangleStart": 11464,
+              "Triangles": 36,
+              "SignedVolume": 0.01756174185798894,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 14937,
+              "VertexCount": 20,
+              "TriangleStart": 11500,
+              "Triangles": 36,
+              "SignedVolume": 0.016432800889318606,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 14957,
+              "VertexCount": 37,
+              "TriangleStart": 11536,
+              "Triangles": 70,
+              "SignedVolume": 0.12773558630326753,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 14994,
+              "VertexCount": 37,
+              "TriangleStart": 11606,
+              "Triangles": 70,
+              "SignedVolume": 0.13166831418234293,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 15031,
+              "VertexCount": 37,
+              "TriangleStart": 11676,
+              "Triangles": 70,
+              "SignedVolume": 0.13561388400498356,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 15068,
+              "VertexCount": 37,
+              "TriangleStart": 11746,
+              "Triangles": 70,
+              "SignedVolume": 0.1286240054692448,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 15105,
+              "VertexCount": 37,
+              "TriangleStart": 11816,
+              "Triangles": 70,
+              "SignedVolume": 0.13255628850725518,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 15142,
+              "VertexCount": 37,
+              "TriangleStart": 11886,
+              "Triangles": 70,
+              "SignedVolume": 0.1365002402792126,
+              "FacetingBlend": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "OriginalSourceSHA256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+      "RawPath": "raw/Miremaw_OriginalVisual_LOD1.glb",
+      "RawSHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "Bytes": 2695156,
+      "SourceSkinBindMatricesByteExact": true,
+      "SourceNodeHierarchyExactlyUnchanged": true,
+      "HistoricalMotionRecordsAndSamplesUnchanged": true,
+      "TextureSize": 1024,
+      "TotalTriangles": 9170,
+      "Bounds": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.182596206665039
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.182596206665039
+        ]
+      ],
+      "Components": [
+        {
+          "Name": "Body",
+          "Triangles": 2352,
+          "Vertices": 1227,
+          "Bounds": [
+            [
+              -25.350000381469727,
+              -7.00643253326416,
+              -9.430000305175781
+            ],
+            [
+              30.040000915527344,
+              7.980000019073486,
+              9.430000305175781
+            ]
+          ],
+          "Components": [
+            {
+              "Role": "MainParametricBody",
+              "VertexStart": 0,
+              "VertexCount": 1227,
+              "TriangleStart": 0,
+              "Triangles": 2352,
+              "SignedVolume": 6427.723275559812,
+              "FacetingBlend": 0
+            }
+          ]
+        },
+        {
+          "Name": "Details",
+          "Triangles": 6818,
+          "Vertices": 9906,
+          "Bounds": [
+            [
+              -30.0,
+              -8.699999809265137,
+              -10.182596206665039
+            ],
+            [
+              29.649999618530273,
+              9.550000190734863,
+              10.182596206665039
+            ]
+          ],
+          "Components": [
+            {
+              "Role": "PleatedMandible",
+              "VertexStart": 0,
+              "VertexCount": 870,
+              "TriangleStart": 0,
+              "Triangles": 1680,
+              "SignedVolume": 1202.3127801453516,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PectoralHydrofoil_1",
+              "VertexStart": 870,
+              "VertexCount": 57,
+              "TriangleStart": 1680,
+              "Triangles": 100,
+              "SignedVolume": 14.670660398717684,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PelvicHydrofoil_1",
+              "VertexStart": 927,
+              "VertexCount": 46,
+              "TriangleStart": 1780,
+              "Triangles": 80,
+              "SignedVolume": 6.83002830028854,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PectoralHydrofoil_-1",
+              "VertexStart": 973,
+              "VertexCount": 57,
+              "TriangleStart": 1860,
+              "Triangles": 100,
+              "SignedVolume": 14.527083467256283,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PelvicHydrofoil_-1",
+              "VertexStart": 1030,
+              "VertexCount": 46,
+              "TriangleStart": 1960,
+              "Triangles": 80,
+              "SignedVolume": 6.8102315382565495,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "DorsalSweptBlade",
+              "VertexStart": 1076,
+              "VertexCount": 46,
+              "TriangleStart": 2040,
+              "Triangles": 80,
+              "SignedVolume": 10.906923548697387,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AnalSweptBlade",
+              "VertexStart": 1122,
+              "VertexCount": 46,
+              "TriangleStart": 2120,
+              "Triangles": 80,
+              "SignedVolume": 7.712918080581834,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "CaudalForkedLobe",
+              "VertexStart": 1168,
+              "VertexCount": 47,
+              "TriangleStart": 2200,
+              "Triangles": 90,
+              "SignedVolume": 20.672191909624257,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1215,
+              "VertexCount": 126,
+              "TriangleStart": 2290,
+              "Triangles": 42,
+              "SignedVolume": 0.30761042919140547,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1341,
+              "VertexCount": 126,
+              "TriangleStart": 2332,
+              "Triangles": 42,
+              "SignedVolume": 0.9520799129074385,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1467,
+              "VertexCount": 126,
+              "TriangleStart": 2374,
+              "Triangles": 42,
+              "SignedVolume": 2.078818100720247,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1593,
+              "VertexCount": 126,
+              "TriangleStart": 2416,
+              "Triangles": 42,
+              "SignedVolume": 2.975196145990728,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1719,
+              "VertexCount": 126,
+              "TriangleStart": 2458,
+              "Triangles": 42,
+              "SignedVolume": 2.916936322313831,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1845,
+              "VertexCount": 126,
+              "TriangleStart": 2500,
+              "Triangles": 42,
+              "SignedVolume": 3.3712660198153563,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1971,
+              "VertexCount": 126,
+              "TriangleStart": 2542,
+              "Triangles": 42,
+              "SignedVolume": 3.6050195909533165,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2097,
+              "VertexCount": 126,
+              "TriangleStart": 2584,
+              "Triangles": 42,
+              "SignedVolume": 3.6037397510722564,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2223,
+              "VertexCount": 126,
+              "TriangleStart": 2626,
+              "Triangles": 42,
+              "SignedVolume": 3.2325464836867184,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2349,
+              "VertexCount": 126,
+              "TriangleStart": 2668,
+              "Triangles": 42,
+              "SignedVolume": 0.2147707080630008,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2475,
+              "VertexCount": 126,
+              "TriangleStart": 2710,
+              "Triangles": 42,
+              "SignedVolume": 0.5313863433659763,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2601,
+              "VertexCount": 126,
+              "TriangleStart": 2752,
+              "Triangles": 42,
+              "SignedVolume": 1.1782607666629576,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2727,
+              "VertexCount": 126,
+              "TriangleStart": 2794,
+              "Triangles": 42,
+              "SignedVolume": 1.5627865410451538,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2853,
+              "VertexCount": 126,
+              "TriangleStart": 2836,
+              "Triangles": 42,
+              "SignedVolume": 1.7137061275241419,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2979,
+              "VertexCount": 126,
+              "TriangleStart": 2878,
+              "Triangles": 42,
+              "SignedVolume": 1.761677251266251,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3105,
+              "VertexCount": 126,
+              "TriangleStart": 2920,
+              "Triangles": 42,
+              "SignedVolume": 1.82791784695279,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3231,
+              "VertexCount": 126,
+              "TriangleStart": 2962,
+              "Triangles": 42,
+              "SignedVolume": 1.9884221879484183,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3357,
+              "VertexCount": 126,
+              "TriangleStart": 3004,
+              "Triangles": 42,
+              "SignedVolume": 2.2002676986745424,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3483,
+              "VertexCount": 126,
+              "TriangleStart": 3046,
+              "Triangles": 42,
+              "SignedVolume": 2.30762962083385,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3609,
+              "VertexCount": 126,
+              "TriangleStart": 3088,
+              "Triangles": 42,
+              "SignedVolume": 0.22495591602623635,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3735,
+              "VertexCount": 126,
+              "TriangleStart": 3130,
+              "Triangles": 42,
+              "SignedVolume": 0.562358730967258,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3861,
+              "VertexCount": 126,
+              "TriangleStart": 3172,
+              "Triangles": 42,
+              "SignedVolume": 1.2092624194062047,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 3987,
+              "VertexCount": 126,
+              "TriangleStart": 3214,
+              "Triangles": 42,
+              "SignedVolume": 1.6141640092642071,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4113,
+              "VertexCount": 126,
+              "TriangleStart": 3256,
+              "Triangles": 42,
+              "SignedVolume": 1.676364285388004,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4239,
+              "VertexCount": 126,
+              "TriangleStart": 3298,
+              "Triangles": 42,
+              "SignedVolume": 1.6928043004783104,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4365,
+              "VertexCount": 126,
+              "TriangleStart": 3340,
+              "Triangles": 42,
+              "SignedVolume": 1.918590667882091,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4491,
+              "VertexCount": 126,
+              "TriangleStart": 3382,
+              "Triangles": 42,
+              "SignedVolume": 2.03759386114811,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4617,
+              "VertexCount": 126,
+              "TriangleStart": 3424,
+              "Triangles": 42,
+              "SignedVolume": 2.2451590602541383,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4743,
+              "VertexCount": 126,
+              "TriangleStart": 3466,
+              "Triangles": 42,
+              "SignedVolume": 2.4343991298967205,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4869,
+              "VertexCount": 126,
+              "TriangleStart": 3508,
+              "Triangles": 42,
+              "SignedVolume": 0.2119636952810681,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 4995,
+              "VertexCount": 126,
+              "TriangleStart": 3550,
+              "Triangles": 42,
+              "SignedVolume": 0.4589549174643664,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5121,
+              "VertexCount": 126,
+              "TriangleStart": 3592,
+              "Triangles": 42,
+              "SignedVolume": 0.8376641197075555,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5247,
+              "VertexCount": 126,
+              "TriangleStart": 3634,
+              "Triangles": 42,
+              "SignedVolume": 0.9881074603392733,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5373,
+              "VertexCount": 126,
+              "TriangleStart": 3676,
+              "Triangles": 42,
+              "SignedVolume": 1.1096117747994663,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5499,
+              "VertexCount": 126,
+              "TriangleStart": 3718,
+              "Triangles": 42,
+              "SignedVolume": 1.2215883995716854,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5625,
+              "VertexCount": 126,
+              "TriangleStart": 3760,
+              "Triangles": 42,
+              "SignedVolume": 1.2690264005748595,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5751,
+              "VertexCount": 126,
+              "TriangleStart": 3802,
+              "Triangles": 42,
+              "SignedVolume": 1.3500600778565908,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 5877,
+              "VertexCount": 126,
+              "TriangleStart": 3844,
+              "Triangles": 42,
+              "SignedVolume": 1.5882326600938181,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6003,
+              "VertexCount": 126,
+              "TriangleStart": 3886,
+              "Triangles": 42,
+              "SignedVolume": 1.574248521526058,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6129,
+              "VertexCount": 126,
+              "TriangleStart": 3928,
+              "Triangles": 42,
+              "SignedVolume": 0.21860577721406824,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6255,
+              "VertexCount": 126,
+              "TriangleStart": 3970,
+              "Triangles": 42,
+              "SignedVolume": 0.49964885989999885,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6381,
+              "VertexCount": 126,
+              "TriangleStart": 4012,
+              "Triangles": 42,
+              "SignedVolume": 0.9150877353260514,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6507,
+              "VertexCount": 126,
+              "TriangleStart": 4054,
+              "Triangles": 42,
+              "SignedVolume": 1.1134311551500986,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6633,
+              "VertexCount": 126,
+              "TriangleStart": 4096,
+              "Triangles": 42,
+              "SignedVolume": 1.141944729246798,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6759,
+              "VertexCount": 126,
+              "TriangleStart": 4138,
+              "Triangles": 42,
+              "SignedVolume": 1.1664661514023031,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 6885,
+              "VertexCount": 126,
+              "TriangleStart": 4180,
+              "Triangles": 42,
+              "SignedVolume": 1.262089786254135,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7011,
+              "VertexCount": 126,
+              "TriangleStart": 4222,
+              "Triangles": 42,
+              "SignedVolume": 1.4825991837756227,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7137,
+              "VertexCount": 126,
+              "TriangleStart": 4264,
+              "Triangles": 42,
+              "SignedVolume": 1.491684121146175,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 7263,
+              "VertexCount": 126,
+              "TriangleStart": 4306,
+              "Triangles": 42,
+              "SignedVolume": 1.658267720609589,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 7389,
+              "VertexCount": 126,
+              "TriangleStart": 4348,
+              "Triangles": 42,
+              "SignedVolume": 2.2418288677293248,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 7515,
+              "VertexCount": 126,
+              "TriangleStart": 4390,
+              "Triangles": 42,
+              "SignedVolume": 1.8117450117673943,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 7641,
+              "VertexCount": 126,
+              "TriangleStart": 4432,
+              "Triangles": 42,
+              "SignedVolume": 0.9495082474710775,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 7767,
+              "VertexCount": 126,
+              "TriangleStart": 4474,
+              "Triangles": 42,
+              "SignedVolume": 2.343911419192841,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 7893,
+              "VertexCount": 126,
+              "TriangleStart": 4516,
+              "Triangles": 42,
+              "SignedVolume": 1.6596478371146912,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 8019,
+              "VertexCount": 126,
+              "TriangleStart": 4558,
+              "Triangles": 42,
+              "SignedVolume": 0.9551689029318619,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 8145,
+              "VertexCount": 126,
+              "TriangleStart": 4600,
+              "Triangles": 42,
+              "SignedVolume": 0.8570571151209995,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 8271,
+              "VertexCount": 126,
+              "TriangleStart": 4642,
+              "Triangles": 42,
+              "SignedVolume": 0.796463375109716,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "OrbitalDarkSocket_L",
+              "VertexStart": 8397,
+              "VertexCount": 54,
+              "TriangleStart": 4684,
+              "Triangles": 96,
+              "SignedVolume": 0.8359029725177148,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AmberIrisCornea_L",
+              "VertexStart": 8451,
+              "VertexCount": 70,
+              "TriangleStart": 4780,
+              "Triangles": 128,
+              "SignedVolume": 0.7547221313342442,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AngularOrbitalBrow_L",
+              "VertexStart": 8521,
+              "VertexCount": 108,
+              "TriangleStart": 4908,
+              "Triangles": 36,
+              "SignedVolume": 1.3155262550906877,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "ForwardOrbitalCrest_L",
+              "VertexStart": 8629,
+              "VertexCount": 108,
+              "TriangleStart": 4944,
+              "Triangles": 36,
+              "SignedVolume": 0.5900122313148793,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "OrbitalDarkSocket_R",
+              "VertexStart": 8737,
+              "VertexCount": 54,
+              "TriangleStart": 4980,
+              "Triangles": 96,
+              "SignedVolume": 0.8359029725176331,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AmberIrisCornea_R",
+              "VertexStart": 8791,
+              "VertexCount": 70,
+              "TriangleStart": 5076,
+              "Triangles": 128,
+              "SignedVolume": 0.7547221313344613,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AngularOrbitalBrow_R",
+              "VertexStart": 8861,
+              "VertexCount": 108,
+              "TriangleStart": 5204,
+              "Triangles": 36,
+              "SignedVolume": 1.316869329870844,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "ForwardOrbitalCrest_R",
+              "VertexStart": 8969,
+              "VertexCount": 108,
+              "TriangleStart": 5240,
+              "Triangles": 36,
+              "SignedVolume": 0.6330756350966075,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9077,
+              "VertexCount": 32,
+              "TriangleStart": 5276,
+              "Triangles": 60,
+              "SignedVolume": 0.05582431477478841,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9109,
+              "VertexCount": 32,
+              "TriangleStart": 5336,
+              "Triangles": 60,
+              "SignedVolume": 0.06926209945241084,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9141,
+              "VertexCount": 32,
+              "TriangleStart": 5396,
+              "Triangles": 60,
+              "SignedVolume": 0.027815684214918607,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9173,
+              "VertexCount": 32,
+              "TriangleStart": 5456,
+              "Triangles": 60,
+              "SignedVolume": 0.10490186804991353,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9205,
+              "VertexCount": 32,
+              "TriangleStart": 5516,
+              "Triangles": 60,
+              "SignedVolume": 0.04744116676790397,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9237,
+              "VertexCount": 32,
+              "TriangleStart": 5576,
+              "Triangles": 60,
+              "SignedVolume": 0.11916133153557906,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9269,
+              "VertexCount": 32,
+              "TriangleStart": 5636,
+              "Triangles": 60,
+              "SignedVolume": 0.03783745932563406,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9301,
+              "VertexCount": 32,
+              "TriangleStart": 5696,
+              "Triangles": 60,
+              "SignedVolume": 0.07190543077410623,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9333,
+              "VertexCount": 32,
+              "TriangleStart": 5756,
+              "Triangles": 60,
+              "SignedVolume": 0.10412973883812082,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9365,
+              "VertexCount": 32,
+              "TriangleStart": 5816,
+              "Triangles": 60,
+              "SignedVolume": 0.07609775789726532,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9397,
+              "VertexCount": 32,
+              "TriangleStart": 5876,
+              "Triangles": 60,
+              "SignedVolume": 0.06044236889350326,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9429,
+              "VertexCount": 32,
+              "TriangleStart": 5936,
+              "Triangles": 60,
+              "SignedVolume": 0.1229913386103821,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9461,
+              "VertexCount": 32,
+              "TriangleStart": 5996,
+              "Triangles": 60,
+              "SignedVolume": 0.056031229283989216,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9493,
+              "VertexCount": 32,
+              "TriangleStart": 6056,
+              "Triangles": 60,
+              "SignedVolume": 0.08725677565855454,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9525,
+              "VertexCount": 32,
+              "TriangleStart": 6116,
+              "Triangles": 60,
+              "SignedVolume": 0.08765639602351534,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 9557,
+              "VertexCount": 32,
+              "TriangleStart": 6176,
+              "Triangles": 60,
+              "SignedVolume": 0.031136321722818588,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedCoralGrowth",
+              "VertexStart": 9589,
+              "VertexCount": 23,
+              "TriangleStart": 6236,
+              "Triangles": 42,
+              "SignedVolume": 0.04686492536567229,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 9612,
+              "VertexCount": 20,
+              "TriangleStart": 6278,
+              "Triangles": 36,
+              "SignedVolume": 0.015748926153201632,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 9632,
+              "VertexCount": 20,
+              "TriangleStart": 6314,
+              "Triangles": 36,
+              "SignedVolume": 0.01844720156312059,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedCoralGrowth",
+              "VertexStart": 9652,
+              "VertexCount": 23,
+              "TriangleStart": 6350,
+              "Triangles": 42,
+              "SignedVolume": 0.04617901102081993,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 9675,
+              "VertexCount": 20,
+              "TriangleStart": 6392,
+              "Triangles": 36,
+              "SignedVolume": 0.015216057550920703,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 9695,
+              "VertexCount": 20,
+              "TriangleStart": 6428,
+              "Triangles": 36,
+              "SignedVolume": 0.017621605810941004,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedCoralGrowth",
+              "VertexStart": 9715,
+              "VertexCount": 23,
+              "TriangleStart": 6464,
+              "Triangles": 42,
+              "SignedVolume": 0.05174139029575853,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 9738,
+              "VertexCount": 20,
+              "TriangleStart": 6506,
+              "Triangles": 36,
+              "SignedVolume": 0.01756174185798894,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AttachedBranch",
+              "VertexStart": 9758,
+              "VertexCount": 20,
+              "TriangleStart": 6542,
+              "Triangles": 36,
+              "SignedVolume": 0.016432800889318606,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 9778,
+              "VertexCount": 32,
+              "TriangleStart": 6578,
+              "Triangles": 60,
+              "SignedVolume": 0.12119427993247689,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 9810,
+              "VertexCount": 32,
+              "TriangleStart": 6638,
+              "Triangles": 60,
+              "SignedVolume": 0.12492823828316357,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 9842,
+              "VertexCount": 32,
+              "TriangleStart": 6698,
+              "Triangles": 60,
+              "SignedVolume": 0.12220554356660411,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 9874,
+              "VertexCount": 32,
+              "TriangleStart": 6758,
+              "Triangles": 60,
+              "SignedVolume": 0.12593899556634228,
+              "FacetingBlend": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Tier": "LOD2",
+      "OriginalSourceSHA256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+      "RawPath": "raw/Miremaw_OriginalVisual_LOD2.glb",
+      "RawSHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "Bytes": 1008192,
+      "SourceSkinBindMatricesByteExact": true,
+      "SourceNodeHierarchyExactlyUnchanged": true,
+      "HistoricalMotionRecordsAndSamplesUnchanged": true,
+      "TextureSize": 512,
+      "TotalTriangles": 3886,
+      "Bounds": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.195080757141113
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.195080757141113
+        ]
+      ],
+      "Components": [
+        {
+          "Name": "Body",
+          "Triangles": 1056,
+          "Vertices": 563,
+          "Bounds": [
+            [
+              -25.350000381469727,
+              -6.96433162689209,
+              -9.430000305175781
+            ],
+            [
+              30.040000915527344,
+              7.980000019073486,
+              9.430000305175781
+            ]
+          ],
+          "Components": [
+            {
+              "Role": "MainParametricBody",
+              "VertexStart": 0,
+              "VertexCount": 563,
+              "TriangleStart": 0,
+              "Triangles": 1056,
+              "SignedVolume": 6307.774070200583,
+              "FacetingBlend": 0
+            }
+          ]
+        },
+        {
+          "Name": "Details",
+          "Triangles": 2830,
+          "Vertices": 4056,
+          "Bounds": [
+            [
+              -30.0,
+              -8.699999809265137,
+              -10.195080757141113
+            ],
+            [
+              29.649999618530273,
+              9.550000190734863,
+              10.195080757141113
+            ]
+          ],
+          "Components": [
+            {
+              "Role": "PleatedMandible",
+              "VertexStart": 0,
+              "VertexCount": 359,
+              "TriangleStart": 0,
+              "Triangles": 680,
+              "SignedVolume": 1203.9401008171285,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PectoralHydrofoil_1",
+              "VertexStart": 359,
+              "VertexCount": 47,
+              "TriangleStart": 680,
+              "Triangles": 80,
+              "SignedVolume": 14.138052994007149,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PelvicHydrofoil_1",
+              "VertexStart": 406,
+              "VertexCount": 38,
+              "TriangleStart": 760,
+              "Triangles": 64,
+              "SignedVolume": 6.57584765096476,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PectoralHydrofoil_-1",
+              "VertexStart": 444,
+              "VertexCount": 47,
+              "TriangleStart": 824,
+              "Triangles": 80,
+              "SignedVolume": 13.961900317111372,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "PelvicHydrofoil_-1",
+              "VertexStart": 491,
+              "VertexCount": 38,
+              "TriangleStart": 904,
+              "Triangles": 64,
+              "SignedVolume": 6.551559260132687,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "DorsalSweptBlade",
+              "VertexStart": 529,
+              "VertexCount": 38,
+              "TriangleStart": 968,
+              "Triangles": 64,
+              "SignedVolume": 10.49683988917723,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AnalSweptBlade",
+              "VertexStart": 567,
+              "VertexCount": 38,
+              "TriangleStart": 1032,
+              "Triangles": 64,
+              "SignedVolume": 7.422924146183902,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "CaudalForkedLobe",
+              "VertexStart": 605,
+              "VertexCount": 35,
+              "TriangleStart": 1096,
+              "Triangles": 66,
+              "SignedVolume": 21.415944015806073,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 640,
+              "VertexCount": 108,
+              "TriangleStart": 1162,
+              "Triangles": 36,
+              "SignedVolume": 0.2925508134976023,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 748,
+              "VertexCount": 108,
+              "TriangleStart": 1198,
+              "Triangles": 36,
+              "SignedVolume": 1.2571838734753715,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 856,
+              "VertexCount": 108,
+              "TriangleStart": 1234,
+              "Triangles": 36,
+              "SignedVolume": 2.6072678633947093,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 964,
+              "VertexCount": 108,
+              "TriangleStart": 1270,
+              "Triangles": 36,
+              "SignedVolume": 2.9268837688773988,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1072,
+              "VertexCount": 108,
+              "TriangleStart": 1306,
+              "Triangles": 36,
+              "SignedVolume": 3.1789999425949937,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1180,
+              "VertexCount": 108,
+              "TriangleStart": 1342,
+              "Triangles": 36,
+              "SignedVolume": 3.43809075360368,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1288,
+              "VertexCount": 108,
+              "TriangleStart": 1378,
+              "Triangles": 36,
+              "SignedVolume": 3.2784833609347452,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1396,
+              "VertexCount": 108,
+              "TriangleStart": 1414,
+              "Triangles": 36,
+              "SignedVolume": 0.2014523408770037,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1504,
+              "VertexCount": 108,
+              "TriangleStart": 1450,
+              "Triangles": 36,
+              "SignedVolume": 0.6731395027149013,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1612,
+              "VertexCount": 108,
+              "TriangleStart": 1486,
+              "Triangles": 36,
+              "SignedVolume": 1.521965258888132,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1720,
+              "VertexCount": 108,
+              "TriangleStart": 1522,
+              "Triangles": 36,
+              "SignedVolume": 1.598478789782221,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1828,
+              "VertexCount": 108,
+              "TriangleStart": 1558,
+              "Triangles": 36,
+              "SignedVolume": 1.8736301935484985,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 1936,
+              "VertexCount": 108,
+              "TriangleStart": 1594,
+              "Triangles": 36,
+              "SignedVolume": 1.8214346487181885,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2044,
+              "VertexCount": 108,
+              "TriangleStart": 1630,
+              "Triangles": 36,
+              "SignedVolume": 2.06771979048591,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2152,
+              "VertexCount": 108,
+              "TriangleStart": 1666,
+              "Triangles": 36,
+              "SignedVolume": 2.2590181171819714,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2260,
+              "VertexCount": 108,
+              "TriangleStart": 1702,
+              "Triangles": 36,
+              "SignedVolume": 0.19658938888680635,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2368,
+              "VertexCount": 108,
+              "TriangleStart": 1738,
+              "Triangles": 36,
+              "SignedVolume": 0.740949117518206,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2476,
+              "VertexCount": 108,
+              "TriangleStart": 1774,
+              "Triangles": 36,
+              "SignedVolume": 1.5035162144716157,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2584,
+              "VertexCount": 108,
+              "TriangleStart": 1810,
+              "Triangles": 36,
+              "SignedVolume": 1.5757800704120128,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2692,
+              "VertexCount": 108,
+              "TriangleStart": 1846,
+              "Triangles": 36,
+              "SignedVolume": 1.7334565651632594,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2800,
+              "VertexCount": 108,
+              "TriangleStart": 1882,
+              "Triangles": 36,
+              "SignedVolume": 1.770515443417428,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "Scute",
+              "VertexStart": 2908,
+              "VertexCount": 108,
+              "TriangleStart": 1918,
+              "Triangles": 36,
+              "SignedVolume": 2.2395245813104268,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 3016,
+              "VertexCount": 126,
+              "TriangleStart": 1954,
+              "Triangles": 42,
+              "SignedVolume": 1.8117450117673943,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "CrownKeratinShield",
+              "VertexStart": 3142,
+              "VertexCount": 126,
+              "TriangleStart": 1996,
+              "Triangles": 42,
+              "SignedVolume": 1.6596478371146912,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "OrbitalDarkSocket_L",
+              "VertexStart": 3268,
+              "VertexCount": 41,
+              "TriangleStart": 2038,
+              "Triangles": 72,
+              "SignedVolume": 0.8089298323691546,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AmberIrisCornea_L",
+              "VertexStart": 3309,
+              "VertexCount": 41,
+              "TriangleStart": 2110,
+              "Triangles": 72,
+              "SignedVolume": 0.702836698415317,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AngularOrbitalBrow_L",
+              "VertexStart": 3350,
+              "VertexCount": 108,
+              "TriangleStart": 2182,
+              "Triangles": 36,
+              "SignedVolume": 1.3155262550906877,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "ForwardOrbitalCrest_L",
+              "VertexStart": 3458,
+              "VertexCount": 108,
+              "TriangleStart": 2218,
+              "Triangles": 36,
+              "SignedVolume": 0.5900122313148793,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "OrbitalDarkSocket_R",
+              "VertexStart": 3566,
+              "VertexCount": 41,
+              "TriangleStart": 2254,
+              "Triangles": 72,
+              "SignedVolume": 0.808929832369048,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AmberIrisCornea_R",
+              "VertexStart": 3607,
+              "VertexCount": 41,
+              "TriangleStart": 2326,
+              "Triangles": 72,
+              "SignedVolume": 0.7028366984153939,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "AngularOrbitalBrow_R",
+              "VertexStart": 3648,
+              "VertexCount": 108,
+              "TriangleStart": 2398,
+              "Triangles": 36,
+              "SignedVolume": 1.316869329870844,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "ForwardOrbitalCrest_R",
+              "VertexStart": 3756,
+              "VertexCount": 108,
+              "TriangleStart": 2434,
+              "Triangles": 36,
+              "SignedVolume": 0.6330756350966075,
+              "FacetingBlend": 0.66
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 3864,
+              "VertexCount": 32,
+              "TriangleStart": 2470,
+              "Triangles": 60,
+              "SignedVolume": 0.10239532941539149,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 3896,
+              "VertexCount": 32,
+              "TriangleStart": 2530,
+              "Triangles": 60,
+              "SignedVolume": 0.07978421845312078,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 3928,
+              "VertexCount": 32,
+              "TriangleStart": 2590,
+              "Triangles": 60,
+              "SignedVolume": 0.11295103619062867,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "SeatedBarnacleCorallite",
+              "VertexStart": 3960,
+              "VertexCount": 32,
+              "TriangleStart": 2650,
+              "Triangles": 60,
+              "SignedVolume": 0.10568426137434168,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 3992,
+              "VertexCount": 32,
+              "TriangleStart": 2710,
+              "Triangles": 60,
+              "SignedVolume": 0.12119427993247689,
+              "FacetingBlend": 0
+            },
+            {
+              "Role": "TrailingVentralSensoryFilament",
+              "VertexStart": 4024,
+              "VertexCount": 32,
+              "TriangleStart": 2770,
+              "Triangles": 60,
+              "SignedVolume": 0.12220554356660411,
+              "FacetingBlend": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

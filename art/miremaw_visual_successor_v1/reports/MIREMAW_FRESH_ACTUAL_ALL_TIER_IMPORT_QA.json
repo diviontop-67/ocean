@@ -1,0 +1,106 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ActualAllTierFreshImportPass": true,
+  "Rows": [
+    {
+      "Tier": "Near",
+      "RawSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "ActualFreshImportTriangles": 17284,
+      "ActualArmatureBones": 18,
+      "TextureImageDimensions": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "ActualBlenderRestBounds": [
+        [
+          -30.0,
+          -10.18868637084961,
+          -8.699999809265137
+        ],
+        [
+          30.040000915527344,
+          10.188685417175293,
+          9.550000190734863
+        ]
+      ],
+      "RigDisplayWidgetNotRendered": true
+    },
+    {
+      "Tier": "LOD1",
+      "RawSHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "ActualFreshImportTriangles": 9170,
+      "ActualArmatureBones": 18,
+      "TextureImageDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "ActualBlenderRestBounds": [
+        [
+          -29.999998092651367,
+          -10.182594299316406,
+          -8.699999809265137
+        ],
+        [
+          30.03999900817871,
+          10.182596206665039,
+          9.55000114440918
+        ]
+      ],
+      "RigDisplayWidgetNotRendered": true
+    },
+    {
+      "Tier": "LOD2",
+      "RawSHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "ActualFreshImportTriangles": 3886,
+      "ActualArmatureBones": 18,
+      "TextureImageDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "ActualBlenderRestBounds": [
+        [
+          -29.999998092651367,
+          -10.19508171081543,
+          -8.699999809265137
+        ],
+        [
+          30.03999900817871,
+          10.195080757141113,
+          9.550000190734863
+        ]
+      ],
+      "RigDisplayWidgetNotRendered": true
+    }
+  ]
+}

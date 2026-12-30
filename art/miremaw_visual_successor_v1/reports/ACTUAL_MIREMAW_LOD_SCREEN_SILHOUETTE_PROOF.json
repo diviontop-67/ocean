@@ -1,0 +1,109 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "RawGeometryProjectedAtSameOrthographicScale": true,
+  "NoFPSOrDistanceActivationClaim": true,
+  "AllRows": [
+    {
+      "Tier": "LOD1",
+      "NominalLongitudinalScreenPixels": 160,
+      "EyeGLTFAxes": [
+        0,
+        0.1,
+        1
+      ],
+      "SilhouetteIoU": 0.9900839054157132
+    },
+    {
+      "Tier": "LOD1",
+      "NominalLongitudinalScreenPixels": 160,
+      "EyeGLTFAxes": [
+        0.45,
+        0.2,
+        1
+      ],
+      "SilhouetteIoU": 0.9906598984771574
+    },
+    {
+      "Tier": "LOD1",
+      "NominalLongitudinalScreenPixels": 160,
+      "EyeGLTFAxes": [
+        1,
+        0.15,
+        0.35
+      ],
+      "SilhouetteIoU": 0.9898266767143934
+    },
+    {
+      "Tier": "LOD1",
+      "NominalLongitudinalScreenPixels": 160,
+      "EyeGLTFAxes": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "SilhouetteIoU": 0.9917322834645669
+    },
+    {
+      "Tier": "LOD1",
+      "NominalLongitudinalScreenPixels": 160,
+      "EyeGLTFAxes": [
+        0.01,
+        1,
+        0.03
+      ],
+      "SilhouetteIoU": 0.9852272727272727
+    },
+    {
+      "Tier": "LOD2",
+      "NominalLongitudinalScreenPixels": 64,
+      "EyeGLTFAxes": [
+        0,
+        0.1,
+        1
+      ],
+      "SilhouetteIoU": 0.9727371864776445
+    },
+    {
+      "Tier": "LOD2",
+      "NominalLongitudinalScreenPixels": 64,
+      "EyeGLTFAxes": [
+        0.45,
+        0.2,
+        1
+      ],
+      "SilhouetteIoU": 0.969732246798603
+    },
+    {
+      "Tier": "LOD2",
+      "NominalLongitudinalScreenPixels": 64,
+      "EyeGLTFAxes": [
+        1,
+        0.15,
+        0.35
+      ],
+      "SilhouetteIoU": 0.9723404255319149
+    },
+    {
+      "Tier": "LOD2",
+      "NominalLongitudinalScreenPixels": 64,
+      "EyeGLTFAxes": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "SilhouetteIoU": 0.9775280898876404
+    },
+    {
+      "Tier": "LOD2",
+      "NominalLongitudinalScreenPixels": 64,
+      "EyeGLTFAxes": [
+        0.01,
+        1,
+        0.03
+      ],
+      "SilhouetteIoU": 0.9770491803278688
+    }
+  ]
+}

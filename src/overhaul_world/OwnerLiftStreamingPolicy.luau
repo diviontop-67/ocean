@@ -137,6 +137,38 @@ end
 local function dockOK(s,f,zone,y)
  return s.DockedFloor==f and s.DockedZoneId==zone and finite(s.CabDeckY) and math.abs(s.CabDeckY-y)<=.04 and s.CabSpeedZero==true and s.SupportVerified==true and s.DoorAlignmentVerified==true and s.GuardInterlockVerified==true and s.LandingRefugeVerified==true
 end
+-- Optional trusted presentation receipt, never a motion/door/pin command.
+-- The real driver must freshly observe both destination doors physically open,
+-- exact current cabin/dock/lease, and the actual admitted rider's presence.
+-- A successful OpenVerifiedDestination command or client readiness alone is
+-- not an arrival sound. This observer is inert unless future commissioned IO
+-- and driver each explicitly provide their separate seams.
+local function observeVerifiedArrival(self,r,now)
+ if r.Kind~=nil or r.Phase~="OpenDestination" or type(self.IO.NotifyVerifiedDestinationOpened)~="function" or type(self.Driver.ReadVerifiedDestinationOpening)~="function" then return end
+ local state=r.ArrivalPresentation
+ if not state then state={Started=now,NextProbe=now,Sent={}};r.ArrivalPresentation=state end
+ if state.Done or now-state.Started>5 or now<state.NextProbe then return end
+ state.NextProbe=now+.2
+ local any=false;for _,actor in ipairs(r.Actors) do if not state.Sent[actor] and self.ByActor[actor]==r and r.Ready[actor]==true then any=true;break end end
+ if not any then state.Done=true;return end
+ local ok,s=call(self.Driver,"ReadVerifiedDestinationOpening",r)
+ if not ok or not sampleValid(r,s) or s.CurrentLeaseAuthorized~=true or s.DestinationStillPermitted~=true
+  or s.ActualDestinationDoorOpenVerified~=true or s.ActualDestinationDockVerified~=true
+  or s.ActualDestinationDoorwayProtectedVerified~=true or not dockOK(s,r.Target,r.DestinationZoneId,r.DestinationDockY)
+  or type(s.ActualPresentActors)~="table" or r.Phase~="OpenDestination" or self.Rides[r.Lease.PlotId]~=r
+  or leaseKey(r.Lease)~=r.LeaseKey or not validFloor(r.Origin) or not validFloor(r.Target) or r.Origin==r.Target then return end
+ for _,actor in ipairs(r.Actors) do
+  -- Retain exact per-ride identity. No receipt for a disconnected/absent
+  -- rider. Mark before transport to prevent double sound even if send fails.
+  if r.Phase=="OpenDestination" and self.Rides[r.Lease.PlotId]==r and leaseKey(r.Lease)==r.LeaseKey and not state.Sent[actor] and self.ByActor[actor]==r and r.Ready[actor]==true then
+   if s.ActualPresentActors[actor]==true then
+    state.Sent[actor]=true
+    local receipt={ActorId=actor,Token=r.Token,LeaseKey=r.LeaseKey,OriginFloorId=r.Origin,DestinationFloorId=r.Target,Phase="OpenDestination",ActualDestinationDoorOpenVerified=true,ActualDestinationDockVerified=true,ReturnOrLobby=false}
+    call(self.IO,"NotifyVerifiedDestinationOpened",actor,receipt)
+   elseif s.ActualPresentActors[actor]==false then state.Sent[actor]=true end
+  end
+ end
+end
 local function releasedActors(r,s)
  local safe=type(s.ActualExitedOrRemoved)=="table" and s.ActualExitedOrRemoved or {}
  for _,id in ipairs(r.Actors) do if safe[id]~=true then return false end end
@@ -192,6 +224,8 @@ function Server:Tick(now)
     if truth(self.Driver,"OpenVerifiedReturn",r,r.Origin) then r.Phase="OpenOrigin";hideAll(self,r) end
    end
   end
+  -- Ordered before CancelWarm; never required for safe resource release.
+  observeVerifiedArrival(self,r,now)
   -- Even cancellation/disconnection cannot drop the old cab/landing lease
   -- until authoritative actual exit OR actor removal of every rider, at a
   -- physically safe dock/refuge. Never infer exit from absence of client.

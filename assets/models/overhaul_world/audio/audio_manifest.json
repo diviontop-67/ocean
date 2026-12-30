@@ -2,7 +2,7 @@
   "Version": "1.2",
   "Status": "Selected78CueEffects_LocalSourceOnly",
   "Generator": "source/build_sfx_refit.py",
-  "License": "Original procedural sound effects, plus two selected nonmusical NOAA-only US federal public-domain natural whale-call derivatives; exact recording credits, source SHA and edits in source/audio_sources/noaa_whale/PROVENANCE.json. No music in this SFX bank, no NOAA endorsement.",
+  "License": "Original procedural nonmusical SFX; the existing NOAA public-domain natural whale DeepSignal derivative remains selected, and Miremaw TellWarning is the game-owner-provided original call excerpt. Prior NOAA warning, exact source credits and original selected audio manifest are preserved. No music or NOAA endorsement. Five further owner-authorized original nonmusical SFX generated under ElevenLabs free plan; noncommercial use only, title attribution elevenlabs.io required, see source/audio_sources/elevenlabs_owner_sfx/PROVENANCE.json and source/audio_sources/elevenlabs_giant_sfx/PROVENANCE.json. No music added.",
   "SampleRate": 48000,
   "RetiredCues": [
     "Sub.EngineGuppyLoop",
@@ -27,8 +27,10 @@
   "UserAcceptance": {
     "Direction": "User authorized final selection based on context and judgment",
     "RewardUI": "Selected seven tasteful pop variants; five baseline retained",
-    "BossCalls": "User-liked real whale A direction, refined earlier louder assertive shout; distant natural response",
-    "Music": "separate exact explicitly approved lower theme"
+    "BossCalls": "Owner supplied and authorized original Miremaw call; timing-compatible warning excerpt selected for source, full owner call and prior approved NOAA warning preserved, existing DeepSignal unchanged.",
+    "Music": "separate exact explicitly approved lower theme",
+    "OwnerGalleryAndLiftSFX": "Owner-authorized noncommercial ElevenLabs source use; exact decoded/master proof, distinct confirmed-event cue roles, source only; native import and playback unverified.",
+    "OwnerLargeWildlifeSFX": "Owner-authorized noncommercial ElevenLabs generic large-creature noncombat presentation sources only; no actual species call, hidden creature, attack, hit or warning claim; existing Miremaw cues preserved; native import unverified."
   },
   "Cues": {
     "Sonar.Ping": {
@@ -1100,15 +1102,15 @@
       "Duration": 2.1,
       "Loop": false,
       "PeakDbFS": -4.0,
-      "RmsDbFS": -12.77,
+      "RmsDbFS": -15.54,
       "SeamSamples": null,
       "Bytes": 201644,
-      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "SHA256": "2005a2a8f403ef7fda65b71a7856c78ec00458101ff7263bfc5319ae7fc33c5d",
       "RobloxSoundId": null,
       "TemplateName": "Miremaw_TellWarning",
-      "Source": "source/build_miremaw_approved.py",
-      "Purpose": "User-liked real NOAA whale A bellow, refined assertive earlier attack body, deeper natural lower layer, slightly louder",
-      "SourceProvenance": "source/audio_sources/noaa_whale/PROVENANCE.json"
+      "Source": "source/build_owner_miremaw.py",
+      "Purpose": "Owner-provided actual Miremaw sound, timing-compatible warning excerpt of the original bellow; 1.70s source body with short fades, original full 8.00s preserved as alternate",
+      "SourceProvenance": "source/audio_sources/owner_miremaw/PROVENANCE.json"
     },
     "Miremaw.DeepSignal": {
       "File": "Miremaw_DeepSignal.wav",
@@ -1124,6 +1126,91 @@
       "Source": "source/build_miremaw_approved.py",
       "Purpose": "Same user-auditioned natural low whale distant presence",
       "SourceProvenance": "source/audio_sources/noaa_whale/PROVENANCE.json"
+    },
+    "Aquarium.GalleryBubbles": {
+      "File": "Aquarium_Gallery_Bubbles_elevenlabs.io.wav",
+      "Duration": 6.0,
+      "Loop": false,
+      "PeakDbFS": -14.77,
+      "RmsDbFS": -34.0,
+      "SeamSamples": null,
+      "Bytes": 576044,
+      "SHA256": "f7ba83bf87562a1708d42852fa03f8a5fc291057300f7d03a92dd5e04fe03066",
+      "RobloxSoundId": null,
+      "TemplateName": "Aquarium_GalleryBubbles",
+      "Source": "source/build_owner_elevenlabs_sfx.py",
+      "SourceProvenance": "source/audio_sources/elevenlabs_owner_sfx/PROVENANCE.json",
+      "DistributionTitle": "Aquarium Gallery Bubbles elevenlabs.io",
+      "License": "ElevenLabs free plan, noncommercial only, title attribution elevenlabs.io required",
+      "Purpose": "Quiet nonlooping existing Habitat true streamed wet-reveal accent; not continuous aquarium ambience, never replaces the exact existing regional water bed."
+    },
+    "Lift.Arrival": {
+      "File": "Lift_Arrival_Chime_elevenlabs.io.wav",
+      "Duration": 1.28,
+      "Loop": false,
+      "PeakDbFS": -12.0,
+      "RmsDbFS": -28.92,
+      "SeamSamples": null,
+      "Bytes": 122924,
+      "SHA256": "b9584265b93e8ff9ee076ab7c262086f63a26df526b9fdba27bd50e1724c5f49",
+      "RobloxSoundId": null,
+      "TemplateName": "Lift_Arrival",
+      "Source": "source/build_owner_elevenlabs_sfx.py",
+      "SourceProvenance": "source/audio_sources/elevenlabs_owner_sfx/PROVENANCE.json",
+      "DistributionTitle": "Lift Arrival Chime elevenlabs.io",
+      "License": "ElevenLabs free plan, noncommercial only, title attribution elevenlabs.io required",
+      "Purpose": "Single restrained chime only on authenticated actual destination dock-and-door-open completion for that passenger; not click, ETA, loading hide, rollback or lobby."
+    },
+    "Wildlife.LargeDistantCall": {
+      "File": "Giant_Fish_Distant_Call_elevenlabs.io.wav",
+      "Duration": 4.0,
+      "Loop": false,
+      "PeakDbFS": -12.5,
+      "RmsDbFS": -25.96,
+      "SeamSamples": null,
+      "Bytes": 384044,
+      "SHA256": "095a738775c7ccf1a6c27089ba0f8d187071079b89e09cc8f5d1cbe61518d5a1",
+      "RobloxSoundId": null,
+      "TemplateName": "Wildlife_LargeDistantCall",
+      "Source": "source/build_owner_elevenlabs_giant_sfx.py",
+      "SourceProvenance": "source/audio_sources/elevenlabs_giant_sfx/PROVENANCE.json",
+      "DistributionTitle": "Giant Fish Distant Call elevenlabs.io",
+      "License": "ElevenLabs free plan, noncommercial only, title attribution elevenlabs.io required",
+      "Purpose": "Fictional distant large-creature noncombat vocal-style ambience from an actual already-visible approved encounter presentation, only if its authored presentation explicitly supports this ambient call. Never warning, targeting, hidden-location signal or biological species-call claim."
+    },
+    "Wildlife.LargeCloseBreath": {
+      "File": "Giant_Fish_Close_Breath_elevenlabs.io.wav",
+      "Duration": 2.48,
+      "Loop": false,
+      "PeakDbFS": -13.0,
+      "RmsDbFS": -29.76,
+      "SeamSamples": null,
+      "Bytes": 238124,
+      "SHA256": "400d5cf67d1379a977d579ab03be7de78e93fc2343850dd7a7bb895683705fd3",
+      "RobloxSoundId": null,
+      "TemplateName": "Wildlife_LargeCloseBreath",
+      "Source": "source/build_owner_elevenlabs_giant_sfx.py",
+      "SourceProvenance": "source/audio_sources/elevenlabs_giant_sfx/PROVENANCE.json",
+      "DistributionTitle": "Giant Fish Close Breath elevenlabs.io",
+      "License": "ElevenLabs free plan, noncommercial only, title attribution elevenlabs.io required",
+      "Purpose": "Fictional close breath noncombat ambience only from a verified actual visible authored air-breathing large-creature surface exhale presentation; never underwater engine, health or attack."
+    },
+    "Wildlife.LargePassingWater": {
+      "File": "Giant_Fish_Passing_Water_elevenlabs.io.wav",
+      "Duration": 3.48,
+      "Loop": false,
+      "PeakDbFS": -12.0,
+      "RmsDbFS": -33.89,
+      "SeamSamples": null,
+      "Bytes": 334124,
+      "SHA256": "7e5087bbe3ae546ba51a99b53de386651b7e015ffd1d49572359f868a7d9ad0b",
+      "RobloxSoundId": null,
+      "TemplateName": "Wildlife_LargePassingWater",
+      "Source": "source/build_owner_elevenlabs_giant_sfx.py",
+      "SourceProvenance": "source/audio_sources/elevenlabs_giant_sfx/PROVENANCE.json",
+      "DistributionTitle": "Giant Fish Passing Water elevenlabs.io",
+      "License": "ElevenLabs free plan, noncommercial only, title attribution elevenlabs.io required",
+      "Purpose": "Noncombat large creature water passage ambience only from its verified actual visible swimming presentation, never movement authority, target, weapon, hit, warning or proximity detector."
     }
   }
 }

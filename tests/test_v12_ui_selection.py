@@ -295,10 +295,15 @@ def tree_digest(paths):
     h = hashlib.sha256()
     count = total = 0
     for p in sorted(paths, key=lambda item: item.relative_to(ROOT).as_posix()):
-        data = p.read_bytes()
-        h.update(p.relative_to(ROOT).as_posix().encode() + b'\0' + digest(data).encode() + b'\n')
+        data = p.read_bytes();name=p.relative_to(ROOT).as_posix();sha,size=digest(data),len(data)
+        if name.startswith('assets/'):
+            sha,size=runtime.predecessor(RUNTIME_ROWS,name,sha,size)
+            if sha is None:
+                assert name in runtime.NEW_ASSET
+                continue
+        h.update(name.encode() + b'\0' + sha.encode() + b'\n')
         count += 1
-        total += len(data)
+        total += size
     return count, total, h.hexdigest()
 
 
@@ -1124,8 +1129,11 @@ ART13_ROPE_PROOF_PATH='art/ocean_checkpoint_13/ocean_import_readiness/Independen
 ART13_OWNER_MANIFESTS={'art/ocean_checkpoint_13/deep_sea_specialty/DEEP_SEA_SIX_ACTUAL_SOURCE_DELIVERY_MANIFEST.json': '772cdc0cad99e887a577aed77dc10d40cb8fdcd2906e2674d26369af4ff015d5', 'art/ocean_checkpoint_13/open_ocean_fish_helm/reports/HELM_MARINE_FISH_FINAL_DELIVERY_MANIFEST.json': '4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e', 'art/ocean_checkpoint_13/open_ocean_fish_helm_repo_safe/HELM_MARINE_REPO_SAFE_TRANSFER_189.json': '84d9149cd421e8ba65edd203bcfdb7b82e6a1e93ac8a3c3939345f68dc0d97c3'}
 ART13_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_13_SUCCESSOR_MANIFEST.json').read_text())
 
-from helpers import creature_visual_successor as runtime
+from helpers import owner_benign_media_successor as runtime
 RUNTIME_ROWS = runtime.read_successor(ROOT)
+from helpers import owner_audio_media_successor as owner_media
+OWNER_MEDIA_DOC, OWNER_MEDIA_ROWS = owner_media.read_successor(ROOT)
+assert all(RUNTIME_ROWS[name] == row for name,row in OWNER_MEDIA_ROWS.items())
 
 
 def art13_verify_deltas(doc,override=None):
@@ -1619,7 +1627,7 @@ def art09_tree(paths,construction_preimage=False,multi_preimage=False,*,live=Fal
         if not live:
             sha,n=runtime.predecessor(RUNTIME_ROWS,name,sha,n)
             if sha is None:
-                assert name in runtime.NEW_SOURCE
+                assert name in runtime.NEW_SOURCE or name in runtime.NEW_ASSET
                 continue
         if (construction_preimage or multi_preimage)and name in MULTI_ROWS:
             row=MULTI_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
@@ -2373,6 +2381,11 @@ assert ui['ProtectedSourceTree'] == {'Files':82, 'Bytes':1836462, 'SHA256':PROTE
 all_assets = [p for p in (ROOT / 'assets').rglob('*') if p.is_file()
           and not ('__pycache__' in p.parts and p.suffix == '.pyc')]
 # Authoritative predecessor tree remains exact; new add-only approved extension files are separately pinned.
+owner_additions=[p for p in all_assets if p.relative_to(ROOT).as_posix() in runtime.NEW_ASSET]
+assert {p.relative_to(ROOT).as_posix() for p in owner_additions} == runtime.NEW_ASSET
+for p in owner_additions:
+    data=p.read_bytes();assert runtime.predecessor(RUNTIME_ROWS,p.relative_to(ROOT).as_posix(),digest(data),len(data))==(None,None)
+all_assets=[p for p in all_assets if p not in owner_additions]
 assert {p.relative_to(ROOT).as_posix() for p in all_assets if p.relative_to(ROOT).as_posix() in EXPECTED_ADMISSION_ASSETS}==EXPECTED_ADMISSION_ASSETS
 all_assets=[p for p in all_assets if p.relative_to(ROOT).as_posix() not in EXPECTED_ADMISSION_ASSETS]
 assets=[p for p in all_assets if p.relative_to(ROOT).as_posix() not in EXPECTED_STYLE_B_ASSETS]

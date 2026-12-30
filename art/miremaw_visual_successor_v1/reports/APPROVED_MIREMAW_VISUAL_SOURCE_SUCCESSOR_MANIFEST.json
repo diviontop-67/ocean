@@ -1,0 +1,61 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "OwnerVisualApprovalConfirmed": true,
+  "NativeAssetIds": null,
+  "PoseSourceScope": "Historical source visual sampler arrays exactly preserved; no new runtime trigger, attack logic, controls, physics, collision or behavior.",
+  "PreviousOriginalSourceRemainsUnchanged": true,
+  "ApprovedOriginalVisualSourceRows": [
+    {
+      "Tier": "Near",
+      "OriginalPriorRawRepositoryPath": "art/ocean_checkpoint_02/creatures/Creature_Miremaw_A/Creature_Miremaw_A.glb",
+      "OriginalPriorRawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "ApprovedNewVisualSourceRepositoryPath": "art/miremaw_visual_successor_v1/raw/Miremaw_OriginalVisual_Near.glb",
+      "ApprovedNewVisualSourceSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "Bytes": 7291584,
+      "Triangles": 17284,
+      "TextureDimensions": [
+        2048,
+        2048
+      ],
+      "HistoricalSourcePoseArraysByteExact": true,
+      "OriginalRigBindByteExact": true
+    },
+    {
+      "Tier": "LOD1",
+      "OriginalPriorRawRepositoryPath": "art/ocean_checkpoint_02/creatures/Creature_Miremaw_A/Creature_Miremaw_A_LOD1.glb",
+      "OriginalPriorRawSHA256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+      "ApprovedNewVisualSourceRepositoryPath": "art/miremaw_visual_successor_v1/raw/Miremaw_OriginalVisual_LOD1.glb",
+      "ApprovedNewVisualSourceSHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "Bytes": 2695156,
+      "Triangles": 9170,
+      "TextureDimensions": [
+        1024,
+        1024
+      ],
+      "HistoricalSourcePoseArraysByteExact": true,
+      "OriginalRigBindByteExact": true
+    },
+    {
+      "Tier": "LOD2",
+      "OriginalPriorRawRepositoryPath": "art/ocean_checkpoint_02/creatures/Creature_Miremaw_A/Creature_Miremaw_A_LOD2.glb",
+      "OriginalPriorRawSHA256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+      "ApprovedNewVisualSourceRepositoryPath": "art/miremaw_visual_successor_v1/raw/Miremaw_OriginalVisual_LOD2.glb",
+      "ApprovedNewVisualSourceSHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "Bytes": 1008192,
+      "Triangles": 3886,
+      "TextureDimensions": [
+        512,
+        512
+      ],
+      "HistoricalSourcePoseArraysByteExact": true,
+      "OriginalRigBindByteExact": true
+    }
+  ],
+  "EditableSourceRepositoryPath": "art/miremaw_visual_successor_v1/source/MIREMAW_ORIGINAL_EDITABLE_VISUAL_SOURCE.blend",
+  "EditableSourceSHA256": "4d93512b5f40a3fcebbdad094eb4d3fa9f60a204d7bf9d439de345e1c5928148",
+  "IndependentActualRawQASHA256": "b2dde9f3767cbe2682a5b34f00b2398c82bf68e2256fe9c45f4e688477b21238",
+  "ActualGroupedReviewSHA256": "528895ad134b39cff74e3e39292a6b7702c9708097a65ce3a3bd3572cf9062e6",
+  "NoNativeOrRuntimeMapping": true
+}

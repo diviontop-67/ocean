@@ -1,0 +1,1 @@
+Original audio generated using ElevenLabs free plan. Noncommercial use only. Sound effect titles include elevenlabs.io; music title includes Eleven Music. No API keys stored in this folder. Generated with owner authorization from one free account only. Source audition files, not yet verified or imported.

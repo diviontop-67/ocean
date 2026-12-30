@@ -14,7 +14,7 @@ for id=1,6 do
  end
  local m=U.new(id);m:setSession('benchmark');m.Private=p;m.Vehicle={Phase='Docked'}
  m.Context={NearMerchantId='FrameDealer'};m.MerchantClock=0
- m.Merchant={WorldSessionId='benchmark',Generation=1,PlotId=p.PlotId,NearMerchantId='FrameDealer',ActiveMerchantId='FrameDealer',MerchantExpiresAt=100,Accepted=true}
+ assert(m:merchantState({WorldSessionId='benchmark',OwnerUserId=id,Generation=1,PlotId=p.PlotId,Revision=1,NearMerchantId='FrameDealer',ActiveMerchantId='FrameDealer',MerchantExpiresAt=100,Accepted=true},0))
  profiles[id]=m
 end
 local filters={Search='pebble'}

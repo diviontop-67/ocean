@@ -42,7 +42,9 @@ if refit:
     retired={'Sub.EngineLoop','Sub.EngineGuppyLoop','Sub.EngineMantaLoop','Sub.EngineTortoiseLoop','Sub.EngineKrakenLoop','Sub.HullCurrentLoop','Sub.Thruster'}
     pending=set(M.get('PendingCues',[]))
     check(not retired.intersection(C) and set(M.get('RetiredCues',[])) == retired, 'quiet refit explicitly retired all engine and drive cues')
-    check((not pending and len(C)==78) or (opts.allow_pending and pending=={'Miremaw.TellWarning','Miremaw.DeepSignal'} and len(C)==76), 'complete accepted refit or explicitly pending isolated candidate')
+    new_owner_sfx={'Aquarium.GalleryBubbles':'Aquarium_Gallery_Bubbles_elevenlabs.io.wav','Lift.Arrival':'Lift_Arrival_Chime_elevenlabs.io.wav','Wildlife.LargeDistantCall':'Giant_Fish_Distant_Call_elevenlabs.io.wav','Wildlife.LargeCloseBreath':'Giant_Fish_Close_Breath_elevenlabs.io.wav','Wildlife.LargePassingWater':'Giant_Fish_Passing_Water_elevenlabs.io.wav'}
+    new_present=set(C)&set(new_owner_sfx)
+    check((not pending and (len(C)==78 and not new_present or len(C)==83 and new_present==set(new_owner_sfx))) or (opts.allow_pending and pending=={'Miremaw.TellWarning','Miremaw.DeepSignal'} and len(C)==76), 'complete accepted refit or explicitly pending isolated candidate')
     check(all('Ability.'+k in C for k in ('SteadyGrip','FlashSnap','WideSweep','AnchorLock')) and 'Vehicle.CurrentStress' in C, 'real ability/current warning authored cues')
 else:
     # Historical rejected draft: binary/source integrity only, NOT approval.
@@ -58,7 +60,10 @@ sizes = 0
 supp = set()
 for key, r in C.items():
     check(r['TemplateName'] == key.replace('.', '_'), key + ' template key')
-    check(r['File'] == r['TemplateName'] + '.wav', key + ' basename')
+    expected_name=new_owner_sfx[key] if refit and key in new_owner_sfx else r['TemplateName'] + '.wav'
+    check(r['File'] == expected_name, key + ' basename')
+    if refit and key in new_owner_sfx:
+        check('elevenlabs.io' in r['DistributionTitle'] and 'noncommercial' in r['License'],key+' exact required free-plan attribution')
     f = AUDIO / r['File']
     check(f.resolve().parent == AUDIO.resolve() and f.is_file(), key + ' local file')
     raw = f.read_bytes()

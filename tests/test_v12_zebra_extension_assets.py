@@ -39,7 +39,22 @@ for key,row in manifest["Cues"].items():
 # Independent normalized power spectrum signatures, no duplicate final sounds.
 assert len({row["SHA256"] for row in manifest["Cues"].values()})==2
 assert 0<manifest["Cues"]["Fish.ZebraTell"]["Duration"]<=.9 and 0<manifest["Cues"]["Fish.ZebraFlee"]["Duration"]<=.7
-assert len(json.loads((ROOT/"assets/models/overhaul_world/audio/audio_manifest.json").read_text())["Cues"])==78
+# Preserve the exact selected historical bank while separately validating the
+# owner-authorized source-only media successor. The zebra extension remains
+# independent and all original artwork, native-status and source-SFX guards stay.
+from helpers import owner_audio_media_successor as owner_media
+_,owner_media_rows=owner_media.read_successor(ROOT)
+main_bank_path="assets/models/overhaul_world/audio/audio_manifest.json"
+main_bank_row=owner_media_rows[main_bank_path]
+current_bank=(ROOT/main_bank_path).read_bytes()
+archived_bank=(ROOT/"assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/audio_manifest.json").read_bytes()
+assert owner_media.measured(archived_bank)==(main_bank_row["BaseSHA256"],main_bank_row["BaseBytes"])
+assert owner_media.measured(current_bank)==(main_bank_row["SHA256"],main_bank_row["Bytes"])
+historical_cues=json.loads(archived_bank)["Cues"];current_cues=json.loads(current_bank)["Cues"]
+assert len(historical_cues)==78 and len(current_cues)==83
+assert set(current_cues)-set(historical_cues)=={"Aquarium.GalleryBubbles","Lift.Arrival","Wildlife.LargeDistantCall","Wildlife.LargeCloseBreath","Wildlife.LargePassingWater"}
+assert all(current_cues[k]==v for k,v in historical_cues.items() if k!="Miremaw.TellWarning")
+assert set(manifest["Cues"]).isdisjoint(current_cues)
 zproof=json.loads((ROOT/"docs/overhaul/ZEBRA_ART_RUNTIME_POSE_PROOF.json").read_text())
 assert zproof["SourceSHA256"]==sha(ROOT/"src/subcapture/CreatureMotion.luau") and not zproof["NativeStudioVerified"] and sum(v["Poses"] for v in zproof["Variants"])==960
 assert max(v["MaxFullSphereRadius"] for v in zproof["Variants"])<math.hypot(1.7,2.2)

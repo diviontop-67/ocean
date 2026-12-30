@@ -1,0 +1,152 @@
+{
+  "SourceOnly": true,
+  "NativeActivationAllowed": false,
+  "OwnerAuthorizedUseForMiremaw": true,
+  "SourceAttribution": "Game owner supplied this original MP3 and authorized use as Miremaw sound. No external recording fetched for this derivative. Existing NOAA credits remain preserved separately.",
+  "OriginalMP3": {
+    "File": "miremaw.mp3",
+    "SHA256": "5a7b062f22cee9216e0c4dd43a38b5bbaa8c15e0745583789da36df30b7ea0ea",
+    "Bytes": 193581
+  },
+  "ExactDecodedPCM": {
+    "File": "decoded_stereo_48000_f32le.pcm",
+    "SHA256": "d78ac7472911fa983e5b58a690cf00a2759f7bbbc1f30ffaa58b477716e61b66",
+    "Bytes": 3072000,
+    "Frames": 384000,
+    "SampleRate": 48000,
+    "Channels": 2,
+    "SampleFormat": "float32 little endian, interleaved stereo",
+    "DecodeTool": "Exact FFmpeg source decode retained to avoid decoder-version differences"
+  },
+  "MasteringMethod": "Exact FFmpeg 48k stereo decode -> equal L/R arithmetic mean -> mean DC removal -> half-cosine edge fades -> scalar peak normalization -4dBFS -> exact silence padding if required -> PCM 16-bit mono. No pitch/time changes, synthetic elements, EQ or compression.",
+  "WarningCandidate": {
+    "File": "assets/models/overhaul_world/audio/Miremaw_TellWarning.wav",
+    "Bytes": 201644,
+    "SHA256": "2005a2a8f403ef7fda65b71a7856c78ec00458101ff7263bfc5319ae7fc33c5d",
+    "ActualSourceIntervalSeconds": [
+      3.3,
+      5.0
+    ],
+    "ActualSourceFrameInterval": [
+      158400,
+      240000
+    ],
+    "FadeInSeconds": 0.04,
+    "FadeOutSeconds": 0.18,
+    "LinearGain": 0.931958306474153,
+    "SilencePadSamples": 19200,
+    "ActualMeasurements": {
+      "Samples": 100800,
+      "Duration": 2.1,
+      "ChannelCount": 1,
+      "SampleRate": 48000,
+      "SampleWidthBytes": 2,
+      "PeakDbFS": -3.9998232583422926,
+      "RmsDbFS": -15.542914220389362,
+      "DC": 1.7467002467154862e-05,
+      "EndpointSamples": [
+        0,
+        0
+      ],
+      "EnergyBelow200HzFraction": 0.8745242311577831,
+      "Energy200To6500HzFraction": 0.12547561716643338,
+      "SpectralCentroidHz": 170.9187773053703,
+      "EnergyAfter1p76Fraction": 0.0
+    }
+  },
+  "LongCallAlternate": {
+    "File": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/Miremaw_Owner_LongCall_8s.wav",
+    "Bytes": 768044,
+    "SHA256": "1aefa5c769a42db2c51a5c3c2940296247d0f17929d2268dc947a01e1e9fd137",
+    "ActualSourceIntervalSeconds": [
+      0,
+      8
+    ],
+    "ActualSourceFrameInterval": [
+      0,
+      384000
+    ],
+    "FadeInSeconds": 0.025,
+    "FadeOutSeconds": 0.1,
+    "LinearGain": 0.9318716514428298,
+    "SilencePadSamples": 0,
+    "ActualMeasurements": {
+      "Samples": 384000,
+      "Duration": 8.0,
+      "ChannelCount": 1,
+      "SampleRate": 48000,
+      "SampleWidthBytes": 2,
+      "PeakDbFS": -3.9998232583422926,
+      "RmsDbFS": -19.716323529550372,
+      "DC": 4.458563493779192e-08,
+      "EndpointSamples": [
+        0,
+        0
+      ],
+      "EnergyBelow200HzFraction": 0.8475706640207458,
+      "Energy200To6500HzFraction": 0.15242918805979191,
+      "SpectralCentroidHz": 169.92911353433405,
+      "EnergyAfter1p76Fraction": 0.9996721746033259
+    }
+  },
+  "PreviousApprovedNOAAExact": {
+    "Warning": {
+      "ArchivedFile": "prior_approved/Miremaw_TellWarning.wav",
+      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "Bytes": 201644,
+      "OriginalCue": {
+        "File": "Miremaw_TellWarning.wav",
+        "Duration": 2.1,
+        "Loop": false,
+        "PeakDbFS": -4.0,
+        "RmsDbFS": -12.77,
+        "SeamSamples": null,
+        "Bytes": 201644,
+        "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+        "RobloxSoundId": null,
+        "TemplateName": "Miremaw_TellWarning",
+        "Source": "source/build_miremaw_approved.py",
+        "Purpose": "User-liked real NOAA whale A bellow, refined assertive earlier attack body, deeper natural lower layer, slightly louder",
+        "SourceProvenance": "source/audio_sources/noaa_whale/PROVENANCE.json"
+      }
+    },
+    "DeepSignal": {
+      "CurrentFile": "assets/models/overhaul_world/audio/Miremaw_DeepSignal.wav",
+      "SHA256": "636a8db14239c5f45807453245294421b4d30d2b0d72f975c59543a7b9ff1a4e",
+      "Bytes": 254444,
+      "OriginalCue": {
+        "File": "Miremaw_DeepSignal.wav",
+        "Duration": 2.65,
+        "Loop": false,
+        "PeakDbFS": -7.0,
+        "RmsDbFS": -16.85,
+        "SeamSamples": null,
+        "Bytes": 254444,
+        "SHA256": "636a8db14239c5f45807453245294421b4d30d2b0d72f975c59543a7b9ff1a4e",
+        "RobloxSoundId": null,
+        "TemplateName": "Miremaw_DeepSignal",
+        "Source": "source/build_miremaw_approved.py",
+        "Purpose": "Same user-auditioned natural low whale distant presence",
+        "SourceProvenance": "source/audio_sources/noaa_whale/PROVENANCE.json"
+      },
+      "Unchanged": true
+    },
+    "AudioManifest": {
+      "ArchivedFile": "prior_approved/audio_manifest.json",
+      "SHA256": "4adfc6abe3db51eaff2f288d45ed4235d7f5709b7b224bfa762db630707f4fdc",
+      "Bytes": 42999
+    },
+    "NOAARawProvenance": {
+      "File": "assets/models/overhaul_world/source/audio_sources/noaa_whale/PROVENANCE.json",
+      "SHA256": "c7e66b99046230ba983e2350c0ab71702d5811771d6debf336d9226e8a30497d"
+    },
+    "HistoricalSelectionManifest": {
+      "File": "docs/overhaul/AUDIO_SELECTION_MANIFEST.json",
+      "SHA256": "5cf0eb72394ef836d370fc6d1d038622d3d84942c730222c64a5ea020de1e72e"
+    }
+  },
+  "AudibleListeningVerified": false,
+  "AuditionAvailable": true,
+  "NoGameplayOrTimingChange": true,
+  "NoNativeSoundId": true
+}

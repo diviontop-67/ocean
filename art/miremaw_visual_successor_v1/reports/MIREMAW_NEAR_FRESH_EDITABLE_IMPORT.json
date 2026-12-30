@@ -1,0 +1,73 @@
+{
+  "SourceRawSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+  "SourceOnly": true,
+  "GameplayActivated": false,
+  "NativeStudioVerified": false,
+  "EditableMasterSHA256": "4d93512b5f40a3fcebbdad094eb4d3fa9f60a204d7bf9d439de345e1c5928148",
+  "FreshImportedArmatureBones": 18,
+  "FreshImportedActualMeshes": [
+    {
+      "Name": "Creature_Miremaw_A_Body",
+      "Triangles": 5328,
+      "Vertices": 2740,
+      "ActualBoundsBlenderXYZ": [
+        [
+          -25.350000381469727,
+          -9.430000305175781,
+          -6.993765354156494
+        ],
+        [
+          30.040000915527344,
+          9.430000305175781,
+          7.980000019073486
+        ]
+      ],
+      "Materials": [
+        "Miremaw_Original_LivingNavySkin_Atlas"
+      ]
+    },
+    {
+      "Name": "Creature_Miremaw_A_Details",
+      "Triangles": 11956,
+      "Vertices": 15179,
+      "ActualBoundsBlenderXYZ": [
+        [
+          -30.0,
+          -10.18868637084961,
+          -8.699999809265137
+        ],
+        [
+          29.650009155273438,
+          10.188685417175293,
+          9.550000190734863
+        ]
+      ],
+      "Materials": [
+        "Miremaw_Original_LivingNavySkin_Atlas"
+      ]
+    }
+  ],
+  "FreshImportedPackedImages": [
+    {
+      "Name": "OriginalNavyAlbedo",
+      "Size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "Name": "OriginalReliefNormal",
+      "Size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "Name": "OriginalRoughnessMetallic",
+      "Size": [
+        2048,
+        2048
+      ]
+    }
+  ]
+}

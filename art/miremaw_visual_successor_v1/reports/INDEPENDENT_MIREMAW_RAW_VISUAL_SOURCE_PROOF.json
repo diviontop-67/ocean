@@ -1,0 +1,155 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "ExactRawRows": [
+    {
+      "Tier": "Near",
+      "OriginalRawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "ActualRawSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "ExactOriginalNodeHierarchyAndInverseBind": true,
+      "ExactHistoricalVisualPoseArrays": true,
+      "ActualVisualKeyArraySamples": 12432,
+      "ActualTriangles": 17284,
+      "ActualVertices": 17919,
+      "MaxIndividualMeshTriangles": 11956,
+      "MinActualTriangleArea": 3.626346662954916e-05,
+      "WeldedConnectedSurfaceComponents": 143,
+      "WeldedTopologyIssueCount": 0,
+      "WeldedTopologyExamples": [],
+      "MaxSkinWeightNormalizationError": 5.960464477539063e-08,
+      "ActualBounds": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.188685417175293
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.188685417175293
+        ]
+      ],
+      "MaterialEmbeddedTextureImages": [
+        {
+          "SHA256": "1ebcd93ff9cd5b5b9c9fd136b016115a9d0fd6a60a85b633498b31003adb7d93",
+          "Width": 2048,
+          "Height": 2048,
+          "Mode": "RGB"
+        },
+        {
+          "SHA256": "bd1980f092fcac5ecc23183e8467fa284cfc0e6622baab10dce1b5e2163f64ba",
+          "Width": 2048,
+          "Height": 2048,
+          "Mode": "RGB"
+        },
+        {
+          "SHA256": "6aaf7c38c72381067327e267038848ee03fd4920ebc0b614e2ca679c945686dc",
+          "Width": 2048,
+          "Height": 2048,
+          "Mode": "RGB"
+        }
+      ],
+      "Pass": true
+    },
+    {
+      "Tier": "LOD1",
+      "OriginalRawSHA256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+      "ActualRawSHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "ExactOriginalNodeHierarchyAndInverseBind": true,
+      "ExactHistoricalVisualPoseArrays": true,
+      "ActualVisualKeyArraySamples": 12432,
+      "ActualTriangles": 9170,
+      "ActualVertices": 11133,
+      "MaxIndividualMeshTriangles": 6818,
+      "MinActualTriangleArea": 0.000231374365561976,
+      "WeldedConnectedSurfaceComponents": 100,
+      "WeldedTopologyIssueCount": 0,
+      "WeldedTopologyExamples": [],
+      "MaxSkinWeightNormalizationError": 5.960464477539063e-08,
+      "ActualBounds": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.182596206665039
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.182596206665039
+        ]
+      ],
+      "MaterialEmbeddedTextureImages": [
+        {
+          "SHA256": "0d48326174d00b5fa93e3fc8d4479e5b45ef9e89f7ce129cf1ae0c884bee01a8",
+          "Width": 1024,
+          "Height": 1024,
+          "Mode": "RGB"
+        },
+        {
+          "SHA256": "2716d606df03ab082a10c2476ed8a0ea08de9fb008036c65aebcaaedbb3060c5",
+          "Width": 1024,
+          "Height": 1024,
+          "Mode": "RGB"
+        },
+        {
+          "SHA256": "ba48369e7a550c1f70c6467bbec539f061ebe67e3f6367cc45d2bcde689fe302",
+          "Width": 1024,
+          "Height": 1024,
+          "Mode": "RGB"
+        }
+      ],
+      "Pass": true
+    },
+    {
+      "Tier": "LOD2",
+      "OriginalRawSHA256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+      "ActualRawSHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "ExactOriginalNodeHierarchyAndInverseBind": true,
+      "ExactHistoricalVisualPoseArrays": true,
+      "ActualVisualKeyArraySamples": 12432,
+      "ActualTriangles": 3886,
+      "ActualVertices": 4619,
+      "MaxIndividualMeshTriangles": 2830,
+      "MinActualTriangleArea": 0.00014113378318825198,
+      "WeldedConnectedSurfaceComponents": 47,
+      "WeldedTopologyIssueCount": 0,
+      "WeldedTopologyExamples": [],
+      "MaxSkinWeightNormalizationError": 5.960464477539063e-08,
+      "ActualBounds": [
+        [
+          -30.0,
+          -8.699999809265137,
+          -10.195080757141113
+        ],
+        [
+          30.040000915527344,
+          9.550000190734863,
+          10.195080757141113
+        ]
+      ],
+      "MaterialEmbeddedTextureImages": [
+        {
+          "SHA256": "4c1135ec13658c46bbf7e163c383270695027f51c1d88ee12520a201915647f2",
+          "Width": 512,
+          "Height": 512,
+          "Mode": "RGB"
+        },
+        {
+          "SHA256": "27bc677536134715205c3e3fb22a71132a06578ed6c7229e64edbd0f6bc0a9db",
+          "Width": 512,
+          "Height": 512,
+          "Mode": "RGB"
+        },
+        {
+          "SHA256": "89ae8034409677a98b3dc84124adc8ab27124d9d7b1691aee35cdfb7b13a49a6",
+          "Width": 512,
+          "Height": 512,
+          "Mode": "RGB"
+        }
+      ],
+      "Pass": true
+    }
+  ],
+  "Pass": true
+}

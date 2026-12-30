@@ -384,8 +384,11 @@ ART13_ROPE_PROOF_PATH='art/ocean_checkpoint_13/ocean_import_readiness/Independen
 ART13_OWNER_MANIFESTS={'art/ocean_checkpoint_13/deep_sea_specialty/DEEP_SEA_SIX_ACTUAL_SOURCE_DELIVERY_MANIFEST.json': '772cdc0cad99e887a577aed77dc10d40cb8fdcd2906e2674d26369af4ff015d5', 'art/ocean_checkpoint_13/open_ocean_fish_helm/reports/HELM_MARINE_FISH_FINAL_DELIVERY_MANIFEST.json': '4cb73455feea7172b9f481bfcd12f60c1076d2c1920e5f90dc2b4a49ca57880e', 'art/ocean_checkpoint_13/open_ocean_fish_helm_repo_safe/HELM_MARINE_REPO_SAFE_TRANSFER_189.json': '84d9149cd421e8ba65edd203bcfdb7b82e6a1e93ac8a3c3939345f68dc0d97c3'}
 ART13_DOC=json.loads((ROOT/'docs/overhaul/ART_CHECKPOINT_13_SUCCESSOR_MANIFEST.json').read_text())
 
-from helpers import creature_visual_successor as runtime
+from helpers import owner_benign_media_successor as runtime
 RUNTIME_ROWS = runtime.read_successor(ROOT)
+from helpers import owner_audio_media_successor as owner_media
+OWNER_MEDIA_DOC, OWNER_MEDIA_ROWS = owner_media.read_successor(ROOT)
+assert all(RUNTIME_ROWS[name] == row for name,row in OWNER_MEDIA_ROWS.items())
 
 
 def art13_verify_deltas(doc,override=None):
@@ -879,7 +882,7 @@ def art09_tree(paths,construction_preimage=False,multi_preimage=False,*,live=Fal
         if not live:
             sha,n=runtime.predecessor(RUNTIME_ROWS,name,sha,n)
             if sha is None:
-                assert name in runtime.NEW_SOURCE
+                assert name in runtime.NEW_SOURCE or name in runtime.NEW_ASSET
                 continue
         if (construction_preimage or multi_preimage)and name in MULTI_ROWS:
             row=MULTI_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
@@ -1332,21 +1335,39 @@ banned={'Sub.EngineLoop','Sub.EngineGuppyLoop','Sub.EngineMantaLoop','Sub.Engine
 assert not banned.intersection(r['Cue']for r in m['NativeTemplates'])
 assert m['PendingCues']==[] and {'Miremaw.TellWarning','Miremaw.DeepSignal'}<={r['Cue']for r in m['NativeTemplates']}
 for row in m['NativeTemplates']:
-    p=ROOT/row['File'];assert p.is_file();assert hashlib.sha256(p.read_bytes()).hexdigest()==row['SHA256']
+    p=ROOT/row['File'];assert p.is_file()
+    if row['File'] in OWNER_MEDIA_ROWS:
+        changed=OWNER_MEDIA_ROWS[row['File']]
+        assert row['Cue']=='Miremaw.TellWarning' and changed['BaseSHA256']==row['SHA256']
+        archived=ROOT/'assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/Miremaw_TellWarning.wav'
+        assert owner_media.measured(archived.read_bytes())==(row['SHA256'],changed['BaseBytes'])
+        assert owner_media.measured(p.read_bytes())==(changed['SHA256'],changed['Bytes'])
+    else:
+        assert hashlib.sha256(p.read_bytes()).hexdigest()==row['SHA256']
 # preserve original clean guard and exact single local music mapping
 client=(ROOT/'src/submarine/SubmarineClient.client.luau').read_text()
 assert 'game.PlaceId==98704929584390' in client and 'game.GameId==10791409101'in client
 assert client.count('local WorldMusic=mod(')==1
 map=json.loads((ROOT/'tools/v12_deployment_manifest.json').read_text());music=[r for r in map['sources']if 'WorldMusic' in r['source']];assert music==[{'source':'src/overhaul_world/WorldMusic.luau','destination':'game.ReplicatedStorage.OverhaulWorldShared.WorldMusic','class':'ModuleScript'}]
-audio=ROOT/'assets/models/overhaul_world/audio';mf=json.loads((audio/'audio_manifest.json').read_text());assert len(mf['Cues'])==78 and mf['AuditionStoredSeparately']
+audio=ROOT/'assets/models/overhaul_world/audio';mf=json.loads((audio/'audio_manifest.json').read_text())
+# Preserve the exact original 78-cue manifest as audited predecessor; the current
+# approved bank alone contains the five additional attributed SFX and one replacement.
+prior_file=ROOT/'assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/audio_manifest.json'
+prior_manifest=json.loads(prior_file.read_text());old_row=OWNER_MEDIA_ROWS['assets/models/overhaul_world/audio/audio_manifest.json']
+assert owner_media.measured(prior_file.read_bytes())==(old_row['BaseSHA256'],old_row['BaseBytes'])
+assert len(prior_manifest['Cues'])==78 and prior_manifest['AuditionStoredSeparately']
+assert len(mf['Cues'])==83 and mf['AuditionStoredSeparately']
+assert set(mf['Cues'])-set(prior_manifest['Cues'])=={'Aquarium.GalleryBubbles','Lift.Arrival','Wildlife.LargeDistantCall','Wildlife.LargeCloseBreath','Wildlife.LargePassingWater'}
+assert all(mf['Cues'][k]==v for k,v in prior_manifest['Cues'].items() if k!='Miremaw.TellWarning')
+assert sum(v['Loop'] for v in mf['Cues'].values())==sum(v['Loop'] for v in prior_manifest['Cues'].values())==11
 assert {p.name for p in audio.iterdir()if p.is_file()}=={'audio_manifest.json'}|{r['File']for r in mf['Cues'].values()}
-source=ROOT/'assets/models/overhaul_world/source';audio_generators={'build_mechanics_sfx_refit.py','build_reward_sfx_refit.py','build_environment_sfx_refit.py','build_creature_vocals.py','build_sfx_refit.py','build_reward_sfx_pop.py','reward_sfx_materials.py','build_miremaw_approved.py','build_miremaw_pressure_layers.py'}
+source=ROOT/'assets/models/overhaul_world/source';audio_generators={'build_mechanics_sfx_refit.py','build_reward_sfx_refit.py','build_environment_sfx_refit.py','build_creature_vocals.py','build_sfx_refit.py','build_reward_sfx_pop.py','reward_sfx_materials.py','build_miremaw_approved.py','build_miremaw_pressure_layers.py','build_owner_miremaw.py','build_owner_elevenlabs_sfx.py','build_owner_elevenlabs_giant_sfx.py'}
 def validate_generators(names):
     assert names==audio_generators|{Path(p).name for p in EXPECTED_VISUAL_GENERATORS}
 validate_generators({p.name for p in source.glob('*.py')})
 must_fail(lambda:validate_generators(audio_generators|{Path(p).name for p in EXPECTED_VISUAL_GENERATORS}|{'build_unknown_rejected_vocal.py'}))
 creature=(source/'build_creature_vocals.py').read_text();assert 'def boss_roar('not in creature and 'def distant_call('not in creature and "add('Miremaw.TellWarning'"not in creature and "add('Miremaw.DeepSignal'"not in creature
-print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI / 5 refinement / 6 retention / {len(EXPECTED_COMBAT_AUDIO_DELTAS)} capture / {len(EXPECTED_ECOLOGY_AUDIO_DELTAS)} ecology successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')
+print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI / 5 refinement / 6 retention / {len(EXPECTED_COMBAT_AUDIO_DELTAS)} capture / {len(EXPECTED_ECOLOGY_AUDIO_DELTAS)} ecology successor source deltas; 79 historical native-source template identities, one exact archived/replaced warning, selected authentic whale and pop bank; no retired engine or rejected vocal assets')
 
 wrong_style=copy.deepcopy(style_b_successor);wrong_style['AddedHUDArt'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,style_b=wrong_style))

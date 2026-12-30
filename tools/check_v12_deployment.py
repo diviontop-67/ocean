@@ -19,7 +19,7 @@ SERVER_AUTHORITY = {
                  "AquariumConstructionKitData", "AquariumConstructionDomain", "AquariumConstructionNativeRuntime", "AquariumConstructionNativeConfig",
                  "ResearchProgressionService", "EnvironmentalEventService", "GameplayMetrics", "MerchantAccessService", "PassEntitlementService",
                  "OwnerAquariumModularFloorPolicy", "OwnerAquariumFloorPresentationPolicy", "OwnerAquariumDesignServerProjection",
-                 "OwnerAquariumModularLayoutData", "AquariumConservationCareHealth", "OwnerAquariumSourceIntegration", "OwnerAquariumActualVisualManifestData", "OwnerAquariumUsernameBoard", "OwnerAquariumCanonicalDependencies"},
+                 "OwnerAquariumModularLayoutData", "AquariumConservationCareHealth", "OwnerAquariumSourceIntegration", "OwnerAquariumActualVisualManifestData", "OwnerAquariumUsernameBoard", "OwnerAquariumCanonicalDependencies", "OwnerAquariumDesignPreviewBridge"},
     "subcapture": {"CreatureEncounterService", "SubCaptureService", "ArcadeControlService"},
     "submarine": {"SubmarineSessionService", "SubmarineWorldAdapter", "SubmarineCosmeticGear"},
     # Stage-1 terrain data and exact admission checks are server-only; never

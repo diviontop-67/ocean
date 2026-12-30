@@ -17,7 +17,7 @@ assert set(g.REFINED_EDITS[0]['Source'] for _ in [0])=={'Humpback'}
 assert {r['Source']for r in g.REFINED_EDITS}=={'Humpback','RightWhaleMoans'}
 C=g.build();assert set(C)=={'Miremaw.TellWarning','Miremaw.DeepSignal'}
 for k,(raw,loop,peak,purpose)in C.items():
- f=ROOT/'assets/models/overhaul_world/audio'/(k.replace('.','_')+'.wav');q=g.master(raw,peak);meta=m['Cues'][k]
+ f=(src/'audio_sources/owner_miremaw/prior_approved/Miremaw_TellWarning.wav' if k=='Miremaw.TellWarning' else ROOT/'assets/models/overhaul_world/audio'/(k.replace('.','_')+'.wav'));q=g.master(raw,peak);meta=m['Cues'][k]
  assert not loop and np.all(np.isfinite(raw)) and 'whale' in purpose.lower()
  assert hashlib.sha256(f.read_bytes()).hexdigest()==meta['SHA256']
  with wave.open(str(f),'rb')as w:assert w.getframerate()==48000 and w.getsampwidth()==2 and w.getnchannels()==1;z=np.frombuffer(w.readframes(w.getnframes()),dtype='<i2')

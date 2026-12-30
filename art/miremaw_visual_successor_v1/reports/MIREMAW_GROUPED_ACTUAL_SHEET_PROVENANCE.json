@@ -1,0 +1,106 @@
+{
+  "ActualSheetSHA256": "528895ad134b39cff74e3e39292a6b7702c9708097a65ce3a3bd3572cf9062e6",
+  "ExactSourceRenderProvenanceSHA256": "a0013398754243cbfa2b1f14ab74b11854eb4555ee4376e959a796c97a6cf526",
+  "ImageSize": [
+    2280,
+    1500
+  ],
+  "ActualViews": [
+    {
+      "View": "Miremaw_Hero_Actual",
+      "ImagePath": "previews/Miremaw_Hero_Actual.png",
+      "SHA256": "864d3b7515f7a0bc2100444287acbe0decb8a7a8b57052f15bc5f9db21640c0c",
+      "Resolution": [
+        1500,
+        930
+      ],
+      "Camera": {
+        "Location": [
+          42,
+          -98,
+          26
+        ],
+        "Target": [
+          0.9,
+          0,
+          0.1
+        ],
+        "OrthoScale": 63.5
+      },
+      "Samples": 92
+    },
+    {
+      "View": "Miremaw_Head_Actual",
+      "ImagePath": "previews/Miremaw_Head_Actual.png",
+      "SHA256": "96e90216846efcfe7992ef079908e61e651223175eaf29b7e9dd62a9c98ffb89",
+      "Resolution": [
+        1000,
+        800
+      ],
+      "Camera": {
+        "Location": [
+          42,
+          -45,
+          9
+        ],
+        "Target": [
+          21.25,
+          0,
+          0.15
+        ],
+        "OrthoScale": 26
+      },
+      "Samples": 92
+    },
+    {
+      "View": "Miremaw_Side_Actual",
+      "ImagePath": "previews/Miremaw_Side_Actual.png",
+      "SHA256": "c945789ca8623e8dd0208bc43ac00bbd2b33314c69e23aea8662f0fa0be599ce",
+      "Resolution": [
+        1150,
+        540
+      ],
+      "Camera": {
+        "Location": [
+          0,
+          -100,
+          3.4
+        ],
+        "Target": [
+          0.1,
+          0,
+          0.6
+        ],
+        "OrthoScale": 64
+      },
+      "Samples": 92
+    },
+    {
+      "View": "Miremaw_Ventral_Actual",
+      "ImagePath": "previews/Miremaw_Ventral_Actual.png",
+      "SHA256": "c189cdd2e2e8e5f18ff2525e038856deaed23dd288fab20eceb8491fc1c0b6a1",
+      "Resolution": [
+        1150,
+        540
+      ],
+      "Camera": {
+        "Location": [
+          37,
+          -78,
+          -35
+        ],
+        "Target": [
+          1,
+          0,
+          -1.3
+        ],
+        "OrthoScale": 62
+      },
+      "Samples": 92
+    }
+  ],
+  "NoGeneratedConceptPixels": true,
+  "NoGeometryMaterialEdits": true,
+  "SourceOnly": true,
+  "NativeStudioVerified": false
+}

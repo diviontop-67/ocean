@@ -991,6 +991,31 @@
       "source": "src/overhaul_world/CreatureVisualMotionSourceResolver.luau",
       "destination": "game.ReplicatedStorage.OverhaulWorldShared.CreatureVisualMotionSourceResolver",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OwnerAquariumSoundPresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.OwnerAquariumSoundPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OwnerAmbientWildlifeSoundPresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.OwnerAmbientWildlifeSoundPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/HarborScenePresentationBinding.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.HarborScenePresentationBinding",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/OwnerAquariumDesignPreviewBridge.luau",
+      "destination": "game.ServerScriptService.AquariumServer.OwnerAquariumDesignPreviewBridge",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OwnerLiftCriticalMarkerReader.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OwnerLiftCriticalMarkerReader",
+      "class": "ModuleScript"
     }
   ]
 }

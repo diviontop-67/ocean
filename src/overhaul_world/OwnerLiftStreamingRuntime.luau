@@ -49,6 +49,23 @@ function Runtime.NewServerIO(deps)
   return send(deps,actor,"CancelWarm",token,key)
  end
  function io:SetLiftLoadingVisible(actor,visible,token,floor) return send(deps,actor,"Overlay",visible,token,floor) end
+ -- No event registration or native activation here. Explicit future
+ -- commissioned transport opts in to the optional verified presentation cue.
+ if deps.EnableVerifiedArrivalReceipts==true then
+  function io:NotifyVerifiedDestinationOpened(actor,receipt)
+   if type(receipt)~="table"or receipt.ActorId~=actor or receipt.Phase~="OpenDestination"or receipt.ReturnOrLobby~=false or receipt.ActualDestinationDoorOpenVerified~=true or receipt.ActualDestinationDockVerified~=true then return false end
+   local token=receipt.Token;local key=receipt.LeaseKey
+   if type(actor)~="string"or #actor==0 or #actor>128 or string.find(actor,"|",1,true) or type(token)~="number"or token~=token or token<1 or token>=2^53 or token%1~=0 or type(key)~="string"or #key>512 then return false end
+   local plot,gen,rev,source,layout=string.match(key,"^([^|]+)|(%d+)|(%d+)|([a-f0-9]+)|([a-f0-9]+)$")
+   local g,r=tonumber(gen),tonumber(rev)
+   if not plot or #plot==0 or #plot>128 or not g or not r or g>=2^53 or r>=2^53 or tostring(g)~=gen or tostring(r)~=rev or #source~=64 or #layout~=64 then return false end
+   local a,b=receipt.OriginFloorId,receipt.DestinationFloorId
+   if type(a)~="string"or type(b)~="string"or not string.match(a,"^F0[1-5]$")or not string.match(b,"^F0[1-5]$")or a==b then return false end
+   local fields={ActorId=true,Token=true,LeaseKey=true,OriginFloorId=true,DestinationFloorId=true,Phase=true,ActualDestinationDoorOpenVerified=true,ActualDestinationDockVerified=true,ReturnOrLobby=true}
+   local count=0;for k in pairs(receipt)do if not fields[k]then return false end;count+=1 end;if count~=9 then return false end
+   return send(deps,actor,"Lift.Arrival",table.clone(receipt))
+  end
+ end
  return io
 end
 -- `ObserveCriticalMarker`: direct, already-indexed actual floor/landing

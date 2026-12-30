@@ -1,0 +1,93 @@
+{
+  "Schema": "OwnerApprovedElevenLabsNoncommercialSFXSourceV1",
+  "License": "Noncommercial only; generated under ElevenLabs free plan. Attribution to elevenlabs.io required in distributed title, including native upload title; retain public credits. No commercial release without new licensed replacement.",
+  "LicenseSource": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+  "Generator": "ElevenLabs SFX v3",
+  "OriginalAttribution": {
+    "File": "ATTRIBUTION_README.txt",
+    "SHA256": "62bb0788113a1dbc46557d3c2d66263a3d8e450b6bb6cc77df1c9d09bee1680c",
+    "Bytes": 307
+  },
+  "OwnerAuthorizedNoncommercial": true,
+  "NativeActivationAllowed": false,
+  "NoNativeAssetIds": true,
+  "NoOriginalMusic": true,
+  "Sources": {
+    "Aquarium.GalleryBubbles": {
+      "Original": {
+        "File": "Aquarium_Gallery_Bubbles_elevenlabs.io.mp3",
+        "SHA256": "23e2b0083ace6bedf978261228ab4d576b1963330b752010fd8d813e73828b81",
+        "Bytes": 97009,
+        "OriginalSampleRate": 44100,
+        "Channels": 2,
+        "Codec": "mp3"
+      },
+      "DecodedFloat32Stereo": {
+        "File": "Aquarium_Gallery_Bubbles_elevenlabs.io.pcm32le",
+        "SHA256": "cb997875f9bde70ddb371d55ef44fec137fcfe526c7921590a122549972be63e",
+        "Bytes": 2304000,
+        "Frames": 288000,
+        "SampleRate": 48000
+      },
+      "Master": {
+        "File": "Aquarium_Gallery_Bubbles_elevenlabs.io.wav",
+        "SHA256": "f7ba83bf87562a1708d42852fa03f8a5fc291057300f7d03a92dd5e04fe03066",
+        "Bytes": 576044,
+        "Frames": 288000,
+        "Duration": 6.0,
+        "Channels": 1,
+        "Format": "Signed PCM16 LE WAV",
+        "PeakDbFS": -14.77,
+        "RmsDbFS": -34.0,
+        "DC": 1.2186210381038658e-08,
+        "GainDb": 16.128805884079306,
+        "FadeInSeconds": 0.08,
+        "FadeOutSeconds": 0.18,
+        "Loop": false,
+        "ImportTitle": "Aquarium Gallery Bubbles elevenlabs.io",
+        "TemplateName": "Aquarium_GalleryBubbles",
+        "RobloxSoundId": null,
+        "Purpose": "Quiet nonlooping existing Habitat true streamed wet-reveal accent; not continuous aquarium ambience, never replaces the exact existing regional water bed."
+      },
+      "Edit": "Actual decoded stereo fold to mono, DC removal, exact same duration, endpoint fades and scalar gain; no pitch/time/additional audio or music."
+    },
+    "Lift.Arrival": {
+      "Original": {
+        "File": "Lift_Arrival_Chime_elevenlabs.io.mp3",
+        "SHA256": "19db6f8c89c51f6b04596fe266fb84dfbe2333dbb34ad410b660c89b10b4f77b",
+        "Bytes": 21358,
+        "OriginalSampleRate": 44100,
+        "Channels": 2,
+        "Codec": "mp3"
+      },
+      "DecodedFloat32Stereo": {
+        "File": "Lift_Arrival_Chime_elevenlabs.io.pcm32le",
+        "SHA256": "83b3b6a4d1dd8ea84e763dcb3f8e217f7478f53523e5119bc18735efcc1d2168",
+        "Bytes": 491520,
+        "Frames": 61440,
+        "SampleRate": 48000
+      },
+      "Master": {
+        "File": "Lift_Arrival_Chime_elevenlabs.io.wav",
+        "SHA256": "b9584265b93e8ff9ee076ab7c262086f63a26df526b9fdba27bd50e1724c5f49",
+        "Bytes": 122924,
+        "Frames": 61440,
+        "Duration": 1.28,
+        "Channels": 1,
+        "Format": "Signed PCM16 LE WAV",
+        "PeakDbFS": -12.0,
+        "RmsDbFS": -28.92,
+        "DC": 7.202447711619503e-08,
+        "GainDb": -9.900274388327235,
+        "FadeInSeconds": 0.012,
+        "FadeOutSeconds": 0.06,
+        "Loop": false,
+        "ImportTitle": "Lift Arrival Chime elevenlabs.io",
+        "TemplateName": "Lift_Arrival",
+        "RobloxSoundId": null,
+        "Purpose": "Single restrained chime only on authenticated actual destination dock-and-door-open completion for that passenger; not click, ETA, loading hide, rollback or lobby."
+      },
+      "Edit": "Actual decoded stereo fold to mono, DC removal, exact same duration, endpoint fades and scalar gain; no pitch/time/additional audio or music."
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "Status": "ExactSourceOnlyMediaSuccessor",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NativeActivationAllowed": false,
+  "GameplayTimingChanged": false,
+  "Scope": "Owner-authorized Miremaw warning exact replacement, retained NOAA archive, plus five distinct noncommercial owner-authorized ElevenLabs original nonmusical selected source cues. Historical 77 other cue rows and 11 environmental loops unchanged, no native IDs/upload/gameplay timing changes.",
+  "HistoricalAudioSelectionManifestSHA256": "5cf0eb72394ef836d370fc6d1d038622d3d84942c730222c64a5ea020de1e72e",
+  "HistoricalNOAAProvenanceSHA256": "c7e66b99046230ba983e2350c0ab71702d5811771d6debf336d9226e8a30497d",
+  "BaseAssetTree": {
+    "Files": 488,
+    "Bytes": 289012964,
+    "SHA256": "0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c"
+  },
+  "CandidateAssetTree": {
+    "Files": 515,
+    "Bytes": 301874176,
+    "SHA256": "c0f3dc072fed51a7b9fdef2dbf13fda99cbe5ebbaff6588c28f4be45b10fe788"
+  },
+  "Replacements": [
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_TellWarning.wav",
+      "BaseSHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "BaseBytes": 201644,
+      "SHA256": "2005a2a8f403ef7fda65b71a7856c78ec00458101ff7263bfc5319ae7fc33c5d",
+      "Bytes": 201644
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/audio_manifest.json",
+      "BaseSHA256": "4adfc6abe3db51eaff2f288d45ed4235d7f5709b7b224bfa762db630707f4fdc",
+      "BaseBytes": 42999,
+      "SHA256": "9bc5dea898e42178f7d9eecddd23073642f10c9ead5524a10cc7a8c4fe999943",
+      "Bytes": 48634
+    }
+  ],
+  "AddedSourceFiles": [
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_Gallery_Bubbles_elevenlabs.io.wav",
+      "SHA256": "f7ba83bf87562a1708d42852fa03f8a5fc291057300f7d03a92dd5e04fe03066",
+      "Bytes": 576044
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Giant_Fish_Close_Breath_elevenlabs.io.wav",
+      "SHA256": "400d5cf67d1379a977d579ab03be7de78e93fc2343850dd7a7bb895683705fd3",
+      "Bytes": 238124
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Giant_Fish_Distant_Call_elevenlabs.io.wav",
+      "SHA256": "095a738775c7ccf1a6c27089ba0f8d187071079b89e09cc8f5d1cbe61518d5a1",
+      "Bytes": 384044
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Giant_Fish_Passing_Water_elevenlabs.io.wav",
+      "SHA256": "7e5087bbe3ae546ba51a99b53de386651b7e015ffd1d49572359f868a7d9ad0b",
+      "Bytes": 334124
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Lift_Arrival_Chime_elevenlabs.io.wav",
+      "SHA256": "b9584265b93e8ff9ee076ab7c262086f63a26df526b9fdba27bd50e1724c5f49",
+      "Bytes": 122924
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Close_Breath_elevenlabs.io.mp3",
+      "SHA256": "92da6185cbda548f21275e621ac40dba6298d60ae5d30cccae5dbe2bc53eaf0b",
+      "Bytes": 40585
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Close_Breath_elevenlabs.io.pcm32le",
+      "SHA256": "143bf63fc8c2e9cdfce4d1964fe7caabde83f5c7febecc7d78f8e50fc85dd07e",
+      "Bytes": 952320
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Distant_Call_elevenlabs.io.mp3",
+      "SHA256": "826f7ea698938346f772c5d48f55b1e03f47ca2373eddfb3a74a875947cabbf6",
+      "Bytes": 65244
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Distant_Call_elevenlabs.io.pcm32le",
+      "SHA256": "0c6c96bd921662b96847bb27ddeb5ed47f33f674f53043836319694c295132bd",
+      "Bytes": 1536000
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Passing_Water_elevenlabs.io.mp3",
+      "SHA256": "2d5bc72932d4b5b1f61edab0a4b595b0ee16584480524c9b392580a975e778e2",
+      "Bytes": 56885
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Passing_Water_elevenlabs.io.pcm32le",
+      "SHA256": "424c80daf3e034177eaaa5e949508f0ce085b23b99e340df62730667b153f5fb",
+      "Bytes": 1336320
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/PROVENANCE.json",
+      "SHA256": "a10269f83b4d613f068bebb3260cb5e070680c0ff45312617022c511cef76061",
+      "Bytes": 5530
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/ATTRIBUTION_README.txt",
+      "SHA256": "3d483f469f744fd0ded1d6620bdfd5fec4791ee36037e63a41bee4c9de786203",
+      "Bytes": 306
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Aquarium_Gallery_Bubbles_elevenlabs.io.mp3",
+      "SHA256": "23e2b0083ace6bedf978261228ab4d576b1963330b752010fd8d813e73828b81",
+      "Bytes": 97009
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Aquarium_Gallery_Bubbles_elevenlabs.io.pcm32le",
+      "SHA256": "cb997875f9bde70ddb371d55ef44fec137fcfe526c7921590a122549972be63e",
+      "Bytes": 2304000
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Lift_Arrival_Chime_elevenlabs.io.mp3",
+      "SHA256": "19db6f8c89c51f6b04596fe266fb84dfbe2333dbb34ad410b660c89b10b4f77b",
+      "Bytes": 21358
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Lift_Arrival_Chime_elevenlabs.io.pcm32le",
+      "SHA256": "83b3b6a4d1dd8ea84e763dcb3f8e217f7478f53523e5119bc18735efcc1d2168",
+      "Bytes": 491520
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/PROVENANCE.json",
+      "SHA256": "5432fcb13c14d06add6b39bf3183e1265de0bc452a5a3876fa45680f60ddb574",
+      "Bytes": 3964
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/Miremaw_Owner_LongCall_8s.wav",
+      "SHA256": "1aefa5c769a42db2c51a5c3c2940296247d0f17929d2268dc947a01e1e9fd137",
+      "Bytes": 768044
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/PROVENANCE.json",
+      "SHA256": "f1129bc3cb23254697ca9f918b2d487e54326356c6a888f61cc9f3f0a456a1e2",
+      "Bytes": 5629
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/decoded_stereo_48000_f32le.pcm",
+      "SHA256": "d78ac7472911fa983e5b58a690cf00a2759f7bbbc1f30ffaa58b477716e61b66",
+      "Bytes": 3072000
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/miremaw.mp3",
+      "SHA256": "5a7b062f22cee9216e0c4dd43a38b5bbaa8c15e0745583789da36df30b7ea0ea",
+      "Bytes": 193581
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/Miremaw_TellWarning.wav",
+      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "Bytes": 201644
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/audio_manifest.json",
+      "SHA256": "4adfc6abe3db51eaff2f288d45ed4235d7f5709b7b224bfa762db630707f4fdc",
+      "Bytes": 42999
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_owner_elevenlabs_giant_sfx.py",
+      "SHA256": "563936f2cdf0d6a73e9f0023614b313fc1c2f6ef843790a2cb93131898c36173",
+      "Bytes": 1372
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_owner_elevenlabs_sfx.py",
+      "SHA256": "74817926a16d7e0784ecf62ab846d5ce1eef49855cb05a0b3b4292a867885111",
+      "Bytes": 2354
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_owner_miremaw.py",
+      "SHA256": "594acaa44b5fb0e0527c8a41064ea1337097cf1797db5cc46d6083f596f5e056",
+      "Bytes": 1653
+    }
+  ],
+  "BaseCommit": "17582c5b6e43739826086811a28e9e03c31463c7",
+  "ReviewedRemoteHead": "17582c5b6e43739826086811a28e9e03c31463c7"
+}

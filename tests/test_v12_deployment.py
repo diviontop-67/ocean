@@ -28,7 +28,7 @@ assert any("Server authority module exposed" in e for e in errors),errors
 # Every new source-only server authority module has one exact destination.
 # A manifest mistake must not replicate private owner/route/care policy.
 for folder,service,shared,names in (
-    ("aquarium","AquariumServer","AquariumShared",("OwnerAquariumModularFloorPolicy","OwnerAquariumFloorPresentationPolicy","OwnerAquariumDesignServerProjection","OwnerAquariumModularLayoutData","AquariumConservationCareHealth","OwnerAquariumSourceIntegration","OwnerAquariumActualVisualManifestData","OwnerAquariumUsernameBoard","OwnerAquariumCanonicalDependencies")),
+    ("aquarium","AquariumServer","AquariumShared",("OwnerAquariumModularFloorPolicy","OwnerAquariumFloorPresentationPolicy","OwnerAquariumDesignServerProjection","OwnerAquariumModularLayoutData","AquariumConservationCareHealth","OwnerAquariumSourceIntegration","OwnerAquariumActualVisualManifestData","OwnerAquariumUsernameBoard","OwnerAquariumCanonicalDependencies", "OwnerAquariumDesignPreviewBridge")),
     ("overhaul_world","OverhaulWorldServer","OverhaulWorldShared",("OwnerTidelightProtectedVisitorGraphData","OwnerTidelightVisitorTourPolicy")),
 ):
     for name in names:

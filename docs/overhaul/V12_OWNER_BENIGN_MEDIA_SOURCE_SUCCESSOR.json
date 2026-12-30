@@ -1,0 +1,536 @@
+{
+  "BaseCommit": "17582c5b6e43739826086811a28e9e03c31463c7",
+  "ReviewedRemoteHead": "17582c5b6e43739826086811a28e9e03c31463c7",
+  "PreviousLedgerSHA256": "905b3dd193a648f3e8158378676ac1d3e70f84eab9fa6d3cafc3100e5a6221b6",
+  "BaseSourceTreeSHA256": "2e24db49c83bbdd58b1fc1f5237ff1ca98117ba8052afe209eba27762ee65263",
+  "CurrentSourceTreeSHA256": "93ab5dd7752bca13afaa0c62c51131c2eac6d9ad814af638f071f23a49f78696",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "art/miremaw_visual_successor_v1/README.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "cc0e96b2211c9559db9dd99148365cac20edb432a4d18a74798593084ad592a3",
+      "Bytes": 1115
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/raw/Miremaw_OriginalVisual_LOD1.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "Bytes": 2695156
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/raw/Miremaw_OriginalVisual_LOD2.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "Bytes": 1008192
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/raw/Miremaw_OriginalVisual_Near.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "Bytes": 7291584
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/ACTUAL_MIREMAW_LOD_SCREEN_SILHOUETTE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "5b375b7d571b6d298957b4f8e62c60fc573feb5be5c7a7d91ae2eaf2db0a03eb",
+      "Bytes": 2118
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/APPROVED_MIREMAW_VISUAL_SOURCE_SUCCESSOR_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0dc6c19876d46cb0c307418ce8c2ffb33d11085b2c3390b1aa2e5a396a2475e1",
+      "Bytes": 2922
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/INDEPENDENT_MIREMAW_RAW_VISUAL_SOURCE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b2dde9f3767cbe2682a5b34f00b2398c82bf68e2256fe9c45f4e688477b21238",
+      "Bytes": 4835
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/MIREMAW_ACTUAL_RAW_RIG_TOPOLOGY_QA.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "8d70f037ba23e9565c0f57db8e01a9d2d57fdba72d1ed627b367e0469aa503a1",
+      "Bytes": 4983
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/MIREMAW_ACTUAL_SOURCE_GENERATION.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "dedf1dd12a62ca9db26ba3272ad7e114509f7eaba1e0dffb686c382f95759c1e",
+      "Bytes": 91900
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/MIREMAW_FRESH_ACTUAL_ALL_TIER_IMPORT_QA.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9255101ac68fb458929493049ff4be72c19502763ef8e87f83a64fbcc847f911",
+      "Bytes": 2193
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/MIREMAW_GROUPED_ACTUAL_SHEET_PROVENANCE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b94a2ca9bf8fcacbeb8936ccdfde500f01f34364946502a5f3adf7202c3b7273",
+      "Bytes": 2266
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/reports/MIREMAW_NEAR_FRESH_EDITABLE_IMPORT.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3107f3d2ffa9e56ce57b48df68d23c7dd166990d03f8cf0fcf7e62db45c1ebc8",
+      "Bytes": 1564
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/source/MIREMAW_ORIGINAL_EDITABLE_VISUAL_SOURCE.blend",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4d93512b5f40a3fcebbdad094eb4d3fa9f60a204d7bf9d439de345e1c5928148",
+      "Bytes": 6952080
+    },
+    {
+      "Path": "art/miremaw_visual_successor_v1/source/build_miremaw.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0570f6e2ae330fc2d23c2b89e4458d00b6d393913659a863df9b0a52776f1f68",
+      "Bytes": 30043
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_Gallery_Bubbles_elevenlabs.io.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f7ba83bf87562a1708d42852fa03f8a5fc291057300f7d03a92dd5e04fe03066",
+      "Bytes": 576044
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Giant_Fish_Close_Breath_elevenlabs.io.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "400d5cf67d1379a977d579ab03be7de78e93fc2343850dd7a7bb895683705fd3",
+      "Bytes": 238124
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Giant_Fish_Distant_Call_elevenlabs.io.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "095a738775c7ccf1a6c27089ba0f8d187071079b89e09cc8f5d1cbe61518d5a1",
+      "Bytes": 384044
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Giant_Fish_Passing_Water_elevenlabs.io.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "7e5087bbe3ae546ba51a99b53de386651b7e015ffd1d49572359f868a7d9ad0b",
+      "Bytes": 334124
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Lift_Arrival_Chime_elevenlabs.io.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b9584265b93e8ff9ee076ab7c262086f63a26df526b9fdba27bd50e1724c5f49",
+      "Bytes": 122924
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_TellWarning.wav",
+      "BaseSHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "BaseBytes": 201644,
+      "SHA256": "2005a2a8f403ef7fda65b71a7856c78ec00458101ff7263bfc5319ae7fc33c5d",
+      "Bytes": 201644
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/audio_manifest.json",
+      "BaseSHA256": "4adfc6abe3db51eaff2f288d45ed4235d7f5709b7b224bfa762db630707f4fdc",
+      "BaseBytes": 42999,
+      "SHA256": "9bc5dea898e42178f7d9eecddd23073642f10c9ead5524a10cc7a8c4fe999943",
+      "Bytes": 48634
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Close_Breath_elevenlabs.io.mp3",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "92da6185cbda548f21275e621ac40dba6298d60ae5d30cccae5dbe2bc53eaf0b",
+      "Bytes": 40585
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Close_Breath_elevenlabs.io.pcm32le",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "143bf63fc8c2e9cdfce4d1964fe7caabde83f5c7febecc7d78f8e50fc85dd07e",
+      "Bytes": 952320
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Distant_Call_elevenlabs.io.mp3",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "826f7ea698938346f772c5d48f55b1e03f47ca2373eddfb3a74a875947cabbf6",
+      "Bytes": 65244
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Distant_Call_elevenlabs.io.pcm32le",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0c6c96bd921662b96847bb27ddeb5ed47f33f674f53043836319694c295132bd",
+      "Bytes": 1536000
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Passing_Water_elevenlabs.io.mp3",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2d5bc72932d4b5b1f61edab0a4b595b0ee16584480524c9b392580a975e778e2",
+      "Bytes": 56885
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/Giant_Fish_Passing_Water_elevenlabs.io.pcm32le",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "424c80daf3e034177eaaa5e949508f0ce085b23b99e340df62730667b153f5fb",
+      "Bytes": 1336320
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_giant_sfx/PROVENANCE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a10269f83b4d613f068bebb3260cb5e070680c0ff45312617022c511cef76061",
+      "Bytes": 5530
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/ATTRIBUTION_README.txt",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3d483f469f744fd0ded1d6620bdfd5fec4791ee36037e63a41bee4c9de786203",
+      "Bytes": 306
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Aquarium_Gallery_Bubbles_elevenlabs.io.mp3",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "23e2b0083ace6bedf978261228ab4d576b1963330b752010fd8d813e73828b81",
+      "Bytes": 97009
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Aquarium_Gallery_Bubbles_elevenlabs.io.pcm32le",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "cb997875f9bde70ddb371d55ef44fec137fcfe526c7921590a122549972be63e",
+      "Bytes": 2304000
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Lift_Arrival_Chime_elevenlabs.io.mp3",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "19db6f8c89c51f6b04596fe266fb84dfbe2333dbb34ad410b660c89b10b4f77b",
+      "Bytes": 21358
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/Lift_Arrival_Chime_elevenlabs.io.pcm32le",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "83b3b6a4d1dd8ea84e763dcb3f8e217f7478f53523e5119bc18735efcc1d2168",
+      "Bytes": 491520
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/elevenlabs_owner_sfx/PROVENANCE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "5432fcb13c14d06add6b39bf3183e1265de0bc452a5a3876fa45680f60ddb574",
+      "Bytes": 3964
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/Miremaw_Owner_LongCall_8s.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1aefa5c769a42db2c51a5c3c2940296247d0f17929d2268dc947a01e1e9fd137",
+      "Bytes": 768044
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/PROVENANCE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f1129bc3cb23254697ca9f918b2d487e54326356c6a888f61cc9f3f0a456a1e2",
+      "Bytes": 5629
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/decoded_stereo_48000_f32le.pcm",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d78ac7472911fa983e5b58a690cf00a2759f7bbbc1f30ffaa58b477716e61b66",
+      "Bytes": 3072000
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/miremaw.mp3",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "5a7b062f22cee9216e0c4dd43a38b5bbaa8c15e0745583789da36df30b7ea0ea",
+      "Bytes": 193581
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/Miremaw_TellWarning.wav",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "Bytes": 201644
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/owner_miremaw/prior_approved/audio_manifest.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4adfc6abe3db51eaff2f288d45ed4235d7f5709b7b224bfa762db630707f4fdc",
+      "Bytes": 42999
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_owner_elevenlabs_giant_sfx.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "563936f2cdf0d6a73e9f0023614b313fc1c2f6ef843790a2cb93131898c36173",
+      "Bytes": 1372
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_owner_elevenlabs_sfx.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "74817926a16d7e0784ecf62ab846d5ce1eef49855cb05a0b3b4292a867885111",
+      "Bytes": 2354
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_owner_miremaw.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "594acaa44b5fb0e0527c8a41064ea1337097cf1797db5cc46d6083f596f5e056",
+      "Bytes": 1653
+    },
+    {
+      "Path": "docs/overhaul/V12_OWNER_AUDIO_MEDIA_SUCCESSOR.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e591a83828ef529fa9ce372f0076ce99721c28025e760bbe64a2dd9ec02e749c",
+      "Bytes": 7984
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumDesignPreviewBridge.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "672b325e7e8d4e278a9ce0e27c707d8ba6a3d632d57c30813217faf1e5219c51",
+      "Bytes": 14242
+    },
+    {
+      "Path": "src/overhaul_ui/HarborDialogue.luau",
+      "BaseSHA256": "bbb1b1281bf142f84939e58843bfb7678d032760dd9bcc6e6af53102c1f3c811",
+      "BaseBytes": 2782,
+      "SHA256": "75e38955c6baa6b5387a69d3f2dcfb3832ab374ab9ba391c6c8bb9100b190dc4",
+      "Bytes": 4200
+    },
+    {
+      "Path": "src/overhaul_ui/OwnerLiftClientPresentationBridge.luau",
+      "BaseSHA256": "65f15b6e3e4f9b32b9e1d7bd145379be861caec7648dbbd3fcc2fcc096bd6104",
+      "BaseBytes": 2510,
+      "SHA256": "239836e43f13bd13e4ca614580ebaf678d3247c2381a27c1874ecdc9653ee73d",
+      "Bytes": 4551
+    },
+    {
+      "Path": "src/overhaul_ui/OwnerLiftCriticalMarkerReader.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1fc58f9567911520f832bb6e274785744f11de92f84b9d322dbe60e154542a01",
+      "Bytes": 10830
+    },
+    {
+      "Path": "src/overhaul_world/HarborScenePresentationBinding.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f8528e5ef094bc9694739d361aa9deefbfd129424ecb8b758e88b5a65ae8d7a7",
+      "Bytes": 11987
+    },
+    {
+      "Path": "src/overhaul_world/OwnerAmbientWildlifeSoundPresentation.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4b34f10b650a294b379c2c72f0809a20bf7924d899bf738e6f6a1ab04aa8fb01",
+      "Bytes": 3761
+    },
+    {
+      "Path": "src/overhaul_world/OwnerAquariumSoundPresentation.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e0fd89a74a7852418904a4ad5e76e584312a3d9f3bc86735d95cc85633b861b7",
+      "Bytes": 7105
+    },
+    {
+      "Path": "src/overhaul_world/OwnerLiftStreamingPolicy.luau",
+      "BaseSHA256": "c3f94e602057b6d905f0381b58e86e72b2984211e1b018a2686379cb2afb650b",
+      "BaseBytes": 18772,
+      "SHA256": "4c75bb0302c270b10f0f7d8cfa1ee1c8b2741960e025550306863aed47274bea",
+      "Bytes": 21450
+    },
+    {
+      "Path": "src/overhaul_world/OwnerLiftStreamingRuntime.luau",
+      "BaseSHA256": "7e144282a481ce3d9054778af9dd62e2ac1c624a45a602d7f3c0db60b2b2773d",
+      "BaseBytes": 5237,
+      "SHA256": "dcfb912e46a795bc9f8b31ca806ccb9f5aedf0175fc3e675e08d1131a128e166",
+      "Bytes": 6938
+    },
+    {
+      "Path": "tests/helpers/owner_audio_media_successor.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2e1bcde48668e149ef962d16867f7b92c1877aeb1eec01eca06d3e0c5a909de2",
+      "Bytes": 8062
+    },
+    {
+      "Path": "tests/test_harbor_dialogue.luau",
+      "BaseSHA256": "fd43e2cc73d1a612b0a6dad0ce92df8d2720d1cfd90da137bb8c876e27f738ff",
+      "BaseBytes": 1169,
+      "SHA256": "efdb51499dbfb59b84ac5ad14c8fd5377f0d9512a2c5d9f8c5e6d6d0a75e209c",
+      "Bytes": 5319
+    },
+    {
+      "Path": "tests/test_owner_lift_client_verified_arrival_integration.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "fb57f958494102db53a27de3229c70779c416426bdd2a9822a428c3efb6dcca0",
+      "Bytes": 7828
+    },
+    {
+      "Path": "tests/test_owner_lift_critical_marker_reader.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "65fb540065e4ef6e14972c6d4a8094763f84d5bb34cb409626501634a9bac1e5",
+      "Bytes": 8173
+    },
+    {
+      "Path": "tests/test_owner_lift_verified_arrival_receipt.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3fede337023ff4ecdbe2bcccdc640e06844c99198ba6bd31b3334ac1ed47c79b",
+      "Bytes": 8875
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "357fa5a46ad9e9c80196c86b249291b6d665fece42174887ca1706e2f1458034",
+      "BaseBytes": 155701,
+      "SHA256": "3d2db51e82237d9fa319caede72fefca4d5cbde6efd2f4520a6498be3712405e",
+      "Bytes": 157590
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseSHA256": "3619b62e1258c5eba54877440c5d5ec36d9576e30ad33816f7ff0da4b5bf6aa0",
+      "BaseBytes": 9537,
+      "SHA256": "504a9066886ffe6fc69f8db8358af6565a881781adfa9c8bc3b36d65b6d4a54b",
+      "Bytes": 9573
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "a23f42d79ef0f04fe1e2143382396446f86a7a63844fa1854afa2111709562a5",
+      "BaseBytes": 3580,
+      "SHA256": "439aa4f6f36544c4ae4e1438a7617c5227246b11e86e91dfaaa808a40e998b85",
+      "Bytes": 3662
+    },
+    {
+      "Path": "tests/test_v12_harbor_scene_presentation_binding.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "468bc5b4844a8c1badf1be815a4570bd68c25c5c9d94983ece675bc3a4d8f047",
+      "Bytes": 12392
+    },
+    {
+      "Path": "tests/test_v12_miremaw_selected_audio.py",
+      "BaseSHA256": "d87152a71af59a2dfeff4a169b0c5dcfbd53180d9caca0850ef74fee9237444b",
+      "BaseBytes": 2274,
+      "SHA256": "b7f38dc08fe306c7b3113012082db7b2989922f17ae8b68cb796e1be388cdc93",
+      "Bytes": 2382
+    },
+    {
+      "Path": "tests/test_v12_owner_ambient_wildlife_sound_presentation.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b591e8d204296865f0034c0b8412840e175a32147eb247530105f1470332fc2b",
+      "Bytes": 3264
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_design_preview_bridge.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3023c0be0b84194bab3938d995c658d3a2f804361ec4aa98436ea09eebe6a713",
+      "Bytes": 14975
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_sound_presentation.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1c4d39c7c3b812931682802e420e8defc2ee563a1b37b3c8562af45154e4eadc",
+      "Bytes": 11614
+    },
+    {
+      "Path": "tests/test_v12_owner_elevenlabs_audio_successor.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "20b0ebb044cc9310d6e6ccc07e0fe1b0ff63b2fcad53dc2e5c4352219d5f55bc",
+      "Bytes": 5111
+    },
+    {
+      "Path": "tests/test_v12_owner_elevenlabs_giant_audio_successor.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "149fd98a18e53bac45b92913ccb12dc4e1e7099a1f9404a22c4d0fc6e08b0b8a",
+      "Bytes": 3759
+    },
+    {
+      "Path": "tests/test_v12_owner_miremaw_audio_successor.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "de3e15611785ce061299a9abdde11cc978a2c707c73052e8f95c66e4d49be41a",
+      "Bytes": 5506
+    },
+    {
+      "Path": "tests/test_v12_sfx_manifest.py",
+      "BaseSHA256": "874a897066ca80910fc05ec0e85b041acba202ee51977c62ac26fb348dd7341b",
+      "BaseBytes": 7300,
+      "SHA256": "046025e62f89e400ee8fa06c817f9451e512958f0234a8c4256218130c293b3c",
+      "Bytes": 8043
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "65885e2f26b5a30a234d2d76ada2161a1b76bb6bb715b2f5387a6b3bd69fb674",
+      "BaseBytes": 224133,
+      "SHA256": "aff53366419a0fa61fc9802549fb745272747d04e805e49cbaeb1fce54bc78f2",
+      "Bytes": 225016
+    },
+    {
+      "Path": "tests/test_v12_zebra_extension_assets.py",
+      "BaseSHA256": "a9280c51425ab7a16e340638dcaa79b617da853c9d1868887114438d8a210d0f",
+      "BaseBytes": 3984,
+      "SHA256": "8d7b89a682284ef544a1dfe2739a9059c0ec44346c1dc6c18986370c245e8ba3",
+      "Bytes": 5195
+    },
+    {
+      "Path": "tools/benchmark_harbor.luau",
+      "BaseSHA256": "f99393116f7eaa1b227dce81107455a6d50669d85b3800920d5a3e5310c00856",
+      "BaseBytes": 2605,
+      "SHA256": "187aa43cb7fbb45e127bcd4f354bdc65857565094c3b8a5543d7acad40139278",
+      "Bytes": 2647
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseSHA256": "7aea5bde6d4b4c1ab63cf68c4954cff3e6d31ccd3eb4ab9bd4e9d5633f0af450",
+      "BaseBytes": 11667,
+      "SHA256": "549b72d479529aa05250d66f0209e48f666df464e9b71cdcb5469a6372b55815",
+      "Bytes": 11703
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseSHA256": "3110f1538518e45444a4c03e1efc1b63ddaa33a27e15f18fa9276aa25dd2fc04",
+      "BaseBytes": 37227,
+      "SHA256": "8e7602d583b6892ffff69b92b36d84f77f50ea8c8efa92c7e0cf429a42ec0001",
+      "Bytes": 38297
+    }
+  ]
+}
