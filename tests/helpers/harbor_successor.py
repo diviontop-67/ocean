@@ -8,8 +8,8 @@ read_file, measured = perf.read_file, perf.measured
 PREVIOUS_LEDGER, OLD_HELPER = perf.LEDGER, "tests/helpers/performance_successor.py"
 RUNTIME_LEDGER, RUNTIME_HELPER = perf.RUNTIME_LEDGER, perf.RUNTIME_HELPER
 LEDGER = "docs/overhaul/V12_HARBOR_SUCCESSOR.json"
-LEDGER_SHA = "42c93facc34239ead42897dd17ea7b7b696cc637ab7011bf66c590d44f59e898"
-SOURCE_TREE_SHA256 = "14f846654ec50c077b13499b78b036e62182465f4ac9711d2009d5f4bece7a0c"
+LEDGER_SHA = "976453fe3bda883f57a9761ca4f0f2365829c0eda3d751e336c3007da20d3fc1"
+SOURCE_TREE_SHA256 = "4301b208eec50e911d0af3023f684fe3d8a6973a6d56cb066c8f1c0b3861e227"
 NEW_SOURCE = {"src/overhaul_ui/HarborDialogue.luau",
               "src/overhaul_world/HarborMotion.luau",
               "src/overhaul_world/HarborScenes.luau"}

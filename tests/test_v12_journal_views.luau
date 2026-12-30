@@ -171,8 +171,8 @@ for _,device in ipairs({{1366,768,'Keyboard'},{844,390,'Touch'},{720,320,'Touch'
  click(lookup(body,'JournalSection_Research'));eq(model.Panel,'Research')
  ck(lookup(lookup(body,'SaltwaterSurvey'),'SurveyStatus').Text:find('AVAILABLE'));local locked=lookup(body,'DeepGrottoSurvey');ck(lookup(locked,'SurveyDetail').Text:find('freshwater'));ck(not lookup(locked,'SurveyAction').Selectable);save('journal_survey_available')
  if device[1]<=844 then ck(buttonInFirstViewport(body,lookup(lookup(body,'SaltwaterSurvey'),'SurveyAction')),'actual first landscape survey route 44px fully visible')end
- click(lookup(lookup(body,'SaltwaterSurvey'),'SurveyAction'));eq(guideCount,1);eq(closeCount,0);eq(notifyCount,1)
- denyGuide=false;click(lookup(lookup(body,'SaltwaterSurvey'),'SurveyAction'));eq(guideCount,2);eq(closeCount,1)
+ click(lookup(lookup(body,'SaltwaterSurvey'),'SurveyAction'));eq(guideCount,1);eq(closeCount,0);eq(notifyCount,1);ck(not s.LastSurvey)
+ denyGuide=false;click(lookup(lookup(body,'SaltwaterSurvey'),'SurveyAction'));eq(guideCount,2);eq(closeCount,1);eq(s.LastSurvey.Id,'SaltwaterSurvey');eq(s.LastSurvey.Generation,model.Private.Generation)
  -- Survey interaction is actual sonar/hold, not an invented UI callback.
  actor.Position=point(WorldConfig.SaltSurveyPoint);actor.Revision+=1;ck(model:vehicle(actor));time+=.5;sampleResearch();ck(s:open('Research'));local at=lookup(body,'SaltwaterSurvey');ck(lookup(at,'SurveyDetail').Text:find('Use Sonar'));save('journal_survey_scan')
  click(lookup(at,'SurveyAction'));eq(closeCount,2)

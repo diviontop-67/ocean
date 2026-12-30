@@ -181,10 +181,14 @@ local function surveyCTA(s,id)
  local view=researchView(s)
  if not view or not J.canOpen(s.Model)then return false end
  for _,r in ipairs(view.Rows)do if r.Id==id then
-  if r.Status=='Scan'or r.Status=='Hold'then return s:open(nil,true)end
+  local function remember()
+   local m=s.Model;local p=m.Private
+   s.LastSurvey={Session=m.SessionId,Owner=p.OwnerUserId,Plot=p.PlotId,Generation=p.Generation,Id=id}
+  end
+  if r.Status=='Scan'or r.Status=='Hold'then remember();return s:open(nil,true)end
   if r.CanGuide and type(s.Actions.guideSite)=='function'then
    local ok,why=s.Actions.guideSite(id)
-   if ok==true then return s:open(nil,true)end
+   if ok==true then remember();return s:open(nil,true)end
    s:notify('Route unavailable','Check the current submarine and chart.','info');return false,why
   end
  end end
@@ -193,6 +197,15 @@ end
 local function research(s,body)
  tabs(s,body,'Research')
  local v=researchView(s);if not v then note(body,'Research unavailable','Wait for your admitted collection profile.');return end
+ local prior=s.LastSurvey
+ local profile=s.Model.Private
+ if prior and prior.Session==s.Model.SessionId and prior.Owner==profile.OwnerUserId
+  and prior.Generation==profile.Generation and prior.Plot==profile.PlotId then
+  -- surveys() creates a fresh list. Never reorder the authoritative DTO.
+  for i,entry in ipairs(v.Rows) do
+   if entry.Id==prior.Id and i>1 then table.insert(v.Rows,1,table.remove(v.Rows,i));break end
+  end
+ else s.LastSurvey=nil end
  local summary={}
  if v.Tier then table.insert(summary,'TIER '..v.Tier)end
  if v.ResearchStars then table.insert(summary,tostring(v.ResearchStars)..' STARS')end
