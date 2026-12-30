@@ -570,19 +570,19 @@ function R.TutorialView(p)
  local boarded=p.Milestones.Boarded or caught;local moved=p.Milestones.Moved or caught;local scanned=(c.FirstContact or 0)>0 or caught
  local steps={
   {Id='Board',Title='Board your sub',Hint='Follow the dock marker to GUPPY-01.',Target='BoardingPoint',Done=boarded},
-  {Id='Move',Title='Move into water',Hint='Move forward and change depth.',Done=moved},
-  {Id='Sonar',Title='Scan for fish',Hint='Use Sonar to reveal a Pebblefin.',Done=scanned},
+  {Id='Move',Title='Move forward',Hint='Move forward and change depth.',Done=moved},
+  {Id='Sonar',Title='Find a fish',Hint='Use Sonar to reveal a Pebblefin.',Done=scanned},
   {Id='Capture',Title='Catch a fish',Hint='Approach a Pebblefin and use capture mode.',Done=caught},
-  {Id='Return',Title='Return to dock',Hint='Follow Home to the marked dock.',Target='Home',Done=delivered},
+  {Id='Return',Title='Return home',Hint='Follow Home to the marked dock.',Target='Home',Done=delivered},
   {Id='Choose',Title='Exhibit or sell',Hint='Open Animals in your aquarium.',Target='OwnAquarium',Done=chosen},
-  {Id='Income',Title='Collect your coins',Hint='Exhibit a fish, then use your register.',Target='OwnRegister',Done=(c.Collections or 0)>0 or (c.Visitors or 0)>=10},
+  {Id='Income',Title='Collect coins',Hint='Exhibit a fish, then use your register.',Target='OwnRegister',Done=(c.Collections or 0)>0 or (c.Visitors or 0)>=10},
   {Id='Upgrade',Title='Buy an upgrade',Hint='Talk to a merchant.',Target='OwnAquariumContractor',Done=upgraded},
  }
  local nextIndex=nil;for i,row in ipairs(steps)do if not row.Done then nextIndex=i;break end end
  local row=if nextIndex then steps[nextIndex] else nil
  local construction=p.Aquarium.Construction
  if row and construction and (row.Id=='Choose'or row.Id=='Income')then
-  if not p.Aquarium.Tanks.TankStarterA then row.Title='Build your first tank';row.Target='OwnAquariumContractor';row.Hint='Talk to your contractor.'
+  if not p.Aquarium.Tanks.TankStarterA then row.Title='Build your tank';row.Target='OwnAquariumContractor';row.Hint='Talk to your contractor.'
   elseif row.Id=='Income'and not construction.PublicRooms.StarterHall then row.Title='Open to visitors';row.Target='OwnAquariumContractor';row.Hint='Finish your safe entry.'end
  end
  if row and row.Id=='Return' then local pods,boss=P.PodCounts(p);if pods+boss==0 and not p.CrashRecovery then row.Id='Capture';row.Title='Catch a fish';row.Target='BoardingPoint';row.Hint='Bring a fish home.'end end

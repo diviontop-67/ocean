@@ -499,18 +499,24 @@ function U:guidance(input,now,catalog,touchSteer)
   local action=if slot==1 then "GadgetLeft"else "GadgetRight";local fallback=if slot==1 then "J"else "K"
   return uiGuide(widget,(if a.Intent=="Hold"then "HOLD "else "PRESS ")..string.upper(bindings[action] or fallback))
  end
- if (step=="Board" or earnAgain) and v.Phase=="Docked" then
+ if (step=="Choose" or step=="Income") and t.Target=="OwnAquariumContractor" and v.Phase=="Docked" then
+  if a.Action=="Merchant:Open" and a.MerchantId=="AquariumContractor" then
+   return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)
+  end
+  if ctx.NearMerchantUnavailableId=="AquariumContractor" then return nil end
+  return worldGuide("Merchant","TALK TO CONTRACTOR","AquariumContractor")
+ elseif (step=="Board" or earnAgain or step=="Move" or step=="Sonar" or step=="Capture") and v.Phase=="Docked" then
   if v.CanBoard then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key) end
   if v.BoardReason=="EquippedVisualUnavailable"then return nil end
   if v.BoardReason=="SubmarineUnavailable"or v.BoardReason=="FrameUnavailable"or v.BoardReason=="AdmissionUnavailable"or v.BoardReason=="DockBusy"then return nil end
-  return worldGuide("Board","GO TO DOCK")
+  return worldGuide("Board","WALK TO YOUR SUB")
  elseif step=="Move" and v.Phase=="Flight" then
   if input=="Touch" then return uiGuide("LeftStick","MOVE") end
   return worldGuide("Move",if input=="Gamepad" then (if southpaw then "RIGHT STICK" else "LEFT STICK") else press("Forward","W"))
  elseif step=="Sonar" and v.Phase=="Flight" then
   local sonar=self:sonarPresentation(now);if sonar and sonar.Enabled then return uiGuide(if a.Action=="Capture:Sonar" and input~="Touch"then "Primary"else "Sonar",if input=="Keyboard"then press("Sonar","R")elseif input=="Gamepad"then "D-PAD UP"else "TAP SCAN")end
  elseif (step=="Capture" or earnAgain) and (v.Phase=="Flight" or v.Phase=="Capture") and c then
-  if earnAgain and v.Phase=="Flight" and ((c.PodCount or 0)>0 or (p.PodCount or 0)>0) then if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Home","GO TO DOCK")end
+  if earnAgain and v.Phase=="Flight" and ((c.PodCount or 0)>0 or (p.PodCount or 0)>0) then if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Home","RETURN HOME")end
   if c.Phase=='CHALLENGE' then
    local d=U.challengeView(c,now);if d and d.CanHold then return uiGuide('Primary',if input=='Gamepad' then 'HOLD R2' elseif input=='Keyboard' then 'HOLD LMB' else 'HOLD')end;return nil
   end
@@ -544,12 +550,12 @@ function U:guidance(input,now,catalog,touchSteer)
   return if input=="Touch"then uiGuide("RightStick","LOOK FOR FISH")else worldGuide("Move","LOOK FOR FISH")
  elseif step=="Return" and v.Phase=="Flight" then
   if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end
-  return worldGuide("Home","GO TO DOCK")
+  return worldGuide("Home","RETURN HOME")
  elseif (step=="Choose" or exhibitAgain) and v.Phase=="Docked" then
   if mode~="Aquarium" then return worldGuide("OwnAquarium","YOUR AQUARIUM")end
   local tankId=self:firstCompatibleTank(catalog)
   if tankId and ctx.NearTankId==tankId then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end
-  if tankId then return worldGuide("Tank","GO TO TANK",tankId)end
+  if tankId then return worldGuide("Tank","PUT FISH IN TANK",tankId)end
   return uiGuide("Animals","OPEN ANIMALS")
  elseif (step=="Income" or step=="Upgrade" and t.Target=="OwnRegister") and v.Phase=="Docked" then
   local waiting=p and p.Aquarium and p.Aquarium.UnclaimedCoins
@@ -567,10 +573,10 @@ function U:primary(now)
  if mode=="Visit" then return {Label="MY AQUARIUM",Action="VisitHome",Enabled=p~=nil} end
  local ctx=self.Context;local near=ctx.NearMerchantId
  local upgradeMerchant=if targetHint=='OwnAquariumContractor' or targetHint=='OwnBuildTerminal' then 'AquariumContractor' elseif targetHint=='UtilityDealer' or targetHint=='GarageButton' or targetHint=='ServicesPoint' then 'UtilityDealer' elseif targetHint=='FrameEngineer' then 'FrameEngineer' else nil
- local unavailable=ctx.NearMerchantUnavailableId;local focusTutorial=(step=='Board' and v and v.CanBoard==true) or ((step=='Choose' or exhibitAgain) and ctx.NearTankId~=nil) or ((step=='Income' or step=='Upgrade' and targetHint=='OwnRegister') and ctx.NearRegister==true)
+ local unavailable=ctx.NearMerchantUnavailableId;local focusTutorial=not upgradeMerchant and (((step=='Board' or step=='Move' or step=='Sonar' or step=='Capture' or earnAgain) and v and v.CanBoard==true) or ((step=='Choose' or exhibitAgain) and ctx.NearTankId~=nil) or ((step=='Income' or step=='Upgrade' and targetHint=='OwnRegister') and ctx.NearRegister==true))
  if near and self:nearMerchant(near) and not focusTutorial then return {Label='TALK · '..string.upper(U.MerchantNames[near]),Action='Merchant:Open',MerchantId=near,Enabled=true}end
  if unavailable and U.MerchantPanels[unavailable] and v and v.Phase=='Docked' and not focusTutorial then return {Label='MERCHANT LOADING',Enabled=false,Reason='MerchantUnavailable'}end
- if step=='Upgrade' and upgradeMerchant and v and v.Phase=='Docked' then return {Label=if upgradeMerchant=='AquariumContractor' then 'FIND CONTRACTOR' elseif upgradeMerchant=='FrameEngineer' then 'FIND ENGINEER' else 'FIND MODULE DEALER',Action='Guide:Merchant',TargetId=upgradeMerchant,Enabled=true}end
+ if (step=='Upgrade' or step=='Choose' or step=='Income') and upgradeMerchant and v and v.Phase=='Docked' then return {Label=if upgradeMerchant=='AquariumContractor' then 'FIND CONTRACTOR' elseif upgradeMerchant=='FrameEngineer' then 'FIND ENGINEER' else 'FIND MODULE DEALER',Action='Guide:Merchant',TargetId=upgradeMerchant,Enabled=true}end
  if mode=="Aquarium" then
   local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins
   local function collect()

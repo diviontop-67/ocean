@@ -94,7 +94,20 @@ check(guideModel:guidance('Touch',now,C,true).Widget=='AimToggle','switch steer 
 local invalidDeadline=table.clone(guideModel.Capture);invalidDeadline.ServerTime=now+.1;invalidDeadline.CaptureDeadline=now-.1;check(guideModel:capture(invalidDeadline),'expired aim snapshot');check(guideModel:guidance('Keyboard',now,C)==nil and guideModel:guidance('Touch',now,C)==nil,'expired aim instructions suppressed')
 cs('AIM',true,0,true);step('Capture','UI',{Keyboard='Primary',Gamepad='Primary',Touch='Capture'})
 local okCatch,receipt=R.SecureSpecimen(tutorialProfile,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',now);check(okCatch,'capture proof');profileView();vstate('Flight');cs('IDLE',false,1);step('Return','World','Home');check(guideModel:primary(now).Action=='PlotHome','first single specimen return primary');vstate('Flight',false,true);step('Return','UI','Primary')
-check(R.Unload(tutorialProfile,now),'unloaded proof');profileView();vstate('Docked');step('Choose','World','OwnAquarium');guideModel:viewPlot({PlotId='Plot01',Generation=1,OwnerUserId=13,Occupied=true});guideModel:setContext({OwnPlot=true});step('Choose','World','Tank');guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true,NearBuild=true});step('Choose','UI','Primary');check(guideModel:primary(now).Action=='Panel:Animals','near tank wins tutorial over overlapping register/build')
+check(R.Unload(tutorialProfile,now),'unloaded proof');profileView();vstate('Docked');step('Choose','World','OwnAquarium');guideModel:viewPlot({PlotId='Plot01',Generation=1,OwnerUserId=13,Occupied=true});guideModel:setContext({OwnPlot=true});step('Choose','World','Tank')
+do
+ local t=guideModel.Private.Tutorial
+ for _,id in ipairs({'Choose','Income'})do
+  guideModel.Private.Tutorial={Id=id,Target='OwnAquariumContractor'}
+  guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true})
+  local cue=guideModel:guidance('Touch',now,C)
+  check(cue.Target=='Merchant' and cue.TargetId=='AquariumContractor' and cue.Text=='TALK TO CONTRACTOR','build before exhibit/income')
+  guideModel:setContext({OwnPlot=true,NearMerchantId='AquariumContractor',NearRegister=true,NearTankId='TankStarterA'})
+  check(guideModel:guidance('Touch',now,C).Text=='TAP' and guideModel:primary(now).Action=='Merchant:Open','contractor before overlapping controls')
+ end
+ guideModel.Private.Tutorial=t
+end
+guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true,NearBuild=true});step('Choose','UI','Primary');check(guideModel:primary(now).Action=='Panel:Animals','near tank wins tutorial over overlapping register/build')
 check(R.ApplyOwner(tutorialProfile,'Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterA'},now),'exhibit proof');now+=300;profileView();step('Income','UI','Primary');check(guideModel:primary(now).Action=='Owner:CollectIncome','register action exact')
 check(R.ApplyOwner(tutorialProfile,'CollectIncome',{},now),'income proof');for _,quest in ipairs({'FirstContact','FirstCapture','BringItHome','YourFirstExhibit'})do R.ApplyOwner(tutorialProfile,'ClaimQuest',{Kind='Achievements',QuestId=quest},now)end;profileView()
 local t=guideModel:tutorial();check(t and t.Id=='Upgrade','upgrade actual');local dealer=if t.Target=='OwnAquariumContractor' or t.Target=='OwnBuildTerminal' then 'AquariumContractor' elseif t.Target=='FrameEngineer' then 'FrameEngineer' else 'UtilityDealer';guideModel:setContext({OwnPlot=true,NearBuild=true,NearForge=true,NearDock=true});local upgradeGuide=guideModel:guidance('Touch',now,C);check(upgradeGuide and upgradeGuide.Kind=='World' and upgradeGuide.Target=='Merchant' and upgradeGuide.TargetId==dealer,'upgrade guides exact world dealer');guideModel:setContext({OwnPlot=true,NearMerchantId=dealer});upgradeGuide=guideModel:guidance('Touch',now,C);check(upgradeGuide and upgradeGuide.Widget=='Primary' and guideModel:primary(now).Action=='Merchant:Open','near dealer guides one talk action');check(R.ApplyOwner(tutorialProfile,'BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'},now),'actual module purchase');profileView();check(guideModel:tutorial()==nil and guideModel:guidance('Touch',now,C)==nil,'complete clears all tutorial arrows')

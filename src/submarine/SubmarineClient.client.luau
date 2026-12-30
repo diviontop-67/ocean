@@ -390,7 +390,8 @@ local function guideStation(kind,id)
 	end
 	if kind=="Forge"then local p=world:FindFirstChild("ServicesPoint");return p and setRoute("AQUAFORGE",p.Position)or false end
 	local plotsFolder=world:FindFirstChild("Plots");local plot=plotsFolder and plotsFolder:FindFirstChild(profile.PlotId)
-	if not plot or plot:GetAttribute("PlotGeneration")~=profile.Generation then return false end
+	if not plot or plot:GetAttribute("OwnerUserId")~=profile.OwnerUserId or plot:GetAttribute("PlotGeneration")~=profile.Generation then return false end
+		ownerPlot=plot
 	local markers=plot:FindFirstChild("Markers")
 	local point=nil
 	if kind=="Register"then point=markers and markers:FindFirstChild("Register")
@@ -418,8 +419,8 @@ local function guideTutorial(kind,id,_position,label)
 	tutorialActive=true;tutorialRoute=nil
 	local state=flight and flight:getState();if not state then return false end
 	local world=Workspace:FindFirstChild(WorldConfig.WorldModelName);if not world then return false end
-	local pos=nil
-	if kind=="Board"then local m=world:FindFirstChild("BoardingPoint");pos=m and m.Position
+	local pos,marker,ownerPlot
+	if kind=="Board"then local m=world:FindFirstChild("BoardingPoint");marker=m;pos=m and m.Position
 	elseif kind=="Move"then
 		pos=state.Position+state.Pose.LookVector*20
 		local frame=Config.getFrame(state.FrameId);local extent=WorldConfig.LevelHullExtent(frame)
@@ -437,21 +438,22 @@ local function guideTutorial(kind,id,_position,label)
 	elseif kind=="Home"then pos=state.DockPosition
 	elseif kind=="Merchant"or kind=="UtilityDealer"or kind=="OwnAquariumContractor"or kind=="BuildTerminal"then
 		local mid=if kind=="Merchant"then id elseif kind=="UtilityDealer"then "UtilityDealer"else "AquariumContractor"
-		local point=merchantMarker(world,mid);pos=point and point.Position
+		local point=merchantMarker(world,mid);marker=point;pos=point and point.Position
 	elseif kind=="Forge"then local m=world:FindFirstChild("ServicesPoint");pos=m and m.Position
 	else
 		local pf=world:FindFirstChild("Plots");local plot=profile and pf and pf:FindFirstChild(profile.PlotId)
-		if not plot or plot:GetAttribute("PlotGeneration")~=profile.Generation then return false end
+		if not plot or plot:GetAttribute("OwnerUserId")~=profile.OwnerUserId or plot:GetAttribute("PlotGeneration")~=profile.Generation then return false end
+		ownerPlot=plot
 		local markers=plot:FindFirstChild("Markers");local point=nil
 		if kind=="OwnAquarium"then point=markers and markers:FindFirstChild("Entrance")
 		elseif kind=="Register"then point=markers and markers:FindFirstChild("Register")
 		elseif kind=="BuildTerminal"then point=markers and markers:FindFirstChild("BuildTerminal")
 		elseif kind=="Tank"then local t=plot:FindFirstChild(id or "TankStarterA",true);point=t and t:FindFirstChild("Interact")end
-		pos=point and point.Position
+		marker=point;pos=point and point.Position
 	end
 	if typeof(pos)~="Vector3"then return false end
 	local short=if type(label)=="string"then label:sub(1,32)else "GO HERE"
-	tutorialRoute={Name=short,Position=pos,Kind=kind,Id=id}
+	tutorialRoute={Name=short,Position=pos,Kind=kind,Id=id,Marker=marker,OwnerPlot=ownerPlot,Generation=profile and profile.Generation}
 	-- The trusted home destination also uses the real water gate if the
 	-- tutorial asks a dual-certified frame to return across the boundary.
 	if kind=="Home"then tutorialRoute.Navigation=Navigation.New(state,pos,short)end
@@ -903,6 +905,18 @@ connect(Run.Heartbeat,function(dt)
 	if s and (s.Phase=="Flight"or s.Phase=="Capture")and not flight:getReadyRoot()then route=nil end
 	if not s or (s.Phase~="Flight"and s.Phase~="Capture"and s.Phase~="Docked")or s.CrashRecoveryPending==true or Workspace:GetAttribute("TT_V12WorldSessionId")~=sid or Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true then route=nil end
 	local camera=Workspace.CurrentCamera
+	if route and route.Marker then
+		local plot=route.OwnerPlot
+		if not route.Marker:IsDescendantOf(Workspace) or not profile or profile.Generation~=route.Generation
+			or (plot and (plot.Name~=profile.PlotId or plot:GetAttribute("OwnerUserId")~=profile.OwnerUserId
+				or plot:GetAttribute("PlotGeneration")~=profile.Generation or not route.Marker:IsDescendantOf(plot))) then
+			clearTutorialGuide(true)
+			if ui then ui.TutorialRouteKey=nil end
+			route=nil
+		else
+			route.Position=route.Marker.Position
+		end
+	end
 	if route and route.Kind=="Creature"then
 		local position=capture:GetGuideVisibleTarget(route.Id)
 		route.Position=position
