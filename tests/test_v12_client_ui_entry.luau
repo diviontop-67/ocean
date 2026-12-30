@@ -1234,6 +1234,7 @@ do
  R.ResearchState.OnClientEvent:Fire(first)
  check(ui.Actions.guideSite('DeepGrottoSurvey') and ui.Actions.getWaypoint().Position==f.WorldConfig.DeepSurveyPoint,'actual Tier3 pre-Kraken certified Deep survey guides exact canonical point')
  local chosen=ui.Actions.getWaypoint().Position
+ local nextStop=ui:_destination();check(nextStop and nextStop.Position==chosen,'Where next uses accessible survey')
  check(not ui.Actions.guideSite('SaltwaterSurvey')and not ui.Actions.guideSite('PrivateMonster')and ui.Actions.getWaypoint().Position==chosen,'wrong water/unknown surveys preserve previous valid waypoint')
  local wrong=table.clone(first);wrong.ExpeditionId='sub-entry:trip:stale';wrong.Revision=first.Revision+10
  R.ResearchState.OnClientEvent:Fire(wrong);check(ui.Actions.guideSite('DeepGrottoSurvey'),'foreign-trip update cannot replace accepted exact live survey')

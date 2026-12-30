@@ -553,10 +553,58 @@ function C:_mapSnapshot()
  if type(d)~='table' or d.WorldSessionId~=self.Model.SessionId or d.VehicleId~=v.VehicleId or d.Generation~=v.Generation or d.FrameId~=v.FrameId or d.ExpeditionId~=v.ExpeditionId or d.Phase~=v.Phase then return nil end
  return d
 end
+-- Chart suggestions reuse the hull validation and the manual waypoint commit.
+function C:_destination()
+ local state=self:_mapSnapshot()
+ if not state then return nil end
+ local m=self.Model;local now=self:now()
+ local list=Journal.surveys(m,m.Research,now)
+ local lock=nil
+ local function candidate(pos,name,key)
+  local ok,why=MapRules.ValidateWaypoint(self.WorldConfig,state,pos)
+  if ok then return {Position=pos,Name=name,Key=key} end
+  lock=lock or why
+  return nil
+ end
+ if list and list.Live then
+  for _,row in ipairs(list.Rows)do
+   if row.CanGuide then
+    local site=m.Research.SitesById[row.Id]
+    local pick=candidate(site.Position,row.Name,'Survey '..row.Id)
+    if pick then return pick end
+   end
+  end
+ end
+ local event=Journal.eventView(m,m.WorldEvent,now)
+ if event and event.Live and event.Live.Phase=='Active' then
+  local pick=candidate(m.WorldEvent.Center,event.Live.Name,'Event '..m.WorldEvent.EventId)
+  if pick then return pick end
+ end
+ return nil,lock
+end
+function C:_chartBody(rect)
+ local h=if rect.H>=162 then 48 else 0
+ if self.NextStop then
+  self.NextStop.Object.Visible=h>0
+  T.place(self.NextStop.Object,{X=0,Y=0,W=rect.W-80,H=44})
+  self.StopClear.Object.Visible=h>0
+  T.place(self.StopClear.Object,{X=rect.W-76,Y=0,W=76,H=44})
+ end
+ return {X=0,Y=h,W=rect.W,H=rect.H-h}
+end
+function C:_syncStop()
+ if not self.NextStop then return end
+ local pick,why=self:_destination()
+ self.StopKey=pick and pick.Key
+ local state=self:_mapSnapshot()
+ local verb=if state and state.Waypoint then 'Replace' else 'Set'
+ local prompt=if pick then verb..' · '..pick.Name..(if pick.Key:sub(1,5)=='Event' then ' · Live' else ' · Unfinished') else (if why then reason(why)..' · Journal' else 'Where next? · Journal')
+ self.NextStop:set(prompt,true,'primary')
+end
 function C:_mapReady()return self:_mapSnapshot()~=nil end
 function C:isMapOpen()return self.MapMiniOpen==true or self.Model.Panel=='Map'end
 function C:_destroyMapChart()
- if self.MapChart then self.MapChart:Destroy();self.MapChart=nil end
+ if self.MapChart then self.MapChart:Destroy();self.MapChart=nil;self.NextStop=nil;self.StopClear=nil;self.StopKey=nil end
 end
 function C:_hideMini()
  self.MapMiniOpen=false;self.MiniWasAutomatic=false;if self.MapMiniView then self.MapMiniView:SetVisible(false)end
@@ -599,7 +647,9 @@ function C:_updateMaps(snapshot,sampled)
   if not old or r.X~=old.X or r.Y~=old.Y or r.W~=old.W or r.H~=old.H then view:SetRect(r);self.LastMiniRect=table.clone(r)end
   self.MapMiniOpen=true;self.MiniWasAutomatic=self:_autoMini()==true;view:SetVisible(true);view:Update(snapshot,T.reduced(self.Player,self.Settings));local p=self.Model.Private;local key=p and p.ControlBindings and p.ControlBindings.Map;local chip=self.MiniKey;local hasKey=self.Input=='Keyboard'and type(key)=='string'and #key<=10;if chip then show(chip,hasKey);if hasKey then local k=({LeftShift='SHIFT',RightShift='SHIFT',LeftControl='CTRL',RightControl='CTRL',Space='SPACE',Up='↑',Down='↓',Left='←',Right='→'})[key]or key;if chip.Text~=k then chip.Text=k;chip.Size=UDim2.fromOffset(math.clamp(7+#k*7,18,45),17)end end end
  elseif self.MapMiniOpen then self:_hideMini()end
- if self.Model.Panel=='Map' and self.MapChart then self.MapChart:Update(snapshot)end
+ if self.Model.Panel=='Map' and self.MapChart then self.MapChart:Update(snapshot)
+  if self:now()-(self.LastStop or -10)>=1 then self.LastStop=self:now();self:_syncStop() end
+ end
 end
 function C:_create()
  local pg=self.Player:WaitForChild('PlayerGui');local old=pg:FindFirstChild('TempestTideV12UI');if old then old:Destroy()end
@@ -1271,7 +1321,7 @@ function C:refreshModal()
  self:_layout()
  if kind=='Map' and self.MapChart and self.Body then
   self.ModalFeedback.Visible=false;self.HadModalNotice=false
-  local r=self.ModalLayout.Body;T.place(self.Body,r);self.MapChart:SetRect({X=0,Y=0,W=r.W,H=r.H});self.MapChart:Update(self:_mapSnapshot());return
+  local r=self.ModalLayout.Body;T.place(self.Body,r);self.MapChart:SetRect(self:_chartBody(r));self:_syncStop();self.MapChart:Update(self:_mapSnapshot());return
  end
  self:_destroyMapChart();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) elseif kind=='Inventory'then ColorSequence.new(Color3.fromRGB(20,94,164),Color3.fromRGB(8,35,85)) else ColorSequence.new(P.PanelTop,P.PanelBottom)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge elseif kind=='Inventory'then Color3.fromRGB(110,218,255)else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='CARGO',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Equipment upgrades',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Passes='Passes',MoneyChoice='Coin reward verification',Bait='Species bait',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access',Map='Ocean chart'})[kind] or kind
  if kind=='Map' and self.ModalLayout.ChartMenu and self.ModalLayout.Title.W<154 then title='Chart'end
@@ -1300,7 +1350,16 @@ function C:refreshModal()
    if not self:_mapReady() or type(self.Actions.clearWaypoint)~='function' then return false end
    local ok=self.Actions.clearWaypoint();if ok~=false then self:uiCue('UI.Select');self:_updateMaps()end;return ok
   end})
-  self.MapChart:SetRect({X=0,Y=0,W=bodyRect.W,H=bodyRect.H});self.MapChart:Update(self:_mapSnapshot())
+  self.NextStop=T.button(self.Body,'WhereNext','WHERE NEXT','primary',nil,function()
+   local nextStop=self:_destination()
+   if not nextStop then self:open('Research',true);return end
+   if nextStop.Key~=self.StopKey then self:_syncStop();return end
+   local ok,why=self.Actions.setWaypoint(nextStop.Position,nextStop.Name)
+   if ok then self:_updateMaps();self:uiCue('UI.Select') else self:notify('Route unavailable',reason(why),'info') end
+   self:_syncStop()
+  end)
+  self.StopClear=T.button(self.Body,'ClearStop','CLEAR','dark',nil,function()if self.MapChart then self.MapChart:ClearWaypoint();self:_syncStop() end end)
+  self.MapChart:SetRect(self:_chartBody(bodyRect));self:_syncStop();self.MapChart:Update(self:_mapSnapshot())
   if gamepad then Gui.SelectedObject=self.MapChart.Hit or self.Close.Object end;return
  end
  local chat=self.Conversation
