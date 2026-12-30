@@ -391,7 +391,6 @@ local function guideStation(kind,id)
 	if kind=="Forge"then local p=world:FindFirstChild("ServicesPoint");return p and setRoute("AQUAFORGE",p.Position)or false end
 	local plotsFolder=world:FindFirstChild("Plots");local plot=plotsFolder and plotsFolder:FindFirstChild(profile.PlotId)
 	if not plot or plot:GetAttribute("OwnerUserId")~=profile.OwnerUserId or plot:GetAttribute("PlotGeneration")~=profile.Generation then return false end
-		ownerPlot=plot
 	local markers=plot:FindFirstChild("Markers")
 	local point=nil
 	if kind=="Register"then point=markers and markers:FindFirstChild("Register")

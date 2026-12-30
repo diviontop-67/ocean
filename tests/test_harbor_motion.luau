@@ -23,7 +23,7 @@ M.play(s,"start",0);M.step(s,.41);assert(s.Base=="walk")
 M.play(s,"wave",1);M.play(s,"wave",1.1);assert(s.At==1)
 assert(M.step(s,1.7).RightShoulder>1)
 M.play(s,"point",2);M.step(s,4);assert(not s.Action and s.Base=="walk")
-M.play(s,"stop",4);M.step(s,5);assert(s.Base=="idle")
+M.play(s,"stop",4);M.step(s,5);assert(tostring(s.Base)=="idle")
 M.close(s);M.close(s);assert(not M.step(s,6) and not M.play(s,"idle",7))
 local fx=M.effects(1)
 local restores=0

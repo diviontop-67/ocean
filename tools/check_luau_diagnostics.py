@@ -48,7 +48,10 @@ def _message(lines: list[str], root: Path) -> str:
     # while retaining the actual diagnostic text, category and multiplicity.
     message = "\n".join(line.strip() for line in lines)
     for prefix in {str(home), home.as_posix()}:
-        message = message.replace(prefix, "<repo>")
+        if sys.platform == "win32":
+            message = re.sub(re.escape(prefix), "<repo>", message, flags=re.IGNORECASE)
+        else:
+            message = message.replace(prefix, "<repo>")
     if message.startswith("Unknown require:"):
         message = message.replace("\\", "/")
     return re.sub(r"\b((?:at|on) line) \d+\b", r"\1 <line>", message)
@@ -191,7 +194,7 @@ def run_analysis(root: Path, lsp: str, definitions: Path, log_dir: Path,
     for label, paths in (("production", production), ("fixture", fixture)):
         command = [lsp, "analyze", *ANALYZE_ARGS, f"--definitions=@roblox={definitions}",
                    "--sourcemap", str(sourcemap), *paths]
-        proc = subprocess.run(command, cwd=root, capture_output=True, text=True, errors="replace",
+        proc = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
                               timeout=timeout)
         output = proc.stderr + ("\n" if proc.stderr and proc.stdout else "") + proc.stdout
         (log_dir / f"luau_{label}.log").write_text(output, encoding="utf-8")

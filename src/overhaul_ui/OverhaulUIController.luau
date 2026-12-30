@@ -318,10 +318,10 @@ end
 function C:applyOwnerReceipt(ack)
  local pending=self.Model.Pending;local before=self.Model.Private and self.Model.Private.Coins;if not self.Model:receipt(ack) then return false end;local after=self.Model.Private and self.Model.Private.Coins;if before~=after then self:_walletTransition(before,after)end
  local result=ack.Result;self.SaleConfirm=nil
- local d=self.Conversation
- if d and d.Browsing and not self.Model.Pending and Dialogue.valid(d,self.Model,self.Player.Character) then
-  d.Motion=if ack.Ok then 'acknowledge' else 'listen'
-  self.MerchantReply=Dialogue.feedback(d.Id,ack)
+ local conversation=self.Conversation
+ if conversation and conversation.Browsing and not self.Model.Pending and Dialogue.valid(conversation,self.Model,self.Player.Character) then
+  conversation.Motion=if ack.Ok then 'acknowledge' else 'listen'
+  self.MerchantReply=Dialogue.feedback(conversation.Id,ack)
  else self.MerchantReply=nil end
  if pending and pending.Action=="UpdatePreferences" and not self.Model.Pending then self.PendingPreference=nil;self:_syncPreferences(self.Model.Private and self.Model.Private.Preferences,true)end
  if pending and pending.Action=='ResolveCrash' then
@@ -1265,8 +1265,8 @@ function C:refreshModal()
   self.MapChart:SetRect({X=0,Y=0,W=bodyRect.W,H=bodyRect.H});self.MapChart:Update(self:_mapSnapshot())
   if gamepad then Gui.SelectedObject=self.MapChart.Hit or self.Close.Object end;return
  end
- local d=self.Conversation
- local talking=d and not d.Browsing and Dialogue.valid(d,self.Model,self.Player.Character)
+ local chat=self.Conversation
+ local talking=chat and not chat.Browsing and Dialogue.valid(chat,self.Model,self.Player.Character)
  if garage and self.ModalLayout.Wide and not talking then
   local layout=table.clone(self.ModalLayout)
   if notice then
@@ -1307,10 +1307,10 @@ function C:refreshModal()
    o.Icon.Position=UDim2.new(.5,-17,0,6);o.Icon.Size=UDim2.fromOffset(34,34);o.Text.Position=UDim2.new(0,3,0,44);o.Text.Size=UDim2.new(1,-6,0,23);o.Text.TextSize=14
   end
  elseif talking then
-  Views.conversation(self.Body,d,function(option)
+  Views.conversation(self.Body,chat,function(option)
    self.Model:setMerchantClock(self:now())
-   if self.Conversation~=d or not Dialogue.choose(d,self.Model,self.Player.Character,option) then return end
-   if option=='leave' then self:open(nil,true);self:notify(U.MerchantNames[d.Id],d.Role.Goodbye,'info')
+   if self.Conversation~=chat or not Dialogue.choose(chat,self.Model,self.Player.Character,option) then return end
+   if option=='leave' then self:open(nil,true);self:notify(U.MerchantNames[chat.Id],chat.Role.Goodbye,'info')
    else self:uiCue('UI.Select');self:refreshModal() end
   end)
  else Views.render(self,self.Body,kind,self.ModalLayout);if kind=='Bait' then self.LurePanelKey=self:_lureFingerprint()end end

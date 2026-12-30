@@ -1146,7 +1146,10 @@ local function registerOverhaulMotion(scene: BuiltScene, model: Model, kind: str
 			if string.match(parent.Name,"^AquariumFish_%d+") or string.match(parent.Name,"^AquariumBubble_%d+") then nested=true;break end
 			parent=parent.Parent
 		end
-		if not nested then table.insert(motion,{node=node,rest=node:GetPivot(),kind=if fish then "Fish" else "Bubble",index=tonumber(fish or bubble) or 1}) end
+		if not nested then
+			local entry: OverhaulHeroMotion = {node=node,rest=node:GetPivot(),kind=if fish then "Fish" else "Bubble",index=tonumber(fish or bubble) or 1}
+			table.insert(motion,entry)
+		end
 	end
 end
 
