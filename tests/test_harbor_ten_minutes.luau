@@ -55,6 +55,8 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  report(560,'income')
  local cost=C.Utility.DriveFin.GradePrices[1]
  local goal=R.TutorialView(p)
+ print(goal.Offer)
+ assert(goal.Offer and goal.Offer.Cost==cost and goal.Offer.Id=='SonarLens')
  if choice=='Sell' then
   assert(goal.Target=='BoardingPoint' and goal.Title=='Earn 1 coin' and U.compactCoinGoal(goal)=='1 TO GO')
   local extra=P.Copy(p)
@@ -97,4 +99,17 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  end
  report(600,'finish')
  for _,id in ipairs({'Board','Move','Sonar','Capture','Return','Choose','Income','Upgrade'}) do assert(seen[id],id) end
+end
+
+do
+ local model=U.new(7)
+ model.Private={Coins=199,Aquarium={UnclaimedCoins=1,CollectPreviewCoins=1},MoneyBenefit={Multiplier=1},
+  Tutorial={Id='Upgrade',Target='BoardingPoint',Offer={Cost=200,Id='DriveFin'}}}
+ assert(model:tutorial().Target=='OwnRegister')
+ model.Private.MoneyBenefit.Checking=true
+ assert(model:tutorial().Target=='BoardingPoint')
+ model.Private.MoneyBenefit.Checking=false;model.Private.Aquarium.UnclaimedCoins=0
+ assert(model:tutorial().CoinsNeeded==1)
+ model.Private.Tutorial={Id='Income',Target='OwnRegister'}
+ assert(model:tutorial().Explore)
 end

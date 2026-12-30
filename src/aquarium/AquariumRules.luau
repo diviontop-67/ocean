@@ -594,26 +594,29 @@ function R.TutorialView(p)
   -- talk to the actual contractor/utility dealer instead of opening a HUD
   -- purchase menu or buying from a physical expansion price pad.
   local minimum=math.huge;local chosen=nil
-  local function offer(cost,target,title,hint)
-   if type(cost)~='number' or cost<0 then return end
-   minimum=math.min(minimum,cost)
+  local function offer(cost,target,title,hint,id,grade)
+   if type(cost)~='number' or cost<0 or cost>=math.huge or cost~=cost then return end
+   if not chosen and cost<minimum then
+    minimum=cost
+    row.Offer={Id=id,Grade=grade,Cost=cost,Target=target,FrameId=p.ActiveFrame}
+   end
    if not chosen and p.Coins>=cost then chosen=true;row.Target=target;row.Title=title;row.Hint=hint end
   end
   local a=p.Aquarium;local reef=C.Rooms.ReefWing;local tank=C.OptionalTanks.TankStarterC
-  if not a.Construction and a.Level>=reef.Level and not a.Rooms.ReefWing then offer(reef.Cost,'OwnAquariumContractor','Open Reef Wing','Talk to your contractor.')end
-  if not a.Construction and a.Level>=tank.Level and a.Rooms[tank.RoomId]and not a.Tanks.TankStarterC then offer(tank.Cost,'OwnAquariumContractor','Buy a tank','Talk to your contractor.')end
+  if not a.Construction and a.Level>=reef.Level and not a.Rooms.ReefWing then offer(reef.Cost,'OwnAquariumContractor','Open Reef Wing','Talk to your contractor.','ReefWing')end
+  if not a.Construction and a.Level>=tank.Level and a.Rooms[tank.RoomId]and not a.Tanks.TankStarterC then offer(tank.Cost,'OwnAquariumContractor','Buy a tank','Talk to your contractor.','TankStarterC')end
   local frame=p.OwnedFrames[p.ActiveFrame];local def=C.Frames[p.ActiveFrame]
   if frame and def then
    for _,id in ipairs({'SonarLens','DriveFin','ShieldCapacitor','PodRack','PressureSeal','HullReinforcement'})do
     local u=C.Utility[id];local grade=(frame.OwnedModules[id]or 0)+1
     if u and grade<=math.min(frame.Rank,3)and (not u.Pressure or def.Pressure)and (not u.FrameId or u.FrameId==p.ActiveFrame)then
-     offer(u.GradePrices[grade],'UtilityDealer','Buy a module','Talk to utility dealer.')
+     offer(u.GradePrices[grade],'UtilityDealer','Buy a module','Talk to utility dealer.',id,grade)
     end
    end
    if frame.Level<5 and frame.XP>=C.FrameLevelXP[frame.Level]then
-    offer(C.FrameLevelCost[frame.Level],'FrameEngineer','Upgrade your sub','Talk to frame engineer.')
+    offer(C.FrameLevelCost[frame.Level],'FrameEngineer','Upgrade your sub','Talk to frame engineer.','LevelFrame',frame.Level+1)
    elseif frame.Level==5 and frame.Rank<3 and p.Tier>=def.Tier and p.ResearchStars>=C.TierStars[def.Tier]then
-    offer(C.RankCost[frame.Rank+1],'FrameEngineer','Upgrade your sub','Talk to frame engineer.')
+    offer(C.RankCost[frame.Rank+1],'FrameEngineer','Upgrade your sub','Talk to frame engineer.','PromoteFrame',frame.Rank+1)
    end
   end
   if not chosen then
@@ -629,7 +632,7 @@ function R.TutorialView(p)
   end
  end
  local returning=p.LegacyReturning==true or (p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true))
- return {Step=nextIndex or #steps,Total=#steps,CoinsNeeded=if row then row.CoinsNeeded else nil,Id=if row then row.Id else 'Complete',Title=if row then row.Title else 'Find new fish',Hint=if row then row.Hint else 'Choose a fish, room or fleet goal.',Target=if row then row.Target else nil,CanSkip=not p.Tutorial.Skipped and nextIndex~=nil and (boarded or scanned or caught or returning)==true,Completed=nextIndex==nil,Skipped=p.Tutorial.Skipped==true}
+ return {Step=nextIndex or #steps,Total=#steps,Offer=row and row.Offer,NoOffer=row~=nil and row.Id=='Upgrade' and not row.Offer,CoinsNeeded=if row then row.CoinsNeeded else nil,Id=if row then row.Id else 'Complete',Title=if row then row.Title else 'Find new fish',Hint=if row then row.Hint else 'Choose a fish, room or fleet goal.',Target=if row then row.Target else nil,CanSkip=not p.Tutorial.Skipped and nextIndex~=nil and (boarded or scanned or caught or returning)==true,Completed=nextIndex==nil,Skipped=p.Tutorial.Skipped==true}
 end
 function R.DailyRewardView(p,now)
  local day=P.Day(now);local q=p.DailyRewards;local index=q.Claims%#C.DailyRewards+1;local claimed=q.LastClaimDay==day;local done=q.Claims%#C.DailyRewards

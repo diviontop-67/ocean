@@ -503,9 +503,36 @@ end
 function U.contractorObjective(t)
  return t~=nil and (t.Id=="Choose" or t.Id=="Income") and t.Target=="OwnAquariumContractor"
 end
+-- Project only confirmed owner quotes. Never mutate the replicated tutorial.
+function U:earningChoice(t)
+ local p=self.Private
+ if not p or not t or (t.Id~='Income' and t.Id~='Upgrade') then return t end
+ local income=t.Id=='Income' and t.Target=='OwnRegister'
+ local gap=t.CoinsNeeded
+ if t.Offer and finite(t.Offer.Cost) and finite(p.Coins) then gap=t.Offer.Cost-p.Coins end
+ if not income and not (t.Id=='Upgrade' and finite(gap) and gap>0) then return t end
+ local a=p.Aquarium or {}
+ local quote=a.CollectPreviewCoins
+ if not finite(quote) then quote=if p.MoneyBenefit then 0 else a.UnclaimedCoins end
+ if p.MoneyBenefit and (p.MoneyBenefit.Checking or not p.MoneyBenefit.Multiplier) then quote=0 end
+ if (a.UnclaimedCoins or 0)<=0 then quote=0 end
+ local out=table.clone(t)
+ local v=self.Vehicle
+ if (p.PodCount or 0)>0 or (self.Capture and (self.Capture.PodCount or 0)>0) then
+  out.Target='BoardingPoint';out.Title=if v and v.Phase=='Docked' then 'Unload pods' else 'Return home'
+ elseif finite(quote) and quote>0 and (income or quote>=gap) then
+  out.Target='OwnRegister';out.Title='Collect coins'
+ elseif income then
+  out.Explore=true;out.Title='Explore while you earn'
+ else
+  out.Target='BoardingPoint';out.CoinsNeeded=gap
+  out.Title=tostring(gap)..(if gap==1 then ' coin' else ' coins')..' to go'
+ end
+ return out
+end
 function U:tutorial()
  local p=self.Private;local t=p and p.Tutorial
- return if type(t)=="table" and t.Completed~=true and t.Skipped~=true and nonempty(t.Id) then t else nil
+ return if type(t)=="table" and t.Completed~=true and t.Skipped~=true and nonempty(t.Id) then self:earningChoice(t) else nil
 end
 -- Objective intent is separate from the nearest physical interaction.
 -- A docked reconnect temporarily changes the route, never the saved step.
@@ -565,6 +592,7 @@ function U:guidance(input,now,catalog,touchSteer)
   cue.ReviewId=self.ReviewCandidate
   return cue
  end
+ if t.Explore then return uiGuide("Objective","EXPLORE") end
  local goal=self:dockObjective()
  if goal then
   if not goal.Enabled then return nil end

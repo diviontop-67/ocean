@@ -782,6 +782,8 @@ function C:_openObjective()
   return go('Register')
  end
  if tutorial then
+  if tutorial.Explore then return self:open('Research',true) end
+  if tutorial.Target=='BoardingPoint' and v and v.Phase=='Docked' and (p.PodCount or 0)>0 then return false end
   local goal=m:dockObjective()
   if goal then
    if not goal.Enabled then return false end
@@ -841,7 +843,7 @@ function C:_objective()
  if goal then return goal.Label end
  local p=self.Model.Private;local v=self.Model.Vehicle;local c=self.Model.Capture;local mode=self.Model:mode()
  if not p then return 'CONNECTING' end
- local tutorial=self.Model:tutorial();if tutorial then if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
+ local tutorial=self.Model:tutorial();if tutorial then if tutorial.Explore then return 'EXPLORE WHILE YOU EARN' end;if tutorial.NoOffer then return 'EXPLORE' end;if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
  if mode=='Capture' or mode=='Boss' then return 'LINE UP CAPTURE' end
  if self.Model:nearResearch(self:now()) then return 'SURVEY' end
  if (p.PodCount or 0)>0 or (c and (c.PodCount or 0)>0) then return if v and v.Phase=='Docked' then 'UNLOAD PODS' else 'BRING IT HOME' end
@@ -1073,6 +1075,7 @@ function C:_render()
   local obj=if goal then goal.Label else self:_objective()
   local onboarding=self.Model:tutorial()
   if goal and m.Compact and m.Objective.W<132 then obj=goal.Compact
+  elseif m.Compact and m.Objective.W<132 and onboarding and onboarding.Explore then obj='EXPLORE'
   elseif m.Compact and m.Objective.W<132 and onboarding then obj=({Board="BOARD SUB",Move="MOVE",Sonar="SCAN",Capture="CATCH FISH",Return="RETURN",Choose="EXHIBIT",Income=if onboarding.Target=="BoardingPoint" then "CATCH FISH" elseif onboarding.Target=="OwnAquarium" then "EXHIBIT" else "COLLECT",Upgrade=if onboarding.Target=="BoardingPoint" then U.compactCoinGoal(onboarding) elseif onboarding.Target=="OwnBuildTerminal" or onboarding.Target=="OwnAquariumContractor" then "BUILD" elseif onboarding.Target=="OwnRegister" then "COLLECT" else "UPGRADE"})[onboarding.Id] or obj end;if m.Compact and m.Objective.W<132 then obj=({["BRING IT HOME"]="RETURN",["DISPLAY A FISH"]="EXHIBIT",["COLLECT INCOME"]="COLLECT",["UNLOCK REEF WING"]="UPGRADE",["LINE UP CAPTURE"]="CAPTURE",["BOARD YOUR SUB"]="BOARD",["FIND A FISH"]="EXPLORE",["LEARN PILOTING"]="PILOT",["SCAN FISH"]="SCAN",["SECURE A FISH"]="CAPTURE",["RETURN HOME"]="RETURN",["EXHIBIT OR SELL"]="EXHIBIT",["FIRST UPGRADE"]="UPGRADE"})[obj] or obj end;self:_setButton('Objective',obj,p~=nil and (not goal or goal.Enabled));want(self.Widgets.Objective,true)
  end
  self:_updateWalletVisual();local idx=U.indexCount(p);self.Buttons.Index:setIcon(if flight and not m.VoyageHud then 'Cargo' else 'Index');local total=0;for _ in pairs(self.Catalog.Species or {})do total+=1 end;self:_setButton('Index',if flight and m.VoyageHud then 'INDEX' elseif flight then 'CARGO' elseif idx and total>0 then tostring(idx)..'/'..total else 'INDEX',p~=nil)
