@@ -1,7 +1,18 @@
 local P=require('../src/aquarium/AquariumProfile')
 local R=require('../src/aquarium/AquariumRules')
 local C=require('../src/aquarium/AquariumCatalog')
+local U=require('../src/overhaul_ui/OverhaulUIModel')
 local base=1700000000
+local function feedback(before,after,payload,result,expected)
+ local m=U.new(7);m:setSession('intro')
+ before.Generation=1;after.Generation=1;before.PlotId='Plot01';after.PlotId='Plot01'
+ assert(m:profile(before))
+ m.Pending={Generation=1,Sequence=1,RequestId='receipt',Action=result.Action,Payload=payload}
+ local ack={Ok=true,State=after,Sequence=1,Generation=1,RequestId='receipt',Result=result}
+ local accepted,label=m:receipt(ack)
+ assert(accepted and label==expected,tostring(label))
+ assert(not m:receipt(ack))
+end
 for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  local p=P.New(7,base)
  local seen={}
@@ -23,7 +34,10 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
   assert(ok);report(at,'catch')
   assert(R.Unload(p,base+at+60));report(at+60,'unload')
   local payload={SpecimenId=r.SpecimenId,TankId='TankStarterA',Confirm=true}
-  assert(R.ApplyOwner(p,action,payload,base+at+80))
+  local snapshot=R.View(p,base+at+80)
+  local accepted,result=R.ApplyOwner(p,action,payload,base+at+80)
+  assert(accepted)
+  feedback(snapshot,R.View(p,base+at+80),payload,result,if action=="Exhibit" then "Your first fish is home!" else nil)
   local wallet=p.Coins
   local before=p.Quests.Achievements.Counters.NewExhibits
   R.ApplyOwner(p,action,payload,base+at+80)
@@ -45,7 +59,11 @@ for _,choice in ipairs({"Sell","Exhibit","Active"}) do
  assert(not R.TutorialView(low).Completed)
  assert((p.Coins>=cost)==(choice=='Active'))
  if p.Coins>=cost then
-  assert(R.ApplyOwner(p,'BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'},base+600))
+  local snapshot=R.View(p,base+600)
+  local payload={FrameId='GUPPY-01',ModuleId='DriveFin'}
+  local bought,result=R.ApplyOwner(p,'BuyModule',payload,base+600)
+  assert(bought)
+  feedback(snapshot,R.View(p,base+600),payload,result,"Your aquarium is growing!")
   assert(R.TutorialView(p).Completed)
  end
  report(600,'finish')

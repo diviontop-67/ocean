@@ -316,7 +316,7 @@ function C:setContext(c)
  self.Model:setContext(c);self.Model:setMerchantClock(self:now());if self:_completeMerchantOpen() then return end;self:_render();if self.Model.Panel and not UIS:GetFocusedTextBox() then self:refreshModal()end
 end
 function C:applyOwnerReceipt(ack)
- local pending=self.Model.Pending;local before=self.Model.Private and self.Model.Private.Coins;if not self.Model:receipt(ack) then return false end;local after=self.Model.Private and self.Model.Private.Coins;if before~=after then self:_walletTransition(before,after)end
+ local pending=self.Model.Pending;local before=self.Model.Private and self.Model.Private.Coins;local accepted,moment=self.Model:receipt(ack);if not accepted then return false end;local after=self.Model.Private and self.Model.Private.Coins;if before~=after then self:_walletTransition(before,after)end
  local result=ack.Result;self.SaleConfirm=nil
  local conversation=self.Conversation
  if conversation and conversation.Browsing and not self.Model.Pending and Dialogue.valid(conversation,self.Model,self.Player.Character) then
@@ -340,10 +340,10 @@ function C:applyOwnerReceipt(ack)
   local exact=DockRules.crashDecision(d);self:notify(if exact then exact.Title elseif recovered then 'CARGO RECOVERED' else 'CARGO LEFT BEHIND',if exact then exact.Body elseif finite(d.Count) then tostring(d.Count)..' fish '..(if recovered then 'returned to your collection' else 'lost on this expedition') else (if recovered then 'Returned to your collection' else 'Cargo lost on this expedition'),'info')
  elseif ack.Ok==true then
   local action=pending.Action;local label=({CollectIncome='TREASURY COLLECTED',BuyAccreditation='ACCREDITATION EARNED!',BuyRoom='NEW AQUARIUM WING!',Exhibit='EXHIBIT OPEN!',Sell='SPECIMEN SOLD',BuyFrame='FRAME UNLOCKED!',LevelFrame='FRAME LEVEL UP!',PromoteFrame='RANK PROMOTED!',ClaimQuest='REWARD CLAIMED!',BuyDecoration='DECORATION PLACED',Feature='FEATURED SPECIMEN UPDATED',BuyTank='NEW TANK INSTALLED',RemoveTank='TANK REMOVED',BuyModule='MODULE UPGRADED',EquipModule='MODULE INSTALLED',RemoveModule='MODULE STORED',BuyWeapon='GEAR ACQUIRED',EquipWeapon='LOADOUT UPDATED',RemoveWeapon='GEAR REMOVED',UpgradeWeapon='GEAR UPGRADED',ClaimDailyReward='DAILY REWARD COLLECTED',SkipTutorial='TUTORIAL SKIPPED',UpdatePreferences='PREFERENCE SAVED'})[action] or 'CHANGE CONFIRMED'
-  if self.MerchantReply then label=self.MerchantReply end
+  if moment or self.MerchantReply then label=moment or self.MerchantReply end
   local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins'..(if result.MoneyMultiplier==2 then ' · 2× Money' else '') elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
   if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactCoins(result.XPAwarded)..' XP' else '+'..U.exactCoins(result.XPAwarded)..' XP' end
-  local awarded=type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0;if awarded then local now=self:now();self.WalletReward={Amount=result.CoinsAwarded,At=now,Until=now+1.8};T.pop(self.WalletCoin,'receipt',T.reduced(self.Player,self.Settings))end;local major=action=='BuyAccreditation' or action=='BuyRoom' or action=='BuyFrame' or action=='PromoteFrame';self:notify(label,text,'success',{Icon=if awarded then 'Coin' else receiptIcons[action] or 'Award',Major=major})
+  local awarded=type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0;if awarded then local now=self:now();self.WalletReward={Amount=result.CoinsAwarded,At=now,Until=now+1.8};T.pop(self.WalletCoin,'receipt',T.reduced(self.Player,self.Settings))end;local major=moment~=nil or action=='BuyAccreditation' or action=='BuyRoom' or action=='BuyFrame' or action=='PromoteFrame';self:notify(label,text,'success',{Icon=if awarded then 'Coin' else receiptIcons[action] or 'Award',Major=major})
  else self:notify(if self.Model.Pending then 'SAVING IN PROGRESS' else self.MerchantReply or 'Could not complete that',reason(ack.Reason),'info')end
  self:_render();self:refreshModal();return true
 end

@@ -27,7 +27,7 @@ function U.new(userId)
 end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
- self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.LastReceipt=nil;self.Panel=nil
+ self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.PendingGuide=nil;self.LastReceipt=nil;self.Panel=nil
  self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil;return true
 end
 function U:vehicle(s)
@@ -209,6 +209,7 @@ function U:receipt(ack)
  if ack.Generation~=nil and ack.Generation~=self.Pending.Generation then return false end
  local pending=self.Pending
  local deciding=pending.Action=="ResolveCrash"
+ local previous=self.PendingGuide or self:tutorial()
  if deciding and ack.Ok==true then
   local r=ack.Result;local payload=pending.Payload
   if type(r)~="table"or r.Action~="ResolveCrash"or r.Resolved~=true or r.EscrowId~=payload.EscrowId or r.Choice~=payload.Choice
@@ -222,14 +223,30 @@ function U:receipt(ack)
  -- failed or succeeded. Keep the immutable original request available.
  local uncertainDecision=deciding and ack.Ok~=true and not self:crashOffer()
   and ({NoCrashRecovery=true,StaleCrashRecovery=true,StaleSequence=true,SequenceMismatch=true})[ack.Reason]==true
- if not transient and not uncertainDecision then self.Pending=nil;self.PendingCrashExpedition=nil end
+ if not transient and not uncertainDecision then self.Pending=nil;self.PendingCrashExpedition=nil;self.PendingGuide=nil end
+ -- Replace the normal success title only for the exact accepted transition.
+ local p=self.Private
+ if previous and not self.Pending and ack.Ok==true and p and p.Generation==pending.Generation
+  and p.Tutorial and not p.Tutorial.Skipped and type(ack.Result)=="table" and ack.Result.Action==pending.Action then
+  if p.Tutorial.Completed and previous.Id=="Upgrade" and pending.Action~="SkipTutorial" then
+   return true,"Your aquarium is growing!"
+  end
+  if pending.Action=="Exhibit" and (previous.Id=="Choose" or previous.Id=="Income" and previous.Target=="OwnAquarium") then
+   local id=ack.Result.SpecimenId
+   local fish=p.Specimens and p.Specimens[id]
+   if fish and pending.Payload and id==pending.Payload.SpecimenId and fish.Location=="Exhibited"
+    and fish.TankId==pending.Payload.TankId and fish.SpeciesId==ack.Result.SpeciesId then
+    return true,"Your first fish is home!"
+   end
+  end
+ end
  return true
 end
 function U:beginOwner(action,payload,requestId)
  local p=self.Private
  if not p or not nonempty(action) or not nonempty(requestId) or self.Pending or not finite(p.NextSequence) or not self:canOwnerAction(action,payload) then return nil end
  local cmd={Generation=p.Generation,Sequence=p.NextSequence,RequestId=requestId,Action=action,Payload=if type(payload)=="table" then payload else {}}
- self.Pending=cmd;self.PendingCrashExpedition=if action=="ResolveCrash"and type(p.CrashRecovery)=="table"then p.CrashRecovery.ExpeditionId else nil;return cmd
+ self.PendingGuide=self:tutorial();self.Pending=cmd;self.PendingCrashExpedition=if action=="ResolveCrash"and type(p.CrashRecovery)=="table"then p.CrashRecovery.ExpeditionId else nil;return cmd
 end
 function U:retryOwner()return self.Pending end
 function U.isCrash(v)
