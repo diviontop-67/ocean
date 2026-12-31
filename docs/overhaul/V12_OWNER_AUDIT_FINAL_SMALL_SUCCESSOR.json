@@ -1,0 +1,60 @@
+{
+  "BaseCommit": "371e3aa3229f33211f450249a98df1d017596f29",
+  "ReviewedRemoteHead": "371e3aa3229f33211f450249a98df1d017596f29",
+  "PreviousLedgerSHA256": "d8ed9352c8a9967a20191fd2a9c83d6234666132dba93afa262ae5207e3fc6ab",
+  "BaseSourceTreeSHA256": "955cf0821ea04ad184257b0c7b09adbd1cb9c25899d4612c373ab44532791703",
+  "CurrentSourceTreeSHA256": "f9b213435a6bdd7b31540209a283dab7b7843c13d396989986be471dc2115f3f",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseSHA256": "e46489c3b739e2f717b486e5a367564b73e1b7a82de191bccad147801d5a1fb5",
+      "BaseBytes": 77827,
+      "SHA256": "6acc63f0cbf2081f70219435ddaffa897efbe1e0ec4895500d4589f3b0ac197b",
+      "Bytes": 80703
+    },
+    {
+      "Path": "src/voyage/VoyageMenuServer.luau",
+      "BaseSHA256": "09d6baff9351882da584baf3aacd83188396bcf8261e666ed5e1a66678005c96",
+      "BaseBytes": 72448,
+      "SHA256": "c4205b0266374c8b4d8775cb70205bf4165cb9f95c40114d92c617ca90f4d020",
+      "Bytes": 73147
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "5a75cafde7aa01fabf05c4927d4dd103aa662fc1de2e8cbbe8e140b31708439a",
+      "BaseBytes": 157592,
+      "SHA256": "edc1720f5083b119d022f3be4c7fe686a70318eb457ad535e5b021c117c80e64",
+      "Bytes": 157595
+    },
+    {
+      "Path": "tests/test_v12_audit_collection_work.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d3054577c69b4634df450b6e3ac645ca06b098cf32f45f4f50d9e0e27500114e",
+      "Bytes": 8168
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "d065c9316083a8aedb2ed178ac56c853576ca416026748730541042a433a7500",
+      "BaseBytes": 4025,
+      "SHA256": "08392ca88151b35b930c03db34569def63e384c033265fb54df34dbb4b5b20b1",
+      "Bytes": 4113
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "c8a6718203756723b8c770315e2446e96da994d4e270f84aa7bb962b8ce9c4cc",
+      "BaseBytes": 225018,
+      "SHA256": "94392d98baf76e47d49a3bd0b0d4f85bf2c36e9e5dd948944ecf6ca95417ba5d",
+      "Bytes": 225021
+    },
+    {
+      "Path": "tests/test_voyage_audit_reliability.luau",
+      "BaseSHA256": "d53a88647d1bf1359add7ab4ac063aefc31ab3574583377fcf71785f1ff2682f",
+      "BaseBytes": 41675,
+      "SHA256": "97c3adf2b45c9149eb73786b0dc7ab59d01d7732000f4747c362f7f900955706",
+      "Bytes": 43145
+    }
+  ]
+}

@@ -462,3 +462,27 @@ eq(menu.Data.buildInviteResult({Reason=25}).Reason,"unavailable")
 eq(menu.Data.buildLobbyExited("not-a-reason").Reason,"left")
 eq(menu.Data.buildLobbyExited({}).Reason,"left")
 print("Exact historical transport reason allowlists: "..checks.." combined assertions")
+
+-- A directory badRecord whose exact target identity cannot be accepted by
+-- the current destination must never reserve a seat or initiate transfer.
+for _,kind in ipairs({"WrongPlace","MissingLobbyId","WrongKey","MissingDestination"})do
+ sim=fixture();menu=sim:server("broken-directory-"..kind);host=menu:add(401);guest=menu:add(402)
+ menu:send("CreateLobby",host,3,"Public")
+ local original=assert(menu.Teleports[1])
+ lobby=sim:server("broken-directory-destination-"..kind,original.Reserved)
+ captain=lobby:add(401,original.Data);eq(captain:GetAttribute("VoyageMode"),"Lobby")
+ local badRecord=menu.Directory:GetAsync(original.Data.lobbyId)
+ if kind=="WrongPlace"then badRecord.PlaceId=sim.Place+1
+ elseif kind=="MissingLobbyId"then badRecord.LobbyId=nil
+ elseif kind=="WrongKey"then badRecord.LobbyId="different-key"
+ else badRecord.ReservedLobbyServerId=""end
+ menu.Directory:SetAsync(original.Data.lobbyId,badRecord,75,badRecord.CreatedAt)
+ sim:advance(.3);menu:send("RequestLobbyList",guest)
+ local rows=menu:last("LobbyList",guest)
+ eq(#rows,0,"malformed target not advertised "..kind)
+ local writes=menu.Directory.Writes
+ sim:advance(.3);menu:send("JoinLobby",guest,original.Data.lobbyId)
+ eq(#menu.Teleports,1,"malformed target cannot initiate transfer "..kind)
+ eq(menu.Directory.Writes,writes,"malformed target cannot write booking "..kind)
+end
+print("Exact malformed directory identities denied before listing or booking: "..checks.." combined assertions")

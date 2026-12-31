@@ -1454,6 +1454,15 @@ local lobbyListCache: LobbyListCache = {
 	ownSeatExpiries={},
 }
 
+-- The paired destination validator already requires this exact identity.
+-- Do not advertise, reserve or teleport a row that it cannot accept.
+-- All supported legacy booking rows use the same original lobby identity.
+local function hasExactLobbyDestination(record,lobbyId)
+	return type(lobbyId)=="string" and VoyageData.validateLobbyId(lobbyId)==lobbyId
+		and type(record)=="table" and record.LobbyId==lobbyId and record.PlaceId==Config.LobbyPlaceId
+		and type(record.ReservedLobbyServerId)=="string" and record.ReservedLobbyServerId~=""
+end
+
 local function fetchLobbySummaries(): (boolean, { any }, string?, any?)
 	local map = getDirectoryMap()
 	if map == nil then
@@ -1466,12 +1475,16 @@ local function fetchLobbySummaries(): (boolean, { any }, string?, any?)
 		Config.MemoryStoreMaxAttempts,
 		Config.MemoryStoreBackoffBaseSeconds
 	)
-	if not ok then
+	if not ok or type(items)~="table"then
 		return false, {}, err or "GetRangeAsync failed",nil
 	end
 	local now = Workspace:GetServerTimeNow()
 	local ownSeatExpiries={}
-	local summaries = VoyageData.sanitizeLobbyList(items, now, Config.LobbyDirectoryTTLSeconds,ownSeatExpiries)
+	local verified={}
+	for _,item in ipairs(items)do
+		if type(item)=="table" and hasExactLobbyDestination(item.value,item.key)then verified[#verified+1]=item end
+	end
+	local summaries = VoyageData.sanitizeLobbyList(verified, now, Config.LobbyDirectoryTTLSeconds,ownSeatExpiries)
 	return true, summaries, nil,ownSeatExpiries
 end
 
@@ -1771,7 +1784,7 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 			rejectionReason = "That crew is no longer available."
 			return nil
 		end
-		if oldValue.LobbyId ~= nil and oldValue.LobbyId ~= lobbyId then
+		if not hasExactLobbyDestination(oldValue,lobbyId)then
 			rejectionReason = "That crew is no longer available."
 			return nil
 		end
@@ -1850,10 +1863,10 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 	end
 
 	local reservedLobbyServerId = updated.ReservedLobbyServerId
-	if type(reservedLobbyServerId) ~= "string" or reservedLobbyServerId == "" then
+	if not hasExactLobbyDestination(updated,lobbyId)then
 		rollbackJoinPending(lobbyId, userId,bookingId)
 		guard.busy = false
-		setLastError("Lobby record missing ReservedLobbyServerId")
+		setLastError("Lobby record destination identity invalid")
 		sendError(player, "That crew is no longer available.")
 		return
 	end

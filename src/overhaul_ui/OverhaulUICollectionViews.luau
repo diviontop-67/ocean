@@ -91,24 +91,58 @@ function V.filtered(allRows,profile,cat,filters)
  end
  return rows
 end
-function V.specimenRows(profile,cat,filters)
- local rows={}
- for id,s in pairs(dict(dict(profile).Specimens)) do
-  local e=rowOf(id,s,cat);local benefit=type(profile)=='table' and profile.MoneyBenefit;if e and benefit and benefit.Status~='Disabled' and e.SalePreviewCoins==nil then e.SaleBaseOnly=true end
-  if e then table.insert(rows,e) end
+local function rowLess(a,b)
+ if a.Location~=b.Location then return a.Location<b.Location end
+ if a.SpeciesId~=b.SpeciesId then
+  local x,y=rank[a.SpeciesId] or 99,rank[b.SpeciesId] or 99
+  if x==y then return a.SpeciesId<b.SpeciesId end
+  return x<y
  end
- table.sort(rows,function(a,b)
-  if a.Location~=b.Location then return a.Location<b.Location end
-  if a.SpeciesId~=b.SpeciesId then
-   local x,y=rank[a.SpeciesId] or 99,rank[b.SpeciesId] or 99
-   if x==y then return a.SpeciesId<b.SpeciesId end
-   return x<y
+ local x,y=if finite(a.CapturedAt) then a.CapturedAt else -math.huge,if finite(b.CapturedAt) then b.CapturedAt else -math.huge
+ if x~=y then return x>y end
+ return a.Id<b.Id
+end
+-- One bounded weakly scoped ordering hint, not a cache of owner data. Every
+-- row and eligibility calculation remains fresh; the complete current order
+-- is checked before reuse, even if the accepted DTO was mutated in place.
+local orderMemo=setmetatable({},{__mode="k"})
+local MAX_MEMO_ROWS=2048
+local function orderRows(rows,specs,useMemo)
+ local prior=useMemo and orderMemo[specs]
+ if prior and #prior==#rows then
+  local byId={};for _,row in ipairs(rows)do byId[row.Id]=row end
+  local ordered={};local previous=nil
+  for _,id in ipairs(prior)do
+   local row=byId[id]
+   if not row or (previous and rowLess(row,previous))then break end
+   ordered[#ordered+1]=row;previous=row
   end
-  local x,y=if finite(a.CapturedAt) then a.CapturedAt else -math.huge,if finite(b.CapturedAt) then b.CapturedAt else -math.huge
-  if x~=y then return x>y end
-  return a.Id<b.Id
- end)
- return if filters then V.filtered(rows,profile,cat,filters) else rows
+  if #ordered==#rows then return ordered end
+ end
+ table.sort(rows,rowLess)
+ if useMemo and #rows<=MAX_MEMO_ROWS then
+  local ids={};for i,row in ipairs(rows)do ids[i]=row.Id end
+  orderMemo=setmetatable({[specs]=ids},{__mode="k"})
+ end
+ return rows
+end
+local function candidateRows(profile,cat,filters,onlyIds,excludedSpecies,locations)
+ local specs=dict(dict(profile).Specimens);local f=dict(filters)
+ local rawFilter=(named(f.Location)and f.Location~='All')or (named(f.Species)and f.Species~='All')or (named(f.TankId)and f.TankId~='All')
+ local rows={};local benefit=type(profile)=='table' and profile.MoneyBenefit
+ for id,s in pairs(specs)do
+  if type(s)~='table'or (onlyIds and not onlyIds[id])or (excludedSpecies and excludedSpecies[s.SpeciesId])or (locations and not locations[s.Location])then continue end
+  -- These three fields are copied verbatim by rowOf. Reject only rows
+  -- that the same final filter would discard, without normalizing them.
+  if rawFilter and not(matches(s.Location,f.Location)and matches(s.SpeciesId,f.Species)and matches(s.TankId,f.TankId))then continue end
+  local e=rowOf(id,s,cat);if e and benefit and benefit.Status~='Disabled' and e.SalePreviewCoins==nil then e.SaleBaseOnly=true end
+  if e then rows[#rows+1]=e end
+ end
+ rows=orderRows(rows,specs,not rawFilter and not onlyIds and not excludedSpecies and not locations)
+ return if filters then V.filtered(rows,profile,cat,filters)else rows
+end
+function V.specimenRows(profile,cat,filters)
+ return candidateRows(profile,cat,filters)
 end
 function V.page(rows,page,selected)
  local pages=math.max(1,math.ceil(#rows/V.PageSize));page=if finite(page) then math.clamp(math.floor(page),1,pages) else 1
@@ -574,6 +608,17 @@ end
 local function fact(name,text,size,height,bold,color)
  return {Name=name,Text=text,Size=size,Height=height,Bold=bold,Color=color}
 end
+-- CanAccept's canonical compatibility/capacity failures below depend on
+-- species, histogram, water, and existing wet cells, not on the new ID.
+-- Scope these negatives to one local showcase trial; any accepted placement
+-- clears that tank's negatives. Never reuse ownership/assignment failures.
+local shapeRejection={ApexOnly=true,ApexTankRequired=true,IncompatibleWater=true,DeepSpeciesRequired=true,LargerTankRequired=true,TankFull=true,TankLayoutFull=true}
+local function trialShape(entry,raw,ids)
+ if type(raw)~='table'or raw.Id~=entry.Id or type(ids)~='table'or table.find(ids,entry.Id)then return nil end
+ local h=entry.Histogram
+ if type(h)~='table'or not int(h[1],0,7)or not int(h[2],0,7)or not int(h[3],0,7)then return nil end
+ return entry.SpeciesId..':'..h[1]..'/'..h[2]..'/'..h[3]
+end
 function V.showcase(p,cat)
  local a=p.Aquarium
  local out={Count=0,Species=0,Capacity=0}
@@ -597,16 +642,24 @@ function V.showcase(p,cat)
  out.Theme=out.Species>=3
  if not out.Theme and out.Capacity>=3 then
   local trials={};local possible=out.Species
-  for _,entry in ipairs(V.specimenRows(p,cat))do
-   if entry.Location~='Stored' or seen[entry.SpeciesId] then continue end
+  for _,entry in ipairs(candidateRows(p,cat,{Location='Stored'},nil,seen))do
+   if seen[entry.SpeciesId] then continue end
    for id,tank in pairs(a.Tanks)do
-    local trial=trials[id] or table.clone(tank)
-    if cat.Occupancy.CanAccept(id,trial,p.Specimens,p.Specimens[entry.Id],cat) then
-     local ids=cat.Occupancy.ReadIds(trial);table.insert(ids,entry.Id)
-     if cat.Occupancy.WriteIds(trial,ids) then
-      trials[id]=trial;seen[entry.SpeciesId]=true;possible+=1;break
-     end
+    local trial=trials[id]
+    if not trial then
+     local copy=table.clone(tank);trial={Tank=copy,Ids=cat.Occupancy.ReadIds(copy),Rejected={}};trials[id]=trial
     end
+    local raw=p.Specimens[entry.Id];local key=trialShape(entry,raw,trial.Ids)
+    if key and trial.Rejected[key]then continue end
+    local fits,why=cat.Occupancy.CanAccept(id,trial.Tank,p.Specimens,raw,cat)
+    if fits then
+     local ids=cat.Occupancy.ReadIds(trial.Tank)
+     if ids then table.insert(ids,entry.Id)
+      if cat.Occupancy.WriteIds(trial.Tank,ids) then
+       trial.Ids=ids;trial.Rejected={};seen[entry.SpeciesId]=true;possible+=1;break
+      end
+     end
+    elseif key and shapeRejection[why]then trial.Rejected[key]=true end
    end
    if possible>=3 then out.Theme=true;break end
   end
@@ -1005,11 +1058,8 @@ local function cargoGrid(s,body,rows)
  end
 end
 function V.tripRows(p,cat,ids)
- local rows={}
- for _,entry in ipairs(V.specimenRows(p,cat))do
-  if ids[entry.Id] and (entry.Location=='Stored' or entry.Location=='Exhibited') then table.insert(rows,entry) end
- end
- return rows
+ if type(ids)~='table'then return {}end
+ return candidateRows(p,cat,nil,ids,nil,{Stored=true,Exhibited=true})
 end
 function V.inventory(s,body)
  ensureScope(s)
