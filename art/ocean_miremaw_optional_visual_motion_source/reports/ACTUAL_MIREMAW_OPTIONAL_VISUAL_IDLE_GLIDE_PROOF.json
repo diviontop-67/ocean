@@ -1,0 +1,2439 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "NoRuntimeStatesAssigned": true,
+  "ApprovedOriginalGeometryAndAllHistoricalSourceClipsPreserved": true,
+  "ExistingClipNameInventory": [
+    "Creature_Miremaw_A_Active",
+    "Creature_Miremaw_A_Cruise",
+    "Creature_Miremaw_A_Escape",
+    "Creature_Miremaw_A_Recovery",
+    "Creature_Miremaw_A_Restraint",
+    "Creature_Miremaw_A_Stunned",
+    "Creature_Miremaw_A_Tell"
+  ],
+  "ExistingCruise": {
+    "Name": "Creature_Miremaw_A_Cruise",
+    "RetainedExactly": true,
+    "DurationSeconds": 1.5333333872258663,
+    "StartTimeSeconds": 0.03333333507180214,
+    "RotationEndpointErrorDegrees": 0.0,
+    "EndpointSkinnedVertexErrorStud": 0.0,
+    "WorstOneSidedAngularVelocitySeamDifferenceDegreesPerSec": 13.155373445389351,
+    "MaximumRotationSampleStepDegree": 2.7565153198574173,
+    "Observation": "Pose closes, but visibly faster cadence and measurable seam velocity mismatch. Preserve the legacy approved clip; optional newly keyed slow glide avoids altering its existing binding."
+  },
+  "Authoring": {
+    "Method": "Original parametric non-translating natural marine pose curves; stable forebody, delayed rear chain, slightly asymmetric fins, low-amplitude idle breathing, reduced distal caudal-fan flex to prevent material stretch, and finite-difference matched loop seam. 20Hz shared timestamps and two-key constant reset channels; exact linear/slerp sampling. No runtime state or semantics changed.",
+    "Skills": [
+      "Fieldkit art rig/neutral deformation/whole skeleton budget/fresh import",
+      "fwjelaa make-anim visual timing, curved arcs, overlap, loop first/last and export pose checks",
+      "Yoru Keyframe Coach: explicit loop phase, measurable seam, test in target reader (Roblox not available)"
+    ],
+    "Clips": {
+      "Creature_Miremaw_A_VisualIdleHover": {
+        "Duration": 4.8,
+        "Amplitude": [
+          0.22,
+          0.62,
+          1.25,
+          2.0,
+          2.8,
+          3.65,
+          1.18
+        ],
+        "Phase": [
+          0.0,
+          0.34,
+          0.71,
+          1.12,
+          1.52,
+          1.89,
+          2.22
+        ],
+        "HeadYaw": 0.38,
+        "HeadPitch": 0.35,
+        "Fin": 1.9,
+        "TailPitch": 0.65,
+        "Jaw": 0.35,
+        "Lure": 0.7
+      },
+      "Creature_Miremaw_A_VisualSlowGlide": {
+        "Duration": 3.6,
+        "Amplitude": [
+          0.4,
+          2.55,
+          4.6,
+          6.6,
+          8.7,
+          11.2,
+          3.1
+        ],
+        "Phase": [
+          0.0,
+          0.36,
+          0.73,
+          1.13,
+          1.55,
+          1.94,
+          2.31
+        ],
+        "HeadYaw": 0.55,
+        "HeadPitch": 0.47,
+        "Fin": 4.0,
+        "TailPitch": 1.25,
+        "Jaw": 0.25,
+        "Lure": 1.3
+      }
+    },
+    "AppendPatchSHA256": "a996a6e54723d6e3b5cb0e75226499a3584cc985aae0a17c3d73121450f1848e"
+  },
+  "Rows": [
+    {
+      "Tier": "Near",
+      "SourceSHA256": "7238c7b67552132870b5941f0985d4cb4d6c2932d4ae86c2afd556a653596d27",
+      "DerivativeSHA256": "088e85b11af5d765f0559582d3f8cc30981a2ea43ae2bcca6bb9e0d7bcccf419",
+      "OriginalBINBytesExact": 7201317,
+      "AllHistoricalVisualAnimationsByteExact": true,
+      "AllOriginalNonAppendJSONExact": true,
+      "RigJointCount": 18,
+      "MaxSkinInfluence": 3,
+      "RestVertexMaxErrorStud": 2.2210229562944204e-06,
+      "Triangles": 17284,
+      "AddedBytes": 62180,
+      "Clips": [
+        {
+          "Name": "Creature_Miremaw_A_VisualIdleHover",
+          "DurationSeconds": 4.8,
+          "SamplesPerSecond": 20,
+          "ActualEvaluatedKeyAndHalfKeyPoses": 193,
+          "FullRestResetChannels": 54,
+          "ConstantTwoKeyChannels": 38,
+          "UniqueSamplers": 41,
+          "MaxRotationStepDegrees": 0.23380000807905807,
+          "MaxAngularSpeedDegreePerSec": 4.675993472518844,
+          "EndpointRotationErrorDegrees": 0.0,
+          "OneSidedAngularVelocitySeamErrorDegreePerSec": 0.00015189607279426337,
+          "EndpointSkinnedVertexErrorStud": 1.378538732453193e-07,
+          "MaxDisplacementFromRestStud": 1.420748807660385,
+          "MaxNeighbor40HzPoseVertexDisplacementStud": 0.047925972990533264,
+          "MaxSparseVsAnalyticContinuousDeformationErrorStud": 0.0038535466771175407,
+          "MinTriangleAreaRatio": 0.7659091651349349,
+          "MaxTriangleAreaRatio": 1.297982099151398,
+          "InvalidOrExtremeTriangles": 0,
+          "TailMeanLateralExcursionStud": 1.8885984254704895,
+          "RootTranslationScaleExactRest": true,
+          "NoRuntimeMeaningAssigned": true
+        },
+        {
+          "Name": "Creature_Miremaw_A_VisualSlowGlide",
+          "DurationSeconds": 3.6,
+          "SamplesPerSecond": 20,
+          "ActualEvaluatedKeyAndHalfKeyPoses": 145,
+          "FullRestResetChannels": 54,
+          "ConstantTwoKeyChannels": 38,
+          "UniqueSamplers": 41,
+          "MaxRotationStepDegrees": 0.9570599925501256,
+          "MaxAngularSpeedDegreePerSec": 19.1412181054906,
+          "EndpointRotationErrorDegrees": 0.0,
+          "OneSidedAngularVelocitySeamErrorDegreePerSec": 0.00011911211929963338,
+          "EndpointSkinnedVertexErrorStud": 0.0,
+          "MaxDisplacementFromRestStud": 4.799093538964734,
+          "MaxNeighbor40HzPoseVertexDisplacementStud": 0.22156455917835563,
+          "MaxSparseVsAnalyticContinuousDeformationErrorStud": 0.022745169265520723,
+          "MinTriangleAreaRatio": 0.5018524747415025,
+          "MaxTriangleAreaRatio": 1.7896345161903913,
+          "InvalidOrExtremeTriangles": 0,
+          "TailMeanLateralExcursionStud": 6.731707301380817,
+          "RootTranslationScaleExactRest": true,
+          "NoRuntimeMeaningAssigned": true
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "SourceSHA256": "73307ac5abc754761dbadbfcf8589226bc3613b002c48c16dd2c21ec6ba33e6b",
+      "DerivativeSHA256": "899c0568c0e6ef0915a6a28c3ea511dd2e58fa521c1a268949ec18d1bd48b4e8",
+      "OriginalBINBytesExact": 2604867,
+      "AllHistoricalVisualAnimationsByteExact": true,
+      "AllOriginalNonAppendJSONExact": true,
+      "RigJointCount": 18,
+      "MaxSkinInfluence": 3,
+      "RestVertexMaxErrorStud": 2.245551677957192e-06,
+      "Triangles": 9170,
+      "AddedBytes": 62180,
+      "Clips": [
+        {
+          "Name": "Creature_Miremaw_A_VisualIdleHover",
+          "DurationSeconds": 4.8,
+          "SamplesPerSecond": 20,
+          "ActualEvaluatedKeyAndHalfKeyPoses": 193,
+          "FullRestResetChannels": 54,
+          "ConstantTwoKeyChannels": 38,
+          "UniqueSamplers": 41,
+          "MaxRotationStepDegrees": 0.23380000807905807,
+          "MaxAngularSpeedDegreePerSec": 4.675993472518844,
+          "EndpointRotationErrorDegrees": 0.0,
+          "OneSidedAngularVelocitySeamErrorDegreePerSec": 0.00015189607279426337,
+          "EndpointSkinnedVertexErrorStud": 1.378538732453193e-07,
+          "MaxDisplacementFromRestStud": 1.420748807660385,
+          "MaxNeighbor40HzPoseVertexDisplacementStud": 0.047925972990533264,
+          "MaxSparseVsAnalyticContinuousDeformationErrorStud": 0.0038535466771175407,
+          "MinTriangleAreaRatio": 0.7659091651349349,
+          "MaxTriangleAreaRatio": 1.297982099151398,
+          "InvalidOrExtremeTriangles": 0,
+          "TailMeanLateralExcursionStud": 1.8885984254704895,
+          "RootTranslationScaleExactRest": true,
+          "NoRuntimeMeaningAssigned": true
+        },
+        {
+          "Name": "Creature_Miremaw_A_VisualSlowGlide",
+          "DurationSeconds": 3.6,
+          "SamplesPerSecond": 20,
+          "ActualEvaluatedKeyAndHalfKeyPoses": 145,
+          "FullRestResetChannels": 54,
+          "ConstantTwoKeyChannels": 38,
+          "UniqueSamplers": 41,
+          "MaxRotationStepDegrees": 0.9570599925501256,
+          "MaxAngularSpeedDegreePerSec": 19.1412181054906,
+          "EndpointRotationErrorDegrees": 0.0,
+          "OneSidedAngularVelocitySeamErrorDegreePerSec": 0.00012023824754261031,
+          "EndpointSkinnedVertexErrorStud": 0.0,
+          "MaxDisplacementFromRestStud": 4.799093538964734,
+          "MaxNeighbor40HzPoseVertexDisplacementStud": 0.22156455917835563,
+          "MaxSparseVsAnalyticContinuousDeformationErrorStud": 0.022745169265520723,
+          "MinTriangleAreaRatio": 0.5018524747415025,
+          "MaxTriangleAreaRatio": 1.7896345161903913,
+          "InvalidOrExtremeTriangles": 0,
+          "TailMeanLateralExcursionStud": 6.731707301380817,
+          "RootTranslationScaleExactRest": true,
+          "NoRuntimeMeaningAssigned": true
+        }
+      ]
+    },
+    {
+      "Tier": "LOD2",
+      "SourceSHA256": "0d3291d597d401cf4f5a6f5334010d8b663dab9c1aa02b43fbbf49c73ac51d53",
+      "DerivativeSHA256": "0263f0574532d7e394906f1d105cb6e9aef1b6af83b4d38bf89dd02d9df1de9b",
+      "OriginalBINBytesExact": 917957,
+      "AllHistoricalVisualAnimationsByteExact": true,
+      "AllOriginalNonAppendJSONExact": true,
+      "RigJointCount": 18,
+      "MaxSkinInfluence": 3,
+      "RestVertexMaxErrorStud": 2.2179238268563243e-06,
+      "Triangles": 3886,
+      "AddedBytes": 61880,
+      "Clips": [
+        {
+          "Name": "Creature_Miremaw_A_VisualIdleHover",
+          "DurationSeconds": 4.8,
+          "SamplesPerSecond": 20,
+          "ActualEvaluatedKeyAndHalfKeyPoses": 193,
+          "FullRestResetChannels": 54,
+          "ConstantTwoKeyChannels": 38,
+          "UniqueSamplers": 40,
+          "MaxRotationStepDegrees": 0.23380000807905807,
+          "MaxAngularSpeedDegreePerSec": 4.675993472518844,
+          "EndpointRotationErrorDegrees": 0.0,
+          "OneSidedAngularVelocitySeamErrorDegreePerSec": 0.00015189607279426337,
+          "EndpointSkinnedVertexErrorStud": 1.378538732453193e-07,
+          "MaxDisplacementFromRestStud": 1.420748807660385,
+          "MaxNeighbor40HzPoseVertexDisplacementStud": 0.047925972990533264,
+          "MaxSparseVsAnalyticContinuousDeformationErrorStud": 0.0038535466771175407,
+          "MinTriangleAreaRatio": 0.94888179602803,
+          "MaxTriangleAreaRatio": 1.054735677586194,
+          "InvalidOrExtremeTriangles": 0,
+          "TailMeanLateralExcursionStud": 2.0184761442813324,
+          "RootTranslationScaleExactRest": true,
+          "NoRuntimeMeaningAssigned": true
+        },
+        {
+          "Name": "Creature_Miremaw_A_VisualSlowGlide",
+          "DurationSeconds": 3.6,
+          "SamplesPerSecond": 20,
+          "ActualEvaluatedKeyAndHalfKeyPoses": 145,
+          "FullRestResetChannels": 54,
+          "ConstantTwoKeyChannels": 38,
+          "UniqueSamplers": 40,
+          "MaxRotationStepDegrees": 0.9570599925501256,
+          "MaxAngularSpeedDegreePerSec": 19.1412181054906,
+          "EndpointRotationErrorDegrees": 0.0,
+          "OneSidedAngularVelocitySeamErrorDegreePerSec": 0.0001260893592678036,
+          "EndpointSkinnedVertexErrorStud": 0.0,
+          "MaxDisplacementFromRestStud": 4.799093538964734,
+          "MaxNeighbor40HzPoseVertexDisplacementStud": 0.22156455917835563,
+          "MaxSparseVsAnalyticContinuousDeformationErrorStud": 0.022745169265520723,
+          "MinTriangleAreaRatio": 0.8224391361069049,
+          "MaxTriangleAreaRatio": 1.1983338884209984,
+          "InvalidOrExtremeTriangles": 0,
+          "TailMeanLateralExcursionStud": 7.126504939589785,
+          "RootTranslationScaleExactRest": true,
+          "NoRuntimeMeaningAssigned": true
+        }
+      ]
+    }
+  ],
+  "AnimatedLODSilhouetteRows": [
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9898603405395064
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9887248872488725
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9869831546707504
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9898969889064976
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9839380196523053
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9892555640828856
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9883886738643308
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9901178259217027
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9907370910524241
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.986578449905482
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9890783675033531
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9878345498783455
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9910414333706606
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.99019800039208
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9847025495750709
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9892514395393474
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9904510361641609
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9896142433234422
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9917695473251029
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9853217914941663
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9888739689238443
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9880300263745182
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9914909359970403
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9888737068124146
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9850689850689851
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.988933409654646
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9906294561010389
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9884629698548567
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9925592324260818
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9874976321272968
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9887340080198587
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9901659496004918
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9890483383685801
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9929286977018268
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9852524106636416
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9883164144799846
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.990161918425907
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9916286149162862
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9922711058263971
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9876823953003601
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9898603405395064
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9887248872488725
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9869831546707504
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9898969889064976
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9839380196523053
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.989778206364513
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9908256880733946
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9863387978142076
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9917621056861563
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9829835507657402
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9889101338432122
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.989965185336883
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.990392006149116
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9901185770750988
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9866869532141499
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9894454039531759
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9884592022676655
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.990606936416185
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9888519460199492
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9850407119863662
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9888504421376394
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9908759124087592
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.98898756660746
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9920046801872074
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9830476549255981
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9876946741011344
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.990095007074995
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9910714285714286
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9891430787126794
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9854277062831188
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9888888888888889
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9914180629342052
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.98568281938326
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9921890255809412
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9854716981132076
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9890909090909091
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9917406566177989
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.986897880539499
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9903238546603476
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9835569835569835
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9884326200115674
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9885488236518842
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9886585842784513
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9933801404212638
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9822440498677748
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.989778206364513
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9908256880733946
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9863387978142076
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9917621056861563
+    },
+    {
+      "Tier": "LOD1",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 160,
+      "SilhouetteIoU": 0.9829835507657402
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9803707742639041
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9752358490566038
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9823399558498896
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9785310734463277
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9747807017543859
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9738846572361263
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9739336492890995
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9655913978494624
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9673790776152981
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9867256637168141
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9739130434782609
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9776733254994124
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9748953974895398
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9743303571428571
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9823594266813671
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9813800657174151
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9778554778554779
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9705263157894737
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9810055865921787
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9738562091503268
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9771490750816104
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9746835443037974
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9643605870020965
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9898648648648649
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9813391877058177
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.971830985915493
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9755529685681025
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9765957446808511
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9864712514092446
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9761388286334056
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9718614718614719
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9800703399765534
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9658119658119658
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9852774631936579
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9738846572361263
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.975
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9790209790209791
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9674620390455532
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9830699774266366
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9738562091503268
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9803707742639041
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9752358490566038
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9823399558498896
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9785310734463277
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualIdleHover",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9747807017543859
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9746416758544653
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9843937575030012
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9755011135857461
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9804147465437788
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9714599341383096
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9727371864776445
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9752358490566038
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.973741794310722
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9750566893424036
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.125,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9844961240310077
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9727668845315904
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.977803738317757
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9713701431492843
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9753914988814317
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.25,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9780701754385965
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9811946902654868
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9825581395348837
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9740518962075848
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9734806629834254
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.375,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9812775330396476
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.980110497237569
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9768250289687138
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9655870445344129
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9865168539325843
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.5,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9793478260869565
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9652173913043478
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9757505773672055
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9666666666666667
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9798657718120806
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.625,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9858078602620087
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9727668845315904
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9776733254994124
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.96529284164859
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9851088201603666
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.75,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9782372143634385
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9757442116868799
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.976218787158145
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9665924276169265
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9850574712643678
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 0.875,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9782372143634385
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0,
+        0.1,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9746416758544653
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        0.2,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9843937575030012
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        1,
+        0.15,
+        0.35
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9755011135857461
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.45,
+        -0.5,
+        1
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9804147465437788
+    },
+    {
+      "Tier": "LOD2",
+      "Clip": "Creature_Miremaw_A_VisualSlowGlide",
+      "CycleFraction": 1.0,
+      "Eye": [
+        0.01,
+        1,
+        0.03
+      ],
+      "NominalScreenLongitudinalPixel": 64,
+      "SilhouetteIoU": 0.9714599341383096
+    }
+  ]
+}

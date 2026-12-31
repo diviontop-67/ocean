@@ -1,0 +1,99 @@
+{
+  "Schema": "ExactRoundedPublicCampusSourceOnlyArtWhitelistV1",
+  "NoNativeOrRuntimeActivation": true,
+  "OwnerFinalVisualReviewStillPendingAtPackaging": true,
+  "ExactPriorPhysicsSourceAndProofRetained": true,
+  "NoPrivateOriginalMasterOrPaths": true,
+  "Files": [
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/OWNER_ROUNDED_RADIAL_MINIMUM_PLAYABLE_MEASURED_SITE_PLAN_V3.json",
+      "Bytes": 153467,
+      "SHA256": "b5cc134a7a00a8632a3fb924f8ac8f05d4709c38754f383d677a61cea72d5b1d"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/OWNER_ROUNDED_RADIAL_MINIMUM_PLAYABLE_ACTUAL_SOURCE_MANIFEST.json",
+      "Bytes": 408861,
+      "SHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ACTUAL_ROUNDED_RADIAL_PUBLIC_SOURCE_GEOMETRY_QA.json",
+      "Bytes": 105828,
+      "SHA256": "4afc25b521e3ba786d71d2edb16ea8830682ac9899b790f1cfd5b646dbc6727a"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ACTUAL_ROUNDED_RETAINED_VISUAL_RAW_AND_STATIONARY_BASE_QUALIFICATION.json",
+      "Bytes": 21388,
+      "SHA256": "e3de8800408c6bb0a2682c7290bcc7c3e5f6c3fb2cd8661cebe04abeb1f2893f"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ROUNDED_CAMPUS_ACTUAL_NONCOLLISION_VISUAL_PAVING_CAPS_MANIFEST.json",
+      "Bytes": 6265,
+      "SHA256": "35491b7c2c59f8798bec2690215c9d85174ea159e142c40b5829bc3e2f720c21"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ACTUAL_ROUNDED_VISUAL_CAP_SOURCE_AND_RAW_PROOF.json",
+      "Bytes": 7212,
+      "SHA256": "3c98c3b640ae8d8a8c3ba321c33ce787cccbd019981b44adefb12686dad20fa4"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_V2_TERRAIN_PROTECTED_NOTCH_PROPOSAL.json",
+      "Bytes": 88820,
+      "SHA256": "bcda89aadc4359740408f61858269e968a0d9d44bd0a9fe128b821c8e0820311"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_V3_ACTUAL_OWNER_AND_BOTH_REFUGE_SEAM_PROOF.json",
+      "Bytes": 99468,
+      "SHA256": "d284977ad1f6788252d621cdca52dd4bc2d2386c75c2bc450452ae0f41551fae"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_V3_ACTUAL_COAST_AND_OLD_UNDERWATER_PROOF.json",
+      "Bytes": 58971,
+      "SHA256": "0a7acb2b3d6f6e9e3e24902b5720d7e09182137ab14094f89adacdccaf371edc"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/COASTAL_NATURAL_SRGB_PALETTE.json",
+      "Bytes": 3879,
+      "SHA256": "994f91ff352861b4dfcd487b24591221c8040be84a9b7a6443a7f468c0cfb12c"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ROUNDED_CAMPUS_ACTUAL_NONCOLLISION_VISUAL_PAVING_CAPS.glb",
+      "Bytes": 578920,
+      "SHA256": "b35f612ce11b102e648512e5a0bdfc4397d1c42ad5fc079a8e8541ad0ec065b5"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualHarborNeutralAboveWaterSupport.glb",
+      "Bytes": 10724,
+      "SHA256": "67b430159b0e1a2a918861320c8588ab2e94fe9bc26bee63533c5bc8f882ee6d"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualNeutralPublicPavingAndRoadSupport.glb",
+      "Bytes": 743036,
+      "SHA256": "86ecbfa98a38aae1db0438899d2931743e5514fbdd9c30e8ae2e82378b8872cd"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource.glb",
+      "Bytes": 5109556,
+      "SHA256": "c1134bea772a30a7f4eb3ec7f2de94b36aaef600f8fdfa8d3ec009bb94a663c1"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualUnchangedHarborDockVisualSource.glb",
+      "Bytes": 1590840,
+      "SHA256": "2579c44de24702a8f465ae0fa64fbfcbab4e390edb7663efaeee67a4aad5cc91"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualVisualMarkingsOnly.glb",
+      "Bytes": 13012,
+      "SHA256": "6ccc80b0bda292c77f7b458ad209df2b4c46531378ddd540145afeff87942628"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedIsland_ActualDryLandPhysicalAndVisual.glb",
+      "Bytes": 392256,
+      "SHA256": "f4ba91404a2fab251bdc2e0adcf8e19fccbe48c787dcad1b94d944e89799e473"
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/README.md",
+      "Bytes": 2295,
+      "SHA256": "bb2f3194629abcb1823a130b82200b918945aa1a4b15037bceae4694dc7fafae"
+    }
+  ]
+}

@@ -1,0 +1,3026 @@
+{
+  "Schema": "IndependentRoundedV3ActualOwnerAndBothRefugeTiersDirectSourceSeamV1",
+  "Pass": true,
+  "ExactRoundedV3SourceSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactRoundedV3PlanSHA256": "b5cc134a7a00a8632a3fb924f8ac8f05d4709c38754f383d677a61cea72d5b1d",
+  "ExactRoundedV3ManifestSHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+  "ExactUpdatedOwnerExteriorSHA256": "242cefd330f06acaba5559be289b49b39f060d4389f25f3655dfcc71725270cd",
+  "ExactPairedRefugeManifestSHA256": "4539f20200aef90c86438b081a72b23b7608b05e8732e4fd1e9a71d6dc90d666",
+  "ActualFreshCommonPublicRawProof": [
+    {
+      "Collection": "RoundedIsland_ActualDryLandPhysicalAndVisual",
+      "SHA256": "f4ba91404a2fab251bdc2e0adcf8e19fccbe48c787dcad1b94d944e89799e473",
+      "FreshActualNodes": 1,
+      "FreshActualTriangles": 2150
+    },
+    {
+      "Collection": "RoundedCampus_ActualNeutralPublicPavingAndRoadSupport",
+      "SHA256": "86ecbfa98a38aae1db0438899d2931743e5514fbdd9c30e8ae2e82378b8872cd",
+      "FreshActualNodes": 15,
+      "FreshActualTriangles": 6236
+    },
+    {
+      "Collection": "RoundedCampus_ActualHarborNeutralAboveWaterSupport",
+      "SHA256": "67b430159b0e1a2a918861320c8588ab2e94fe9bc26bee63533c5bc8f882ee6d",
+      "FreshActualNodes": 8,
+      "FreshActualTriangles": 96
+    },
+    {
+      "Collection": "RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource",
+      "SHA256": "c1134bea772a30a7f4eb3ec7f2de94b36aaef600f8fdfa8d3ec009bb94a663c1",
+      "FreshActualNodes": 152,
+      "FreshActualTriangles": 72226
+    },
+    {
+      "Collection": "RoundedCampus_ActualUnchangedHarborDockVisualSource",
+      "SHA256": "2579c44de24702a8f465ae0fa64fbfcbab4e390edb7663efaeee67a4aad5cc91",
+      "FreshActualNodes": 54,
+      "FreshActualTriangles": 31100
+    }
+  ],
+  "ActualFreshTwoTierRefugeRawProof": [
+    {
+      "GroupId": "OwnerVestibule:FoundationAndThresholdNeutral",
+      "Tier": "Near",
+      "SHA256": "dc5345c5fdd4275c4d8ac1e071bb3e0d44a1ac8a454d92fb9ef7472b3aeb4a16",
+      "ActualNodes": 3,
+      "ActualTriangles": 36
+    },
+    {
+      "GroupId": "OwnerVestibule:PermanentRefugeEnclosure",
+      "Tier": "Near",
+      "SHA256": "3070f674a8c8666d55d9fb2c857adead478724d3cd94d6ebdd2e00907a92ba82",
+      "ActualNodes": 21,
+      "ActualTriangles": 252
+    },
+    {
+      "GroupId": "OwnerVestibule:ConditionalClosedSourceGuard",
+      "Tier": "Near",
+      "SHA256": "c512e4a82fbe2a8ec875e510c04137a72c370a868d4f912eee3c41fc89a9251c",
+      "ActualNodes": 1,
+      "ActualTriangles": 12
+    },
+    {
+      "GroupId": "OwnerVestibule:FoundationAndThresholdNeutral",
+      "Tier": "LOD1",
+      "SHA256": "7fec796104b317ae30d686ee3aa2285241c6aeb2bda9e04605d5ab860bceff35",
+      "ActualNodes": 3,
+      "ActualTriangles": 36
+    },
+    {
+      "GroupId": "OwnerVestibule:PermanentRefugeEnclosure",
+      "Tier": "LOD1",
+      "SHA256": "430b9e395788e6a1000d7f105fd53c1c2195f20171087b17ea1cb0c00d137132",
+      "ActualNodes": 9,
+      "ActualTriangles": 108
+    },
+    {
+      "GroupId": "OwnerVestibule:ConditionalClosedSourceGuard",
+      "Tier": "LOD1",
+      "SHA256": "d28dd7362b4498ca785fbd514106db55da94bd67e7a44e373471c2556150a398",
+      "ActualNodes": 1,
+      "ActualTriangles": 12
+    }
+  ],
+  "ActualCombinedOwnerAndPublicRoutes": [
+    {
+      "Tier": "Near",
+      "PlotId": "Plot02",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot03",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -0.004106104373931885,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3787,
+        1023,
+        465,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot05",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot06",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -0.0032502859830856323,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3776,
+        1023,
+        476,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot04",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot01",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot02",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot03",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -0.004106104373931885,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3787,
+        1023,
+        465,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot05",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot06",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -0.0032502859830856323,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3776,
+        1023,
+        476,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot04",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot01",
+      "ActualCombinedRouteSamples": 5275,
+      "Unsupported": 0,
+      "BlockedHeadroom": 0,
+      "MissingExamples": [],
+      "HeadroomExamples": [],
+      "ActualSupportMinMaxLocalY": [
+        -1.4901161193847656e-08,
+        0.20000001788139343
+      ],
+      "ActualSupportHitsBySource_Owner_Refuge_Public_Visual": [
+        3766,
+        1023,
+        486,
+        0
+      ],
+      "ConditionalClosedGuardActual289Rays": 289
+    }
+  ],
+  "ActualFoundationSeatRows": [
+    {
+      "Tier": "Near",
+      "PlotId": "Plot02",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 6.318092343748916e-08
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot03",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 6.318092343748916e-08
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot05",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 3.3378601049793843e-08
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot06",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 3.3378601049793843e-08
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot04",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 3.3378601049793843e-08
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot01",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 5.6028366113292094e-08
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot02",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 6.318092343748916e-08
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot03",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 6.318092343748916e-08
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot05",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 3.3378601049793843e-08
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot06",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 3.3378601049793843e-08
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot04",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 3.3378601049793843e-08
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot01",
+      "ActualFoundationProbeCount": 100,
+      "Unsupported": 0,
+      "MaxActualSeatGapStuds": 5.6028366113292094e-08
+    }
+  ],
+  "ActualDirectSeamOverlapRows": [
+    {
+      "Tier": "Near",
+      "PlotId": "Plot02",
+      "ActualWorldRampEndXZ": [
+        57.20622101829325,
+        -132.7482622196574
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        77.79198478339255,
+        3.54,
+        -127.47675103143777
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03399983048439026,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012370780110359192
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01285824179649353
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013345718383789062
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013833180069923401
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014320656657218933
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014808133244514465
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01529558002948761
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015783071517944336
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01632481813430786
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01689036190509796
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017455965280532837
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018014386296272278
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01850186288356781
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018989339470863342
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01947680115699768
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019964277744293213
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020451724529266357
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020939186215400696
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021426677703857422
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021914154291152954
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022401615977287292
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02288907766342163
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03399983048439026
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03367510437965393
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03310954570770264
+        }
+      ]
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot03",
+      "ActualWorldRampEndXZ": [
+        -25.667459686980035,
+        -33.71031218856872
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -19.939840409762454,
+        3.54,
+        -13.246762217577727
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03346799314022064,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017724454402923584
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01849380135536194
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019263118505477905
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020032435655593872
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020801767706871033
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021571114659309387
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022316470742225647
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022985145449638367
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.023672908544540405
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.024442225694656372
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02521154284477234
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02598091959953308
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.026750192046165466
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.027519524097442627
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.028288856148719788
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.029003292322158813
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.029671967029571533
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.030390694737434387
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031160026788711548
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03192932903766632
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03269866108894348
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03346799314022064
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018890559673309326
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018356621265411377
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01782269775867462
+        }
+      ]
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot05",
+      "ActualWorldRampEndXZ": [
+        -152.87368070527336,
+        -55.96204996891138
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -167.7318251931551,
+        3.54,
+        -40.77001118613999
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03311417996883392,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011890068650245667
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012383222579956055
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012876376509666443
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013369500637054443
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013862639665603638
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014355793595314026
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014848917722702026
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01534205675125122
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01583521068096161
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016328349709510803
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016821488738059998
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017314627766609192
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017807751893997192
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018300920724868774
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018794044852256775
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019287168979644775
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019780337810516357
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020273461937904358
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020766615867614746
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021268829703330994
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021782904863357544
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.0222969651222229
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03311417996883392
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03277018666267395
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03242619335651398
+        }
+      ]
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot06",
+      "ActualWorldRampEndXZ": [
+        -197.20622101829326,
+        -177.25173778034264
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -217.79198478339256,
+        3.54,
+        -182.52324896856223
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03399983048439026,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.0176011323928833
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01826825737953186
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018935352563858032
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.0196809321641922
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020488396286964417
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021295875310897827
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02210332453250885
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022910773754119873
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02371823787689209
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.024525701999664307
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02529701590538025
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.025964125990867615
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.026631206274032593
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.027298346161842346
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.027965441346168518
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.028632551431655884
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.029370471835136414
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.030177921056747437
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03098537027835846
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031792834401130676
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03260029852390289
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03340776264667511
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03399983048439026
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.033847153186798096
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03318004310131073
+        }
+      ]
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot04",
+      "ActualWorldRampEndXZ": [
+        -114.33254031301996,
+        -276.28968781143124
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -120.06015959023755,
+        3.54,
+        -296.7532377824223
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03241033852100372,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009096965193748474
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009612038731575012
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010127171874046326
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010642260313034058
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011157363653182983
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01167246699333191
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012187570333480835
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012702643871307373
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013217762112617493
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013732805848121643
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01424795389175415
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014763057231903076
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015278145670890808
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015793219208717346
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016308337450027466
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01682344079017639
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017338544130325317
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017853647470474243
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018368735909461975
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018883824348449707
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019398927688598633
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019914045929908752
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03241033852100372
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031793028116226196
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031175673007965088
+        }
+      ]
+    },
+    {
+      "Tier": "Near",
+      "PlotId": "Plot01",
+      "ActualWorldRampEndXZ": [
+        12.87368070527328,
+        -254.03795003108863
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        27.731825193155,
+        3.54,
+        -269.22998881386
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.032410457730293274,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009096994996070862
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009612098336219788
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010127201676368713
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010642290115356445
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011157363653182983
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011672496795654297
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012187585234642029
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012702688574790955
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01321779191493988
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013732850551605225
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01424795389175415
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01476307213306427
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015278175473213196
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01579327881336212
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016308337450027466
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01682347059249878
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01733855903148651
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017853662371635437
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018368765711784363
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01888386905193329
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019398942589759827
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01991407573223114
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.032410457730293274
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03179314732551575
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031175807118415833
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot02",
+      "ActualWorldRampEndXZ": [
+        57.20622101829325,
+        -132.7482622196574
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        77.79198478339255,
+        3.54,
+        -127.47675103143777
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03399983048439026,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012370780110359192
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01285824179649353
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013345718383789062
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013833180069923401
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014320656657218933
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014808133244514465
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01529558002948761
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015783071517944336
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01632481813430786
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01689036190509796
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017455965280532837
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018014386296272278
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01850186288356781
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018989339470863342
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01947680115699768
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019964277744293213
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020451724529266357
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020939186215400696
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021426677703857422
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021914154291152954
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022401615977287292
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02288907766342163
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03399983048439026
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03367510437965393
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03310954570770264
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot03",
+      "ActualWorldRampEndXZ": [
+        -25.667459686980035,
+        -33.71031218856872
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -19.939840409762454,
+        3.54,
+        -13.246762217577727
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03346799314022064,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017724454402923584
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01849380135536194
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019263118505477905
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020032435655593872
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020801767706871033
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021571114659309387
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022316470742225647
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022985145449638367
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.023672908544540405
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.024442225694656372
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02521154284477234
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02598091959953308
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.026750192046165466
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.027519524097442627
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.028288856148719788
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.029003292322158813
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.029671967029571533
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.030390694737434387
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031160026788711548
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03192932903766632
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03269866108894348
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03346799314022064
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018890559673309326
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018356621265411377
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01782269775867462
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot05",
+      "ActualWorldRampEndXZ": [
+        -152.87368070527336,
+        -55.96204996891138
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -167.7318251931551,
+        3.54,
+        -40.77001118613999
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03311417996883392,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011890068650245667
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012383222579956055
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012876376509666443
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013369500637054443
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013862639665603638
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014355793595314026
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014848917722702026
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01534205675125122
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01583521068096161
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016328349709510803
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016821488738059998
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017314627766609192
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017807751893997192
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018300920724868774
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018794044852256775
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019287168979644775
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019780337810516357
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020273461937904358
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020766615867614746
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021268829703330994
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021782904863357544
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.0222969651222229
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03311417996883392
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03277018666267395
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03242619335651398
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot06",
+      "ActualWorldRampEndXZ": [
+        -197.20622101829326,
+        -177.25173778034264
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -217.79198478339256,
+        3.54,
+        -182.52324896856223
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03399983048439026,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.0176011323928833
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01826825737953186
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018935352563858032
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.0196809321641922
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.020488396286964417
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.021295875310897827
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02210332453250885
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.022910773754119873
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02371823787689209
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.024525701999664307
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.02529701590538025
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.025964125990867615
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.026631206274032593
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.027298346161842346
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.027965441346168518
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.028632551431655884
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.029370471835136414
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.030177921056747437
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03098537027835846
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031792834401130676
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03260029852390289
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03340776264667511
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03399983048439026
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.033847153186798096
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03318004310131073
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot04",
+      "ActualWorldRampEndXZ": [
+        -114.33254031301996,
+        -276.28968781143124
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        -120.06015959023755,
+        3.54,
+        -296.7532377824223
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.03241033852100372,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009096965193748474
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009612038731575012
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010127171874046326
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010642260313034058
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011157363653182983
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01167246699333191
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012187570333480835
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012702643871307373
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013217762112617493
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013732805848121643
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01424795389175415
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.014763057231903076
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015278145670890808
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015793219208717346
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016308337450027466
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01682344079017639
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017338544130325317
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017853647470474243
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018368735909461975
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018883824348449707
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019398927688598633
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019914045929908752
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03241033852100372
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031793028116226196
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031175673007965088
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "PlotId": "Plot01",
+      "ActualWorldRampEndXZ": [
+        12.87368070527328,
+        -254.03795003108863
+      ],
+      "ActualWorldRefugeStandXYZ": [
+        27.731825193155,
+        3.54,
+        -269.22998881386
+      ],
+      "ActualBothSurfaceOverlapCount": 1225,
+      "MaxBothSurfaceTopDelta": 0.032410457730293274,
+      "DirectSeamSixWideRows": [
+        {
+          "LocalZ": 51.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009096994996070862
+        },
+        {
+          "LocalZ": 51.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.009612098336219788
+        },
+        {
+          "LocalZ": 51.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010127201676368713
+        },
+        {
+          "LocalZ": 51.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.010642290115356445
+        },
+        {
+          "LocalZ": 51.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011157363653182983
+        },
+        {
+          "LocalZ": 51.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.011672496795654297
+        },
+        {
+          "LocalZ": 52.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012187585234642029
+        },
+        {
+          "LocalZ": 52.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.012702688574790955
+        },
+        {
+          "LocalZ": 52.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01321779191493988
+        },
+        {
+          "LocalZ": 52.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.013732850551605225
+        },
+        {
+          "LocalZ": 52.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01424795389175415
+        },
+        {
+          "LocalZ": 52.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01476307213306427
+        },
+        {
+          "LocalZ": 52.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.015278175473213196
+        },
+        {
+          "LocalZ": 52.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01579327881336212
+        },
+        {
+          "LocalZ": 53.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.016308337450027466
+        },
+        {
+          "LocalZ": 53.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01682347059249878
+        },
+        {
+          "LocalZ": 53.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01733855903148651
+        },
+        {
+          "LocalZ": 53.375,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.017853662371635437
+        },
+        {
+          "LocalZ": 53.5,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.018368765711784363
+        },
+        {
+          "LocalZ": 53.625,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01888386905193329
+        },
+        {
+          "LocalZ": 53.75,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.019398942589759827
+        },
+        {
+          "LocalZ": 53.875,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.01991407573223114
+        },
+        {
+          "LocalZ": 54.0,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.032410457730293274
+        },
+        {
+          "LocalZ": 54.125,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.03179314732551575
+        },
+        {
+          "LocalZ": 54.25,
+          "BothDirectActualSurfaceHits": 49,
+          "OnlyActualOwnerHits": 0,
+          "OnlyActualRampHits": 0,
+          "NeitherActualSurfaceHits": 0,
+          "MaximumDirectOverlapGradeDifference": 0.031175807118415833
+        }
+      ]
+    }
+  ],
+  "ActualTotalRouteSamples": 63300,
+  "NativePhysicsStudioOrGameplayVerified": false,
+  "NoLiveWorldOrTerrainAuthorityChanges": true,
+  "Notes": [
+    "Only one common rounded public raw source; both separate existing authored refuge tiers use it. One starter MVP is separately synthetic direct F01 only; this future site does not authorize any new gameplay.",
+    "Potential uncommissioned visual vs physical surface mismatch and step behavior still require actual native tests; conditional guard remains physically closed until verified native commissioning."
+  ]
+}

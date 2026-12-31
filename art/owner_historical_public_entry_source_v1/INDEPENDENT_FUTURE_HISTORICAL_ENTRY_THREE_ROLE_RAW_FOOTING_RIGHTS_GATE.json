@@ -1,0 +1,51 @@
+{
+  "ActualFrameBottomRawVertexSeatChecks": 56,
+  "ActualProtectedRouteProjectionClearanceThroughPaidFloorPlusEightStudEnvelope": 0.23824983835220337,
+  "ActualThreeRawHistoricalRoles": [
+    {
+      "ActualTriangles": 220,
+      "ExactDerivedRawSHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+      "ExactPriorRawSHA256": "1b9c7de77bd6a8497a90e4aa229766ead63fc6aff896d07fbf2aef7149e81dfe",
+      "HistoricalReceiptId": "Portal:Entry:Frame",
+      "OriginalTwoTiersSameBytes": true
+    },
+    {
+      "ActualTriangles": 76,
+      "ExactDerivedRawSHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+      "ExactPriorRawSHA256": "441015d2c2c81df0a11095c8b52d43aad135ab90fc23c514f44f2d8d3c8c3b70",
+      "HistoricalReceiptId": "Portal:Entry:LeftDoorLeaf",
+      "OriginalTwoTiersSameBytes": true
+    },
+    {
+      "ActualTriangles": 76,
+      "ExactDerivedRawSHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb",
+      "ExactPriorRawSHA256": "e6608cba3bc330a9f510aaf716037f46acbb51815e664ff4e1781eebcb6ead9b",
+      "HistoricalReceiptId": "Portal:Entry:RightDoorLeaf",
+      "OriginalTwoTiersSameBytes": true
+    }
+  ],
+  "ActualTriangles": 372,
+  "AllOldUVIndicesMaterialsAndNonPositionNormalBytesUnchanged": true,
+  "ExactNewDormantSpecSHA256": "583209c30fd46aa8aa9376a193d4ed93248eb85a184e5d3a9a2897ed4b7a4f11",
+  "ExactPriorDormantSpecSHA256": "492031c5ce8765f927ff806bff032b72e57e83f26f9d81eae0e8d6933e2ee165",
+  "ExactRightsRoleCandidateSHA256": "c53e8279923c48fb643a78640c92b0f586739103e25907f16b790d0039d6a814",
+  "ExactThreeRoleRawCandidateSHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+  "IndependentActualHeaderFirstProtectedIntersectionYLower": 8.250000007152558,
+  "IndependentActualHeaderFirstProtectedIntersectionYUpper": 8.250000098943712,
+  "MaximumIndependentNormalUnitResidual": 3.0236790404813974e-08,
+  "MaximumIndependentPositionResidual": 1.9073486328125e-06,
+  "MeasuredPaidFinishHeadroomLowerBound": 8.050000007152558,
+  "MinimumIndividualLeafPrimitiveExtent": 0.06600379943847656,
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoActualLowGeometryProtectedRouteIntersection": true,
+  "NoCurrentOwnerLayoutNativeMigration": true,
+  "NoMechanicalClosureOrNativeSafetyAuthority": true,
+  "OldThreeReceiptBitsAndExactPriceRowsUnchanged": true,
+  "OnlyF01TwoAdditionalDormantBlockedSideReservationsAltered": true,
+  "Original884Rights10LogicalTanksAndDefaultsUnchanged": true,
+  "Pass": true,
+  "ProtectedPaidFinishTopY": 0.2,
+  "ProtectedRequiredHeadroom": 8.0,
+  "SourceOnly": true
+}

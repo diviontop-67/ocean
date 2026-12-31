@@ -1,0 +1,136 @@
+{
+  "Schema": "RoundedActualSourceNoncollisionVisualSurfaceCapsCorrectionV1",
+  "ExactImmutablePriorPhysicalMasterSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactPhysicalRawManifestSHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+  "AllPriorSourcePhysicalProofsApplyUnchanged": true,
+  "ExactVisualCapCollection": "Rounded_Campus_Actual_Noncollision_Visual_Paving_Caps",
+  "ExactEditableFile": "ROUNDED_CAMPUS_ACTUAL_NONCOLLISION_VISUAL_PAVING_CAPS_EDITABLE.blend",
+  "ExactEditableSHA256": "8b59d8439dca18c93540ddd2617e533a892cacc07261ff16c15ac67f6c9b1255",
+  "ExactRawGLB": "ROUNDED_CAMPUS_ACTUAL_NONCOLLISION_VISUAL_PAVING_CAPS.glb",
+  "ExactRawSHA256": "b35f612ce11b102e648512e5a0bdfc4397d1c42ad5fc079a8e8541ad0ec065b5",
+  "AllNewMeshesExplicitNoncollisionAndNoOwnershipOrSpawnAuthority": true,
+  "ActualRows": [
+    {
+      "SourceName": "CentralPublicOrientationPlaza_RealNeutralSupport",
+      "CapObject": "CentralPublicOrientationPlaza_RealNeutralSupport_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 98,
+      "ExactActualOffsetY": 0.002,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "CircularPedestrianPriorityAccessStreet_10Studs",
+      "CapObject": "CircularPedestrianPriorityAccessStreet_10Studs_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 288,
+      "ExactActualOffsetY": 0.01,
+      "OriginalMaterial": "CoastalCampusAccessStreetGraphite",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "HarborArrivalBroadNeutral12WidePromenade",
+      "CapObject": "HarborArrivalBroadNeutral12WidePromenade_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 32,
+      "ExactActualOffsetY": 0.0065,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "HarborArrival_FiveMarkedParkingBaysActualNeutralSupport",
+      "CapObject": "HarborArrival_FiveMarkedParkingBaysActualNeutralSupport_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 2,
+      "ExactActualOffsetY": 0.009,
+      "OriginalMaterial": "CoastalCampusAccessStreetGraphite",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "InnerAccessRoadSidewalk_6Studs",
+      "CapObject": "InnerAccessRoadSidewalk_6Studs_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 288,
+      "ExactActualOffsetY": 0.004,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "OuterAccessRoadSidewalk_6Studs",
+      "CapObject": "OuterAccessRoadSidewalk_6Studs_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 288,
+      "ExactActualOffsetY": 0.0045,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "ParkingActualPedestrianPriorityAccessSpur",
+      "CapObject": "ParkingActualPedestrianPriorityAccessSpur_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 24,
+      "ExactActualOffsetY": 0.003,
+      "OriginalMaterial": "CoastalCampusAccessStreetGraphite",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "ParkingArrival_ActualPedestrianFootConnector",
+      "CapObject": "ParkingArrival_ActualPedestrianFootConnector_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 24,
+      "ExactActualOffsetY": 0.0075,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "Plot01_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "CapObject": "Plot01_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 34,
+      "ExactActualOffsetY": 0.0052,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "Plot02_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "CapObject": "Plot02_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 35,
+      "ExactActualOffsetY": 0.0054,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "Plot03_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "CapObject": "Plot03_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 34,
+      "ExactActualOffsetY": 0.0056,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "Plot04_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "CapObject": "Plot04_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 34,
+      "ExactActualOffsetY": 0.0058000000000000005,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "Plot05_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "CapObject": "Plot05_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 35,
+      "ExactActualOffsetY": 0.006,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "Plot06_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "CapObject": "Plot06_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 34,
+      "ExactActualOffsetY": 0.006200000000000001,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    },
+    {
+      "SourceName": "WideCentralPedestrianPromenade_10Studs",
+      "CapObject": "WideCentralPedestrianPromenade_10Studs_NoncollisionVisibleTopCap",
+      "ActualSourceTopTriangles": 288,
+      "ExactActualOffsetY": 0.0035,
+      "OriginalMaterial": "NeutralCoastalPublicSidewalkStone",
+      "NoCollisionNoAuthority": true
+    }
+  ],
+  "Triangles": 1538,
+  "ActualMaxPhysicalSourceTriangleUnchanged": true
+}

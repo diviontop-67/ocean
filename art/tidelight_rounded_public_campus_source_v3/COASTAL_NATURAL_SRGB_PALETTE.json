@@ -1,0 +1,28 @@
+{
+  "Schema": "Tidelight.CoastalNaturalPublicMaterialPalette.v1",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NewGeometry": false,
+  "ColorSpace": "sRGB 8-bit hex -> IEC linear channel conversion for Blender Principled and glTF factors; no color map tint on texture-driven materials",
+  "Intent": "Cohesive richer natural grass, shaded leaves/palms, subtle near-uniform lawn patches, neutral weathered stone sidewalks without peach checkers, genuine muted dock timber; preserve all approved merchant and owner aquarium appearances, textured road asphalt, routes and geometry.",
+  "Roles": {
+    "LandGrass": ["#91AE70", "#649F4F"], "LandGrassOlive": ["#88A467", "#619C4D"], "LandGrassLight": ["#99B87A", "#68A253"], "LandGrassMeadow": ["#8EA971", "#639E50"],
+    "Village_Grass": ["#92B66C", "#649F4F"], "Village_GrassOlive": ["#8BB066", "#619C4D"], "Village_GrassLime": ["#9EBE76", "#68A253"], "Village_GrassMeadow": ["#96B970", "#639E50"], "Village_GardenGrass": ["#739859", "#5C8E4C"],
+    "Village_GreenDark": ["#527A4C", "#3E6E45"], "Village_Green": ["#789F56", "#5C974D"], "Village_GreenLight": ["#9FB965", "#82B45D"],
+    "Village_LeafDark": ["#527D47", "#376A43"], "Village_LeafGreen": ["#6C9C54", "#55964C"], "Village_LeafLight": ["#99BA67", "#7CAF59"], "Village_FlowerStem": ["#688B4C", "#568748"],
+    "Organic_FoliageDark": ["#466B45", "#35683E"], "Organic_Foliage": ["#668B4C", "#4F8F44"], "Organic_FoliageLight": ["#8CAD59", "#7BAA54"], "Organic_FoliageGold": ["#A9B865", "#94A952"],
+    "Organic_PalmDark": ["#50784A", "#376D3F"], "Organic_PalmGreen": ["#759B51", "#52974A"], "Organic_PalmLight": ["#98B859", "#7DB555"],
+    "TT_Surface_Grass": ["#82BA63", "#6BA950"], "TT_Surface_GrassDark": ["#5B964F", "#4E8846"], "TT_Surface_GrassLight": ["#A4CF76", "#86BD64"], "TT_Surface_Moss": ["#457E47", "#447A3B"],
+    "TT_Surface_PalmGreen": ["#6CB04C", "#529A46"], "TT_Surface_PalmGreen2": ["#45965B", "#3E8750"],
+    "PromenadeSand": ["#E6D4B0", "#C3C5B8"], "PromenadeCream": ["#F0E2C9", "#C8C9BC"], "PromenadeRoseStone": ["#D5BE9B", "#BEC1B4"], "PromenadeWarmStone": ["#DCC6A0", "#C0C3B7"], "RoadBorder": ["#AC936D", "#91998D"],
+    "Village_PaveCream": ["#E8D8B5", "#C8C9BC"], "Village_PaveSand": ["#DCC7A0", "#C3C5B8"], "Village_PaveLight": ["#F2E4C7", "#C9CBBE"], "Village_PaveEdge": ["#C6B28D", "#91998D"], "Village_PaveRose": ["#D9C1A0", "#C0C3B7"],
+    "WarmGranitePedestrianWalkTrim": ["#D5C4A6", "#C5C8BC"], "IvoryParkingBayLines": ["#EEE8D7", "#E7E7DB"],
+    "ShoreSand": ["#C7AE81", "#C7BC9E"], "ShoreWarmSand": ["#D8BC89", "#D2C5A7"],
+    "Village_SandCream": ["#E9D2A0", "#D5C8AA"], "Village_SandWarm": ["#DDBD84", "#CCBE9C"], "Village_SandShade": ["#C3AA7A", "#B9AA8F"], "Village_SandLight": ["#F0DFC0", "#DDD1B6"],
+    "Organic_SandCream": ["#E9D5AA", "#D5C8AB"], "Organic_SandWarm": ["#DAB985", "#CCBE9D"], "Organic_SandShade": ["#C7AC7E", "#B9AA90"], "Organic_SandWet": ["#B69C76", "#AD9C83"],
+    "Organic_Soil": ["#9D7950", "#90785E"], "Organic_SoilEdge": ["#C5AA72", "#B3A17D"], "Village_Soil": ["#99734F", "#90775F"],
+    "DockTimber": ["#AB7B53", "#9C8467"], "DockTimberLight": ["#C29A72", "#AE987B"]
+  },
+  "ExplicitlyPreserved": ["Owner original aquarium exterior", "Merchant buildings/identity materials including Market, Shop, Revised, Friendly and CompactIdentity", "OriginalCoastalCharcoalAsphalt and OriginalCoastalParkingCourtAsphalt and their packed maps", "Road wayfinding and road-marking identity", "Bark, seasonal color accent trees, flowers, roofs, original blue harbor identity", "Collision-only sources and all original geometry/transforms/nodes/material assignments", "Original source ROJO, map placement and native authority untouched"],
+  "FutureGeometryUse": "Apply the proposed RGB to matching actual source semantic roles in new rounded spacious map authoring; no claim old rectangular footprint is final."
+}

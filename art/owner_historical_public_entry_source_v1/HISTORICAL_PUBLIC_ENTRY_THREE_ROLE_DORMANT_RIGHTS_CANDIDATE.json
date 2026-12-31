@@ -1,0 +1,384 @@
+{
+  "ActualNativeCommissionCriteriaRequired": [
+    "Exact current owner/plot/profile and source/layout/generation receipt",
+    "All paid roles own existing effective original bits and prerequisites; no new dependencies",
+    "Distinct three source mesh identities/roles and actual commissioned native asset permissions",
+    "Verified actual physical seat to neutral structural backing; paid floor finish visual layer never grants route authority",
+    "All three remain parked open/cosmetic; no collision/touch/query or neutral guard alias",
+    "Full authoritative native public route, return and opening checks; R15 physical/streaming test; actual public-room and all 74 historical rights commissioning",
+    "No native asset IDs have been minted or fabricated"
+  ],
+  "ActualNativeOwnerAndRoomActivationStillDisabled": true,
+  "AllExistingProtectedRoutesExact": true,
+  "AllOtherFloorSpecsExact": true,
+  "AllPriorDefaultWitnessesIdentical": true,
+  "ExactActualSourceRawProofSHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+  "ExactExistingEnclosedV3ActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactLogicalTankCount": 10,
+  "ExactOriginalHistoricalRightCount": 884,
+  "ExactOriginalPublicCoreCount": 74,
+  "ExactPriorDormantLayoutSHA256": "4b87b7b4df70d6f1bfd0e6e46a3d510c63601e61637915ba2b821c6917ce5c00",
+  "ExactProposedDormantSpecSHA256": "583209c30fd46aa8aa9376a193d4ed93248eb85a184e5d3a9a2897ed4b7a4f11",
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NewProposedSideReservationsOnlyUnits": [
+    [
+      -25.272,
+      84.474,
+      -16.598,
+      87.526
+    ],
+    [
+      16.598,
+      84.474,
+      25.272,
+      87.526
+    ]
+  ],
+  "NoForcedLayoutMigration": true,
+  "NoNewPriceChargeOrGrant": true,
+  "NoPaidPreconditionOnSafetyOrEgress": true,
+  "PriorHistoricalRoleLedgerSHA256": "55c31889890d86f95dcb8b91ba083794c9accc9f79224c50ab15399cb0a82f6e",
+  "ProposedDormantLayoutSHA256": "32c1ab492876dfa45959057800aa5097224316133e44c1e2fb7e9321f8327a35",
+  "Schema": "DormantHistoricalPublicEntryThreePieceSuccessorSourceRoleQualificationV1",
+  "SourceOnly": true,
+  "ThreePublicCoreHistoricalReceiptRoles": [
+    {
+      "CandidateSameHistoricalPayerAndPrerequisitesUnchanged": true,
+      "DoNotGrantOrChargeAgain": true,
+      "ExactHistoricalReceipt": {
+        "HexDigit": 122,
+        "Id": "Portal:Entry:Frame",
+        "Index": 485,
+        "NibbleBit": 0,
+        "Price": {
+          "BossCredit": 0,
+          "Coins": 2,
+          "Group": "StarterPublicAdditional"
+        },
+        "Row": {
+          "Apex": false,
+          "BudgetGroup": "StarterHall",
+          "Category": "IndividualPortalFrame",
+          "Id": "Portal:Entry:Frame",
+          "RequiresAll": {},
+          "RequiresAnyGroups": [
+            [
+              "StarterHall:Bay:01_02:Foundation"
+            ]
+          ],
+          "Rooms": [
+            "StarterHall"
+          ]
+        }
+      },
+      "ExactHistoricalReceiptSHA256": "d1298b630160c1c5c3a4566bb77c186e488fedab738827c49db58972a7def3c9",
+      "NativeInstalledVisualProofStillRequired": true,
+      "NoDuplicateSourceAliasOrOldRightReplacement": true,
+      "OldExactPlacementSHA256": "365d246ea3bb0f3052c45fe44a11e354e633b1e9b3bce6ab6c1277bf702b3f5c",
+      "OldExactSourceRawSHA256": "1b9c7de77bd6a8497a90e4aa229766ead63fc6aff896d07fbf2aef7149e81dfe",
+      "PriorImmutableSemanticRole": "RetainedSeparateDecorativeThresholdBenefit",
+      "SourceRoleCandidateOnly": {
+        "ActualEachMaterialPrimitiveBounds": [
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              19.040000915527344,
+              2.3500003814697266,
+              0.24750041961669922
+            ],
+            "Material": "MuseumPearl"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              19.040000915527344,
+              8.170000076293945,
+              1.4685000777244568
+            ],
+            "Material": "MuseumWarmIvory"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              25.270000457763672,
+              9.25,
+              1.5235003232955933
+            ],
+            "Material": "MuseumOceanNavy"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              25.270000457763672,
+              0.8199996948242188,
+              1.0284994542598724
+            ],
+            "Material": "MuseumSculpturalBlue"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              25.270000457763672,
+              8.519999504089355,
+              1.5235003232955933
+            ],
+            "Material": "MuseumAquaRibbon"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              16.600000381469727,
+              2.3500003814697266,
+              0.24750041961669922
+            ],
+            "Material": "MuseumPanoramaGlass"
+          }
+        ],
+        "ActualSharedDerivativeRelativePath": "raw/HistoricalEntry_Frame_F01_ParkedOpen_SharedNearLOD1.glb",
+        "ActualTriangles": 220,
+        "ActualWorldRelativeBoundsXYZ": [
+          [
+            -12.635000228881836,
+            0.07999999821186066,
+            42.238250732421875
+          ],
+          [
+            12.635000228881836,
+            12.5,
+            43.761749267578125
+          ]
+        ],
+        "AllOriginalMaterialAndIndexTopologyPreserved": true,
+        "Bytes": 14760,
+        "DecorativeCrownLocalYScaleIfFrame": 0.3870746732344619,
+        "DerivedSHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+        "FrameOpeningAdaptedOnlyIfFrame": true,
+        "HistoricalReceiptId": "Portal:Entry:Frame",
+        "MaterialNames": [
+          "MuseumPearl",
+          "MuseumWarmIvory",
+          "MuseumOceanNavy",
+          "MuseumSculpturalBlue",
+          "MuseumAquaRibbon",
+          "MuseumPanoramaGlass"
+        ],
+        "MaxVertexNormalUnitResidual": 5.960464477539063e-08,
+        "NoNativeOrRealAuthority": true,
+        "OldBothTierSameSHA256": "1b9c7de77bd6a8497a90e4aa229766ead63fc6aff896d07fbf2aef7149e81dfe",
+        "OriginalExactNearAndLOD1RepoPaths": [
+          "art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/delivery/pieces/Near/AQShell_039_0d80e32.glb",
+          "art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/delivery/pieces/LOD1/AQShell_039_0d80e32_LOD1.glb"
+        ],
+        "SourceLocalPivotWorldXYZ": [
+          0,
+          0.08,
+          43.0
+        ],
+        "SourceYawDegrees": 180,
+        "UpperHeaderRaiseStudsIfFrame": 0.17,
+        "ZeroSourceAndDerivedDegenerateTriangles": true
+      }
+    },
+    {
+      "CandidateSameHistoricalPayerAndPrerequisitesUnchanged": true,
+      "DoNotGrantOrChargeAgain": true,
+      "ExactHistoricalReceipt": {
+        "HexDigit": 122,
+        "Id": "Portal:Entry:LeftDoorLeaf",
+        "Index": 486,
+        "NibbleBit": 1,
+        "Price": {
+          "BossCredit": 0,
+          "Coins": 2,
+          "Group": "StarterPublicAdditional"
+        },
+        "Row": {
+          "Apex": false,
+          "BudgetGroup": "StarterHall",
+          "Category": "IndividualSlidingDoorLeaf",
+          "Id": "Portal:Entry:LeftDoorLeaf",
+          "RequiresAll": [
+            "Portal:Entry:Frame"
+          ],
+          "RequiresAnyGroups": {},
+          "Rooms": [
+            "StarterHall"
+          ]
+        }
+      },
+      "ExactHistoricalReceiptSHA256": "070840e2ee45bfb1a495fd57ed47d131621265614183e61bc8e9788e13b8d769",
+      "NativeInstalledVisualProofStillRequired": true,
+      "NoDuplicateSourceAliasOrOldRightReplacement": true,
+      "OldExactPlacementSHA256": "90079cbcac4a76782d2d3b7ebc42824a114ed5c84f85c0b4e50622683b589c3e",
+      "OldExactSourceRawSHA256": "441015d2c2c81df0a11095c8b52d43aad135ab90fc23c514f44f2d8d3c8c3b70",
+      "PriorImmutableSemanticRole": "RetainedSeparateDecorativeThresholdBenefit",
+      "SourceRoleCandidateOnly": {
+        "ActualEachMaterialPrimitiveBounds": [
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              3.9759998321533203,
+              8.029999732971191,
+              0.06600379943847656
+            ],
+            "Material": "MuseumOceanNavy"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              3.8359999656677246,
+              0.9500000178813934,
+              0.06600379943847656
+            ],
+            "Material": "MuseumSculpturalBlue"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              3.8359999656677246,
+              6.609999775886536,
+              0.06600379943847656
+            ],
+            "Material": "MuseumPortalGlass"
+          }
+        ],
+        "ActualSharedDerivativeRelativePath": "raw/HistoricalEntry_LeftDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+        "ActualTriangles": 76,
+        "ActualWorldRelativeBoundsXYZ": [
+          [
+            8.38700008392334,
+            0.23000000417232513,
+            43.66550064086914
+          ],
+          [
+            12.36299991607666,
+            8.25999927520752,
+            43.731502532958984
+          ]
+        ],
+        "AllOriginalMaterialAndIndexTopologyPreserved": true,
+        "Bytes": 5672,
+        "DecorativeCrownLocalYScaleIfFrame": 1.0,
+        "DerivedSHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+        "FrameOpeningAdaptedOnlyIfFrame": false,
+        "HistoricalReceiptId": "Portal:Entry:LeftDoorLeaf",
+        "MaterialNames": [
+          "MuseumOceanNavy",
+          "MuseumSculpturalBlue",
+          "MuseumPortalGlass"
+        ],
+        "MaxVertexNormalUnitResidual": 0.0,
+        "NoNativeOrRealAuthority": true,
+        "OldBothTierSameSHA256": "441015d2c2c81df0a11095c8b52d43aad135ab90fc23c514f44f2d8d3c8c3b70",
+        "OriginalExactNearAndLOD1RepoPaths": [
+          "art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/delivery/pieces/Near/AQShell_040_be31791.glb",
+          "art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/delivery/pieces/LOD1/AQShell_040_be31791_LOD1.glb"
+        ],
+        "SourceLocalPivotWorldXYZ": [
+          10.375,
+          0.23,
+          43.6985
+        ],
+        "SourceYawDegrees": 180,
+        "UpperHeaderRaiseStudsIfFrame": 0,
+        "ZeroSourceAndDerivedDegenerateTriangles": true
+      }
+    },
+    {
+      "CandidateSameHistoricalPayerAndPrerequisitesUnchanged": true,
+      "DoNotGrantOrChargeAgain": true,
+      "ExactHistoricalReceipt": {
+        "HexDigit": 122,
+        "Id": "Portal:Entry:RightDoorLeaf",
+        "Index": 487,
+        "NibbleBit": 2,
+        "Price": {
+          "BossCredit": 0,
+          "Coins": 2,
+          "Group": "StarterPublicAdditional"
+        },
+        "Row": {
+          "Apex": false,
+          "BudgetGroup": "StarterHall",
+          "Category": "IndividualSlidingDoorLeaf",
+          "Id": "Portal:Entry:RightDoorLeaf",
+          "RequiresAll": [
+            "Portal:Entry:Frame"
+          ],
+          "RequiresAnyGroups": {},
+          "Rooms": [
+            "StarterHall"
+          ]
+        }
+      },
+      "ExactHistoricalReceiptSHA256": "d2fb27ee85a80febed2a5578586cea3f9b3a06df49652e3496496cbd9c4886eb",
+      "NativeInstalledVisualProofStillRequired": true,
+      "NoDuplicateSourceAliasOrOldRightReplacement": true,
+      "OldExactPlacementSHA256": "a53ef42cf2c2644b966cc8b6bce6b37d1940388b8df8b1c2c9602a307a812dec",
+      "OldExactSourceRawSHA256": "e6608cba3bc330a9f510aaf716037f46acbb51815e664ff4e1781eebcb6ead9b",
+      "PriorImmutableSemanticRole": "RetainedSeparateDecorativeThresholdBenefit",
+      "SourceRoleCandidateOnly": {
+        "ActualEachMaterialPrimitiveBounds": [
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              3.9759998321533203,
+              8.029999732971191,
+              0.06600379943847656
+            ],
+            "Material": "MuseumOceanNavy"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              3.8359999656677246,
+              0.9500000178813934,
+              0.06600379943847656
+            ],
+            "Material": "MuseumSculpturalBlue"
+          },
+          {
+            "ActualSourceLocalExtentsXYZ": [
+              3.8359999656677246,
+              6.609999775886536,
+              0.06600379943847656
+            ],
+            "Material": "MuseumPortalGlass"
+          }
+        ],
+        "ActualSharedDerivativeRelativePath": "raw/HistoricalEntry_RightDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+        "ActualTriangles": 76,
+        "ActualWorldRelativeBoundsXYZ": [
+          [
+            -12.36299991607666,
+            0.23000000417232513,
+            43.66550064086914
+          ],
+          [
+            -8.38700008392334,
+            8.25999927520752,
+            43.731502532958984
+          ]
+        ],
+        "AllOriginalMaterialAndIndexTopologyPreserved": true,
+        "Bytes": 5672,
+        "DecorativeCrownLocalYScaleIfFrame": 1.0,
+        "DerivedSHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb",
+        "FrameOpeningAdaptedOnlyIfFrame": false,
+        "HistoricalReceiptId": "Portal:Entry:RightDoorLeaf",
+        "MaterialNames": [
+          "MuseumOceanNavy",
+          "MuseumSculpturalBlue",
+          "MuseumPortalGlass"
+        ],
+        "MaxVertexNormalUnitResidual": 0.0,
+        "NoNativeOrRealAuthority": true,
+        "OldBothTierSameSHA256": "e6608cba3bc330a9f510aaf716037f46acbb51815e664ff4e1781eebcb6ead9b",
+        "OriginalExactNearAndLOD1RepoPaths": [
+          "art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/delivery/pieces/Near/AQShell_041_b7d2f1e.glb",
+          "art/ocean_checkpoint_10/aquarium_unified_shell_entrance_final/delivery/pieces/LOD1/AQShell_041_b7d2f1e_LOD1.glb"
+        ],
+        "SourceLocalPivotWorldXYZ": [
+          -10.375,
+          0.23,
+          43.6985
+        ],
+        "SourceYawDegrees": 180,
+        "UpperHeaderRaiseStudsIfFrame": 0,
+        "ZeroSourceAndDerivedDegenerateTriangles": true
+      }
+    }
+  ],
+  "UnownedFrameAndDoorsNeverSafetyBlock": true,
+  "UnrelatedOther21HistoricalPortalsStillRetainedUnmapped": true
+}

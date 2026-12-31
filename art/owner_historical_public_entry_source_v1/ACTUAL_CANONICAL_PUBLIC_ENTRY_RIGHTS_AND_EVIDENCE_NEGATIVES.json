@@ -1,0 +1,15 @@
+{
+  "AllEightHistoricalEntryPaidSubsetsTested": true,
+  "AllThreeBitsWithoutNativeDoorProofStillDenied": true,
+  "Assertions": 57,
+  "EachTestedNativeDoorEvidenceFalseAndTrue": true,
+  "MissingHistoricalBitNeverPublicApproval": true,
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoNewPriceOrPrerequisite": true,
+  "Note": "The true Doors.Entry argument here is an explicitly isolated synthetic boolean proving the canonical guard, never native evidence or permission.",
+  "OriginalCanonicalRightCount": 884,
+  "OriginalPublicCoreCount": 74,
+  "Pass": true,
+  "SourceOnly": true
+}

@@ -1,0 +1,375 @@
+{
+  "BaseCommit": "dfc894fa6bbfcaff68958b5cb747b22d36459637",
+  "ReviewedRemoteHead": "dfc894fa6bbfcaff68958b5cb747b22d36459637",
+  "PreviousLedgerSHA256": "658e5b9fa83a58c80ac66c60bd8f35493b45ae87ebd568c08ba588760e561608",
+  "BaseSourceTreeSHA256": "409ee32623f796afd8a00b03694aec2217d46d9b45ffd9a1913691b3887e31b7",
+  "CurrentSourceTreeSHA256": "409ee32623f796afd8a00b03694aec2217d46d9b45ffd9a1913691b3887e31b7",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/EXACT_MIREMAW_OPTIONAL_VISUAL_MOTION_APPEND_PATCH.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "a996a6e54723d6e3b5cb0e75226499a3584cc985aae0a17c3d73121450f1848e",
+      "Bytes": 309568
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/PORTABLE_MIREMAW_OPTIONAL_IDLE_GLIDE_SOURCE_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b3ccdceea49751caff569731b34c757b22512edf67d9b3335a4671d46859fe81",
+      "Bytes": 1640
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/README.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "be97c05f3a85bb65ebedf972b61988d78cadd2a15680fedc57e58e36eff1dcf2",
+      "Bytes": 3254
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/apply_exact_visual_motion_append_patch.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "463f2f32bbf677571a159b42f3af06d9a86811e5e62941762dad87bac9af7a7e",
+      "Bytes": 2093
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/build_and_verify_idle_glide.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e52d40d6cf6543b9b212e0408e75ee282c86821bcf3b086b2c30223f8e28f545",
+      "Bytes": 18523
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/fresh_blender_motion_reader.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b4d90a609680aaec0f470fe165c4ef429d6b427c0dc89063d9b5e3050462458d",
+      "Bytes": 2322
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/reports/ACTUAL_FRESH_BLENDER_MIREMAW_OPTIONAL_MOTION_PARITY.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "17deedbb16bb28a616d278f9871ff130aed7eff7f66756474a2e71354196b498",
+      "Bytes": 4454
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/reports/ACTUAL_MIREMAW_OPTIONAL_VISUAL_IDLE_GLIDE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6f379ffd1b53a7abca9867c7031251f8cc2cd73922db05b177c2da88a62d93c2",
+      "Bytes": 58860
+    },
+    {
+      "Path": "art/ocean_miremaw_optional_visual_motion_source/verify_fresh_blender_points.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9650793a5ca2285941c5592fd213c12f469024a9e8f8292a9ee190e28d3adc44",
+      "Bytes": 1569
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/ACTUAL_CANONICAL_PUBLIC_ENTRY_RIGHTS_AND_EVIDENCE_NEGATIVES.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "993e441745574a6c64b7172cb339dd1277a6bbe178d7cbc1d2ac93dc6b04a44b",
+      "Bytes": 606
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/ACTUAL_ENTRY_HEADER_V3_EXACT_PREVIOUS_RAW_DELTA_AND_FULL_F01_HEIGHT_OVERLAP_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "31d5c6a532baa081b1df43cfe3ac639332581c207d4aa980554380aa04717920",
+      "Bytes": 2440
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/ACTUAL_F01_HISTORICAL_ENTRY_FRESH_IMPORT_NEUTRAL_FOOTING_AND_PAID_FINISH_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "96de0f93b0a14f32421183aaddd374704f31f3704ff938c4f2295a27b02991a8",
+      "Bytes": 4727
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/ACTUAL_HISTORICAL_ENTRY_THREE_ROLE_DERIVED_RAW_GEOMETRY_AND_ROUTE_CANDIDATE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+      "Bytes": 10338
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/ACTUAL_HISTORICAL_PUBLIC_ENTRY_DORMANT_CANONICAL_BFS_AND_RIGHTS_ACCEPTANCE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "058c7a17447bcd2a50a528dc4dd0e5e4c32e7761500070ca4d344dd34b4d0f31",
+      "Bytes": 1151
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/DORMANT_F01_ENTRY_HISTORICAL_THRESHOLD_SIDE_RESERVATION_CANDIDATE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "583209c30fd46aa8aa9376a193d4ed93248eb85a184e5d3a9a2897ed4b7a4f11",
+      "Bytes": 25058
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/EXACT_PRIVATE_NATIVE_ENTRY_IMPORT_COMMISSIONING_HANDOFF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2006c74574f7a9d195b4271ebc9f04def47ac3346bd0810d0ce1ae65f5ebcf9f",
+      "Bytes": 8902
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/HISTORICAL_PUBLIC_ENTRY_THREE_ROLE_DORMANT_RIGHTS_CANDIDATE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "c53e8279923c48fb643a78640c92b0f586739103e25907f16b790d0039d6a814",
+      "Bytes": 14168
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/INDEPENDENT_FINAL_V3_ENTRY_FULL_HEIGHT_ACTUAL_SOURCE_CLEARANCE_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "959619ef9550afb1897083c99532bea44d53995ee19226ddb107c773eb6b0d4e",
+      "Bytes": 2036
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/INDEPENDENT_FUTURE_HISTORICAL_ENTRY_THREE_ROLE_RAW_FOOTING_RIGHTS_GATE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3e5a83d3907d1d113692b9d00cada7898cdc0d9a358804b8724208d0a174efb7",
+      "Bytes": 2637
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/PORTABLE_EXACT_HISTORICAL_PUBLIC_ENTRY_SOURCE_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "770ffdf0690dde4379718b7b8a25de08561683d087881b9f83342bdb1da991f5",
+      "Bytes": 3657
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/README_ACTUAL_PUBLIC_ENTRY_SOURCE_ONLY.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ebfd95af614e9856df787cd85b271b6815d18affb2358db658e357e86a72e4c5",
+      "Bytes": 4943
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/raw/HistoricalEntry_Frame_F01_ParkedOpen_SharedNearLOD1.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+      "Bytes": 14760
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/raw/HistoricalEntry_LeftDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+      "Bytes": 5672
+    },
+    {
+      "Path": "art/owner_historical_public_entry_source_v1/raw/HistoricalEntry_RightDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb",
+      "Bytes": 5672
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ACTUAL_ROUNDED_FINAL_GROUPED_VISUAL_REVIEW_RECEIPT.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2e660f272c7e452d0d8d72159d72bfe83a24ccb9c89dd8db6995689ab89f4539",
+      "Bytes": 1141
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ACTUAL_ROUNDED_RETAINED_VISUAL_RAW_AND_STATIONARY_BASE_QUALIFICATION.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e3de8800408c6bb0a2682c7290bcc7c3e5f6c3fb2cd8661cebe04abeb1f2893f",
+      "Bytes": 21388
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ACTUAL_ROUNDED_VISUAL_CAP_SOURCE_AND_RAW_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3c98c3b640ae8d8a8c3ba321c33ce787cccbd019981b44adefb12686dad20fa4",
+      "Bytes": 7212
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/COASTAL_NATURAL_SRGB_PALETTE.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "994f91ff352861b4dfcd487b24591221c8040be84a9b7a6443a7f468c0cfb12c",
+      "Bytes": 3879
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ACTUAL_ROUNDED_RADIAL_PUBLIC_SOURCE_GEOMETRY_QA.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "4afc25b521e3ba786d71d2edb16ea8830682ac9899b790f1cfd5b646dbc6727a",
+      "Bytes": 105828
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_ACTUAL_DIRECT_RAW_GEOMETRY_AND_CAP_PARENT_TOP_PARITY_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "12e6245913f9b1df5527fbd452f202b475a59962b7d2ac88a7691fda50e8f781",
+      "Bytes": 13069
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_V2_TERRAIN_PROTECTED_NOTCH_PROPOSAL.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "bcda89aadc4359740408f61858269e968a0d9d44bd0a9fe128b821c8e0820311",
+      "Bytes": 88820
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_V3_ACTUAL_COAST_AND_OLD_UNDERWATER_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0a7acb2b3d6f6e9e3e24902b5720d7e09182137ab14094f89adacdccaf371edc",
+      "Bytes": 58971
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/INDEPENDENT_ROUNDED_V3_ACTUAL_OWNER_AND_BOTH_REFUGE_SEAM_PROOF.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "d284977ad1f6788252d621cdca52dd4bc2d2386c75c2bc450452ae0f41551fae",
+      "Bytes": 99468
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/OWNER_ROUNDED_RADIAL_MINIMUM_PLAYABLE_ACTUAL_SOURCE_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+      "Bytes": 408861
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/OWNER_ROUNDED_RADIAL_MINIMUM_PLAYABLE_MEASURED_SITE_PLAN_V3.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b5cc134a7a00a8632a3fb924f8ac8f05d4709c38754f383d677a61cea72d5b1d",
+      "Bytes": 153467
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/PORTABLE_EXACT_ROUNDED_SOURCE_ART_WHITELIST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "29ad39da1c456cfef65062fccbf02dd1b43c167cf9697376d9b9dc4e0be99593",
+      "Bytes": 4621
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/PORTABLE_ROUNDED_CAMPUS_FINAL_SOURCE_QUALIFICATION_AND_OLD_RAW_REFS.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e08496ff319129ee208867faf2de92254832bb8bdef1b83f5391c45a573ded8f",
+      "Bytes": 3285
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/README.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "bb2f3194629abcb1823a130b82200b918945aa1a4b15037bceae4694dc7fafae",
+      "Bytes": 2295
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ROUNDED_CAMPUS_ACTUAL_NONCOLLISION_VISUAL_PAVING_CAPS.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "b35f612ce11b102e648512e5a0bdfc4397d1c42ad5fc079a8e8541ad0ec065b5",
+      "Bytes": 578920
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/ROUNDED_CAMPUS_ACTUAL_NONCOLLISION_VISUAL_PAVING_CAPS_MANIFEST.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "35491b7c2c59f8798bec2690215c9d85174ea159e142c40b5829bc3e2f720c21",
+      "Bytes": 6265
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualHarborNeutralAboveWaterSupport.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "67b430159b0e1a2a918861320c8588ab2e94fe9bc26bee63533c5bc8f882ee6d",
+      "Bytes": 10724
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualNeutralPublicPavingAndRoadSupport.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "86ecbfa98a38aae1db0438899d2931743e5514fbdd9c30e8ae2e82378b8872cd",
+      "Bytes": 743036
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "c1134bea772a30a7f4eb3ec7f2de94b36aaef600f8fdfa8d3ec009bb94a663c1",
+      "Bytes": 5109556
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualUnchangedHarborDockVisualSource.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2579c44de24702a8f465ae0fa64fbfcbab4e390edb7663efaeee67a4aad5cc91",
+      "Bytes": 1590840
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedCampus_ActualVisualMarkingsOnly.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6ccc80b0bda292c77f7b458ad209df2b4c46531378ddd540145afeff87942628",
+      "Bytes": 13012
+    },
+    {
+      "Path": "art/tidelight_rounded_public_campus_source_v3/raw_actual/RoundedIsland_ActualDryLandPhysicalAndVisual.glb",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f4ba91404a2fab251bdc2e0adcf8e19fccbe48c787dcad1b94d944e89799e473",
+      "Bytes": 392256
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "38d5c1add5d9ccfaacd725adc693fc4842327ed5884c588f29a5772f2c25ea16",
+      "BaseBytes": 157594,
+      "SHA256": "1f4790c77fa974504f258e007d7f35a6a7fe67ca70c4c6dba82277453556e321",
+      "Bytes": 157599
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "dadb6ff7762e483d53be75a993c0e9aede1ee05e0f7456c4ba2246ed9bca6546",
+      "BaseBytes": 3751,
+      "SHA256": "5db7740f518a73bebaedd4e7a98f660d9102896ab7f6e53ce2cfb7fcd85077d3",
+      "Bytes": 3862
+    },
+    {
+      "Path": "tests/test_v12_historical_public_entry_source_only.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9a562cfdee078a5b5bdd9c8dec87d7bdd5f03ca165b8e7f046b294a5b2f5cb2b",
+      "Bytes": 10436
+    },
+    {
+      "Path": "tests/test_v12_miremaw_optional_cosmetic_motion_source.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e833a68dd8021c8689d97911184f05f0e5c47f1681879d750bab32aa1e385054",
+      "Bytes": 2185
+    },
+    {
+      "Path": "tests/test_v12_rounded_public_campus_source_only.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "6c275862f84984125b1a36ef85ed9ba5f76f1b187d88b5d5bc39626c88a92bff",
+      "Bytes": 6953
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "422ee10c37fcbbc5d254574e3de07d3c3de5f4649e3eaceb16fb8c92297572a4",
+      "BaseBytes": 225020,
+      "SHA256": "5eea67bf1f5f347d2291476e9687871c354c0fecea4cf94ecf1b83c1a4a53552",
+      "Bytes": 225025
+    }
+  ]
+}

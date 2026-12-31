@@ -1,0 +1,239 @@
+{
+  "Schema": "DirectExactParentTopToThinNoncollisionVisualCapsActualProofV1",
+  "ExactImmutablePhysicalModelSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactVisualCapModelSHA256": "8b59d8439dca18c93540ddd2617e533a892cacc07261ff16c15ac67f6c9b1255",
+  "ExactVisualCapRawSHA256": "b35f612ce11b102e648512e5a0bdfc4397d1c42ad5fc079a8e8541ad0ec065b5",
+  "ExactManifestSHA256": "35491b7c2c59f8798bec2690215c9d85174ea159e142c40b5829bc3e2f720c21",
+  "AllParentPhysicalRawAndSupportGeometryUnchanged": true,
+  "ActualCapsAreSourceOnlyNeverPhysicsOrOwnership": true,
+  "ActualNodeProofs": [
+    {
+      "Object": "CentralPublicOrientationPlaza_RealNeutralSupport_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        9.346008322808075e-08,
+        0.0,
+        98
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        9.346008322808075e-08,
+        0.0,
+        98
+      ]
+    },
+    {
+      "Object": "CircularPedestrianPriorityAccessStreet_10Studs_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        9.53674295089968e-09,
+        0.0,
+        288
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        9.53674295089968e-09,
+        1.9073486328125e-06,
+        288
+      ]
+    },
+    {
+      "Object": "HarborArrivalBroadNeutral12WidePromenade_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        5.7220459481754915e-09,
+        0.0,
+        32
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        5.7220459481754915e-09,
+        5.960464477539063e-08,
+        32
+      ]
+    },
+    {
+      "Object": "HarborArrival_FiveMarkedParkingBaysActualNeutralSupport_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        6.29425049858412e-08,
+        0.0,
+        2
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        6.29425049858412e-08,
+        0.0,
+        2
+      ]
+    },
+    {
+      "Object": "InnerAccessRoadSidewalk_6Studs_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        5.1498413089490214e-08,
+        0.0,
+        288
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        5.1498413089490214e-08,
+        9.5367431640625e-07,
+        288
+      ]
+    },
+    {
+      "Object": "OuterAccessRoadSidewalk_6Studs_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        8.773803727990526e-08,
+        0.0,
+        288
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        8.773803727990526e-08,
+        1.9073486328125e-06,
+        288
+      ]
+    },
+    {
+      "Object": "ParkingActualPedestrianPriorityAccessSpur_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        2.0980834847250662e-08,
+        0.0,
+        24
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        2.0980834847250662e-08,
+        0.0,
+        24
+      ]
+    },
+    {
+      "Object": "ParkingArrival_ActualPedestrianFootConnector_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        6.675720198856538e-08,
+        0.0,
+        24
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        6.675720198856538e-08,
+        0.0,
+        24
+      ]
+    },
+    {
+      "Object": "Plot01_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        9.078979479326676e-08,
+        0.0,
+        34
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        9.078979479326676e-08,
+        1.9073486328125e-06,
+        34
+      ]
+    },
+    {
+      "Object": "Plot02_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        5.760192856030244e-08,
+        0.0,
+        35
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        5.760192856030244e-08,
+        0.0,
+        35
+      ]
+    },
+    {
+      "Object": "Plot03_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        2.4414062327338115e-08,
+        0.0,
+        34
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        2.4414062327338115e-08,
+        2.384185791015625e-07,
+        34
+      ]
+    },
+    {
+      "Object": "Plot04_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        8.77380390562621e-09,
+        0.0,
+        34
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        8.77380390562621e-09,
+        0.0,
+        34
+      ]
+    },
+    {
+      "Object": "Plot05_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        4.1961670138590534e-08,
+        0.0,
+        35
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        4.1961670138590534e-08,
+        4.76837158203125e-07,
+        35
+      ]
+    },
+    {
+      "Object": "Plot06_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        7.514953592746565e-08,
+        0.0,
+        34
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        7.514953592746565e-08,
+        0.0,
+        34
+      ]
+    },
+    {
+      "Object": "WideCentralPedestrianPromenade_10Studs_NoncollisionVisibleTopCap",
+      "ActualParentTopAndCapResidualXYZUVTriangles": [
+        1.525878889907517e-08,
+        0.0,
+        288
+      ],
+      "ActualSourceMaterialSame": true,
+      "SourceOnlyNoCollision": true,
+      "ActualFreshRawTopCapResidualXYZUVTriangles": [
+        1.525878889907517e-08,
+        9.5367431640625e-07,
+        288
+      ]
+    }
+  ],
+  "TotalActualVisualTriangles": 1538,
+  "PhysicalSupportRouteProofStillExactSHA256": "4afc25b521e3ba786d71d2edb16ea8830682ac9899b790f1cfd5b646dbc6727a",
+  "ActualAllPass": true
+}

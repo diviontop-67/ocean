@@ -1,0 +1,67 @@
+{
+  "CanonicalRepoRelativePreservedOldRawSources": [
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/Near/DeepGrotto.glb",
+      "ExactOldRawBytes": 34533548,
+      "ExactOldRawSHA256": "7c79b53deb8fa36247b4b67a3a095df83ae9fa119e293636cd70338b78300e5f",
+      "Tier": "Near"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/Near/Rootmaze.glb",
+      "ExactOldRawBytes": 21146100,
+      "ExactOldRawSHA256": "ef0605be6cb8aa19412dc91b7612a6614400b52b87f401debb55b2c580f9d821",
+      "Tier": "Near"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/Near/SaltglassReach.glb",
+      "ExactOldRawBytes": 25514688,
+      "ExactOldRawSHA256": "e19ee12c82c7dd5b077e1257052e3d3c93d945240e7cca4c875e0d6967897cef",
+      "Tier": "Near"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/Near/Sunlit_and_Apron.glb",
+      "ExactOldRawBytes": 24390632,
+      "ExactOldRawSHA256": "6ff91e81313f987f74e9f94d957cf313c3614fabfd2de57a11551cdcf7f8d691",
+      "Tier": "Near"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/LOD1/DeepGrotto_LOD1.glb",
+      "ExactOldRawBytes": 19022952,
+      "ExactOldRawSHA256": "6818a93db9e496d1c9e4191acb74251e749503c62fb0b8b3929fdc05e1147c11",
+      "Tier": "LOD1"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/LOD1/Rootmaze_LOD1.glb",
+      "ExactOldRawBytes": 11941928,
+      "ExactOldRawSHA256": "760f6160e224bd5abf0ea5dd8fc7082d8a875e81cf4d7d35b87dd298c149fe23",
+      "Tier": "LOD1"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/LOD1/SaltglassReach_LOD1.glb",
+      "ExactOldRawBytes": 16225856,
+      "ExactOldRawSHA256": "47455dffc3d9aafdb248c7f3d3be40c1f08b26ac4a58ba810ed5bab17e0dd1c0",
+      "Tier": "LOD1"
+    },
+    {
+      "CanonicalRepoRelativePath": "art/ocean_checkpoint/terrain/regions/LOD1/Sunlit_and_Apron_LOD1.glb",
+      "ExactOldRawBytes": 14510520,
+      "ExactOldRawSHA256": "198b00c547a71840d59f68dcc16b8ec5025b5e61314c6c3aca7d010ac5aea6ec",
+      "Tier": "LOD1"
+    }
+  ],
+  "ExactActualFinalGroupedReviewReceiptSHA256": "2e660f272c7e452d0d8d72159d72bfe83a24ccb9c89dd8db6995689ab89f4539",
+  "ExactHistoricalUnderwaterProofSHA256": "0a7acb2b3d6f6e9e3e24902b5720d7e09182137ab14094f89adacdccaf371edc",
+  "ExactIndependentFinalCapAndPhysicalRawProofSHA256": "12e6245913f9b1df5527fbd452f202b475a59962b7d2ac88a7691fda50e8f781",
+  "ExactOriginalPortableSourceWhitelistSHA256": "29ad39da1c456cfef65062fccbf02dd1b43c167cf9697376d9b9dc4e0be99593",
+  "ExactVerifiedBaseCommit": "dfc894fa6bbfcaff68958b5cb747b22d36459637",
+  "IndependentDirectCapAndPhysicalRawParityPassed": true,
+  "IndependentFinalCapAndPhysicalRawProofFilename": "INDEPENDENT_ROUNDED_ACTUAL_DIRECT_RAW_GEOMETRY_AND_CAP_PARENT_TOP_PARITY_PROOF.json",
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoNativePlotOrStationAssignment": true,
+  "NoNewSourceRightsOrEconomy": true,
+  "NoOldWaterOrLandAuthorityReplacement": true,
+  "OneStarterPrivateCandidateOnly": true,
+  "RootApprovedCorrectedRenderedSourceCandidateOnly": true,
+  "Schema": "RoundedPublicCampusApprovedAdditiveSourceOnlyQualificationV1"
+}

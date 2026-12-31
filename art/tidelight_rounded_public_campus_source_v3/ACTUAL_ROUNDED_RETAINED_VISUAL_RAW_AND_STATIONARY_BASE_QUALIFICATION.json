@@ -1,0 +1,522 @@
+{
+  "Schema": "ExactRoundedRadialRetainedVisualRawFloatRoundoffAndFunctionalFootSeatQualificationV1",
+  "ExactActualSourceSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactPriorSourcePublicRouteProofSHA256": "4afc25b521e3ba786d71d2edb16ea8830682ac9899b790f1cfd5b646dbc6727a",
+  "ExactManifestSHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+  "AllNewPhysicalSourceGroupsExactRoundedProofPreserved": true,
+  "ActualAllPriorRoundedVisualMismatchDirectTriangleMatches": [
+    {
+      "File": "raw_actual/RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource.glb",
+      "ActualAllPreviouslyRoundedMismatchesCompared": [
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_01_Static_Revised_ResGableWood",
+          "ActualTriangleOneToOneMatchedCount": 1120,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_04_Static_Lettering",
+          "ActualTriangleOneToOneMatchedCount": 1800,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_05_Static_Friendly_WarmCream",
+          "ActualTriangleOneToOneMatchedCount": 2208,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_07_Static_Friendly_SeaDark",
+          "ActualTriangleOneToOneMatchedCount": 1672,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_10_Static_Friendly_WoodLight",
+          "ActualTriangleOneToOneMatchedCount": 1424,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_11_Static_Friendly_SeaPaint",
+          "ActualTriangleOneToOneMatchedCount": 1980,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_15_Static_Revised_ResRoofAmber",
+          "ActualTriangleOneToOneMatchedCount": 96,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_16_Static_Revised_ResTrim",
+          "ActualTriangleOneToOneMatchedCount": 2204,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_18_Static_Revised_ResCreamWood",
+          "ActualTriangleOneToOneMatchedCount": 1566,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandResearchKiosk_21_Static_Friendly_WoodShade",
+          "ActualTriangleOneToOneMatchedCount": 1544,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_00_Static_Friendly_WoodMid",
+          "ActualTriangleOneToOneMatchedCount": 2528,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_01_Static_Revised_ServTrim",
+          "ActualTriangleOneToOneMatchedCount": 3152,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_03_Static_Revised_ServRoofHoney",
+          "ActualTriangleOneToOneMatchedCount": 336,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_04_Static_Friendly_SeaPaint",
+          "ActualTriangleOneToOneMatchedCount": 540,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_09_Static_Friendly_WoodLight",
+          "ActualTriangleOneToOneMatchedCount": 1652,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_10_Static_Friendly_WarmCream",
+          "ActualTriangleOneToOneMatchedCount": 1032,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_12_Static_Friendly_WoodShade",
+          "ActualTriangleOneToOneMatchedCount": 2236,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_13_Static_Revised_ServAwningLight",
+          "ActualTriangleOneToOneMatchedCount": 168,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_15_Static_Friendly_WaveGold",
+          "ActualTriangleOneToOneMatchedCount": 432,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_18_Static_Lettering",
+          "ActualTriangleOneToOneMatchedCount": 1856,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_Exact_IslandServiceKiosk_21_Static_Friendly_SeaDark",
+          "ActualTriangleOneToOneMatchedCount": 968,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameDealer_02_Hall_LeafGreen",
+          "ActualTriangleOneToOneMatchedCount": 440,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameDealer_09_PublicMerchantCanopy_FrameDeale",
+          "ActualTriangleOneToOneMatchedCount": 624,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameDealer_11_Hall_LeafLight",
+          "ActualTriangleOneToOneMatchedCount": 440,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameDealer_24_Hall_PetalWhite",
+          "ActualTriangleOneToOneMatchedCount": 1100,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_05_Hall_PetalWhite",
+          "ActualTriangleOneToOneMatchedCount": 1100,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_10_Hall_DarkOak",
+          "ActualTriangleOneToOneMatchedCount": 1144,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_11_Hall_DarkOakShade",
+          "ActualTriangleOneToOneMatchedCount": 176,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_12_Hall_WarmLamp",
+          "ActualTriangleOneToOneMatchedCount": 44,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_13_Hall_PetalRose",
+          "ActualTriangleOneToOneMatchedCount": 1100,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_15_Hall_CreamStone",
+          "ActualTriangleOneToOneMatchedCount": 176,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_16_Hall_LeafGreen",
+          "ActualTriangleOneToOneMatchedCount": 440,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_FrameEngineer_25_Hall_LeafLight",
+          "ActualTriangleOneToOneMatchedCount": 440,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_GearDealer_12_Hall_DarkOak",
+          "ActualTriangleOneToOneMatchedCount": 968,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_GearDealer_17_Hall_TimberDark",
+          "ActualTriangleOneToOneMatchedCount": 396,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_GearDealer_20_Hall_PetalAmber",
+          "ActualTriangleOneToOneMatchedCount": 1100,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_UtilityDealer_04_Hall_HoneyOak",
+          "ActualTriangleOneToOneMatchedCount": 924,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactMarket_UtilityDealer_08_Hall_LeafLight",
+          "ActualTriangleOneToOneMatchedCount": 440,
+          "ActualXYZMaxResidual": 7.62939453125e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": false,
+          "ActualDirectRoundoffOnly": true
+        }
+      ],
+      "ExactFreshRawSHA256": "c1134bea772a30a7f4eb3ec7f2de94b36aaef600f8fdfa8d3ec009bb94a663c1"
+    },
+    {
+      "File": "raw_actual/RoundedCampus_ActualUnchangedHarborDockVisualSource.glb",
+      "ActualAllPreviouslyRoundedMismatchesCompared": [
+        {
+          "ExactActualNode": "Near_ExactHangar_02_Static_Friendly_WoodLight",
+          "ActualTriangleOneToOneMatchedCount": 3728,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactHangar_06_Static_Friendly_WoodShade",
+          "ActualTriangleOneToOneMatchedCount": 2252,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactHangar_08_Static_Lettering",
+          "ActualTriangleOneToOneMatchedCount": 4716,
+          "ActualXYZMaxResidual": 1.6689300537109375e-06,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactHangar_09_Static_Friendly_SeaPaint",
+          "ActualTriangleOneToOneMatchedCount": 2328,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon0_00_Static_Friendly_MistBlue",
+          "ActualTriangleOneToOneMatchedCount": 648,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon0_01_Static_Friendly_WarmCream",
+          "ActualTriangleOneToOneMatchedCount": 720,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon1_00_Static_Friendly_MistBlue",
+          "ActualTriangleOneToOneMatchedCount": 648,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon1_01_Static_Friendly_WarmCream",
+          "ActualTriangleOneToOneMatchedCount": 720,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon2_00_Static_Friendly_MistBlue",
+          "ActualTriangleOneToOneMatchedCount": 648,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon2_01_Static_Friendly_WarmCream",
+          "ActualTriangleOneToOneMatchedCount": 720,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon3_00_Static_Friendly_MistBlue",
+          "ActualTriangleOneToOneMatchedCount": 648,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        },
+        {
+          "ExactActualNode": "Near_ExactPontoon3_01_Static_Friendly_WarmCream",
+          "ActualTriangleOneToOneMatchedCount": 720,
+          "ActualXYZMaxResidual": 1.52587890625e-05,
+          "ActualUVMaxResidual": 0.0,
+          "SourceHadUV": true,
+          "ActualDirectRoundoffOnly": true
+        }
+      ],
+      "ExactFreshRawSHA256": "2579c44de24702a8f465ae0fa64fbfcbab4e390edb7663efaeee67a4aad5cc91"
+    }
+  ],
+  "ActualWholeStationaryModelNeutralSeatProof": [
+    {
+      "ExactStationaryFunctionalSourceId": "ExactMarket_FrameDealer",
+      "ActualMeshGroupMinY": 3.120000123977661,
+      "ActualLowestContactVertices": 132,
+      "ActualSupportRays": 132,
+      "ActualMinMaxNeutralSeatResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ],
+      "ExactOriginalGeometryRigidReflowGradeDelta": 0.15,
+      "ActualSourceTrianglesIntersectingNeutralGrade": 152,
+      "ActualOriginalEmbeddedFootGradeOffset": -0.02999987602233878,
+      "PreservedOriginalEmbeddedFoundationAllowedDownTo": -0.35,
+      "NoUnsupportedPositiveSeatGapOver": 0.012,
+      "NoPhysicalModelChanges": true
+    },
+    {
+      "ExactStationaryFunctionalSourceId": "ExactMarket_FrameEngineer",
+      "ActualMeshGroupMinY": 3.120000123977661,
+      "ActualLowestContactVertices": 132,
+      "ActualSupportRays": 132,
+      "ActualMinMaxNeutralSeatResidual": [
+        -0.029999971389770508,
+        -0.029999732971191406
+      ],
+      "ExactOriginalGeometryRigidReflowGradeDelta": 0.15,
+      "ActualSourceTrianglesIntersectingNeutralGrade": 152,
+      "ActualOriginalEmbeddedFootGradeOffset": -0.02999987602233878,
+      "PreservedOriginalEmbeddedFoundationAllowedDownTo": -0.35,
+      "NoUnsupportedPositiveSeatGapOver": 0.012,
+      "NoPhysicalModelChanges": true
+    },
+    {
+      "ExactStationaryFunctionalSourceId": "ExactMarket_UtilityDealer",
+      "ActualMeshGroupMinY": 3.120000123977661,
+      "ActualLowestContactVertices": 132,
+      "ActualSupportRays": 132,
+      "ActualMinMaxNeutralSeatResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ],
+      "ExactOriginalGeometryRigidReflowGradeDelta": 0.15,
+      "ActualSourceTrianglesIntersectingNeutralGrade": 152,
+      "ActualOriginalEmbeddedFootGradeOffset": -0.02999987602233878,
+      "PreservedOriginalEmbeddedFoundationAllowedDownTo": -0.35,
+      "NoUnsupportedPositiveSeatGapOver": 0.012,
+      "NoPhysicalModelChanges": true
+    },
+    {
+      "ExactStationaryFunctionalSourceId": "ExactMarket_GearDealer",
+      "ActualMeshGroupMinY": 3.120000123977661,
+      "ActualLowestContactVertices": 132,
+      "ActualSupportRays": 132,
+      "ActualMinMaxNeutralSeatResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ],
+      "ExactOriginalGeometryRigidReflowGradeDelta": 0.15,
+      "ActualSourceTrianglesIntersectingNeutralGrade": 152,
+      "ActualOriginalEmbeddedFootGradeOffset": -0.02999987602233878,
+      "PreservedOriginalEmbeddedFoundationAllowedDownTo": -0.35,
+      "NoUnsupportedPositiveSeatGapOver": 0.012,
+      "NoPhysicalModelChanges": true
+    },
+    {
+      "ExactStationaryFunctionalSourceId": "Exact_IslandResearchKiosk",
+      "ActualMeshGroupMinY": 2.870000123977661,
+      "ActualLowestContactVertices": 26,
+      "ActualSupportRays": 26,
+      "ActualMinMaxNeutralSeatResidual": [
+        -0.2799999713897705,
+        -0.2799999713897705
+      ],
+      "ExactOriginalGeometryRigidReflowGradeDelta": 0.15,
+      "ActualSourceTrianglesIntersectingNeutralGrade": 144,
+      "ActualOriginalEmbeddedFootGradeOffset": -0.2799998760223388,
+      "PreservedOriginalEmbeddedFoundationAllowedDownTo": -0.35,
+      "NoUnsupportedPositiveSeatGapOver": 0.012,
+      "NoPhysicalModelChanges": true
+    },
+    {
+      "ExactStationaryFunctionalSourceId": "Exact_IslandServiceKiosk",
+      "ActualMeshGroupMinY": 2.870000123977661,
+      "ActualLowestContactVertices": 26,
+      "ActualSupportRays": 26,
+      "ActualMinMaxNeutralSeatResidual": [
+        -0.2799999713897705,
+        -0.2799999713897705
+      ],
+      "ExactOriginalGeometryRigidReflowGradeDelta": 0.15,
+      "ActualSourceTrianglesIntersectingNeutralGrade": 210,
+      "ActualOriginalEmbeddedFootGradeOffset": -0.2799998760223388,
+      "PreservedOriginalEmbeddedFoundationAllowedDownTo": -0.35,
+      "NoUnsupportedPositiveSeatGapOver": 0.012,
+      "NoPhysicalModelChanges": true
+    }
+  ],
+  "ActualAllPriorRoundingMismatchesQualified": true,
+  "Issues": [],
+  "NoModelSourceSaveOrNativeOrAuthorityActivation": true
+}

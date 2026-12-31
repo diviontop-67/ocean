@@ -1,0 +1,49 @@
+{
+  "ActualCandidateHeaderTopY": 12.5,
+  "ActualClosestOverheadSourceBottomY": 12.699999809265137,
+  "ActualFinalF01AllRenderAdmittedFullHeightMeshBoundsChecked": 1212,
+  "ActualFullProtected8HighClearAfterPaidFinish": true,
+  "ActualIntentionalSourceFootingOnlyBelowPaidFinish": true,
+  "ActualMinimumNeutralFloorHeadroomLowerBound": 8.16999952315893,
+  "ActualMinimumOverheadGapAboveCandidate": 0.19999980926513672,
+  "ActualMinimumPaidFinishHeadroomLowerBound": 8.049999523158931,
+  "ActualPositiveSourceIntersectionAbovePaidFinishCount": 0,
+  "AllOriginalThreeHistoricalReceiptIdentitiesUnchanged": true,
+  "ExactHeaderV3RawSourceProofSHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+  "ExactPriorAndCurrentMaterialIndexTopologyUnchanged": true,
+  "ExactPriorRawSourceProofSHA256": "7446e83724ecd9e64768d7beca5278e5a6f5445a0e508963b1c59b5483d1451f",
+  "ExactUnchangedActualFinalF01PhysicalSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoForcedLayoutMigration": true,
+  "NoNewPriceOrPrerequisites": true,
+  "OnlyIntendedDecorativeCrownYAndRequiredNormalChangeFromV2": true,
+  "Pass": true,
+  "PriorAndFinalParkedLeafRawBytesUnchanged": true,
+  "RawDeltaRows": [
+    {
+      "ActualMaxNormalResidual": 5.960464477539063e-08,
+      "ActualMaxYResidual": 3.144160753976166e-07,
+      "ExactLowerVerticesUnchanged": 276,
+      "ExactUpperDecorativeCrownVerticesCompressed": 56,
+      "FinalRawSHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+      "HistoricalReceiptId": "Portal:Entry:Frame",
+      "OriginalIndexMaterialAndNonPositionNormalBINBytesUnchanged": true,
+      "PriorAndFinalXZAllExact": true,
+      "PriorExactRawSHA256": "c8bac8cbfab10f5b4fb61ba42ec4febe028266325b17545628ff1cb4b2f8eae6",
+      "ShoulderAndDoorwayExactFromV2": true
+    },
+    {
+      "FinalRawSHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+      "HistoricalReceiptId": "Portal:Entry:LeftDoorLeaf",
+      "PriorAndFinalRawByteIdentical": true
+    },
+    {
+      "FinalRawSHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb",
+      "HistoricalReceiptId": "Portal:Entry:RightDoorLeaf",
+      "PriorAndFinalRawByteIdentical": true
+    }
+  ],
+  "Schema": "Entry3ActualHeaderV3OldDerivedRawAndFullFinalSourceBoundsDeltaV1",
+  "SourceOnly": true
+}

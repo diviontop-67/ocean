@@ -1,0 +1,2060 @@
+{
+  "Schema": "IndependentActualRoundedRadialMinimumPlayablePublicSourceGeometryQA_V1",
+  "ExactMeasuredSitePlanSHA256": "b5cc134a7a00a8632a3fb924f8ac8f05d4709c38754f383d677a61cea72d5b1d",
+  "ExactActualSourceSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactActualSourceManifestSHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+  "ExactOriginalFunctionalSourceMeshBindings": [
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactWalkableDockSupport_0",
+      "ActualLocalGeometrySHA256": "dce1209926e83a2d43a4c44eb9f365ee3615d8a7d3d7280411509325cdcc373d",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": null,
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactWalkableDockSupport_1",
+      "ActualLocalGeometrySHA256": "7794d2094fc0f823851058c8f297ca995e3f661048fb468ce297139617c1f8fe",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": null,
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactWalkableDockSupport_2",
+      "ActualLocalGeometrySHA256": "d8e941ff3465b087c5ce2322efe95a9df243dc86a9864548d90b3898c940b6eb",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": null,
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactWalkableDockSupport_3",
+      "ActualLocalGeometrySHA256": "0d83de63c77bdb2240dc1ba6ed49f17a23ade24c110106a240214f3a4888a18f",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": null,
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_RetainedHarborPeninsula",
+      "ActualLocalGeometrySHA256": "93ff69d0b096a77418f31c2d32ed84724cbd2eb066f6487f507e342c432141ca",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": null,
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_RetainedLaunchApproach",
+      "ActualLocalGeometrySHA256": "4d0d3f4a4dff19ae19d989c799e27e906d3e98bb5d723b0140f5c656a29b5e7b",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": null,
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_00_Roof_WoodShade",
+      "ActualLocalGeometrySHA256": "49150afaf8b25db2a5b758d5ae0f8763397c165d0ffb3fda2fca0a65561b9090",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_01_Hall_SeaTeal",
+      "ActualLocalGeometrySHA256": "1172e8065372c11dcb8ca1919d1a7c0a95314aecf41f6788fa9781f3ddc9d438",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_02_Hall_LeafGreen",
+      "ActualLocalGeometrySHA256": "3995bb94e94696aa0aa700d6bebedddfef4440a1b41f9cb8ecb6e38295569744",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_03_Hall_PetalAmber",
+      "ActualLocalGeometrySHA256": "168169352b195099be6902eca8459ffd503491597abf9d7c46614c8e02f149f8",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_04_Hall_CreamStone",
+      "ActualLocalGeometrySHA256": "42e5db6b81a1919a505e615385e27b143206529d661f12e9b19365d3b995462d",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_05_Hall_WoodPlank",
+      "ActualLocalGeometrySHA256": "dd7f63b3fbb717c65599fcddf53569cb43a7ff28a68e3a43ee0cdcee117c058c",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_06_Hall_TextileCream",
+      "ActualLocalGeometrySHA256": "468388063b8c156510bf8be067a20affc9d77167f446dee44698dc8838f1537c",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_07_Roof_WoodPlank",
+      "ActualLocalGeometrySHA256": "1845a20f02a62af2806b5dfe6e3c11a204d02157579fd2be841c9da274b127ec",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_08_Hall_WarmGold",
+      "ActualLocalGeometrySHA256": "ef91cacf49975ea02311f92e6e3a24ab82c390b1c372ec590c5571fc4ae4a34a",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_09_PublicMerchantCanopy_FrameDeale",
+      "ActualLocalGeometrySHA256": "d41180bfd92de24e18c34d07f213f24acc2095528aa544002db363432e973a17",
+      "ActualRigidWorldMatrixResidual": 2.384185933124172e-07,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_10_Fixtures_DarkOak",
+      "ActualLocalGeometrySHA256": "6cbcf905049ba163d03aa986256f6ee0a2429dfd7a9039a6aa50e44fe18090dd",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_11_Hall_LeafLight",
+      "ActualLocalGeometrySHA256": "0537525f334fff98941c2ad7114c2226741a4da27ad6418139811947cc2e3b93",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_12_Roof_TimberDark",
+      "ActualLocalGeometrySHA256": "dfc462daf12010a90451886e51ee80f1e9b7bfc4342166cdb7797aae2ee74d6b",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_13_Hall_LeafDark",
+      "ActualLocalGeometrySHA256": "229b120d4b4314e3bf321a2821589c020992e5790dc7ca11cb561218f7ee7112",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_14_Hall_WoodShade",
+      "ActualLocalGeometrySHA256": "ecf174e2b0a0affd9781816e186f0458d896f6eed548b4b75732c04e694265b6",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_15_Hall_TimberDark",
+      "ActualLocalGeometrySHA256": "d28aa484ce737997da0ea004db605635216e9db443ecf091e1feef23d66484bb",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_16_Fixtures_MarineBlue",
+      "ActualLocalGeometrySHA256": "7d0109c145bf0ee6ad0ee135ab1a62aed89ffd7eacf5a2b080336d6186d9ab4c",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_17_Hall_CreamLetter",
+      "ActualLocalGeometrySHA256": "53954a675236e3918d645653eca083a07b3fa26436c6f90525c8ecc46b453461",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_18_Roof_WoodWarm",
+      "ActualLocalGeometrySHA256": "69801535df7445f613be0fa55a13da6799acd57458a132c61ffb8a7d0646849b",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_19_Roof_HoneyOak",
+      "ActualLocalGeometrySHA256": "1e8f14fbb7b6a9d166a142d0d681b7bf1971b9779688944520b3df8fc3183a89",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_20_Hall_DarkOak",
+      "ActualLocalGeometrySHA256": "006fb7d8c0b1162ba479b34562d4aa76300e091d895d75f212ec71fb8316fcb1",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_21_Hall_WoodWarm",
+      "ActualLocalGeometrySHA256": "d4e7686aed6772d67b685970ee7860815a7dea937088fa6e0cf4d09ef13f4ded",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_22_Roof_MarineBlue",
+      "ActualLocalGeometrySHA256": "dbdc6f5ced812928ad942646c0e1af6afd2fa4a0d8cfcf3a25a19db6ecfb5cad",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_23_Hall_MarineBlue",
+      "ActualLocalGeometrySHA256": "ea4340d8f2b25636218432720547af7e1caf8c31572689934fac6f28d3c430d5",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_24_Hall_PetalWhite",
+      "ActualLocalGeometrySHA256": "ec0c5207cbff9073517e1dfe94714a24b71aeb0e329e2a530e7931534cd722d8",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_25_Hall_HoneyOak",
+      "ActualLocalGeometrySHA256": "009b6bcf69eb21489d74f76e779bde94dd6f2f44dd360d51b0a68b9d18373d3f",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameDealer_26_Hall_Terracotta",
+      "ActualLocalGeometrySHA256": "e7b12c1f82989654b7ab795cb87e58c3b4746f16c606348871cc57a3e89b885c",
+      "ActualRigidWorldMatrixResidual": 1.4901161193847656e-08,
+      "OldRawSourceSHA256": "d300a9e6e2dfa4ae2939074b1294b71301fd1872bef5211dc6a7fae79c39c1a1",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_00_Hall_TextileCream",
+      "ActualLocalGeometrySHA256": "4a25c81eef47bc1865ea792613ccf1c39c882b286e99ab925e063f468a609c7f",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_01_Hall_WoodShade",
+      "ActualLocalGeometrySHA256": "ecf174e2b0a0affd9781816e186f0458d896f6eed548b4b75732c04e694265b6",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_02_Hall_ClayRose",
+      "ActualLocalGeometrySHA256": "bc0b3524c81790f0bafe7f124c0dd60525a49b4998fcee46c701a3c3171cb19e",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_03_Hall_LeafDark",
+      "ActualLocalGeometrySHA256": "229b120d4b4314e3bf321a2821589c020992e5790dc7ca11cb561218f7ee7112",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_04_PublicMerchantCanopy_FrameEng",
+      "ActualLocalGeometrySHA256": "876466294a395d91e3fca091a4d69c8c5f7002ead3867eb375b2aa7ed8223e0e",
+      "ActualRigidWorldMatrixResidual": 2.9305176951766043e-08,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_05_Hall_PetalWhite",
+      "ActualLocalGeometrySHA256": "ec0c5207cbff9073517e1dfe94714a24b71aeb0e329e2a530e7931534cd722d8",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_06_Hall_Terracotta",
+      "ActualLocalGeometrySHA256": "e7b12c1f82989654b7ab795cb87e58c3b4746f16c606348871cc57a3e89b885c",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_07_Roof_WoodWarm",
+      "ActualLocalGeometrySHA256": "04c240aa53dc3064045aa337c3ed2adc529841da31bb19b84bf46004c5c9c053",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_08_Hall_Slate",
+      "ActualLocalGeometrySHA256": "310450719d4f3dcdbbbe7697987382fa8fcf87fb35f727997d7434f1da65f819",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_09_Roof_ClayRose",
+      "ActualLocalGeometrySHA256": "c441ca8e113024bda2f8afa870c11ba6c367d7e5a8612f4333a349eed6193103",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_10_Hall_DarkOak",
+      "ActualLocalGeometrySHA256": "10c57dcef10621dd322dd94e32a2442706c4a7a67ba12c81b7f2a1775a1e57cd",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_11_Hall_DarkOakShade",
+      "ActualLocalGeometrySHA256": "cd02b1620d193b21de3703d5ad9afd8cffe0cefb106917abc41f62c5b296e125",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_12_Hall_WarmLamp",
+      "ActualLocalGeometrySHA256": "0b8b1590db98d85bc417de1a0ca0de72d2a2c535ea7f1300f958a8143fd02d14",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_13_Hall_PetalRose",
+      "ActualLocalGeometrySHA256": "168169352b195099be6902eca8459ffd503491597abf9d7c46614c8e02f149f8",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_14_Hall_WoodWarm",
+      "ActualLocalGeometrySHA256": "4189c2d5be00e158f9506389632a931de87ed899d7df16dc53422284efb02621",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_15_Hall_CreamStone",
+      "ActualLocalGeometrySHA256": "42e5db6b81a1919a505e615385e27b143206529d661f12e9b19365d3b995462d",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_16_Hall_LeafGreen",
+      "ActualLocalGeometrySHA256": "3995bb94e94696aa0aa700d6bebedddfef4440a1b41f9cb8ecb6e38295569744",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_17_Roof_DarkOak",
+      "ActualLocalGeometrySHA256": "128e008e4429ea6f097dd1aec3ca2372bca3e27ae13cc94b4210dee1d2395cc4",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_18_Roof_WoodShade",
+      "ActualLocalGeometrySHA256": "55404b854b608fc62feb5a23552fa44ca86660336ba249c4283c3cba1544b8b9",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_19_Fixtures_DarkOak",
+      "ActualLocalGeometrySHA256": "6cbcf905049ba163d03aa986256f6ee0a2429dfd7a9039a6aa50e44fe18090dd",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_20_Hall_TimberDark",
+      "ActualLocalGeometrySHA256": "9923b8505cf41e6788b9596976bb2a9518050ade2c6b09be04c323bda95ef50e",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_21_Fixtures_ClayRose",
+      "ActualLocalGeometrySHA256": "7d0109c145bf0ee6ad0ee135ab1a62aed89ffd7eacf5a2b080336d6186d9ab4c",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_22_Hall_WarmGold",
+      "ActualLocalGeometrySHA256": "258f884e3536ab01e53637ba2777621b1e4a6598362d66c719a5d46361e38dea",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_23_Hall_CreamLetter",
+      "ActualLocalGeometrySHA256": "ce49b6b06b09cd6d71bb391605724dcfd0003138bf7a05b59070f9aa416c349e",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_24_Roof_WoodPlank",
+      "ActualLocalGeometrySHA256": "0a52bda8768ad81dfd9238f91f1858431f8df1ab13566721b87339544d357875",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_FrameEngineer_25_Hall_LeafLight",
+      "ActualLocalGeometrySHA256": "0537525f334fff98941c2ad7114c2226741a4da27ad6418139811947cc2e3b93",
+      "ActualRigidWorldMatrixResidual": 1.2014061212539673e-07,
+      "OldRawSourceSHA256": "6d9e5b39de62ab944a3d6f5ae3354760d14c449a7ac8d13f593f31cdf6a3fb21",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_00_Roof_WoodPlank",
+      "ActualLocalGeometrySHA256": "cfe160db82999af7450d61ba2114e760bf176001126ae0f93abb23202e16b989",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_01_Hall_GardenGreen",
+      "ActualLocalGeometrySHA256": "e09952de14bddbbee2adda708db8beb94a5ecd5b77ea4d0790a73f6ce9c00cac",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_02_Fixtures_DarkOak",
+      "ActualLocalGeometrySHA256": "6cbcf905049ba163d03aa986256f6ee0a2429dfd7a9039a6aa50e44fe18090dd",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_03_Hall_CreamStone",
+      "ActualLocalGeometrySHA256": "42e5db6b81a1919a505e615385e27b143206529d661f12e9b19365d3b995462d",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_04_Hall_HoneyOak",
+      "ActualLocalGeometrySHA256": "94371d9f0fd0f477ffd400f51f2fed31fdd0fbb7624e501a0cf23ad76b7733b2",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_05_Hall_WarmGold",
+      "ActualLocalGeometrySHA256": "50601560961fb9b95c4f0a6726bf3a3e4925cfe9ede39b88f38f2568c3eab606",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_06_Hall_LeafGreen",
+      "ActualLocalGeometrySHA256": "3995bb94e94696aa0aa700d6bebedddfef4440a1b41f9cb8ecb6e38295569744",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_07_Roof_GardenGreen",
+      "ActualLocalGeometrySHA256": "a3d675d0f4257444cfdb9f2c958d5ea4c3d0644c28ee1aaf59a30e61152e0ff3",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_08_Hall_LeafLight",
+      "ActualLocalGeometrySHA256": "0537525f334fff98941c2ad7114c2226741a4da27ad6418139811947cc2e3b93",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_09_Hall_LeafDark",
+      "ActualLocalGeometrySHA256": "229b120d4b4314e3bf321a2821589c020992e5790dc7ca11cb561218f7ee7112",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_10_Roof_WoodWarm",
+      "ActualLocalGeometrySHA256": "dfaa4654664f6c65748521f42026cf5822a2407b1f33369544fc5521934f285f",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_11_Hall_GlassBlue",
+      "ActualLocalGeometrySHA256": "5a673d4c8c37f43bb55dd8509c9c8c9519a33da2dd0e4cc7566d74cdc38fc560",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_12_Hall_ClayGrey",
+      "ActualLocalGeometrySHA256": "c04299de1915e19c7397acc1b4e16a361d3c1fdd958dbd4dbd19474e74b13a56",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_13_Hall_WoodShade",
+      "ActualLocalGeometrySHA256": "ecf174e2b0a0affd9781816e186f0458d896f6eed548b4b75732c04e694265b6",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_14_Hall_WoodWarm",
+      "ActualLocalGeometrySHA256": "6075be1b92ffdc196f9b6e7dad1b8971d3e6449b49589fe427308b56d7874449",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_15_PublicMerchantCanopy_UtilityD",
+      "ActualLocalGeometrySHA256": "7e5b2053b1734c1e86caf9f75a9449a4f3be733a9d314ab9f3bea7d05900767d",
+      "ActualRigidWorldMatrixResidual": 7.450580596923828e-09,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_16_Hall_GlassJade",
+      "ActualLocalGeometrySHA256": "1460cca364e361999fc15822496efffa1d552dee090f57581654467277b19b9a",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_17_Roof_TimberDark",
+      "ActualLocalGeometrySHA256": "5d193201f3733c7bb64215c4c2cd8a9e6d586e0c1006ce0b74fc751f5eb0df36",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_18_Hall_PetalAmber",
+      "ActualLocalGeometrySHA256": "168169352b195099be6902eca8459ffd503491597abf9d7c46614c8e02f149f8",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_19_Roof_WoodShade",
+      "ActualLocalGeometrySHA256": "9c8ee5333f0cfd8d3d07cd825f48c61c4b98a6e594dbe001fcb372b155797630",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_20_Hall_TimberDark",
+      "ActualLocalGeometrySHA256": "c7e737518e4405fdd3215b887d9b6170b8e0de3c6bea52307b59d06a474f24f4",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_21_Hall_WoodPlank",
+      "ActualLocalGeometrySHA256": "dd7f63b3fbb717c65599fcddf53569cb43a7ff28a68e3a43ee0cdcee117c058c",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_22_Hall_DarkOak",
+      "ActualLocalGeometrySHA256": "3fbbc95006f3510c408015a35b53afd117d7d74b66a6e151dd3fc1275364a512",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_23_Hall_PetalWhite",
+      "ActualLocalGeometrySHA256": "ec0c5207cbff9073517e1dfe94714a24b71aeb0e329e2a530e7931534cd722d8",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_24_Fixtures_GardenGreen",
+      "ActualLocalGeometrySHA256": "7d0109c145bf0ee6ad0ee135ab1a62aed89ffd7eacf5a2b080336d6186d9ab4c",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_25_Hall_Terracotta",
+      "ActualLocalGeometrySHA256": "e7b12c1f82989654b7ab795cb87e58c3b4746f16c606348871cc57a3e89b885c",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_UtilityDealer_26_Roof_HoneyOak",
+      "ActualLocalGeometrySHA256": "128e008e4429ea6f097dd1aec3ca2372bca3e27ae13cc94b4210dee1d2395cc4",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "aa93ade2eac557dee0ace2fbc69732812bb6fa196f3077b1e37f63fba8cff122",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_00_Hall_MarineBlue",
+      "ActualLocalGeometrySHA256": "43443c3f054116e03448e5f97ed7cc1ce0f0042462b498e0b6c70399b585ac95",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_01_Hall_LeafGreen",
+      "ActualLocalGeometrySHA256": "3995bb94e94696aa0aa700d6bebedddfef4440a1b41f9cb8ecb6e38295569744",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_02_Hall_TextileCream",
+      "ActualLocalGeometrySHA256": "7affb00ca9d80318b0e392f138b328ae671b2b4fa5efa908e80190691aa0c951",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_03_Hall_PetalRose",
+      "ActualLocalGeometrySHA256": "168169352b195099be6902eca8459ffd503491597abf9d7c46614c8e02f149f8",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_04_Hall_WoodWarm",
+      "ActualLocalGeometrySHA256": "7eb175b4ebc98c878a894743f4e87e33c282ce0ecc83eb9ceec3ca2023f96f8c",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_05_Hall_DenimBlue",
+      "ActualLocalGeometrySHA256": "92b00183584e67cacb0ad140b66d91c8f83b5ae696d35457be0e8af01949c10e",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_06_Hall_LeafDark",
+      "ActualLocalGeometrySHA256": "229b120d4b4314e3bf321a2821589c020992e5790dc7ca11cb561218f7ee7112",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_07_Hall_Terracotta",
+      "ActualLocalGeometrySHA256": "e7b12c1f82989654b7ab795cb87e58c3b4746f16c606348871cc57a3e89b885c",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_08_Fixtures_DenimBlue",
+      "ActualLocalGeometrySHA256": "7d0109c145bf0ee6ad0ee135ab1a62aed89ffd7eacf5a2b080336d6186d9ab4c",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_09_Roof_DarkOak",
+      "ActualLocalGeometrySHA256": "6ddc2a9e6b88749c7b5a2589eca8c6ed5442b18974a8cc2bc2be9307597a647c",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_10_Hall_WarmGold",
+      "ActualLocalGeometrySHA256": "258f884e3536ab01e53637ba2777621b1e4a6598362d66c719a5d46361e38dea",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_11_Roof_WoodWarm",
+      "ActualLocalGeometrySHA256": "9ff1752ace22260031b5ce29789184490faadfffa05db83e1481057682a345af",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_12_Hall_DarkOak",
+      "ActualLocalGeometrySHA256": "110fa4a8fe84177f40e14714e859205e882b6deac3bfe82836fc17a14bb1bd64",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_13_Hall_LeafLight",
+      "ActualLocalGeometrySHA256": "0537525f334fff98941c2ad7114c2226741a4da27ad6418139811947cc2e3b93",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_14_Fixtures_DarkOak",
+      "ActualLocalGeometrySHA256": "6cbcf905049ba163d03aa986256f6ee0a2429dfd7a9039a6aa50e44fe18090dd",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_15_Hall_DarkOakShade",
+      "ActualLocalGeometrySHA256": "cd02b1620d193b21de3703d5ad9afd8cffe0cefb106917abc41f62c5b296e125",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_16_Hall_TextileRust",
+      "ActualLocalGeometrySHA256": "a07ea0e2908072709d7a9bdf3add0e0952a26aa83f35d288fbe855ee1491881d",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_17_Hall_TimberDark",
+      "ActualLocalGeometrySHA256": "ad0bb7c56e1d074e2aca562c026fa4d871bb88f8a21b4cfe337358527ed0c03f",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_18_Roof_WoodPlank",
+      "ActualLocalGeometrySHA256": "a9a7f5511326c8efc5c77c4290a1ea2ad1e431b7c3cdb098e2169f951e05e9cf",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_19_Roof_DenimBlue",
+      "ActualLocalGeometrySHA256": "bde26e990d0005e1d2b93bfdc426e04446cf18b6042876fb6cc08fc60f85292d",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_20_Hall_PetalAmber",
+      "ActualLocalGeometrySHA256": "ec0c5207cbff9073517e1dfe94714a24b71aeb0e329e2a530e7931534cd722d8",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_21_Hall_WoodShade",
+      "ActualLocalGeometrySHA256": "ecf174e2b0a0affd9781816e186f0458d896f6eed548b4b75732c04e694265b6",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_22_Hall_TextileTeal",
+      "ActualLocalGeometrySHA256": "acf9f41c91e85b670328d816f8586749e7f8719addfd07d211a7e3f6b80ab8eb",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_23_Roof_TimberDark",
+      "ActualLocalGeometrySHA256": "8ad71a68587e75769ba904b9341e193cc9482b184d1f7a4b2adb2bee70a93097",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_24_Hall_CreamStone",
+      "ActualLocalGeometrySHA256": "42e5db6b81a1919a505e615385e27b143206529d661f12e9b19365d3b995462d",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_25_PublicMerchantCanopy_GearDealer_",
+      "ActualLocalGeometrySHA256": "3d05c0ad3419d5b26d1a79b12b0c2bd93842219b97b38ee06706b6fced15a419",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactMarket_GearDealer_26_Roof_WoodShade",
+      "ActualLocalGeometrySHA256": "54447c53fe348df58143fe64f6ec10942446c7c29958286978b664ffd5d21066",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "9dcb87d562489a9ba659ba0dbe6749f8426187742f98ad4f33e99bf0fbda9a06",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_00_Static_CompactIdentityDarkOak",
+      "ActualLocalGeometrySHA256": "d21f103ec203d0884ea3edaf80d098778e6aee8ee2bddf76f6fc8807bfea6e84",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_01_Static_Revised_ResGableWood",
+      "ActualLocalGeometrySHA256": "56ed57e09213826c900a956ecc94cdf8c70d7b6ce1195effb558b33791aa2dd0",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_02_Static_Friendly_WaveGold",
+      "ActualLocalGeometrySHA256": "4eb093ec795f122a0c58fce4d27e10aa2d5d10c44d9f95a753713222ee0afa34",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_03_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "24f3f63b6aab844430e6ed3e3382fafa9d2d7c2d4f4b54fb9a09f153b7132ee3",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_04_Static_Lettering",
+      "ActualLocalGeometrySHA256": "7dcd677730e4c9e7e166e987e511a4da166dd1c6a6d07304f26b90e9cf15423f",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_05_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "5cd619a10d47e1ae2c29bc978c91f8e25b09910df017c65bc3d08501b7dc5245",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_06_Static_CompactIdentityWarmCre",
+      "ActualLocalGeometrySHA256": "5ff18dbcfb03892f8f62b99a335ff3f3f61a73185cdc2eecce5e86c174780c1a",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_07_Static_Friendly_SeaDark",
+      "ActualLocalGeometrySHA256": "58fd2bcfc42337ab0a7c5108242941aa8fb3d99910406dd62636380248ad05bf",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_08_Static_CompactIdentityOakEdge",
+      "ActualLocalGeometrySHA256": "89a622a083ec19ad27bbd44e774afbf6a070f529537402f4adfc66d840bbb848",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_09_Static_Revised_ResRoofBase",
+      "ActualLocalGeometrySHA256": "b4f10e906fa4902d622d4f36fd04dd6f0d459795cf25db9a2381231caac6b225",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_10_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "78b6ec7e2a60af7a4982739d071c37aaa65dec725a77ecb1a9f6765b7535f4e7",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_11_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "f4692fe0de9ac8c92495e19d58fff63b3e234132ae83d7021da826cf473a3f19",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_12_Static_Revised_ResWindowBlue",
+      "ActualLocalGeometrySHA256": "940d39eb598aa4c712922c610985065ae95f250e1da3a0e518cb55292e9e6fce",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_13_Static_Revised_ResBrace",
+      "ActualLocalGeometrySHA256": "0ff1e405a5c41a268aa47787d299e01afa7d3136a5fa9828c1519e88aab98565",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_14_Static_Revised_ResRoofHoney",
+      "ActualLocalGeometrySHA256": "54840350836e43b2ab9e82c2910bf1929fb978e260ce158c9c2f8de3d444433a",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_15_Static_Revised_ResRoofAmber",
+      "ActualLocalGeometrySHA256": "af8b0da0981aa641dda4d6451e1363758211888fe5b336d897dbce33b3fe7287",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_16_Static_Revised_ResTrim",
+      "ActualLocalGeometrySHA256": "08bd52cde105f02a3d7f99e56c7249415b1104ff3ff9deec89e216670caed722",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_17_Static_CompactIdentitySpecime",
+      "ActualLocalGeometrySHA256": "fec489a16536481c27c6a8a55fbb9db55e02de8e9626c91f51769a69158f7383",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_18_Static_Revised_ResCreamWood",
+      "ActualLocalGeometrySHA256": "e09da8f23bf148742368e2f73496486d072752d07abe052ccb795392291be3a3",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_19_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "692a9f4f1bbf839b70789bc75b7ac4e49947dd62e8ccf96aa7d4ce708f4b983f",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_20_Static_Revised_ResRoofPale",
+      "ActualLocalGeometrySHA256": "7cd9c4e516998bcebbb330cdef734724b3d8c868e12a2e7fa7e0ecb6366a4238",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_21_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "cde458fe2934c8bdeebcce9a5baff400620ed2b566d78cca5844133a1831feed",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandResearchKiosk_22_Static_Friendly_MistBlue",
+      "ActualLocalGeometrySHA256": "c505c4a576932e12bdf703257d972c96c31c0fd7b883abb25d1d1ae5cd51cf11",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_00_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "140f4a093fdc639ff419cccd33fb23b1b0c39a1ba968827ca0e02c405668a512",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_01_Static_Revised_ServTrim",
+      "ActualLocalGeometrySHA256": "1e169a85fe230cfca282e083e74ed8387959dc4caca15a427126c80bcb344d5e",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_02_Static_Revised_ServRoofCedar",
+      "ActualLocalGeometrySHA256": "b63e15dc78aa7508dc5fb1d727e528d332e35ea36e819b50e7827c9b23ec1146",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_03_Static_Revised_ServRoofHoney",
+      "ActualLocalGeometrySHA256": "1888ef848aaad0fc3444bfdd96a7e9a3535db296e5c6cdcfdf1d9ff18f0ff210",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_04_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "e3ef253b11e04aafdc4e94c95c66491eb0012515f7f81196b9b052d8d8714246",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_05_Static_Revised_ServRoofChestnu",
+      "ActualLocalGeometrySHA256": "1c89b7bf03c2449dd22bc0f5f32567d335643e3961759ee59e43686522bf19b0",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_06_Static_Revised_ServRoofBase",
+      "ActualLocalGeometrySHA256": "29ed5f49b8d6ab24ff2f860aa484fa712e7959c4ae7fa18a6ca75fbd9e133e5d",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_07_Static_Revised_ServAwningWood",
+      "ActualLocalGeometrySHA256": "282c1e08bfdfcb748ec24c45dddc43f0ef825a9ee32a54f33339f8f93842d8eb",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_08_Static_Revised_ServGable",
+      "ActualLocalGeometrySHA256": "a410c894b5d3944803af82b1d4e11f3f3c944f95fe384c88a08fd86064b85009",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_09_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "047526b6426de12634dd09dc631c7772fa0ca0a1a540d493f1280e50823d0a54",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_10_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "55977f60add1de753f349379d964845e85b0900eeb307a743f92cda991e07bd0",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_11_Static_Revised_ServCopperWood",
+      "ActualLocalGeometrySHA256": "de138821a5d115834dcdf4e09b892277e1b8aae742eab7279f34dc705ff8131d",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_12_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "d4b7e373b8373acdff988d8925b3887ffd7a4cf7a590fb3b250f1bb4d2c9593c",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_13_Static_Revised_ServAwningLight",
+      "ActualLocalGeometrySHA256": "c40ea0b268af74b412c78abd399d565f9ee41244e12008b4023c2be908e5dc96",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_14_Static_CompactIdentityDarkOak",
+      "ActualLocalGeometrySHA256": "0f90eba166a8d726fdeb8e3fca2e0a6bd0a10cec230a3571a3694586ef1116b2",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_15_Static_Friendly_WaveGold",
+      "ActualLocalGeometrySHA256": "79d0f599eacd4042bd93bc69b72e8c6265cb0ef4f796ed9c019c1971651f4d21",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_16_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "2aea2ec090c9772e4b10a7fe3343f75aa107a854cfdf092a43a32b007703c938",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_17_Static_CompactIdentityWarmCrea",
+      "ActualLocalGeometrySHA256": "9f6903c655a089e186b837f135dfcbd39aae8fbd7f86ad10e6378088d99b3325",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_18_Static_Lettering",
+      "ActualLocalGeometrySHA256": "66b61fc550a1a9074a3603359049fdf58ca9224b3817d8834441d01261d49994",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_19_Static_Revised_ResCreamWood",
+      "ActualLocalGeometrySHA256": "d85053e6d3a0912748bf2be64776e5b8fab10632b8028f6d1ca9df3e006ec52d",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_20_Static_CompactIdentityOakEdge",
+      "ActualLocalGeometrySHA256": "ac7fb4b619dac5821d2c80ea76c0d92beb60aebb20890539464d7b39642fface",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_Exact_IslandServiceKiosk_21_Static_Friendly_SeaDark",
+      "ActualLocalGeometrySHA256": "287fe7f0d5264e65bf736c28e57d82ae9c079bb010a581b19d579399d1967243",
+      "ActualRigidWorldMatrixResidual": 5.960464477539063e-08,
+      "OldRawSourceSHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "ExactHarborWorldMatrixUnchanged": false
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_00_Static_Friendly_SeaDark",
+      "ActualLocalGeometrySHA256": "0ed47641fd014de1a199d210a162851a1e985503d48dad057f313ef1c4b1ac5d",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_01_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "ebb34028272b1552ba239b7e838730f3b3c7bf4092dd5840af3fc19b90dcd7bd",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_02_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "780703d491d37efddfb660f355cff7c88b49236c1e1e465412aa23968c50cd86",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_03_Static_Friendly_MistBlue",
+      "ActualLocalGeometrySHA256": "05fc30b146b709a3683e62d5294590ab3ccca23498274291f337f9e80d34c000",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_04_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "46b43ed6119707f38ec1330488aee83406da6dc3245a4797e63c4ae2a9b36fc8",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_05_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "b6dcc0c7eb48c3a61f9a4116babfae6b304aa1777a984994e22a2def12a6005b",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_06_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "cffc7e68c4ff9a94650299a8826b5c4a5511919e8d1143d235cd76d7f7a17609",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_07_Static_Friendly_WaveGold",
+      "ActualLocalGeometrySHA256": "fb372c0722720a8a3e20f2cb9e6ebdd70293c6a61ae8a076cfd2e78f41893212",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_08_Static_Lettering",
+      "ActualLocalGeometrySHA256": "f48196ef3825a8a47fa204deb6825ee7d59751a40187ccd12a52ae6897d913f4",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactHangar_09_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "d384bb63ed13c2274a5f96b87fdf063c75c963057a8989fe5b93f06326613ee4",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon0_00_Static_Friendly_MistBlue",
+      "ActualLocalGeometrySHA256": "4882fe16d8f554e1de1bcbffc6d9bb9644630f685ba84e458ab9e0690f12da65",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon0_01_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "5cc701508a2fb026b1059fbe9d6138a8e2254f74afa4a746aafff9c5e2162050",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon0_02_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "a69aa42bb28d57fb2ce342a947c4b90ac41361a1e5b025b4331df9b7b650d588",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon0_03_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "6ce5229defc8c056b7eb8354e57384f08fb945c300060cac33f3bc554deaea73",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon0_04_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "b9c8257dbf55070d837da91acad68cb4e29b4a887889c932eb26d3210d4c5fff",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon0_05_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "71cb11434ee53035b8391f666da911b6a833747bf642b4cf46331e9056c3fdd4",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon1_00_Static_Friendly_MistBlue",
+      "ActualLocalGeometrySHA256": "4882fe16d8f554e1de1bcbffc6d9bb9644630f685ba84e458ab9e0690f12da65",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon1_01_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "5cc701508a2fb026b1059fbe9d6138a8e2254f74afa4a746aafff9c5e2162050",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon1_02_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "a69aa42bb28d57fb2ce342a947c4b90ac41361a1e5b025b4331df9b7b650d588",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon1_03_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "6ce5229defc8c056b7eb8354e57384f08fb945c300060cac33f3bc554deaea73",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon1_04_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "b9c8257dbf55070d837da91acad68cb4e29b4a887889c932eb26d3210d4c5fff",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon1_05_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "71cb11434ee53035b8391f666da911b6a833747bf642b4cf46331e9056c3fdd4",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon2_00_Static_Friendly_MistBlue",
+      "ActualLocalGeometrySHA256": "4882fe16d8f554e1de1bcbffc6d9bb9644630f685ba84e458ab9e0690f12da65",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon2_01_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "5cc701508a2fb026b1059fbe9d6138a8e2254f74afa4a746aafff9c5e2162050",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon2_02_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "a69aa42bb28d57fb2ce342a947c4b90ac41361a1e5b025b4331df9b7b650d588",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon2_03_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "6ce5229defc8c056b7eb8354e57384f08fb945c300060cac33f3bc554deaea73",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon2_04_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "b9c8257dbf55070d837da91acad68cb4e29b4a887889c932eb26d3210d4c5fff",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon2_05_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "71cb11434ee53035b8391f666da911b6a833747bf642b4cf46331e9056c3fdd4",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon3_00_Static_Friendly_MistBlue",
+      "ActualLocalGeometrySHA256": "4882fe16d8f554e1de1bcbffc6d9bb9644630f685ba84e458ab9e0690f12da65",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon3_01_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "5cc701508a2fb026b1059fbe9d6138a8e2254f74afa4a746aafff9c5e2162050",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon3_02_Static_Friendly_WoodLight",
+      "ActualLocalGeometrySHA256": "a69aa42bb28d57fb2ce342a947c4b90ac41361a1e5b025b4331df9b7b650d588",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon3_03_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "6ce5229defc8c056b7eb8354e57384f08fb945c300060cac33f3bc554deaea73",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon3_04_Static_Friendly_WoodMid",
+      "ActualLocalGeometrySHA256": "b9c8257dbf55070d837da91acad68cb4e29b4a887889c932eb26d3210d4c5fff",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactPontoon3_05_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "71cb11434ee53035b8391f666da911b6a833747bf642b4cf46331e9056c3fdd4",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_-12_00_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "50eaf99f88140629cd5107cc9e2fab98414fb8b46d0eac8e973c0e7e72cad343",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_-12_01_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "a2d6f54552cb4b514b1343045ec5015ba1bdd7e86e55f04d816be2a3ac279de6",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_-12_02_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "f8a67f9b042c274b72468ed92a6721b41e5a4d878bb6bf80e3f2e83544030d06",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_-12_03_Static_Friendly_CoralPaint",
+      "ActualLocalGeometrySHA256": "5587cf5c33714cbe80e3d3622a5ea3b0c57d943ddf522db334cdb6307d86764b",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_-12_04_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "affda45787cdd9398160d9d078060201cf0b387cf31669cc9ce77f368d66c061",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_-12_00_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "50eaf99f88140629cd5107cc9e2fab98414fb8b46d0eac8e973c0e7e72cad343",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_-12_01_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "a2d6f54552cb4b514b1343045ec5015ba1bdd7e86e55f04d816be2a3ac279de6",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_-12_02_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "f8a67f9b042c274b72468ed92a6721b41e5a4d878bb6bf80e3f2e83544030d06",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_-12_03_Static_Friendly_CoralPaint",
+      "ActualLocalGeometrySHA256": "5587cf5c33714cbe80e3d3622a5ea3b0c57d943ddf522db334cdb6307d86764b",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_-12_04_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "affda45787cdd9398160d9d078060201cf0b387cf31669cc9ce77f368d66c061",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_12_00_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "50eaf99f88140629cd5107cc9e2fab98414fb8b46d0eac8e973c0e7e72cad343",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_12_01_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "a2d6f54552cb4b514b1343045ec5015ba1bdd7e86e55f04d816be2a3ac279de6",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_12_02_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "f8a67f9b042c274b72468ed92a6721b41e5a4d878bb6bf80e3f2e83544030d06",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_12_03_Static_Friendly_CoralPaint",
+      "ActualLocalGeometrySHA256": "5587cf5c33714cbe80e3d3622a5ea3b0c57d943ddf522db334cdb6307d86764b",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_182_12_04_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "affda45787cdd9398160d9d078060201cf0b387cf31669cc9ce77f368d66c061",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_12_00_Static_Friendly_WarmCream",
+      "ActualLocalGeometrySHA256": "50eaf99f88140629cd5107cc9e2fab98414fb8b46d0eac8e973c0e7e72cad343",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_12_01_Static_Friendly_SeaPaint",
+      "ActualLocalGeometrySHA256": "a2d6f54552cb4b514b1343045ec5015ba1bdd7e86e55f04d816be2a3ac279de6",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_12_02_Static_Navigation_Amber",
+      "ActualLocalGeometrySHA256": "f8a67f9b042c274b72468ed92a6721b41e5a4d878bb6bf80e3f2e83544030d06",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_12_03_Static_Friendly_CoralPaint",
+      "ActualLocalGeometrySHA256": "5587cf5c33714cbe80e3d3622a5ea3b0c57d943ddf522db334cdb6307d86764b",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    },
+    {
+      "ExactRetainedOldGeometryObject": "Near_ExactBuoy_202_12_04_Static_Friendly_WoodShade",
+      "ActualLocalGeometrySHA256": "affda45787cdd9398160d9d078060201cf0b387cf31669cc9ce77f368d66c061",
+      "ActualRigidWorldMatrixResidual": 0.0,
+      "OldRawSourceSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "ExactHarborWorldMatrixUnchanged": true
+    }
+  ],
+  "ActualOriginalSourceRigidMatrixMaxResidual": 2.384185933124172e-07,
+  "ActualFreshRawReimports": [
+    {
+      "RawFile": "raw_actual/RoundedIsland_ActualDryLandPhysicalAndVisual.glb",
+      "ActualMeshCount": 1,
+      "ActualTriangles": 2150,
+      "MaxBoundsResidual": 0,
+      "ActualDegenerateCount": 0,
+      "ExactRoundedTriangleMultisetMismatchedNodesForQualification": []
+    },
+    {
+      "RawFile": "raw_actual/RoundedCampus_ActualNeutralPublicPavingAndRoadSupport.glb",
+      "ActualMeshCount": 15,
+      "ActualTriangles": 6236,
+      "MaxBoundsResidual": 0,
+      "ActualDegenerateCount": 0,
+      "ExactRoundedTriangleMultisetMismatchedNodesForQualification": []
+    },
+    {
+      "RawFile": "raw_actual/RoundedCampus_ActualHarborNeutralAboveWaterSupport.glb",
+      "ActualMeshCount": 8,
+      "ActualTriangles": 96,
+      "MaxBoundsResidual": 0,
+      "ActualDegenerateCount": 0,
+      "ExactRoundedTriangleMultisetMismatchedNodesForQualification": []
+    },
+    {
+      "RawFile": "raw_actual/RoundedCampus_ActualVisualMarkingsOnly.glb",
+      "ActualMeshCount": 7,
+      "ActualTriangles": 98,
+      "MaxBoundsResidual": 0,
+      "ActualDegenerateCount": 0,
+      "ExactRoundedTriangleMultisetMismatchedNodesForQualification": []
+    },
+    {
+      "RawFile": "raw_actual/RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource.glb",
+      "ActualMeshCount": 152,
+      "ActualTriangles": 72226,
+      "MaxBoundsResidual": 1.52587890625e-05,
+      "ActualDegenerateCount": 0,
+      "ExactRoundedTriangleMultisetMismatchedNodesForQualification": [
+        "Near_Exact_IslandResearchKiosk_01_Static_Revised_ResGableWood",
+        "Near_Exact_IslandResearchKiosk_04_Static_Lettering",
+        "Near_Exact_IslandResearchKiosk_05_Static_Friendly_WarmCream",
+        "Near_Exact_IslandResearchKiosk_07_Static_Friendly_SeaDark",
+        "Near_Exact_IslandResearchKiosk_10_Static_Friendly_WoodLight",
+        "Near_Exact_IslandResearchKiosk_11_Static_Friendly_SeaPaint",
+        "Near_Exact_IslandResearchKiosk_15_Static_Revised_ResRoofAmber",
+        "Near_Exact_IslandResearchKiosk_16_Static_Revised_ResTrim",
+        "Near_Exact_IslandResearchKiosk_18_Static_Revised_ResCreamWood",
+        "Near_Exact_IslandResearchKiosk_21_Static_Friendly_WoodShade",
+        "Near_Exact_IslandServiceKiosk_00_Static_Friendly_WoodMid",
+        "Near_Exact_IslandServiceKiosk_01_Static_Revised_ServTrim",
+        "Near_Exact_IslandServiceKiosk_03_Static_Revised_ServRoofHoney",
+        "Near_Exact_IslandServiceKiosk_04_Static_Friendly_SeaPaint",
+        "Near_Exact_IslandServiceKiosk_09_Static_Friendly_WoodLight",
+        "Near_Exact_IslandServiceKiosk_10_Static_Friendly_WarmCream",
+        "Near_Exact_IslandServiceKiosk_12_Static_Friendly_WoodShade",
+        "Near_Exact_IslandServiceKiosk_13_Static_Revised_ServAwningLight",
+        "Near_Exact_IslandServiceKiosk_15_Static_Friendly_WaveGold",
+        "Near_Exact_IslandServiceKiosk_18_Static_Lettering",
+        "Near_Exact_IslandServiceKiosk_21_Static_Friendly_SeaDark",
+        "Near_ExactMarket_FrameDealer_02_Hall_LeafGreen",
+        "Near_ExactMarket_FrameDealer_09_PublicMerchantCanopy_FrameDeale",
+        "Near_ExactMarket_FrameDealer_11_Hall_LeafLight",
+        "Near_ExactMarket_FrameDealer_24_Hall_PetalWhite",
+        "Near_ExactMarket_FrameEngineer_05_Hall_PetalWhite",
+        "Near_ExactMarket_FrameEngineer_10_Hall_DarkOak",
+        "Near_ExactMarket_FrameEngineer_11_Hall_DarkOakShade",
+        "Near_ExactMarket_FrameEngineer_12_Hall_WarmLamp",
+        "Near_ExactMarket_FrameEngineer_13_Hall_PetalRose",
+        "Near_ExactMarket_FrameEngineer_15_Hall_CreamStone",
+        "Near_ExactMarket_FrameEngineer_16_Hall_LeafGreen",
+        "Near_ExactMarket_FrameEngineer_25_Hall_LeafLight",
+        "Near_ExactMarket_GearDealer_12_Hall_DarkOak",
+        "Near_ExactMarket_GearDealer_17_Hall_TimberDark",
+        "Near_ExactMarket_GearDealer_20_Hall_PetalAmber",
+        "Near_ExactMarket_UtilityDealer_04_Hall_HoneyOak",
+        "Near_ExactMarket_UtilityDealer_08_Hall_LeafLight"
+      ]
+    },
+    {
+      "RawFile": "raw_actual/RoundedCampus_ActualUnchangedHarborDockVisualSource.glb",
+      "ActualMeshCount": 54,
+      "ActualTriangles": 31100,
+      "MaxBoundsResidual": 1.52587890625e-05,
+      "ActualDegenerateCount": 0,
+      "ExactRoundedTriangleMultisetMismatchedNodesForQualification": [
+        "Near_ExactHangar_02_Static_Friendly_WoodLight",
+        "Near_ExactHangar_06_Static_Friendly_WoodShade",
+        "Near_ExactHangar_08_Static_Lettering",
+        "Near_ExactHangar_09_Static_Friendly_SeaPaint",
+        "Near_ExactPontoon0_00_Static_Friendly_MistBlue",
+        "Near_ExactPontoon0_01_Static_Friendly_WarmCream",
+        "Near_ExactPontoon1_00_Static_Friendly_MistBlue",
+        "Near_ExactPontoon1_01_Static_Friendly_WarmCream",
+        "Near_ExactPontoon2_00_Static_Friendly_MistBlue",
+        "Near_ExactPontoon2_01_Static_Friendly_WarmCream",
+        "Near_ExactPontoon3_00_Static_Friendly_MistBlue",
+        "Near_ExactPontoon3_01_Static_Friendly_WarmCream"
+      ]
+    }
+  ],
+  "ActualPublicRouteChecks": [
+    {
+      "RouteId": "BroadHarborArrivalConnectedPromenade",
+      "ActualSupportHeadroomSamples": 18700,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1499998569488525,
+        3.25
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "CentralPedestrianRing",
+      "ActualSupportHeadroomSamples": 36025,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1499998569488525,
+        3.1888303756713867
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Plot02_PublicApproach",
+      "ActualSupportHeadroomSamples": 4175,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.3989999294281006
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Plot03_PublicApproach",
+      "ActualSupportHeadroomSamples": 4175,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.3989999294281006
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Plot05_PublicApproach",
+      "ActualSupportHeadroomSamples": 4175,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1499998569488525,
+        3.3989999294281006
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Plot06_PublicApproach",
+      "ActualSupportHeadroomSamples": 4175,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.3990001678466797
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Plot04_PublicApproach",
+      "ActualSupportHeadroomSamples": 4175,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.3989999294281006
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Plot01_PublicApproach",
+      "ActualSupportHeadroomSamples": 4175,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.3990001678466797
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "FrameDealer_StationaryMerchantApproach",
+      "ActualSupportHeadroomSamples": 2600,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.1500000953674316
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "FrameEngineer_StationaryMerchantApproach",
+      "ActualSupportHeadroomSamples": 2600,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1499998569488525,
+        3.1500000953674316
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "UtilityDealer_StationaryMerchantApproach",
+      "ActualSupportHeadroomSamples": 2600,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.1500003337860107
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "GearDealer_StationaryMerchantApproach",
+      "ActualSupportHeadroomSamples": 2600,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.1500003337860107
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Research_StationaryServiceApproach",
+      "ActualSupportHeadroomSamples": 600,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.1500000953674316
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "Services_StationaryServiceApproach",
+      "ActualSupportHeadroomSamples": 600,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 68,
+      "MinContinuousObstacleDistanceIfAny": 6.104007000024843,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.1500000953674316
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    },
+    {
+      "RouteId": "HarborParkingActualFootApproach",
+      "ActualSupportHeadroomSamples": 675,
+      "ActualUnsupported": 0,
+      "ActualHeadroomBlocked": 0,
+      "ActualContinuousObstacleIntrusions": 0,
+      "ClippedActualTriangles": 0,
+      "MinContinuousObstacleDistanceIfAny": null,
+      "ActualMinMaxNeutralSupportY": [
+        3.1500000953674316,
+        3.1500000953674316
+      ],
+      "MissingExamples": [],
+      "BlockedExamples": [],
+      "ContinuousIntrusionExamples": []
+    }
+  ],
+  "ActualStationaryFunctionalObjectBaseSeats": [
+    {
+      "SourceObject": "Near_ExactMarket_FrameDealer_04_Hall_CreamStone",
+      "ActualLowestVertices": 64,
+      "SupportedRayCount": 64,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameDealer_05_Hall_WoodPlank",
+      "ActualLowestVertices": 32,
+      "SupportedRayCount": 32,
+      "MinMaxActualGradeContactResidual": [
+        0.059999942779541016,
+        0.059999942779541016
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameDealer_15_Hall_TimberDark",
+      "ActualLowestVertices": 48,
+      "SupportedRayCount": 48,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.019999980926513672
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameDealer_25_Hall_HoneyOak",
+      "ActualLowestVertices": 16,
+      "SupportedRayCount": 16,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameDealer_26_Hall_Terracotta",
+      "ActualLowestVertices": 84,
+      "SupportedRayCount": 84,
+      "MinMaxActualGradeContactResidual": [
+        -0.009999990463256836,
+        -0.009999990463256836
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameEngineer_06_Hall_Terracotta",
+      "ActualLowestVertices": 84,
+      "SupportedRayCount": 84,
+      "MinMaxActualGradeContactResidual": [
+        -0.009999990463256836,
+        -0.009999752044677734
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameEngineer_10_Hall_DarkOak",
+      "ActualLowestVertices": 16,
+      "SupportedRayCount": 16,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999732971191406
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameEngineer_11_Hall_DarkOakShade",
+      "ActualLowestVertices": 48,
+      "SupportedRayCount": 48,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.01999974250793457
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_FrameEngineer_15_Hall_CreamStone",
+      "ActualLowestVertices": 64,
+      "SupportedRayCount": 64,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_UtilityDealer_03_Hall_CreamStone",
+      "ActualLowestVertices": 64,
+      "SupportedRayCount": 64,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_UtilityDealer_04_Hall_HoneyOak",
+      "ActualLowestVertices": 16,
+      "SupportedRayCount": 16,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_UtilityDealer_20_Hall_TimberDark",
+      "ActualLowestVertices": 48,
+      "SupportedRayCount": 48,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.019999980926513672
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_UtilityDealer_21_Hall_WoodPlank",
+      "ActualLowestVertices": 32,
+      "SupportedRayCount": 32,
+      "MinMaxActualGradeContactResidual": [
+        0.059999942779541016,
+        0.059999942779541016
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_UtilityDealer_25_Hall_Terracotta",
+      "ActualLowestVertices": 84,
+      "SupportedRayCount": 84,
+      "MinMaxActualGradeContactResidual": [
+        -0.009999990463256836,
+        -0.009999990463256836
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_GearDealer_07_Hall_Terracotta",
+      "ActualLowestVertices": 84,
+      "SupportedRayCount": 84,
+      "MinMaxActualGradeContactResidual": [
+        -0.009999990463256836,
+        -0.009999990463256836
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_GearDealer_12_Hall_DarkOak",
+      "ActualLowestVertices": 16,
+      "SupportedRayCount": 16,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_GearDealer_15_Hall_DarkOakShade",
+      "ActualLowestVertices": 48,
+      "SupportedRayCount": 48,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.019999980926513672
+      ]
+    },
+    {
+      "SourceObject": "Near_ExactMarket_GearDealer_24_Hall_CreamStone",
+      "ActualLowestVertices": 64,
+      "SupportedRayCount": 64,
+      "MinMaxActualGradeContactResidual": [
+        -0.029999971389770508,
+        -0.029999971389770508
+      ]
+    },
+    {
+      "SourceObject": "Near_Exact_IslandResearchKiosk_11_Static_Friendly_SeaPaint",
+      "ActualLowestVertices": 48,
+      "SupportedRayCount": 48,
+      "MinMaxActualGradeContactResidual": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "SourceObject": "Near_Exact_IslandResearchKiosk_21_Static_Friendly_WoodShade",
+      "ActualLowestVertices": 64,
+      "SupportedRayCount": 64,
+      "MinMaxActualGradeContactResidual": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "SourceObject": "Near_Exact_IslandServiceKiosk_00_Static_Friendly_WoodMid",
+      "ActualLowestVertices": 73,
+      "SupportedRayCount": 73,
+      "MinMaxActualGradeContactResidual": [
+        0.0,
+        0.016109228134155273
+      ]
+    },
+    {
+      "SourceObject": "Near_Exact_IslandServiceKiosk_04_Static_Friendly_SeaPaint",
+      "ActualLowestVertices": 48,
+      "SupportedRayCount": 48,
+      "MinMaxActualGradeContactResidual": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "SourceObject": "Near_Exact_IslandServiceKiosk_09_Static_Friendly_WoodLight",
+      "ActualLowestVertices": 120,
+      "SupportedRayCount": 120,
+      "MinMaxActualGradeContactResidual": [
+        -0.013000011444091797,
+        -0.00243377685546875
+      ]
+    },
+    {
+      "SourceObject": "Near_Exact_IslandServiceKiosk_12_Static_Friendly_WoodShade",
+      "ActualLowestVertices": 64,
+      "SupportedRayCount": 64,
+      "MinMaxActualGradeContactResidual": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "ActualAllPublicRouteChecksPass": true,
+  "ActualRouteFailures": [],
+  "SourceOnlyNoNativeStudioOrGameplayActivation": true,
+  "NoCurrentLandOrWaterRegionAuthorityChange": true,
+  "NativeImportAssetAndActualStarterPairedRefugeCommissioningSeparate": true
+}

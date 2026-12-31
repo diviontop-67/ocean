@@ -1,0 +1,66 @@
+{
+  "ActualClosestOverheadClearanceStuds": 0.19999980926513672,
+  "ActualF01FullHeightMeshBoundsExamined": 1212,
+  "ActualPositiveMeshAABBIntersectionsAbovePaidFinish": [],
+  "ActualSourceWorldVerticesForRelevantXZBroadphase": 176,
+  "ArchivedInvisibleMeshCount": 2741,
+  "ClosestActualOverheadRows": [
+    [
+      0.19999980926513672,
+      "F01_EastObservationRoomFullDivider_ActualSupportedDoorHeader_01",
+      "Portal:Entry:Frame",
+      12.699999809265137,
+      12.5
+    ],
+    [
+      0.19999980926513672,
+      "F01_WestDiscoveryRoomFullDivider_ActualSupportedDoorHeader_02",
+      "Portal:Entry:Frame",
+      12.699999809265137,
+      12.5
+    ],
+    [
+      11.020000457763672,
+      "StarterHall:Bay:02_02:RoofFrame",
+      "Portal:Entry:Frame",
+      23.520000457763672,
+      12.5
+    ],
+    [
+      11.170000076293945,
+      "StarterHall:Bay:02_02:RoofSection",
+      "Portal:Entry:Frame",
+      23.670000076293945,
+      12.5
+    ],
+    [
+      11.239999771118164,
+      "F02_F02_PERMANENT_NEUTRAL_SUPPORT_X-8_Z40_0_Support",
+      "Portal:Entry:Frame",
+      23.739999771118164,
+      12.5
+    ],
+    [
+      11.239999771118164,
+      "F02_F02_PERMANENT_NEUTRAL_SUPPORT_X0_Z40_0_Support",
+      "Portal:Entry:Frame",
+      23.739999771118164,
+      12.5
+    ]
+  ],
+  "ExactActualF01SourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactFinalEntryV3RawManifestSHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+  "ExactNewEntryRawSHA256": [
+    "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+    "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+    "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb"
+  ],
+  "IntentionalFootingBelowPaidFinishPreviouslyVerified": true,
+  "NativeGameplayActivated": false,
+  "NativeImportAndCollisionNotClaimed": true,
+  "NativeStudioVerified": false,
+  "NoPriorActualPhysicalSourceEdited": true,
+  "Pass": true,
+  "SourceOnly": true,
+  "VisibleActualMeshCount": 6386
+}

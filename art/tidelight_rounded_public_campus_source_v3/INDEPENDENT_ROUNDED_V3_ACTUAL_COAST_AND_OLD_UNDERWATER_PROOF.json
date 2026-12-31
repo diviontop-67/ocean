@@ -1,0 +1,2110 @@
+{
+  "Schema": "IndependentDirectGLBRoundedV3CoastAndPreservedUnderwaterVerticalGeometryV1",
+  "Pass": true,
+  "ExactPlanSHA256": "b5cc134a7a00a8632a3fb924f8ac8f05d4709c38754f383d677a61cea72d5b1d",
+  "ExactManifestSHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+  "ExactActualLandRawSHA256": "f4ba91404a2fab251bdc2e0adcf8e19fccbe48c787dcad1b94d944e89799e473",
+  "ActualLandTriangles": 2150,
+  "ActualLandBottomTriangleCount": 357,
+  "ActualLandBoundsXYZ": [
+    [
+      -327.89312744140625,
+      0.019999999552965164,
+      -412.6719055175781
+    ],
+    [
+      187.8931427001953,
+      3.0,
+      102.67189025878906
+    ]
+  ],
+  "ActualCoastVsExactPlannedNotchHausdorffDistance": 1.5882646669834985e-05,
+  "ActualCoastVsExactPlanSymmetricDifferenceArea": 0.005556420061705186,
+  "ActualBottomProjectionToActualCoastHausdorffDistance": 0.0,
+  "ActualAll107ProtectedTerrainSites": [
+    {
+      "Name": "ShelfPebble01",
+      "ActualCoastMargin": 80.72674584826689,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble02",
+      "ActualCoastMargin": 84.22513749615354,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble03",
+      "ActualCoastMargin": 84.24006376099935,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble04",
+      "ActualCoastMargin": 86.66450491904432,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble05",
+      "ActualCoastMargin": 136.3869235084858,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble06",
+      "ActualCoastMargin": 137.91568167300508,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble07",
+      "ActualCoastMargin": 140.43907532433653,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfPebble08",
+      "ActualCoastMargin": 141.63287655314898,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfDart01",
+      "ActualCoastMargin": 116.55403170291049,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfDart02",
+      "ActualCoastMargin": 142.82542618313653,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfDart03",
+      "ActualCoastMargin": 66.62670869360701,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfDart04",
+      "ActualCoastMargin": 98.83630569729836,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootDart01",
+      "ActualCoastMargin": 181.61051657725633,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootDart02",
+      "ActualCoastMargin": 223.98030921661808,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootDart03",
+      "ActualCoastMargin": 181.55075049637628,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootBristle01",
+      "ActualCoastMargin": 220.25981577077377,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootBristle02",
+      "ActualCoastMargin": 240.85922026597342,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootBristle03",
+      "ActualCoastMargin": 128.55677009235708,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootAnchor01",
+      "ActualCoastMargin": 188.25249336941903,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "RootAnchor02",
+      "ActualCoastMargin": 232.22055548783058,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor01",
+      "ActualCoastMargin": 352.57603803897445,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor02",
+      "ActualCoastMargin": 412.4187596346486,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor03",
+      "ActualCoastMargin": 358.2088992039743,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor04",
+      "ActualCoastMargin": 313.56663577408756,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltNeedle01",
+      "ActualCoastMargin": 43.339723237478864,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltNeedle02",
+      "ActualCoastMargin": 83.32473019083974,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltNeedle03",
+      "ActualCoastMargin": 151.31520519294415,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltNeedle04",
+      "ActualCoastMargin": 204.07556199541912,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltGlow01",
+      "ActualCoastMargin": 72.99625107278138,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltGlow02",
+      "ActualCoastMargin": 131.12369368924323,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltGlow03",
+      "ActualCoastMargin": 179.26810556721642,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "SaltGlow04",
+      "ActualCoastMargin": 37.59589815122964,
+      "ProtectedRadius": 18.5
+    },
+    {
+      "Name": "ShelfRockArch",
+      "ActualCoastMargin": 141.36650351380914,
+      "ProtectedRadius": 13.0
+    },
+    {
+      "Name": "ShelfLogA",
+      "ActualCoastMargin": 92.45396248122456,
+      "ProtectedRadius": 12.0
+    },
+    {
+      "Name": "ShelfRockA",
+      "ActualCoastMargin": 48.52948069016873,
+      "ProtectedRadius": 12.0
+    },
+    {
+      "Name": "ShelfPlantA",
+      "ActualCoastMargin": 114.12264874989987,
+      "ProtectedRadius": 9.0
+    },
+    {
+      "Name": "RootArchMain",
+      "ActualCoastMargin": 240.52191384371832,
+      "ProtectedRadius": 21.0
+    },
+    {
+      "Name": "RootArchWest",
+      "ActualCoastMargin": 186.9116076452158,
+      "ProtectedRadius": 16.0
+    },
+    {
+      "Name": "RootLog",
+      "ActualCoastMargin": 242.32298833036282,
+      "ProtectedRadius": 18.0
+    },
+    {
+      "Name": "RootBoulder",
+      "ActualCoastMargin": 106.5535754376919,
+      "ProtectedRadius": 16.0
+    },
+    {
+      "Name": "GrottoDoor",
+      "ActualCoastMargin": 365.8253014321182,
+      "ProtectedRadius": 27.0
+    },
+    {
+      "Name": "GrottoRocks",
+      "ActualCoastMargin": 331.89187718324035,
+      "ProtectedRadius": 20.0
+    },
+    {
+      "Name": "GrottoPlantsA",
+      "ActualCoastMargin": 324.90630234092606,
+      "ProtectedRadius": 12.0
+    },
+    {
+      "Name": "ReefArch",
+      "ActualCoastMargin": 117.94976619161517,
+      "ProtectedRadius": 21.0
+    },
+    {
+      "Name": "ReefClusterA",
+      "ActualCoastMargin": 32.54991420658216,
+      "ProtectedRadius": 13.0
+    },
+    {
+      "Name": "ReefClusterB",
+      "ActualCoastMargin": 182.15790767686283,
+      "ProtectedRadius": 16.0
+    },
+    {
+      "Name": "ReefKelp",
+      "ActualCoastMargin": 79.45285090093961,
+      "ProtectedRadius": 11.0
+    },
+    {
+      "Name": "ResearchMarker",
+      "ActualCoastMargin": 136.69312486063887,
+      "ProtectedRadius": 11.0
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_01",
+      "ActualCoastMargin": 97.83474831710011,
+      "ProtectedRadius": 9.1
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_02",
+      "ActualCoastMargin": 123.01928686537671,
+      "ProtectedRadius": 9.86
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_03",
+      "ActualCoastMargin": 107.8010034201912,
+      "ProtectedRadius": 8.18
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_04",
+      "ActualCoastMargin": 156.48915893051253,
+      "ProtectedRadius": 10.379999999999999
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_05",
+      "ActualCoastMargin": 149.69775034775319,
+      "ProtectedRadius": 8.84
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_06",
+      "ActualCoastMargin": 95.89891761827744,
+      "ProtectedRadius": 8.59
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_07",
+      "ActualCoastMargin": 23.584724474538547,
+      "ProtectedRadius": 8.23
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_01",
+      "ActualCoastMargin": 94.98791240083393,
+      "ProtectedRadius": 9.61
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_02",
+      "ActualCoastMargin": 143.10029727378094,
+      "ProtectedRadius": 9.1
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_03",
+      "ActualCoastMargin": 2.0497951590068446,
+      "ProtectedRadius": 8.59
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_04",
+      "ActualCoastMargin": 104.16613616735866,
+      "ProtectedRadius": 8.49
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_01",
+      "ActualCoastMargin": 213.9034579067899,
+      "ProtectedRadius": 9.46
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_02",
+      "ActualCoastMargin": 192.81773964104724,
+      "ProtectedRadius": 10.24
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_03",
+      "ActualCoastMargin": 233.26922035601973,
+      "ProtectedRadius": 9.2
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_04",
+      "ActualCoastMargin": 263.2208445542411,
+      "ProtectedRadius": 9.719999999999999
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_05",
+      "ActualCoastMargin": 225.50863877449396,
+      "ProtectedRadius": 9.98
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_06",
+      "ActualCoastMargin": 159.780771890641,
+      "ProtectedRadius": 10.76
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_07",
+      "ActualCoastMargin": 77.3875584129552,
+      "ProtectedRadius": 9.719999999999999
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_08",
+      "ActualCoastMargin": 156.32510951346075,
+      "ProtectedRadius": 8.68
+    },
+    {
+      "Name": "Rootmaze_RootOverhang_A_01",
+      "ActualCoastMargin": 217.82942577799076,
+      "ProtectedRadius": 13.45
+    },
+    {
+      "Name": "Rootmaze_RootOverhang_A_02",
+      "ActualCoastMargin": 268.203175906865,
+      "ProtectedRadius": 13.35
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_01",
+      "ActualCoastMargin": 353.34631603795003,
+      "ProtectedRadius": 9.6
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_02",
+      "ActualCoastMargin": 391.45795483841727,
+      "ProtectedRadius": 10.0
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_03",
+      "ActualCoastMargin": 442.521962949624,
+      "ProtectedRadius": 10.8
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_04",
+      "ActualCoastMargin": 294.7963959802831,
+      "ProtectedRadius": 12.0
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_05",
+      "ActualCoastMargin": 197.95601404236194,
+      "ProtectedRadius": 11.2
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_06",
+      "ActualCoastMargin": 289.6024668541227,
+      "ProtectedRadius": 10.4
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_07",
+      "ActualCoastMargin": 413.1713733273049,
+      "ProtectedRadius": 10.6
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_08",
+      "ActualCoastMargin": 441.94529498829627,
+      "ProtectedRadius": 9.6
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_09",
+      "ActualCoastMargin": 345.4518324613687,
+      "ProtectedRadius": 11.6
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_01",
+      "ActualCoastMargin": 11.188959783477568,
+      "ProtectedRadius": 10.5
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_02",
+      "ActualCoastMargin": 52.367996139606404,
+      "ProtectedRadius": 11.280000000000001
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_03",
+      "ActualCoastMargin": 91.52269894263188,
+      "ProtectedRadius": 10.24
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_04",
+      "ActualCoastMargin": 122.70811139698175,
+      "ProtectedRadius": 9.2
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_05",
+      "ActualCoastMargin": 170.19317889907012,
+      "ProtectedRadius": 11.280000000000001
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_06",
+      "ActualCoastMargin": 212.02127747209497,
+      "ProtectedRadius": 11.02
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_07",
+      "ActualCoastMargin": 178.62496998622123,
+      "ProtectedRadius": 9.98
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_01",
+      "ActualCoastMargin": 22.384723216522097,
+      "ProtectedRadius": 9.719999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_02",
+      "ActualCoastMargin": 39.0859602435799,
+      "ProtectedRadius": 9.719999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_03",
+      "ActualCoastMargin": 99.56151125844019,
+      "ProtectedRadius": 11.54
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_04",
+      "ActualCoastMargin": 154.0316081725016,
+      "ProtectedRadius": 9.879999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_05",
+      "ActualCoastMargin": 184.0982052145567,
+      "ProtectedRadius": 9.98
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_06",
+      "ActualCoastMargin": 229.53261431733745,
+      "ProtectedRadius": 9.719999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_07",
+      "ActualCoastMargin": 110.93088744233208,
+      "ProtectedRadius": 9.93
+    },
+    {
+      "Name": "Launches_Plot01",
+      "ActualCoastMargin": 2.049541157328459,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "Launches_Plot02",
+      "ActualCoastMargin": 33.51291037522246,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "Launches_Plot03",
+      "ActualCoastMargin": 67.3846958070655,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "Launches_Plot04",
+      "ActualCoastMargin": 47.006867903349956,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "Launches_Plot05",
+      "ActualCoastMargin": 72.0290497234996,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "Launches_Plot06",
+      "ActualCoastMargin": 98.22021082308089,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot01",
+      "ActualCoastMargin": 2.0495409343148907,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot02",
+      "ActualCoastMargin": 32.17444188959846,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot03",
+      "ActualCoastMargin": 67.50458928444203,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot04",
+      "ActualCoastMargin": 6.216083581101955,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot05",
+      "ActualCoastMargin": 41.84673542236683,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot06",
+      "ActualCoastMargin": 77.47738726363168,
+      "ProtectedRadius": 22
+    },
+    {
+      "Name": "Deep survey",
+      "ActualCoastMargin": 319.84747564198335,
+      "ProtectedRadius": 26
+    },
+    {
+      "Name": "Salt survey",
+      "ActualCoastMargin": 69.81459318166152,
+      "ProtectedRadius": 24
+    },
+    {
+      "Name": "Miremaw protected arena",
+      "ActualCoastMargin": 320.3398266265757,
+      "ProtectedRadius": 66.74011537017762
+    }
+  ],
+  "ActualMinimumProtectedTerrainSiteMargin": 2.0495409343148907,
+  "ActualAll115PriorProtectedWaterSites": [
+    {
+      "Id": "ShelfPebble01",
+      "ActualCoastMargin": 94.22674584826689
+    },
+    {
+      "Id": "ShelfPebble02",
+      "ActualCoastMargin": 97.72513749615354
+    },
+    {
+      "Id": "ShelfPebble03",
+      "ActualCoastMargin": 97.74006376099935
+    },
+    {
+      "Id": "ShelfPebble04",
+      "ActualCoastMargin": 100.16450491904432
+    },
+    {
+      "Id": "ShelfPebble05",
+      "ActualCoastMargin": 149.8869235084858
+    },
+    {
+      "Id": "ShelfPebble06",
+      "ActualCoastMargin": 151.41568167300508
+    },
+    {
+      "Id": "ShelfPebble07",
+      "ActualCoastMargin": 153.93907532433653
+    },
+    {
+      "Id": "ShelfPebble08",
+      "ActualCoastMargin": 155.13287655314898
+    },
+    {
+      "Id": "ShelfDart01",
+      "ActualCoastMargin": 130.0540317029105
+    },
+    {
+      "Id": "ShelfDart02",
+      "ActualCoastMargin": 156.32542618313653
+    },
+    {
+      "Id": "ShelfDart03",
+      "ActualCoastMargin": 80.12670869360701
+    },
+    {
+      "Id": "ShelfDart04",
+      "ActualCoastMargin": 112.33630569729836
+    },
+    {
+      "Id": "RootDart01",
+      "ActualCoastMargin": 195.11051657725633
+    },
+    {
+      "Id": "RootDart02",
+      "ActualCoastMargin": 237.48030921661808
+    },
+    {
+      "Id": "RootDart03",
+      "ActualCoastMargin": 195.05075049637628
+    },
+    {
+      "Id": "RootBristle01",
+      "ActualCoastMargin": 233.75981577077377
+    },
+    {
+      "Id": "RootBristle02",
+      "ActualCoastMargin": 254.35922026597342
+    },
+    {
+      "Id": "RootBristle03",
+      "ActualCoastMargin": 142.05677009235708
+    },
+    {
+      "Id": "RootAnchor01",
+      "ActualCoastMargin": 201.75249336941903
+    },
+    {
+      "Id": "RootAnchor02",
+      "ActualCoastMargin": 245.72055548783058
+    },
+    {
+      "Id": "GrottoAnchor01",
+      "ActualCoastMargin": 366.07603803897445
+    },
+    {
+      "Id": "GrottoAnchor02",
+      "ActualCoastMargin": 425.9187596346486
+    },
+    {
+      "Id": "GrottoAnchor03",
+      "ActualCoastMargin": 371.7088992039743
+    },
+    {
+      "Id": "GrottoAnchor04",
+      "ActualCoastMargin": 327.06663577408756
+    },
+    {
+      "Id": "SaltNeedle01",
+      "ActualCoastMargin": 56.839723237478864
+    },
+    {
+      "Id": "SaltNeedle02",
+      "ActualCoastMargin": 96.82473019083974
+    },
+    {
+      "Id": "SaltNeedle03",
+      "ActualCoastMargin": 164.81520519294415
+    },
+    {
+      "Id": "SaltNeedle04",
+      "ActualCoastMargin": 217.57556199541912
+    },
+    {
+      "Id": "SaltGlow01",
+      "ActualCoastMargin": 86.49625107278138
+    },
+    {
+      "Id": "SaltGlow02",
+      "ActualCoastMargin": 144.62369368924323
+    },
+    {
+      "Id": "SaltGlow03",
+      "ActualCoastMargin": 192.76810556721642
+    },
+    {
+      "Id": "SaltGlow04",
+      "ActualCoastMargin": 51.09589815122964
+    },
+    {
+      "Id": "ZebraRootEast01",
+      "ActualCoastMargin": 236.10603038644598
+    },
+    {
+      "Id": "ZebraRootWest01",
+      "ActualCoastMargin": 166.89494611490213
+    },
+    {
+      "Id": "ShelfRockArch",
+      "ActualCoastMargin": 145.36650351380914
+    },
+    {
+      "Id": "ShelfLogA",
+      "ActualCoastMargin": 96.45396248122456
+    },
+    {
+      "Id": "ShelfRockA",
+      "ActualCoastMargin": 52.52948069016873
+    },
+    {
+      "Id": "ShelfPlantA",
+      "ActualCoastMargin": 118.12264874989987
+    },
+    {
+      "Id": "RootArchMain",
+      "ActualCoastMargin": 244.52191384371832
+    },
+    {
+      "Id": "RootArchWest",
+      "ActualCoastMargin": 190.9116076452158
+    },
+    {
+      "Id": "RootLog",
+      "ActualCoastMargin": 246.32298833036282
+    },
+    {
+      "Id": "RootBoulder",
+      "ActualCoastMargin": 110.5535754376919
+    },
+    {
+      "Id": "GrottoDoor",
+      "ActualCoastMargin": 369.8253014321182
+    },
+    {
+      "Id": "GrottoRocks",
+      "ActualCoastMargin": 335.89187718324035
+    },
+    {
+      "Id": "GrottoPlantsA",
+      "ActualCoastMargin": 328.90630234092606
+    },
+    {
+      "Id": "ReefArch",
+      "ActualCoastMargin": 121.94976619161517
+    },
+    {
+      "Id": "ReefClusterA",
+      "ActualCoastMargin": 36.54991420658216
+    },
+    {
+      "Id": "ReefClusterB",
+      "ActualCoastMargin": 186.15790767686283
+    },
+    {
+      "Id": "ReefKelp",
+      "ActualCoastMargin": 83.45285090093961
+    },
+    {
+      "Id": "ResearchMarker",
+      "ActualCoastMargin": 140.69312486063887
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_01",
+      "ActualCoastMargin": 101.83474831710011
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_02",
+      "ActualCoastMargin": 127.01928686537671
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_03",
+      "ActualCoastMargin": 111.8010034201912
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_04",
+      "ActualCoastMargin": 160.48915893051253
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_05",
+      "ActualCoastMargin": 153.69775034775319
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_06",
+      "ActualCoastMargin": 99.89891761827744
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_07",
+      "ActualCoastMargin": 27.584724474538547
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_01",
+      "ActualCoastMargin": 98.98791240083393
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_02",
+      "ActualCoastMargin": 147.10029727378094
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_03",
+      "ActualCoastMargin": 6.049795159006845
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_04",
+      "ActualCoastMargin": 108.16613616735866
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_01",
+      "ActualCoastMargin": 217.9034579067899
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_02",
+      "ActualCoastMargin": 196.81773964104724
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_03",
+      "ActualCoastMargin": 237.26922035601973
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_04",
+      "ActualCoastMargin": 267.22084455424107
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_05",
+      "ActualCoastMargin": 229.50863877449396
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_06",
+      "ActualCoastMargin": 163.780771890641
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_07",
+      "ActualCoastMargin": 81.3875584129552
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_08",
+      "ActualCoastMargin": 160.32510951346075
+    },
+    {
+      "Id": "Rootmaze_RootOverhang_A_01",
+      "ActualCoastMargin": 221.82942577799076
+    },
+    {
+      "Id": "Rootmaze_RootOverhang_A_02",
+      "ActualCoastMargin": 272.203175906865
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_01",
+      "ActualCoastMargin": 357.34631603795003
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_02",
+      "ActualCoastMargin": 395.45795483841727
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_03",
+      "ActualCoastMargin": 446.521962949624
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_04",
+      "ActualCoastMargin": 298.7963959802831
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_05",
+      "ActualCoastMargin": 201.95601404236194
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_06",
+      "ActualCoastMargin": 293.6024668541227
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_07",
+      "ActualCoastMargin": 417.1713733273049
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_08",
+      "ActualCoastMargin": 445.94529498829627
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_09",
+      "ActualCoastMargin": 349.4518324613687
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_01",
+      "ActualCoastMargin": 15.188959783477568
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_02",
+      "ActualCoastMargin": 56.367996139606404
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_03",
+      "ActualCoastMargin": 95.52269894263188
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_04",
+      "ActualCoastMargin": 126.70811139698175
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_05",
+      "ActualCoastMargin": 174.19317889907012
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_06",
+      "ActualCoastMargin": 216.02127747209497
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_07",
+      "ActualCoastMargin": 182.62496998622123
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_01",
+      "ActualCoastMargin": 26.384723216522097
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_02",
+      "ActualCoastMargin": 43.0859602435799
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_03",
+      "ActualCoastMargin": 103.56151125844019
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_04",
+      "ActualCoastMargin": 158.0316081725016
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_05",
+      "ActualCoastMargin": 188.0982052145567
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_06",
+      "ActualCoastMargin": 233.53261431733745
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_07",
+      "ActualCoastMargin": 114.93088744233208
+    },
+    {
+      "Id": "Stormfront1",
+      "ActualCoastMargin": 220.77982644506983
+    },
+    {
+      "Id": "Stormfront2",
+      "ActualCoastMargin": 148.40342065129818
+    },
+    {
+      "Id": "Stormfront3",
+      "ActualCoastMargin": 99.48389851200093
+    },
+    {
+      "Id": "Whirlpool1",
+      "ActualCoastMargin": 304.5205528656683
+    },
+    {
+      "Id": "Whirlpool2",
+      "ActualCoastMargin": 218.50648670194062
+    },
+    {
+      "Id": "Whirlpool3",
+      "ActualCoastMargin": 116.10589408899884
+    },
+    {
+      "Id": "SiltBloom1",
+      "ActualCoastMargin": 300.7492155375772
+    },
+    {
+      "Id": "SiltBloom2",
+      "ActualCoastMargin": 250.75915818520656
+    },
+    {
+      "Id": "SiltBloom3",
+      "ActualCoastMargin": 114.48389851200093
+    },
+    {
+      "Id": "Plot01",
+      "ActualCoastMargin": 12.037637367637858
+    },
+    {
+      "Id": "Plot02",
+      "ActualCoastMargin": 43.50100658553186
+    },
+    {
+      "Id": "Plot03",
+      "ActualCoastMargin": 77.37279201737489
+    },
+    {
+      "Id": "Plot04",
+      "ActualCoastMargin": 56.99496411365936
+    },
+    {
+      "Id": "Plot05",
+      "ActualCoastMargin": 82.01714593380899
+    },
+    {
+      "Id": "Plot06",
+      "ActualCoastMargin": 108.20830703339028
+    },
+    {
+      "Id": "Plot01",
+      "ActualCoastMargin": 12.03763714462429
+    },
+    {
+      "Id": "Plot02",
+      "ActualCoastMargin": 42.16253809990786
+    },
+    {
+      "Id": "Plot03",
+      "ActualCoastMargin": 77.49268549475143
+    },
+    {
+      "Id": "Plot04",
+      "ActualCoastMargin": 16.204179791411356
+    },
+    {
+      "Id": "Plot05",
+      "ActualCoastMargin": 51.83483163267623
+    },
+    {
+      "Id": "Plot06",
+      "ActualCoastMargin": 87.46548347394108
+    }
+  ],
+  "ActualSixProtectedWaterCorridors": [
+    {
+      "Name": "East expedition descent",
+      "ActualCoastMargin": 78.0290497234996
+    },
+    {
+      "Name": "West expedition descent",
+      "ActualCoastMargin": 27.975689166011698
+    },
+    {
+      "Name": "Southern central descent",
+      "ActualCoastMargin": 30.134724488460705
+    },
+    {
+      "Name": "Southeast coast cruise",
+      "ActualCoastMargin": 95.45464431749005
+    },
+    {
+      "Name": "North gate transit",
+      "ActualCoastMargin": 29.10685729980468
+    },
+    {
+      "Name": "Salt center circulation",
+      "ActualCoastMargin": 44.39585724766818
+    }
+  ],
+  "ActualAllSixReserveMargins": [
+    {
+      "PlotId": "Plot02",
+      "ActualReserveOutsideArea": 0.0,
+      "ActualCoastMargin": 9.523103584100927
+    },
+    {
+      "PlotId": "Plot03",
+      "ActualReserveOutsideArea": 0.0,
+      "ActualCoastMargin": 11.988576288757628
+    },
+    {
+      "PlotId": "Plot05",
+      "ActualReserveOutsideArea": 0.0,
+      "ActualCoastMargin": 10.787333062121016
+    },
+    {
+      "PlotId": "Plot06",
+      "ActualReserveOutsideArea": 0.0,
+      "ActualCoastMargin": 11.988564645136861
+    },
+    {
+      "PlotId": "Plot04",
+      "ActualReserveOutsideArea": 0.0,
+      "ActualCoastMargin": 11.988570136549209
+    },
+    {
+      "PlotId": "Plot01",
+      "ActualReserveOutsideArea": 0.0,
+      "ActualCoastMargin": 11.988572872838358
+    }
+  ],
+  "ExactPreservedUnderwaterRawRegionSources": [
+    {
+      "Tier": "Near",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/Near/DeepGrotto.glb",
+      "SHA256": "7c79b53deb8fa36247b4b67a3a095df83ae9fa119e293636cd70338b78300e5f",
+      "ActualRawNodes": 227,
+      "ActualRawTriangles": 377508
+    },
+    {
+      "Tier": "Near",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/Near/Rootmaze.glb",
+      "SHA256": "ef0605be6cb8aa19412dc91b7612a6614400b52b87f401debb55b2c580f9d821",
+      "ActualRawNodes": 143,
+      "ActualRawTriangles": 198120
+    },
+    {
+      "Tier": "Near",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/Near/SaltglassReach.glb",
+      "SHA256": "e19ee12c82c7dd5b077e1257052e3d3c93d945240e7cca4c875e0d6967897cef",
+      "ActualRawNodes": 136,
+      "ActualRawTriangles": 225912
+    },
+    {
+      "Tier": "Near",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/Near/Sunlit_and_Apron.glb",
+      "SHA256": "6ff91e81313f987f74e9f94d957cf313c3614fabfd2de57a11551cdcf7f8d691",
+      "ActualRawNodes": 166,
+      "ActualRawTriangles": 254102
+    },
+    {
+      "Tier": "LOD1",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/LOD1/DeepGrotto_LOD1.glb",
+      "SHA256": "6818a93db9e496d1c9e4191acb74251e749503c62fb0b8b3929fdc05e1147c11",
+      "ActualRawNodes": 132,
+      "ActualRawTriangles": 130246
+    },
+    {
+      "Tier": "LOD1",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/LOD1/Rootmaze_LOD1.glb",
+      "SHA256": "760f6160e224bd5abf0ea5dd8fc7082d8a875e81cf4d7d35b87dd298c149fe23",
+      "ActualRawNodes": 85,
+      "ActualRawTriangles": 60104
+    },
+    {
+      "Tier": "LOD1",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/LOD1/SaltglassReach_LOD1.glb",
+      "SHA256": "47455dffc3d9aafdb248c7f3d3be40c1f08b26ac4a58ba810ed5bab17e0dd1c0",
+      "ActualRawNodes": 109,
+      "ActualRawTriangles": 82558
+    },
+    {
+      "Tier": "LOD1",
+      "ExactRawPath": "ocean_creature_visual_repo_candidate/art/ocean_checkpoint/terrain/regions/LOD1/Sunlit_and_Apron_LOD1.glb",
+      "SHA256": "198b00c547a71840d59f68dcc16b8ec5025b5e61314c6c3aca7d010ac5aea6ec",
+      "ActualRawNodes": 121,
+      "ActualRawTriangles": 105098
+    }
+  ],
+  "ActualConservativeAABBOverlappedUnderwaterNodes": [
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_03_1",
+      "ActualNodeAABBYMax": -84.88645935058594,
+      "ConservativeVerticalGap": 84.9064593501389
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_03_2",
+      "ActualNodeAABBYMax": -84.88560485839844,
+      "ConservativeVerticalGap": 84.9056048579514
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_04_1",
+      "ActualNodeAABBYMax": -24.92884063720703,
+      "ConservativeVerticalGap": 24.948840636759996
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_04_2",
+      "ActualNodeAABBYMax": -24.893566131591797,
+      "ConservativeVerticalGap": 24.913566131144762
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_07_1",
+      "ActualNodeAABBYMax": -47.885398864746094,
+      "ConservativeVerticalGap": 47.90539886429906
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_07_2",
+      "ActualNodeAABBYMax": -47.96045684814453,
+      "ConservativeVerticalGap": 47.980456847697496
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_08_1",
+      "ActualNodeAABBYMax": -24.926898956298828,
+      "ConservativeVerticalGap": 24.946898955851793
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_08_2",
+      "ActualNodeAABBYMax": -24.887699127197266,
+      "ConservativeVerticalGap": 24.90769912675023
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_12_1",
+      "ActualNodeAABBYMax": -24.91156005859375,
+      "ConservativeVerticalGap": 24.931560058146715
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_Bed_Salt_12_2",
+      "ActualNodeAABBYMax": -24.89291763305664,
+      "ConservativeVerticalGap": 24.912917632609606
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltglassReach_Mesa_06",
+      "ActualNodeAABBYMax": -39.337501525878906,
+      "ConservativeVerticalGap": 39.35750152543187
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltglassReach_Mesa_10",
+      "ActualNodeAABBYMax": -35.535499572753906,
+      "ConservativeVerticalGap": 35.55549957230687
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltglassReach_BedrockBank_27",
+      "ActualNodeAABBYMax": -32.8968505859375,
+      "ConservativeVerticalGap": 32.916850585490465
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_01",
+      "ActualNodeAABBYMax": -9.645896911621094,
+      "ConservativeVerticalGap": 9.665896911174059
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_02",
+      "ActualNodeAABBYMax": -21.108497619628906,
+      "ConservativeVerticalGap": 21.12849761918187
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_03",
+      "ActualNodeAABBYMax": -18.109100341796875,
+      "ConservativeVerticalGap": 18.12910034134984
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_04",
+      "ActualNodeAABBYMax": -11.059501647949219,
+      "ConservativeVerticalGap": 11.079501647502184
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_05",
+      "ActualNodeAABBYMax": -20.673004150390625,
+      "ConservativeVerticalGap": 20.69300414994359
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_06",
+      "ActualNodeAABBYMax": -9.10260009765625,
+      "ConservativeVerticalGap": 9.122600097209215
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_07",
+      "ActualNodeAABBYMax": -12.984703063964844,
+      "ConservativeVerticalGap": 13.004703063517809
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_08",
+      "ActualNodeAABBYMax": -13.123802185058594,
+      "ConservativeVerticalGap": 13.143802184611559
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_09",
+      "ActualNodeAABBYMax": -14.850296020507812,
+      "ConservativeVerticalGap": 14.870296020060778
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "SaltCove_West_10",
+      "ActualNodeAABBYMax": -11.207000732421875,
+      "ConservativeVerticalGap": 11.22700073197484
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "GateRidge_1",
+      "ActualNodeAABBYMax": -0.14000000059604645,
+      "ConservativeVerticalGap": 0.1600000001490116
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_LowSediment_Salt_3_-4",
+      "ActualNodeAABBYMax": -46.119110107421875,
+      "ConservativeVerticalGap": 46.13911010697484
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_LowSediment_Salt_2_-4",
+      "ActualNodeAABBYMax": -84.82837677001953,
+      "ConservativeVerticalGap": 84.8483767695725
+    },
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "TT_LowSediment_Salt_2_-5",
+      "ActualNodeAABBYMax": -84.79925537109375,
+      "ConservativeVerticalGap": 84.81925537064672
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_01_01",
+      "ActualNodeAABBYMax": -26.88510513305664,
+      "ConservativeVerticalGap": 26.905105132609606
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_02_01",
+      "ActualNodeAABBYMax": -26.88517951965332,
+      "ConservativeVerticalGap": 26.905179519206285
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_03_01",
+      "ActualNodeAABBYMax": -26.885236740112305,
+      "ConservativeVerticalGap": 26.90523673966527
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_04_01",
+      "ActualNodeAABBYMax": -26.88590431213379,
+      "ConservativeVerticalGap": 26.905904311686754
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_05_01",
+      "ActualNodeAABBYMax": -26.885021209716797,
+      "ConservativeVerticalGap": 26.905021209269762
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_06_01",
+      "ActualNodeAABBYMax": -26.885101318359375,
+      "ConservativeVerticalGap": 26.90510131791234
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_07_01",
+      "ActualNodeAABBYMax": -26.887104034423828,
+      "ConservativeVerticalGap": 26.907104033976793
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_08_01",
+      "ActualNodeAABBYMax": -26.885103225708008,
+      "ConservativeVerticalGap": 26.905103225260973
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_09_01",
+      "ActualNodeAABBYMax": -26.88547134399414,
+      "ConservativeVerticalGap": 26.905471343547106
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_10_01",
+      "ActualNodeAABBYMax": -26.886016845703125,
+      "ConservativeVerticalGap": 26.90601684525609
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_11_01",
+      "ActualNodeAABBYMax": -26.885025024414062,
+      "ConservativeVerticalGap": 26.905025023967028
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_11_02",
+      "ActualNodeAABBYMax": -26.885080337524414,
+      "ConservativeVerticalGap": 26.90508033707738
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_12_01",
+      "ActualNodeAABBYMax": -26.885103225708008,
+      "ConservativeVerticalGap": 26.905103225260973
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_12_02",
+      "ActualNodeAABBYMax": -26.8850040435791,
+      "ConservativeVerticalGap": 26.905004043132067
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_12_03",
+      "ActualNodeAABBYMax": -26.885751724243164,
+      "ConservativeVerticalGap": 26.90575172379613
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_01_1",
+      "ActualNodeAABBYMax": -24.88723373413086,
+      "ConservativeVerticalGap": 24.907233733683825
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_01_2",
+      "ActualNodeAABBYMax": -24.938493728637695,
+      "ConservativeVerticalGap": 24.95849372819066
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_02_1",
+      "ActualNodeAABBYMax": -26.885435104370117,
+      "ConservativeVerticalGap": 26.905435103923082
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_02_2",
+      "ActualNodeAABBYMax": -26.8859920501709,
+      "ConservativeVerticalGap": 26.905992049723864
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_03_1",
+      "ActualNodeAABBYMax": -24.887256622314453,
+      "ConservativeVerticalGap": 24.90725662186742
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_03_2",
+      "ActualNodeAABBYMax": -24.893810272216797,
+      "ConservativeVerticalGap": 24.913810271769762
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_04_1",
+      "ActualNodeAABBYMax": -26.885311126708984,
+      "ConservativeVerticalGap": 26.90531112626195
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_Bed_North_04_2",
+      "ActualNodeAABBYMax": -26.88570785522461,
+      "ConservativeVerticalGap": 26.905707854777575
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_CoastalLandColumn_Sculpted",
+      "ActualNodeAABBYMax": -0.05999999865889549,
+      "ConservativeVerticalGap": 0.07999999821186066
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_Mesa_04",
+      "ActualNodeAABBYMax": -17.540000915527344,
+      "ConservativeVerticalGap": 17.56000091508031
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_Mesa_13",
+      "ActualNodeAABBYMax": -18.85219955444336,
+      "ConservativeVerticalGap": 18.872199553996325
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_Mesa_15",
+      "ActualNodeAABBYMax": -17.540000915527344,
+      "ConservativeVerticalGap": 17.56000091508031
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_Mesa_28",
+      "ActualNodeAABBYMax": -18.018199920654297,
+      "ConservativeVerticalGap": 18.038199920207262
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_BedrockBank_30",
+      "ActualNodeAABBYMax": -20.89894676208496,
+      "ConservativeVerticalGap": 20.918946761637926
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_BedrockBank_35",
+      "ActualNodeAABBYMax": -19.16969108581543,
+      "ConservativeVerticalGap": 19.189691085368395
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_BedrockBank_39",
+      "ActualNodeAABBYMax": -19.177520751953125,
+      "ConservativeVerticalGap": 19.19752075150609
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_BedrockBank_45",
+      "ActualNodeAABBYMax": -19.784217834472656,
+      "ConservativeVerticalGap": 19.80421783402562
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_BedrockBank_47",
+      "ActualNodeAABBYMax": -17.842281341552734,
+      "ConservativeVerticalGap": 17.8622813411057
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "SunlitShelf_BedrockBank_51",
+      "ActualNodeAABBYMax": -21.302597045898438,
+      "ConservativeVerticalGap": 21.322597045451403
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "NorthApron_West_01",
+      "ActualNodeAABBYMax": -3.4904003143310547,
+      "ConservativeVerticalGap": 3.51040031388402
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "NorthApron_West_02",
+      "ActualNodeAABBYMax": -8.087799072265625,
+      "ConservativeVerticalGap": 8.10779907181859
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "NorthApron_West_03",
+      "ActualNodeAABBYMax": -6.623300552368164,
+      "ConservativeVerticalGap": 6.643300551921129
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "NorthApron_West_04",
+      "ActualNodeAABBYMax": -9.438699722290039,
+      "ConservativeVerticalGap": 9.458699721843004
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "NorthApron_West_05",
+      "ActualNodeAABBYMax": -5.862400054931641,
+      "ConservativeVerticalGap": 5.882400054484606
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "NorthApron_West_06",
+      "ActualNodeAABBYMax": -10.783100128173828,
+      "ConservativeVerticalGap": 10.803100127726793
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_LowSediment_Shelf_-5_1",
+      "ActualNodeAABBYMax": -26.795303344726562,
+      "ConservativeVerticalGap": 26.815303344279528
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_LowSediment_Shelf_-4_1",
+      "ActualNodeAABBYMax": -26.79578971862793,
+      "ConservativeVerticalGap": 26.815789718180895
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_LowSediment_Shelf_-4_0",
+      "ActualNodeAABBYMax": -26.796533584594727,
+      "ConservativeVerticalGap": 26.81653358414769
+    },
+    {
+      "Tier": "Near",
+      "RawName": "Sunlit_and_Apron.glb",
+      "Node": "TT_LowSediment_Shelf_-5_0",
+      "ActualNodeAABBYMax": -26.795673370361328,
+      "ConservativeVerticalGap": 26.815673369914293
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_03_1",
+      "ActualNodeAABBYMax": -84.88645935058594,
+      "ConservativeVerticalGap": 84.9064593501389
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_03_2",
+      "ActualNodeAABBYMax": -84.88560485839844,
+      "ConservativeVerticalGap": 84.9056048579514
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_04_1",
+      "ActualNodeAABBYMax": -24.92884063720703,
+      "ConservativeVerticalGap": 24.948840636759996
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_04_2",
+      "ActualNodeAABBYMax": -24.893566131591797,
+      "ConservativeVerticalGap": 24.913566131144762
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_07_1",
+      "ActualNodeAABBYMax": -47.885398864746094,
+      "ConservativeVerticalGap": 47.90539886429906
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_07_2",
+      "ActualNodeAABBYMax": -47.96045684814453,
+      "ConservativeVerticalGap": 47.980456847697496
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_08_1",
+      "ActualNodeAABBYMax": -24.926898956298828,
+      "ConservativeVerticalGap": 24.946898955851793
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_08_2",
+      "ActualNodeAABBYMax": -24.887699127197266,
+      "ConservativeVerticalGap": 24.90769912675023
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_12_1",
+      "ActualNodeAABBYMax": -24.91156005859375,
+      "ConservativeVerticalGap": 24.931560058146715
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "TT_Bed_Salt_12_2",
+      "ActualNodeAABBYMax": -24.89291763305664,
+      "ConservativeVerticalGap": 24.912917632609606
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltglassReach_Mesa_06",
+      "ActualNodeAABBYMax": -39.31901168823242,
+      "ConservativeVerticalGap": 39.33901168778539
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltglassReach_Mesa_10",
+      "ActualNodeAABBYMax": -35.492876052856445,
+      "ConservativeVerticalGap": 35.51287605240941
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltglassReach_BedrockBank_27",
+      "ActualNodeAABBYMax": -33.01860427856445,
+      "ConservativeVerticalGap": 33.03860427811742
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_01",
+      "ActualNodeAABBYMax": -9.607856750488281,
+      "ConservativeVerticalGap": 9.627856750041246
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_02",
+      "ActualNodeAABBYMax": -21.04473876953125,
+      "ConservativeVerticalGap": 21.064738769084215
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_03",
+      "ActualNodeAABBYMax": -18.084693908691406,
+      "ConservativeVerticalGap": 18.10469390824437
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_04",
+      "ActualNodeAABBYMax": -11.024055480957031,
+      "ConservativeVerticalGap": 11.044055480509996
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_05",
+      "ActualNodeAABBYMax": -20.613121032714844,
+      "ConservativeVerticalGap": 20.63312103226781
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_06",
+      "ActualNodeAABBYMax": -9.102195739746094,
+      "ConservativeVerticalGap": 9.122195739299059
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_07",
+      "ActualNodeAABBYMax": -12.929710388183594,
+      "ConservativeVerticalGap": 12.949710387736559
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_08",
+      "ActualNodeAABBYMax": -13.022933959960938,
+      "ConservativeVerticalGap": 13.042933959513903
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_09",
+      "ActualNodeAABBYMax": -14.799896240234375,
+      "ConservativeVerticalGap": 14.81989623978734
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "SaltCove_West_10",
+      "ActualNodeAABBYMax": -11.143424987792969,
+      "ConservativeVerticalGap": 11.163424987345934
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "GateRidge_1",
+      "ActualNodeAABBYMax": -0.14000000059604645,
+      "ConservativeVerticalGap": 0.1600000001490116
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_01_01",
+      "ActualNodeAABBYMax": -26.88510513305664,
+      "ConservativeVerticalGap": 26.905105132609606
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_02_01",
+      "ActualNodeAABBYMax": -26.88517951965332,
+      "ConservativeVerticalGap": 26.905179519206285
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_03_01",
+      "ActualNodeAABBYMax": -26.885236740112305,
+      "ConservativeVerticalGap": 26.90523673966527
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_04_01",
+      "ActualNodeAABBYMax": -26.88590431213379,
+      "ConservativeVerticalGap": 26.905904311686754
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_05_01",
+      "ActualNodeAABBYMax": -26.885021209716797,
+      "ConservativeVerticalGap": 26.905021209269762
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_06_01",
+      "ActualNodeAABBYMax": -26.885101318359375,
+      "ConservativeVerticalGap": 26.90510131791234
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_07_01",
+      "ActualNodeAABBYMax": -26.887104034423828,
+      "ConservativeVerticalGap": 26.907104033976793
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_08_01",
+      "ActualNodeAABBYMax": -26.885103225708008,
+      "ConservativeVerticalGap": 26.905103225260973
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_09_01",
+      "ActualNodeAABBYMax": -26.88547134399414,
+      "ConservativeVerticalGap": 26.905471343547106
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_10_01",
+      "ActualNodeAABBYMax": -26.886016845703125,
+      "ConservativeVerticalGap": 26.90601684525609
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_11_01",
+      "ActualNodeAABBYMax": -26.885025024414062,
+      "ConservativeVerticalGap": 26.905025023967028
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_11_02",
+      "ActualNodeAABBYMax": -26.885080337524414,
+      "ConservativeVerticalGap": 26.90508033707738
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_12_01",
+      "ActualNodeAABBYMax": -26.885103225708008,
+      "ConservativeVerticalGap": 26.905103225260973
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_12_02",
+      "ActualNodeAABBYMax": -26.8850040435791,
+      "ConservativeVerticalGap": 26.905004043132067
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_12_03",
+      "ActualNodeAABBYMax": -26.885751724243164,
+      "ConservativeVerticalGap": 26.90575172379613
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_01_1",
+      "ActualNodeAABBYMax": -24.88723373413086,
+      "ConservativeVerticalGap": 24.907233733683825
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_01_2",
+      "ActualNodeAABBYMax": -24.938493728637695,
+      "ConservativeVerticalGap": 24.95849372819066
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_02_1",
+      "ActualNodeAABBYMax": -26.885435104370117,
+      "ConservativeVerticalGap": 26.905435103923082
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_02_2",
+      "ActualNodeAABBYMax": -26.8859920501709,
+      "ConservativeVerticalGap": 26.905992049723864
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_03_1",
+      "ActualNodeAABBYMax": -24.887256622314453,
+      "ConservativeVerticalGap": 24.90725662186742
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_03_2",
+      "ActualNodeAABBYMax": -24.893810272216797,
+      "ConservativeVerticalGap": 24.913810271769762
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_04_1",
+      "ActualNodeAABBYMax": -26.885311126708984,
+      "ConservativeVerticalGap": 26.90531112626195
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_Bed_North_04_2",
+      "ActualNodeAABBYMax": -26.88570785522461,
+      "ConservativeVerticalGap": 26.905707854777575
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "TT_CoastalLandColumn_Sculpted",
+      "ActualNodeAABBYMax": -0.05999999865889549,
+      "ConservativeVerticalGap": 0.07999999821186066
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_Mesa_04",
+      "ActualNodeAABBYMax": -17.53346061706543,
+      "ConservativeVerticalGap": 17.553460616618395
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_Mesa_13",
+      "ActualNodeAABBYMax": -18.85342788696289,
+      "ConservativeVerticalGap": 18.873427886515856
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_Mesa_15",
+      "ActualNodeAABBYMax": -17.54447078704834,
+      "ConservativeVerticalGap": 17.564470786601305
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_Mesa_28",
+      "ActualNodeAABBYMax": -18.015525817871094,
+      "ConservativeVerticalGap": 18.03552581742406
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_BedrockBank_30",
+      "ActualNodeAABBYMax": -20.93285322189331,
+      "ConservativeVerticalGap": 20.952853221446276
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_BedrockBank_35",
+      "ActualNodeAABBYMax": -19.19974374771118,
+      "ConservativeVerticalGap": 19.219743747264147
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_BedrockBank_39",
+      "ActualNodeAABBYMax": -19.279070377349854,
+      "ConservativeVerticalGap": 19.29907037690282
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_BedrockBank_45",
+      "ActualNodeAABBYMax": -19.82911968231201,
+      "ConservativeVerticalGap": 19.849119681864977
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_BedrockBank_47",
+      "ActualNodeAABBYMax": -17.968908309936523,
+      "ConservativeVerticalGap": 17.98890830948949
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "SunlitShelf_BedrockBank_51",
+      "ActualNodeAABBYMax": -21.37045431137085,
+      "ConservativeVerticalGap": 21.390454310923815
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "NorthApron_West_01",
+      "ActualNodeAABBYMax": -3.4344120025634766,
+      "ConservativeVerticalGap": 3.4544120021164417
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "NorthApron_West_02",
+      "ActualNodeAABBYMax": -8.062261581420898,
+      "ConservativeVerticalGap": 8.082261580973864
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "NorthApron_West_03",
+      "ActualNodeAABBYMax": -6.53651237487793,
+      "ConservativeVerticalGap": 6.556512374430895
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "NorthApron_West_04",
+      "ActualNodeAABBYMax": -9.420312881469727,
+      "ConservativeVerticalGap": 9.440312881022692
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "NorthApron_West_05",
+      "ActualNodeAABBYMax": -5.84918212890625,
+      "ConservativeVerticalGap": 5.869182128459215
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "Sunlit_and_Apron_LOD1.glb",
+      "Node": "NorthApron_West_06",
+      "ActualNodeAABBYMax": -10.761995315551758,
+      "ConservativeVerticalGap": 10.781995315104723
+    }
+  ],
+  "ConservativeMinimumVerticalSeparation": 0.07999999821186066,
+  "ActualConservativeGateRidgeNodeSeparation": [
+    {
+      "Tier": "Near",
+      "RawName": "SaltglassReach.glb",
+      "Node": "GateRidge_1",
+      "ActualNodeAABBYMax": -0.14000000059604645,
+      "ConservativeVerticalGap": 0.1600000001490116
+    },
+    {
+      "Tier": "LOD1",
+      "RawName": "SaltglassReach_LOD1.glb",
+      "Node": "GateRidge_1",
+      "ActualNodeAABBYMax": -0.14000000059604645,
+      "ConservativeVerticalGap": 0.1600000001490116
+    }
+  ],
+  "ActualPotentialVerticalIntersectionCandidates": [],
+  "NativePhysicsOrLandWaterMembershipChanges": false,
+  "Notes": [
+    "Source raw vertices transformed by full glTF node matrices, no Blender/Studio imported scripts. Current exact dry land raw projection including coastal sides and bottom.",
+    "Any old raw node with overlapping projected AABB is conservatively compared vertically; source plan margins are not treated as actual geometry. Existing buried geometry or source visual-only membership authority unchanged."
+  ]
+}

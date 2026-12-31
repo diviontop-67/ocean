@@ -1,0 +1,288 @@
+{
+  "ActualCapEmbeddedImages": [
+    {
+      "Bytes": 414872,
+      "Name": "Original_Coastal_Asphalt_Aggregate_512",
+      "SHA256": "f9dfd4a97878d95eef82daada9b15f8505b0a42cf96bab3e65373c21262b1f9e"
+    }
+  ],
+  "ActualCapNodes": [
+    {
+      "ActualTriangleCount": 98,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 9.346008322808075e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 9.346008322808075e-08,
+      "Name": "CentralPublicOrientationPlaza_RealNeutralSupport_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 288,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 9.53674295089968e-09,
+      "ExactRawParentTopPlusOffsetUVResidual": 1.9073486328125e-06,
+      "ExactRawParentTopPlusOffsetWorldResidual": 9.53674295089968e-09,
+      "Name": "CircularPedestrianPriorityAccessStreet_10Studs_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 2,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 6.29425049858412e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 6.29425049858412e-08,
+      "Name": "HarborArrival_FiveMarkedParkingBaysActualNeutralSupport_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 32,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 5.7220459481754915e-09,
+      "ExactRawParentTopPlusOffsetUVResidual": 5.960464477539063e-08,
+      "ExactRawParentTopPlusOffsetWorldResidual": 5.7220459481754915e-09,
+      "Name": "HarborArrivalBroadNeutral12WidePromenade_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 288,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 5.1498413089490214e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 9.5367431640625e-07,
+      "ExactRawParentTopPlusOffsetWorldResidual": 5.1498413089490214e-08,
+      "Name": "InnerAccessRoadSidewalk_6Studs_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 288,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 8.773803727990526e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 1.9073486328125e-06,
+      "ExactRawParentTopPlusOffsetWorldResidual": 8.773803727990526e-08,
+      "Name": "OuterAccessRoadSidewalk_6Studs_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 24,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 2.0980834847250662e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 2.0980834847250662e-08,
+      "Name": "ParkingActualPedestrianPriorityAccessSpur_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 24,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 6.675720198856538e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 6.675720198856538e-08,
+      "Name": "ParkingArrival_ActualPedestrianFootConnector_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 34,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 9.078979479326676e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 1.9073486328125e-06,
+      "ExactRawParentTopPlusOffsetWorldResidual": 9.078979479326676e-08,
+      "Name": "Plot01_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 35,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 5.760192856030244e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 5.760192856030244e-08,
+      "Name": "Plot02_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 34,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 2.4414062327338115e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 2.384185791015625e-07,
+      "ExactRawParentTopPlusOffsetWorldResidual": 2.4414062327338115e-08,
+      "Name": "Plot03_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 34,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 8.77380390562621e-09,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 8.77380390562621e-09,
+      "Name": "Plot04_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 35,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 4.1961670138590534e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 4.76837158203125e-07,
+      "ExactRawParentTopPlusOffsetWorldResidual": 4.1961670138590534e-08,
+      "Name": "Plot05_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 34,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 7.514953592746565e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 0.0,
+      "ExactRawParentTopPlusOffsetWorldResidual": 7.514953592746565e-08,
+      "Name": "Plot06_NeutralPublicApproachRampToExactOwnerOuterPath_NoncollisionVisibleTopCap"
+    },
+    {
+      "ActualTriangleCount": 288,
+      "AllNewMeshesNoncollisionSourceOnly": true,
+      "ExactParentTopPlusOffsetUVResidual": 0.0,
+      "ExactParentTopPlusOffsetWorldResidual": 1.525878889907517e-08,
+      "ExactRawParentTopPlusOffsetUVResidual": 9.5367431640625e-07,
+      "ExactRawParentTopPlusOffsetWorldResidual": 1.525878889907517e-08,
+      "Name": "WideCentralPedestrianPromenade_10Studs_NoncollisionVisibleTopCap"
+    }
+  ],
+  "ActualNearlyCollinearParentTopOrientationRoundoff": [
+    {
+      "ActualParentName": "HarborArrivalBroadNeutral12WidePromenade",
+      "ActualPlanarHeightRange": 0.0,
+      "ActualTriangleIndex": 1,
+      "BlenderFloat32SourceTopClassification": true,
+      "DoublePrecisionAbsoluteTriangleArea": 1.9535502360668033e-05,
+      "DoublePrecisionSignedTopClassification": false
+    },
+    {
+      "ActualParentName": "Plot05_NeutralPublicApproachRampToExactOwnerOuterPath",
+      "ActualPlanarHeightRange": 0.0,
+      "ActualTriangleIndex": 9,
+      "BlenderFloat32SourceTopClassification": false,
+      "DoublePrecisionAbsoluteTriangleArea": 1.4295335859060287e-05,
+      "DoublePrecisionSignedTopClassification": true
+    }
+  ],
+  "ActualPhysicalAndRetainedUVTriangles": 81282,
+  "ActualPhysicalAndRetainedVisualNodes": 237,
+  "ActualPhysicalAndRetainedVisualTriangles": 111906,
+  "ActualSixPhysicalAndRetainedVisualRawGroups": [
+    {
+      "ActualNodes": 1,
+      "ActualTriangles": 2150,
+      "ActualUVTriangles": 2150,
+      "Collection": "RoundedIsland_ActualDryLandPhysicalAndVisual",
+      "EmbeddedImages": [
+        {
+          "Bytes": 260116,
+          "Name": "OriginalRoundedCampusNaturalCoastalTurf512",
+          "SHA256": "1c5f6dbe1738b806e2ecafd6f2c25eb043c24a8ff0ce4e8f0190b88d158f538b"
+        }
+      ],
+      "MaximumTriangleUVResidual": 2.384185791015625e-07,
+      "MaximumWorldTriangleXYZResidual": 0.0,
+      "NoExternalSourceURIOrCustomExtras": true,
+      "RawRelativePath": "raw_actual/RoundedIsland_ActualDryLandPhysicalAndVisual.glb",
+      "SHA256": "f4ba91404a2fab251bdc2e0adcf8e19fccbe48c787dcad1b94d944e89799e473"
+    },
+    {
+      "ActualNodes": 15,
+      "ActualTriangles": 6236,
+      "ActualUVTriangles": 6236,
+      "Collection": "RoundedCampus_ActualNeutralPublicPavingAndRoadSupport",
+      "EmbeddedImages": [
+        {
+          "Bytes": 414872,
+          "Name": "Original_Coastal_Asphalt_Aggregate_512",
+          "SHA256": "f9dfd4a97878d95eef82daada9b15f8505b0a42cf96bab3e65373c21262b1f9e"
+        }
+      ],
+      "MaximumTriangleUVResidual": 1.9073486328125e-06,
+      "MaximumWorldTriangleXYZResidual": 0.0,
+      "NoExternalSourceURIOrCustomExtras": true,
+      "RawRelativePath": "raw_actual/RoundedCampus_ActualNeutralPublicPavingAndRoadSupport.glb",
+      "SHA256": "86ecbfa98a38aae1db0438899d2931743e5514fbdd9c30e8ae2e82378b8872cd"
+    },
+    {
+      "ActualNodes": 8,
+      "ActualTriangles": 96,
+      "ActualUVTriangles": 24,
+      "Collection": "RoundedCampus_ActualHarborNeutralAboveWaterSupport",
+      "EmbeddedImages": [],
+      "MaximumTriangleUVResidual": 1.1920928955078125e-07,
+      "MaximumWorldTriangleXYZResidual": 0.0,
+      "NoExternalSourceURIOrCustomExtras": true,
+      "RawRelativePath": "raw_actual/RoundedCampus_ActualHarborNeutralAboveWaterSupport.glb",
+      "SHA256": "67b430159b0e1a2a918861320c8588ab2e94fe9bc26bee63533c5bc8f882ee6d"
+    },
+    {
+      "ActualNodes": 7,
+      "ActualTriangles": 98,
+      "ActualUVTriangles": 98,
+      "Collection": "RoundedCampus_ActualVisualMarkingsOnly",
+      "EmbeddedImages": [],
+      "MaximumTriangleUVResidual": 4.76837158203125e-07,
+      "MaximumWorldTriangleXYZResidual": 0.0,
+      "NoExternalSourceURIOrCustomExtras": true,
+      "RawRelativePath": "raw_actual/RoundedCampus_ActualVisualMarkingsOnly.glb",
+      "SHA256": "6ccc80b0bda292c77f7b458ad209df2b4c46531378ddd540145afeff87942628"
+    },
+    {
+      "ActualNodes": 152,
+      "ActualTriangles": 72226,
+      "ActualUVTriangles": 41674,
+      "Collection": "RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource",
+      "EmbeddedImages": [
+        {
+          "Bytes": 332589,
+          "Name": "Shop_ExteriorPlankColor",
+          "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+        },
+        {
+          "Bytes": 332589,
+          "Name": "Shop_ExteriorPlankColor.001",
+          "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+        }
+      ],
+      "MaximumTriangleUVResidual": 0.0,
+      "MaximumWorldTriangleXYZResidual": 8.032567137661317e-06,
+      "NoExternalSourceURIOrCustomExtras": true,
+      "RawRelativePath": "raw_actual/RoundedCampus_ActualRetainedStationaryMerchantAndShopVisualSource.glb",
+      "SHA256": "c1134bea772a30a7f4eb3ec7f2de94b36aaef600f8fdfa8d3ec009bb94a663c1"
+    },
+    {
+      "ActualNodes": 54,
+      "ActualTriangles": 31100,
+      "ActualUVTriangles": 31100,
+      "Collection": "RoundedCampus_ActualUnchangedHarborDockVisualSource",
+      "EmbeddedImages": [
+        {
+          "Bytes": 332589,
+          "Name": "Shop_ExteriorPlankColor.002",
+          "SHA256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+        }
+      ],
+      "MaximumTriangleUVResidual": 0.0,
+      "MaximumWorldTriangleXYZResidual": 1.0573436952654447e-05,
+      "NoExternalSourceURIOrCustomExtras": true,
+      "RawRelativePath": "raw_actual/RoundedCampus_ActualUnchangedHarborDockVisualSource.glb",
+      "SHA256": "2579c44de24702a8f465ae0fa64fbfcbab4e390edb7663efaeee67a4aad5cc91"
+    }
+  ],
+  "ActualVisualCapOnlyNodes": 15,
+  "ActualVisualCapOnlyTriangles": 1538,
+  "ActualVisualCapOnlyUVTriangles": 1538,
+  "ExactCorrectedVisualCapEditableSHA256": "8b59d8439dca18c93540ddd2617e533a892cacc07261ff16c15ac67f6c9b1255",
+  "ExactCorrectedVisualCapRawSHA256": "b35f612ce11b102e648512e5a0bdfc4397d1c42ad5fc079a8e8541ad0ec065b5",
+  "ExactPhysicalManifestSHA256": "ba133b0e4b94392475a63b48b71061252281c26e180c08a64bb6c6752ebafd91",
+  "ExactPhysicalSourceSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactPriorPhysicalRouteProofSHA256": "4afc25b521e3ba786d71d2edb16ea8830682ac9899b790f1cfd5b646dbc6727a",
+  "ExactProducerCapProofSHA256": "3c98c3b640ae8d8a8c3ba321c33ce787cccbd019981b44adefb12686dad20fa4",
+  "ExactVisualCapManifestSHA256": "35491b7c2c59f8798bec2690215c9d85174ea159e142c40b5829bc3e2f720c21",
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoExternalSourceURIOrPrivateMetadata": true,
+  "NoNativeCollisionOrAuthorityFromVisualCap": true,
+  "NoOwnerShellOrArchiveMasterDuplication": true,
+  "NoPhysicsSupportOrSourceGeometryChanged": true,
+  "Pass": true,
+  "SourceOnly": true
+}

@@ -1,0 +1,147 @@
+{
+  "ActualFrameBottomVerticesGroundedWithinExactMeasuredSeat": 56,
+  "ActualNeutralSeatRaySamples": 198,
+  "ActualPrivateSourceBlendSHA256": "66ec199ee31d57e009950298268fda4bd62eacd3837301c5956e30f47e45ea59",
+  "ActualSourceNotNativeCommissioning": true,
+  "ExactActualF01SourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactThreeRawSourceProofSHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+  "FreshActualImportRows": [
+    {
+      "ActualImportedPBRValuesVerified": true,
+      "ActualTriangles": 220,
+      "FreshBlenderMaterialNames": [
+        "MuseumPearl",
+        "MuseumWarmIvory",
+        "MuseumOceanNavy",
+        "MuseumSculpturalBlue",
+        "MuseumAquaRibbon",
+        "MuseumPanoramaGlass"
+      ],
+      "FreshImportWorldBoundsXYZ": [
+        [
+          -12.635000228881836,
+          0.07999999821186066,
+          42.23824691772461
+        ],
+        [
+          12.635000228881836,
+          12.5,
+          43.76175308227539
+        ]
+      ],
+      "HistoricalReceiptId": "Portal:Entry:Frame",
+      "ImportedMesh": "HistoricalEntryFrame_F01SourceCandidate",
+      "MaxExactBoundResidual": 3.814697265625e-06,
+      "MeshSHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+      "RawMaterialNamesExactOrder": [
+        "MuseumPearl",
+        "MuseumWarmIvory",
+        "MuseumOceanNavy",
+        "MuseumSculpturalBlue",
+        "MuseumAquaRibbon",
+        "MuseumPanoramaGlass"
+      ]
+    },
+    {
+      "ActualImportedPBRValuesVerified": true,
+      "ActualTriangles": 76,
+      "FreshBlenderMaterialNames": [
+        "MuseumOceanNavy.001",
+        "MuseumSculpturalBlue.001",
+        "MuseumPortalGlass"
+      ],
+      "FreshImportWorldBoundsXYZ": [
+        [
+          8.38700008392334,
+          0.23000000417232513,
+          43.66550064086914
+        ],
+        [
+          12.36299991607666,
+          8.25999927520752,
+          43.731502532958984
+        ]
+      ],
+      "HistoricalReceiptId": "Portal:Entry:LeftDoorLeaf",
+      "ImportedMesh": "HistoricalEntryLeftDoorLeaf_F01SourceCandidate",
+      "MaxExactBoundResidual": 0.0,
+      "MeshSHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+      "RawMaterialNamesExactOrder": [
+        "MuseumOceanNavy",
+        "MuseumSculpturalBlue",
+        "MuseumPortalGlass"
+      ]
+    },
+    {
+      "ActualImportedPBRValuesVerified": true,
+      "ActualTriangles": 76,
+      "FreshBlenderMaterialNames": [
+        "MuseumOceanNavy.002",
+        "MuseumSculpturalBlue.002",
+        "MuseumPortalGlass.001"
+      ],
+      "FreshImportWorldBoundsXYZ": [
+        [
+          -12.36299991607666,
+          0.23000000417232513,
+          43.66550064086914
+        ],
+        [
+          -8.38700008392334,
+          8.25999927520752,
+          43.731502532958984
+        ]
+      ],
+      "HistoricalReceiptId": "Portal:Entry:RightDoorLeaf",
+      "ImportedMesh": "HistoricalEntryRightDoorLeaf_F01SourceCandidate",
+      "MaxExactBoundResidual": 0.0,
+      "MeshSHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb",
+      "RawMaterialNamesExactOrder": [
+        "MuseumOceanNavy",
+        "MuseumSculpturalBlue",
+        "MuseumPortalGlass"
+      ]
+    }
+  ],
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoPriorActualSourceFileChanged": true,
+  "Pass": true,
+  "SeatRows": [
+    {
+      "ActualFinishTopYRange": [
+        0.20000004768371582,
+        0.20000004768371582
+      ],
+      "ActualNeutralTopYRange": [
+        0.08000004291534424,
+        0.08000004291534424
+      ],
+      "ActualSampleCount": 99,
+      "ExactHistoricalFloorTileIdInPublic74": "StarterHall:Bay:02_02:FloorTile:03",
+      "FrameStructuralFootSeatY": 0.08,
+      "IntentionalMaximumPaidFinishRecessStuds": 0.12,
+      "LeafLowerRailClearanceAboveFinish": 0.03,
+      "NeutralSupportObject": "F01_F01_StarterHall_BUILD_WN_01_X-16_Z40_0_Support",
+      "OptionalOwnedFinishObject": "F01_F01_StarterHall_BUILD_WN_01_X-16_Z40_0_Finish"
+    },
+    {
+      "ActualFinishTopYRange": [
+        0.20000004768371582,
+        0.20000004768371582
+      ],
+      "ActualNeutralTopYRange": [
+        0.08000004291534424,
+        0.08000004291534424
+      ],
+      "ActualSampleCount": 99,
+      "ExactHistoricalFloorTileIdInPublic74": "StarterHall:Bay:02_02:FloorTile:04",
+      "FrameStructuralFootSeatY": 0.08,
+      "IntentionalMaximumPaidFinishRecessStuds": 0.12,
+      "LeafLowerRailClearanceAboveFinish": 0.03,
+      "NeutralSupportObject": "F01_F01_StarterHall_BUILD_EN_04_X8_Z40_0_Support",
+      "OptionalOwnedFinishObject": "F01_F01_StarterHall_BUILD_EN_04_X8_Z40_0_Finish"
+    }
+  ],
+  "SourceOnly": true
+}

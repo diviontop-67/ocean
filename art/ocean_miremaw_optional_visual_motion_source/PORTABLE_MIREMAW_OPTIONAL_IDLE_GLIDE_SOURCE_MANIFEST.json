@@ -1,0 +1,49 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "GameplayActivated": false,
+  "OriginalArtNotDuplicated": true,
+  "NoRuntimeStateBinding": true,
+  "Files": [
+    {
+      "RelativePath": "README.md",
+      "Bytes": 3254,
+      "SHA256": "be97c05f3a85bb65ebedf972b61988d78cadd2a15680fedc57e58e36eff1dcf2"
+    },
+    {
+      "RelativePath": "EXACT_MIREMAW_OPTIONAL_VISUAL_MOTION_APPEND_PATCH.json",
+      "Bytes": 309568,
+      "SHA256": "a996a6e54723d6e3b5cb0e75226499a3584cc985aae0a17c3d73121450f1848e"
+    },
+    {
+      "RelativePath": "apply_exact_visual_motion_append_patch.py",
+      "Bytes": 2093,
+      "SHA256": "463f2f32bbf677571a159b42f3af06d9a86811e5e62941762dad87bac9af7a7e"
+    },
+    {
+      "RelativePath": "build_and_verify_idle_glide.py",
+      "Bytes": 18523,
+      "SHA256": "e52d40d6cf6543b9b212e0408e75ee282c86821bcf3b086b2c30223f8e28f545"
+    },
+    {
+      "RelativePath": "fresh_blender_motion_reader.py",
+      "Bytes": 2322,
+      "SHA256": "b4d90a609680aaec0f470fe165c4ef429d6b427c0dc89063d9b5e3050462458d"
+    },
+    {
+      "RelativePath": "verify_fresh_blender_points.py",
+      "Bytes": 1569,
+      "SHA256": "9650793a5ca2285941c5592fd213c12f469024a9e8f8292a9ee190e28d3adc44"
+    },
+    {
+      "RelativePath": "reports/ACTUAL_MIREMAW_OPTIONAL_VISUAL_IDLE_GLIDE_PROOF.json",
+      "Bytes": 58860,
+      "SHA256": "6f379ffd1b53a7abca9867c7031251f8cc2cd73922db05b177c2da88a62d93c2"
+    },
+    {
+      "RelativePath": "reports/ACTUAL_FRESH_BLENDER_MIREMAW_OPTIONAL_MOTION_PARITY.json",
+      "Bytes": 4454,
+      "SHA256": "17deedbb16bb28a616d278f9871ff130aed7eff7f66756474a2e71354196b498"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "ActualRawRoleCount": 3,
+  "ActualSharedNearLOD1RawCount": 3,
+  "AllOriginal884RightsAnd10TankIdsRetained": true,
+  "AllThreeRemainHeldForActualNativePublicCommission": true,
+  "ExactActualV3InteriorSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactFiles": [
+    {
+      "Bytes": 606,
+      "RelativePath": "ACTUAL_CANONICAL_PUBLIC_ENTRY_RIGHTS_AND_EVIDENCE_NEGATIVES.json",
+      "SHA256": "993e441745574a6c64b7172cb339dd1277a6bbe178d7cbc1d2ac93dc6b04a44b"
+    },
+    {
+      "Bytes": 2440,
+      "RelativePath": "ACTUAL_ENTRY_HEADER_V3_EXACT_PREVIOUS_RAW_DELTA_AND_FULL_F01_HEIGHT_OVERLAP_PROOF.json",
+      "SHA256": "31d5c6a532baa081b1df43cfe3ac639332581c207d4aa980554380aa04717920"
+    },
+    {
+      "Bytes": 4727,
+      "RelativePath": "ACTUAL_F01_HISTORICAL_ENTRY_FRESH_IMPORT_NEUTRAL_FOOTING_AND_PAID_FINISH_PROOF.json",
+      "SHA256": "96de0f93b0a14f32421183aaddd374704f31f3704ff938c4f2295a27b02991a8"
+    },
+    {
+      "Bytes": 10338,
+      "RelativePath": "ACTUAL_HISTORICAL_ENTRY_THREE_ROLE_DERIVED_RAW_GEOMETRY_AND_ROUTE_CANDIDATE.json",
+      "SHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62"
+    },
+    {
+      "Bytes": 1151,
+      "RelativePath": "ACTUAL_HISTORICAL_PUBLIC_ENTRY_DORMANT_CANONICAL_BFS_AND_RIGHTS_ACCEPTANCE.json",
+      "SHA256": "058c7a17447bcd2a50a528dc4dd0e5e4c32e7761500070ca4d344dd34b4d0f31"
+    },
+    {
+      "Bytes": 25058,
+      "RelativePath": "DORMANT_F01_ENTRY_HISTORICAL_THRESHOLD_SIDE_RESERVATION_CANDIDATE.json",
+      "SHA256": "583209c30fd46aa8aa9376a193d4ed93248eb85a184e5d3a9a2897ed4b7a4f11"
+    },
+    {
+      "Bytes": 8902,
+      "RelativePath": "EXACT_PRIVATE_NATIVE_ENTRY_IMPORT_COMMISSIONING_HANDOFF.json",
+      "SHA256": "2006c74574f7a9d195b4271ebc9f04def47ac3346bd0810d0ce1ae65f5ebcf9f"
+    },
+    {
+      "Bytes": 14168,
+      "RelativePath": "HISTORICAL_PUBLIC_ENTRY_THREE_ROLE_DORMANT_RIGHTS_CANDIDATE.json",
+      "SHA256": "c53e8279923c48fb643a78640c92b0f586739103e25907f16b790d0039d6a814"
+    },
+    {
+      "Bytes": 2036,
+      "RelativePath": "INDEPENDENT_FINAL_V3_ENTRY_FULL_HEIGHT_ACTUAL_SOURCE_CLEARANCE_PROOF.json",
+      "SHA256": "959619ef9550afb1897083c99532bea44d53995ee19226ddb107c773eb6b0d4e"
+    },
+    {
+      "Bytes": 2637,
+      "RelativePath": "INDEPENDENT_FUTURE_HISTORICAL_ENTRY_THREE_ROLE_RAW_FOOTING_RIGHTS_GATE.json",
+      "SHA256": "3e5a83d3907d1d113692b9d00cada7898cdc0d9a358804b8724208d0a174efb7"
+    },
+    {
+      "Bytes": 4943,
+      "RelativePath": "README_ACTUAL_PUBLIC_ENTRY_SOURCE_ONLY.md",
+      "SHA256": "ebfd95af614e9856df787cd85b271b6815d18affb2358db658e357e86a72e4c5"
+    },
+    {
+      "Bytes": 14760,
+      "RelativePath": "raw/HistoricalEntry_Frame_F01_ParkedOpen_SharedNearLOD1.glb",
+      "SHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d"
+    },
+    {
+      "Bytes": 5672,
+      "RelativePath": "raw/HistoricalEntry_LeftDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+      "SHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78"
+    },
+    {
+      "Bytes": 5672,
+      "RelativePath": "raw/HistoricalEntry_RightDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+      "SHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb"
+    }
+  ],
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoForcedLayoutMigration": true,
+  "NoHistoricalSourceReplacement": true,
+  "NoNewPriceOrRights": true,
+  "ProposedDormantLayoutSHA256": "32c1ab492876dfa45959057800aa5097224316133e44c1e2fb7e9321f8327a35",
+  "Schema": "OwnerHistoricalPublicEntryThreeRolesPortableHeaderV3SourceOnly",
+  "SourceOnly": true
+}

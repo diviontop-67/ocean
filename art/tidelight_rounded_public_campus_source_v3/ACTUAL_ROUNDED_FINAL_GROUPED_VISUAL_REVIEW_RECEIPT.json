@@ -1,0 +1,19 @@
+{
+  "Schema": "ActualRoundedCampusFinalGroupedVisualReviewV1",
+  "ExactPhysicalMasterSHA256": "61751fb2345ce5262a0141d3955e7955adbfbd1c89d2451290ec85ce7c99425c",
+  "ExactVisualCapEditableSHA256": "8b59d8439dca18c93540ddd2617e533a892cacc07261ff16c15ac67f6c9b1255",
+  "ExactOriginalOwnerSharedExteriorSourceSHA256": "242cefd330f06acaba5559be289b49b39f060d4389f25f3655dfcc71725270cd",
+  "ActualRenderSHA256ByFile": {
+    "ROUNDED_RADIAL_CAMPUS_ACTUAL_OVERVIEW_FINAL_VISUAL.png": "eba07e20e2acfcb25b983a6e9d69b6032053715712441407ac99205f20105530",
+    "ROUNDED_RADIAL_CAMPUS_ACTUAL_STREET_FINAL_VISUAL.png": "04cbf8217c565ef785e53e2a369e8fb9bd82c30b8ad1a97566074de9cc2d02ea"
+  },
+  "ExactGroupedReviewSHA256": "18b904580e0fc9d934c5114767afd8d896ac8ce18f6563a55c4144e876e6e619",
+  "ExactActualRenderRecipeSHA256": "3a729fcfc10b4671fc8f6596717fb8694dde5dcc19e7c11591dcc97c2770302a",
+  "VisualQAActualSourceRenderInspected": {
+    "PriorCoplanarBlackArtifactRemoved": true,
+    "NaturalGreenTurfAndNeutralPavers": true,
+    "DistinctSixPlotClearSpace": true,
+    "ExactOwnerSourceUnmodified": true
+  },
+  "NoNativeOrCurrentWorldActivation": true
+}

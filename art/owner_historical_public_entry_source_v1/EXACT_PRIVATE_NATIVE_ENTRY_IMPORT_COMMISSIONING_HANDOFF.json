@@ -1,0 +1,264 @@
+{
+  "CandidateLayoutSHA256": "32c1ab492876dfa45959057800aa5097224316133e44c1e2fb7e9321f8327a35",
+  "ExactActualDerivedRawProofSHA256": "41e2d80f613bf8b67cbcf54ebd0559b7b4b91e4c7b83bc0e49e9befc16913e62",
+  "ExactActualSourceSHA256": "37e4882e305b4e22fcc6b2b025ddc81dc9d07cbb6ea5923468adf8798fd3635b",
+  "ExactDormantRightsCandidateSHA256": "c53e8279923c48fb643a78640c92b0f586739103e25907f16b790d0039d6a814",
+  "ExactFreshActualSeatProofSHA256": "96de0f93b0a14f32421183aaddd374704f31f3704ff938c4f2295a27b02991a8",
+  "ExactFullHeightCandidateAndPriorRawDeltaProofSHA256": "31d5c6a532baa081b1df43cfe3ac639332581c207d4aa980554380aa04717920",
+  "ExactIndependentFullHeightSceneProofSHA256": "959619ef9550afb1897083c99532bea44d53995ee19226ddb107c773eb6b0d4e",
+  "ExactIndependentPaidFinishGateSHA256": "3e5a83d3907d1d113692b9d00cada7898cdc0d9a358804b8724208d0a174efb7",
+  "ExactRemoteStackOriginProofSHA256": "3dd078c06e2aad42a25add6b88c73690ba0b2a2ebbb7856f8f15fb2044072d51",
+  "HoldActualNativePublicCommission": true,
+  "NativeGameplayActivated": false,
+  "NativeStudioVerified": false,
+  "NoMintedOrFabricatedNativeAssetIds": true,
+  "OriginalSourceOwnerExteriorSHA256": "522ef9d48e11d0ed820aad983e219045658522b574ed14c6b74b243bf7784215",
+  "ReadOnlyPrecheckBoundToleranceStuds": 0.035,
+  "Rows": [
+    {
+      "ActualSourceMaterialPrimitiveExtents": [
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            19.040000915527344,
+            2.3500003814697266,
+            0.24750041961669922
+          ],
+          "Material": "MuseumPearl"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            19.040000915527344,
+            8.170000076293945,
+            1.4685000777244568
+          ],
+          "Material": "MuseumWarmIvory"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            25.270000457763672,
+            9.25,
+            1.5235003232955933
+          ],
+          "Material": "MuseumOceanNavy"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            25.270000457763672,
+            0.8199996948242188,
+            1.0284994542598724
+          ],
+          "Material": "MuseumSculpturalBlue"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            25.270000457763672,
+            8.519999504089355,
+            1.5235003232955933
+          ],
+          "Material": "MuseumAquaRibbon"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            16.600000381469727,
+            2.3500003814697266,
+            0.24750041961669922
+          ],
+          "Material": "MuseumPanoramaGlass"
+        }
+      ],
+      "CandidatePlot02OriginXYZ": [
+        2048,
+        64,
+        1024
+      ],
+      "ExpectedLocalBoundsXYZ": [
+        [
+          -12.635000228881836,
+          0.07999999821186066,
+          42.238250732421875
+        ],
+        [
+          12.635000228881836,
+          12.5,
+          43.761749267578125
+        ]
+      ],
+      "ExpectedWorldBoundsXYZ": [
+        [
+          2035.3649997711182,
+          64.07999999821186,
+          1066.2382507324219
+        ],
+        [
+          2060.635000228882,
+          76.5,
+          1067.7617492675781
+        ]
+      ],
+      "HistoricalReceiptId": "Portal:Entry:Frame",
+      "NativeImportReceipts": null,
+      "NativeMeshAssetIds": null,
+      "RawSHA256": "ba5485c4a334a0b1b627477f5077019f8f717d523f567ee3c7472650d6ee304d",
+      "SourceActualTriangles": 220,
+      "SourceFile": "raw/HistoricalEntry_Frame_F01_ParkedOpen_SharedNearLOD1.glb",
+      "SourceLocalPivotXYZ": [
+        0,
+        0.08,
+        43.0
+      ],
+      "SourceYawDegrees": 180,
+      "StagedModelName": "Portal_Entry_Frame"
+    },
+    {
+      "ActualSourceMaterialPrimitiveExtents": [
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            3.9759998321533203,
+            8.029999732971191,
+            0.06600379943847656
+          ],
+          "Material": "MuseumOceanNavy"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            3.8359999656677246,
+            0.9500000178813934,
+            0.06600379943847656
+          ],
+          "Material": "MuseumSculpturalBlue"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            3.8359999656677246,
+            6.609999775886536,
+            0.06600379943847656
+          ],
+          "Material": "MuseumPortalGlass"
+        }
+      ],
+      "CandidatePlot02OriginXYZ": [
+        2048,
+        64,
+        1024
+      ],
+      "ExpectedLocalBoundsXYZ": [
+        [
+          8.38700008392334,
+          0.23000000417232513,
+          43.66550064086914
+        ],
+        [
+          12.36299991607666,
+          8.25999927520752,
+          43.731502532958984
+        ]
+      ],
+      "ExpectedWorldBoundsXYZ": [
+        [
+          2056.3870000839233,
+          64.23000000417233,
+          1067.6655006408691
+        ],
+        [
+          2060.3629999160767,
+          72.25999927520752,
+          1067.731502532959
+        ]
+      ],
+      "HistoricalReceiptId": "Portal:Entry:LeftDoorLeaf",
+      "NativeImportReceipts": null,
+      "NativeMeshAssetIds": null,
+      "RawSHA256": "10c53da4aa122c21de0632fdd26ccd98202c2422071b7a709cb690f76108ed78",
+      "SourceActualTriangles": 76,
+      "SourceFile": "raw/HistoricalEntry_LeftDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+      "SourceLocalPivotXYZ": [
+        10.375,
+        0.23,
+        43.6985
+      ],
+      "SourceYawDegrees": 180,
+      "StagedModelName": "Portal_Entry_LeftDoorLeaf"
+    },
+    {
+      "ActualSourceMaterialPrimitiveExtents": [
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            3.9759998321533203,
+            8.029999732971191,
+            0.06600379943847656
+          ],
+          "Material": "MuseumOceanNavy"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            3.8359999656677246,
+            0.9500000178813934,
+            0.06600379943847656
+          ],
+          "Material": "MuseumSculpturalBlue"
+        },
+        {
+          "ActualSourceLocalExtentsXYZ": [
+            3.8359999656677246,
+            6.609999775886536,
+            0.06600379943847656
+          ],
+          "Material": "MuseumPortalGlass"
+        }
+      ],
+      "CandidatePlot02OriginXYZ": [
+        2048,
+        64,
+        1024
+      ],
+      "ExpectedLocalBoundsXYZ": [
+        [
+          -12.36299991607666,
+          0.23000000417232513,
+          43.66550064086914
+        ],
+        [
+          -8.38700008392334,
+          8.25999927520752,
+          43.731502532958984
+        ]
+      ],
+      "ExpectedWorldBoundsXYZ": [
+        [
+          2035.6370000839233,
+          64.23000000417233,
+          1067.6655006408691
+        ],
+        [
+          2039.6129999160767,
+          72.25999927520752,
+          1067.731502532959
+        ]
+      ],
+      "HistoricalReceiptId": "Portal:Entry:RightDoorLeaf",
+      "NativeImportReceipts": null,
+      "NativeMeshAssetIds": null,
+      "RawSHA256": "66034087a2ec480f810a6abda4a8a1c5f5d8d39b587bb9162b7de1e1d8cc42cb",
+      "SourceActualTriangles": 76,
+      "SourceFile": "raw/HistoricalEntry_RightDoorLeaf_F01_ParkedOpen_SharedNearLOD1.glb",
+      "SourceLocalPivotXYZ": [
+        -10.375,
+        0.23,
+        43.6985
+      ],
+      "SourceYawDegrees": 180,
+      "StagedModelName": "Portal_Entry_RightDoorLeaf"
+    }
+  ],
+  "Schema": "PrivateReadOnlyHistoricalEntryActualVisualSourceHeaderV3ImportHandoff",
+  "Scope": "One exact inactive candidate on actual private F01 remote Plot02 origin; not in published place, no gameplay authority",
+  "StagingRoot": "ServerStorage.StagedHistoricalPublicEntryCandidate",
+  "Warnings": [
+    "V3 only. Ignore older Entry import manifests or commands (frame 282503a2\u2026 or c8bac8cb\u2026). Verify these exact raws, receipt identities and measured bounds in a separate unpublished local copy. No older precheck verifies this revision.",
+    "Do not load or publish into current live place. Do not activate the staged source.",
+    "Import exactly each original derivative raw separately with actual owner-authorized native import receipts; no guessed IDs. Name three staged Models as specified and retain local source pose relative to exact test origin.",
+    "Preserve actual separate source roles and geometry; Anchored true; CanCollide/CanTouch/CanQuery false; no scripts, remote, seat, guard or door mechanism.",
+    "The read-only native precheck can inspect observed IDs and extents, not independently validate binary GLB identity. Preserve actual external import receipt with raw SHA and native asset IDs plus actual view/readback in Studio.",
+    "Native public commissioning needs current authoritative actual owner/plot/generation/revision/source/layout and real effective paid rights, complete actual74 installed map, and measured safe real public route; a source candidate/precheck does not satisfy native Door.Entry."
+  ]
+}

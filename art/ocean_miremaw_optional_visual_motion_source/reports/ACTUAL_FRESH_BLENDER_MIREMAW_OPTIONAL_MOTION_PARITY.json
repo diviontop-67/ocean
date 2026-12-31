@@ -1,0 +1,167 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "BlenderVersion": "4.3.2",
+  "Rows": [
+    {
+      "Tier": "Near",
+      "DerivativeSHA256": "088e85b11af5d765f0559582d3f8cc30981a2ea43ae2bcca6bb9e0d7bcccf419",
+      "Bones": 18,
+      "ActualMeshes": [
+        {
+          "Name": "Creature_Miremaw_A_Body",
+          "Vertices": 2740,
+          "Triangles": 5328
+        },
+        {
+          "Name": "Creature_Miremaw_A_Details",
+          "Vertices": 15179,
+          "Triangles": 11956
+        }
+      ],
+      "AllActualImportedActionsCount": 9,
+      "SelectedOptionalActions": [
+        {
+          "ActionName": "Creature_Miremaw_A_VisualIdleHover_Creature_Miremaw_A_Rig",
+          "ActualFrames": [
+            0,
+            36,
+            72,
+            108,
+            144
+          ],
+          "ActualFrameRange": [
+            0.0,
+            144.0
+          ],
+          "MaxActualBlenderSkinnedVertexPositionErrorStud": 9.507244745749192e-06,
+          "TotalComparedVertexPositions": 89595
+        },
+        {
+          "ActionName": "Creature_Miremaw_A_VisualSlowGlide_Creature_Miremaw_A_Rig",
+          "ActualFrames": [
+            0,
+            27,
+            54,
+            81,
+            108
+          ],
+          "ActualFrameRange": [
+            0.0,
+            108.0
+          ],
+          "MaxActualBlenderSkinnedVertexPositionErrorStud": 8.414500644831448e-06,
+          "TotalComparedVertexPositions": 89595
+        }
+      ]
+    },
+    {
+      "Tier": "LOD1",
+      "DerivativeSHA256": "899c0568c0e6ef0915a6a28c3ea511dd2e58fa521c1a268949ec18d1bd48b4e8",
+      "Bones": 18,
+      "ActualMeshes": [
+        {
+          "Name": "Creature_Miremaw_A_LOD1_Body",
+          "Vertices": 1227,
+          "Triangles": 2352
+        },
+        {
+          "Name": "Creature_Miremaw_A_LOD1_Details",
+          "Vertices": 9906,
+          "Triangles": 6818
+        }
+      ],
+      "AllActualImportedActionsCount": 9,
+      "SelectedOptionalActions": [
+        {
+          "ActionName": "Creature_Miremaw_A_VisualIdleHover_Creature_Miremaw_A_Rig",
+          "ActualFrames": [
+            0,
+            36,
+            72,
+            108,
+            144
+          ],
+          "ActualFrameRange": [
+            0.0,
+            144.0
+          ],
+          "MaxActualBlenderSkinnedVertexPositionErrorStud": 8.33985019251549e-06,
+          "TotalComparedVertexPositions": 55665
+        },
+        {
+          "ActionName": "Creature_Miremaw_A_VisualSlowGlide_Creature_Miremaw_A_Rig",
+          "ActualFrames": [
+            0,
+            27,
+            54,
+            81,
+            108
+          ],
+          "ActualFrameRange": [
+            0.0,
+            108.0
+          ],
+          "MaxActualBlenderSkinnedVertexPositionErrorStud": 8.419052702583176e-06,
+          "TotalComparedVertexPositions": 55665
+        }
+      ]
+    },
+    {
+      "Tier": "LOD2",
+      "DerivativeSHA256": "0263f0574532d7e394906f1d105cb6e9aef1b6af83b4d38bf89dd02d9df1de9b",
+      "Bones": 18,
+      "ActualMeshes": [
+        {
+          "Name": "Creature_Miremaw_A_LOD2_Body",
+          "Vertices": 563,
+          "Triangles": 1056
+        },
+        {
+          "Name": "Creature_Miremaw_A_LOD2_Details",
+          "Vertices": 4056,
+          "Triangles": 2830
+        }
+      ],
+      "AllActualImportedActionsCount": 9,
+      "SelectedOptionalActions": [
+        {
+          "ActionName": "Creature_Miremaw_A_VisualIdleHover_Creature_Miremaw_A_Rig",
+          "ActualFrames": [
+            0,
+            36,
+            72,
+            108,
+            144
+          ],
+          "ActualFrameRange": [
+            0.0,
+            144.0
+          ],
+          "MaxActualBlenderSkinnedVertexPositionErrorStud": 8.33985019251549e-06,
+          "TotalComparedVertexPositions": 23095
+        },
+        {
+          "ActionName": "Creature_Miremaw_A_VisualSlowGlide_Creature_Miremaw_A_Rig",
+          "ActualFrames": [
+            0,
+            27,
+            54,
+            81,
+            108
+          ],
+          "ActualFrameRange": [
+            0.0,
+            108.0
+          ],
+          "MaxActualBlenderSkinnedVertexPositionErrorStud": 9.23104255705193e-06,
+          "TotalComparedVertexPositions": 23095
+        }
+      ]
+    }
+  ],
+  "OriginalMeshAndRigPoseParity": true,
+  "GameplayActivated": false,
+  "TotalActualComparedVertexPositions": 336710,
+  "MaxActualVertexDeviationStud": 9.507244745749192e-06
+}
