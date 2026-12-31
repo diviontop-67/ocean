@@ -123,9 +123,19 @@ end
 function Surface:_pickActive(cp,now)
  local grid=math.floor(cp.X/18)..":"..math.floor(cp.Z/18)
  if not self.tileDirty and self.tileGrid==grid and now<(self.tileNext or 0)then return end
+ local sameHorizontalPosition=not self.tileDirty and self.tilePickX==cp.X and self.tilePickZ==cp.Z
  self.tileDirty=false;self.tileGrid=grid;self.tileNext=now+.38
- local all={}
- for _,e in ipairs(self.tileList)do local _,_,d2=Optics.NearestXZ(e.Vertices,cp.X,cp.Z);if d2 then all[#all+1]={Tile=e,D=d2}end;e.Active=false end
+ -- Preserve the old cadence's next deadline even when its exact polygon
+ -- distances cannot have changed. Camera yaw/height, viewport and idle
+ -- time do not change the horizontal nearest set.
+ if sameHorizontalPosition then return end
+ self.tilePickX=cp.X;self.tilePickZ=cp.Z
+ local all=self.tileRankScratch or {};self.tileRankScratch=all;table.clear(all)
+ for _,e in ipairs(self.tileList)do
+  local _,_,d2=Optics.NearestXZ(e.Vertices,cp.X,cp.Z)
+  if d2 then local row=e.RankScratch or {};e.RankScratch=row;row.Tile=e;row.D=d2;all[#all+1]=row end
+  e.Active=false
+ end
  for _,tile in ipairs(self.tileList)do if tile.Radial and tile.HighlightWanted then
   local d=math.sqrt((tile.Center.X-cp.X)^2+(tile.Center.Z-cp.Z)^2)
   local a=math.clamp(((self.highlightEnd or 138)-d)/math.max(1,(self.highlightEnd or 138)-(self.highlightStart or 100)),0,1)
@@ -134,6 +144,7 @@ function Surface:_pickActive(cp,now)
  table.sort(all,function(a,b)return a.D<b.D or a.D==b.D and a.Tile.Name<b.Tile.Name end)
  local quota=self.mobile and 7 or 12
  for i=1,math.min(quota,#all)do all[i].Tile.Active=true end
+ table.clear(all)
 end
 function Surface:_animateTile(tile,record,phase,profile,storm,advance)
  local original=self.surfaceOriginal[tile.Part]
@@ -358,7 +369,9 @@ function Surface:_art(key,scale)
  end
  softAlpha(entry,1);return entry
 end
-function Surface:_crests(cp,region,now,desc,localStorm,reduced,view)
+local function readVrEnabled()return game:GetService("VRService").VREnabled end
+function Surface:_crests(cp,region,now,desc,localStorm,reduced,view,camera)
+ local captured=view~=nil or camera==nil
 	local near=region~=nil and cp.Y>=-14 and cp.Y<40
 	if not near then for _,e in pairs(self.crests) do softAlpha(e,1) end;return end
  if reduced==nil then reduced=self.reducedMotion()==true end
@@ -405,6 +418,12 @@ function Surface:_crests(cp,region,now,desc,localStorm,reduced,view)
        -- Optional crest animation alone may sleep. The full old and new
        -- swept spheres must be outside the SAME padded plane, and near
        -- turns/waves always update; no object is hidden by camera angle.
+       -- A missing previous sphere cannot sleep regardless of camera.
+       -- Capture live frustum parameters once only if an actual retained
+       -- crest can use them; no VR/viewport work for empty/hidden pools.
+       if not captured and radius and e.LastPivotPosition and e.LastRadius then
+        local ok,vr=pcall(readVrEnabled);view=Frustum.Capture(camera,if ok then vr else nil);captured=true
+       end
        if not Frustum.CanSleep(view,cf.Position,radius,e.LastPivotPosition,e.LastRadius,24)then
         if e.LastStormScale~=step then e.Model:ScaleTo(e.Scale*step);e.LastStormScale=step end
         e.Model:PivotTo(cf);e.LastPivotPosition=cf.Position;e.LastRadius=radius
@@ -484,6 +503,9 @@ function Surface:OnEventCue(kind,phase,position,eventId)
 	-- event X/Z waterline. No fabricated hit or damage.
 	return self:Splash(position,kind=="Whirlpool" and 3.4 or 2.1,"SurfaceEvent:"..tostring(eventId))
 end
+local function profileAt(profiles,lookY,level,underwater)
+ local p=profiles[level];if not p then p=Optics.SurfaceProfile(lookY,level,underwater);profiles[level]=p end;return p
+end
 function Surface:Update(dt)
 	local camera=self.cameraProvider()
  if not camera then
@@ -497,10 +519,8 @@ function Surface:Update(dt)
  local now=self.now();local cp=camera.CFrame.Position;local region=Optics.CameraRegion(Config,cp)
  local desc=self.eventProvider();local storm=Rules.SurfaceStorm(desc,now,cp,region and region.Id or nil)
  local reduced=self.reducedMotion()==true;local phase=self:_phase(now,reduced);self:_pickActive(cp,now)
- local lookY=camera.CFrame.LookVector.Y;local underwater=cp.Y<0;local profiles={}
- local function profileAt(level)
-  local p=profiles[level];if not p then p=Optics.SurfaceProfile(lookY,level,underwater);profiles[level]=p end;return p
- end
+ local lookY=camera.CFrame.LookVector.Y;local underwater=cp.Y<0
+ local profiles=self.profileScratch or {};self.profileScratch=profiles;table.clear(profiles)
  -- Weather is spatial, not camera-global. Cache tile coverage at bounded
  -- cadence, never scan geometry for every Texture property write.
  local stormKey=desc and tostring(desc.EventId)..":"..tostring(desc.Phase)..":"..tostring(desc.Revision)or "None"
@@ -508,7 +528,7 @@ function Surface:Update(dt)
  if recalc then self.tileStormKey=stormKey;self.tileStormNext=now+.25;self.tileStormList=self.tileList end
  -- 7/12 nearest animated tiles + 2/4 far tiles per visual tick, bounded
  -- regardless of total world extent. Far calm base remains visible.
- local farBudget=self.mobile and 2 or 4;local total=#self.tileList;local farSet={}
+ local farBudget=self.mobile and 2 or 4;local total=#self.tileList;local farSet=self.farSetScratch or {};self.farSetScratch=farSet;table.clear(farSet)
  if total>0 then
   self.farCursor=(self.farCursor or 0)%total
   for j=1,math.min(farBudget,total)do local idx=(self.farCursor+j-1)%total+1;farSet[self.tileList[idx]]=true end
@@ -526,13 +546,12 @@ function Surface:Update(dt)
   -- Exact event fade/tint immediately updates affected tiles. Otherwise
   -- stable far tiles skip all native property reads/writes until due.
   if advance or levelDirty or tile.HighlightDirty then
-   self:_animateTile(tile,self.textures[tile.Part],phase,profileAt(level),level,advance);tile.Initialized=true;tile.HighlightDirty=false
+   self:_animateTile(tile,self.textures[tile.Part],phase,profileAt(profiles,lookY,level,underwater),level,advance);tile.Initialized=true;tile.HighlightDirty=false
   end
  end end
 	self:_shore(cp,now,storm,reduced,desc);self:_stormShelf(cp,region,now,desc,storm)
- local vrOK,vr=pcall(function()return game:GetService("VRService").VREnabled end)
- local view=Frustum.Capture(camera,if vrOK then vr else nil)
-	self:_crests(cp,region,now,desc,storm,reduced,view);self:_eventSwirl(desc,now,cp);self:_lightning(desc,now,cp,region,reduced)
+ table.clear(farSet);table.clear(profiles)
+ self:_crests(cp,region,now,desc,storm,reduced,nil,camera);self:_eventSwirl(desc,now,cp);self:_lightning(desc,now,cp,region,reduced)
 	for i=#self.splashes,1,-1 do
 		local e=self.splashes[i];local f=(now-e.Born)/e.Duration
 		if f>=1 then e.Model:Destroy();table.remove(self.splashes,i)
@@ -551,7 +570,7 @@ function Surface:Stop()
 	if self.connection then self.connection:Disconnect();self.connection=nil end
 	self:_hideLocalWater();self.surfaceOriginal={};self.shorePool={};self.shoreCandidates=nil;self.shoreGrid=nil;self.shoreNext=nil;self.shelf=nil
 	for _,record in pairs(self.textures) do for _,tex in ipairs(record) do tex:Destroy() end end
-	self.textures={};self.tiles={};self.tileList={};self.tileDirty=true;self.tileGrid=nil;self.tileNext=nil;self.tileStormKey=nil;self.tileStormNext=nil;self.tileStormList=nil;self.phase=nil;self.farCursor=nil;self.highlightStart=nil;self.highlightEnd=nil;self.crests={};self.crestRetry={};self.splashes={};self.lightning={};self.seen={};self.swirl=nil;self.swirlEventId=nil;self.swirlRetryAt=0;self.scan=1.3;self.last=.1;self.CameraHidden=false
+	self.textures={};self.tiles={};self.tileList={};self.tileDirty=true;self.tileGrid=nil;self.tileNext=nil;self.tilePickX=nil;self.tilePickZ=nil;self.tileRankScratch=nil;self.profileScratch=nil;self.farSetScratch=nil;self.tileStormKey=nil;self.tileStormNext=nil;self.tileStormList=nil;self.phase=nil;self.farCursor=nil;self.highlightStart=nil;self.highlightEnd=nil;self.crests={};self.crestRetry={};self.splashes={};self.lightning={};self.seen={};self.swirl=nil;self.swirlEventId=nil;self.swirlRetryAt=0;self.scan=1.3;self.last=.1;self.CameraHidden=false
 	if self.root then self.root:Destroy();self.root=nil end
 end
 return Surface

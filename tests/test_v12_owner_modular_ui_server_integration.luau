@@ -11,7 +11,7 @@ local Server=require('../src/aquarium/OwnerAquariumDesignServerProjection')
 local Data=require('../src/aquarium/OwnerAquariumModularLayoutData')
 local Rules=require('../src/overhaul_ui/OverhaulAquariumDesignRules')
 local loader=assert(loadstring(fs.readFile('src/overhaul_ui/OverhaulAquariumDesignController.luau')))
-local env:{[string]:any}={script={Parent={OverhaulAquariumDesignRules='Rules'}},require=function(name)assert(name=='Rules');return Rules end}
+local env:{[string]:any}={task={delay=function(seconds,callback)assert(seconds==12 and type(callback)=="function")end},script={Parent={OverhaulAquariumDesignRules='Rules'}},require=function(name)assert(name=='Rules');return Rules end}
 local dynamicEnvironment:any=setmetatable(env,{__index=getfenv()});setfenv(loader,dynamicEnvironment);local Controller=loader()
 local n=0;local function ck(v,label)n+=1;assert(v,label or('check '..n))end
 local function eq(a,b,l)ck(a==b,(l or'')..' expected '..tostring(b)..' got '..tostring(a))end

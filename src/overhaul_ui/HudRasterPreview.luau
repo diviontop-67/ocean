@@ -15,12 +15,25 @@ local function hex(b)
  for i=0,buffer.len(b)-1 do out[i+1]=string.format("%02x",buffer.readu8(b,i))end
  return table.concat(out)
 end
-local function destroy(o)if o then pcall(function()o:Destroy()end)end end
+local function destroyInstance(o)o:Destroy()end
+local function destroy(o)if o then pcall(destroyInstance,o)end end
+local function sameParent(o,parent)return o.Parent==parent end
 local function parentIs(o,parent)
- local ok,val=pcall(function()return o.Parent==parent end);return ok and val
+ local ok,val=pcall(sameParent,o,parent);return ok and val
 end
-local function isAttached(p)
- local ok,yes=pcall(function()return p:IsA("GuiObject")and p.Parent~=nil end);return ok and yes
+local function attachedUnchecked(parent,scope)
+ return parent:IsA("GuiObject")and parent.Parent~=nil
+  and (not scope or (scope.Parent~=nil and parent:IsDescendantOf(scope)))
+end
+local function bindingAlive(parent,b,scope)
+ return attachedUnchecked(parent,scope)and b.Label.Parent==parent and b.Page.Ready
+end
+local function imageLoaded(label)return label.IsLoaded end
+local function setVisible(node,visible)node.Visible=visible end
+local function hideRaster(label)label.ImageTransparency=1 end
+local function applyEnabled(label,enabled)
+ label.ImageColor3=enabled and Color3.new(1,1,1)or Color3.fromRGB(155,171,186)
+ label.ImageTransparency=enabled and 0 or .20
 end
 -- Fixed lazy module dispatch. Never resolve arbitrary network/user names.
 local function privateQaData(name)
@@ -81,10 +94,7 @@ end
 -- source PNG hash and dimensions are importer attestation metadata, not a
 -- claim that this client re-downloads or hashes arbitrary external assets.
 function P:_attached(parent)
- if not isAttached(parent)then return false end
- if not self.Scope then return true end
- local ok,inside=pcall(function()return self.Scope.Parent~=nil and parent:IsDescendantOf(self.Scope)end)
- return ok and inside
+ local ok,inside=pcall(attachedUnchecked,parent,self.Scope);return ok and inside
 end
 function P:_verifiedStatic(i)
  if not self.TemplatesProvider then return nil end
@@ -168,7 +178,7 @@ function P:_page(i)
  return self:_dynamic(i)
 end
 local function restoreFallback(b)
- for node,visible in pairs(b.Saved)do if parentIs(node,b.Parent)then pcall(function()node.Visible=visible end)end end
+ for node,visible in pairs(b.Saved)do if parentIs(node,b.Parent)then pcall(setVisible,node,visible)end end
  b.Saved={}
 end
 function P:_release(parent,block)
@@ -188,10 +198,7 @@ function P:SetEnabled(parent,enabled)
  local b=self.Bindings[parent];if not b then return false end
  enabled=enabled~=false;b.Enabled=enabled
  if b.Ready and b.AppliedEnabled~=enabled then
-  local ok=pcall(function()
-   b.Label.ImageColor3=enabled and Color3.new(1,1,1)or Color3.fromRGB(155,171,186)
-   b.Label.ImageTransparency=enabled and 0 or .20
-  end)
+  local ok=pcall(applyEnabled,b.Label,enabled)
   if not ok then self:_release(parent,true);return false end
   b.AppliedEnabled=enabled
  end
@@ -205,13 +212,14 @@ local function hideFallback(b)
   end
  end
 end
+local function commitFallback(self,b)
+ hideFallback(b)
+ b.Ready=true
+ assert(self:SetEnabled(b.Parent,b.Enabled))
+end
 function P:_commit(b)
  if b.Ready or not b.Label.IsLoaded or not b.Page.Ready then return false end
- local ok=pcall(function()
-  hideFallback(b)
-  b.Ready=true
-  assert(self:SetEnabled(b.Parent,b.Enabled))
- end)
+ local ok=pcall(commitFallback,self,b)
  if not ok then self:_release(b.Parent,true);return false end
  return true
 end
@@ -242,7 +250,7 @@ function P:_bind(parent,desired)
  if not ok then destroy(label);self.Blocked[parent]={Key=desired.Key,Page=page};return false end
  local b={Parent=parent,Key=desired.Key,Label=label,Page=page,Saved={},Enabled=desired.Enabled,Ready=false,Deadline=self.Now()+LOAD_TIMEOUT}
  self.Bindings[parent]=b;self.Count+=1
- local good=pcall(function()self:_commit(b)end)
+ local good=pcall(P._commit,self,b)
  if not good then self:_release(parent,true);return false end
  return self.Bindings[parent]~=nil
 end
@@ -257,29 +265,34 @@ function P:Draw(parent,key,enabled)
  d.Key=key;d.Row=row;d.Enabled=enabled~=false
  return self:_bind(parent,d)
 end
+local function removal(rows,parent,block)
+ rows=rows or {};rows[#rows+1]={Parent=parent,Block=block};return rows
+end
 function P:Update()
  if self.Stopped or not self.Enabled then return end
- local now=self.Now();local scanned=self:_syncStatic(now);local remove={}
+ local now=self.Now();local scanned=self:_syncStatic(now);local remove=nil
  for parent,b in pairs(self.Bindings)do
-  local ok,alive=pcall(function()return self:_attached(parent)and b.Label.Parent==parent and b.Page.Ready end)
-  if not ok or not alive then remove[#remove+1]={Parent=parent,Block=false}
+  -- The whole attachment/readiness qualification stays protected; stable
+  -- functions and arguments replace per-binding closures and nested pcalls.
+  local ok,alive=pcall(bindingAlive,parent,b,self.Scope)
+  if not ok or not alive then remove=removal(remove,parent,false)
   elseif not b.Ready then
-   local good=pcall(function()self:_commit(b)end)
-   if not good or not b.Ready and now>=b.Deadline then remove[#remove+1]={Parent=parent,Block=true}end
+   local good=pcall(P._commit,self,b)
+   if not good or not b.Ready and now>=b.Deadline then remove=removal(remove,parent,true)end
   else
-   local good,loaded=pcall(function()return b.Label.IsLoaded end)
-   if not good then remove[#remove+1]={Parent=parent,Block=true}
+   local good,loaded=pcall(imageLoaded,b.Label)
+   if not good then remove=removal(remove,parent,true)
    elseif not loaded then
     -- A previously verified image may transiently lose residency. Restore
     -- exact original visuals, keep one label, and allow the bounded normal
     -- load deadline to recover; persistent failures still block this page.
     restoreFallback(b);b.Ready=false;b.AppliedEnabled=nil;b.Deadline=now+LOAD_TIMEOUT
-    local hidden=pcall(function()b.Label.ImageTransparency=1 end)
-    if not hidden then remove[#remove+1]={Parent=parent,Block=true}end
+    local hidden=pcall(hideRaster,b.Label)
+    if not hidden then remove=removal(remove,parent,true)end
    end
   end
  end
- for _,r in ipairs(remove)do self:_release(r.Parent,r.Block)end
+ if remove then for _,r in ipairs(remove)do self:_release(r.Parent,r.Block)end end
  -- Missing/late verified source has zero image work. Rebind a bounded
  -- eligible set only on the existing slow source scan, not every frame.
  if scanned then

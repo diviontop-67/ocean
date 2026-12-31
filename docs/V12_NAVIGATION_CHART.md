@@ -83,22 +83,24 @@ Roblox docs: [GuiBase2d](https://create.roblox.com/docs/reference/engine/classes
 [interactive UI](https://create.roblox.com/docs/tutorials/use-case-tutorials/ui/interactive-ui).
 
 ## Actual verification
-- `tests/test_v12_ui_map_rules.luau`: 11,157 checks; precise roundtrip,
+Source-fixture counts independently rerun on the verified V1.2 audit checkpoint 8aa25a9e651630c1492b22dc92bd9723620894ae. These are not native Studio results.
+
+- `tests/test_v12_ui_map_rules.luau`: 31,022 checks; precise roundtrip,
   viewport/inset/letterbox, heading, source island/region geometry,
   accepted surveys/event state, actual frame/port/dock/gate/floor validation, 59 exact authored scenery sites/no private marker or boss locations, ≤56 contour segments/zone, six correct rotated permanent room footprints, mini terrain subset and actual frame access.
-- `tests/test_v12_ui_map_view.luau`: 83 checks, production UI source/theme
+- `tests/test_v12_ui_map_view.luau`: 316 checks, production UI source/theme
   through strict event/absolute-size fixture; actual touch/mouse nonzero
   inset, raw vs GUI coordinate paths, gamepad cursor, drag rejection, actual
   three-stage route, pending/tutorial/session states, same-pin double gesture,
   expedition and unrelated-route rejection, fractional native offset guard,
   actual 632×312 and 640×360 landscape body, responsive modal-derived layout,
-  stable tree and teardown. Also verifies actual 844×390 and 720×320 safe layout, tiny detail fade, exact 720×320 touch projection, compact route status, real accepted salinity lock, no bogus dual-cert lock. Source fixture creates 1,079 full-chart descendants (≤1,120 enforced) and 284 mini descendants (≤310 enforced). Atlas calculation executes once on view creation; no density/contour work or instance allocation during ordinary updates. Tiny chart suppresses fine terrain glyphs/hachures and shrinks noninteractive markers; actual route, gate, position, waypoint, event remain. Hidden widget has no ongoing geometry rebuild.
+  stable tree and teardown. Also verifies actual 844×390 and 720×320 safe layout, tiny detail fade, exact 720×320 touch projection, compact route status, real accepted salinity lock, no bogus dual-cert lock. Source fixture creates 836 full-chart descendants (≤1,120 enforced); compact mode reports five root children (≤310 recursive descendants enforced). Canonical repeated chart opens reuse exact geography by configuration version and mode; noncanonical mutable preview configurations are not part of that cache. No density/contour work or instance allocation during ordinary updates. Tiny chart suppresses fine terrain glyphs/hachures and shrinks noninteractive markers; actual route, gate, position, waypoint, event remain. Hidden widget has no ongoing geometry rebuild.
 - Preview generation:
   `lune run tests/test_v12_ui_map_view.luau /tmp/chart_fixture.json`
   then `python tools/overhaul_ui_fixture/render_map_view_fixture.py
   --fixture /tmp/chart_fixture.json --out /tmp/chart_preview`.
   Raster of actual serialized widget tree and actual source world geometry,
-  desktop/mobile/844×390 and 720×320 landscape/mini/clean chart using actual Layout.modal body sizes. All 32 source-tree scaled-label measurements fit their explicit text constraints (local substitute font).
+  desktop/mobile/844×390 and 720×320 landscape/mini/clean chart using actual Layout.modal body sizes. The original source-raster record reported 32 source-tree scaled-label measurements fitting their explicit text constraints (local substitute font); this audit reran the source fixtures, not the earlier raster preview.
   Local font substitute used in renderer. No fake
   screen image or native Roblox screenshot. Real Studio native input
   behavior, actual screen notch/topbar behavior, gamepad navigation and

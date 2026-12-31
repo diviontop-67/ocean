@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "source_commit": "8aa25a9e651630c1492b22dc92bd9723620894ae",
+  "source_tree": "a665b8720366e828144c0ed3ff02620692120284",
+  "analyzer_version": "1.70.1",
+  "definitions_sha256": "2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080",
+  "previous_reviewed_baseline_sha256": "39a6ea7f55d4dfeee0d8ac84cb55e01e21a671838bd7a9c6f9540f5f3b691a27",
+  "raw_measurement_log_sha256": {
+    "luau_fixture.log": "a18c6e7221aa0b110df2cd0b8b9b3e4ab8cc3c464b23fa7e9a56c023116c75a9",
+    "luau_production.log": "b3c03c31a8d736ddf151814f314ca836cdf29a8c7fe855edb3f5d482c4f1eb54"
+  },
+  "fixture_blocking_sites": [
+    {
+      "file": "tests/helpers/CompleteCaptureChallenge.luau",
+      "category": "TypeError",
+      "message": "Type \"CHALLENGE\" cannot be compared with \"RETRIEVING\"",
+      "site": "29e81557fbb640cd54db5f53dfcaf5f89d71ca2542a84c874a487045d2e7c056",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "3dbc6e0052f7651f3da93cefa9d142ceafa16ab5236c57d3fb6958fccd1294e3",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "454b99fa8a2a894d230d0245e10990d9e7ca9e9c5d7be51bf2feff29d1a5a7f2",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "93fcffc53fa1bf5631b541b0666360c19467f7d511b34d35cb044aa06bc514fc",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "97523c74335ea5bdd8cced67fd008b5726d36c685aefa931cf715111ad22ca5d",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "b2a2b1ad8cc2c2fc1731d1cb1b98d8a75d83a9b169d7524de066bde054903acb",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "b346784bc2015c3e5cd7200c791a808b3c1826e93dcee87e6ff05b58494508a5",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "site": "c643ce006541d861cd385d570683801c5accb87b8005cb811fad17bf09c677fa",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_802' not found in table '{|  |}'",
+      "site": "fb80483b9ff4953fe81a48918823b13ce885f408a4b4d2c97735182cd07dd77c",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "TypeError",
+      "message": "Key 'User_301' not found in table '{| User_900: any |}'",
+      "site": "485b58593892cacd04db21e22c9584d835bf5d4f258fe11e32ba28e4a577154d",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "TypeError",
+      "message": "Key 'User_401' not found in table '{| User_900: any |}'",
+      "site": "711ba9c8eb73105634fd20a7c9036d6c19c1f1ff06b8deba769a071e5a86af03",
+      "count": 1
+    },
+    {
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "TypeError",
+      "message": "Key 'User_401' not found in table '{| User_900: any |}'",
+      "site": "98206d79a567dfb950648c0285e36b5f9fb775abf642f825c8a7999dd14ff9f7",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "DuplicateCondition",
+      "message": "Condition has already been checked on column 7",
+      "site": "4475ed50bbf43ef13bad4f206185c940b1710e3de3b52efcb26faed35ac63804",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_capture_mass_escrow_contract.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'number?'",
+      "site": "42cd55687f511707f669955656dc92f0bf27bc4912f9ebf616a2a27080a33f94",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_capture_mass_escrow_contract.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'number?'",
+      "site": "79ef4ab698d49c94aa42928af44b58d5712ac8b11068d64ea3d6cdedd3a79d71",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_capture_mass_escrow_contract.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'number?'",
+      "site": "e3b3e415ac109ab9425e4925aa0bd924dea5156bfaac0be7d1a4672400393eea",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'localRequire' expects 0 to 1 argument, but 2 are specified",
+      "site": "659730a97c5c622385e2c63c670b810909f5be1d7d0373986ef31e2ad42f17d4",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: {| new: (any) -> (...any) |}, NumberSequence: any, NumberSequenceKeypoint: any, TweenInfo: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: {| GameId: any, GetService: (any, any) -> (...any), PlaceId: any |}, require: (any) -> (...any), script: any, task: {| defer: (any, ...any) -> (...any), delay: () -> (...any), spawn: (any, ...any) -> (...any), wait: () -> (...any) |}, workspace: any |}, {| __index: ... *TRUNCATED*'",
+      "site": "6d185c7f27c3da1cf0fce6d9b8902004829260a18a051ae714cabafa933e7d5a",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: {| new: (any) -> (...any) |}, NumberSequence: any, NumberSequenceKeypoint: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: {| GameId: any, GetService: (any, any) -> (...any), PlaceId: any |}, require: (any) -> (...any), script: any, task: {| defer: (any, ...any) -> (...any), delay: () -> (...any), spawn: (any, ...any) -> (...any), wait: () -> (...any) |}, workspace: any |}, {| __index: { [string]: any... *TRUNCATED*'",
+      "site": "950ce690a3da354f4ded1f4a4698f1617a136e9169168d9442ea45548896701c",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "TypeError",
+      "message": "Type \"TELL\" cannot be compared with \"RECOVERY\"",
+      "site": "d1907c4b05a8db44812ed7ffefd8f223fb4db022d9d9f9da5a443a8619fecdee",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_environment_optics_refit.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'cam', but got 'nil'",
+      "site": "31aa50d7ab36da720d3fe36bc47b93fb0f3d988bd38c50514deb9380c75321af",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "TypeError",
+      "message": "Value of type 'any?' could be nil",
+      "site": "b81574dfe99531a77ad48ef10ca17512008c5b56c5aa03ed86bb72f030b19c2e",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "TypeError",
+      "message": "Value of type 'any?' could be nil",
+      "site": "edd0fa484fd71ffe90b9a72e7756a0ffd021dd9c07ff2598bdb085eecf6687fb",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "265cfff9a12e3ae90849634d2717316d15358f502dba8c67f70a1d20e39dde24",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "3dc8158573b53a4efc8d123ac66bc9f04d06e3efeaff3fddaf09d7684bbdec55",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "4a594d7a2960d7ecb59de4b24127ca333f9eed7672376b52333c83abc991915e",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "5b1810e4125462d3d05c42772fc2c11a0ce97d1b7fb7069915c9718e916d251f",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "65ad98dead3f3d0d65a61dfd54bf3c3040db8cb67c56c91ce3f76d5ca5ccc2e9",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "6a59f04c308c90ee171ec389b62e378e14381e08df5952672c9a0babcecdb08c",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "72390d256902746d8b223c5b1e30070be5e1f42fd521d5e80101e658012e8870",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "75c519a46fa6a07a85de75a0d0a47abaa4e66068722e1f2ebb339ca6f8e79fe3",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "9ae0fd57e681b5575d5b13a381557e31525bd6d134d3685ae669d439b7aa4504",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "bb1f40ebeed819a2b7e0658646723b1a3c8e65fd6ce7f5cda905671e4cadcfcf",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "c047f81536ac707f58b96dcb287009a0acaced4bdcca09317d71d671a8dbbf48",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "f536146bfa270318d41726f4a1de786f78eaeb87919d1e6a2d563810a4ed0f7f",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "site": "fc351c8e829e47b9732dc382a8d39ecfe1a76264e1aa8fbbc216e8596118e8c5",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'string'",
+      "site": "2670736ec2ee406ec9feda048e6328e2e39eebb65cf85724ea10c25dcd85b32c",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'string'",
+      "site": "91de65538e918574cdfa43a573bee3a812af63270c1c5e861a2eec50331e5ca6",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{|  |}'",
+      "site": "0b9a09e0ce544c9eb2869228d4aa6b9d4853c5509f58938432942465bbe176dc",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Active: any |}'",
+      "site": "e978ff64d7e946a85fef33e9b6d907487354ea1daff7d58525d53ceac3141b5b",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Active: any, Owned: any |}'",
+      "site": "7aa49f5c75722e09db26d6a6104cdded3c98c375e57d473d4bfb570c3bcf4348",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Active: any, Owned: any |}'",
+      "site": "aca71cd469dd95f5e727c2b85b6e632633bfd3156770edc53d527c518c9c51e1",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Active: any, Owned: any |}'",
+      "site": "cd6386b68efeb25c45ad668939ccd5a421825c00dd928acd833c7f8a5c684efc",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Owned: any |}'",
+      "site": "080ba710584a650f7049e08e54819459660b13f05976f051594676d60aa25d16",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'failMetadata' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "site": "e8ea4eafa8dcb1500d9aae50a965b0bc7dc7da05811b8e47802e0fff9abf4640",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'failOwnership' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "site": "cc79887cb776f281d124d0c74b317f43ef412e77253f62604629bb6433fd2162",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'live' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "site": "25d486f6b326c3492ac0ef027449b2c70d898c010df04a60e33aac9627db263f",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'yieldMetadata' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "site": "21bf339c900bcb2205ac913f4a9299e9eb33845e082be57388786217a933937a",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'yieldOwnership' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "site": "24a4ed739b5337663440c4a5ad5d6958a9ea59737ac847043b1acecc9960f2ec",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '{| ActiveAt: any, Kind: any, StartsAt: any, TargetUserId: any |}', but got 'nil'",
+      "site": "be56455502948d7d6b38f22da89ed24210ade7d164af1e692a13b1b13862dcc0",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '{| Kind: any, StartsAt: any |}', but got 'nil'",
+      "site": "be5d05191f58cc4e68841b6018c70cbd880279b999f43eddda0f0ac3dc0abeb7",
+      "count": 1
+    },
+    {
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '{| Kind: any, StartsAt: any |}', but got 'nil'",
+      "site": "2f53c3d674e258d5367b918b650b9a843d1d56a0d75a80773f1e0118f3eb6cc2",
+      "count": 1
+    },
+    {
+      "file": "tests/test_voyage_v12_private_routing.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'string'",
+      "site": "279fc7da7a0d427a1060c50bfa991f34c935999f7d7ca2dc0e22acdc9c1903ba",
+      "count": 1
+    },
+    {
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: Instance, NumberSequence: any, NumberSequenceKeypoint: any, TweenInfo: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: game, require: (any) -> (...any), script: {| Parent: parent |}, workspace: world |}, {| __index: { [string]: any } |}>'",
+      "site": "15cba8e58817fb76d64efbf6c67064301e4be565cd118212fdc78bdd58dea6f0",
+      "count": 1
+    },
+    {
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Enum: any, Vector2: any, Vector3: any, require: (any) -> (...any) |}, {| __index: { [string]: any } |}>'",
+      "site": "1636bea945548ec1ad43aac59d1b4422df960e2d6eed11489ef341598f0d2c57",
+      "count": 1
+    },
+    {
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| Vector3: any |}, {| __index: { [string]: any } |}>'",
+      "site": "6a1ffe0582d4105c2cb5269130f9bde10f232e9fc42a9204d6194a344dc747b5",
+      "count": 1
+    },
+    {
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| Vector3: any, require: (any) -> (...any) |}, {| __index: { [string]: any } |}>'",
+      "site": "59753c2f455246659484cbece97e77f2c086d9711ef2179dc37bd8b0a1b3905c",
+      "count": 1
+    },
+    {
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Type \"0/3 \u00b7 0.0/18kg\" cannot be compared with \"10/10 \u00b7 52.5/52.5kg\"",
+      "site": "dfae07c0b0c824199944519f5135b76b7f60bb339d1625387d311469c652ecd6",
+      "count": 1
+    },
+    {
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Type \"Requirements\" cannot be compared with \"Overview\"",
+      "site": "fdc199577b0bc35a5b276282f3fd721ec8de4088adf55ede362b9a128139b1e4",
+      "count": 1
+    }
+  ]
+}

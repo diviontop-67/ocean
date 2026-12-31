@@ -72,3 +72,16 @@ local active=svc.Active['visitor-a'];ck(active);eq(active.Phase,"Recovering");lo
 svc:Tick(.2);ck(svc.Active['visitor-a']);svc:Tick(1.2);eq(trace[#trace],"recover");ck(svc.Active['visitor-a'])
 observation.ActualSafeExitOrExactActorRemoval=true;broken.release=true;svc:Tick(1.5);ck(svc.Active['visitor-a']);broken.release=false;svc:Tick(1.8);eq(svc.Active['visitor-a'],nil);eq(svc.PlotCounts[active.Plan.PlotId],0)
 print("Lost-pin no synthetic release and failed admission regression PASS")
+
+-- Source clock rollback cannot keep a visitor pinned indefinitely after
+-- exact authority changes. Resume actual observations, never fake removal.
+do
+ local service,observe=fixture({})
+ ck(service:Admit("visitor-a",100));local active=service.Active["visitor-a"]
+ local observation=done(active,active.Plan.Steps[1]);observe(observation);service:Tick(101);eq(active.Index,2)
+ observation=done(active,active.Plan.Steps[2]);observation.RoutePermissionStillValid=false;observation.ActualSafeExitOrExactActorRemoval=false;observe(observation)
+ service:Tick(4);service:Tick(4.25);eq(active.Phase,"Recovering");ck(service.Active["visitor-a"])
+ observation.ReturnPinIntact=false;observation.ActualSafeExitOrExactActorRemoval=true;observe(observation)
+ service:Tick(4.5);eq(service.Active["visitor-a"],nil);eq(service.PlotCounts[active.Plan.PlotId],0)
+end
+print("PASS verified visitor recovery/release after source clock epoch reset")

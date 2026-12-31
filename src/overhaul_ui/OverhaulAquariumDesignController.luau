@@ -25,11 +25,18 @@ local function requestCopy(r)
  for _,m in ipairs(r.Moves)do table.insert(ms,moveCopy(m))end
  return {ExpectedLayoutRevision=r.ExpectedLayoutRevision,ExpectedProfileRevision=r.ExpectedProfileRevision,Moves=ms}
 end
+-- Real Roblox task.delay or an explicitly supplied test/adapter scheduler.
+-- Refuse to start an operation that cannot have its uncertainty bounded.
+local function armRequestTimeout(deps,expire)
+ local schedule=deps.ScheduleRequestTimeout or (task and task.delay)
+ if type(schedule)~="function"then return false end
+ local ok,result=pcall(schedule,12,expire);return ok and result~=false
+end
 function Controller.new(deps)
  deps=deps or {}
  return setmetatable({Deps=deps,Destroyed=false,Opened=false,Scope=0,Session=0,Serial=0,Snapshot=nil,SnapshotKey=nil,
   Draft=Rules.newDraft(),Selected=nil,InFlight=nil,Accepted=nil,Status="Cancelled",LocalBlocked=false,NeedsRefresh=false,CommitPending=false,
-  GhostKey=nil,ViewKey=nil,GhostMode=nil,RefreshPending=false},Controller)
+  GhostKey=nil,ViewKey=nil,GhostMode=nil,RefreshPending=false,RefreshFlight=nil},Controller)
 end
 function Controller:canEdit()
  return self.Opened and not self.Destroyed and not self.CommitPending and not self.NeedsRefresh
@@ -114,13 +121,13 @@ function Controller:open(raw,scope)
  end
  self.Scope=scope;self.Session+=1
  self.Snapshot=s;self.SnapshotKey=key;self.Opened=true;self.Draft=Rules.newDraft();self.Selected=nil;self.InFlight=nil;self.Accepted=nil
- self.LocalBlocked=false;self.NeedsRefresh=false;self.RefreshPending=false;self.CommitPending=false;self.Status="Cancelled"
+ self.LocalBlocked=false;self.NeedsRefresh=false;self.RefreshPending=false;self.RefreshFlight=nil;self.CommitPending=false;self.Status="Cancelled"
  self:publish();return true
 end
 function Controller:close()
  if self.Destroyed then return false end
  self.Session+=1;self.Opened=false;self.Draft=Rules.newDraft();self.Selected=nil;self.InFlight=nil;self.Accepted=nil
- self.LocalBlocked=false;self.NeedsRefresh=false;self.RefreshPending=false;self.CommitPending=false;self.Status="Cancelled"
+ self.LocalBlocked=false;self.NeedsRefresh=false;self.RefreshPending=false;self.RefreshFlight=nil;self.CommitPending=false;self.Status="Cancelled"
  self:publish();return true
 end
 function Controller:Destroy()
@@ -167,6 +174,17 @@ function Controller:startPreview()
  if type(self.Deps.RequestPreview)~="function"then
   return self:finishPreview(flight,nil)
  end
+ local function expire()
+  if self.Destroyed or not self.Opened or self.InFlight~=flight or self.Session~=flight.Session then return end
+  self.InFlight=nil;self.Accepted=nil
+  -- Timeout is uncertainty, not a negative server answer. Never submit
+  -- another coalesced draft until the player explicitly requests a retry.
+  if not self.LocalBlocked and self:currentRequest()then self.Status="PreviewUnavailable"end
+  self:publish()
+ end
+ if self.InFlight~=flight or self.Session~=flight.Session then return false end
+ local armed=armRequestTimeout(self.Deps,expire)
+ if not armed or self.InFlight~=flight then expire();return false end
  -- Exactly three request fields; outside correlation remains in this closure.
  -- Keep an independent protected copy to defeat accidental transport mutation.
  local ok,result=pcall(self.Deps.RequestPreview,requestCopy(req),function(data)
@@ -234,6 +252,7 @@ end
 function Controller:cancel()
  if not self.Opened or self.Destroyed or self.CommitPending then return false end
  self.Session+=1;self.InFlight=nil;self.Accepted=nil;self.Draft=Rules.newDraft();self.Selected=nil;self.LocalBlocked=false
+ self.RefreshPending=false;self.RefreshFlight=nil
  if not self.NeedsRefresh then self.Status="Cancelled"end
  self:publish();return true
 end
@@ -245,11 +264,18 @@ function Controller:refresh()
  if not self.Opened or self.Destroyed or self.CommitPending or self.RefreshPending or not self.NeedsRefresh or type(self.Deps.RequestRefresh)~="function"then return false end
  -- No price/authority asserted. One refresh in flight per current session.
  -- Adapter supplies a verified snapshot or calls done for failure/retry.
- local serial=self.Session;self.RefreshPending=true;self:publish()
- local ok,rv=pcall(self.Deps.RequestRefresh,function()
-  if self.Session==serial and not self.Destroyed then self.RefreshPending=false;self:publish()end
- end)
- if(not ok or rv==false)and self.Session==serial then self.RefreshPending=false;self:publish();return false end
+ local flight={Session=self.Session,Scope=self.Scope};self.RefreshFlight=flight;self.RefreshPending=true;self:publish()
+ local function finish()
+  if self.Destroyed or self.Session~=flight.Session or self.Scope~=flight.Scope or self.RefreshFlight~=flight then return false end
+  self.RefreshPending=false;self.RefreshFlight=nil;self:publish();return true
+ end
+ -- Lost or delayed callbacks must not wedge REFRESHING, nor may an
+ -- earlier expired refresh clear a newer request in the same session.
+ if self.RefreshFlight~=flight then return false end
+ local armed=armRequestTimeout(self.Deps,finish)
+ if not armed or self.RefreshFlight~=flight then finish();return false end
+ local ok,rv=pcall(self.Deps.RequestRefresh,finish)
+ if (not ok or rv==false)and self.Session==flight.Session then finish();return false end
  return true
 end
 function Controller:commit()

@@ -300,15 +300,15 @@ local stray=reservedLobby:add(92,nil);eq(stray:GetAttribute("VoyageMode"),nil);e
 reservedLobby.Directory.DelayNext=1
 local hostArrival=reservedLobby:add(91,launch.Data);eq(hostArrival:GetAttribute("VoyageMode"),nil)
 reservedLobby:remove(hostArrival);sim:advance(1.1)
-local old=reservedLobby.Directory:GetAsync(launch.Data.lobbyId);eq(old.State,"Closed");eq(old.MemberCount,0);eq(reservedLobby.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
+local closedOrphan=reservedLobby.Directory:GetAsync(launch.Data.lobbyId);eq(closedOrphan.State,"Closed");eq(closedOrphan.MemberCount,0);eq(reservedLobby.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
 
 -- Accepted lobby request spam is bounded before any directory writes.
 sim=fixture();menu=sim:server("rate-menu");host=menu:add(99)
 menu:send("CreateLobby",host,3,"Public");launch=assert(menu.Teleports[1])
 reservedLobby=sim:server("rate-lobby",launch.Reserved);hostArrival=reservedLobby:add(99,launch.Data)
-local before=reservedLobby.Directory.Writes
+local writesBeforeFlood=reservedLobby.Directory.Writes
 for i=1,80 do reservedLobby:send("SetLobbyVisibility",hostArrival,if i%2==1 then "InviteOnly"else "Public")end
-ck(reservedLobby.Directory.Writes-before<=8,"visibility ingress is bounded")
+ck(reservedLobby.Directory.Writes-writesBeforeFlood<=8,"visibility ingress is bounded")
 sim:advance(3);reservedLobby:send("SetLobbyVisibility",hostArrival,"InviteOnly");eq(reservedLobby.Directory:GetAsync(launch.Data.lobbyId).Visibility,"InviteOnly")
 print('V12 actual voyage admission/reliability/partial launch/return regression: '..checks..' assertions')
 
@@ -370,3 +370,95 @@ menu:send("CreateLobby",host,3,"Public");eq(#menu.Teleports,0)
 sim:advance(181);otherMenu:send("CreateLobby",sameHost,3,"Public");eq(#otherMenu.Teleports,1)
 sim:advance(20);eq(#menu.Teleports,0)
 print("Global hosted lookup / current-version public create fencing: "..checks.." combined assertions")
+
+-- The same authenticated sailor can reclaim an unconsumed reservation
+-- after reconnecting to a different source broker, without extending
+-- its lifetime or acquiring a rebookSecond seat. Other viewers still see Full.
+sim=fixture();menu=sim:server("rebook-source");host=menu:add(301);guest=menu:add(302)
+menu:send("CreateLobby",host,2,"Public")
+local created=assert(menu.Teleports[1]);lobby=sim:server("rebook-destination",created.Reserved)
+captain=lobby:add(301,created.Data);eq(captain:GetAttribute("VoyageMode"),"Lobby")
+menu:send("JoinLobby",guest,created.Data.lobbyId)
+local rebookFirst=assert(menu.Teleports[2])
+local ownOld=assert(menu.Data.findReservation(menu.Directory:GetAsync(created.Data.lobbyId),302,sim.Now))
+sim:advance(2)
+local retryMenu=sim:server("reconnect-broker");local retryGuest=retryMenu:add(302);local rebookObserver=retryMenu:add(303)
+-- Cache is public-by-default: personalization of the same cached list
+-- must not mutate an rebookObserver's result nor expose any reservation data.
+retryMenu:send("RequestLobbyList",retryGuest)
+local ownRow=assert(retryMenu:last("LobbyList",retryGuest)[1]);ck(ownRow.Joinable and ownRow.OccupiedCount==2 and ownRow.ReservedCount==1)
+retryMenu:send("RequestLobbyList",rebookObserver)
+local otherRow=assert(retryMenu:last("LobbyList",rebookObserver)[1]);eq(otherRow.Joinable,false);eq(otherRow.JoinReason,"Full")
+local allowed={LobbyId=true,HostDisplayName=true,MemberCount=true,ReservedCount=true,OccupiedCount=true,Joinable=true,JoinReason=true,Capacity=true,State=true,Visibility=true,CreatedAt=true}
+for k in pairs(ownRow)do ck(allowed[k],"own-seat presentation uses existing safe payload allowlist")end
+for k in pairs(otherRow)do ck(allowed[k],"another viewer gets only existing safe payload fields")end
+sim:advance(.3);retryMenu:send("JoinLobby",rebookObserver,created.Data.lobbyId);eq(#retryMenu.Teleports,0)
+retryMenu:send("JoinLobby",retryGuest,created.Data.lobbyId)
+local rebookSecond=assert(retryMenu.Teleports[1]);ck(rebookSecond.Data.bookingId~=rebookFirst.Data.bookingId)
+local rebooked=retryMenu.Directory:GetAsync(created.Data.lobbyId)
+local ownNew=assert(menu.Data.findReservation(rebooked,302,sim.Now))
+eq(ownNew.ExpiresAt,ownOld.ExpiresAt);eq(#rebooked.PendingReservations,1);eq(rebooked.MemberCount,1)
+-- The previous source fails later; its exact cleanup cannot erase the new booking.
+menu:failure(guest,rebookFirst);eq(menu.Data.findReservation(retryMenu.Directory:GetAsync(created.Data.lobbyId),302,sim.Now).BookingId,ownNew.BookingId)
+menu:remove(guest)
+local lateOld=lobby:add(302,rebookFirst.Data);eq(lateOld:GetAttribute("VoyageMode"),nil);lobby:remove(lateOld)
+retryMenu:remove(retryGuest)
+local current=lobby:add(302,rebookSecond.Data);eq(current:GetAttribute("VoyageMode"),"Lobby")
+local final=retryMenu.Directory:GetAsync(created.Data.lobbyId);eq(final.MemberCount,2);eq(#final.PendingReservations,0);ck(menu.Data.memberBookingMatches(final,302,rebookSecond.Data.bookingId))
+local another=sim:server("already-member-broker");retryGuest=another:add(302)
+another:send("JoinLobby",retryGuest,created.Data.lobbyId);eq(#another.Teleports,0)
+ck(menu.Data.memberBookingMatches(another.Directory:GetAsync(created.Data.lobbyId),302,rebookSecond.Data.bookingId),"committed member never replaced")
+
+-- A retained pending reservation is not a visibility or countdown bypass.
+sim=fixture();menu=sim:server("rebook-private");host=menu:add(311);guest=menu:add(312)
+menu:send("CreateLobby",host,2,"Public");created=menu.Teleports[1]
+lobby=sim:server("private-destination",created.Reserved);captain=lobby:add(311,created.Data)
+menu:send("JoinLobby",guest,created.Data.lobbyId);rebookFirst=menu.Teleports[2]
+lobby:send("SetLobbyVisibility",captain,"InviteOnly")
+retryMenu=sim:server("retry-private");retryGuest=retryMenu:add(312)
+retryMenu:send("JoinLobby",retryGuest,created.Data.lobbyId);eq(#retryMenu.Teleports,0)
+eq(menu.Data.findReservation(retryMenu.Directory:GetAsync(created.Data.lobbyId),312,sim.Now).BookingId,rebookFirst.Data.bookingId)
+lobby:send("SetLobbyVisibility",captain,"Public")
+lobby:send("StartCountdown",captain);sim:advance(.3)
+retryMenu:send("JoinLobby",retryGuest,created.Data.lobbyId);eq(#retryMenu.Teleports,0)
+print("Voyage exact own-pending rebooking and viewer privacy: "..checks.." combined assertions")
+-- Existing legacy pending rows have no token. Rotation upgrades them to
+-- the same current tokenized format without moving the original deadline.
+sim=fixture();menu=sim:server("legacy-rebook");host=menu:add(321);guest=menu:add(322)
+menu:send("CreateLobby",host,2,"Public");created=menu.Teleports[1];lobby=sim:server("legacy-rebook-dest",created.Reserved);captain=lobby:add(321,created.Data)
+local legacy=menu.Directory:GetAsync(created.Data.lobbyId)
+legacy.PendingReservations=nil;legacy.PendingUserIds={322};legacy.CreatedAt=sim.Now-40
+menu.Directory:SetAsync(created.Data.lobbyId,legacy,75,legacy.CreatedAt)
+local originalDeadline=legacy.CreatedAt+menu.Config.LobbyReservationTTLSeconds
+retryMenu=sim:server("legacy-rebook-src");retryGuest=retryMenu:add(322)
+retryMenu:send("JoinLobby",retryGuest,created.Data.lobbyId);rebookSecond=assert(retryMenu.Teleports[1])
+local upgraded=assert(menu.Data.findReservation(menu.Directory:GetAsync(created.Data.lobbyId),322,sim.Now))
+eq(upgraded.ExpiresAt,originalDeadline);eq(upgraded.BookingId,rebookSecond.Data.bookingId)
+lateOld=lobby:add(322,menu.Data.lobbyTeleportData(created.Data.lobbyId));eq(lateOld:GetAttribute("VoyageMode"),nil);lobby:remove(lateOld)
+retryMenu:remove(retryGuest);current=lobby:add(322,rebookSecond.Data);eq(current:GetAttribute("VoyageMode"),"Lobby")
+
+-- Owner-specific cached display is never renewed beyond the real seat expiry.
+sim=fixture();menu=sim:server("short-cache-rebook");host=menu:add(331);guest=menu:add(332)
+menu:send("CreateLobby",host,2,"Public");created=menu.Teleports[1];lobby=sim:server("short-cache-dest",created.Reserved);captain=lobby:add(331,created.Data)
+menu:send("JoinLobby",guest,created.Data.lobbyId)
+local short=menu.Directory:GetAsync(created.Data.lobbyId)
+short.PendingReservations[1].ExpiresAt=sim.Now+.5
+menu.Directory:SetAsync(created.Data.lobbyId,short,75,short.CreatedAt)
+retryMenu=sim:server("short-cache-view");retryGuest=retryMenu:add(332)
+retryMenu:send("RequestLobbyList",retryGuest)
+ck(retryMenu:last("LobbyList",retryGuest)[1].Joinable==true)
+sim:advance(.7);retryMenu:send("RequestLobbyList",retryGuest)
+eq(retryMenu:last("LobbyList",retryGuest)[1].Joinable,false)
+print("Legacy seat expiry and owner-only cache expiry: "..checks.." combined assertions")
+
+-- Exact reason allowlists still accept every historical value and reject
+-- nonmembers, including non-string transport data; static unions now agree.
+for _,reason in ipairs({"joined","declined","expired","full","unavailable"})do
+ eq(menu.Data.buildInviteResult({Reason=reason}).Reason,reason)
+end
+for _,reason in ipairs({"left","kicked","closed"})do eq(menu.Data.buildLobbyExited(reason).Reason,reason)end
+eq(menu.Data.buildInviteResult({Reason="not-a-reason"}).Reason,"unavailable")
+eq(menu.Data.buildInviteResult({Reason=25}).Reason,"unavailable")
+eq(menu.Data.buildLobbyExited("not-a-reason").Reason,"left")
+eq(menu.Data.buildLobbyExited({}).Reason,"left")
+print("Exact historical transport reason allowlists: "..checks.." combined assertions")

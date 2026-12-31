@@ -10,7 +10,7 @@ local function sourceModule(name,env)
  local f=assert(loadstring(fs.readFile("src/overhaul_ui/"..name..".luau")))
  setfenv(f,setmetatable(env,{__index=getfenv()}));return f()
 end
-local Controller=sourceModule("OverhaulAquariumDesignController",{script={Parent={OverhaulAquariumDesignRules="Rules"}},require=function(k)eq(k,"Rules");return Rules end})
+local Controller=sourceModule("OverhaulAquariumDesignController",{task={delay=function(seconds,callback)assert(seconds==12 and type(callback)=="function")end},script={Parent={OverhaulAquariumDesignRules="Rules"}},require=function(k)eq(k,"Rules");return Rules end})
 local function opt(id,aid,name,kind,hw,hd,extra)
  local p={ObjectId=id,AssetId=aid,Name=name,Kind=kind,FootprintHalfX=hw,FootprintHalfZ=hd}
  for k,v in pairs(extra or{})do p[k]=v end

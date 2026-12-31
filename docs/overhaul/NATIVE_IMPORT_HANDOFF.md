@@ -44,6 +44,17 @@ invented and no upload/publish is implied.
   (SubmarineV12) before starting the private test. A missing attribute
   means this deployment is not ready; do not silently assume Play will
   start the V1.2 experience. Do not publish as part of this check.
+  Optional exact offline readback: run the following on the newly saved local
+  .rbxl or .rbxlx file with the pinned Lune 0.11.0 executable. It checks only
+  the persisted Workspace marker and records the actual saved-byte SHA-256.
+  An optional --expected-sha256 ties the check to a separately known saved
+  file digest. The separate synthetic F01-only rehearsal is not a full
+  V1.2 place and does not require this marker. A serialized pass is not
+  proof of private PlaceId/GameId, reopened native state, asset permissions,
+  successful Play, or live publication. The manual Edit identity recheck
+  remains mandatory.
+
+  python tools/check_private_saved_experience.py PATH_TO_SAVED_PRIVATE_PLACE --lune PATH_TO_PINNED_LUNE
   Review explicit default Baseplate deletion separately: the sync does not
   delete user terrain or unknown geometry. Gravity 196.2, streaming off for
   baseline, native R15 and six player capacity. QA fixture is memory-only

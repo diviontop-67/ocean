@@ -1444,18 +1444,20 @@ type LobbyListCache = {
 	valid: boolean,
 	timestamp: number,
 	summaries: { any },
+	ownSeatExpiries: any,
 }
 
 local lobbyListCache: LobbyListCache = {
 	valid = false,
 	timestamp = -math.huge,
 	summaries = {},
+	ownSeatExpiries={},
 }
 
-local function fetchLobbySummaries(): (boolean, { any }, string?)
+local function fetchLobbySummaries(): (boolean, { any }, string?, any?)
 	local map = getDirectoryMap()
 	if map == nil then
-		return false, {}, "directory unavailable"
+		return false, {}, "directory unavailable",nil
 	end
 	local ok, items, err = VoyageData.getRangeAsync(
 		map,
@@ -1465,11 +1467,31 @@ local function fetchLobbySummaries(): (boolean, { any }, string?)
 		Config.MemoryStoreBackoffBaseSeconds
 	)
 	if not ok then
-		return false, {}, err or "GetRangeAsync failed"
+		return false, {}, err or "GetRangeAsync failed",nil
 	end
 	local now = Workspace:GetServerTimeNow()
-	local summaries = VoyageData.sanitizeLobbyList(items, now, Config.LobbyDirectoryTTLSeconds)
-	return true, summaries, nil
+	local ownSeatExpiries={}
+	local summaries = VoyageData.sanitizeLobbyList(items, now, Config.LobbyDirectoryTTLSeconds,ownSeatExpiries)
+	return true, summaries, nil,ownSeatExpiries
+end
+
+-- Return the original public allowlist. Only the requesting player's
+-- own still-held seat may be offered when a cached public row is full.
+local function summariesFor(player,cache)
+	local own=cache.ownSeatExpiries[player.UserId]
+	if not own then return cache.summaries end
+	local now=Workspace:GetServerTimeNow()
+	local copy=nil
+	for i,row in ipairs(cache.summaries)do
+		local expiry=own[row.LobbyId]
+		if row.JoinReason=="Full"and VoyageData.isFiniteNumber(expiry)and expiry>now then
+			if not copy then copy=table.clone(cache.summaries)end
+			local personalized=VoyageData.copyTable(row)
+			personalized.Joinable=true;personalized.JoinReason=nil
+			copy[i]=personalized
+		end
+	end
+	return copy or cache.summaries
 end
 
 local function handleRequestLobbyList(player: any): ()
@@ -1481,18 +1503,19 @@ local function handleRequestLobbyList(player: any): ()
 
 	local clock = os.clock()
 	if lobbyListCache.valid and (clock - lobbyListCache.timestamp) < Config.LobbyBrowserRefreshSeconds then
-		VoyageData.safeFire(Remotes.LobbyList, player, lobbyListCache.summaries)
+		VoyageData.safeFire(Remotes.LobbyList, player, summariesFor(player,lobbyListCache))
 		return
 	end
 
-	local ok, summaries, err = fetchLobbySummaries()
+	local ok, summaries, err,ownSeatExpiries = fetchLobbySummaries()
 	if ok then
 		lobbyListCache = {
 			valid = true,
 			timestamp = os.clock(),
 			summaries = summaries,
+			ownSeatExpiries=ownSeatExpiries or {},
 		}
-		VoyageData.safeFire(Remotes.LobbyList, player, summaries)
+		VoyageData.safeFire(Remotes.LobbyList, player, summariesFor(player,lobbyListCache))
 		return
 	end
 
@@ -1743,6 +1766,7 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 	local transform = function(oldValue: any, oldSortKey: any): (any, any?)
         local now=Workspace:GetServerTimeNow()
 		rejectionReason = nil
+		if player.Parent~=Players or guards[player]~=guard then return nil end
 		if type(oldValue) ~= "table" then
 			rejectionReason = "That crew is no longer available."
 			return nil
@@ -1771,16 +1795,26 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 		local memberIds=updated.MemberUserIds
 		local existing=VoyageData.findReservation(updated,userId,at)
 		if existing and existing.BookingId==bookingId then return updated,oldSortKey or updated.CreatedAt or now end
-		if table.find(memberIds, userId) ~= nil or existing then
-			rejectionReason = "You are already booked on that crew."
+		if table.find(memberIds, userId) ~= nil then
+			rejectionReason = "You are already aboard that crew."
 			return nil
 		end
+		-- A previous source connection may have disappeared before its
+		-- failed teleport rollback returned. Atomically replace only this
+		-- authenticated user's own unconsumed row, with a new exact token
+		-- but no extra time or seat. Old arrivals/rollbacks then fail the
+		-- exact booking match; a committed member is never displaced.
+		local expiry=bookingExpiry
+		if existing then
+			expiry=math.min(expiry,existing.ExpiresAt)
+			if not VoyageData.removeReservation(updated,userId,existing.BookingId)then return nil end
+		end
 		local joinable,reason=VoyageData.joinAvailability(updated,at)
-		if not joinable or at>=bookingExpiry then
+		if not joinable or at>=expiry then
 			rejectionReason = if reason=="Full"then "That crew is already full."elseif reason=="HostPending"then "The captain has not reached the crew yet."else "That crew is no longer available."
 			return nil
 		end
-		table.insert(updated.PendingReservations,{UserId=userId,BookingId=bookingId,ExpiresAt=bookingExpiry})
+		table.insert(updated.PendingReservations,{UserId=userId,BookingId=bookingId,ExpiresAt=expiry})
 		VoyageData.setReservations(updated,updated.PendingReservations)
 		updated.LastHeartbeat = oldValue.LastHeartbeat
 		updated.Expiry = oldValue.Expiry

@@ -8,7 +8,7 @@ local checks=0
 local function ck(ok,msg)checks+=1;assert(ok,msg or tostring(checks))end
 local function module(name,deps,extra)
  local script={Parent={}};for key in pairs(deps or {})do script.Parent[key]=key end
- local env=table.clone(native);env.script=script;env.require=function(key)return assert(deps[key],key)end
+ local env=table.clone(native);env.task={delay=function(seconds,callback)assert(seconds==12 and type(callback)=="function")end};env.script=script;env.require=function(key)return assert(deps[key],key)end
  for k,v in pairs(extra or {})do env[k]=v end
  local raw=fs.readFile('src/overhaul_ui/'..name..'.luau');ck(luau.compile(raw)~=nil)
  return luau.load(raw,{environment=env})()

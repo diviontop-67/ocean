@@ -6,6 +6,18 @@ V.NativeReleaseAllowed=false
 local MAX_STEPS,MAX_ANCHORS,MAX_EDGES,MAX_TOURS=96,128,256,12
 local F={F01=true,F02=true,F03=true,F04=true,F05=true}
 local function finite(v)return type(v)=="number" and v==v and math.abs(v)<math.huge end
+-- All deadlines use one monotonically rebased trusted clock per controller.
+-- If the raw clock epoch moves backward, keep elapsed time already observed
+-- and resume from its new epoch. The rollback itself contributes no time;
+-- actual arrival/recovery proof remains the only authorization.
+local function monotonicClock(self,raw)
+ local offset=self.ClockOffset or 0
+ if self.ClockRaw~=nil and raw<self.ClockRaw then offset=self.ClockNow-raw end
+ local now=raw+offset
+ if not finite(offset)or not finite(now)then return nil end
+ if self.ClockNow~=nil then now=math.max(now,self.ClockNow)end
+ self.ClockRaw=raw;self.ClockOffset=offset;self.ClockNow=now;return now
+end
 local function int(v)return finite(v)and v>=0 and v%1==0 and v<2^53 end
 local function id(v)return type(v)=="string"and #v>0 and #v<=128 and not string.find(v,"|",1,true)end
 local function sha(v)return type(v)=="string"and #v==64 and string.match(v,"^[a-f0-9]+$")~=nil end
@@ -170,6 +182,7 @@ end
 -- No Remote payload supplies route data, floor or trusted proof.
 function Controller:Admit(actor,now)
  if not id(actor)or not finite(now)or self.Active[actor]then return nil,"busy-or-invalid"end
+ now=monotonicClock(self,now);if now==nil then return nil,"invalid-clock"end
  local ok,c,t=call(self.Driver,"ReadTrustedTour",actor)
  if not ok or type(c)~="table"or c.ActorId~=actor then return nil,"untrusted-provider"end
  if t==nil then local why;t,why=V.BuildDefaultTour(c);if not t then return nil,why end end
@@ -199,7 +212,8 @@ local function completed(r,s,o)
  return false
 end
 function Controller:Tick(now)
- if not finite(now)or now<self.LastTick or now-self.LastTick<.199 then return end;self.LastTick=now
+ if not finite(now)then return end
+ now=monotonicClock(self,now);if now==nil or now-self.LastTick<.199 then return end;self.LastTick=now
  for actor,r in pairs(self.Active)do
   local ok,o=call(self.Driver,"ReadActualVisitorObservation",r)
   local exact=ok and type(o)=="table"and o.ActorId==actor and o.Token==r.Token and o.LeaseKey==r.Plan.LeaseKey

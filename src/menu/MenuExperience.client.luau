@@ -219,15 +219,38 @@ end
 -- ---------------------------------------------------------------------------
 -- 3D harbor / hero-board scene (built locally at isolated ORIGIN)
 -- ---------------------------------------------------------------------------
+-- Pause hidden geometry only while the exact blue loader's full-screen
+-- background is actually opaque. Missing/unexpected/fading covers retain
+-- the original animation behavior even if the title never gets a signal.
+local function opaqueTitleCover()
+	if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"then return nil end
+	local pg=player:FindFirstChildOfClass("PlayerGui")
+	local gui=pg and pg:FindFirstChild("BootScreen")
+	if not gui or not gui:IsA("ScreenGui")then return nil end
+	local root=gui:FindFirstChild("BootRoot")
+	local bg=root and root:FindFirstChild("FullScreenBackground")
+	if not root or not root:IsA("GuiObject")or not bg or not bg:IsA("Frame")then return nil end
+	local isCanvas=root:IsA("CanvasGroup")
+	local function covered()
+		return gui.Parent==pg and gui.Enabled and root.Parent==gui and root.Visible
+			and bg.Parent==root and bg.Visible and bg.BackgroundTransparency==0
+			and (not isCanvas or (root :: CanvasGroup).GroupTransparency==0)
+	end
+	return if covered()then covered else nil
+end
+
 local camera = Workspace.CurrentCamera
 local scene = nil
 local sceneController = nil
 do
 	local okScene, err = pcall(function()
 		scene = MenuSceneBuilder.build(Workspace, IMAGES)
+		local cover=opaqueTitleCover()
 		sceneController = MenuSceneController.new(scene, {
 			reducedMotion = false,
 			autoCameraIdle = true,
+			sceneMotionPaused=cover~=nil,
+			sceneMotionCover=cover,
 		})
 		sceneController:applyLighting()
 		sceneController:setCameraAtClose(camera)
@@ -713,6 +736,8 @@ do
 	if not okUi then
 		warn("[MenuExperience] MenuUI failed: " .. tostring(err))
 		menu = nil
+		-- No controlled reveal in this fallback: preserve its original motion.
+		if sceneController then pcall(function()sceneController:setSceneMotionPaused(false)end)end
 	end
 end
 
@@ -756,6 +781,9 @@ local function reveal()
 	if sceneController ~= nil then
 		pcall(function()
 			sceneController:setCameraAtClose(cam)
+			-- The blue loading cover remains active during the original .12s
+			-- pre-roll. Start visible motion now, using its unchanged clock.
+			sceneController:setSceneMotionPaused(false)
 		end)
 	end
 	if menu ~= nil then

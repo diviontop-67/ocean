@@ -1,5 +1,27 @@
 # TEMPEST TIDE — Voyage backend (server-authoritative)
 
+> **Historical legacy backend document.** The remainder below records the
+> original sailing-game voyage implementation and its place-creation history.
+> It is not the current Tempest Tide V1.2 deployment contract. Do not deploy
+> or publish V1.2 using the historical place IDs or instructions below.
+>
+> For V1.2, current routing is derived in src/voyage/VoyageConfig.luau by
+> ResolveRouting from the explicitly selected private place and universe and the
+> SubmarineV12 Workspace experience marker. The former Ocean place and universe
+> are deliberately blocked. Within an allowed private identity, Menu/Lobby/Game
+> use the same selected place, MaxCrew and DefaultCapacity are six, the launch
+> countdown is five seconds, and lobby browser refresh is two seconds.
+> Store names are scoped to the selected V1.2 place. Missing or invalid identity
+> or experience marker does not select the former Ocean defaults.
+> The verified 8aa25a9e651630c1492b22dc92bd9723620894ae source checkpoint reran
+> the private routing fixture (55 checks); that is not live teleport, MemoryStore,
+> Studio publication, or multiplayer confirmation.
+>
+> Current private setup: see [Native V1.2 import / private playtest handoff](overhaul/NATIVE_IMPORT_HANDOFF.md)
+> and the [source quality gates](QUALITY_GATES.md). Current source is authoritative
+> for all remaining remote contracts and timers. The legacy values below are retained
+> as historical evidence only.
+
 Owner: VoyageBackend. Files live under `src/voyage/` and follow
 `docs/VOYAGE_UPGRADE_CONTRACT.md` exactly for remote names and payload shapes.
 No menu UI files, scene files or storm files were modified.
@@ -56,7 +78,7 @@ All three server scripts run in every place. Each script calls
 * Bounds: `MemoryStoreMaxAttempts = 3` with 0.25 s exponential backoff (cap 4 s);
   `LaunchMaxAutoRetries = 2` with 1 s exponential backoff; launch watchdog 8 s.
 
-## Place IDs and place-creation result
+## Historical place IDs and place-creation result (obsolete for V1.2)
 
 Current universe `10791409101`, current place `98704929584390` (`Ocean in progress`).
 Inspection via Studio MCP Open Cloud:
@@ -78,7 +100,7 @@ Menu, Lobby and Game reserved servers are distinguished by
 `player:GetJoinData().TeleportData.mode`. Details are recorded in
 `_asset_ids_voyage.json`.
 
-### Manual production steps for dedicated Lobby / Game places
+### Historical manual production steps — do not execute for V1.2
 
 1. In Creator Dashboard (or Studio) create two new places in universe `10791409101`
    (e.g. copy the current place): `Tempest Tide - Voyage Lobby` and

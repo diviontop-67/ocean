@@ -41,6 +41,8 @@ export type ControllerOptions = {
 	reducedMotion: boolean?,
 	applyLighting: boolean?, -- default false: call applyLighting() explicitly (or pass true)
 	autoCameraIdle: boolean?, -- default true; false when the host calls updateCameraIdle itself
+	sceneMotionPaused: boolean?, -- opt-in opaque loading cover; camera ownership remains active
+	sceneMotionCover: (() -> boolean)?, -- releases safely if the actual cover disappears
 	timeSource: (() -> number)?, -- default Workspace:GetServerTimeNow (injectable for tests)
 }
 
@@ -95,6 +97,8 @@ export type MenuSceneController = typeof(setmetatable({} :: {
 	_baseFocus: CFrame?,
 	_baseFOV: number?,
 	_idleClock: number,
+	_sceneMotionPaused: boolean,
+	_sceneMotionCover: (() -> boolean)?,
 	_waterBucket: number?,
 	_causticBucket: number?,
 	_snapshot: CameraSnapshot?,
@@ -400,6 +404,8 @@ function MenuSceneController.new(scene: BuiltScene, options: ControllerOptions?)
 		_baseFocus = nil :: CFrame?,
 		_baseFOV = nil :: number?,
 		_idleClock = 0,
+		_sceneMotionPaused = opts.sceneMotionPaused==true,
+		_sceneMotionCover = opts.sceneMotionCover,
 		_waterBucket = nil :: number?,
 		_causticBucket = nil :: number?,
 		_snapshot = nil :: CameraSnapshot?,
@@ -492,9 +498,14 @@ function MenuSceneController._step(self: MenuSceneController, dt: number)
 		self:updateCameraIdle(dt, self._camera)
 	end
 
-	-- Scene motion only while the folder is parented (hidden => no light leaks / no work).
-	if scene.folder.Parent == nil then
-		return
+	-- Decorative motion is dormant behind an explicitly owned opaque loading cover,
+	-- but the camera guard/transition above still owns its established pose.
+	if scene.folder.Parent == nil then return end
+	if self._sceneMotionPaused then
+		local cover=self._sceneMotionCover
+		if cover==nil or cover()then return end
+		-- Lost, disabled or fading cover: never leave a visible title frozen.
+		self:setSceneMotionPaused(false)
 	end
 
 	if self.reducedMotion then
@@ -878,6 +889,19 @@ function MenuSceneController.setBoardLogoVisible(self: MenuSceneController, visi
 		self.scene.setBoardLogoVisible(visible)
 	end
 	return true
+end
+
+-- The host releases this gate before its first visible pre-roll. Reset
+-- update buckets so the first live sample uses the same current server time
+-- rather than replaying skipped animation ticks.
+function MenuSceneController.setSceneMotionPaused(self: MenuSceneController,paused: boolean)
+	if self.destroyed or self._sceneMotionPaused==(paused==true)then return end
+	self._sceneMotionPaused=paused==true
+	if not self._sceneMotionPaused then
+		self._sceneMotionCover=nil
+		self._waterBucket=nil
+		self._causticBucket=nil
+	end
 end
 
 function MenuSceneController.setReducedMotion(self: MenuSceneController, enabled: boolean)

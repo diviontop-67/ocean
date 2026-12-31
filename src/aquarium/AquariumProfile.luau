@@ -90,7 +90,14 @@ end
 -- A receipt is durable idempotency evidence. Fail closed on corrupt saved
 -- shapes instead of dropping them and allowing an old command to pay twice.
 local specimenIdArrays={'UnloadedIds','EscrowedIds','RecoveredIds','LostIds'}
-local function safeReceiptValue(value:any,depth:number,budget:any):boolean
+local function serialForPrefix(id:any,prefix:string):number
+ if type(id)~='string' or string.sub(id,1,#prefix)~=prefix then return 0 end
+ local suffix=string.sub(id,#prefix+1)
+ if not string.match(suffix,'^%d+$')then return 0 end
+ local value=tonumber(suffix)
+ return if P.Int(value,1,1e12)then value :: number else 0
+end
+local function safeReceiptValue(value:any,depth:number,budget:any,verifiedArrays:{[string]:number}?):boolean
  budget.Left-=1;if budget.Left<0 or depth>12 then return false end
  local kind=type(value)
  if kind=='string'then return #value<=2048 and utf8.len(value)~=nil end
@@ -99,73 +106,90 @@ local function safeReceiptValue(value:any,depth:number,budget:any):boolean
  if kind~='table'then return false end
  for key,v in pairs(value)do
   if not ((type(key)=='string'and #key<=128 and utf8.len(key)~=nil)or P.Int(key,1,4096))then return false end
-  if not safeReceiptValue(v,depth+1,budget)then return false end
+  local verified=if depth==0 and verifiedArrays and type(key)=='string'then verifiedArrays[key]else nil
+  if verified~=nil then
+   -- Every ID was already checked against the stricter ID format and
+   -- explicit UTF-8 validity; every index against a dense array whose cap is <=4096. Charge the
+   -- identical table and element nodes against the original 4096 budget.
+   -- The exception applies only to these exact top-level receipt fields.
+   budget.Left-=1+verified;if budget.Left<0 then return false end
+  elseif not safeReceiptValue(v,depth+1,budget,nil)then return false end
  end
  return true
 end
-function P.ValidReceipt(row:any,maxRevision:number):boolean
+local function validateReceipt(row:any,maxRevision:number,prefix:string?):(boolean,number)
  if type(row)~='table'or type(row.Fingerprint)~='string'or #row.Fingerprint<1 or #row.Fingerprint>1200
-  or utf8.len(row.Fingerprint)==nil or not P.Int(row.Revision,0,maxRevision)or type(row.Result)~='table'then return false end
+  or utf8.len(row.Fingerprint)==nil or not P.Int(row.Revision,0,maxRevision)or type(row.Result)~='table'then return false,0 end
  local result=row.Result
  -- Older compatible receipts did not include this redundant result field.
  -- Where it exists, it must agree with the durable outer revision.
- if result.Revision~=nil and result.Revision~=row.Revision then return false end
- if result.Sequence~=nil and not P.Int(result.Sequence,1,1e12)then return false end
- for _,field in ipairs({'SpecimenId','ReceiptId','RequestId'})do if result[field]~=nil and not P.Id(result[field])then return false end end
+ if result.Revision~=nil and result.Revision~=row.Revision then return false,0 end
+ if result.Sequence~=nil and not P.Int(result.Sequence,1,1e12)then return false,0 end
+ for _,field in ipairs({'SpecimenId','ReceiptId','RequestId'})do if result[field]~=nil and not P.Id(result[field])then return false,0 end end
+ local maximum=if prefix then serialForPrefix(result.SpecimenId,prefix)else 0
+ local verified:{[string]:number}?=nil
  for _,field in ipairs(specimenIdArrays)do
   local ids=result[field]
   if ids~=nil then
-   if type(ids)~='table'or #ids>C.SpecimenCap then return false end
-   local seen={};local count=0
-   for i,id in pairs(ids)do if not P.Int(i,1,#ids)or not P.Id(id)or seen[id]then return false end;seen[id]=true;count+=1 end
-   if count~=#ids then return false end
+   if type(ids)~='table'or #ids>C.SpecimenCap or #ids>4096 then return false,0 end
+   local length=#ids;local seen={};local count=0
+   for i,id in pairs(ids)do
+    if not P.Int(i,1,length)or not P.Id(id)or utf8.len(id)==nil or seen[id]then return false,0 end
+    seen[id]=true;count+=1
+    if prefix then maximum=math.max(maximum,serialForPrefix(id,prefix))end
+   end
+   if count~=length then return false,0 end
+   local checked:{[string]:number}=verified or {}
+   checked[field]=count;verified=checked
   end
  end
- return safeReceiptValue(result,0,{Left=4096})
+ if not safeReceiptValue(result,0,{Left=4096},verified)then return false,0 end
+ return true,maximum
 end
-function P.ValidateHistory(p:any):boolean
- if type(p.Receipts)~='table'or type(p.ReceiptOrder)~='table'or #p.ReceiptOrder>P.MaxReceipts then return false end
- local order=p.ReceiptOrder;local seen={};local count=0;local previous=-1
+function P.ValidReceipt(row:any,maxRevision:number):boolean
+ local valid=validateReceipt(row,maxRevision,nil)
+ return valid
+end
+local function validateHistory(p:any,prefix:string?):(boolean,number)
+ if type(p.Receipts)~='table'or type(p.ReceiptOrder)~='table'or #p.ReceiptOrder>P.MaxReceipts then return false,0 end
+ local order=p.ReceiptOrder;local seen={};local count=0;local previous=-1;local maximum=0
  -- pairs catches sparse and non-array keys that ipairs/# alone can miss.
- for i in pairs(order)do if not P.Int(i,1,#order)then return false end;count+=1 end
- if count~=#order then return false end
+ for i in pairs(order)do if not P.Int(i,1,#order)then return false,0 end;count+=1 end
+ if count~=#order then return false,0 end
  for _,key in ipairs(order)do
-  if not P.Id(key)or seen[key]then return false end
+  if not P.Id(key)or seen[key]then return false,0 end
   local receipt=p.Receipts[key]
-  if not P.ValidReceipt(receipt,p.Revision)or receipt.Revision<previous then return false end
+  local valid,serial=validateReceipt(receipt,p.Revision,prefix)
+  if not valid or receipt.Revision<previous then return false,0 end
+  maximum=math.max(maximum,serial)
   local ownerSeq=string.match(key,'^owner:(%d+)$');local result=receipt.Result
   -- Key/result identity, when present in the newer receipt format, must
   -- agree. Legacy rows may lack redundant result fields and remain valid.
   if ownerSeq then
-   if result.Sequence~=nil and result.Sequence~=tonumber(ownerSeq)then return false end
-   if result.RequestId~=nil then local prefix=result.RequestId..'|';if string.sub(receipt.Fingerprint,1,#prefix)~=prefix then return false end end
+   if result.Sequence~=nil and result.Sequence~=tonumber(ownerSeq)then return false,0 end
+   if result.RequestId~=nil then local requestPrefix=result.RequestId..'|';if string.sub(receipt.Fingerprint,1,#requestPrefix)~=requestPrefix then return false,0 end end
   end
   local serverId=string.match(key,'^server:(.+)$')
-  if serverId and result.ReceiptId~=nil and result.ReceiptId~=serverId then return false end
+  if serverId and result.ReceiptId~=nil and result.ReceiptId~=serverId then return false,0 end
   seen[key]=true;previous=receipt.Revision
  end
- local rows=0;for key in pairs(p.Receipts)do if not seen[key]then return false end;rows+=1 end
- return rows==#order
+ local rows=0;for key in pairs(p.Receipts)do if not seen[key]then return false,0 end;rows+=1 end
+ return rows==#order,maximum
 end
-local function specimenSerial(id:any,uid:number):number
- if type(id)~='string'then return 0 end
- local prefix='Specimen_'..tostring(uid)..'_'
- if string.sub(id,1,#prefix)~=prefix then return 0 end
- local suffix=string.sub(id,#prefix+1)
- if not string.match(suffix,'^%d+$')then return 0 end
- local value=tonumber(suffix)
- return if P.Int(value,1,1e12)then value :: number else 0
+function P.ValidateHistory(p:any):boolean
+ local valid=validateHistory(p,nil)
+ return valid
 end
 -- Current live IDs plus the retained explicit capture/sale/unload/escrow
 -- receipts establish the highest *known* generated serial. Never fill a
 -- hole or rewind after a sale whose historical receipt is still present.
 function P.HighestKnownSpecimenSerial(p:any):number
- local maximum=0;local uid=p.OwnerUserId
- for id in pairs(p.Specimens)do maximum=math.max(maximum,specimenSerial(id,uid))end
+ local maximum=0;local prefix='Specimen_'..tostring(p.OwnerUserId)..'_'
+ for id in pairs(p.Specimens)do maximum=math.max(maximum,serialForPrefix(id,prefix))end
  for _,row in pairs(p.Receipts)do
   if type(row)=='table'and type(row.Result)=='table'then
-   local result=row.Result;maximum=math.max(maximum,specimenSerial(result.SpecimenId,uid))
-   for _,field in ipairs(specimenIdArrays)do local ids=result[field];if type(ids)=='table'then for _,id in ipairs(ids)do maximum=math.max(maximum,specimenSerial(id,uid))end end end
+   local result=row.Result;maximum=math.max(maximum,serialForPrefix(result.SpecimenId,prefix))
+   for _,field in ipairs(specimenIdArrays)do local ids=result[field];if type(ids)=='table'then for _,id in ipairs(ids)do maximum=math.max(maximum,serialForPrefix(id,prefix))end end end
   end
  end
  return maximum
@@ -214,6 +238,7 @@ function P.Validate(p:any,uid:number,construction:any?): (boolean,string?)
 		end
 	end
 	if count(p.Specimens)>C.SpecimenCap then return false,'TooManySpecimens' end
+ local prefix='Specimen_'..tostring(uid)..'_';local liveHighWater=0
 	for id,s in pairs(p.Specimens) do
 		if not P.Id(id) or type(s)~='table' or s.Id~=id or not C.Species[s.SpeciesId] or not C.SizeOrder[s.SizeClass] or not P.Int(s.Count,1,7) or not P.Int(s.CapturedAt,0,1e12) or (s.Quality~='Secure' and s.Quality~='Perfect') then return false,'InvalidSpecimen' end
 		if s.MassGrams~=C.SpecimenMassGrams(s.SpeciesId,s.SizeClass,s.Count,s.SchoolSizes) or not P.Int(s.MassGrams,1,1000000) then return false,'InvalidSpecimenMass' end
@@ -223,6 +248,7 @@ function P.Validate(p:any,uid:number,construction:any?): (boolean,string?)
 		else return false,'InvalidLocation' end
 		if s.Count>1 and (s.SpeciesId=='MIREMAW' or s.SpeciesId=='ZEBRAANGELFISH') then return false,'InvalidSchool' end
 		if not p.FishIndex[s.SpeciesId] then return false,'MissingFishIndex' end
+  liveHighWater=math.max(liveHighWater,serialForPrefix(id,prefix))
 	end
 	for species,id in pairs(p.FishIndex) do if not C.Species[species] or type(id)~='table' or not P.Int(id.FirstAt,0,1e12) or not C.SizeOrder[id.BestSize] or not P.Int(id.Count,1,1e12) then return false,'InvalidFishIndex' end end
 	local pods,boss=P.PodCounts(p); local maxPods,maxBoss=P.PodCapacity(p); if pods>maxPods or boss>maxBoss then return false,'PodOverflow' end
@@ -243,8 +269,10 @@ function P.Validate(p:any,uid:number,construction:any?): (boolean,string?)
 	if a.FeaturedSpecimenId~=nil and not assigned[a.FeaturedSpecimenId] then return false,'InvalidFeatured' end
 	for socket,d in pairs(a.Decorations) do if not C.DecorationSockets[socket] or not a.Rooms[C.DecorationSockets[socket]] or type(d)~='table' or not C.Decorations[d.DecorId] or not P.Int(d.Rotation,0,270) or d.Rotation%90~=0 then return false,'InvalidDecor' end end
 	for specimen,ends in pairs(a.TreatUntil) do if not assigned[specimen] or not P.Int(ends,0,1e12) then return false,'InvalidTreat' end end
-	if type(p.Quests)~='table' or not P.ValidateHistory(p) then return false,'InvalidHistory' end
-	if p.SpecimenHighWater<P.HighestKnownSpecimenSerial(p)then return false,'SpecimenHighWaterRegression'end
+	if type(p.Quests)~='table' then return false,'InvalidHistory' end
+ local historyValid,historyHighWater=validateHistory(p,prefix)
+ if not historyValid then return false,'InvalidHistory'end
+	if p.SpecimenHighWater<math.max(liveHighWater,historyHighWater)then return false,'SpecimenHighWaterRegression'end
 	if p.NextSpecimen<=p.SpecimenHighWater then return false,'SpecimenCounterRegression'end
 	for _,k in ipairs({'Daily','Weekly','Monthly','Achievements'}) do
   local q=p.Quests[k];if type(q)~='table' or type(q.Counters)~='table' or type(q.Claims)~='table' then return false,'InvalidQuests'end
@@ -327,14 +355,25 @@ function P.Reconcile(raw:any,uid:number,now:number,construction:any?): (any,stri
  -- proof and the current valid counter; never lower an already saved high
  -- or a valid NextSpecimen. An erased pre-migration history cannot prove
  -- forgotten IDs, so only known evidence is used, never guessed records.
+ local validated=false
  if v.SchemaVersion==C.SchemaVersion and P.Int(v.NextSpecimen,1,1e12)
   and type(v.Specimens)=='table'and type(v.Receipts)=='table'
   and (v.SpecimenHighWater==nil or P.Int(v.SpecimenHighWater,0,1e12))then
-  local maximum=math.max(v.SpecimenHighWater or 0,v.NextSpecimen-1,P.HighestKnownSpecimenSerial(v))
-  if maximum>=1e12 then return nil,'SpecimenCounterExhausted'end
-  v.SpecimenHighWater=maximum;v.NextSpecimen=math.max(v.NextSpecimen,maximum+1)
+  -- A current, already aligned counter that passes full validation has
+  -- proved all surviving ID evidence <= high-water. The previous repair
+  -- would be the identity operation. Any invalid/legacy candidate takes
+  -- the original repair path, preserving exhaustion and failure reasons.
+  if v.SpecimenHighWater==v.NextSpecimen-1 and type(v.ReceiptOrder)=='table' and #v.ReceiptOrder>=32 then
+   local called,ok=pcall(function():boolean local valid=P.Validate(v,uid);return valid end);validated=called and ok==true
+  end
+  if not validated then
+   local maximum=math.max(v.SpecimenHighWater or 0,v.NextSpecimen-1,P.HighestKnownSpecimenSerial(v))
+   if maximum>=1e12 then return nil,'SpecimenCounterExhausted'end
+   v.SpecimenHighWater=maximum;v.NextSpecimen=math.max(v.NextSpecimen,maximum+1)
+  end
  end
- local ok,reason=P.Validate(v,uid);if not ok then return nil,reason end
+ local ok:boolean=true;local reason:string?=nil
+ if not validated then ok,reason=P.Validate(v,uid);if not ok then return nil,reason end end
  if construction~=nil then
   local migrated,why=construction:MigrateLegacy(v);if not migrated then return nil,why end
   ok,reason=P.Validate(migrated,uid,construction);if not ok then return nil,reason end;return migrated,nil

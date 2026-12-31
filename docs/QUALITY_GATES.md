@@ -73,8 +73,13 @@ measured from pinned analyzer logs; no expanded historical allowance).
 It hashes the source line and indentation-relative diagnostic column, not
 absolute line numbers. A new same-message warning elsewhere, including a
 reappearing stale signature, cannot spend an unrelated production-site
-budget. Identical source lines at identical relative columns still share
-a signature and count; fixture baselines retain the historical policy.
+budget. The separate fixture-site supplement records 59 already-reviewed
+blocking occurrences at the exact verified 8aa25a9e651630c1492b22dc92bd9723620894ae
+checkpoint, from the pinned analyzer logs; its counts can never exceed
+the historical fixture baseline. Both groups now require matching source
+sites. Identical source lines at identical relative columns still share a
+signature and count; known informational lint and adapter diagnostics
+retain the prior policy.
 
 New type errors, unknown globals/requires, production shadow/implicit-return
 issues and other non-stylistic categories fail the gate. Syntax errors always

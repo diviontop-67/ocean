@@ -111,3 +111,39 @@ local unknown=P.PlanLocalDecor('F01','F02','F03',true,false,nil,1000);eq(unknown
 local noWindow=P.PlanLocalDecor("F02","F05","F01",true,false,{Shared=10,F01=1000,F02=1000,F03=1000,F04=1000,F05=1000},10,false);eq(next(noWindow.Far),nil);eq(noWindow.WarmTarget,"F05");eq(noWindow.Near.F05,nil)
 ck(not P.NativeReleaseAllowed and not R.NativeReleaseAllowed);eq(P.BindNative(),nil);eq(R.BindNative(),nil)
 print('PASS owner lift streaming policy + engine-shaped adapters',count)
+
+-- A trusted time epoch can restart: do not stall source-only readiness or
+-- synthesize travel time. Actual immutable physical proof still gates opening.
+do
+ local clockSrv,calls,_,samples=fixture()
+ local t=assert(clockSrv:Start("a","F04",100));local ride=clockSrv.Rides.P1
+ samples.P1=sample(ride,nil,3);clockSrv:Tick(101);eq(ride.Phase,"Traveling")
+ ck(clockSrv:ReportClientReadiness("a",t,ride.LeaseKey,true));samples.P1=sample(ride,"F04",0)
+ clockSrv:Tick(4);clockSrv:Tick(4.25)
+ eq(ride.Phase,"OpenDestination","verified arrival must resume after clock rollback")
+ ck(has(calls,"open:F04"));ck(clockSrv.Rides.P1==ride,"actual exit remains required")
+end
+do
+ local clockSrv,calls,_,samples=fixture()
+ assert(clockSrv:Start("a","F04",100));local ride=clockSrv.Rides.P1
+ samples.P1=sample(ride,"F04",0);clockSrv:Tick(104);eq(ride.Phase,"WaitingDocked")
+ clockSrv:Tick(1);clockSrv:Tick(8.8);eq(ride.Phase,"WaitingDocked","no invented elapsed time after rollback")
+ clockSrv:Tick(9.1);eq(ride.Phase,"Returning","original dock timeout resumes on new epoch")
+ ck(has(calls,"return:F01"));ck(clockSrv.Rides.P1==ride and not has(calls,"release:P1"))
+end
+do
+ local events,works={},0;local ready=false;local io={}
+ function io:BeginCriticalPreload(_,done)works+=1;if works==1 then return false end;done();return true end
+ function io:LeaseMatches()return true end
+ function io:ObserveCriticalMarker()return ready end
+ function io:AssetSucceeded()return ready end
+ function io:ReportReadiness(token,_,ok)table.insert(events,{token,ok});return true end
+ function io:SetLiftLoadingVisible()return true end
+ function io:RetireLiftLoading()return true end
+ local client=P.newClient(io);local plan0=ctx("P1","a","F04","F01");ck(client:StartWarm(1,P.LeaseKey(plan0),"F04",plan0))
+ client:Tick(100);eq(works,1);eq(events[#events][2],false)
+ client:Tick(10);client:Tick(10.5);eq(works,1,"retry backoff survives rollback without early worker")
+ ready=true;client:Tick(11.1);eq(works,2);eq(events[#events][2],true,"live independent readiness resumes")
+ eq(client.WorkerCount,0)
+end
+print("PASS verified lift clock-epoch reset, timeout and client readiness/backoff")

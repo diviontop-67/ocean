@@ -8,7 +8,11 @@ Context.MerchantRange=12
 local function finite(n)return type(n)=="number"and n==n and math.abs(n)<math.huge end
 local function point(p)return typeof(p)=="Vector3"and finite(p.X)and finite(p.Y)and finite(p.Z)end
 local function distance(pos,part)
-	return if part and part:IsA("BasePart")and point(part.Position)then (pos-part.Position).Magnitude else math.huge
+	if not part or not part:IsA("BasePart")then return math.huge end
+	-- Read the live Instance property once in this resolution. No cached
+	-- position survives a call or crosses a world/plot-generation boundary.
+	local here=part.Position
+	return if point(here)then (pos-here).Magnitude else math.huge
 end
 -- Resolve only the actual server-created marker of the specified vendor.
 -- Caller cannot substitute another coordinate; contractor checks exact
@@ -79,22 +83,26 @@ function Context.Resolve(world,config,pos,ownerUid,ownedPlotId,generation,requir
 			out.NearBuild=markers~=nil and distance(pos,markers:FindFirstChild("BuildTerminal"))<=14
 			local rooms=p:FindFirstChild("Rooms");local socketDistance,tankDistance,expansionDistance=9,11,12
 			if rooms then for _,room in ipairs(rooms:GetChildren())do
-				if room:GetAttribute("Unlocked")==false then
+				local unlocked=room:GetAttribute("Unlocked")
+				if unlocked==false then
 					local pad=room:FindFirstChild("ExpansionPad")
-					local d=distance(pos,pad)
-					if pad and pad:GetAttribute("IsExpansionPad")==true and pad:GetAttribute("Locked")==true and d<expansionDistance then
+					if pad and pad:GetAttribute("IsExpansionPad")==true and pad:GetAttribute("Locked")==true then
 						local roomId=pad:GetAttribute("RoomId")
-						if type(roomId)=="string"and roomId==room:GetAttribute("RoomId")then out.NearExpansionRoomId=roomId;expansionDistance=d end
+						if type(roomId)=="string"and roomId==room:GetAttribute("RoomId")then
+							local d=distance(pos,pad)
+							if d<expansionDistance then out.NearExpansionRoomId=roomId;expansionDistance=d end
+						end
 					end
-				elseif room:GetAttribute("Unlocked")==true then
+				elseif unlocked==true then
 					local optional=room:FindFirstChild("OptionalTankPad_TankStarterC")
 					local snap=optional and optional:FindFirstChild("SnapPad")
 					if snap and distance(pos,snap)<=12 then out.NearExpansionTankId="TankStarterC"end
 					local rm=room:FindFirstChild("Markers")
 					if rm then for _,marker in ipairs(rm:GetChildren())do
-						local socket=marker:GetAttribute("SocketId");local d=distance(pos,marker)
-						if type(socket)=="string"and d<socketDistance then
-							out.NearSocketId=socket;socketDistance=d
+						local socket=marker:GetAttribute("SocketId")
+						if type(socket)=="string"then
+							local d=distance(pos,marker)
+							if d<socketDistance then out.NearSocketId=socket;socketDistance=d end
 						end
 					end end
 					for _,tank in ipairs(room:GetChildren())do

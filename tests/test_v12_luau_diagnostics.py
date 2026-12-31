@@ -76,6 +76,40 @@ assert not any("Unknown global 'near'" in k[3] or "Unknown global 'aquarium'" in
 assert all(k[2] != "SyntaxError" for k in baseline)
 measured_sites = d.load_sites(ROOT/"tools/luau_lsp_baseline_sites.json",baseline)
 assert sum(measured_sites.values()) == 97 and len(measured_sites) == 93
+fixture_sites = d.load_fixture_sites(ROOT/"tools/luau_lsp_fixture_baseline_sites.json",baseline)
+assert sum(fixture_sites.values()) == 59 and len(fixture_sites) == 59
+# The count-only policy used to admit a replacement fixture diagnostic with
+# the same message. An exact source site is necessary in both source groups.
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    (root/"tests").mkdir()
+    f=root/"tests/Foo.luau"
+    def sample(text, location, category="TypeError", message="same message"):
+        f.write_text(text,encoding="utf-8")
+        sites=Counter()
+        counts,_=d.parse_output(f"tests/Foo.luau({location}): {category}: {message}", root, sites)
+        return counts, sites
+    prior, original=sample("local x = original()\n","1,11")
+    same, shifted=sample("-- moved\n\tlocal x = original()\n","2,12")
+    assert same==prior and shifted==original and not d.compare_sites(shifted,original)
+    new, different=sample("local x = different()\n","1,11")
+    assert prior==new and not d.compare(new,prior)[0] and d.compare_sites(different,original)
+    assert d.compare_sites(original,Counter()), "stale fixture site cannot fund reappearance"
+    ignored, ignored_sites=sample("local x = 1\n","1,7","LocalUnused","unused")
+    assert ignored and not ignored_sites, "historical informational lint remains informational"
+    # A newly added approval may not widen any historical count.
+    import json
+    fixture_document=json.loads((ROOT/"tools/luau_lsp_fixture_baseline_sites.json").read_text())
+    fixture_document["fixture_blocking_sites"][0]["count"] += 100000
+    tampered=root/"site-baseline.json"
+    tampered.write_text(json.dumps(fixture_document),encoding="utf-8")
+    try:
+        d.load_fixture_sites(tampered,baseline)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("widened historical fixture approval accepted")
+
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
     (root/"src").mkdir()

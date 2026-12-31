@@ -661,8 +661,8 @@ function VoyageData.promoteMissingHost(record: any,now: number,nameFor: any): bo
  record.HostEpoch=(if VoyageData.isFiniteNumber(record.HostEpoch)then record.HostEpoch else 0)+1
  return true
 end
-local function joinAvailability(record: any,now: number,members: { number }): (boolean,string?,number,number)
- local c=getConfig();local reserved=activeReservations(record,now,members);local capacity=VoyageData.normalizeCapacity(record.Capacity)
+local function joinAvailability(record: any,now: number,members: { number },knownReservations: {any}?): (boolean,string?,number,number)
+ local c=getConfig();local reserved=knownReservations or activeReservations(record,now,members);local capacity=VoyageData.normalizeCapacity(record.Capacity)
  local occupied=#members+#reserved
  if record.Visibility~=c.Visibilities.Public or not capacity then return false,"Closed",#reserved,occupied end
  if record.State~=c.States.Open then return false,if record.State==c.States.Countdown then "Countdown"else "Closed",#reserved,occupied end
@@ -673,7 +673,7 @@ end
 function VoyageData.joinAvailability(record: any,now: number): (boolean,string?,number,number)
  return joinAvailability(record,now,VoyageData.memberIds(record))
 end
-function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeconds: number?): LobbySummary?
+function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeconds: number?, ownSeatExpiries: any?): LobbySummary?
 	if type(record) ~= "table" then
 		return nil
 	end
@@ -697,7 +697,18 @@ function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeco
 	end
 
 	local members = VoyageData.memberIds(record)
-	local joinable,joinReason,reservedCount,occupiedCount=joinAvailability(record,now,members)
+	local reservations=activeReservations(record,now,members)
+	local joinable,joinReason,reservedCount,occupiedCount=joinAvailability(record,now,members,reservations)
+	-- Internal cache-only per-owner seat expiry, never included in the
+	-- sanitized return payload. A full room can still offer its held seat
+	-- to that same user without advertising capacity to anyone else.
+	if type(ownSeatExpiries)=="table"and joinReason=="Full"then
+		for _,row in ipairs(reservations)do
+			local indexed=ownSeatExpiries[row.UserId]
+			if not indexed then indexed={};ownSeatExpiries[row.UserId]=indexed end
+			indexed[lobbyId]=row.ExpiresAt
+		end
+	end
 	local memberCount = 0
 	if type(record.MemberUserIds) == "table" then
 		memberCount = #members
@@ -727,7 +738,7 @@ function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeco
 end
 
 --- Filter + sanitise + sort (newest first) a GetRangeAsync result or raw record array.
-function VoyageData.sanitizeLobbyList(items: any, now: number, ttlSeconds: number?): { LobbySummary }
+function VoyageData.sanitizeLobbyList(items: any, now: number, ttlSeconds: number?, ownSeatExpiries: any?): { LobbySummary }
 	local summaries: { LobbySummary } = {}
 	if type(items) ~= "table" then
 		return summaries
@@ -742,7 +753,7 @@ function VoyageData.sanitizeLobbyList(items: any, now: number, ttlSeconds: numbe
 			end
 		end
 		if record ~= nil then
-			local summary = VoyageData.sanitizePublicLobbySummary(record, now, ttlSeconds)
+			local summary = VoyageData.sanitizePublicLobbySummary(record, now, ttlSeconds, ownSeatExpiries)
 			if summary ~= nil then
 				table.insert(summaries, summary)
 			end
@@ -875,20 +886,20 @@ function VoyageData.buildLobbyInvite(params: any): LobbyInvitePayload
 	}
 end
 
-local INVITE_RESULT_REASONS = {
-	joined = true,
-	declined = true,
-	expired = true,
-	full = true,
-	unavailable = true,
+local INVITE_RESULT_REASONS: {[string]: InviteResultReason} = {
+	joined = "joined",
+	declined = "declined",
+	expired = "expired",
+	full = "full",
+	unavailable = "unavailable",
 }
 
 --- InviteResult payload sent to the inviter when a pending invite resolves.
 function VoyageData.buildInviteResult(params: any): InviteResultPayload
 	local source = if type(params) == "table" then params else {}
 	local reason: InviteResultReason = "unavailable"
-	if type(source.Reason) == "string" and INVITE_RESULT_REASONS[source.Reason] == true then
-		reason = source.Reason
+	if type(source.Reason) == "string" then
+		reason = INVITE_RESULT_REASONS[source.Reason] or "unavailable"
 	end
 	return {
 		InviteId = VoyageData.validateInviteId(source.InviteId) or "",
@@ -899,17 +910,17 @@ function VoyageData.buildInviteResult(params: any): InviteResultPayload
 	}
 end
 
-local LOBBY_EXITED_REASONS = {
-	left = true,
-	kicked = true,
-	closed = true,
+local LOBBY_EXITED_REASONS: {[string]: LobbyExitedReason} = {
+	left = "left",
+	kicked = "kicked",
+	closed = "closed",
 }
 
 --- LobbyExited payload sent to a player removed from a crew.
 function VoyageData.buildLobbyExited(reason: any, message: any?): LobbyExitedPayload
 	local resolved: LobbyExitedReason = "left"
-	if type(reason) == "string" and LOBBY_EXITED_REASONS[reason] == true then
-		resolved = reason
+	if type(reason) == "string" then
+		resolved = LOBBY_EXITED_REASONS[reason] or "left"
 	end
 	local text = VoyageData.truncateMessage(message)
 	if text == "" then

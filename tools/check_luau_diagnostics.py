@@ -30,6 +30,8 @@ DIAGNOSTIC = re.compile(r"^(?P<path>.+?\.luau?)(?: \[[^\]]*\])?\((?P<line>\d+),(
 DIAG_KEY = tuple[str, str, str, str]  # group, repo-relative file, category, normalized message
 SITE_KEY = tuple[DIAG_KEY, str]  # baseline diagnostic + location-independent source-line fingerprint
 SITE_SOURCE_COMMIT = "dfc894fa6bbfcaff68958b5cb747b22d36459637"
+FIXTURE_SITE_SOURCE_COMMIT = "8aa25a9e651630c1492b22dc92bd9723620894ae"
+FIXTURE_SITE_SOURCE_TREE = "a665b8720366e828144c0ed3ff02620692120284"
 
 
 def _path(raw: str, root: Path) -> str:
@@ -73,7 +75,7 @@ def parse_output(output: str, root: Path, sites: Counter[SITE_KEY] | None = None
         group = "production" if path.startswith("src/") else "fixture"
         key = (group, path, current["category"], _message(continuation, root))
         counts[key] += 1
-        if sites is not None and group == "production" and not informational(key):
+        if sites is not None and not informational(key):
             # The approved exact source-line fingerprint survives line-number
             # drift; indentation has no effect on the anchored column. A new
             # same-message error at a different statement cannot spend an
@@ -196,6 +198,32 @@ def load_sites(path: Path, baseline: Counter[DIAG_KEY]) -> Counter[SITE_KEY]:
     return sites
 
 
+def load_fixture_sites(path: Path, baseline: Counter[DIAG_KEY]) -> Counter[SITE_KEY]:
+    """Freeze only already-approved, actually measured blocking fixture sites."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if (data.get("schema") != 1 or data.get("source_commit") != FIXTURE_SITE_SOURCE_COMMIT
+            or data.get("source_tree") != FIXTURE_SITE_SOURCE_TREE
+            or data.get("analyzer_version") != ANALYZER_VERSION
+            or data.get("definitions_sha256") != DEFINITIONS_SHA256):
+        raise ValueError("fixture site baseline does not match the pinned historical measurement")
+    sites: Counter[SITE_KEY] = Counter()
+    counts: Counter[DIAG_KEY] = Counter()
+    for row in data["fixture_blocking_sites"]:
+        key = ("fixture", row["file"], row["category"], row["message"])
+        site = row["site"]
+        if (not re.fullmatch(r"(?:tests|tools)/.+\.luau?", key[1])
+                or ".." in Path(key[1]).parts
+                or not re.fullmatch(r"[0-9a-f]{64}", site) or (key, site) in sites
+                or type(row["count"]) is not int or row["count"] <= 0
+                or key[2] == "SyntaxError" or informational(key)):
+            raise ValueError("invalid fixture diagnostic site entry")
+        sites[key, site] = row["count"]
+        counts[key] += row["count"]
+    if not sites or (counts - baseline):
+        raise ValueError("fixture site baseline would widen a historical approval")
+    return sites
+
+
 def compare_sites(current: Counter[SITE_KEY], baseline: Counter[SITE_KEY]):
     return sorted((key, site, count) for (key, site), count in (current - baseline).items())
 
@@ -267,6 +295,7 @@ def main() -> int:
     try:
         baseline = load_baseline(root / "tools/luau_lsp_baseline.json")
         approved_sites = load_sites(root / "tools/luau_lsp_baseline_sites.json", baseline)
+        approved_sites |= load_fixture_sites(root / "tools/luau_lsp_fixture_baseline_sites.json", baseline)
         current_sites: Counter[SITE_KEY] = Counter()
         current, locations = run_analysis(root, args.lsp, args.definitions.resolve(),
                                           args.log_dir.resolve(), args.timeout, current_sites)
@@ -288,9 +317,12 @@ def main() -> int:
     show("New informational lint/known platform adapter diagnostics", notes)
     stale = [(key, n - current.get(key, 0)) for key, n in sorted(baseline.items()) if n > current.get(key, 0)]
     show("Stale reviewed baseline occurrences (not present in this run; review before reuse)", stale)
-    print(f"Production anchored blocking sites: {sum(current_sites.values())} occurrences (reviewed {sum(approved_sites.values())})")
+    for group in ("production", "fixture"):
+        active = sum(n for (key,_), n in current_sites.items() if key[0] == group)
+        reviewed = sum(n for (key,_), n in approved_sites.items() if key[0] == group)
+        print(f"{group.capitalize()} anchored blocking sites: {active} occurrences (reviewed {reviewed})")
     if new_sites:
-        print(f"NEW production diagnostic sites: {sum(n for _,_,n in new_sites)} occurrences")
+        print(f"NEW anchored diagnostic sites: {sum(n for _,_,n in new_sites)} occurrences")
         for key, site, n in new_sites[:40]:
             print(f"  {key[1]}: {key[2]} (+{n}) site {site[:12]}: {key[3]}")
     if bad or new_sites:

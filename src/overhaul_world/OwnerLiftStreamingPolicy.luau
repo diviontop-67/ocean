@@ -8,6 +8,18 @@ local PROBE = .2
 local TRAVEL_LIMIT, DOCK_LIMIT, NEAR = 45, 8, 1.5
 local MAX_CRITICAL, MAX_PASSENGERS = 32, 4
 local function finite(v) return type(v)=="number" and v==v and math.abs(v)<math.huge end
+-- All deadlines use one monotonically rebased trusted clock per controller.
+-- If the raw clock epoch moves backward, keep elapsed time already observed
+-- and resume from its new epoch. The rollback itself contributes no time;
+-- actual arrival/recovery proof remains the only authorization.
+local function monotonicClock(self,raw)
+ local offset=self.ClockOffset or 0
+ if self.ClockRaw~=nil and raw<self.ClockRaw then offset=self.ClockNow-raw end
+ local now=raw+offset
+ if not finite(offset)or not finite(now)then return nil end
+ if self.ClockNow~=nil then now=math.max(now,self.ClockNow)end
+ self.ClockRaw=raw;self.ClockOffset=offset;self.ClockNow=now;return now
+end
 local function integer(v) return finite(v) and v>=0 and v%1==0 and v<2^53 end
 local function validId(v) return type(v)=="string" and #v>0 and #v<=128 and not string.find(v,"|",1,true) end
 local function sha(v) return type(v)=="string" and #v==64 and string.match(v,"^[a-f0-9]+$")~=nil end
@@ -79,6 +91,7 @@ local function returning(self,r,reason)
 end
 function Server:Start(actor,target,now)
  if not validId(actor) or not validFloor(target) or not finite(now) or self.ByActor[actor] then return nil,"busy-or-invalid" end
+ now=monotonicClock(self,now);if now==nil then return nil,"invalid-clock"end
  local ok,c=call(self.Driver,"ReadBoardedContext",actor,target)
  if not ok or type(c)~="table" or c.BoardingVerified~=true or c.AllPassengersAuthorized~=true or c.CurrentDockVerified~=true or c.ReturnRefugeVerified~=true or c.DestinationPermitted~=true then return nil,"unverified-board-or-permission" end
  local lk=leaseKey(c); local actors=ids(c.ActorIds,MAX_PASSENGERS,true); local p=plan(c)
@@ -106,6 +119,7 @@ end
 -- it never accepts raw coordinates, a PlaceId, CFrame or client authorization.
 function Server:StartLobbyTransition(actor,direction,now)
  if not validId(actor) or (direction~="Enter" and direction~="Exit") or not finite(now) or self.ByActor[actor] then return nil,"busy-or-invalid" end
+ now=monotonicClock(self,now);if now==nil then return nil,"invalid-clock"end
  local ok,c=call(self.Driver,"ReadVerifiedLobbyTransition",actor,direction)
  if not ok or type(c)~="table" or c.SourceRefugeVerified~=true or c.PairedDestinationProtected~=true or c.DestinationPermitted~=true or c.SamePlaceVerified~=true or c.Direction~=direction then return nil,"unverified-facade-lobby-interface" end
  local lk=leaseKey(c);local p=plan(c)
@@ -175,7 +189,8 @@ local function releasedActors(r,s)
  return true
 end
 function Server:Tick(now)
- if not finite(now) or now<self.LastTick or now-self.LastTick<.099 then return end
+ if not finite(now)then return end
+ now=monotonicClock(self,now);if now==nil or now-self.LastTick<.099 then return end
  self.LastTick=now
  for plot,r in pairs(self.Rides) do
   local ok,s=call(self.Driver,"ReadPhysicalSample",r)
@@ -262,7 +277,8 @@ function Client:ShowLoading(visible,token,floor)
  return truth(self.IO,"SetLiftLoadingVisible",visible and a.Reported~=true,token,floor)
 end
 function Client:Tick(now)
- local a=self.Active;if not a or not finite(now) or now<self.LastProbe or now-self.LastProbe<PROBE-.000001 then return end
+ local a=self.Active;if not a or not finite(now)then return end
+ now=monotonicClock(self,now);if now==nil or now-self.LastProbe<PROBE-.000001 then return end
  self.LastProbe=now
  -- ContentProvider may hang indefinitely. Reserve a second bounded
  -- worker for a replacement lease; never create unbounded abandoned work.
