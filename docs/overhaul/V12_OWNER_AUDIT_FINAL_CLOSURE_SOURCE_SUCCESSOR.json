@@ -1,0 +1,81 @@
+{
+  "BaseCommit": "7a8731be2fb6a2b57431e9e9c14a01952b7e3489",
+  "ReviewedRemoteHead": "7a8731be2fb6a2b57431e9e9c14a01952b7e3489",
+  "PreviousLedgerSHA256": "9ee5e3b520c2131cfc10719813f46a762ddf768c861037ba273a00b85be6399d",
+  "BaseSourceTreeSHA256": "f9b213435a6bdd7b31540209a283dab7b7843c13d396989986be471dc2115f3f",
+  "CurrentSourceTreeSHA256": "47d10370ed06a8ff20dc507b8212fc8ff6d02024e97dbade86dacbe922351a82",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "docs/QUALITY_GATES.md",
+      "BaseSHA256": "9fb48f61cd7c32dae01f5f1e65f92e8ddeefc4c1f7e01ec201c31633f633473f",
+      "BaseBytes": 5929,
+      "SHA256": "7478a2954a0819414d03e99e79d2ba2494484d2234a0e22e8107465b48bdaca9",
+      "Bytes": 6391
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseSHA256": "6a399f10b15ca351b7ef18199f5136b3dfed2cb59c0af4f069e51fdf1ac5d4e1",
+      "BaseBytes": 36934,
+      "SHA256": "fcdbec41c13981ee61cf217af21cd599864d5a48ad92431b2484754dda306e0f",
+      "Bytes": 39150
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "edc1720f5083b119d022f3be4c7fe686a70318eb457ad535e5b021c117c80e64",
+      "BaseBytes": 157595,
+      "SHA256": "3d9eb087829650b92d5f0ea04b1957a2227eb719272d9ed8707cc8c4bf380f21",
+      "Bytes": 157597
+    },
+    {
+      "Path": "tests/test_v12_gate_timeout.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "3c77eb8bd38f5aa1aa8ece4990710993bf0103118f8da50f0d128816a683eb5b",
+      "Bytes": 3097
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_authority.luau",
+      "BaseSHA256": "77ecd2bda8e94dec70621ed82f29e5cbbc94bd187c1e6211da1a330c9800fb4a",
+      "BaseBytes": 16238,
+      "SHA256": "c5a60219a0a26c0396248c825f528e9d890601214cbd314363d7690ce3b16e17",
+      "Bytes": 17365
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "08392ca88151b35b930c03db34569def63e384c033265fb54df34dbb4b5b20b1",
+      "BaseBytes": 4113,
+      "SHA256": "914046c559d3a808a78c60ddf3d527105a070fc9aee29c43b3fbd50b0237130c",
+      "Bytes": 4194
+    },
+    {
+      "Path": "tests/test_v12_profile_window_measured_accounting.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "30ff475cb8bd3295f9c92ee3302d32ed32824e8dbd4db3ecae2b6e0e4295dc97",
+      "Bytes": 5260
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "94392d98baf76e47d49a3bd0b0d4f85bf2c36e9e5dd948944ecf6ca95417ba5d",
+      "BaseBytes": 225021,
+      "SHA256": "819490f5dde5c664952542603de3d2372422a84fc63b36d26d767f3ee31aabc3",
+      "Bytes": 225023
+    },
+    {
+      "Path": "tools/v12_gate_timeout.sh",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "e481bef9e6eefdf0908899da1ba68314994ae6008d1a648522b724b0b1de4322",
+      "Bytes": 1396
+    },
+    {
+      "Path": "tools/validate.sh",
+      "BaseSHA256": "69100f9aaaa1e72a99a197d2836aba5cb771ea12ee0a25b8c2fa538e78b199d9",
+      "BaseBytes": 15570,
+      "SHA256": "62decf14e01d72e73f7a69b8240a74837067fcafdc411533cefc1bd7b1a8c630",
+      "Bytes": 16054
+    }
+  ]
+}

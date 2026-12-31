@@ -102,7 +102,21 @@ ctx.NearTankId=nil
 local sale=service:ApplyOwner(uid,cmd(uid,'Sell',{SpecimenId=fish2.SpecimenId}));ck(sale.Ok,tostring(sale.Reason));eq(C.Species.PEBBLEFIN.Coins,53);eq(sale.Result.CoinsAwarded,math.floor(53*.90+.5));eq(store:Get(uid).Coins,108)
 for _,key in ipairs(domain.PublicOrder)do if not domain:Decode(store:Get(uid).Aquarium.Construction.PurchasedBits)[key]then local r=service:ApplyOwner(uid,cmd(uid,'BuyConstructionPiece',{PieceId=key}));ck(r.Ok,key..' '..tostring(r.Reason))end end
 eq(store:Get(uid).Coins,18);eq(size(store:Get(uid).Aquarium.Rooms),0);eq(size(store:Get(uid).Aquarium.Construction.PublicRooms),0)
-runtime.Proof=proof(uid,{TankStarterA=true},{StarterHall=true},nil,{TankStarterA=true},{Entry=true});rev=store:Get(uid).Revision;local comm,res=service:CommissionConstruction(uid,gens[uid],rev);ck(comm,tostring(res));eq(store:Get(uid).Aquarium.Construction.PublicRooms.StarterHall,true);eq(store:Get(uid).Aquarium.Rooms.StarterHall,nil);ck(R.Forecast(store:Get(uid),at).VisitorsPerMin>0)
+runtime.Proof=proof(uid,{TankStarterA=true},{StarterHall=true},nil,{TankStarterA=true},{Entry=true});rev=store:Get(uid).Revision
+-- This fixed-clock fixture compresses every paid purchase into one write
+-- window. The measured budget must defer the fresh public-room commission,
+-- without consuming its exact revision or unlocking public authority early.
+local beforeCommission=store:Get(uid);local durableBeforeCommission=P.Copy(b.Data['User_'..uid]);local beforeCommissionWrites=b.Writes
+local entry=store.Entries[uid];eq(entry.WindowAt,at);eq(entry.PendingKey,nil);eq(entry.WriteRetry,nil)
+ck(3*entry.Bytes<=S.MaxNonUrgentBytesPerMinute)
+ck(entry.WindowBytes+entry.Bytes>S.MaxNonUrgentBytesPerMinute-entry.Bytes,'measured nonurgent budget exhausted')
+local comm,res=service:CommissionConstruction(uid,gens[uid],rev)
+ck(not comm);eq(res,'SavePending');eq(b.Writes,beforeCommissionWrites);ck(same(store:Get(uid),beforeCommission));ck(same(b.Data['User_'..uid],durableBeforeCommission));eq(entry.PendingKey,nil);eq(R.Forecast(store:Get(uid),at).VisitorsPerMin,0)
+-- Exercise actual window reset, never bypass budgets or advance profile
+-- revision by hand. Keep the same native proof/revision and all original
+-- public authority and receipt assertions.
+at+=60
+comm,res=service:CommissionConstruction(uid,gens[uid],rev);ck(comm,tostring(res));eq(store:Get(uid).Aquarium.Construction.PublicRooms.StarterHall,true);eq(store:Get(uid).Aquarium.Rooms.StarterHall,nil);ck(R.Forecast(store:Get(uid),at).VisitorsPerMin>0)
 eq(service:GetPublicPlot('Plot01').VisibleVisitorTarget,0);runtime.Public=true;ck(service:GetPublicPlot('Plot01').VisibleVisitorTarget>0)
 -- A fully confirmed poor balance is a rejection with no paid bit/debit.
 local poor=102;local poorState=store:Get(poor);local nextPiece=nil

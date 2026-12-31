@@ -48,15 +48,8 @@ record_pass() { PASS_COUNT=$((PASS_COUNT + 1)); SUMMARY+=("PASS|$1|$2"); printf 
 record_fail() { FAIL_COUNT=$((FAIL_COUNT + 1)); FAILED_NAMES+=("$1"); SUMMARY+=("FAIL|$1|$2"); printf '  FAIL  %s — %s\n' "$1" "$2"; }
 record_skip() { SKIP_COUNT=$((SKIP_COUNT + 1)); SUMMARY+=("SKIP|$1|$2"); printf '  SKIP  %s — %s\n' "$1" "$2"; }
 
-run_with_timeout() {
-  local secs="$1"
-  shift
-  if command -v timeout >/dev/null 2>&1; then
-    timeout "$secs" "$@"
-  else
-    "$@"
-  fi
-}
+# Use only the compatible bounded runner; a missing utility is a gate failure.
+source "$ROOT/tools/v12_gate_timeout.sh" || { echo "FAIL: timeout helper unavailable"; exit 1; }
 
 exe_works() {
   local candidate="$1"
@@ -150,6 +143,17 @@ LUAU_LSP_NATIVE="$(native_tool "$LUAU_LSP")"
 LUNE_TEST_TIMEOUT="${LUNE_TEST_TIMEOUT:-300}"
 PY_TEST_TIMEOUT="${PY_TEST_TIMEOUT:-300}"
 LUAU_LSP_TIMEOUT="${LUAU_LSP_TIMEOUT:-180}"
+TIMEOUT_BIN="$(find_gnu_timeout || true)"
+if [ -z "$TIMEOUT_BIN" ]; then
+  echo "RESULT: FAIL (GNU coreutils timeout unavailable; validation did not run unbounded commands. Use native Git Bash's timeout or GNU coreutils.)"
+  exit 1
+fi
+for secs in "$LUNE_TEST_TIMEOUT" "$PY_TEST_TIMEOUT" "$LUAU_LSP_TIMEOUT"; do
+  if ! valid_timeout_seconds "$secs"; then
+    echo "RESULT: FAIL (test/analyzer timeouts must be positive seconds)"
+    exit 1
+  fi
+done
 LUAU_LSP_REQUIRED="${LUAU_LSP_REQUIRED:-0}"
 SKIP_LUAU_LSP="${SKIP_LUAU_LSP:-0}"
 LUAU_LSP_LOG_DIR="${LUAU_LSP_LOG_DIR:-$LOG_DIR}"

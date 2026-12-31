@@ -2,7 +2,7 @@
 from pathlib import Path
 from unittest.mock import patch
 
-from helpers import owner_audit_final_small_successor as handoff
+from helpers import owner_audit_final_closure_successor as handoff
 
 root = Path(__file__).resolve().parents[1]
 rows = handoff.read_successor(root)
@@ -37,7 +37,7 @@ for path in ("tests/helpers/objective_successor.py", "docs/overhaul/V12_OBJECTIV
              handoff.RUNTIME_LEDGER, handoff.RUNTIME_HELPER,
              handoff.PREVIOUS_LEDGER, handoff.OLD_HELPER, handoff.LEDGER,
              "src/aquarium/LegacyMigration.luau", "tests/test_v12_handoff_deployment_boundaries.luau",
-             "src/voyage/VoyageData.luau", "tests/test_voyage_lobby_summary_work.luau") + (handoff.economy.LEDGER, handoff.OLD_HELPER, handoff.perf.LEDGER, handoff.economy.OLD_HELPER) + (handoff.pdf.LEDGER, handoff.OLD_HELPER, handoff.integration.LEDGER, "tests/helpers/integration_successor.py") + handoff.integration.APPROVED_FILES + handoff.pdf.APPROVED_FILES + (handoff.blue.LEDGER, handoff.OLD_HELPER) + handoff.blue.APPROVED_FILES + (handoff.modular.LEDGER, handoff.OLD_HELPER, handoff.modular.OLD_HELPER) + handoff.modular.APPROVED_FILES + (handoff.fish.LEDGER, handoff.fish.OLD_HELPER) + handoff.fish.APPROVED_FILES + (handoff.benign.LEDGER, handoff.benign.OLD_HELPER) + handoff.benign.APPROVED_FILES + (handoff.private_stage.LEDGER, handoff.private_stage.OLD_HELPER) + handoff.private_stage.APPROVED_FILES + (handoff.rounded.LEDGER, handoff.rounded.OLD_HELPER) + handoff.rounded.APPROVED_FILES + (handoff.audit.LEDGER, handoff.audit.OLD_HELPER) + handoff.audit.APPROVED_FILES + (handoff.round2.LEDGER, handoff.round2.OLD_HELPER) + handoff.round2.APPROVED_FILES + handoff.APPROVED_FILES:
+             "src/voyage/VoyageData.luau", "tests/test_voyage_lobby_summary_work.luau") + (handoff.economy.LEDGER, handoff.OLD_HELPER, handoff.perf.LEDGER, handoff.economy.OLD_HELPER) + (handoff.pdf.LEDGER, handoff.OLD_HELPER, handoff.integration.LEDGER, "tests/helpers/integration_successor.py") + handoff.integration.APPROVED_FILES + handoff.pdf.APPROVED_FILES + (handoff.blue.LEDGER, handoff.OLD_HELPER) + handoff.blue.APPROVED_FILES + (handoff.modular.LEDGER, handoff.OLD_HELPER, handoff.modular.OLD_HELPER) + handoff.modular.APPROVED_FILES + (handoff.fish.LEDGER, handoff.fish.OLD_HELPER) + handoff.fish.APPROVED_FILES + (handoff.benign.LEDGER, handoff.benign.OLD_HELPER) + handoff.benign.APPROVED_FILES + (handoff.private_stage.LEDGER, handoff.private_stage.OLD_HELPER) + handoff.private_stage.APPROVED_FILES + (handoff.rounded.LEDGER, handoff.rounded.OLD_HELPER) + handoff.rounded.APPROVED_FILES + (handoff.audit.LEDGER, handoff.audit.OLD_HELPER) + handoff.audit.APPROVED_FILES + (handoff.round2.LEDGER, handoff.round2.OLD_HELPER) + handoff.round2.APPROVED_FILES + (handoff.mini.LEDGER, handoff.mini.OLD_HELPER) + handoff.mini.APPROVED_FILES + handoff.APPROVED_FILES:
     original = handoff.read_file
     def altered(root_, name):
         data = original(root_, name)

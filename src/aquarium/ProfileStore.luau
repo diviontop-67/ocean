@@ -99,6 +99,28 @@ function S:_refundWrite(e,reservation)
  if reservation.Bytes>0 and e.WindowAt==reservation.At then e.WindowBytes=math.max(0,(e.WindowBytes or 0)-reservation.Bytes)end
  if reservation.EmergencyAt and e.SettlementEmergencyAt==reservation.EmergencyAt then e.SettlementEmergencyAt=nil end
 end
+-- Reconcile the estimated admission charge with the actual measured
+-- envelope. A confirmed transport may grow or shrink the profile. An
+-- unknown acknowledgement can increase the estimate but never refund it.
+-- A retried UpdateAsync transform may have produced multiple candidate
+-- sizes: the largest plausible size is reserved when the ACK is unknown.
+-- This remains a local soft preflight, not a native per-key quota promise.
+function S:_accountWrite(e,reservation,measured,confirmed)
+ if not reservation or reservation.Bytes<=0 then return end
+ local actual=if P.Int(measured,1,S.MaxProfileBytes)then measured else reservation.Bytes
+ local charged=if confirmed then actual else math.max(actual,reservation.Bytes)
+ local now=self:_now()
+ if e.WindowAt==reservation.At then
+  if now-e.WindowAt>=60 then
+   -- The yielding request may have committed near the end, so charge the
+   -- possible write in a renewed window rather than forgetting it.
+   e.WindowAt=now;e.WindowBytes=charged
+  else
+   if now<e.WindowAt then e.WindowAt=now end
+   e.WindowBytes=math.max(0,(e.WindowBytes or 0)-reservation.Bytes)+charged
+  end
+ end
+end
 -- Bounded read-side retry records do not retain player profiles or a
 -- lease token unless an earlier write response was actually ambiguous.
 local function acquireBackoff(store,uid,e,now,reason)
@@ -268,7 +290,7 @@ function S:RenewOwnLease(uid)
  e.NextRecoveryAt=now+3
  local allowed,reservation=self:_allowWrite(e,false);if not allowed then return false,'SavePending'end
  local token=e.Token;local key,fp=e.PendingKey,e.PendingFingerprint
- e.Busy=true;local rejection=nil;local measured=nil;local invalidStored=false
+ e.Busy=true;local rejection=nil;local measured=nil;local attemptedMax=nil;local invalidStored=false
  local ok,result,possibleCommit=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now();rejection=nil;invalidStored=false
   if old~=nil and not validEnvelope(old)then rejection='MalformedEnvelope';return nil end
@@ -277,11 +299,11 @@ function S:RenewOwnLease(uid)
   local r=key and p.Receipts[key];if r and r.Fingerprint~=fp then rejection='TransactionConflict';return nil end
   -- Pure lease-only renewal; do not mint another visit or change income,
   -- receipts or revision. The next actual checkpoint handles accrual.
-  local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
+  local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;if size then attemptedMax=math.max(attemptedMax or 0,size)end;return out
  end)
  e.Busy=false
  if ok and owns(result,uid,token,self:_now())then
-  transportResult(e,'WriteRetry',true,self:_now())
+  transportResult(e,'WriteRetry',true,self:_now());self:_accountWrite(e,reservation,measured,true)
   local receipt=key and result.Data.Receipts[key]
   e.Data=P.Copy(result.Data);e.Ready=true;e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;e.PendingKey=nil;e.PendingFingerprint=nil;e.NextRecoveryAt=nil
   return true,{Recovered=true,Pending=false,Committed=receipt~=nil,Receipt=if receipt then P.Copy(receipt.Result)else nil}
@@ -292,7 +314,7 @@ function S:RenewOwnLease(uid)
   if fenceInvalid(e,rejection,invalidStored) or rejection=='LeaseLost' or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;e.RecoveryDeniedReason=rejection;return false,'LeaseLost'end
   return false,rejection
  end
- transportResult(e,'WriteRetry',false,self:_now(),possibleCommit)
+ transportResult(e,'WriteRetry',false,self:_now(),possibleCommit);self:_accountWrite(e,reservation,if possibleCommit then attemptedMax else nil,false)
  return false,'SavePending'
 end
 function S:Acquire(uid)
@@ -329,7 +351,7 @@ function S:Acquire(uid)
  end
  local rejection=nil
  local allowed,reservation=self:_allowWrite(e,false);if not allowed then e.Busy=false;return false,'LoadPending'end
- local measured=nil
+ local measured=nil;local attemptedMax=nil
  local ok,result,possibleCommit=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil
 		if old~=nil and not validEnvelope(old) then rejection='MalformedEnvelope'; return nil end
@@ -361,7 +383,7 @@ function S:Acquire(uid)
    local valid,why=validCandidate(self,data,uid);if not valid then return nil,why end
    local out=envelope(data,token,self.JobId,now);out.AcquireEarned=earned;out.AcquireFirstVisit=firstVisit;out.AcquireDay1Return=day1Return
    local fits,size=self:_measured(out);if not fits then return nil,'ProfileTooLarge'end
-   measured=size;return out
+   measured=size;if size then attemptedMax=math.max(attemptedMax or 0,size)end;return out
   end
   local out,cause=candidate(p,true)
   if not out and old and cause=='ProfileTooLarge' then
@@ -376,7 +398,7 @@ function S:Acquire(uid)
   return out
 	end)
 	e.Busy=false
-	if ok and owns(result,uid,token,self:_now()) then transportResult(e,'WriteRetry',true,self:_now());e.Data=P.Copy(result.Data); e.Ready=true; e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;e.AcquirePending=nil;self.AcquireFailures[uid]=nil;if measured then e.WindowBytes=math.max(e.WindowBytes or 0,measured)end;return true,P.Copy(e.Data),result.AcquireEarned or 0,result.AcquireFirstVisit==true,result.AcquireDay1Return==true end
+	if ok and owns(result,uid,token,self:_now()) then transportResult(e,'WriteRetry',true,self:_now());self:_accountWrite(e,reservation,measured,true);e.Data=P.Copy(result.Data); e.Ready=true; e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;e.AcquirePending=nil;self.AcquireFailures[uid]=nil;return true,P.Copy(e.Data),result.AcquireEarned or 0,result.AcquireFirstVisit==true,result.AcquireDay1Return==true end
 	if ok and rejection then
   transportResult(e,'WriteRetry',true,self:_now())
   self:_refundWrite(e,reservation)
@@ -384,7 +406,7 @@ function S:Acquire(uid)
  end
 	-- Keep same lease token for ambiguous commit; never grant plot/profile.
  e.AcquirePending=true
- transportResult(e,'WriteRetry',false,self:_now(),possibleCommit)
+ transportResult(e,'WriteRetry',false,self:_now(),possibleCommit);self:_accountWrite(e,reservation,if possibleCommit then attemptedMax else nil,false)
  return false,'LoadPending'
 end
 function S:Transact(uid,key,fingerprint,mutation,writeClass,includeProfile)
@@ -397,7 +419,7 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass,includeProfile)
  if not transportReady(e,'WriteRetry',self:_now())then return false,'SavePending'end
  local allowed,reservation=self:_allowWrite(e,false,writeClass=='Settlement');if not allowed then return false,'SavePending'end
  e.Busy=true; e.PendingKey=key; e.PendingFingerprint=fingerprint;e.PendingClass=writeClass
-	local rejection=nil; local token=e.Token;local measured=nil;local invalidStored=false
+	local rejection=nil; local token=e.Token;local measured=nil;local attemptedMax=nil;local invalidStored=false
 	local ok,result,possibleCommit=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil;invalidStored=false
 		if old~=nil and not validEnvelope(old)then rejection='MalformedEnvelope';invalidStored=true;return nil end
@@ -406,7 +428,7 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass,includeProfile)
 		local prior=p.Receipts[key]
 		if prior then
 			if prior.Fingerprint~=fingerprint then rejection='TransactionConflict'; return nil end
-			local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
+			local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;if size then attemptedMax=math.max(attemptedMax or 0,size)end;return out
 		end
 		local worked,accepted,receipt=pcall(mutation,p,now)
 		if not worked then rejection='MutationFailed'; return nil end
@@ -415,13 +437,13 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass,includeProfile)
 		p.Revision+=1; receipt.Revision=p.Revision
 		P.Remember(p,key,fingerprint,receipt)
 		local valid,why=validCandidate(self,p,uid); if not valid then rejection=why; return nil end
-  local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
+  local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;if size then attemptedMax=math.max(attemptedMax or 0,size)end;return out
 	end)
 	e.Busy=false
 	if ok and owns(result,uid,token,self:_now()) then
 		local saved=result.Data.Receipts[key]
 		if saved and saved.Fingerprint==fingerprint then
-   transportResult(e,'WriteRetry',true,self:_now())
+   transportResult(e,'WriteRetry',true,self:_now());self:_accountWrite(e,reservation,measured,true)
 			e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes; e.PendingKey=nil; e.PendingFingerprint=nil
 			-- Existing direct callers still receive the full detached third result.
 			-- Services needing only the receipt opt out of the redundant copy.
@@ -436,7 +458,7 @@ function S:Transact(uid,key,fingerprint,mutation,writeClass,includeProfile)
 		e.PendingKey=nil; e.PendingFingerprint=nil; if invalidStored then fenceInvalid(e,rejection,true)end
   if rejection=='LeaseLost' then e.Ready=false end; return false,rejection
 	end
- transportResult(e,'WriteRetry',false,self:_now(),possibleCommit)
+ transportResult(e,'WriteRetry',false,self:_now(),possibleCommit);self:_accountWrite(e,reservation,if possibleCommit then attemptedMax else nil,false)
 	return false,'SavePending'
 end
 function S:ResolvePending(uid)
@@ -448,17 +470,17 @@ function S:ResolvePending(uid)
  local now=self:_now(); if e.LeaseUntil<=now then return false,'LeaseExpired' end
  if not transportReady(e,'WriteRetry',now)then return false,'SavePending'end
  local allowed,reservation=self:_allowWrite(e,e.LeaseUntil-now<=40);if not allowed then return false,'SavePending'end
- e.Busy=true; local rejection=nil;local measured=nil;local invalidStored=false
+ e.Busy=true; local rejection=nil;local measured=nil;local attemptedMax=nil;local invalidStored=false
  local ok,result,possibleCommit=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now();rejection=nil;invalidStored=false;if old~=nil and not validEnvelope(old)then rejection='MalformedEnvelope';invalidStored=true;return nil end
   if not owns(old,uid,token,at) then rejection='LeaseLost';return nil end
   local p,why=storedProfile(self,e,old,uid,at);if not p then rejection=why;invalidStored=true;return nil end
   local r=p.Receipts[key]; if r and r.Fingerprint~=fp then rejection='TransactionConflict'; return nil end
-  local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
+  local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;if size then attemptedMax=math.max(attemptedMax or 0,size)end;return out
  end)
  e.Busy=false
  if ok and owns(result,uid,token,self:_now()) then
-  transportResult(e,'WriteRetry',true,self:_now())
+  transportResult(e,'WriteRetry',true,self:_now());self:_accountWrite(e,reservation,measured,true)
   e.Data=P.Copy(result.Data);e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes
   local r=e.Data.Receipts[key];e.PendingKey=nil;e.PendingFingerprint=nil
   return true,{Pending=false,Committed=r~=nil,Receipt=if r then P.Copy(r.Result) else nil}
@@ -468,7 +490,7 @@ function S:ResolvePending(uid)
   self:_refundWrite(e,reservation)
   fenceInvalid(e,rejection,invalidStored)
   if rejection=='LeaseLost' or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;e.RecoveryDeniedReason=rejection end
- else transportResult(e,'WriteRetry',false,self:_now(),possibleCommit)end
+ else transportResult(e,'WriteRetry',false,self:_now(),possibleCommit);self:_accountWrite(e,reservation,if possibleCommit then attemptedMax else nil,false)end
  return false,rejection or 'SavePending'
 end
 -- Resolve only the exact ambiguous owner request before doing a fresh
@@ -517,18 +539,18 @@ function S:Checkpoint(uid)
 	local now=self:_now(); if e.LeaseUntil<=now then return false,'LeaseExpired' end
  if not transportReady(e,'WriteRetry',now)then return false,'SavePending'end
  local allowed,reservation=self:_allowWrite(e,e.LeaseUntil-now<=40);if not allowed then return false,'BudgetLow'end
- e.Busy=true; local token=e.Token; local rejection=nil;local measured=nil;local invalidStored=false
+ e.Busy=true; local token=e.Token; local rejection=nil;local measured=nil;local attemptedMax=nil;local invalidStored=false
 	local ok,result,possibleCommit=safeCall(self.Backend,self:_key(uid),function(old)
   local now=self:_now();rejection=nil;invalidStored=false;if old~=nil and not validEnvelope(old)then rejection='MalformedEnvelope';invalidStored=true;return nil end
   if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
 		local p,reason=storedProfile(self,e,old,uid,now); if not p then rejection=reason;invalidStored=true;return nil end
 		local accrued=pcall(R.Accrue,p,now);if not accrued then rejection='InvariantFailed';return nil end;p.Revision+=1;local valid,why=validCandidate(self,p,uid);if not valid then rejection=why;return nil end
-  local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
+  local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;if size then attemptedMax=math.max(attemptedMax or 0,size)end;return out
 	end)
 	e.Busy=false
-	if ok and owns(result,uid,token,self:_now()) then transportResult(e,'WriteRetry',true,self:_now());e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;return true,P.Copy(e.Data) end
+	if ok and owns(result,uid,token,self:_now()) then transportResult(e,'WriteRetry',true,self:_now());self:_accountWrite(e,reservation,measured,true);e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;return true,P.Copy(e.Data) end
 	if ok and rejection then transportResult(e,'WriteRetry',true,self:_now());self:_refundWrite(e,reservation);if invalidStored then fenceInvalid(e,rejection,true)end;if rejection=='LeaseLost' then e.Ready=false end
- else transportResult(e,'WriteRetry',false,self:_now(),possibleCommit)end
+ else transportResult(e,'WriteRetry',false,self:_now(),possibleCommit);self:_accountWrite(e,reservation,if possibleCommit then attemptedMax else nil,false)end
 	return false,rejection or 'SavePending'
 end
 function S:Release(uid)

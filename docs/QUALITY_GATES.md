@@ -6,8 +6,15 @@ python -m pip install -r requirements-test.txt in that interpreter; ffmpeg
 must also be available for audio-source validation. On Windows use Git Bash
 (not a WSL launcher) with native Windows Python/Lune paths. Default timeout
 budgets are 300 seconds per Python or Lune test; timeouts remain failures.
-Slow local machines may explicitly set LUNE_TEST_TIMEOUT or
-PY_TEST_TIMEOUT; CI still has its independent job deadline. The source branch contains only V1.2 runtime
+Slow local machines may explicitly set positive LUNE_TEST_TIMEOUT or
+PY_TEST_TIMEOUT; CI still has its independent job deadline. The shell gate
+requires an existing GNU coreutils timeout command (native Git Bash or
+GNU coreutils on Linux; prefixed gtimeout also works). A missing or
+incompatible timeout utility, including the Windows system TIMEOUT
+command, fails clearly instead of running tests with no time bound. A
+timed-out child receives a hard-stop signal after a five-second cleanup
+grace if it ignores the initial timeout signal. No prerequisite is
+installed by the gate. The source branch contains only V1.2 runtime
 and relevant title/school dependencies; previous pirate-only tests and
 asset manifests are preserved in the old commit/branch, not silently
 skipped from this branch's active test count.
