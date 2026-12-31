@@ -176,6 +176,11 @@ local function checkGeometry(compiled,positions,onlyFloor)
   local asset=spec.Assets[p.AssetId]
   if not asset or asset.Kind~=kind or (kind=="Tank" and asset.LogicalId~=id) then return false,"IncompatibleAsset" end
   local fid=onFloor(room);local f=spec.Floors[fid];local r=box(asset,p)
+  if kind=="Tank" then
+   local default=spec.Defaults[id]
+   local canonical=default and spec.Assets[default.AssetId]
+   if canonical and not canonical.Movable and (p.AssetId~=default.AssetId or p.X~=default.X or p.Z~=default.Z or p.Yaw~=default.Yaw) then return false,"ImmutableCanonicalTank" end
+  end
   local reserve=f.FixedApexReserve
   local inside=if id=="TankApexA" and reserve then within(r,reserve) else coveredByUnion(r,f.Zones[room])
   if not within(r,f.Bounds) or not inside then return false,"OutsideCompatibleBuildZone" end

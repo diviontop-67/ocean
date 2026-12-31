@@ -84,11 +84,11 @@ function E:Snapshot(uid,generation)
  local offers={}
  for _,key in ipairs(Catalog.Order)do
   local d=Catalog.Get(key);local row=a.Rows[key];local id=self:_id(key)
-  local status=if id then row.Status else "Disabled"
+  local status=if id then (if row.Checking then "Unverified"else row.Status)else "Disabled"
   local multiplier=if key~="DoubleMoney" then nil elseif status=="Owned"then 2 elseif status=="Disabled"or status=="NotOwned"then 1 else nil
   offers[key]={
    Key=key,Name=d.Name,Description=d.Description,Kind=d.Kind,Icon=d.Icon,
-   Status=status,PassId=id,Multiplier=multiplier,CheckedAt=row.CheckedAt,Checking=row.Checking==true,
+   Status=status,PassId=id,Multiplier=multiplier,CheckedAt=if row.Checking then nil else row.CheckedAt,Checking=row.Checking==true,
    TrialActive=row.TrialActive==true,
    CanPrompt=id~=nil and status=="NotOwned"and row.TrialActive~=true and not row.Checking,
   }

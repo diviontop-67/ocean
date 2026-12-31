@@ -23,18 +23,26 @@ local function isAttached(p)
  local ok,yes=pcall(function()return p:IsA("GuiObject")and p.Parent~=nil end);return ok and yes
 end
 -- Fixed lazy module dispatch. Never resolve arbitrary network/user names.
+local function privateQaData(name)
+ -- In a normal place these optional data modules are server-only. The
+ -- explicit offline Studio QA copy contains them beside this provider.
+ local parent=script.Parent
+ local child=parent and parent:FindFirstChild(name)
+ if not child or not child:IsA("ModuleScript") or child.Parent~=parent then return nil end
+ return require(child)
+end
 local function loadPage(i)
- if i==1 then return require(script.Parent.HudAtlasPage1)end
- if i==2 then return require(script.Parent.HudAtlasPage2)end
+ if i==1 then return privateQaData("HudAtlasPage1")end
+ if i==2 then return privateQaData("HudAtlasPage2")end
  return nil
 end
 local function loadPart(i,j)
  if i==1 then
-  if j==1 then return require(script.Parent.HudAtlasPayload1_1)elseif j==2 then return require(script.Parent.HudAtlasPayload1_2)
-  elseif j==3 then return require(script.Parent.HudAtlasPayload1_3)elseif j==4 then return require(script.Parent.HudAtlasPayload1_4)end
+  if j==1 then return privateQaData("HudAtlasPayload1_1")elseif j==2 then return privateQaData("HudAtlasPayload1_2")
+  elseif j==3 then return privateQaData("HudAtlasPayload1_3")elseif j==4 then return privateQaData("HudAtlasPayload1_4")end
  elseif i==2 then
-  if j==1 then return require(script.Parent.HudAtlasPayload2_1)elseif j==2 then return require(script.Parent.HudAtlasPayload2_2)
-  elseif j==3 then return require(script.Parent.HudAtlasPayload2_3)end
+  if j==1 then return privateQaData("HudAtlasPayload2_1")elseif j==2 then return privateQaData("HudAtlasPayload2_2")
+  elseif j==3 then return privateQaData("HudAtlasPayload2_3")end
  end
  return nil
 end
@@ -122,6 +130,9 @@ function P:_dynamic(i)
  local entry={Ready=false,Mode="LocalQA"};self.Dynamic[i]=entry
  local candidate=nil
  local ok,err=pcall(function()
+  -- Private Studio QA only: verify the decoder exists before loading up to
+  -- 300 KB of optional data. Ordinary/live clients never enter this branch.
+  local encoding=self.EncodingProvider();assert(encoding~=nil,"EncodingService unavailable")
   local m=self.LoadPage(i);local expected=self.Manifest.Pages[i]
   assert(type(m)=="table"and type(expected)=="table"and m.Width==expected.Width and m.Height==expected.Height)
   assert(integer(m.Width,1,1024)and integer(m.Height,1,1024)and integer(m.RGBABytes,4,MAX_PAGE_BYTES)and m.RGBABytes==m.Width*m.Height*4)
@@ -134,7 +145,6 @@ function P:_dynamic(i)
    for _,s in ipairs(part)do assert(type(s)=="string"and #s<=4096 and #s>0);chars+=#s;assert(chars<=m.Base64Bytes);chunks[#chunks+1]=s end
   end
   assert(chars==m.Base64Bytes)
-  local encoding=self.EncodingProvider()
   local packed=encoding:Base64Decode(buffer.fromstring(table.concat(chunks)))
   assert(typeof(packed)=="buffer"and buffer.len(packed)==m.PackedBytes)
   local packedHash=encoding:ComputeBufferHash(packed,Enum.HashAlgorithm.Sha256)
@@ -157,10 +167,14 @@ function P:_page(i)
  local static=self.Static[i];if static and static.Ready then return static end
  return self:_dynamic(i)
 end
+local function restoreFallback(b)
+ for node,visible in pairs(b.Saved)do if parentIs(node,b.Parent)then pcall(function()node.Visible=visible end)end end
+ b.Saved={}
+end
 function P:_release(parent,block)
  local b=self.Bindings[parent];if not b then return end
  self.Bindings[parent]=nil;self.Count-=1
- for node,visible in pairs(b.Saved)do if parentIs(node,parent)then pcall(function()node.Visible=visible end)end end
+ restoreFallback(b)
  destroy(b.Label)
  if block then self.Blocked[parent]={Key=b.Key,Page=b.Page}end
 end
@@ -254,7 +268,15 @@ function P:Update()
    if not good or not b.Ready and now>=b.Deadline then remove[#remove+1]={Parent=parent,Block=true}end
   else
    local good,loaded=pcall(function()return b.Label.IsLoaded end)
-   if not good or not loaded then remove[#remove+1]={Parent=parent,Block=true}end
+   if not good then remove[#remove+1]={Parent=parent,Block=true}
+   elseif not loaded then
+    -- A previously verified image may transiently lose residency. Restore
+    -- exact original visuals, keep one label, and allow the bounded normal
+    -- load deadline to recover; persistent failures still block this page.
+    restoreFallback(b);b.Ready=false;b.AppliedEnabled=nil;b.Deadline=now+LOAD_TIMEOUT
+    local hidden=pcall(function()b.Label.ImageTransparency=1 end)
+    if not hidden then remove[#remove+1]={Parent=parent,Block=true}end
+   end
   end
  end
  for _,r in ipairs(remove)do self:_release(r.Parent,r.Block)end

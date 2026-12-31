@@ -107,3 +107,9 @@ do
  local h,why=b:Present(t.M.EventId,20);eq(h,nil);eq(why,'CaptionOnly');eq(fallback,1);eq(#t.Shots,1);b:Destroy();a:Destroy()
 end
 print("PASS aquarium-only confirmed habitat/arrival cue bridge",n,"checks; exact scope, physical arrival, stale/duplicate rejection and source-only disabled native")
+
+do local a,t=fixture();t.LiftContext.LiftControllerEpoch="first-controller";t.Lift.LiftControllerEpoch="first-controller";ck(a:HandleLiftArrival(t.Receipt,t.Active))
+ t.Receipt.Token=1;t.Active.Token=1;t.LiftContext.Token=1;t.Lift.Token=1
+ t.LiftContext.LiftControllerEpoch="new-controller";ck(not a:HandleLiftArrival(t.Receipt,t.Active))
+ t.Lift.LiftControllerEpoch="new-controller";ck(a:HandleLiftArrival(t.Receipt,t.Active));ck(not a:HandleLiftArrival(t.Receipt,t.Active));eq(#t.Shots,2)
+end

@@ -77,6 +77,24 @@ local function ensureVoyageSignal()
 	return handoff, ev
 end
 
+-- A confirmed gameplay arrival never needs the title dependencies, harbor
+-- model, storm effects, music or title fade. The existing blue boot gate
+-- observes the same handoff signal and still requires actual admission.
+local function confirmedV12Game(): boolean
+	return Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"
+		and player:GetAttribute("VoyageMode")=="Game" and player:GetAttribute("VoyageError")==nil
+end
+local function directArrival(): boolean
+	if not confirmedV12Game()then return false end
+	local folder,signal=ensureVoyageSignal()
+	Workspace:SetAttribute("StormMenuActive",false)
+	folder:SetAttribute("VoyageStarted",true)
+	signal:Fire()
+	setStage("gameplay")
+	return true
+end
+if directArrival()then return end
+
 local rfMenu = ReplicatedFirst:WaitForChild("Menu", 30)
 local rsMenu = ReplicatedStorage:WaitForChild("Menu", 30)
 if rfMenu == nil or rsMenu == nil then
@@ -85,6 +103,7 @@ if rfMenu == nil or rsMenu == nil then
 	return
 end
 
+if directArrival()then return end
 local okA, MenuAssets = pcall(function()
 	return require(rfMenu:WaitForChild("MenuAssets", 10))
 end)
@@ -129,6 +148,7 @@ do
 	end
 end
 
+if directArrival()then return end
 local handoffFolder, voyageEvent = ensureVoyageSignal()
 -- Also mirror the standard MenuTheme handoff signals (MenuSceneReady/MainMenuVisible).
 pcall(function()
@@ -286,9 +306,10 @@ script.Destroying:Connect(releaseTitleObservers)
 -- attributes arrive a beat later.
 local function getVoyageMode(): string?
 	local attr = player:GetAttribute("VoyageMode")
-	if attr == "Lobby" or attr == "Game" then
+	if (attr == "Lobby" or attr == "Game") and player:GetAttribute("VoyageError")==nil then
 		return attr
 	end
+	if Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12" then return nil end
 	local wsMode = Workspace:GetAttribute("VoyageRuntimeMode")
 	if wsMode == "Lobby" or wsMode == "Game" then
 		return wsMode
@@ -550,8 +571,9 @@ local function fireVoyage()
 	stopStormVfx()
 	local reduced = menu ~= nil and menu:isReducedMotion() or false
 
-	if menu == nil then
-		-- Fallback if UI failed: hand straight over to gameplay. The normal
+	if menu == nil or confirmedV12Game() then
+		if menu~=nil then pcall(function()menu:destroy()end);menu=nil end
+		-- Fallback if UI failed or authoritative V1.2 arrival: hand straight over to gameplay. The normal
 		-- title fade callback never runs on this branch; explicitly release the
 		-- old audio owner before un-gating the gameplay theme.
 		if audio ~= nil then
@@ -594,7 +616,10 @@ local function fireVoyage()
 		end)
 	end
 
-	menu:fadeOutForVoyage(if reduced then 0.12 else 1.0, reduced, function()
+	local completed=false
+	local function completeHandoff()
+		if completed then return end
+		completed=true
 		-- Screen is fully covered by the Midnight overlay: perform handoff.
 		pcall(function()
 			if sceneController ~= nil then
@@ -612,7 +637,7 @@ local function fireVoyage()
 		end)
 		-- Give StormWeather/StormAudio a moment to initialize behind the cover.
 		task.wait(if reduced then 0.08 else 0.32)
-		local overlay = menu.elements and menu.elements.transitionOverlay
+		local overlay = menu and menu.elements and menu.elements.transitionOverlay
 		if overlay ~= nil then
 			local fadeOut = TweenService:Create(
 				overlay,
@@ -620,7 +645,7 @@ local function fireVoyage()
 				{ BackgroundTransparency = 1 }
 			)
 			fadeOut:Play()
-			fadeOut.Completed:Wait()
+			task.wait(if reduced then 0.14 else 0.58)
 		end
 		pcall(function()
 			menu:destroy()
@@ -633,7 +658,10 @@ local function fireVoyage()
 			sceneController = nil
 		end)
 		setStage("gameplay")
-	end)
+	end
+	local ok,tween=pcall(function()return menu:fadeOutForVoyage(if reduced then .12 else 1.0,reduced,completeHandoff)end)
+	if not ok or tween==nil then completeHandoff()
+	else task.delay(if reduced then .5 else 1.5,completeHandoff)end
 end
 
 do

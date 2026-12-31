@@ -32,7 +32,7 @@ local function exactGraph(g)
 end
 local S={};S.__index=S
 function M.new(o)
- if type(o)~="table"or type(o.GraphData)~="table"or o.GraphData.NativeReleaseAllowed~=false or o.GraphData.GraphJSONSHA256~=E.GraphSHA256 or type(o.GraphData.CopySourceGraph)~="function"or type(o.AquariumService)~="table"or type(o.SourceReader)~="table"or type(o.FloorPresentationPolicy)~="table"or type(o.FloorPresentationPolicy.PublicTourAvailability)~="function"or type(o.PresentationCompiled)~="table"or o.PresentationCompiled.SourceSHA256~=E.OwnerSourceSHA256 or o.PresentationCompiled.LayoutSHA256~=E.LayoutSHA256 or type(o.Domain)~="table"or type(o.Domain.Keys)~="table"or #o.Domain.Keys~=884 or type(o.Domain.TankKeys)~="table"or #o.Domain.TankKeys~=10 then return nil,"unverified-source-dependencies"end
+ if type(o)~="table"or type(o.GraphData)~="table"or o.GraphData.NativeReleaseAllowed~=false or o.GraphData.GraphJSONSHA256~=E.GraphSHA256 or type(o.GraphData.CopySourceGraph)~="function"or type(o.AquariumService)~="table"or type(o.SourceReader)~="table"or type(o.FloorPresentationPolicy)~="table"or type(o.FloorPresentationPolicy.PublicTourAvailability)~="function"or type(o.PresentationCompiled)~="table"or o.PresentationCompiled.ManifestSHA256~="af8dae53c3fc1fb60635ffe98f1c82b3851c64e1855dc33c4ddc2c62be2d14a8" or o.PresentationCompiled.SourceSHA256~=E.OwnerSourceSHA256 or o.PresentationCompiled.LayoutSHA256~=E.LayoutSHA256 or type(o.Domain)~="table"or type(o.Domain.Keys)~="table"or #o.Domain.Keys~=884 or type(o.Domain.TankKeys)~="table"or #o.Domain.TankKeys~=10 then return nil,"unverified-source-dependencies"end
  local ok,g=pcall(o.GraphData.CopySourceGraph);if not ok or not exactGraph(g)then return nil,"wrong-physical-graph"end
  return setmetatable({Aquarium=o.AquariumService,Reader=o.SourceReader,AvailabilityPolicy=o.FloorPresentationPolicy,Compiled=o.PresentationCompiled,Domain=o.Domain,Graph=g,Cache={},Work={ProfileCopies=0,AvailabilityBuilds=0,ActualSourceReads=0}},S)
 end
@@ -46,6 +46,10 @@ local function admission(self,plotId)
 end
 local function snapOK(s,a,c)
  if type(s)~="table"or s.ExactInstalledSourceLeaseVerified~=true or s.OwnerUserId~=a.UserId or s.PlotId~=a.PlotId or s.PlotGeneration~=a.Generation or not int(s.RouteRevision)or s.SourceSHA256~=E.OwnerSourceSHA256 or s.LayoutSHA256~=E.LayoutSHA256 or s.WorldOriginVerified~=true or not same(s.RemoteOrigin,c.RemoteOrigin)or not same(s.ExteriorOrigin,c.ExteriorOrigin)or s.RemoteYaw~=0 or s.ExteriorYaw~=c.ExteriorYaw or type(s.Floors)~="table"then return false end
+ -- Native zones belong to each plot, not to the immutable local graph.
+ -- Distinct zone identities may not alias two physically separate floors.
+ local zones={}
+ for f in pairs(F)do local p=s.Floors[f];if p~=nil then if type(p)~="table"or not id(p.ZoneId)or zones[p.ZoneId]then return false end;zones[p.ZoneId]=true end end
  for _,k in ipairs({"InteriorSourceSHA256","FixedArchitectureSHA256","PhysicalLayoutSHA256","PublicIslandSHA256","EntranceSourceSHA256","PhysicalLiftSourceSHA256","RouteProofSHA256","LiftProofSHA256","EntryProofSHA256","RemoteSpaceCandidateSHA256"})do if s[k]~=E[k]then return false end end
  return true
 end
@@ -100,7 +104,7 @@ function S:BuildVisitorContext(plotId,actor)
  local row,why=self:ReadCurrentAvailability(plotId);if not row then return nil,why end
  local scope,s,av=row.Scope,row.ActualSource,row.Availability
  local ok,a=call(self.Reader,"ReadActualVisitorAdmission",plotId,actor)
- if not ok or type(a)~="table"or a.ActorId~=actor or a.ActualActorAdmissionVerified~=true or a.LeaseKey~=lease(scope)or a.StartOutside~=true or not id(a.ExteriorZoneId)or not id(a.ExteriorAnchorId)or not arr(a.VisitFloorIds,5,true)then return nil,"unverified-visitor-admission"end
+ if not ok or type(a)~="table"or a.ActorId~=actor or a.ActualActorAdmissionVerified~=true or a.ActualPublicAdmissionVerified~=true or a.LeaseKey~=lease(scope)or a.StartOutside~=true or not id(a.ExteriorZoneId)or not id(a.ExteriorAnchorId)or not arr(a.VisitFloorIds,5,true)then return nil,"unverified-visitor-admission"end
  local c={ActorId=actor,OwnerUserId=scope.OwnerUserId,PlotId=scope.PlotId,PlotGeneration=scope.PlotGeneration,RouteRevision=scope.RouteRevision,ProfileRevision=scope.ProfileRevision,SourceSHA256=scope.SourceSHA256,LayoutSHA256=scope.LayoutSHA256,PhysicalRouteProofSHA256=E.RouteProofSHA256,TrustedActualRouteGraph=true,ActualAvailabilityLeaseVerified=true,PublicAdmissionVerified=a.ActualPublicAdmissionVerified==true,ExactActorAdmissionVerified=true,StartOutside=true,StartAnchorId=a.ExteriorAnchorId,ExteriorAnchorId=a.ExteriorAnchorId,ExteriorZoneId=a.ExteriorZoneId,ExteriorPairedEntryVerified=a.ActualEntryPairReady==true and s.ActualEntryPairReady==true,EntryPairProofId=self.Graph.EntryPairProofId,PhysicalLiftCommissioned=s.ActualPhysicalLiftCommissioned==true,PhysicalLiftRouteProofId=self.Graph.PhysicalLiftRouteProofId,VisitFloorIds=copy(a.VisitFloorIds),Floors={},Exhibits={}}
  for f,raw in pairs(self.Graph.Floors)do local z=floorProjection(raw,s.Floors[f],s,av);if not z then return nil,"unverified-actual-floor-route"end;c.Floors[f]=z end
  for tid,t in pairs(av.CandidatePublicTanks)do

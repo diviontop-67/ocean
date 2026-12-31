@@ -65,3 +65,10 @@ for _,f in ipairs(floors)do local z=g.Floors[f];ck(not z.Accessible and not z.Pu
 eq(total,83);eq(nodes,66);local actualTour,reason=V.BuildDefaultTour(actual);eq(reason,'ok');ck(actualTour);ck(#actualTour<=96);local ap=V.ValidateTour(actual,actualTour);ck(ap);local passedF5Tunnel=false;for _,step in ipairs(ap.Steps)do if step.Kind=='Walk'and step.FloorId=='F05'and step.ToAnchor==actual.Floors.F05.ScenicAnchorId then passedF5Tunnel=true end end;ck(passedF5Tunnel);eq(ap.AdmissionProfileRevision,12);eq(ap.OwnerUserId,12345)
 local second=Graph.CopySourceGraph();ck(not second.Floors.F01.Accessible);eq(second.Floors.F01.Anchors[second.Floors.F01.ArrivalAnchorId].Position.Y,.2);local originalLease=V.LeaseKey(actual);actual.ProfileRevision+=1;eq(V.LeaseKey(actual),originalLease);actual.RouteRevision+=1;ck(V.LeaseKey(actual)~=originalLease)
 print('PASS typed visitor tour policy',n)
+
+local broken={pin=true};local svc,observe,trace=fixture(broken)
+local no,why=svc:Admit('visitor-a',0);eq(no,nil);eq(why,"physical-start-failed-recovering")
+local active=svc.Active['visitor-a'];ck(active);eq(active.Phase,"Recovering");local observation=done(active,active.Plan.Steps[1]);observation.ReturnPinIntact=false;observation.ActualSafeExitOrExactActorRemoval=false;observe(observation)
+svc:Tick(.2);ck(svc.Active['visitor-a']);svc:Tick(1.2);eq(trace[#trace],"recover");ck(svc.Active['visitor-a'])
+observation.ActualSafeExitOrExactActorRemoval=true;broken.release=true;svc:Tick(1.5);ck(svc.Active['visitor-a']);broken.release=false;svc:Tick(1.8);eq(svc.Active['visitor-a'],nil);eq(svc.PlotCounts[active.Plan.PlotId],0)
+print("Lost-pin no synthetic release and failed admission regression PASS")

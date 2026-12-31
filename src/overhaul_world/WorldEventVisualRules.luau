@@ -59,13 +59,19 @@ end
 -- Rare, deterministic distant lightning decoration from the accepted event
 -- clock only. Never drives damage, global lighting/exposure or a new cue.
 -- Different device geometry budgets share the very same strike time/end.
+local lastLightningEventId,lastLightningEventHash
+local function lightningHash(eventId)
+ if lastLightningEventId==eventId then return lastLightningEventHash end
+ local hash=1;for i=1,math.min(#eventId,160)do hash=(hash*131+string.byte(eventId,i))%2147483647 end
+ lastLightningEventId,lastLightningEventHash=eventId,hash;return hash
+end
 function R.Lightning(dto,now,position,regionId,reduced)
  if reduced or not dto or dto.Kind~="Stormfront"or dto.RegionId~=regionId or R.Phase(dto,now)~="Active"or type(dto.EventId)~="string"then return nil end
  local x,y,z=xyz(position);local cx,_,cz=xyz(dto.Center)
  if not x or not cx or y<=.25 or not finite(dto.Radius)or dto.Radius<10 or not finite(dto.StartsAt)then return nil end
  local epoch=now-dto.StartsAt;if epoch<0 then return nil end
  local slot=math.floor(epoch/9)
- local hash=1;for i=1,math.min(#dto.EventId,160)do hash=(hash*131+string.byte(dto.EventId,i))%2147483647 end
+ local hash=lightningHash(dto.EventId)
  local seed=(hash+slot*48271)%2147483647
  local strike=slot*9+1.3+(seed%233)/100
  local age=epoch-strike

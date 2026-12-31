@@ -52,8 +52,8 @@ local function arc(t,inEnd,outStart)
 end
 function Motion.sample(key,time,out,reduced)
  local clip=Motion.Clips[key]
- if not clip or type(time)~="number" or time~=time or math.abs(time)>1e8 then return false end
  table.clear(out)
+ if not clip or type(time)~="number" or time~=time or math.abs(time)>1e8 then return false end
  local u=if clip.Loop then time/clip.Duration%1 else math.clamp(time/clip.Duration,0,1)
  local a=u*math.pi*2
  local weight=arc(u,.32,.66)
@@ -135,8 +135,9 @@ function Motion.effects(limit)
  local function play(target,key,now,apply,restore,reduced,reverse)
   local c=Motion.Clips[key]
   if not target or not c or c.Layer~="Effect" or type(now)~="number" or now~=now or math.abs(now)==math.huge or type(apply)~="function" or type(restore)~="function" then return false end
+  if reduced or (not active[target] and count>=capacity)then return false end
   cancel(target)
-  if reduced or count>=capacity or active[target] then return false end
+  if count>=capacity or active[target]then return false end
   active[target]={Key=key,At=now,Apply=apply,Restore=restore,Reverse=reverse,Pose={}}
   count+=1
   return true

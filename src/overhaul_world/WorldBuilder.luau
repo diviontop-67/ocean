@@ -173,7 +173,7 @@ local function safeTemplateClone(registry,key,parent,cf,scale,skipWorldTag)
 	if not src or not expected or not validateTemplate(registry,key) then return nil end
 	local cloned,clone=pcall(function()return src:Clone()end)
 	if not cloned or not clone or not authoredTemplate(clone)then if cloned and clone then clone:Destroy() end;return nil end
-	local art=model(parent,"Visual",true);clone.Parent=art
+	local art=model(nil,"Visual",true);clone.Parent=art
 	for _,x in ipairs(art:GetDescendants()) do
 		if x:IsA("Script") or x:IsA("LocalScript") or x:IsA("ModuleScript") then x:Destroy()
 		elseif x:IsA("BasePart") then
@@ -198,7 +198,8 @@ local function safeTemplateClone(registry,key,parent,cf,scale,skipWorldTag)
 	if not success then art:Destroy();return nil end
 	art:SetAttribute("TT_ArtKey",key);art:SetAttribute("TT_AuthoredArt",true)
 	art:SetAttribute("TT_AssetOrigin",cf);art:SetAttribute("TT_AssetScale",scale or 1)
-	if not skipWorldTag then pcall(function() game:GetService("CollectionService"):AddTag(art,"TT_V12WorldArt") end)end
+	art.Parent=parent
+ if not skipWorldTag then pcall(function() game:GetService("CollectionService"):AddTag(art,"TT_V12WorldArt") end)end
 	return art
 end
 

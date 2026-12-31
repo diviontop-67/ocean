@@ -29,17 +29,20 @@ for i,n in ipairs({"MenuPierModel","MenuFrameModel","MenuGuppyModel","MenuAquari
 end
 local lighting=node("Lighting","Lighting");table.insert(ordered,node("Dusk","Sky",lighting))
 local function nativeType(v)return if type(v)=="table" and v.ClassName then "Instance"else typeof(v)end
+local wsAttrs:any={TT_GameplayExperience="SubmarineV12"};local playerAttrs:any={}
+local ws={GetAttribute=function(_,k)return wsAttrs[k]end}
+local player={GetAttribute=function(_,k)return playerAttrs[k]end,GetJoinData=function()return {TeleportData={mode="Solo"}}end}
 local loader=luau.load("local MenuBootLoader={}\n"..names..funcs.."\nreturn MenuBootLoader",{environment={
- ReplicatedStorage=rs,Lighting=lighting,Theme=theme,typeof=nativeType,
+ ReplicatedStorage=rs,Lighting=lighting,Theme=theme,typeof=nativeType,Workspace=ws,
 }})()
 local checks=0
 local function check(v,msg)checks+=1;assert(v,msg)end
 local actual,opts
 local assets={z="rbxassetid://2",a="rbxassetid://1"}
 loader.start=function(o)opts=o;actual=loader.buildPreloadList(o.assets,o)end
-loader.detectArrivalMode=function()return "Game"end
+loader.detectArrivalMode=function()return "Game"end -- deliberately untrusted compatibility fallback in V1.2
 local menu={WaitForChild=function(_,name)return name end}
-local services={Players={LocalPlayer={}},ReplicatedFirst={WaitForChild=function()return menu end},Workspace={}}
+local services={Players={LocalPlayer=player},ReplicatedFirst={WaitForChild=function()return menu end},Workspace=ws}
 local exec=luau.load(fs.readFile("src/boot/MenuBoot.client.luau"),{environment={
  game={GetService=function(_,k)return services[k]end},
  require=function(key)return if key=="MenuBootLoader"then loader else {menu=assets}end,
@@ -48,7 +51,7 @@ local bootVisits,bootNames=visits,fullNames
 check(#actual==#ordered+2,"every intended preload")
 check(actual[1]==assets.a and actual[2]==assets.z,"stable sorted image prefix")
 for i,obj in ipairs(ordered)do check(actual[i+2]==obj,"same ordered template and Lighting content")end
-check(opts.variant=="blue"and opts.arrivalMode=="Game"and opts.routeText=="PREPARING THE VOYAGE","original arrival variant")
+check(opts.variant=="blue"and opts.arrivalMode==nil and opts.routeText==nil,"title has blue variant without forged arrival")
 check(opts.maxWait==150 and opts.preloadTimeout==90 and opts.minDisplayTime==1 and opts.overlayBranding==false,"original loading timing/brand")
 -- Names are not identities: two sibling meshes can have different content.
 local a=node("Twin","MeshPart",templates.map.MenuGuppyModel)
@@ -65,5 +68,14 @@ check(gathered[1]==uri and gathered[2]==a,"explicit preloads retain original ord
 local reused=loader.collectTemplateContent({a});loader.collectLightingContent(reused);loader.collectTemplateContent(reused);loader.collectContent(a,reused)
 local reuseCounts={};for _,v in ipairs(reused)do reuseCounts[v]=(reuseCounts[v]or 0)+1 end
 check(reuseCounts[a]==1 and reuseCounts[b]==1 and reuseCounts[c]==1 and reuseCounts[d]==1,"direct collectors also dedupe caller list by identity")
-check(bootVisits==526 and bootNames==0,"one traversal of hierarchy, zero path strings")
+check(bootVisits==526 and bootNames==0,"one traversal of title hierarchy, zero path strings")
+local titleVisits=visits
+playerAttrs.VoyageMode="Game";exec()
+check(opts.variant=="blue"and opts.arrivalMode=="Game"and opts.routeText=="PREPARING THE VOYAGE","confirmed original arrival variant")
+check(#actual==0 and visits==titleVisits and opts.templates==false and opts.lighting==false,"confirmed gameplay skips all title collection")
+check(opts.maxWait==150 and opts.preloadTimeout==90 and opts.minDisplayTime==1 and opts.overlayBranding==false,"original gameplay timing/brand")
+playerAttrs.VoyageMode=nil;wsAttrs.VoyageRuntimeMode="Game";playerAttrs.VoyageError="Rejected";exec()
+check(opts.arrivalMode==nil and opts.routeText==nil and opts.templates==true and opts.lighting==true,"rejected player plus unrelated server role cannot promote")
+playerAttrs.VoyageError=nil;playerAttrs.VoyageMode="Lobby";exec()
+check(opts.arrivalMode=="Lobby"and opts.routeText=="ENTERING THE CREW LOBBY"and opts.templates==true and opts.lighting==true,"confirmed lobby retains title collection")
 print("PASS boot perf + preload continuity",checks,"assertions")

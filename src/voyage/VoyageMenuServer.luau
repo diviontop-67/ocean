@@ -66,11 +66,9 @@ local Remotes = VoyageData.ensureRemotes()
 -- Runtime mode detection (never run menu lobby logic on reserved servers)
 -- ---------------------------------------------------------------------------
 
-local runtimeMode: string? = VoyageData.defaultModeForPlace(game.PlaceId)
-local modeLocked = runtimeMode ~= nil
-if runtimeMode == "Menu" then
-	Workspace:SetAttribute("VoyageRuntimeMode", "Menu")
-end
+-- Public and VIP servers are harbor brokers, independently of untrusted arrival data.
+local runtimeMode: string? = if VoyageData.isReservedServer() then nil else "Menu"
+if runtimeMode=="Menu"then Workspace:SetAttribute("VoyageRuntimeMode","Menu")end
 
 local function setLastError(message: any): ()
 	local text = VoyageData.truncateMessage(message, Config.MaxMessageLength)
@@ -100,6 +98,7 @@ end
 type PlayerGuard = {
 	busy: boolean,
 	pendingTeleport: any?,
+	pendingRollback: any?,
 	activeLobbyId: string?,
 	createTimes: { number },
 	lastJoinClock: number,
@@ -208,11 +207,15 @@ local function removeSoloRecord(sessionId: string): ()
 	end
 end
 
-local function rollbackJoinPending(lobbyId: string, userId: number, bookingId: string, created: boolean?): ()
-	local map = getDirectoryMap()
-	if map == nil then
-		return
+local function rollbackJoinPending(lobbyId: string, userId: number, bookingId: string, created: boolean?): boolean
+	local pendingGuard=nil
+	for player,guard in pairs(guards)do if player.UserId==userId then pendingGuard=guard;break end end
+	local function remember()
+		if pendingGuard then pendingGuard.pendingRollback={LobbyId=lobbyId,BookingId=bookingId,Created=created,At=os.clock()}end
+		return false
 	end
+	local map = getDirectoryMap()
+	if map == nil then return remember()end
 	local changed = false
 	local now = Workspace:GetServerTimeNow()
 	local transform = function(oldValue: any, oldSortKey: any): (any, any?)
@@ -241,42 +244,90 @@ local function rollbackJoinPending(lobbyId: string, userId: number, bookingId: s
 	if not ok then
 		warn("[VoyageMenuServer] join rollback failed: " .. tostring(err))
 		setLastError("Join rollback failed")
+		return remember()
 	elseif value == nil and not changed then
 		-- Record already gone or the user was already removed; nothing else to do.
 	end
+	if pendingGuard and pendingGuard.pendingRollback and pendingGuard.pendingRollback.BookingId==bookingId then pendingGuard.pendingRollback=nil end
+	return true
 end
 
-local function findActiveHostedLobby(player: any, guard: PlayerGuard): (boolean, string?)
+local function findActiveHostedLobby(player: any, guard: PlayerGuard): (boolean?, string?)
 	local map = getDirectoryMap()
 	if map == nil then
-		return false, nil
+		return nil, nil
 	end
-	local now = Workspace:GetServerTimeNow()
 
 	if guard.activeLobbyId ~= nil then
 		local ok, record = VoyageData.getAsync(map, guard.activeLobbyId, 1, 0)
-		if ok and type(record) == "table" then
-			if record.State ~= States.Closed and VoyageData.isFresh(record, now, Config.LobbyDirectoryTTLSeconds) then
+		if not ok then return nil,nil end
+		if type(record) == "table" then
+			if record.HostUserId==player.UserId and record.State ~= States.Closed and VoyageData.isFresh(record, Workspace:GetServerTimeNow(), Config.LobbyDirectoryTTLSeconds) then
 				return true, guard.activeLobbyId
 			end
 		end
 		guard.activeLobbyId = nil
 	end
 
-	local ok, items = VoyageData.getRangeAsync(map, Enum.SortDirection.Descending, Config.LobbyListMaxResults, 1, 0)
-	if not ok or type(items) ~= "table" then
-		return false, nil
+	local existing,lobbyId=VoyageData.findHostedLobby(map,player.UserId,function()return Workspace:GetServerTimeNow()end)
+	if existing then guard.activeLobbyId=lobbyId end
+	return existing,lobbyId
+end
+
+-- Short-lived server-side *creation* fence, not a permanent ownership
+-- registry. It does not modify existing lobby records and is separate
+-- from the public browser map. All current-version public creators for
+-- one host serialize while checking the complete bounded directory.
+local CREATE_FENCE_TTL=180
+local function acquireCreateFence(player)
+	local map=VoyageData.getSortedMap(Config.LobbyDirectoryStoreName.."_create_fence_v1")
+	local token=VoyageData.generateGuid(HttpService)
+	if not map or not token then return nil end
+	local key=string.format("%.0f",player.UserId)
+	-- A recently confirmed creation carries its exact directory pointer.
+	-- Check it by key, not only via a listing which might be changing.
+	local readable,prior=VoyageData.getAsync(map,key,1,0)
+	if not readable then return nil end
+	local retiredToken=nil
+	if type(prior)=="table" and prior.State=="Published" and VoyageData.isFiniteNumber(prior.ExpiresAt) and prior.ExpiresAt>Workspace:GetServerTimeNow()then
+		if not VoyageData.validateLobbyId(prior.LobbyId)then return nil end
+		local directory=getDirectoryMap();if not directory then return nil end
+		local readOk,record=VoyageData.getAsync(directory,prior.LobbyId,1,0)
+		if not readOk then return nil end
+		if type(record)=="table" and record.HostUserId==player.UserId and record.State~=States.Closed and VoyageData.isFresh(record,Workspace:GetServerTimeNow(),Config.LobbyDirectoryTTLSeconds)then return nil end
+		-- A known newly published row which is absent may still be
+		-- settling. Keep its short confirmation window conservative.
+		if record==nil and (not VoyageData.isFiniteNumber(prior.PublishedAt)or Workspace:GetServerTimeNow()-prior.PublishedAt<5)then return nil end
+		retiredToken=prior.Token
 	end
-	for _, item in ipairs(items) do
-		local record = if type(item) == "table" then item.value else nil
-		if type(record) == "table" and record.HostUserId == player.UserId and record.LobbyId ~= nil then
-			if record.State ~= States.Closed and VoyageData.isFresh(record, now, Config.LobbyDirectoryTTLSeconds) then
-				guard.activeLobbyId = record.LobbyId
-				return true, record.LobbyId
+	local ok,record=VoyageData.updateAsync(map,key,function(old)
+		local now=Workspace:GetServerTimeNow()
+		if player.Parent~=Players then return nil end
+		if old~=nil then
+			if type(old)~="table" or old.Version~=1 or not VoyageData.isFiniteNumber(old.ExpiresAt)then return nil end
+			if old.State=="Held" and old.Token==token and now<old.ExpiresAt then return old end
+			if now<old.ExpiresAt then
+				if old.State=="Held" then return nil end
+				if old.State=="Published" and (retiredToken==nil or old.Token~=retiredToken)then return nil end
 			end
+			if old.State~="Held" and old.State~="Released"and old.State~="Published"then return nil end
 		end
-	end
-	return false, nil
+		return {Version=1,State="Held",Token=token,ExpiresAt=now+CREATE_FENCE_TTL}
+	end,CREATE_FENCE_TTL,Config.MemoryStoreMaxAttempts,Config.MemoryStoreBackoffBaseSeconds)
+	if not ok or type(record)~="table" or record.State~="Held" or record.Token~=token then return nil end
+	return {Map=map,Key=key,Token=token,ExpiresAt=record.ExpiresAt}
+end
+local function settleCreateFence(fence)
+	-- Unknown write outcome: never release before the old record's
+	-- logical expiry. A tardy directory write is then stale by design.
+	if fence.UnknownWrite and not fence.ConfirmedLobbyId then return end
+	VoyageData.updateAsync(fence.Map,fence.Key,function(old)
+		if type(old)~="table"or old.State~="Held"or old.Token~=fence.Token then return nil end
+		if fence.ConfirmedLobbyId then
+			return {Version=1,State="Published",Token=fence.Token,LobbyId=fence.ConfirmedLobbyId,PublishedAt=Workspace:GetServerTimeNow(),ExpiresAt=fence.ExpiresAt}
+		end
+		return {Version=1,State="Released",Token=fence.Token,ExpiresAt=Workspace:GetServerTimeNow()}
+	end,CREATE_FENCE_TTL,2,.15)
 end
 
 -- ---------------------------------------------------------------------------
@@ -1318,7 +1369,7 @@ local function handleRequestSoloVoyage(player: any): ()
 
 	-- Explicit offline QA uses an isolated in-place handoff and never needs
 	-- to read/write a published experience's MemoryStore for a Solo test.
-	if Config.IsV12 and RunService:IsStudio() and Workspace:GetAttribute("TT_SubmarineQA")==true then
+	if Config.IsV12 and RunService:IsStudio() and game.PlaceId==0 and game.GameId==0 and Workspace:GetAttribute("TT_SubmarineQA")==true then
 		guard.pendingTeleport=nil
 		guard.busy=false
 		sendPreparing(player,"Preparing your aquarium…")
@@ -1341,24 +1392,21 @@ local function handleRequestSoloVoyage(player: any): ()
 		CreatedAt = now,
 		TTLSeconds = Config.SoloSessionTTLSeconds,
 	})
-	-- Pending-solo record is optional validation for VoyageGameValidator (TTL-bounded).
-	local sessions = getSessionsMap()
-	if sessions ~= nil then
-		local stored, storeErr = VoyageData.setAsync(
-			sessions,
-			sessionId,
-			record,
-			Config.SoloSessionTTLSeconds,
-			now,
-			2,
-			0.15
-		)
-		if not stored then
-			warn("[VoyageMenuServer] solo session record write failed: " .. tostring(storeErr))
-		end
+	-- The destination never admits from TeleportData alone.
+	local sessions=getSessionsMap()
+	local stored=false
+	if sessions then
+		stored=VoyageData.setAsync(sessions,sessionId,record,Config.SoloSessionTTLSeconds,now,2,.15)
 	end
-
-	if player.Parent==nil or guards[player]~=guard then return end
+	if player.Parent==nil or guards[player]~=guard then
+		if stored then removeSoloRecord(sessionId)end
+		return
+	end
+	if not stored then
+		guard.busy=false
+		sendError(player,"Could not book your voyage — try again.")
+		return
+	end
 	guard.pendingTeleport = {
 		kind = "Solo",
 		sessionId = sessionId,
@@ -1367,17 +1415,6 @@ local function handleRequestSoloVoyage(player: any): ()
 	local pending=guard.pendingTeleport
 	sendPreparing(player, "Charting a course for open water…")
 
-	-- Studio local Play cannot teleport to the same place; hand off in-place so
-	-- the Solo flow can be played and verified directly in Studio. Published
-	-- servers still use TeleportService below.
-	if RunService:IsStudio() and Config.GamePlaceId == game.PlaceId then
-		guard.pendingTeleport = nil
-		guard.busy = false
-		player:SetAttribute("VoyageSessionId", sessionId)
-		Workspace:SetAttribute("VoyageRuntimeMode", "Game")
-		player:SetAttribute("VoyageMode", "Game")
-		return
-	end
 
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = reservedServerId
@@ -1474,39 +1511,10 @@ end
 -- CreateLobby
 -- ---------------------------------------------------------------------------
 
-local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: any): ()
-	if isLocalLobbyMember(player) then
-		sendError(player, "You already have an active crew lobby.")
-		return
-	end
-	local guard = getGuard(player)
-	if not consumeGeneralCooldown(guard) then
-		sendError(player, "Please wait a moment before opening another crew lobby.")
-		return
-	end
-	if guard.busy then
-		sendError(player, "A voyage request is already in progress.")
-		return
-	end
-
-	local capacity = VoyageData.normalizeCapacity(rawCapacity)
-	if capacity == nil then
-		sendError(player, "Choose a crew size of 1 to " .. tostring(Config.MaxCrew) .. ".")
-		return
-	end
-	local visibility = VoyageData.validateVisibility(rawVisibility)
-	if visibility == nil then
-		sendError(player, "Choose a valid crew visibility.")
-		return
-	end
-
-	if not consumeCreateQuota(guard) then
-		sendError(player, "You're opening crews too quickly — wait a moment and try again.")
-		return
-	end
-
-	guard.busy = true
+local function createLobbyWhileChecked(player,guard,capacity,visibility,fence)
 	local existing, existingId = findActiveHostedLobby(player, guard)
+	if player.Parent~=Players or guards[player]~=guard then return end
+	if existing==nil then guard.busy=false;sendError(player,"The harbor ledger is unavailable — try again.");return end
 	if existing then
 		guard.busy = false
 		sendError(player, "You already have an active crew lobby.")
@@ -1552,6 +1560,11 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 	end
 
 	local now = Workspace:GetServerTimeNow()
+	if not fence or now+Config.LobbyDirectoryTTLSeconds>=fence.ExpiresAt or player.Parent~=Players or guards[player]~=guard then
+		guard.busy=false
+		sendError(player,"Crew booking check expired — try again.")
+		return
+	end
 	local record = VoyageData.newLobbyRecord({
 		LobbyId = lobbyId,
 		HostUserId = player.UserId,
@@ -1564,6 +1577,7 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 		HostBookingId=bookingId,
 	})
 
+	fence.UnknownWrite=true
 	local stored, storeErr = VoyageData.setAsync(
 		map,
 		lobbyId,
@@ -1581,7 +1595,12 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 		return
 	end
 
+	fence.ConfirmedLobbyId=lobbyId
 	if player.Parent==nil or guards[player]~=guard then rollbackJoinPending(lobbyId,player.UserId,bookingId,true);return end
+	if Workspace:GetServerTimeNow()>=record.Expiry then
+		rollbackJoinPending(lobbyId,player.UserId,bookingId,true);guard.busy=false
+		sendError(player,"Crew booking expired while connecting — try again.");return
+	end
 	guard.activeLobbyId = lobbyId
 	guard.pendingTeleport = {
 		kind = "CreateLobby",
@@ -1616,6 +1635,59 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 	elseif guard.pendingTeleport==pending then watchPending(player,guard,pending)end
 end
 
+local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: any): ()
+	if isLocalLobbyMember(player) then
+		sendError(player, "You already have an active crew lobby.")
+		return
+	end
+	local guard = getGuard(player)
+	if not consumeGeneralCooldown(guard) then
+		sendError(player, "Please wait a moment before opening another crew lobby.")
+		return
+	end
+	if guard.busy then
+		sendError(player, "A voyage request is already in progress.")
+		return
+	end
+
+	local capacity = VoyageData.normalizeCapacity(rawCapacity)
+	if capacity == nil then
+		sendError(player, "Choose a crew size of 1 to " .. tostring(Config.MaxCrew) .. ".")
+		return
+	end
+	local visibility = VoyageData.validateVisibility(rawVisibility)
+	if visibility == nil then
+		sendError(player, "Choose a valid crew visibility.")
+		return
+	end
+
+	if not consumeCreateQuota(guard) then
+		sendError(player, "You're opening crews too quickly — wait a moment and try again.")
+		return
+	end
+
+	guard.busy = true
+	local oldRollback=guard.pendingRollback
+	if oldRollback then
+		if os.clock()-oldRollback.At>=Config.LobbyReservationTTLSeconds then guard.pendingRollback=nil
+		elseif not rollbackJoinPending(oldRollback.LobbyId,player.UserId,oldRollback.BookingId,oldRollback.Created)then
+			guard.busy=false;sendError(player,"Previous crew booking still retiring — try again.");return
+		end
+		if player.Parent==nil or guards[player]~=guard then return end
+	end
+	local fence=nil
+	if visibility==Config.Visibilities.Public then
+		fence=acquireCreateFence(player)
+		if not fence then guard.busy=false;sendError(player,"A crew creation is already being checked — try again.");return end
+	end
+	local ok,err=pcall(createLobbyWhileChecked,player,guard,capacity,visibility,fence)
+	if fence then settleCreateFence(fence)end
+	if not ok then
+		warn("[VoyageMenuServer] crew creation failed: "..tostring(err))
+		if player.Parent==Players and guards[player]==guard and not guard.pendingTeleport then guard.busy=false;sendError(player,"Could not open your crew lobby — try again.")end
+	end
+end
+
 -- ---------------------------------------------------------------------------
 -- JoinLobby (atomic UpdateAsync reservation; final capacity is enforced in lobby)
 -- ---------------------------------------------------------------------------
@@ -1645,6 +1717,14 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 	end
 
 	guard.busy = true
+	local oldRollback=guard.pendingRollback
+	if oldRollback then
+		if os.clock()-oldRollback.At>=Config.LobbyReservationTTLSeconds then guard.pendingRollback=nil
+		elseif not rollbackJoinPending(oldRollback.LobbyId,player.UserId,oldRollback.BookingId,oldRollback.Created)then
+			guard.busy=false;sendError(player,"Previous crew booking still retiring — try again.");return
+		end
+		if player.Parent==nil or guards[player]~=guard then return end
+	end
 	local map = getDirectoryMap()
 	if map == nil then
 		guard.busy = false
@@ -1661,6 +1741,7 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 	local rejectionReason: string? = nil
 
 	local transform = function(oldValue: any, oldSortKey: any): (any, any?)
+        local now=Workspace:GetServerTimeNow()
 		rejectionReason = nil
 		if type(oldValue) ~= "table" then
 			rejectionReason = "That crew is no longer available."
@@ -1779,25 +1860,8 @@ end
 -- ---------------------------------------------------------------------------
 
 local function onPlayerAdded(player: any): ()
-	local joinData = VoyageData.getJoinData(player)
-	local teleportData = if joinData ~= nil then joinData.TeleportData else nil
-	local parsed = VoyageData.parseTeleportData(teleportData)
-	local arrivalMode: string? = nil
-	if parsed ~= nil then
-		if parsed.mode == "MultiplayerLobby" then
-			arrivalMode = "Lobby"
-		elseif parsed.mode == "Solo" or parsed.mode == "Multiplayer" then
-			arrivalMode = "Game"
-		end
-	else
-		arrivalMode = "Menu"
-	end
-
-	if not modeLocked then
-		modeLocked = true
-		runtimeMode = arrivalMode
-	end
-
+	local joinData=VoyageData.getJoinData(player)
+	local teleportData=if joinData then joinData.TeleportData else nil
 	if runtimeMode ~= "Menu" then
 		-- Reserved server (lobby/game): menu broker stays idle.
 		return
@@ -1830,18 +1894,6 @@ end
 -- Menu-side graceful errors for lobby-only actions
 -- ---------------------------------------------------------------------------
 
-local function guardMenuOnly(player: any): boolean
-	if runtimeMode ~= "Menu" then
-		return false
-	end
-	local guard = getGuard(player)
-	if not consumeGeneralCooldown(guard) then
-		sendError(player, "Please wait a moment before trying again.")
-		return false
-	end
-	return true
-end
-
 Remotes.RequestSoloVoyage.OnServerEvent:Connect(function(player: any)
 	if runtimeMode ~= "Menu" then
 		return
@@ -1871,86 +1923,58 @@ Remotes.JoinLobby.OnServerEvent:Connect(function(player: any, lobbyId: any)
 end)
 
 Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	if isLocalLobbyMember(player) then
 		handleLeaveLocalLobby(player)
-		return
-	end
-	if not guardMenuOnly(player) then
 		return
 	end
 	sendError(player, "You are not aboard a crew lobby.")
 end)
 
 Remotes.StartCountdown.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	if isLocalLobbyMember(player) then
 		handleStartLocalCountdown(getPlayerLocalLobby(player), player)
-		return
-	end
-	if not guardMenuOnly(player) then
 		return
 	end
 	sendError(player, "Join a crew lobby to begin the voyage.")
 end)
 
 Remotes.CancelCountdown.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	if isLocalLobbyMember(player) then
 		handleCancelLocalCountdown(getPlayerLocalLobby(player), player)
-		return
-	end
-	if not guardMenuOnly(player) then
 		return
 	end
 	sendError(player, "There is no countdown to cancel here.")
 end)
 
 Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, _visibility: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	if isLocalLobbyMember(player) then
 		sendError(player, "Invite-only crews cannot be listed publicly.")
-		return
-	end
-	if not guardMenuOnly(player) then
 		return
 	end
 	sendError(player, "You are not aboard a crew lobby.")
 end)
 
 Remotes.RequestInviteList.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	handleRequestInviteList(player)
 end)
 
 Remotes.InvitePlayer.OnServerEvent:Connect(function(player: any, targetUserId: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	handleInvitePlayer(player, targetUserId)
 end)
 
 Remotes.RespondInvite.OnServerEvent:Connect(function(player: any, inviteId: any, accept: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	handleRespondInvite(player, inviteId, accept)
 end)
 
 Remotes.KickPlayer.OnServerEvent:Connect(function(player: any, targetUserId: any)
-	if runtimeMode ~= "Menu" then
-		return
-	end
+	if runtimeMode ~= "Menu" or player.Parent~=Players or not consumeGeneralCooldown(getGuard(player)) then return end
 	handleKickLocalPlayer(player, targetUserId)
 end)
 

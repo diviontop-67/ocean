@@ -28,10 +28,10 @@ local function rect(id,x0,x1,z0,z1,priority,kind)
 end
 function M.Geography(config)
  if type(config)~="table"then return nil end
- if cache[config]then return cache[config]end
+ if cache[config]and cache[config].SourceVersion==config.Version then return cache[config]end
  local source=Chart.Geography(config,true)
  if not source then return nil end
- local out={Config=config,Bounds=source.Bounds,Regions={},Rects={},Polygons={},Sites={},Landmarks=source.Landmarks,Lines={}}
+ local out={Config=config,SourceVersion=config.Version,Bounds=source.Bounds,Regions={},Rects={},Polygons={},Sites={},Landmarks=source.Landmarks,Lines={}}
  for _,r in ipairs(source.Regions)do
   out.Regions[r.Id]=rect(r.Id,r.MinX,r.MaxX,r.MinZ,r.MaxZ,1,r.WaterType)
  end
@@ -178,6 +178,30 @@ local function bandPolygon(poly,z0,z1)
  end
  return spans
 end
+-- Band intersections depend on exact world Z endpoints, not dial X.
+-- Reuse bounded numeric rows when the quantized center moves east/west.
+-- Authored version and geography identity own the cache. Unversioned or
+-- manually assembled geography stays uncached; never cache live markers.
+local bandMemo=setmetatable({},{__mode="k"})
+local MEMO_CAP=96
+local function bandInputs(geo,z0,z1)
+ if cache[geo.Config]~=geo or not finite(geo.SourceVersion)or geo.SourceVersion~=geo.Config.Version then
+  return {Footprints=geo.Config.FootprintIntervals(z0,z1),Polygons={}}
+ end
+ local memo=bandMemo[geo]
+ if not memo then memo={Rows={},FIFO={},Next=1};bandMemo[geo]=memo end
+ local row=memo.Rows[z0];local hit=row and row[z1]
+ if hit then return hit end
+ local slot=memo.Next;local old=memo.FIFO[slot]
+ if old then
+  local prior=memo.Rows[old.Z0];prior[old.Z1]=nil
+  if next(prior)==nil then memo.Rows[old.Z0]=nil end
+ end
+ local data={Footprints=geo.Config.FootprintIntervals(z0,z1),Polygons={}}
+ row=memo.Rows[z0];if not row then row={};memo.Rows[z0]=row end
+ row[z1]=data;memo.FIFO[slot]={Z0=z0,Z1=z1};memo.Next=slot%MEMO_CAP+1
+ return data
+end
 -- If the entire display disk is inside one real water rectangle, the
 -- circular native dial can use that region color directly. This removes
 -- banded round-edge steps and avoids painting redundant water frames.
@@ -225,7 +249,8 @@ function M.Spans(geo,center,range,rows)
     edges[#edges+1]=lo;edges[#edges+1]=hi
    end
   end
-  for _,span in ipairs(geo.Config.FootprintIntervals(z0,z1))do
+  local inputs=bandInputs(geo,z0,z1)
+  for _,span in ipairs(inputs.Footprints)do
    local region=geo.Regions[span.RegionId];if region then add(span.MinX,span.MaxX,span.ZoneId or region.Kind,if span.ZoneId then 2 else 1)end
   end
   for _,box in ipairs(geo.Rects)do
@@ -233,7 +258,9 @@ function M.Spans(geo,center,range,rows)
   end
   for _,poly in ipairs(geo.Polygons)do
    if poly.MinX<x1 and poly.MaxX>x0 and poly.MinZ<z1 and poly.MaxZ>z0 then
-    for _,interval in ipairs(bandPolygon(poly.Points,z0,z1))do add(interval[1],interval[2],poly.Kind,poly.Priority)end
+    local intervals=inputs.Polygons[poly]
+    if not intervals then intervals=bandPolygon(poly.Points,z0,z1);inputs.Polygons[poly]=intervals end
+    for _,interval in ipairs(intervals)do add(interval[1],interval[2],poly.Kind,poly.Priority)end
    end
   end
   table.sort(edges)

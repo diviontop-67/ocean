@@ -36,3 +36,10 @@ ctx.AuthorizedRooms.ReefWing=true;ctx.TrustedLiftTarget={Token=12,LeaseKey=plan.
 local warm=st:Preview(full,ctx);eq(#warm.CurrentNearGroups,expected);eq(warm.TargetWarmMetadata.FloorId,"F02");eq(#warm.AdjacentFarGroups,0);eq(warm.NativeActivationAllowed,false)
 local native,reason=Integration.BindNative();eq(native,nil);ck(reason)
 print("Exact actual modular source visibility + authority bridge "..n.." assertions, "..protected.." physically protected source rows, "..expected.." current F01 decorative copy candidates, no native activation.")
+
+local bad=P.Copy(Data);bad.ManifestSHA256=string.rep("a",64);local _,reject=Policy.Compile(bad,d);eq(reject,"WrongExactActualVisualManifest")
+bad=P.Copy(Data);bad.Schema="changed";_,reject=Policy.Compile(bad,d);eq(reject,"WrongExactActualVisualManifest")
+bad=P.Copy(Data);bad.ExactManifestCandidateRoleCounts.PaidVisual+=1;_,reject=Policy.Compile(bad,d);eq(reject,"WrongExactActualVisualManifest")
+bad=P.Copy(Data);bad.Groups[2].NearTriangles=999;_,reject=Policy.Compile(bad,d);eq(reject,"WrongExactActualVisualManifest")
+ck(Policy.Compile(P.Copy(Data),d),"exact copy is equivalent to frozen module")
+print("Exact generated visual manifest identity regression PASS")

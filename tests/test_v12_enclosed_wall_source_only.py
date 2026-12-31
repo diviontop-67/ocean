@@ -22,7 +22,7 @@ for relative, row in paths.items():
     p = PACK / relative
     assert p.resolve().is_relative_to(PACK.resolve()) and p.is_file()
     assert len(p.read_bytes()) == row["Bytes"] and digest(p.read_bytes()) == row["SHA256"]
-assert {str(p.relative_to(PACK)) for p in PACK.rglob("*") if p.is_file()} == set(paths) | {"README.md", "PORTABLE_EXACT_WALL_SOURCE_MANIFEST.json"}
+assert {p.relative_to(PACK).as_posix() for p in PACK.rglob("*") if p.is_file()} == set(paths) | {"README.md", "PORTABLE_EXACT_WALL_SOURCE_MANIFEST.json"}
 raw = read("OWNER_ENCLOSED_ROOMS_FINAL_V3_NEW_RAW_SOURCE_EXPORT_AND_ROUNDTRIP_PROOF.json")
 assert raw["Pass"] and not raw["Issues"]
 assert raw["ExactActualSourceSHA256"] == manifest["ExactActualWallSourceBlendSHA256"]

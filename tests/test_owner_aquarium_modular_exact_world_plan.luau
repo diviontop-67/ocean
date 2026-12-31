@@ -39,3 +39,9 @@ local first=spec.Defaults.TankStarterA;local ctx={OwnerUserId=100,PlotId="Plot01
 local ghost,why=M.PreviewMoves(compiled,d,p,view.Record,ctx,{ExpectedLayoutRevision=0,ExpectedProfileRevision=p.Revision,Moves={{ObjectId="TankStarterA",AssetId=first.AssetId,X=first.X-4,Z=first.Z,Yaw=0}}})
 assert(ghost and ghost.ReservationOnlyObjectIds[1]=="TankStarterA" and ghost.Preview.ActiveOwnedCandidates.TankStarterA==nil and ghost.Preview.HistoricalPurchasedCount==0,tostring(why))
 print("Exact measured plan: all 9 ordinary tanks have alternate validated snapped locations, fixed Apex protected, future Starter witness zero grant.")
+
+local baseline=assert(M.Read(compiled,d,p,nil))
+local corrupt=P.Copy(baseline.Record);local apex=P.Copy(baseline.BlueprintPositions.TankApexA);apex.X=-80;corrupt.Positions.TankApexA=apex
+local bad,reason=M.Read(compiled,d,p,corrupt);assert(not bad and reason=="ImmutableCanonicalTank",tostring(reason))
+local unchanged=P.Copy(baseline.Record);unchanged.Positions.TankApexA=P.Copy(baseline.BlueprintPositions.TankApexA);assert(M.Read(compiled,d,p,unchanged))
+print("Immutable stored Apex geometry regression PASS")

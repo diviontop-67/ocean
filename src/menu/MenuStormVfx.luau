@@ -230,6 +230,7 @@ function MenuStormVfx.new(camera: Camera?, options: any?)
 	self._players = {}
 	self._soundPool = {}
 	self._thunderBusy = {}
+	self._playEpoch = 0
 	self._rainRigs = {}
 	self._cloudDeck = nil
 	self._skyRef = nil
@@ -458,7 +459,7 @@ function MenuStormVfx:_applySkyFaces(lit: boolean)
 		if type(id) == "string" and id ~= "" then
 			any = true
 			pcall(function()
-				(sky :: any)[SKY_PROP[key]] = id
+				if (sky :: any)[SKY_PROP[key]]~=id then (sky :: any)[SKY_PROP[key]]=id end
 			end)
 		end
 	end
@@ -500,12 +501,12 @@ end
 -- camera-facing soft V2 cards as gameplay; no 3D meshes, no skybox clouds)
 -- ---------------------------------------------------------------------------
 
-function MenuStormVfx:_buildCloudCards()
+function MenuStormVfx:_buildCloudCards(epoch: number)
 	if self._cloudDeck ~= nil then
 		return
 	end
 	local deckMod = getCloudDeckModule()
-	if deckMod == nil then
+	if deckMod == nil or self._destroyed or not self._started or self._playEpoch~=epoch then
 		return
 	end
 	local parent = self._folder
@@ -520,6 +521,9 @@ function MenuStormVfx:_buildCloudCards()
 		return deckMod.new(parent, options)
 	end)
 	if ok and deck ~= nil then
+		if self._destroyed or not self._started or self._playEpoch~=epoch then
+			pcall(function()deck:destroy()end);return
+		end
 		self._cloudDeck = deck
 		deck:update(0, self._camera or Workspace.CurrentCamera)
 	else
@@ -677,6 +681,7 @@ function MenuStormVfx:_playThunder(position: Vector3, intensity: number)
 	if type(assetId) ~= "string" or assetId == "" then
 		return
 	end
+	local epoch=self._playEpoch
 	local delay = math.clamp(dist / THUNDER_SPEED_STUDS, 0.05, 1.35)
 	local volume = (if category == "close" then 0.72 elseif category == "mid" then 0.56 else 0.42) * math.clamp(intensity or 1, 0.6, 1.3)
 	local speed = if category == "close" then 1.0 elseif category == "mid" then 0.96 else 0.9
@@ -694,7 +699,7 @@ function MenuStormVfx:_playThunder(position: Vector3, intensity: number)
 		self._thunderBusy[slotIndex] = os.clock() + delay + 6.0
 		local player = self._players[slotIndex]
 		local function fire()
-			if self._destroyed or not self._started then
+			if self._destroyed or not self._started or self._playEpoch~=epoch then
 				return
 			end
 			pcall(function()
@@ -716,7 +721,7 @@ function MenuStormVfx:_playThunder(position: Vector3, intensity: number)
 	if #self._soundPool > 0 then
 		local sound = self._soundPool[(math.floor(os.clock() * 10) % #self._soundPool) + 1]
 		local function fire()
-			if self._destroyed or not self._started or sound == nil then
+			if self._destroyed or not self._started or self._playEpoch~=epoch or sound == nil then
 				return
 			end
 			pcall(function()
@@ -1225,7 +1230,8 @@ function MenuStormVfx:start()
 	self._nextBoltAt = self._rng:NextNumber(1.2, 2.8)
 	self:_snapshotLighting()
 	self:_ensureSky()
-	self:_buildCloudCards()
+	local epoch=self._playEpoch
+	task.spawn(function()self:_buildCloudCards(epoch)end)
 	if self._flashActive then
 		self._flashActive = false
 		self:_applySkyFaces(false)
@@ -1251,6 +1257,9 @@ function MenuStormVfx:stop()
 		return self
 	end
 	self._started = false
+	self._playEpoch+=1
+	self._pendingClusters=0
+	table.clear(self._thunderBusy)
 	if self._connection ~= nil then
 		self._connection:Disconnect()
 		self._connection = nil

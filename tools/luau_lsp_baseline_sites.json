@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "source_commit": "dfc894fa6bbfcaff68958b5cb747b22d36459637",
+  "analyzer_version": "1.70.1",
+  "definitions_sha256": "2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080",
+  "previous_reviewed_baseline_sha256": "39a6ea7f55d4dfeee0d8ac84cb55e01e21a671838bd7a9c6f9540f5f3b691a27",
+  "raw_measurement_log_sha256": [
+    "4a9864d9d50bccc9ebd2af5ae7901dce2b200ae50285ca84bd49ccac9b58487d",
+    "18f32dd29a282048a4549673dc3052aa2479957c57dcf5824b29ba3696941d26"
+  ],
+  "production_blocking_sites": [
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got 'string'",
+      "site": "abab5d8ae39e45382c7826731ea63ff5b989d74ef6ed8a239dbe567800f66f0b",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got '{number}'",
+      "site": "4b97d9b561e4f7117fea6ea4919bb3cba63ac4a84d199dd2b17ef6539101aee3",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got '{number}'",
+      "site": "6fcfcd3294bbdaef8e2c1ded9d1a867477a635cc0c7971e3da3ccc0478f8fddf",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got '{| AccelerationScale: number, HullBonus: number, OrdinaryPodBonus: number, PressureResistance: number, RoleScale: number, ShieldBonus: number, SonarRange: number, TurnScale: number |}'",
+      "site": "2c4e63abd29907ba3c3f4cbaa95f629546ea39692d8fc3c690386bc8d0e85be0",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'unknown'",
+      "site": "047163620c6273196fabd7bde7266a1509a451af643bde3765177b791d7c1c04",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'unknown'",
+      "site": "5938ea6f13f8cdd205cd1c359116055b2ac9aff4465ab24daf162c023da80030",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly '{number}', but got '{number?}'\ncaused by:\nProperty '[indexer value]' is not compatible.\nExpected this to be exactly 'number', but got 'number?'",
+      "site": "5730ed44cd6cd051f0170f3af8b9c461077f57b4328b90ed060531d4b00c0d5a",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Table type '{| Counter: string, Goal: number, Id: string, Name: string, XP: number |}' not compatible with type '{| Coins: number, Counter: string, Goal: number, Id: string, Name: string |}' because the former is missing field 'Coins'",
+      "site": "b49278bf057deb0d706fe53564b0cad00a259c5b4b15a4cb2ac782567f697d89",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Table type '{| Counter: string, Goal: number, Id: string, Name: string, XP: number |}' not compatible with type '{| Coins: number, Counter: string, Goal: number, Id: string, Name: string |}' because the former is missing field 'Coins'",
+      "site": "d95bd75a8c5edcf8dfa42f37d2b36ca83cf8571610f21cd71681aeef40afe755",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Table type '{| Counter: string, Goal: number, Id: string, Name: string, XP: number |}' not compatible with type '{| Coins: number, Counter: string, Goal: number, Id: string, Name: string |}' because the former is missing field 'Coins'",
+      "site": "e534b68162a2ef8e2ee35baac0b2ebf7a88364ee43dc5b81e70c7baa7fa10810",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Type unknown cannot be compared with > because it has no metatable",
+      "site": "fc9d7771d761c61736f481144bec6ecefd1d2b40d65e067f7697cfcb68991c42",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/subcapture/CreatureCatalog",
+      "site": "4522802663f55e2a6af3d887f71e42bcc5ccd117f3c39d4dd493e5b9722a9d98",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got 'string'",
+      "site": "124a4cc9fd03f5ad544b0ba9ea5ab189dc7ea710cd3bf528ed1058205134cff3",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Function only returns 1 value, but 3 are required here",
+      "site": "54eee90930eb7271ad5608ded647233d3f9956b4656043ea3d2833c1a73052bd",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Function only returns 1 value, but 3 are required here",
+      "site": "5d5a80c0a1bfb96c9408eb55e8b37eca3328e75fe345c058033a5a5711f99b44",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Type 'nil' does not have key 'OrdinaryPodBonus'",
+      "site": "a9a5f5eedc3c631aebc71b484d542584ba884eaae1a29622befc7af65b31d533",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Value of type '{| At: any, Key: any |}?' could be nil",
+      "site": "b4b1fc496a02fa6c4c7f43788babc00670abbace7d207f59b2becc3c59abfdad",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Value of type '{| At: any, Key: any |}?' could be nil",
+      "site": "f9692347b529f459408604bae9574da0f34c4d483f8c2d0e48ad99a0ace18952",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'chosen' shadows previous declaration at line <line>",
+      "site": "dbd440be9de350fa74bac1fab6337e00d9c4f8a05a676333058c9d1085454383",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumCatalog",
+      "site": "9a3b85e9ba84a5c5a6127f4df06ded4bb04a5c0cebf736ee96fdec390ba5f5ad",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumProfile",
+      "site": "2e9d50bb7c4d251e2081ff74bf69cbb21be70dbeabb94c17dafa866ee5aec002",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumRules",
+      "site": "a0228cb5e1297442bcc80812ad873fd3a2258416dbdc96045604944f37cd5bb8",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/GearCatalog",
+      "site": "709b81612ac54078df399311a92d266f259b8841f1277173bc13ae59e33a3832",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/LateAquariumGrowth",
+      "site": "5b083ace7e5a330a03b2fcacdc463506f19bfa495ac3f9e4be0fdbc09c1c4782",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/PlotRegistry",
+      "site": "d2d5930e65ff8b0ae22b1edbb8d04041c6ca68af3fd50d0ea215fbadf37ae1dc",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/MerchantAccessService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/MerchantCatalog",
+      "site": "59a99815faac09da14d1ffb8b59537d0d14da9897f6e464c80a5f7f1f7eba370",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/PassEntitlementService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/MonetizationCatalog",
+      "site": "4169553e1fbe9040f1102ecfb659f35f6cf5e5b1b9fd6908cbb6265d2b98dad1",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/PlotRegistry.luau",
+      "category": "TypeError",
+      "message": "Unknown type used in + operation; consider adding a type annotation to 's'",
+      "site": "afa08fc836c0eba9487ba62c1cf1b9a0433b309e508e63f24f0d85fa4b826667",
+      "count": 2
+    },
+    {
+      "file": "src/aquarium/PlotRegistry.luau",
+      "category": "TypeError",
+      "message": "Unknown type used in + operation; consider adding a type annotation to 's'",
+      "site": "d0816813f4210bd79a13d403ca1202b7ffa977cca767f2280f251306a0751117",
+      "count": 2
+    },
+    {
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumCatalog",
+      "site": "9a3b85e9ba84a5c5a6127f4df06ded4bb04a5c0cebf736ee96fdec390ba5f5ad",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumProfile",
+      "site": "2e9d50bb7c4d251e2081ff74bf69cbb21be70dbeabb94c17dafa866ee5aec002",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumRules",
+      "site": "a0228cb5e1297442bcc80812ad873fd3a2258416dbdc96045604944f37cd5bb8",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/GearCatalog",
+      "site": "709b81612ac54078df399311a92d266f259b8841f1277173bc13ae59e33a3832",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/ResearchProgressionService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumProfile",
+      "site": "2e9d50bb7c4d251e2081ff74bf69cbb21be70dbeabb94c17dafa866ee5aec002",
+      "count": 1
+    },
+    {
+      "file": "src/aquarium/ResearchProgressionService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/RetentionQuestRules",
+      "site": "862c959efbdfdc64ba1ec8513661929ab9b3209ee6b0c696185e71e0cc5b42b3",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly\n'OverhaulHeroMotion'\nbut got\n'{| index: number, kind: \"Guppy\", node: Model, rest: CFrame |}'\ncaused by:\nProperty 'kind' is not compatible.\nExpected this to be exactly 'string', but got '\"Guppy\"'",
+      "site": "d7a8b44207a349eeac56b3518aab309616d99c5fb5cb32f0954c1d3c3a5885f3",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly\n'OverhaulHeroMotion'\nbut got\n'{| index: number, kind: \"Guppy\", node: Model, rest: CFrame |}'\ncaused by:\nProperty 'node' is not compatible.\nExpected this to be exactly 'PVInstance', but got 'Model'",
+      "site": "d7a8b44207a349eeac56b3518aab309616d99c5fb5cb32f0954c1d3c3a5885f3",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected type table, got 'PointLight | SpotLight' instead",
+      "site": "b334579bc7384528f9f875a0df8edcb54bf71b8b5d5b15a29973812e462ac89e",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Key 'Enabled' not found in external type 'Instance'",
+      "site": "0722bea803a76335509fd060384ede48ee2eb055bb876c3ee33a13ddd1ae877d",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Color3 and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "00ebb005013af8f0a99fa5eff757fa01ecbc2df22e1b4386bbfa36e231e379a1",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Color3 and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "1a755f3e1c80025362a44e5e524f84624c06d40dcfed9207d9fbf6885bbfc1bb",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Color3 and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "24da78ee847d33d851f733386713af74555532a889f8313d3524e9c66e47673a",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Color3 and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "c3bbc2ffb928342b48335a755c952c39aba9f6605157a6eefc56afb606d4a18b",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with == because they do not have the same metatable",
+      "site": "88b3ba24787805434a1c3fd5ee662278a4cb309e9eeea9716b732f4f4ed61cc1",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "1fbfba0081b4509f7b8b4b4fd34d168751c7081107c60deac3d584a70e2c9b31",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "39d51ab350c6c0ee5099294c137b70859e87ea2e1d1b1399aa04c8e8fbfc0991",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "aad191c49f7d7dedbf11eca07c9638e2df591d02016bde6fa7f4d216e7026aa5",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "e91a2ee166c11579ef4c17612bbe8ecae3ec67388a80f08c01bcb581c9e64aa1",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneController.luau",
+      "category": "TypeError",
+      "message": "Types BasePart and nil cannot be compared with == because they do not have the same metatable",
+      "site": "28101d5fea9894251abd5b9c508bd0ae34821377cb5598fb2ca0b95daf176c6f",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneController.luau",
+      "category": "TypeError",
+      "message": "Types Texture and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "a08f4760f66a581d6286b66a185f53da6448c5852fc96f903d90c9ec3ee81065",
+      "count": 1
+    },
+    {
+      "file": "src/menu/MenuSceneController.luau",
+      "category": "TypeError",
+      "message": "Types Texture and nil cannot be compared with ~= because they do not have the same metatable",
+      "site": "ea8aabff46b145649b19214f0ae68e07007ae1bd9b4d00a65fdcd48fcf32ef61",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/subcapture/CreatureCatalog",
+      "site": "bfd232ca9e85301b7662970c5f9dd74fce50617d3c53e900a7527268d9060530",
+      "count": 2
+    },
+    {
+      "file": "src/overhaul_ui/OverhaulUILayout.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'available' shadows previous declaration at line <line>",
+      "site": "367c80233c2323d70f368a28496cbe78c0f6af7ffb16cf5d2f2f63f2a0984035",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_world/WorldAudio.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'prior' shadows previous declaration at line <line>",
+      "site": "9235902055c8e202560e9dd8efff33dadf69d86d242cbedca2996edde0b0ce25",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_world/WorldAudio.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'prior' shadows previous declaration at line <line>",
+      "site": "a58bf5062d0bd4950ac30cf5a86d157741f8fec57d7618f802bb42f8c1589461",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_world/WorldBuilder.luau",
+      "category": "TypeError",
+      "message": "Type \"Habitat_RootOverhang_A\" cannot be compared with \"Habitat_GrottoArch_A\"",
+      "site": "001a67b837cd7d092b56495d63a6cfda9b220ef74be378d1832453c607e9af15",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_world/WorldBuilder.luau",
+      "category": "TypeError",
+      "message": "Type \"Habitat_RootOverhang_A\" cannot be compared with \"Habitat_GrottoArch_A\"",
+      "site": "2d782d72dfd8d543778b75073083826233e5d758fc9c4661175e390fe2a21116",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_world/WorldBuilder.luau",
+      "category": "TypeError",
+      "message": "Type \"Habitat_RootOverhang_A\" | never cannot be compared with \"Habitat_FreshRootArch_A\"",
+      "site": "698a31c4b959517a98bcf8627feb4d2be4d6f86db50363352281ebf5d60bb138",
+      "count": 1
+    },
+    {
+      "file": "src/overhaul_world/WorldBuilder.luau",
+      "category": "TypeError",
+      "message": "Type \"Habitat_RootOverhang_A\" | never cannot be compared with \"Habitat_FreshRootArch_A\"",
+      "site": "abfd205d78b57a104be5d6f8eb4d20a1148e60f18eb0ae41ac5c75cc14d28310",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/ArcadeControlRules",
+      "site": "5f22d915914c9fa909950a9939fab7816b3db1349b016b9e2c2b5a57a1a7c68e",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureRules",
+      "site": "30ee1bc4a01be6fb1adc9cca16bd80141d920ab04fecf7d0a9ee9e5866f75e09",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureVfxTiming",
+      "site": "033f854ff294e0e8043e8a8c6fa7b21ddbf189c5c75a62a2168ab48016e12131",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/MiremawRules",
+      "site": "a0d32981ebdd465b55aa25d74fd28394655dc476656d3e157cf730c345b5a7f3",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureRules",
+      "site": "30ee1bc4a01be6fb1adc9cca16bd80141d920ab04fecf7d0a9ee9e5866f75e09",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureCatalog",
+      "site": "0361cae7056637a6aa083d7c024284539b6375b8bf383d5d664eab979c2b01a1",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureLureRules",
+      "site": "f475639179d694e0a71b6ac20413ce33c9b754f1d33a15dae447e706eac22c61",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureRules",
+      "site": "03d4640e7c3a213deb307bfa07e4e932e80ceaa2d9cf402a68f9e6ed968ccef9",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/CreatureReactionVfxRules.luau",
+      "category": "TypeError",
+      "message": "Type \"Escape\" cannot be compared with \"Hold\"",
+      "site": "308dadcbbc73ce0fbef66cf6d4bdfaf9ac59df43031bf8549251ed0272ff3d23",
+      "count": 2
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "ImplicitReturn",
+      "message": "Function '_commit' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "site": "b5dc20ed04f257d585d64aca1d6b4cb1382d452b384b9664012549c194b9801c",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'why' shadows previous declaration at line <line>",
+      "site": "c3f81aa87191922284e1c97462875bfe43421d8993219230dcb43f54b20ff082",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Type \"CHALLENGE\" cannot be compared with \"RETRIEVING\"",
+      "site": "e4b7201af0e0d262194f72fd4e2c30a5100fb6f476ec340c41f570b2c3f5f604",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureRules",
+      "site": "30ee1bc4a01be6fb1adc9cca16bd80141d920ab04fecf7d0a9ee9e5866f75e09",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureSkillRules",
+      "site": "2e3893e7569f35a591875fbdaf3083b78f983f9e75d0b0e3d53c81474dba1034",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureCatalog",
+      "site": "0361cae7056637a6aa083d7c024284539b6375b8bf383d5d664eab979c2b01a1",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureRules",
+      "site": "03d4640e7c3a213deb307bfa07e4e932e80ceaa2d9cf402a68f9e6ed968ccef9",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/MiremawRules",
+      "site": "a0d32981ebdd465b55aa25d74fd28394655dc476656d3e157cf730c345b5a7f3",
+      "count": 1
+    },
+    {
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/SonarCueRules",
+      "site": "99dbf5266d9b321e5afe8bae1a4d45b219704048e6510bbf90080e127eb6dd98",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineBootstrap.server.luau",
+      "category": "TypeError",
+      "message": "Key 'NearMerchantId' not found in table '{| Docked: any, Generation: any, Living: any, NearMerchantId: any, OwnerUserId: any, PlotId: any |}'",
+      "site": "ce795e4a6e7c46997e1888ae22643ae8c0a2777953ff584602fecf41505cee5a",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineClientController.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/aquarium/AquariumCatalog",
+      "site": "b399493d54ca5afc9502fccdd96f3ce7a517986129d7260b4eb94911a8b9d237",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineCosmeticGear.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubmarineServer/SubmarineModuleRig",
+      "site": "e13309d0504e7d86d2a67fbb21e860d559f5e463c98d764f1a0cd88ce88f2f29",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineCosmeticGear.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubmarineServer/SubmarinePodPresentation",
+      "site": "6a9b6b1d2aca4eeb66d6ef0d7ebe2bf4bd88f998ef7f47720b7bd95ee2cdfa20",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'AutoStabilise' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "site": "7bc74e3408cebc50b818f66cd58c6ba40c95b7ae4bd6d2f3f5485a2eb22b0922",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'Capture' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "site": "8f8b99253f185243e60d0c3a06ce2c392cdede7178ec31cef905308286474297",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'Current' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "site": "86d7028e5eb11a9deb291d1171f244b6cea35605e47e567e9edce784ac9e2d83",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'Current' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "site": "9375dd707e820b6b5c38e770efec5fa49c4890a1066eab4b53533cb697c95ddb",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'ExternalRoll' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "site": "c11b49be84857f8b5a0ed01734740c46093bf62e2bb62c442298c5e3180f8527",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'SpeedScale' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "site": "c36b9c916dfa0aa3b8c7457689175a40a61037a2d9d4920aa71e08248260f89a",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineInteractionContext.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/aquarium/MerchantCatalog",
+      "site": "ea9e66650d30fad38479f6a00b17080d8bdd32b5b447924394c850819501b4f1",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineMapNavigation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/overhaul_ui/OverhaulUIMapRules",
+      "site": "b9045d05cc1760a2b3f3c9a88448f55df1198972643b8e9adb23a43b4fe58cc8",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineMapNavigation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/overhaul_world/WorldConfig",
+      "site": "643cc4f89527a1994453e39495d8cbc6aedc198d0e129e2fef5be92e27128634",
+      "count": 1
+    },
+    {
+      "file": "src/submarine/SubmarineWorldAdapter.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubmarineServer/SubmarineVisualRig",
+      "site": "8d2432bb360e35fb93277739b13c44104ef8a83035be3666a73fd96a8c6702a5",
+      "count": 1
+    },
+    {
+      "file": "src/voyage/VoyageData.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '\"closed\" | \"kicked\" | \"left\"', but got 'string'; none of the union options are compatible",
+      "site": "730e8354808dd76e534eea3166b161d19ed7f9fb869971f9ca067982da65a50a",
+      "count": 1
+    },
+    {
+      "file": "src/voyage/VoyageData.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '\"declined\" | \"expired\" | \"full\" | \"joined\" | \"unavailable\"', but got 'string'; none of the union options are compatible",
+      "site": "f7d0a5d6c1f27934fb68cf1a462ff58fd2e1391a38ae2ae7a2b8454c4ce79357",
+      "count": 1
+    }
+  ]
+}

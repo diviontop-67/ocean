@@ -16,12 +16,12 @@ function aqu:GetConstructionWorldState(p)return p==a.PlotId and deep(w)or nil en
 function aqu.Store:Get(uid)if fail.reassign then a.Generation+=1 end;return {OwnerUserId=uid,Revision=w.Revision}end
 local provider={}
 function provider:ReadActualPlotSource(p)return if p==a.PlotId then deep(s)else nil end
-function provider:ReadActualVisitorAdmission(p,actor)return {ActorId=actor,ActualActorAdmissionVerified=true,LeaseKey=scopeKey(),StartOutside=true,ExteriorZoneId='external-zone',ExteriorAnchorId='external-entry',VisitFloorIds={'F01','F02','F03','F04','F05'},ActualPublicAdmissionVerified=true,ActualEntryPairReady=true}end
+function provider:ReadActualVisitorAdmission(p,actor)return {ActorId=actor,ActualActorAdmissionVerified=true,LeaseKey=scopeKey(),StartOutside=true,ExteriorZoneId='external-zone',ExteriorAnchorId='external-entry',VisitFloorIds={'F01','F02','F03','F04','F05'},ActualPublicAdmissionVerified=not fail.publicAdmission,ActualEntryPairReady=true}end
 function provider:ReadActualLiftAdmission(p,actor,target)return {ActorId=actor,LeaseKey=scopeKey(),TargetFloorId=target,ExactActualBoardingVerified=true,AllPassengersAuthorized=true,CurrentDockVerified=true,ReturnRefugeVerified=true,DestinationPermitted=true,ReturnPinIntact=true,CurrentFloorId='F01',ActorIds={actor}}end
 function provider:ReadActualPairedLobbyAdmission(p,actor,direction)return {ActorId=actor,LeaseKey=scopeKey(),Direction=direction,ActualSourceRefugeVerified=true,ActualPairedDestinationProtected=true,DestinationPermitted=true,SamePlaceVerified=true,ExteriorZoneId="outside-owner-plot",ExactCriticalMarkerIds={"paired-refuge"},ExactCriticalAssetIds={"rbxassetid://123"}}end
 function provider:ReadActualViewerFloor(p,uid)return {ViewerUserId=uid,LeaseKey=scopeKey(),ActualCurrentFloorVerified=true,ActualZoneId='zone-F01',CurrentFloorId='F01',ViewerKind=if uid==123 then 'Owner'else 'Public',ActualOwnerRoomAccessVerified=true,LayoutRevision=2,Mobile=true,AuthorizedRooms={StarterHall=true,ReefWing=true}}end
 local av={};function av.PublicTourAvailability(comp,d,p,c)local o=deep(c);o.LeaseKey=scopeKey();o.NativeActivationAllowed=false;o.RequiresActualRouteAndDockProof=true;o.PublicRooms=deep(rooms);o.CandidatePublicTanks={TankStarterA={RoomId='StarterHall',FloorId='F01',FishCount=2}};return o end
-local d={Keys=table.create(884,true),TankKeys=table.create(10,true)};local bridge=assert(M.new({GraphData=G,AquariumService=aqu,SourceReader=provider,FloorPresentationPolicy=av,PresentationCompiled={SourceSHA256=expected.OwnerSourceSHA256,LayoutSHA256=expected.LayoutSHA256},Domain=d}))
+local d={Keys=table.create(884,true),TankKeys=table.create(10,true)};local bridge=assert(M.new({GraphData=G,AquariumService=aqu,SourceReader=provider,FloorPresentationPolicy=av,PresentationCompiled={ManifestSHA256="af8dae53c3fc1fb60635ffe98f1c82b3851c64e1855dc33c4ddc2c62be2d14a8",SourceSHA256=expected.OwnerSourceSHA256,LayoutSHA256=expected.LayoutSHA256},Domain=d}))
 ck(not M.NativeActivationAllowed);eq(M.BindNative(),nil);for i=1,6 do ck(M.SourcePlotCandidate(string.format('Plot%02d',i)).SourceOnly)end;eq(M.SourcePlotCandidate('Plot10'),nil)
 -- Identity distinction is mandatory: owner SourceSHA canonical, separate
 -- exact actual interior and route receipt. No full profile copies per NPC.
@@ -37,5 +37,9 @@ local v=bridge:BuildFloorPresentationContext('Plot01',123);ck(v);eq(v.CurrentFlo
 for _,k in ipairs({'InteriorSourceSHA256','PhysicalLayoutSHA256','LiftProofSHA256','EntryProofSHA256','RouteProofSHA256','SourceSHA256'})do local old=s[k];s[k]=string.rep('0',64);eq(bridge:ReadCurrentAvailability('Plot01'),nil);s[k]=old end
 s.Floors.F01.VerifiedPublicEdgeIds.fake=true;eq(bridge:BuildVisitorContext('Plot01','v'),nil);s.Floors.F01.VerifiedPublicEdgeIds.fake=nil;s.Floors.F01.VerifiedPublicRooms.BrineGallery=true;eq(bridge:BuildVisitorContext('Plot01','v'),nil);s.Floors.F01.VerifiedPublicRooms.BrineGallery=nil
 s.Floors.F05.ExactCriticalAssetIds={};eq(bridge:BuildLiftBoardedContext('Plot01','actor','F05'),nil);s.Floors.F05.NoCriticalAssetsVerified=true;ck(bridge:BuildLiftBoardedContext('Plot01','actor','F05'));s.Floors.F05.ExactCriticalAssetIds={'rbxassetid://123'}
+
+local oldZone=s.Floors.F02.ZoneId;s.Floors.F02.ZoneId=s.Floors.F01.ZoneId;eq(bridge:ReadCurrentAvailability("Plot01"),nil);s.Floors.F02.ZoneId=oldZone
+fail.publicAdmission=true;eq(bridge:BuildVisitorContext("Plot01","actor"),nil);fail.publicAdmission=false
+
 local ox=s.RemoteOrigin.X;s.RemoteOrigin.X=999;eq(bridge:ReadCurrentAvailability('Plot01'),nil);s.RemoteOrigin.X=ox;fail.lease=true;eq(bridge:BuildVisitorContext('Plot01','v'),nil);fail.lease=false;w.Revision+=1;fail.reassign=true;eq(bridge:ReadCurrentAvailability('Plot01'),nil)
 print('PASS owner exact source integration',checks)

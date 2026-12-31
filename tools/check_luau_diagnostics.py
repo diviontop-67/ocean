@@ -28,6 +28,8 @@ FIXTURE_ENGINE_GLOBALS = {"CFrame", "Color3", "Enum", "Instance", "Vector2", "Ve
 STYLE_ONLY = {"LocalUnused", "ImportUnused", "FunctionUnused", "MultiLineStatement", "SameLineStatement"}
 DIAGNOSTIC = re.compile(r"^(?P<path>.+?\.luau?)(?: \[[^\]]*\])?\((?P<line>\d+),(?P<column>\d+)\): (?P<category>[A-Za-z][\w]*): (?P<message>.*)$")
 DIAG_KEY = tuple[str, str, str, str]  # group, repo-relative file, category, normalized message
+SITE_KEY = tuple[DIAG_KEY, str]  # baseline diagnostic + location-independent source-line fingerprint
+SITE_SOURCE_COMMIT = "dfc894fa6bbfcaff68958b5cb747b22d36459637"
 
 
 def _path(raw: str, root: Path) -> str:
@@ -57,7 +59,7 @@ def _message(lines: list[str], root: Path) -> str:
     return re.sub(r"\b((?:at|on) line) \d+\b", r"\1 <line>", message)
 
 
-def parse_output(output: str, root: Path) -> tuple[Counter[DIAG_KEY], dict[DIAG_KEY, str]]:
+def parse_output(output: str, root: Path, sites: Counter[SITE_KEY] | None = None) -> tuple[Counter[DIAG_KEY], dict[DIAG_KEY, str]]:
     counts: Counter[DIAG_KEY] = Counter()
     locations: dict[DIAG_KEY, str] = {}
     current: re.Match | None = None
@@ -71,6 +73,24 @@ def parse_output(output: str, root: Path) -> tuple[Counter[DIAG_KEY], dict[DIAG_
         group = "production" if path.startswith("src/") else "fixture"
         key = (group, path, current["category"], _message(continuation, root))
         counts[key] += 1
+        if sites is not None and group == "production" and not informational(key):
+            # The approved exact source-line fingerprint survives line-number
+            # drift; indentation has no effect on the anchored column. A new
+            # same-message error at a different statement cannot spend an
+            # unrelated (or stale) historical warning's budget.
+            source = (root / path).read_text(encoding="utf-8").splitlines()
+            number = int(current["line"])
+            column = int(current["column"])
+            if not 1 <= number <= len(source):
+                raise ValueError(f"diagnostic site outside source: {path}:{number}")
+            line = source[number-1]
+            stripped = line.lstrip()
+            relative_column = column - (len(line)-len(stripped))
+            if relative_column < 1:
+                relative_column = column
+            payload = f"{relative_column}\0{stripped.rstrip()}".encode()
+            site = hashlib.sha256(payload).hexdigest()
+            sites[(key, site)] += 1
         locations.setdefault(key, f"{path}:{current['line']}:{current['column']}")
         current, continuation = None, []
 
@@ -154,6 +174,31 @@ def load_baseline(path: Path) -> Counter[DIAG_KEY]:
     return counts
 
 
+def load_sites(path: Path, baseline: Counter[DIAG_KEY]) -> Counter[SITE_KEY]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if (data.get("schema") != 1 or data.get("source_commit") != SITE_SOURCE_COMMIT
+            or data.get("analyzer_version") != ANALYZER_VERSION
+            or data.get("definitions_sha256") != DEFINITIONS_SHA256):
+        raise ValueError("site baseline does not match the pinned historical measurement")
+    sites: Counter[SITE_KEY] = Counter()
+    counts: Counter[DIAG_KEY] = Counter()
+    for row in data["production_blocking_sites"]:
+        key = ("production", row["file"], row["category"], row["message"])
+        site = row["site"]
+        if (not re.fullmatch(r"[0-9a-f]{64}", site) or (key, site) in sites
+                or type(row["count"]) is not int or row["count"] <= 0
+                or key[2] == "SyntaxError" or informational(key)):
+            raise ValueError("invalid production diagnostic site entry")
+        sites[key, site] = row["count"]
+        counts[key] += row["count"]
+    if not sites or (counts - baseline):
+        raise ValueError("site baseline would widen a historical approval")
+    return sites
+
+
+def compare_sites(current: Counter[SITE_KEY], baseline: Counter[SITE_KEY]):
+    return sorted((key, site, count) for (key, site), count in (current - baseline).items())
+
 def verify_tools(lsp: str, definitions: Path) -> None:
     version = subprocess.run([lsp, "--version"], capture_output=True, text=True, timeout=15)
     if version.returncode != 0 or version.stdout.strip() != ANALYZER_VERSION:
@@ -162,19 +207,19 @@ def verify_tools(lsp: str, definitions: Path) -> None:
         raise ValueError("Roblox definitions SHA-256 mismatch; use exact pinned release definitions")
 
 
-def analyze_result(label: str, returncode: int, output: str, root: Path):
+def analyze_result(label: str, returncode: int, output: str, root: Path, sites=None):
     if returncode not in (0, 1):
         raise ValueError(f"{label} analyzer execution failed (exit {returncode})")
     if "[INFO] Loading definitions file: @roblox" not in output:
         raise ValueError(f"{label} analyzer did not confirm loading Roblox definitions")
-    counts, locations = parse_output(output, root)
+    counts, locations = parse_output(output, root, sites)
     if returncode == 1 and not counts:
         raise ValueError(f"{label} analyzer returned failure without recognized diagnostics")
     return counts, locations
 
 
 def run_analysis(root: Path, lsp: str, definitions: Path, log_dir: Path,
-                 timeout: float) -> tuple[Counter[DIAG_KEY], dict[DIAG_KEY, str]]:
+                 timeout: float, sites: Counter[SITE_KEY] | None = None) -> tuple[Counter[DIAG_KEY], dict[DIAG_KEY, str]]:
     verify_tools(lsp, definitions)
     log_dir.mkdir(parents=True, exist_ok=True)
     sourcemap = log_dir / "v12_lsp_sourcemap.json"
@@ -198,7 +243,10 @@ def run_analysis(root: Path, lsp: str, definitions: Path, log_dir: Path,
                               timeout=timeout)
         output = proc.stderr + ("\n" if proc.stderr and proc.stdout else "") + proc.stdout
         (log_dir / f"luau_{label}.log").write_text(output, encoding="utf-8")
-        counts, seen = analyze_result(label, proc.returncode, output, root)
+        seen_sites = Counter() if sites is not None else None
+        counts, seen = analyze_result(label, proc.returncode, output, root, seen_sites)
+        if sites is not None:
+            sites |= seen_sites
         # Imported production modules may be analyzed in the fixture run
         # too. Union counts by max occurrence, not double-counted sum.
         combined |= counts
@@ -218,9 +266,12 @@ def main() -> int:
     root = args.root.resolve()
     try:
         baseline = load_baseline(root / "tools/luau_lsp_baseline.json")
+        approved_sites = load_sites(root / "tools/luau_lsp_baseline_sites.json", baseline)
+        current_sites: Counter[SITE_KEY] = Counter()
         current, locations = run_analysis(root, args.lsp, args.definitions.resolve(),
-                                          args.log_dir.resolve(), args.timeout)
+                                          args.log_dir.resolve(), args.timeout, current_sites)
         bad, notes = compare(current, baseline)
+        new_sites = compare_sites(current_sites, approved_sites)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(f"FAIL Luau analyzer setup/execution: {error}")
         return 1
@@ -235,7 +286,14 @@ def main() -> int:
         if len(entries) > 40:
             print(f"  ... {len(entries)-40} more; full logs in {args.log_dir}")
     show("New informational lint/known platform adapter diagnostics", notes)
-    if bad:
+    stale = [(key, n - current.get(key, 0)) for key, n in sorted(baseline.items()) if n > current.get(key, 0)]
+    show("Stale reviewed baseline occurrences (not present in this run; review before reuse)", stale)
+    print(f"Production anchored blocking sites: {sum(current_sites.values())} occurrences (reviewed {sum(approved_sites.values())})")
+    if new_sites:
+        print(f"NEW production diagnostic sites: {sum(n for _,_,n in new_sites)} occurrences")
+        for key, site, n in new_sites[:40]:
+            print(f"  {key[1]}: {key[2]} (+{n}) site {site[:12]}: {key[3]}")
+    if bad or new_sites:
         show("NEW blocking diagnostic signatures", bad)
         print("FAIL Luau static analysis: new reviewed-category diagnostics (syntax always blocking)")
         return 1

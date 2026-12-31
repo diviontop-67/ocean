@@ -23,7 +23,7 @@ local function fixture()
   end
   self.Now=untilAt
  end
- local tasks={spawn=function(f,...)enqueue(sim.Now,f,...)end,delay=function(dt,f,...)enqueue(sim.Now+dt,f,...)end,wait=function(dt)return coroutine.yield(dt or .03)end}
+ local tasks={spawn=function(f,...)enqueue(sim.Now,f,...)end,defer=function(f,...)enqueue(sim.Now+.001,f,...)end,delay=function(dt,f,...)enqueue(sim.Now+dt,f,...)end,wait=function(dt)return coroutine.yield(dt or .03)end}
  local function signal()
   local s={Links={}};function s:Connect(fn)table.insert(self.Links,fn);return {Disconnect=function()end}end
   function s:Fire(...)for _,fn in ipairs(self.Links)do enqueue(sim.Now,fn,...)end end
@@ -42,7 +42,7 @@ local function fixture()
   if sim.Maps[name]then return sim.Maps[name]end
   local m={Rows={},Writes=0}
   function m:GetAsync(k)local row=self.Rows[k];if row and row.Expires<=sim.Now then self.Rows[k]=nil;row=nil end;return row and copy(row.Value),row and row.Sort end
-  function m:SetAsync(k,v,ttl,sort)self.Rows[k]={Value=copy(v),Expires=sim.Now+ttl,Sort=sort};self.Writes+=1 end
+  function m:SetAsync(k,v,ttl,sort)if self.FailSet then error("fixture set unavailable")end;self.Rows[k]={Value=copy(v),Expires=sim.Now+ttl,Sort=sort};self.Writes+=1;if self.DelaySet then local d=self.DelaySet;self.DelaySet=nil;coroutine.yield(d)end end
   function m:RemoveAsync(k)self.Rows[k]=nil end
   function m:UpdateAsync(k,fn,ttl)
    local delay=self.DelayNext;self.DelayNext=nil
@@ -51,10 +51,24 @@ local function fixture()
    if delay then coroutine.yield(delay)end
    return copy(v),key or sort
   end
-  function m:GetRangeAsync(_,limit)local out={};for k in pairs(self.Rows)do local v,s=self:GetAsync(k);if v then out[#out+1]={key=k,value=v,sortKey=s}end end;table.sort(out,function(a,b)return (a.sortKey or 0)>(b.sortKey or 0)end);while #out>limit do table.remove(out)end;return out end
+  function m:GetRangeAsync(direction,limit,lower)
+   self.RangeCalls=(self.RangeCalls or 0)+1
+   if self.FailRangeAt and self.RangeCalls==self.FailRangeAt then error("fixture range unavailable")end
+   local waitFor=self.DelayRange;self.DelayRange=nil
+   if waitFor then coroutine.yield(waitFor)end
+   if self.HideRange then return {} end
+   local out={};for k in pairs(self.Rows)do local v,s=self:GetAsync(k)
+    if v and (not lower or (s or 0)>(lower.sortKey or 0)or (s or 0)==(lower.sortKey or 0)and k>lower.key)then out[#out+1]={key=k,value=v,sortKey=s}end
+   end
+   table.sort(out,function(a,b)
+    if (a.sortKey or 0)==(b.sortKey or 0) then return if direction=="Ascending"then a.key<b.key else a.key>b.key end
+    return if direction=="Ascending"then (a.sortKey or 0)<(b.sortKey or 0)else (a.sortKey or 0)>(b.sortKey or 0)
+   end)
+   while #out>limit do table.remove(out)end;return out
+  end
   sim.Maps[name]=m;return m
  end
- function sim:server(name,privateId)
+ function sim:server(name,privateId,privateOwner)
   local server={Name=name,Players={},Sent={},Teleports={},Throw=0};local ws=object('Workspace');ws.Attrs.TT_GameplayExperience='SubmarineV12'
   function ws:GetServerTimeNow()return sim.Now end;server.Workspace=ws
   local players=object('Players');players.PlayerAdded=signal();players.PlayerRemoving=signal();function players:GetPlayers()return table.clone(server.Players)end
@@ -73,9 +87,9 @@ local function fixture()
    if server.Throw>0 then server.Throw-=1;error('injected immediate teleport failure')end
   end
   local http={GenerateGUID=function()sim.Serial+=1;return 'guid-'..sim.Serial end}
-  local game={PlaceId=sim.Place,GameId=sim.Universe,PrivateServerId=privateId or ''}
+  local game={PlaceId=sim.Place,GameId=sim.Universe,PrivateServerId=privateId or '',PrivateServerOwnerId=privateOwner or 0}
   function game:GetService(k)return assert(({Workspace=ws,Players=players,ReplicatedStorage=rs,TeleportService=teleport,HttpService=http,RunService={IsStudio=function()return false end},MemoryStoreService={GetSortedMap=function(_,m)return map(m)end}})[k],k)end
-  local cache={};local env={game=game,script={Parent=modules},Instance=instance,Enum={SortDirection={Descending='Descending'}},task=tasks,os={clock=function()return sim.Now end,time=function()return math.floor(sim.Now)end},warn=function()end,print=function()end}
+  local cache={};local env={game=game,script={Parent=modules},Instance=instance,Enum={SortDirection={Descending='Descending',Ascending='Ascending'}},task=tasks,os={clock=function()return sim.Now end,time=function()return math.floor(sim.Now)end},warn=function()end,print=function()end}
   env.require=function(m)if cache[m.Name]then return cache[m.Name]end;local out=luau.load(fs.readFile('src/voyage/'..m.Name..'.luau'),{environment=env})();cache[m.Name]=out;return out end
   for _,module in ipairs({'VoyageMenuServer','VoyageLobbyServer','VoyageGameValidator'})do luau.load(fs.readFile('src/voyage/'..module..'.luau'),{environment=env})()end
   server.Config=cache.VoyageConfig;server.Data=cache.VoyageData
@@ -246,4 +260,113 @@ sim:advance(1.1);eq(earlier:GetAttribute('VoyageMode'),'Lobby');sim:advance(72)
 eq(lobby:last('LobbyState',later).HostUserId,22);eq(lobby:last('LobbyState',earlier).HostUserId,22)
 lobby:send('RequestInviteList',earlier);eq(#lobby:last('InvitePlayerList',earlier),0);eq(lobby:last('LobbyState',earlier).CanInvite,false)
 lobby:send('StartCountdown',later);eq(lobby:last('LobbyState',earlier).State,'Open');lobby:send('StartCountdown',earlier);eq(lobby:last('LobbyState',earlier).State,'Countdown')
-print('V12 actual voyage L1–L9 reliability/partial launch/return regression: '..checks..' assertions')
+
+-- Security: the authoritative destination chooses the role, not the first
+-- player's presentation hints. The exact server-ledger check is mandatory.
+sim=fixture();menu=sim:server("authority-menu");host=menu:add(81)
+menu:send("RequestSoloVoyage",host)
+local booked=assert(menu.Teleports[1])
+local public=sim:server("public");local vip=sim:server("vip",booked.Reserved,81)
+for _,server in ipairs({public,vip}) do
+	local arrival=server:add(81,booked.Data)
+	eq(arrival:GetAttribute("VoyageMode"),nil);eq(server.Workspace:GetAttribute("VoyageRuntimeMode"),"Menu")
+end
+local destination=sim:server("reserved",booked.Reserved)
+local rejected=destination:add(82,booked.Data)
+eq(rejected:GetAttribute("VoyageMode"),nil);eq(destination.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
+local earlyInvalid=destination:add(83,nil);eq(earlyInvalid:GetAttribute("VoyageMode"),nil);eq(destination.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
+local admitted=destination:add(81,booked.Data);eq(admitted:GetAttribute("VoyageMode"),"Game");eq(destination.Workspace:GetAttribute("VoyageRuntimeMode"),"Game")
+local record=destination.Sessions:GetAsync(booked.Data.sessionId);eq(record.ExpectedUserIds[1],81);eq(#record.ArrivedUserIds,1)
+local wrongDestination=sim:server("wrong-reserved","unrelated-id")
+local moved=wrongDestination:add(81,booked.Data);eq(moved:GetAttribute("VoyageMode"),nil)
+local missing=sim:server("no-session","unknown")
+local missingArrival=missing:add(84,menu.Data.soloTeleportData("missing"))
+eq(missingArrival:GetAttribute("VoyageMode"),nil);eq(missing.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
+
+-- Mandatory booking write failure cannot start a teleport. A disconnect
+-- after the booking committed but before its result returned rolls it back.
+sim=fixture();menu=sim:server("failed-booking");host=menu:add(87);menu.Sessions.FailSet=true
+menu:send("RequestSoloVoyage",host);sim:advance(2);eq(#menu.Teleports,0)
+menu.Sessions.FailSet=false;menu.Sessions.DelaySet=1;sim:advance(.5);menu:send("RequestSoloVoyage",host);eq(#menu.Teleports,0)
+menu:remove(host);sim:advance(1.1);eq(#menu.Teleports,0);local residual=next(menu.Sessions.Rows);ck(residual~=nil);eq(menu.Sessions:GetAsync(residual).State,"Closed")
+
+-- Invalid first arrival cannot claim the reserved lobby's role. An accepted
+-- host leaving after the first seat write but before its reply closes the
+-- orphan directory rather than advertising a nonexistent crew.
+sim=fixture();menu=sim:server("host-departure");host=menu:add(91)
+menu:send("CreateLobby",host,3,"Public");local launch=assert(menu.Teleports[1])
+local reservedLobby=sim:server("first-lobby",launch.Reserved)
+local stray=reservedLobby:add(92,nil);eq(stray:GetAttribute("VoyageMode"),nil);eq(reservedLobby.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
+reservedLobby.Directory.DelayNext=1
+local hostArrival=reservedLobby:add(91,launch.Data);eq(hostArrival:GetAttribute("VoyageMode"),nil)
+reservedLobby:remove(hostArrival);sim:advance(1.1)
+local old=reservedLobby.Directory:GetAsync(launch.Data.lobbyId);eq(old.State,"Closed");eq(old.MemberCount,0);eq(reservedLobby.Workspace:GetAttribute("VoyageRuntimeMode"),nil)
+
+-- Accepted lobby request spam is bounded before any directory writes.
+sim=fixture();menu=sim:server("rate-menu");host=menu:add(99)
+menu:send("CreateLobby",host,3,"Public");launch=assert(menu.Teleports[1])
+reservedLobby=sim:server("rate-lobby",launch.Reserved);hostArrival=reservedLobby:add(99,launch.Data)
+local before=reservedLobby.Directory.Writes
+for i=1,80 do reservedLobby:send("SetLobbyVisibility",hostArrival,if i%2==1 then "InviteOnly"else "Public")end
+ck(reservedLobby.Directory.Writes-before<=8,"visibility ingress is bounded")
+sim:advance(3);reservedLobby:send("SetLobbyVisibility",hostArrival,"InviteOnly");eq(reservedLobby.Directory:GetAsync(launch.Data.lobbyId).Visibility,"InviteOnly")
+print('V12 actual voyage admission/reliability/partial launch/return regression: '..checks..' assertions')
+
+-- Host ownership uses the complete bounded cursor scan, not the browser
+-- display cap. Identical sort keys exercise the key tie-break cursor.
+local function seedHostedRecords(server,n,targetIndex,uid)
+ for i=1,n do
+  local id=string.format("lobby-%04d",i)
+  local row=server.Data.newLobbyRecord({LobbyId=id,ReservedLobbyServerId="fixture-"..id,HostUserId=if i==targetIndex then uid else 10000+i,Capacity=3,Visibility="Public",CreatedAt=sim.Now})
+  server.Directory:SetAsync(id,row,75,sim.Now)
+ end
+end
+sim=fixture();menu=sim:server("pagination");host=menu:add(201)
+seedHostedRecords(menu,260,130,201)
+menu:send("CreateLobby",host,3,"Public")
+eq(#menu.Teleports,0);eq(menu.Directory.RangeCalls,2)
+eq(menu.Directory:GetAsync("lobby-0130").HostUserId,201)
+-- An old former-host record cannot permanently lock the connection.
+local oldOwner=menu.Directory:GetAsync("lobby-0130");oldOwner.HostUserId=303
+menu.Directory:SetAsync("lobby-0130",oldOwner,75,sim.Now)
+sim:advance(.3);menu:send("CreateLobby",host,3,"Public")
+eq(#menu.Teleports,1)
+-- A newly confirmed pointer protects against an incomplete transient list.
+local otherMenu=sim:server("pointer-reader");local sameHost=otherMenu:add(201)
+menu.Directory.HideRange=true
+otherMenu:send("CreateLobby",sameHost,3,"Public");eq(#otherMenu.Teleports,0)
+menu.Directory.HideRange=false
+
+-- Bounded but incomplete directory scans never assert availability.
+sim=fixture();menu=sim:server("scan-cap");host=menu:add(204)
+seedHostedRecords(menu,801,801,204)
+menu:send("CreateLobby",host,3,"Public");eq(#menu.Teleports,0);eq(menu.Directory.RangeCalls,8)
+sim=fixture();menu=sim:server("scan-error");host=menu:add(205)
+seedHostedRecords(menu,160,130,205);menu.Directory.FailRangeAt=2
+menu:send("CreateLobby",host,3,"Public");eq(#menu.Teleports,0);eq(menu.Directory.RangeCalls,2)
+
+-- New-version concurrent requests for one host, in different source servers.
+-- One holds an atomic create fence while its directory read yields.
+sim=fixture();menu=sim:server("creator-a");otherMenu=sim:server("creator-b")
+host=menu:add(206);sameHost=otherMenu:add(206);menu.Directory.DelayRange=2
+menu:send("CreateLobby",host,3,"Public");eq(#menu.Teleports,0)
+otherMenu:send("CreateLobby",sameHost,3,"Public");eq(#otherMenu.Teleports,0)
+sim:advance(2.1);eq(#menu.Teleports,1);eq(#otherMenu.Teleports,0)
+local n=0;for _ in pairs(menu.Directory.Rows)do n+=1 end;eq(n,1)
+
+-- Conservative unknown write outcome: another creator cannot proceed
+-- immediately after an ambiguous directory write. Old rows remain intact.
+sim=fixture();menu=sim:server("uncertain-a");otherMenu=sim:server("uncertain-b")
+host=menu:add(207);sameHost=otherMenu:add(207);menu.Directory.FailSet=true
+menu:send("CreateLobby",host,3,"Public");sim:advance(2);eq(#menu.Teleports,0)
+menu.Directory.FailSet=false
+otherMenu:send("CreateLobby",sameHost,3,"Public");eq(#otherMenu.Teleports,0)
+sim:advance(181);otherMenu:send("CreateLobby",sameHost,3,"Public");eq(#otherMenu.Teleports,1)
+
+-- A late confirmed directory write cannot send an already-expired booking.
+sim=fixture();menu=sim:server("late-creator");otherMenu=sim:server("new-creator")
+host=menu:add(208);sameHost=otherMenu:add(208);menu.Directory.DelaySet=200
+menu:send("CreateLobby",host,3,"Public");eq(#menu.Teleports,0)
+sim:advance(181);otherMenu:send("CreateLobby",sameHost,3,"Public");eq(#otherMenu.Teleports,1)
+sim:advance(20);eq(#menu.Teleports,0)
+print("Global hosted lookup / current-version public create fencing: "..checks.." combined assertions")

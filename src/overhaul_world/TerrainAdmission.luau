@@ -112,6 +112,73 @@ local function verifyModel(root,expected,count,primitiveCount,proxy,result,label
  if seen~=count then fail(result,label,"IncompleteNativeNodeCoverage")end
  if proxy then result.ProxyNodes+=seen else result.VisualNodes+=seen end
 end
+-- Preview-only metadata consistency, separate from native template shape
+-- checks. Every original visual belongs to exactly one same-region chunk,
+-- each retained far node names a real near node, and the generated union
+-- and triangle counts equal the individual visual records. Chunk ownership
+-- is still the authored near-pivot cell, not a newly invented world partition.
+local function sourceBox(b)
+ if type(b)~="table"or #b~=6 then return false end
+ for i=1,3 do if not finite(b[i])or not finite(b[i+3])or b[i]>b[i+3]then return false end end
+ return true
+end
+local function integer(n,lo,hi)return finite(n)and n>=lo and n<=hi and n%1==0 end
+function A.ValidateVisualChunkMetadata(regions,chunks)
+ if type(regions)~="table"or type(chunks)~="table"then return nil,"MissingChunkMetadata"end
+ local near,far={},{};local counts={Near=0,LOD1=0}
+ for _,tier in ipairs({"Near","LOD1"})do
+  for _,region in ipairs(Index.VisualRegions)do
+   local meta=type(regions[tier])=="table"and regions[tier][region]
+   if type(meta)~="table"or meta.Region~=region or meta.Tier~=tier or type(meta.Nodes)~="table"or not integer(meta.Count,1,100000)then return nil,"InvalidVisualRegionMetadata"end
+   local nodes=if tier=="Near"then near else far;local n=0
+   for name,row in pairs(meta.Nodes)do
+    if type(name)~="string"or #name==0 or nodes[name]or type(row)~="table"or not sourceBox(row[1])or not integer(row[3],1,19999)then return nil,"InvalidOrDuplicateVisualNode"end
+    nodes[name]={Region=region,Bounds=row[1],Triangles=row[3]};n+=1
+    if n>meta.Count then return nil,"VisualRegionCountMismatch"end
+   end
+   if n~=meta.Count then return nil,"VisualRegionCountMismatch"end
+   counts[tier]+=n
+  end
+ end
+ for name,r in pairs(far)do if not near[name]or near[name].Region~=r.Region then return nil,"OrphanOrCrossRegionFarNode"end end
+ local indexed=0
+ for name in pairs(Index.FormationIndex)do
+  if not near[name]then return nil,"IndexedFormationMissingNear"end
+  indexed+=1
+ end
+ local seen,chunkCount,covered,nearTriangles,farTriangles={},0,0,0,0
+ for key,c in pairs(chunks)do
+  local region,x,z
+  if type(key)=="string"then region,x,z=key:match("^([^/]+)/(-?%d+)/(-?%d+)$")end
+  if not region or not integer(tonumber(x),-100000,100000)or not integer(tonumber(z),-100000,100000)or key~=region.."/"..tostring(tonumber(x)).."/"..tostring(tonumber(z))or type(c)~="table"or not sourceBox(c[1])or type(c[2])~="table"or #c[2]<1 then return nil,"InvalidChunkRecord"end
+  chunkCount+=1
+  local size=0;for k in pairs(c[2])do if not integer(k,1,#c[2])then return nil,"InvalidChunkNodeList"end;size+=1 end
+  if size~=#c[2]then return nil,"InvalidChunkNodeList"end
+  local bounds={math.huge,math.huge,math.huge,-math.huge,-math.huge,-math.huge};local nt,ft=0,0
+  for _,name in ipairs(c[2])do
+   local n,f=near[name],far[name]
+   if not n or n.Region~=region or seen[name]then return nil,"UnknownDuplicateOrCrossRegionChunkNode"end
+   -- For the exact interior formation index, the independently stored
+   -- original visual pivot also certifies authored cell ownership. Other
+   -- art has no pivot in the runtime bound table; CI pins its chunk bytes.
+   local indexedFormation=Index.FormationIndex[name]
+   if indexedFormation then
+    local pivot=indexedFormation[2]
+    if math.floor(pivot[1]/Index.CellStuds)~=tonumber(x)or math.floor(pivot[3]/Index.CellStuds)~=tonumber(z)then return nil,"ChunkFormationCellMismatch"end
+   end
+   seen[name]=true;covered+=1;nt+=n.Triangles;ft+=if f then f.Triangles else 0
+   for i=1,3 do
+    bounds[i]=math.min(bounds[i],n.Bounds[i],if f then f.Bounds[i]else n.Bounds[i])
+    bounds[i+3]=math.max(bounds[i+3],n.Bounds[i+3],if f then f.Bounds[i+3]else n.Bounds[i+3])
+   end
+  end
+  if c[3]~=nt or c[4]~=ft then return nil,"ChunkTriangleCountMismatch"end
+  for i=1,6 do if c[1][i]~=bounds[i]then return nil,"ChunkUnionBoundsMismatch"end end
+  nearTriangles+=nt;farTriangles+=ft
+ end
+ if covered~=counts.Near then return nil,"IncompleteChunkCoverage"end
+ return {ChunkCount=chunkCount,IndexedNearFormationNodes=indexed,NearNodes=counts.Near,FarNodes=counts.LOD1,VisualNodes=counts.Near+counts.LOD1,NearTriangles=nearTriangles,FarTriangles=farTriangles},nil
+end
 function A.Preflight(opts)
  local result={Status="Disabled",Admitted=false,SourcePreview=false,NativeParityRequired=true,FailureCount=0,Failures={},VisualNodes=0,ProxyNodes=0,MeshParts=0,Geometry=nil}
  if type(opts)~="table"or opts.Requested~=true then return result end
@@ -126,6 +193,7 @@ function A.Preflight(opts)
  if not near or not far or not root or not collision then result.Status="MissingTerrainRegistry";return result end
  if not attest(root,nil)or not attest(collision,Index.ProxySHA256)then result.Status="UnverifiedTerrainRegistry";return result end
  local ok,err=pcall(function()
+  local visualMetadata={Near={},LOD1={}}
   for _,tier in ipairs({"Near","LOD1"})do
    local tierRoot=if tier=="Near"then near else far
    if #tierRoot:GetChildren()~=#Index.VisualRegions then fail(result,tier,"UnexpectedRegionCount")end
@@ -134,6 +202,7 @@ function A.Preflight(opts)
     if not meta or not registry then fail(result,tier..":"..region,"MissingRegionTemplate")
     elseif not attest(registry,meta.SHA256)then fail(result,tier..":"..region,"RegionSourceAttestationMismatch")
     else
+     visualMetadata[tier][region]=meta
      local pc=0;for _,row in pairs(meta.Nodes)do pc+=#row[2]end
      verifyModel(registry,meta.Nodes,meta.Count,pc,false,result,tier..":"..region)
     end
@@ -142,6 +211,12 @@ function A.Preflight(opts)
   -- Visual failure short-circuits all exact collision data loading and
   -- placement analysis. The default current world never clones anything.
   if result.FailureCount>0 then result.Status="RejectedVisualTemplates";return end
+  -- Load the already generated chunk witness only inside explicit private
+  -- staging. No default live boot, replication, or collision registration.
+  local chunks=if script and script.Parent then require(script.Parent.TerrainChunkManifest)else require("./TerrainChunkManifest")
+  local summary,why=A.ValidateVisualChunkMetadata(visualMetadata,chunks)
+  if not summary then fail(result,"VisualChunkMetadata",why);result.Status="RejectedVisualSourceMetadata";return end
+  result.VisualSourceSummary=summary
   local g=Geometry.new()
   local expected={};local count=0
   for fid in pairs(Index.FormationIndex)do
@@ -158,7 +233,9 @@ function A.Preflight(opts)
   local placement=Placement.ValidateCanonical(opts.WorldConfig,g,opts.Frames);g:Destroy()
   result.Placement=placement
   if not placement.Passed then result.Status="RejectedSourcePlacement";return end
-  assert(result.VisualNodes==1119 and result.ProxyNodes==1850,"IncompleteTemplateCoverage")
+  if result.VisualNodes~=summary.VisualNodes or result.ProxyNodes~=Index.ComponentCount then
+   fail(result,"Coverage","IncompleteTemplateCoverage");result.Status="RejectedSourceCoverage";return
+  end
   result.Status="TemplatesAndSourcePassed_NativeParityPending";result.SourcePreview=true
  end)
  if not ok then result.Status="PreflightError";fail(result,"TerrainPreflight",tostring(err):sub(1,200))end

@@ -4605,6 +4605,21 @@ function Controller:_setVoyageBusy(message: string)
 	self:setInputLocked(true)
 	self:_refreshVoyageVisibility()
 	self:_applyControlLock()
+	local token=(self._voyageRequestToken or 0)+1
+	self._voyageRequestToken=token
+	task.delay(20,function()
+		if self._destroyed or self._voyageRequestToken~=token or self._voyageBusy~=message then return end
+		local mode=self.player:GetAttribute("VoyageMode")
+		local returning=self.player:GetAttribute("VoyageReturnStatus")
+		if mode=="Game" or returning=="Returning" or returning=="Retry" then return end
+		local state=self._voyageLobbyState
+		if state and state.State=="Launching"and state.LaunchFailed~=true then
+			-- Authoritative launch is still pending; don't invent an exit or resend.
+			self:_setVoyageStatus("Launch not yet confirmed. You can leave using the Roblox menu.")
+			return
+		end
+		self:_showVoyageError("Voyage response not confirmed. Check your crew or try again.")
+	end)
 end
 
 function Controller:_clearVoyageBusy(keepStatus: boolean?)
@@ -4616,6 +4631,7 @@ function Controller:_clearVoyageBusy(keepStatus: boolean?)
 		self:_applyControlLock()
 		return
 	end
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self:setInputLocked(false)
 	self:_refreshVoyageVisibility()
@@ -4625,11 +4641,28 @@ end
 function Controller:_showVoyageError(message: string?)
 	self:_hideTeleportOverlay()
 	local text = if type(message) == "string" and message ~= "" then message else "Voyage service unavailable"
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self:setInputLocked(false)
 	self:_setVoyageStatus(text)
 	self:_refreshVoyageVisibility()
 	self:_applyControlLock()
+end
+
+-- Only the visible browser owns a recurring refresh. A closed/replaced
+-- page invalidates the one pending callback rather than waking the title
+-- controller for its entire lifetime.
+function Controller:_startLobbyPageRefresh()
+	local epoch=(self._lobbyPageEpoch or 0)+1
+	self._lobbyPageEpoch=epoch
+	local function tick()
+		if self._destroyed or self._voyagePage~="lobbies"or self._lobbyPageEpoch~=epoch then return end
+		if self._voyageBusy==nil and os.clock()-(self._lobbyRefreshAt or 0)>=LOBBY_REFRESH_SECONDS then
+			self:_requestLobbyList(false)
+		end
+		task.delay(LOBBY_REFRESH_SECONDS,tick)
+	end
+	task.delay(LOBBY_REFRESH_SECONDS,tick)
 end
 
 function Controller:_showVoyagePage(pageId: string?): ()
@@ -4641,6 +4674,7 @@ function Controller:_showVoyagePage(pageId: string?): ()
 		pageId = nil
 	end
 	if pageId ~= self._voyagePage then
+		self._lobbyPageEpoch=(self._lobbyPageEpoch or 0)+1
 		self:_setVoyageStatus(nil)
 	end
 	self._voyagePage = pageId
@@ -4655,6 +4689,7 @@ function Controller:_showVoyagePage(pageId: string?): ()
 	if pageId == nil then
 		-- Back to the title options on the same parchment board.
 		self:_stopCountdownState()
+		self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 		self._voyageBusy = nil
 		self._inputLocked = false
 		self:_refreshVoyageVisibility()
@@ -4689,6 +4724,7 @@ function Controller:_showVoyagePage(pageId: string?): ()
 	if pageId == "lobbies" then
 		self._lobbyRefreshAt = os.clock()
 		self:_requestLobbyList(false)
+		self:_startLobbyPageRefresh()
 	end
 end
 
@@ -4696,6 +4732,7 @@ function Controller:openVoyageChoose(): ()
 	if self._destroyed or self._voyageElements == nil then
 		return
 	end
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self._inputLocked = false
 	self:_setVoyageStatus(nil)
@@ -4711,6 +4748,7 @@ function Controller:openVoyagePage(pageId: string?): ()
 		return
 	end
 	if pageId == "choose" or pageId == "lobbies" or pageId == "create" then
+		self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 		self._voyageBusy = nil
 		self._inputLocked = false
 		self:_setVoyageStatus(nil)
@@ -4722,6 +4760,7 @@ function Controller:openVoyageCrewRoom(): ()
 	if self._destroyed or self._voyageElements == nil then
 		return
 	end
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self._inputLocked = false
 	self:_setVoyageStatus(nil)
@@ -4762,11 +4801,37 @@ function Controller:_ensureVoyageRemotes(waitSeconds: number?): any
 	return remotes
 end
 
+function Controller:_stopVoyageDiscovery()
+	if self._voyageRootDiscovery then self._voyageRootDiscovery:Disconnect();self._voyageRootDiscovery=nil end
+	if self._voyageFolderDiscovery then self._voyageFolderDiscovery:Disconnect();self._voyageFolderDiscovery=nil end
+end
+function Controller:_observeVoyageRemotes()
+	if self._destroyed or self._voyageBound then return end
+	local function observeFolder(folder)
+		if self._destroyed or self._voyageBound then return end
+		if self._voyageFolderDiscovery then self._voyageFolderDiscovery:Disconnect();self._voyageFolderDiscovery=nil end
+		if folder and folder:IsA("Folder")and folder.Name=="VoyageRemotes"then
+			-- Subscribe before inspecting children; some remotes may replicate
+			-- after the folder itself. No idle polling and no unbounded waits.
+			self._voyageFolderDiscovery=folder.ChildAdded:Connect(function()
+				if not self._destroyed then self:_ensureVoyageRemotes(0)end
+			end)
+		end
+		self:_ensureVoyageRemotes(0)
+	end
+	self:_stopVoyageDiscovery()
+	self._voyageRootDiscovery=ReplicatedStorage.ChildAdded:Connect(function(child)
+		if child.Name=="VoyageRemotes"then observeFolder(child)end
+	end)
+	observeFolder(ReplicatedStorage:FindFirstChild("VoyageRemotes"))
+end
+
 function Controller:_bindVoyageRemotes(remotes: any): ()
 	if self._voyageBound == true or remotes == nil or self._destroyed then
 		return
 	end
 	self._voyageBound = true
+	self:_stopVoyageDiscovery()
 	local function connect(event: any, handler: (...any) -> ())
 		table.insert(self._connections, event.OnClientEvent:Connect(function(...)
 			if self._destroyed then
@@ -4806,19 +4871,7 @@ function Controller:_bindVoyageRemotes(remotes: any): ()
 		self._lobbyRefreshAt = 0
 	end
 
-	-- Auto-refresh the Crew Lobbies list every LOBBY_REFRESH_SECONDS (2 s) while
-	-- that page is visible; the old manual Refresh button is gone.
-	task.spawn(function()
-		while not self._destroyed do
-			task.wait(0.5)
-			if not self._destroyed and self._voyagePage == "lobbies" and self._voyageBusy == nil then
-				local now = os.clock()
-				if now - (self._lobbyRefreshAt or 0) >= LOBBY_REFRESH_SECONDS then
-					self:_requestLobbyList(false)
-				end
-			end
-		end
-	end)
+
 end
 
 -- ---------------------------------------------------------------------------
@@ -5066,8 +5119,9 @@ function Controller:_leaveLobby(): ()
 	end
 	-- The actual accepted LobbyExited or server return state owns exit.
 	-- A timeout never discards current membership or opens the browser.
+	local leaveToken=self._voyageRequestToken
 	task.delay(8, function()
-		if self._destroyed or self._voyageBusy~="LEAVING CREW…" then return end
+		if self._destroyed or self._voyageRequestToken~=leaveToken or self._voyageBusy~="LEAVING CREW…" then return end
 		local status=self.player:GetAttribute("VoyageReturnStatus")
 		if status=="Returning"or status=="Retry"then return end
 		self:_clearVoyageBusy()
@@ -5498,6 +5552,7 @@ function Controller:_handleLobbyExited(payload: any)
 	self:_stopCountdownState()
 	self._voyageLobbyState = nil
 	self._voyageIsHost = false
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self._invitePanelOpen = false
 	self:_hideInviteToast()
@@ -5730,6 +5785,7 @@ function Controller:_handleLobbyState(state: any)
 		self:_hideTeleportOverlay()
 	end
 	self._voyagePreparing=false
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self:setInputLocked(false)
 	if type(state.LaunchAt)~="number" then self:_stopCountdownState()end
@@ -5833,6 +5889,7 @@ function Controller:_handleCountdownStarted(launchAt: any)
 	self._voyageLaunchAt = launchAt
 	self._voyagePreparing = false
 	self._voyageLastRemaining = nil
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self:setInputLocked(false)
 	self:_setVoyageStatus(nil)
@@ -5886,6 +5943,7 @@ function Controller:_handleVoyageError(message: any)
 	self:_hideTeleportOverlay()
 	local text = if type(message) == "string" and message ~= "" then message else "Voyage service unavailable"
 	local page = self._voyagePage
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self:setInputLocked(false)
 	if page == nil then
@@ -6112,6 +6170,8 @@ function Controller:destroy(): ()
 		return
 	end
 	self._destroyed = true
+	self._lobbyPageEpoch=(self._lobbyPageEpoch or 0)+1
+	self:_stopVoyageDiscovery()
 	self:_hideTeleportOverlay()
 	self:_cancelRevealTweens()
 	self:_stopCountdownLoop()
@@ -6306,6 +6366,7 @@ function MenuUI.new(options: any?): any
 	self._voyagePage = nil
 	self._voyageRemotes = nil
 	self._voyageBound = false
+	self._voyageRequestToken=(self._voyageRequestToken or 0)+1
 	self._voyageBusy = nil
 	self._voyageLobbyState = nil
 	self._voyageLobbies = nil
@@ -6444,19 +6505,9 @@ function MenuUI.new(options: any?): any
 		if not self._destroyed then self:_syncReturnStatus()end
 	end))
 	self:_syncReturnStatus()
-	-- Voyage remotes (ReplicatedStorage.VoyageRemotes) can arrive a beat after
-	-- the menu in Studio; bind when present without blocking the title screen.
-	-- If the backend is absent, actions show "Voyage service unavailable".
-	task.spawn(function()
-		for _ = 1, 20 do
-			if self._destroyed then
-				return
-			end
-			if self:_ensureVoyageRemotes(0.5) ~= nil then
-				return
-			end
-		end
-	end)
+	-- Event-driven discovery also catches a folder which replicates before
+	-- its full remote schema. The exact remote allowlist remains unchanged.
+	self:_observeVoyageRemotes()
 
 	-- Initial pass (also re-run once deferred so the probe has real insets).
 	updateFullBleed(self)

@@ -1,22 +1,19 @@
 """Exercise the actual private stop wrapper against isolated local stubs only."""
 import os
 from pathlib import Path
-import subprocess
-import sys
 import tempfile
+from helpers.isolated_bridge_shell import mock_python, run_wrapper, write_stub
 
 ROOT = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as tmp:
     fake = Path(tmp)
-    (fake / "python").symlink_to(sys.executable)
+    mock_python(fake)
     log = fake / "bridge.log"
     count = fake / "poll.count"
     ids = fake / "identity.count"
 
     def binfile(name, text):
-        path = fake / name
-        path.write_text("#!/bin/sh\n" + text + "\n", encoding="utf-8")
-        path.chmod(0o755)
+        write_stub(fake/name, text)
 
     binfile("sleep", "exit 0")
     binfile("mcp__roblox_studio_execute_luau",
@@ -42,13 +39,12 @@ with tempfile.TemporaryDirectory() as tmp:
     def stop(state, stop_exit, changed=0):
         for f in (log, count, ids):
             f.unlink(missing_ok=True)
-        env = dict(os.environ, PATH=str(fake)+os.pathsep+"/usr/bin:/bin",
+        env = dict(os.environ,
                    STUDIO_ID="stub-private", TT_EXPECT_PLACE_ID="123", TT_EXPECT_GAME_ID="44",
                    TT_EXPERIENCE="SubmarineV12", TT_SUBMARINE_QA="0", SKIP_SKY="0",
-                   STUB_LOG=str(log), STUB_COUNT=str(count), STUB_IDS=str(ids),
+                   STUB_LOG=log.as_posix(), STUB_COUNT=count.as_posix(), STUB_IDS=ids.as_posix(),
                    STUB_STATE=state, STUB_STOP_EXIT=str(stop_exit), STUB_BAD_ID=str(changed))
-        result = subprocess.run(["bash", str(ROOT/"tools/sync_storm_ocean.sh"), "stop"],
-                                env=env, capture_output=True, text=True, timeout=12)
+        result = run_wrapper(ROOT/"tools/sync_storm_ocean.sh", fake, env, ("stop",), timeout=12)
         calls = log.read_text().splitlines()
         assert "STOP --studio-id stub-private --no-is-start" in calls
         assert not any("UNAUTHORIZED" in call for call in calls), calls

@@ -13,7 +13,7 @@ function LOD.new(opts)
 	opts=opts or {}
 	return setmetatable({mobile=opts.mobile==true,worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,
 		registryProvider=opts.registryProvider or registry,cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,
-		entries={},partOwners={},worldConnections={},sources={},policyDirty=true,last=.65,tagScan=2.0,partSweepBucket=0,entrySerial=0,clock=0,connections={},measure={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0},running=false},LOD)
+		entries={},partOwners={},worldConnections={},sources={},sourceScratch={},desiredScratch={},pendingClones={},cloneHead=1,policyDirty=true,last=.65,tagScan=2.0,partSweepBucket=0,entrySerial=0,clock=0,connections={},measure={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0},running=false},LOD)
 end
 function LOD:_register(art)
 	local world=self.worldProvider()
@@ -137,17 +137,21 @@ function LOD:_set(e,state,reg,knownSource)
  e.PendingRetry=false
  if e.State==state and (state~="LOD1"or(e.Clone and e.Clone.Parent and e.CloneSource==source))then return end
 	if state=="LOD1"then
-		if source~=e.LastAttemptSource then e.RetryAt=0 end
+		if source~=e.LastAttemptSource then e.RetryAt=0;e.CloneFailures=0 end
 		if self.clock>=(e.RetryAt or 0)then
 			e.LastAttemptSource=source;e.RetryAt=self.clock+3
 			if not self.root or not self.root.Parent then self.root=Instance.new("Folder");self.root.Name="ClientV12WorldLOD";self.root.Parent=workspace end
 			self:_clearClone(e)
 			local clone=Builder.CloneVisualTemplate(reg,e.Key.."_LOD1",self.root,e.Origin,e.Scale)
 			if clone then
-				e.Clone=clone;e.CloneSource=source;clone.Name=e.Key.."_LOD1";self:_hide(e);e.State="LOD1";return
-			end
-		end
-		-- Never hide exterior silhouettes because the optional import is
+				e.CloneFailures=0;e.Clone=clone;e.CloneSource=source;clone.Name=e.Key.."_LOD1";self:_hide(e);e.State="LOD1";return
+   end
+   -- Consecutively invalid optional assets stay visible at original detail;
+   -- late importer repairs can still recover, replacements retry immediately.
+   e.CloneFailures=(e.CloneFailures or 0)+1
+   e.RetryAt=self.clock+math.min(60,3*2^math.min(e.CloneFailures-1,5))
+  end
+  -- Never hide exterior silhouettes because the optional import is
 		-- incomplete; visible fallback persists during bounded retries.
   e.PendingRetry=true;state="Detailed"
  end
@@ -156,16 +160,77 @@ function LOD:_set(e,state,reg,knownSource)
 	e.State=state
 end
 
+local function triangles(entry,state)
+ if state=="Hidden"then return 0 end
+ local stat=Builder.ArtStatistics[entry.Key..(if state=="LOD1"then "_LOD1"else "")]
+ return if stat then stat.Triangles else 0
+end
+function LOD:_clearPendingClones()
+ for _,row in ipairs(self.pendingClones)do row.Source=nil end
+ table.clear(self.pendingClones);self.cloneHead=1;self.cloneRegistry=nil
+end
+-- Distance policy is deliberately low frequency. Once it has reserved its
+-- sorted LOD slots, drain only a fixed number of actual template clones per
+-- Heartbeat, without rerunning distance/hysteresis or sorting while stationary.
+function LOD:_drainPendingClones()
+ local jobs=self.pendingClones
+ if self.cloneHead>#jobs then return end
+ local reg=self.registryProvider();local world=self.worldProvider();local cam=self.cameraProvider()
+ if not cam or not world or not reg or world~=self.worldRef or reg~=self.cloneRegistry then
+  self:_clearPendingClones();self.policyDirty=true;return
+ end
+ local pos=cam.CFrame.Position;local moved=pos~=self.lastPosition
+ local tags=game:GetService("CollectionService")
+ local processed,limit=0,if self.mobile then 3 else 6
+ while self.cloneHead<=#jobs and processed<limit do
+  local row=jobs[self.cloneHead];self.cloneHead+=1;processed+=1
+  local e=row.Entry;local src=row.Source;row.Source=nil
+  local art=e.Art
+  local current=self.entries[art]==e and art.Parent and art:IsDescendantOf(world)
+   and art:GetAttribute("TT_AuthoredArt")==true and art:GetAttribute("TT_ArtKey")==e.Key
+   and art:GetAttribute("TT_AssetOrigin")==e.Origin and art:GetAttribute("TT_AssetScale")==e.Scale
+   and reg and reg:FindFirstChild(e.Key.."_LOD1")==src
+  -- A deferred tag-removal callback cannot authorize cloning a retired
+  -- original in the meantime. Native CollectionService has HasTag; the
+  -- lightweight headless fixture may expose only the already-indexed tags.
+  if current and tags and type(tags.HasTag)=="function"then
+   local ok,present=pcall(tags.HasTag,tags,art,"TT_V12WorldArt");current=ok and present==true
+  end
+  -- Camera motion between policy scans must never turn a newly near source
+  -- into LOD1 just because it was queued at an older distance. Recheck only
+  -- these bounded jobs if position (not yaw/viewport) actually changed.
+  if current and moved then
+   current=Rules.Decision(e.Key,(e.Origin.Position-pos).Magnitude,self.mobile,true,e.State)=="LOD1"
+  end
+  if current then
+   local prior=e.State
+   self:_set(e,"LOD1",reg,src)
+   local actual=e.State
+   if actual~=prior then
+    local stats=self.measure;stats[prior]-=1;stats[actual]+=1
+    stats.EstimatedTriangles+=triangles(e,actual)-triangles(e,prior)
+    local counter=if Rules.IsStructural(e.Key)then "StructuralLOD"else "OptionalLOD"
+    if prior=="LOD1"then stats[counter]-=1 end
+    if actual=="LOD1"then stats[counter]+=1 end
+   end
+   -- A completed state change settles normal hysteresis. A failed import
+   -- releases its reserved slot on the next regular policy pass.
+   self.policyDirty=true
+  else self.policyDirty=true end
+ end
+ if self.cloneHead>#jobs then self:_clearPendingClones()end
+end
+
 function LOD:Update(dt)
 	if not self.running then return end
 	local step=math.min(math.max(tonumber(dt) or 0,0),.30)
 	self.clock+=step;self.tagScan+=step;self.last+=step
-	if self.last<.65 then return end;self.last=0
+	if self.last<.65 then self:_drainPendingClones();return end;self.last=0
 	local cam=self.cameraProvider();local world=self.worldProvider()
  if world~=self.worldRef then
   for art in pairs(self.entries)do self:_remove(art)end
   self.worldRef=world;self:_watchWorld(world);self.tagScan=2
-  self.sources={};self.lastPosition=nil;self.policyDirty=true
+  self.sources={};self.lastPosition=nil;self.policyDirty=true;self:_clearPendingClones()
  end
  if world and self.tagScan>=1.95 then
   self.tagScan=0
@@ -175,9 +240,9 @@ function LOD:Update(dt)
   -- Round-robin integrity sweep covers every entry ~7.8s without a spike.
   self.partSweepBucket=(self.partSweepBucket+1)%4
  end
- if not cam or not world then return end
+ if not cam or not world then self:_clearPendingClones();self.policyDirty=true;return end
  local reg=self.registryProvider();local pos=cam.CFrame.Position
- local sources={}
+ local sources=self.sourceScratch;table.clear(sources)
  for art,e in pairs(self.entries)do
   if not art.Parent or not art:IsDescendantOf(world)then self:_remove(art)
   else
@@ -195,40 +260,49 @@ function LOD:Update(dt)
    end
   end
  end
- self.sources=sources
+ self.sourceScratch=self.sources;self.sources=sources
  -- The allocation depends on distance, not yaw. Stationary and yaw-only
  -- frames retain an exactly settled result; late assets, retries and streams
  -- above always invalidate it before any early return.
- if not self.policyDirty and self.lastPosition==pos then return end
+ if not self.policyDirty and self.lastPosition==pos then self:_drainPendingClones();return end
  self.policyDirty=false;self.lastPosition=pos
- local desired={};local stats={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0}
+ local desired=self.desiredScratch;table.clear(desired);self:_clearPendingClones();self.cloneRegistry=reg
+ local stats={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0,StructuralLOD=0,OptionalLOD=0}
  for _,e in pairs(self.entries)do
   local distance=(e.Origin.Position-pos).Magnitude
   local state,priority=Rules.Decision(e.Key,distance,self.mobile,sources[e.Key]~=nil and sources[e.Key]~=false,e.State)
-  desired[#desired+1]={Entry=e,State=state,Priority=priority,Distance=distance}
+  local row=e.DesiredRow or {};e.DesiredRow=row;row.Entry=e;row.State=state;row.Priority=priority;row.Distance=distance;row.Source=nil;desired[#desired+1]=row
  end
 	table.sort(desired,function(a,b)
 		if a.State=="LOD1" and b.State=="LOD1" then if a.Priority~=b.Priority then return a.Priority>b.Priority end;return a.Distance<b.Distance end
 		if a.State=="LOD1" then return true end;if b.State=="LOD1" then return false end;return a.Distance<b.Distance
 	end)
 	local optionalUsed,structuralUsed=0,0
-	for _,d in ipairs(desired) do
-		local state
-		state,optionalUsed,structuralUsed=Rules.BudgetState(d.Entry.Key,d.State,optionalUsed,structuralUsed,self.mobile)
-  local prior=d.Entry.State
-  self:_set(d.Entry,state,reg,sources[d.Entry.Key]or nil)
-  local actual=d.Entry.State;stats[actual]+=1
-  -- Give hysteresis one more normal tick to settle after any real state change.
+ for _,d in ipairs(desired)do
+  local state;state,optionalUsed,structuralUsed=Rules.BudgetState(d.Entry.Key,d.State,optionalUsed,structuralUsed,self.mobile)
+  local e=d.Entry;local src=sources[e.Key]or nil;local prior=e.State
+  local needsClone=state=="LOD1"and (e.State~="LOD1"or not e.Clone or not e.Clone.Parent or e.CloneSource~=src)
+  local queued=needsClone and (e.LastAttemptSource~=src or self.clock>=(e.RetryAt or 0))
+  if queued then
+   -- No stale clone or hidden source while waiting. Reserve this slot
+   -- before processing lower ranked entries, but account only actual
+   -- successful clones in the public measurement.
+   self:_set(e,"Detailed",reg);d.Source=src;self.pendingClones[#self.pendingClones+1]=d
+  else
+   self:_set(e,state,reg,src)
+   if state=="LOD1"and e.State~="LOD1"then
+    if Rules.IsStructural(e.Key)then structuralUsed-=1 else optionalUsed-=1 end
+   end
+  end
+  local actual=e.State;stats[actual]+=1
   if actual~=prior then self.policyDirty=true end
-		-- A missing/invalid local variant never consumes a successful clone slot
-		-- or claims a lower triangle estimate. Later real entries may still use it.
-		if state=="LOD1" and actual~="LOD1"then
-			if Rules.IsStructural(d.Entry.Key)then structuralUsed-=1 else optionalUsed-=1 end
-		end
-		if actual~="Hidden" then local stat=Builder.ArtStatistics[d.Entry.Key..(actual=="LOD1" and "_LOD1" or "")];if stat then stats.EstimatedTriangles+=stat.Triangles end end
-	end
-	stats.StructuralLOD=structuralUsed;stats.OptionalLOD=optionalUsed
-	self.measure=stats
+  if actual=="LOD1"then
+   local counter=if Rules.IsStructural(e.Key)then "StructuralLOD"else "OptionalLOD"
+   stats[counter]+=1
+  end
+  stats.EstimatedTriangles+=triangles(e,actual)
+ end
+ self.measure=stats;table.clear(desired);self:_drainPendingClones()
 end
 function LOD:Start()
 	if self.running then return end;self.running=true
@@ -255,7 +329,7 @@ function LOD:Stop()
 	self.running=false
 	for _,c in ipairs(self.connections) do c:Disconnect() end;self.connections={}
 	for art in pairs(self.entries) do self:_remove(art) end
- self:_watchWorld(nil);self.worldRef=nil;self.partOwners={};self.sources={};self.lastPosition=nil;self.policyDirty=true
+ self:_watchWorld(nil);self.worldRef=nil;self.partOwners={};self.sources={};self.sourceScratch={};self.desiredScratch={};self:_clearPendingClones();self.lastPosition=nil;self.policyDirty=true
  self.last=.65;self.tagScan=2;self.partSweepBucket=0;self.entrySerial=0;self.clock=0
 	self.measure={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0,StructuralLOD=0,OptionalLOD=0}
 	if self.root then self.root:Destroy();self.root=nil end

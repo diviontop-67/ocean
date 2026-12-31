@@ -70,7 +70,10 @@ end
 function M.Shore(config,count,ringFactor)
  if type(config.ShorePolygon)~="function"then return {}end
  local exact=config.ShorePolygon();if type(exact)~="table"or #exact<8 then return {}end
- count=math.clamp(math.floor(tonumber(count)or #exact),8,#exact)
+ -- Reject the whole damaged polygon, including unsampled points. Skipping
+ -- one vertex could invent a land/water boundary or throw during drawing.
+ for i=1,#exact do if not pos(exact[i])then return {}end end
+ local wanted=tonumber(count);if finite(wanted)then count=math.clamp(math.floor(wanted),8,#exact)else count=#exact end
  local cx,_,cz=pos(config.Island and config.Island.Center);if not cx then return {}end
  local out={}
  for i=0,count-1 do

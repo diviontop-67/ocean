@@ -1021,6 +1021,12 @@ function VoyageData.newSessionRecord(params: any): VoyageSessionRecord
 	}
 end
 
+--- Studio's explicit QA handoff is separate. Only an actual developer-reserved
+--- server has the authority to process published voyage arrivals.
+function VoyageData.isReservedServer(): boolean
+    return type(game.PrivateServerId)=="string" and game.PrivateServerId~="" and game.PrivateServerOwnerId==0
+end
+
 --- Runtime mode implied by place configuration alone.
 --- Returns "Menu", "Lobby" or "Game" when the place serves exactly one role.
 --- Returns nil when the place serves multiple roles (single-place fallback or a
@@ -1220,6 +1226,38 @@ function VoyageData.getRangeAsync(map: any, direction: any, count: number, attem
 		end
 	end
 	return false, nil, lastErr
+end
+
+-- Ascending key+sort-key cursor preserves records tied on CreatedAt.
+-- The browser's 50-row limit is display-only, never an ownership proof.
+-- An incomplete / malformed / unavailable scan cannot report "no owner".
+function VoyageData.findHostedLobby(map: any,userId: number,now: ()->number): (boolean?, string?)
+	local c=getConfig()
+	local cursor=nil
+	local seen={}
+	local pageSize,maxPages=100,8
+	for _=1,maxPages do
+		local ok,rows=pcall(map.GetRangeAsync,map,Enum.SortDirection.Ascending,pageSize,cursor)
+		if not ok or type(rows)~="table" or #rows>pageSize then return nil,nil end
+		for _,item in ipairs(rows)do
+			if type(item)~="table" or type(item.key)~="string" or item.key=="" or seen[item.key]then return nil,nil end
+			seen[item.key]=true
+			local record=item.value
+			if type(record)=="table" and record.HostUserId==userId and VoyageData.isFresh(record,now(),c.LobbyDirectoryTTLSeconds) then
+				if not VoyageData.isValidState(record.State) then return nil,nil end
+				if record.State~=c.States.Closed then
+					if VoyageData.validateLobbyId(record.LobbyId)~=item.key then return nil,nil end
+					return true,item.key
+				end
+			end
+		end
+		if #rows<pageSize then return false,nil end
+		local last=rows[#rows]
+		if last.sortKey~=nil and not VoyageData.isFiniteNumber(last.sortKey) and type(last.sortKey)~="string" then return nil,nil end
+		cursor={key=last.key,sortKey=last.sortKey}
+	end
+	-- More than the work budget: prefer a temporary refusal to duplicate.
+	return nil,nil
 end
 
 function VoyageData.safeFire(remote: any, player: any, ...: any): boolean

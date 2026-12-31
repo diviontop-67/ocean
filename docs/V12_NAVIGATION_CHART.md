@@ -19,8 +19,8 @@ waypoint lifecycle.
   yellow waypoint, gold passage and actual cyan sub heading. Chart terrain
   decorations follow actual source footprints; contours are stylistic and
   not additional measured bathymetry. No external image IDs.
-- Actual source geometry: world X −165..650, Z −365..400, north = −Z,
-  world chart u=(X+165)/815 and v=(Z+365)/765. Aspect 815:765, letterbox
+- Actual source geometry: world X −580..580, Z −365..580, north = −Z,
+  world chart u=(X+580)/1160 and v=(Z+365)/945. Aspect 1160:945, letterbox
   outside clicks rejected. Main freshwater and compact salt extent drawn
   from canonical region records. Island uses actual original 64-vertex
   authored shore profile and bounded fill bands; compact outline samples

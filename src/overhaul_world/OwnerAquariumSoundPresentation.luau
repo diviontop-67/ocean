@@ -32,6 +32,8 @@ local function session(s)return table.concat({s.WorldSessionId,tostring(s.OwnerU
 local function currentLift(p,r)
  local c=call(p,"ReadCurrentLiftContext");local s=scope(c)
  if not s or c.ActualActorAdmitted~=true or c.Alive~=true or c.StreamReady~=true or c.ModalOpen~=false or s.Character==nil or c.ActorId~=r.ActorId or c.Token~=r.Token or c.LeaseKey~=r.LeaseKey or c.OriginFloorId~=r.OriginFloorId or c.DestinationFloorId~=r.DestinationFloorId or s.FloorId~=r.DestinationFloorId or leaseKey(s)~=r.LeaseKey then return nil end
+ if c.LiftControllerEpoch~=nil and not id(c.LiftControllerEpoch,128)then return nil end
+ s.LiftControllerEpoch=c.LiftControllerEpoch
  return s
 end
 local function validHabitat(p,m,c)
@@ -68,15 +70,17 @@ function A:HandleLiftArrival(r,active)
  if not self.Enabled or self.Destroyed or type(r)~="table"or type(active)~="table"or not id(r.ActorId,128)or not int(r.Token,1)or r.Token~=active.Token or type(r.LeaseKey)~="string"or #r.LeaseKey>512 or r.LeaseKey~=active.LeaseKey or not floor(r.OriginFloorId)or not floor(r.DestinationFloorId)or r.OriginFloorId==r.DestinationFloorId or r.DestinationFloorId~=active.Floor or active.Reported~=true or r.Phase~="OpenDestination"or r.ActualDestinationDoorOpenVerified~=true or r.ActualDestinationDockVerified~=true or r.ReturnOrLobby~=false then return false end
  local c=currentLift(self.Provider,r);if not c then return false end
  local v=call(self.Provider,"ReadActualLiftCueProof",r.Token,r.LeaseKey);local s=scope(v)
- if not same(c,s)or v.ActorId~=r.ActorId or v.Token~=r.Token or v.LeaseKey~=r.LeaseKey or v.OriginFloorId~=r.OriginFloorId or v.DestinationFloorId~=r.DestinationFloorId or v.Phase~="OpenDestination"or v.ActualDestinationDoorOpenVerified~=true or v.ActualDestinationDockVerified~=true or v.ReturnOrLobby~=false or not same(c,currentLift(self.Provider,r))then return false end
+ if not same(c,s)or v.ActorId~=r.ActorId or v.Token~=r.Token or v.LeaseKey~=r.LeaseKey or v.OriginFloorId~=r.OriginFloorId or v.DestinationFloorId~=r.DestinationFloorId or v.Phase~="OpenDestination"or v.ActualDestinationDoorOpenVerified~=true or v.ActualDestinationDockVerified~=true or v.ReturnOrLobby~=false or v.LiftControllerEpoch~=c.LiftControllerEpoch then return false end
+ local fresh=currentLift(self.Provider,r);if not same(c,fresh)or fresh.LiftControllerEpoch~=c.LiftControllerEpoch then return false end
  -- Current actual actor/world/source lease is verified before accepting a new
  -- transport epoch. A new controller can restart tokens; old receipts still
  -- fail exact current active/token/lease/actual opening checks.
- local k=session(c).."|"..r.ActorId.."|"..r.LeaseKey
+ local epoch=if c.LiftControllerEpoch then "epoch:"..c.LiftControllerEpoch else "legacy"
+ local k=session(c).."|"..r.ActorId.."|"..r.LeaseKey.."|"..epoch
  if self.LiftSession~=k then self.LiftSession=k;self.HighestLift=0 end
  if r.Token<=self.HighestLift then return false end
  self.HighestLift=r.Token
- return call(self.Provider,"PlayVerifiedCue","Lift.Arrival","LiftArrival:"..r.LeaseKey..":"..r.Token..":"..r.ActorId,.62)==true
+ return call(self.Provider,"PlayVerifiedCue","Lift.Arrival","LiftArrival:"..epoch..":"..r.LeaseKey..":"..r.Token..":"..r.ActorId,.62)==true
 end
 function A:Destroy()self.Destroyed=true;self.Provider={}end
 function M.BindNative()return nil,"trusted-native-sound-template-and-actual-arrival-commissioning-required"end

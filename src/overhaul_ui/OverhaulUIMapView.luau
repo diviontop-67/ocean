@@ -37,13 +37,28 @@ local function label(parent,name,text,size,clr,z,bold)
  local o=T.label(parent,text,size,{Name=name,Bold=bold==true,Color=clr,X=Enum.TextXAlignment.Center,Z=z})
  o.Active=false;o.Selectable=false;o.TextStrokeColor3=color.Outline;o.TextStrokeTransparency=bold and .06 or .48;return o
 end
+-- Only the trusted shared, authored world module has a fixed public geometry
+-- contract. Keep one full and one compact projection per exact module identity
+-- and source version. Injected/config-preview tables are deliberately uncached.
+local geometryCache=setmetatable({},{__mode="k"})
 local function resolveConfig(opts)
- if type(opts.WorldConfig)=="table"then return opts.WorldConfig end
  local ok,m=pcall(function()
   local rs=game:GetService("ReplicatedStorage");local f=rs:FindFirstChild("OverhaulWorldShared")
   local src=f and f:FindFirstChild("WorldConfig");return src and require(src)
  end)
- return ok and m or nil
+ local canonical=if ok and type(m)=="table"then m else nil
+ if type(opts.WorldConfig)=="table"then return opts.WorldConfig,opts.WorldConfig==canonical end
+ return canonical,canonical~=nil
+end
+local function chartGeography(config,compact,canonical)
+ if not config then return nil end
+ if not canonical or not finite(config.Version)then return Rules.Geography(config,compact)end
+ local cache=geometryCache[config]
+ if not cache or cache.Version~=config.Version then cache={Version=config.Version};geometryCache[config]=cache end
+ local key=if compact then "Compact"else "Full"
+ local geo=cache[key]
+ if not geo then geo=Rules.Geography(config,compact);cache[key]=geo end
+ return geo
 end
 local function pointInChart(u,v)return finite(u)and finite(v)and u>=0 and u<=1 and v>=0 and v<=1 end
 local function setVisible(gui,value)
@@ -135,12 +150,12 @@ local function mapText(gui,text,clr,size,z,ox,oy,w)
 end
 function View.new(parent,opts)
  opts=opts or {};local self=setmetatable({Opts=opts,Compact=opts.Compact==true or opts.Mode=="Mini",Connections={},Visible=true,State={},Cursor=nil,Dynamic={},Destroyed=false},View)
- self.Config=resolveConfig(opts)
+ local canonical;self.Config,canonical=resolveConfig(opts)
  self.Object=T.panel(parent,self.Compact and "MapMini"or "NavigationChart","dark")
  self.Object.Size=UDim2.fromScale(1,1);self.Object.ZIndex=opts.ZIndex or (parent.ZIndex or 4)+1
  self.BaseZ=self.Object.ZIndex;self.Object.ClipsDescendants=true
  for _,n in ipairs(self.Object:GetDescendants())do if n:IsA("GuiObject")then n.ZIndex+=self.BaseZ-2 end end
- self.Geo=self.Config and Rules.Geography(self.Config,self.Compact)
+ self.Geo=chartGeography(self.Config,self.Compact,canonical)
  if not self.Geo then self.Unavailable=label(self.Object,"Unavailable","CHART UNAVAILABLE",16,P.HudText,self.BaseZ+2,true);return self end
  self.Bounds=self.Geo.Bounds
  self.Host=frame(self.Object,"ChartHost",color.Background,self.BaseZ+1,1);self.Host.ClipsDescendants=true
@@ -665,6 +680,9 @@ function View:SelectUV(u,v,gesture)
  if not ok or accepted~=true then self:_notify(reasons[message]or "Waypoint unavailable. Try a different point.");return false,message end
  if pointer then self.LastTap={At=now,U=u,V=v,Target=target,Before=before,Observed=samePoint(self:GetWaypoint(),target),Session=self.State.WorldSessionId,Vehicle=self.State.VehicleId,Generation=self.State.Generation,Frame=self.State.FrameId,Expedition=self.State.ExpeditionId,Phase=self.State.Phase,Gesture=gesture}end
  self.Feedback=nil;self.Cursor={U=u,V=v}
+ -- Keep an already-visible gamepad cursor synchronized without exposing it
+ -- on a pointer-only chart (focus ownership stays with the existing input).
+ if self.CursorMark and self.CursorMark.Visible then self:_drawCursor()end
  self:_notify("Waypoint marked  •  Steer manually")
  return true,target
 end

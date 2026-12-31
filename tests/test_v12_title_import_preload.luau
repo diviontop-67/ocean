@@ -43,6 +43,13 @@ templates.children.duplicate=nil;templates.children.MenuGuppyModel=node("MenuGup
 assert(#actual.collectTemplateContent()==3,"wrong class not substituted from root")
 templates.children.MenuGuppyModel=guppy;v12.children.dupe=node("Templates")
 assert(#actual.collectTemplateContent()==2,"ambiguous registry may not preload a hero")
+v12.children.dupe=nil
+local mode="SubmarineV12"
+local withScope=luau.load(string.sub(src,start,stop-1).."\n"..string.sub(src,a,c-1).."\nreturn MenuBootLoader",{environment={MenuBootLoader=loader,ReplicatedStorage=rs,Theme=theme,Workspace={GetAttribute=function()return mode end}}})()
+assert(#withScope.collectTemplateContent()==4,"explicit V1.2 excludes old ship and hut")
+mode="Legacy"
+local legacy=withScope.collectTemplateContent()
+assert(#legacy==6 and legacy[5]==rs.children.MenuShipModel and legacy[6]==rs.children.MenuHutModel,"legacy title includes actual ship/hut assets")
 local scene=fs.readFile("src/menu/MenuSceneBuilder.luau")
 assert(scene:find("local template = MenuTheme.resolveTitleHero(ReplicatedStorage, cfg.ModelName)",1,true),"builder and preload share selection")
 print("PASS actual V1.2 title preload includes nested Guppy+Aquarium, preserved frame/pier, no inactive legacy hero")

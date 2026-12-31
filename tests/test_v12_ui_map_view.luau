@@ -64,6 +64,10 @@ local function load(k)
 end
 local W=luau.load(fs.readFile("src/overhaul_world/WorldConfig.luau"),{environment={Vector3=V3}})()
 local Sub=luau.load(fs.readFile("src/submarine/SubmarineConfig.luau"),{environment={Vector3=V3,CFrame=rb.CFrame}})()
+-- Simulate the real shared static WorldConfig module without copying or
+-- publishing native assets. Ad-hoc preview configs must not share its cache.
+cache.WorldConfig=W
+services.ReplicatedStorage={FindFirstChild=function(_,key)if key=="OverhaulWorldShared"then return {FindFirstChild=function(_,name)return if name=="WorldConfig"then "WorldConfig"else nil end}end end}
 local View=load("OverhaulUIMapView");local M=load("OverhaulUIMapRules");local count,clear,expanded=0,0,0;local selected;local clock=0
 local opts={WorldConfig=W,Clock=function()return clock end,OnWaypoint=function(p)count+=1;selected=p;return true end,OnClear=function()clear+=1;return true end,OnExpand=function()expanded+=1 end}
 local chart=View.new(viewport,opts)
@@ -225,6 +229,14 @@ clock=clock+2;local tinyTouch={UserInputType=rb.Enum.UserInputType.Touch,Positio
 chart.Hit.InputBegan:Fire(tinyTouch);chart.Hit.Activated:Fire(tinyTouch)
 chk(count==beforeTiny+1 and math.abs(selected.X-280)<.01 and math.abs(selected.Z-100)<.01,"720x320 touch exact inverse projection")
 
+-- Keep a visible gamepad cursor synchronized with an accepted map point
+-- even if the input mode changes between DPad focus and pointer selection.
+chart.Hit.SelectionGained:Fire();chk(chart:MoveCursor(-1,0)and chart.CursorMark.Visible)
+local cursorTarget=V3.new(280,-11,100);local cu,cv=M.Project(chart.Bounds,cursorTarget)
+chk(chart:SelectUV(cu,cv,"Gamepad")and chart.CursorMark.Position==U2.fromScale(cu,cv),"visible map cursor redraws immediately on accepted selection")
+chart.Hit.SelectionLost:Fire();chk(not chart.CursorMark.Visible)
+chk(chart:SelectUV(cu,cv,"Touch")and not chart.CursorMark.Visible,"pointer-only selection does not expose gamepad cursor")
+
 local miniParent=instance("Frame");miniParent._fixed={X=0,Y=0,W=196,H=186}
 local mini=View.new(miniParent,{Mode="Mini",WorldConfig=W,OnExpand=opts.OnExpand});mini:Update(state)
 chk(mini.Compact and #mini.Object:GetDescendants()<=310 and #mini.Object:GetDescendants()<initialNodes and mini.Control==nil,"compact chart lower draw instance budget "..tostring(#mini.Object:GetDescendants()))
@@ -233,6 +245,15 @@ preview.Mini=serial(mini.Object)
 state.Now=166;state.WorldSessionId="new";state.Waypoint=nil;state.SurveySites={};chart:Update(state)
 chk(not chart.EventGui.StormglassBasin.Circle.Visible and not chart.SurveyGui.SaltwaterSurvey.Object.Visible and not chart.WaypointMark.Visible,"old session visuals clear")
 chart:SetVisible(false);chk(not chart:SelectUV(u,v),"hidden chart not interactive")
-local obj=chart.Object;chart:Destroy();mini:Destroy();chk(obj.Parent==nil and #chart.Connections==0 and #mini.Connections==0,"owned chart teardown")
+local obj=chart.Object;local geo=chart.Geo
+chart:Destroy();mini:Destroy();chk(obj.Parent==nil and #chart.Connections==0 and #mini.Connections==0,"owned chart teardown")
+local reopened=View.new(viewport,opts);chk(reopened.Geo==geo,"canonical repeated chart open reuses exact geography")
+local compact=View.new(miniParent,{Mode="Mini",WorldConfig=W});chk(compact.Geo==mini.Geo and compact.Geo~=geo,"separate reusable compact geography")
+local injected=table.clone(W);local previewOnly=View.new(viewport,{WorldConfig=injected})
+chk(previewOnly.Geo~=geo,"mutable preview config is not the canonical cache")
+local priorVersion=W.Version;W.Version+=1;local revised=View.new(viewport,opts)
+chk(revised.Geo~=geo,"authored version change invalidates both cached modes")
+W.Version=priorVersion
+for _,v in ipairs({reopened,compact,previewOnly,revised})do v:Destroy()end
 if process.args[1]then fs.writeFile(process.args[1],serde.encode("json",preview))end
 print("V12 actual source map view: "..n.." checks passed; desktop "..initialNodes.." descendants; compact "..#preview.Mini.Children.." root children")

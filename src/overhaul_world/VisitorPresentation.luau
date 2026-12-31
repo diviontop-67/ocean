@@ -44,7 +44,7 @@ function Presentation.new(options)
   return if success then value else nil
  end
 	self.mobile=options.mobile==true;self.reducedMotion=options.reducedMotion or function() return false end
-	self.staffProvider=options.staffProvider;self.canReact=options.canReact or function()return true end;self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.elapsed=0;self.scan=.45;self.visibleCount=0
+	self.staffProvider=options.staffProvider;self.canReact=options.canReact or function()return true end;self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.rigRetry={};self.elapsed=0;self.scan=.45;self.visibleCount=0
 	self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routes={};self.routeKeys={};self.routeInputs=nil;self.prepared=nil;self.connection=nil;self.poseConnection=nil
 	return self
 end
@@ -218,7 +218,9 @@ local function makeBillboard(model,head,name,line1,line2,size,offset)
 	gui.Parent=model;return gui,text
 end
 function Presentation:_makeEntry(index)
-	local folder=self.templatesProvider();if not folder then return nil end
+ local folder=self.templatesProvider();if not folder then return nil end
+ local retry=self.rigRetry[index]
+ if retry and retry.Folder==folder and self.elapsed<retry.At then return nil end
 	local options=visibleNames();local template,clone=nil,nil
 	for i=0,#options-1 do
 		local k=options[((index-1+i)%#options)+1];local candidate=folder:FindFirstChild(k)
@@ -228,7 +230,11 @@ function Presentation:_makeEntry(index)
 			if ok and copy then copy:Destroy()end
 		end
 	end
-	if not template then return nil end
+	if not template then
+  local failures=if retry and retry.Folder==folder then retry.Failures+1 else 1
+  self.rigRetry[index]={Folder=folder,Failures=failures,At=self.elapsed+math.min(12,1.5*2^math.min(failures-1,3))};return nil
+ end
+ self.rigRetry[index]=nil
 	clone.Name=string.format("Visitor%02d",index)
 	local h=clone:FindFirstChildOfClass("Humanoid");local root=clone:FindFirstChild("HumanoidRootPart");clone.PrimaryPart=root
 	h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;h.AutoRotate=false;h.WalkSpeed=0
@@ -309,9 +315,10 @@ function Presentation:_refresh(cameraPosition)
 	end
 	self.visibleCount=visible
 end
+local function writeTransform(joint,transform)joint.Transform=transform end
 local function setJoint(entry,name,x,y,z)
 	local j=entry.joints[name]
-	if j and j.Parent then pcall(function() j.Transform=CFrame.Angles(x or 0,y or 0,z or 0) end) end
+	if j and j.Parent then pcall(writeTransform,j,CFrame.Angles(x or 0,y or 0,z or 0)) end
 end
 local gestures={greet="reception",point="point",listen="listen",acknowledge="acknowledge"}
 local function releaseStaff(self)
@@ -319,19 +326,19 @@ local function releaseStaff(self)
  if not actor then return end
  self.staff=nil
  for name,joint in pairs(actor.joints) do
-  if joint.Parent then pcall(function()joint.Transform=actor.rest[name]end) end
+  if joint.Parent then pcall(writeTransform,joint,actor.rest[name]) end
  end
 end
 local function applyStaff(actor,name,x,y,z)
  local joint=actor.joints[name]
- if joint and joint.Parent then pcall(function()joint.Transform=actor.rest[name]*CFrame.Angles(x or 0,y or 0,z or 0)end) end
+ if joint and joint.Parent then pcall(writeTransform,joint,actor.rest[name]*CFrame.Angles(x or 0,y or 0,z or 0)) end
 end
 local function staffPose(self,reduced)
  if reduced then releaseStaff(self);return end
  local ok,model,chat=pcall(self.staffProvider)
  if not ok then releaseStaff(self);return end
  local actor=self.staff
- if actor and (actor.model~=model or actor.chat~=chat or not model.Parent) then
+ if actor and (not model or actor.model~=model or actor.chat~=chat or not model.Parent) then
   releaseStaff(self);actor=nil
  end
  if not model or not model.Parent or not chat then return end
@@ -362,7 +369,10 @@ local function staffPose(self,reduced)
  applyStaff(actor,"RightElbow",pose.RightElbow,0,0)
 end
 function Presentation:ApplyPoses()
- if self.visibleCount==0 and not self.staffProvider then return end
+ if self.visibleCount==0 and not self.staff then
+  if not self.staffProvider or self.elapsed<(self.staffProbeAt or 0)then return end
+  self.staffProbeAt=self.elapsed+.15
+ end
  local ok,reduced=pcall(self.reducedMotion)
  reduced=not ok or reduced==true
  -- A temporarily unavailable merchant rig/provider must never suppress
@@ -460,11 +470,11 @@ function Presentation:Start()
 	self.poseConnection=run.PreSimulation:Connect(function() self:ApplyPoses() end)
 end
 function Presentation:Stop()
- releaseStaff(self)
+ releaseStaff(self);self.staffProbeAt=nil
 	if self.connection then self.connection:Disconnect();self.connection=nil end
 	if self.poseConnection then self.poseConnection:Disconnect();self.poseConnection=nil end
 	for _,entry in pairs(self.pool) do entry.model:Destroy() end
-	self.pool={};self.routes={};self.routeKeys={};self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routeInputs=nil;self.prepared=nil;self.visibleCount=0
+	self.pool={};self.rigRetry={};self.routes={};self.routeKeys={};self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routeInputs=nil;self.prepared=nil;self.visibleCount=0
 	if self.root then self.root:Destroy();self.root=nil end
 end
 return Presentation

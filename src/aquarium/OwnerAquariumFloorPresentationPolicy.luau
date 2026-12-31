@@ -31,8 +31,23 @@ local function leaseKey(c)
 end
 local groupFields={Id=true,FloorId=true,RoomId=true,Role=true,PaidId=true,DecorSocketId=true,DecorId=true,NearSHA256=true,NearTriangles=true,FarSHA256=true,FarTriangles=true,ClientVisualOnly=true,IndependentPhysicalAuthority=true}
 local roles={PaidVisual=true,OwnedDecorationVisual=true,NeutralBaselineVisual=true,ProtectedServerSource=true,ExteriorImmutableSource=true}
+local actualSource="522ef9d48e11d0ed820aad983e219045658522b574ed14c6b74b243bf7784215"
+local function exactManifest(input)
+ local canonical=if script and script.Parent then require(script.Parent:WaitForChild("OwnerAquariumActualVisualManifestData"))else offlineRequire("./OwnerAquariumActualVisualManifestData")
+ -- An exact row comparison against the immutable generated manifest closes
+ -- self-reported digest, omitted role, and changed payload loopholes.
+ local function equal(a,b)
+  if a==b then return true end
+  if not plain(a)or not plain(b)then return false end
+  for k,v in pairs(b)do if not equal(a[k],v)then return false end end
+  for k in pairs(a)do if b[k]==nil then return false end end
+  return true
+ end
+ return equal(input,canonical)
+end
 function M.Compile(manifest,domain)
  if not plain(manifest) or manifest.NativeCommissioned~=false or not sha(manifest.SourceSHA256) or not sha(manifest.LayoutSHA256) or not sha(manifest.ManifestSHA256) or not seq(manifest.Groups,8192) or #domain.Keys~=884 or #domain.TankKeys~=10 then return nil,"InvalidSourceOnlyManifest" end
+ if manifest.SourceSHA256==actualSource and not exactManifest(manifest)then return nil,"WrongExactActualVisualManifest"end
  local seen={};local perFloor={F01={},F02={},F03={},F04={},F05={}};local untouched=0
  for _,g in ipairs(manifest.Groups)do
   if not only(g,groupFields,13) or not id(g.Id) or seen[g.Id] or not roles[g.Role] then return nil,"InvalidSourceGroup" end

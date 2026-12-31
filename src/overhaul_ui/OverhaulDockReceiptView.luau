@@ -52,7 +52,7 @@ function View:hide()
  self.Data=nil;visible(self.Object,false)
 end
 function View:apply(data,layout,blocked,comfort)
- if type(data)~="table"or type(data.ReceiptId)~="string"or (data.Title~="CATCH DELIVERED"and data.Title~="CARGO RECOVERED")or type(data.CountText)~="string"or type(data.MassText)~="string"or type(layout)~="table"or type(layout.Safe)~="table"then self:hide();return false end
+ if type(data)~="table"or type(data.ReceiptId)~="string"or (data.Title~="CATCH DELIVERED"and data.Title~="CARGO RECOVERED"and data.Title~="NEW DISCOVERY")or type(data.CountText)~="string"or type(data.MassText)~="string"or type(layout)~="table"or type(layout.Safe)~="table"then self:hide();return false end
  comfort=comfort or {};blocked=blocked or defaults(layout)
  local extra=if type(comfort.TextExtra)=="number"then comfort.TextExtra else Theme.textExtra()
  local scale=comfort.HudScale or 1

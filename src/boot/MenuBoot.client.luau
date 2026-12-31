@@ -29,6 +29,15 @@ end
 -- Early arrival detection: reserved Solo/Multiplayer Game or MultiplayerLobby
 -- arrival must show the blue-only loading variant (no map/cartography art).
 local function detectArrivalMode(): string?
+	-- A V1.2 destination's individual admission is authoritative, not
+	-- TeleportData, a shared runtime role or an early display hint.
+	if Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"then
+		if player and player:GetAttribute("VoyageError")==nil then
+			local mode=player:GetAttribute("VoyageMode")
+			if mode=="Game"or mode=="Lobby"then return mode end
+		end
+		return nil
+	end
 	if type(MenuBootLoader.detectArrivalMode) == "function" then
 		local ok, mode = pcall(MenuBootLoader.detectArrivalMode)
 		if ok and (mode == "Game" or mode == "Lobby") then
@@ -65,6 +74,7 @@ local function detectArrivalMode(): string?
 end
 
 local arrivalMode = detectArrivalMode()
+local skipTitlePreload=arrivalMode=="Game"and Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"
 -- User request: every loading screen (including title placement) uses the
 -- blue background-only variant with the HUD elements, never the parchment map
 -- close-up artwork.
@@ -76,15 +86,18 @@ elseif arrivalMode == "Lobby" then
 	routeText = "ENTERING THE CREW LOBBY"
 end
 
--- The loader walks the four active title template hierarchies and
--- Lighting once, via the options below. No redundant synchronous prepass.
+-- Title/lobby arrivals walk the four active title templates and Lighting
+-- once; confirmed gameplay does not collect title art.
 -- Audio streams are started by MenuAudio as soon as the loading screen appears;
 -- keep the boot preload list to images, meshes, Sky/Lighting content.
 MenuBootLoader.start({
 	assets = MenuAssets.menu or {},
-	-- All MenuAssets.menu images are preloaded (no narrow imageKeys subset).
-	templates = true,
-	lighting = true,
+	-- Preserve the complete title list on title/lobby paths. For a confirmed
+	-- V1.2 Game arrival only the blue overlay owns presentation; the game
+	-- gate collects its actual runtime content once admitted.
+	imageKeys = if skipTitlePreload then {} else nil,
+	templates = not skipTitlePreload,
+	lighting = not skipTitlePreload,
 	variant = variant,
 	arrivalMode = arrivalMode,
 	routeText = routeText,

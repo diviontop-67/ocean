@@ -32,6 +32,7 @@ SERVER_AUTHORITY = {
         {f"TerrainArt{tier}_{region}" for tier in ("Near", "LOD1") for region in
          ("Sunlit_and_Apron", "Rootmaze", "DeepGrotto", "SaltglassReach")},
 }
+HUD_PRIVATE_RASTER_DATA = frozenset(('HudAtlasPage1', 'HudAtlasPage2', 'HudAtlasPayload1_1', 'HudAtlasPayload1_2', 'HudAtlasPayload1_3', 'HudAtlasPayload1_4', 'HudAtlasPayload2_1', 'HudAtlasPayload2_2', 'HudAtlasPayload2_3'))
 SERVICES = {"ReplicatedStorage", "ReplicatedFirst", "StarterPlayer", "ServerScriptService"}
 PROTECTED_SHARED = {
     "src/storm/StormCloudDeck.luau": "game.ReplicatedStorage.OceanShared.StormCloudDeck",
@@ -79,6 +80,11 @@ def expected_slots(source: str) -> set[tuple[str,str]]:
         if stem in {"VoyageConfig","VoyageData"}:
             return {(f"game.ReplicatedStorage.VoyageShared.{stem}","ModuleScript")}
         return {(f"game.ServerScriptService.{stem}","Script")}
+    # Only the small live manifest belongs in OverhaulUI. Packed pixel pages
+    # are offline Studio QA inputs. Use an existing private deploy folder;
+    # this does not add an executable, remote, loader or interactive authority.
+    if folder=="overhaul_ui" and stem in HUD_PRIVATE_RASTER_DATA:
+        return {(f"game.ServerScriptService.OverhaulWorldServer.{stem}","ModuleScript")}
     if folder in SHARED_NAMES:
         if folder=="submarine" and stem=="SubmarineBootstrap.server":
             return {("game.ServerScriptService.SubmarineServer.SubmarineBootstrap","Script")}

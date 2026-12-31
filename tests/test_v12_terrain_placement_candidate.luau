@@ -18,7 +18,20 @@ if W.CanTraverse(frame,deepA,deepB,V.new(1,1,1))then ck(not view.CanTraverse(fra
 local oldNo,oldWhy=W.CanOccupy('GUPPY-01',W.MiremawAnchor);local newNo,newWhy=view.CanOccupy('GUPPY-01',W.MiremawAnchor);ck(not oldNo and not newNo and oldWhy==newWhy,'Pressure certificate unchanged')
 local state={Frame=frame,FrameId=frame.Id,WorldSessionId='qa',Phase='Flight'}
 if Map.ValidateWaypoint(W,state,p)then ck(not Map.ValidateWaypoint(view,state,p),'Actual chart validation uses same prospective authority, no live activation')end
-local result=P.ValidateCanonical(W,g,C.Frames)
+-- Observe the actual private Stage-1 verifier's three conservative
+-- source witness calls, with the real geometry backend unchanged.
+local proved={};local proxy={}
+function proxy:IntersectsBox(pos,extent)
+ if pos==W.DeepSurveyPoint then proved.Deep=extent==W.LevelHullExtent(C.Frames["GUPPY-01"]) end
+ if pos==W.SaltSurveyPoint then proved.Salt=extent==W.LevelHullExtent(C.Frames["MANTA-02"]) end
+ return g:IntersectsBox(pos,extent)
+end
+function proxy:IntersectsSweep(from,to,extent)
+ if from==V.new(235,-14,-127)and to==V.new(235,-14,-165)then proved.Gate=extent==W.LevelHullExtent(C.Frames["KRAKEN-04"])end
+ return g:IntersectsSweep(from,to,extent)
+end
+local result=P.ValidateCanonical(W,proxy,C.Frames)
+ck(proved.Deep and proved.Salt and proved.Gate,"Every canonical survey/gate witness uses the same conservative horizontal-yaw source proof")
 for _,f in ipairs(result.Failures)do print('CANDIDATE BLOCKER',f.Id,f.Reason)end
 print('Terrain prospective actual canonical checks',result.Checks,'failures',#result.Failures,'artist route edges',result.ProtectedRouteEdges,'event loops',#result.EventRoutes)
 ck(result.Passed and not result.Admitted and result.NativeParityRequired and #result.EventRoutes==9,'Source candidacy actual spawn/berth/gate/survey/boss/reserved routes + local event loops; native still required')

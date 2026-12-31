@@ -469,13 +469,13 @@ function Surface:Splash(origin,strength,id)
 	local camp=self.cameraProvider();if not camp then return false end
 	local pos=Vector3.new(origin.X,0,origin.Z)
 	if (camp.CFrame.Position-pos).Magnitude>100 then return false end
-	self.seen[id]=true;local keys=0;for _ in pairs(self.seen) do keys+=1 end
-	if keys>48 then self.seen={[id]=true} end
 	if #self.splashes>= (self.mobile and 1 or 2) then return false end
 	local scale=math.clamp(tonumber(strength) or 1,.45,4)
 	local e=self:_art("FX_WaterSplash_A",scale)
 	if not e then return false end
-	e.Origin=pos;e.Born=self.now();e.Duration=.66;e.Yaw=(#self.splashes+1)*.91
+ self.seen[id]=true;local keys=0;for _ in pairs(self.seen)do keys+=1 end
+ if keys>48 then self.seen={[id]=true}end
+ e.Origin=pos;e.Born=self.now();e.Duration=.66;e.Yaw=(#self.splashes+1)*.91
 	self.splashes[#self.splashes+1]=e;return true
 end
 function Surface:OnEventCue(kind,phase,position,eventId)

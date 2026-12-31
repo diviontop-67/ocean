@@ -69,3 +69,36 @@ local missing=proxySample.Parent;missing:Remove(proxySample);status('RejectedCol
 local fake=root:Add(node('Model','TerrainCollisionCandidate'));status('MissingTerrainRegistry',run());root:Remove(fake)
 local after=run();status('TemplatesAndSourcePassed_NativeParityPending',after);ck(after.VisualNodes==complete.VisualNodes and after.ProxyNodes==complete.ProxyNodes and after.MeshParts==complete.MeshParts,'Restore exact shape; identity-only read, never clone/destroy authored template')
 print('PASS actual authored Stage-1 native-shaped terrain preflight',n,'native-shaped mesh parts',after.MeshParts,'canonical checks',after.Placement.Checks,'no active collision or live import')
+-- Generated chunk map must agree with the full actual near/far metadata,
+-- not duplicate hand-maintained magic node totals. Negative mutations
+-- exercise the same validator called in explicit private staging.
+local function deep(x)
+ if type(x)~="table"then return x end
+ local copy={};for k,v in pairs(x)do copy[k]=deep(v)end;return copy
+end
+local visual={Near={},LOD1={}}
+for _,tier in ipairs({"Near","LOD1"})do for _,region in ipairs(I.VisualRegions)do visual[tier][region]=L.Visual(tier,region)end end
+local chunks=require("../src/overhaul_world/TerrainChunkManifest")
+local summary,reason=A.ValidateVisualChunkMetadata(visual,chunks);ck(summary~=nil,tostring(reason))
+ck(summary.ChunkCount==166 and summary.IndexedNearFormationNodes==229 and summary.NearNodes==672 and summary.FarNodes==447 and summary.VisualNodes==1119 and summary.NearTriangles==1055642 and summary.FarTriangles==378006,"Exact generated art chunk totals")
+ck(complete.VisualSourceSummary.ChunkCount==summary.ChunkCount and complete.VisualNodes==summary.VisualNodes and complete.ProxyNodes==I.ComponentCount,"Native-shaped preflight records verified chunk coverage")
+local key,original=next(chunks)
+local function reject(edit,expected)
+ local draft=deep(chunks);edit(draft)
+ local actual,why=A.ValidateVisualChunkMetadata(visual,draft);ck(not actual and why==expected,tostring(why))
+end
+reject(function(d)d[key]=nil end,"IncompleteChunkCoverage")
+reject(function(d)d[key][3]+=1 end,"ChunkTriangleCountMismatch")
+reject(function(d)d[key][4]+=1 end,"ChunkTriangleCountMismatch")
+reject(function(d)d[key][1][1]-=.5 end,"ChunkUnionBoundsMismatch")
+reject(function(d)table.insert(d[key][2],d[key][2][1])end,"UnknownDuplicateOrCrossRegionChunkNode")
+reject(function(d)local v=d[key];d[key]=nil;d["WrongRegion/0/0"]=v end,"UnknownDuplicateOrCrossRegionChunkNode")
+local ownedChunk
+for k,c in pairs(chunks)do for _,name in ipairs(c[2])do if I.FormationIndex[name]then ownedChunk=k;break end end;if ownedChunk then break end end
+ck(ownedChunk~=nil,"Actual indexed interior formation chunk")
+local region=ownedChunk:match("^([^/]+)/")
+reject(function(d)local v=d[ownedChunk];d[ownedChunk]=nil;d[region.."/999/999"]=v end,"ChunkFormationCellMismatch")
+local bad=deep(visual);bad.Near[I.VisualRegions[1]].Count+=1;local q,why=A.ValidateVisualChunkMetadata(bad,chunks);ck(not q and why=="VisualRegionCountMismatch",tostring(why))
+bad=deep(visual);local row=next(bad.LOD1[I.VisualRegions[1]].Nodes);bad.LOD1[I.VisualRegions[1]].Nodes.UnmatchedFarNode=bad.LOD1[I.VisualRegions[1]].Nodes[row];bad.LOD1[I.VisualRegions[1]].Nodes[row]=nil
+q,why=A.ValidateVisualChunkMetadata(bad,chunks);ck(not q and why=="OrphanOrCrossRegionFarNode",tostring(why))
+print("PASS exact terrain visual chunk membership, bounds, triangle/count and stale-source regressions")

@@ -106,8 +106,10 @@ function Controller:open(raw,scope)
   if s.ProfileRevision<self.Snapshot.ProfileRevision then return false,"StaleOwnerProfile"end
   if s.LayoutRevision==self.Snapshot.LayoutRevision and s.ProfileRevision==self.Snapshot.ProfileRevision then
    if key~=self.SnapshotKey then return false,"InvalidSnapshot"end
-   -- Identical current snapshot neither erases drafts nor restarts previews.
-   return true
+   -- An identical authoritative refresh after uncertain commit is a
+   -- valid outcome too; drop the uncertain draft rather than leave the
+   -- editor wedged. Ordinary repeated snapshots continue to preserve drafts.
+   if not(self.NeedsRefresh and self.RefreshPending)then return true end
   end
  end
  self.Scope=scope;self.Session+=1
@@ -260,6 +262,18 @@ function Controller:commit()
  local req=requestCopy(self.Accepted.Request);local session=self.Session;local scope=self.Scope
  self.CommitPending=true;self.Status="Saving";self:publish()
  local answered=false
+ local function expire()
+  if answered or self.Destroyed or self.Session~=session or self.Scope~=scope then return end
+  answered=true;self.CommitPending=false;self.Accepted=nil
+  self.Status="PreviewUnavailable";self.NeedsRefresh=true;self:publish()
+ end
+ -- Bound uncertainty without resending, claiming success, or changing the
+ -- source-only/native admission gates. Only a fresh authoritative snapshot
+ -- can restore editing, including the unchanged revision after no commit.
+ local schedule=self.Deps.ScheduleCommitTimeout or (task and task.delay)
+ if type(schedule)~="function"then expire();return false end
+ local scheduled=pcall(schedule,12,expire)
+ if not scheduled or answered then expire();return false end
  local ok,result=pcall(self.Deps.RequestCommit,requestCopy(req),function(reply)
   if answered or self.Destroyed or self.Session~=session or self.Scope~=scope then return end
   answered=true;self.CommitPending=false;self.Accepted=nil
@@ -277,7 +291,7 @@ function Controller:commit()
   self.NeedsRefresh=true;self:publish()
  end)
  if(not ok or result==false)and not answered and self.Session==session then
-  self.CommitPending=false;self.Accepted=nil;self.Status="PreviewUnavailable";self.NeedsRefresh=true;self:publish();return false
+  expire();return false
  end
  return true
 end

@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+from helpers.isolated_bridge_shell import mock_python, run_wrapper, write_stub, native_log_path
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("check_v12_deployment", ROOT / "tools/check_v12_deployment.py")
@@ -75,7 +76,6 @@ print(f"PASS V1.2-only deployment map {len(rows)} paths; duplicate, missing, vis
 # Run the guard with an isolated fake Studio bridge, never the actual tool.
 # Even a broken guard cannot touch a real Studio during this test.
 import os
-import subprocess
 with tempfile.TemporaryDirectory() as d:
     fake = Path(d)
     log = fake / "invocations"
@@ -83,14 +83,13 @@ with tempfile.TemporaryDirectory() as d:
                        "mcp__roblox_studio_start_stop_play", "mcp__roblox_studio_get_studio_state",
                        "mcp__roblox_studio_multi_edit"):
         entry = fake / executable
-        entry.write_text("#!/bin/sh\nprintf '%s\\n' \"$0 $*\" >> \"$TT_BRIDGE_TEST_LOG\"\nprintf 'TT_PLACE_ID:777\\n'\nexit 1\n", encoding="utf-8")
+        entry.write_text("#!/bin/sh\nprintf '%s\\n' \"$0 $*\" >> \"$TT_BRIDGE_TEST_LOG\"\nprintf 'TT_PLACE_ID:777\\n'\nexit 1\n", encoding="utf-8", newline="\n")
         entry.chmod(0o755)
-    env = dict(os.environ, PATH=str(fake)+os.pathsep+"/usr/bin:/bin", TT_BRIDGE_TEST_LOG=str(log),
+    env = dict(os.environ, TT_BRIDGE_TEST_LOG=log.as_posix(),
                TT_EXPERIENCE="SubmarineV12", TT_SUBMARINE_QA="0")
     def guard(studio_id, place_id, game_id="44", experience="SubmarineV12"):
-        return subprocess.run(["bash", str(ROOT/"tools/sync_storm_ocean.sh")],
-                              env=dict(env, STUDIO_ID=studio_id, TT_EXPECT_PLACE_ID=place_id, TT_EXPECT_GAME_ID=game_id, TT_EXPERIENCE=experience),
-                              capture_output=True, text=True, timeout=5)
+        return run_wrapper(ROOT/"tools/sync_storm_ocean.sh", fake,
+                           dict(env, STUDIO_ID=studio_id, TT_EXPECT_PLACE_ID=place_id, TT_EXPECT_GAME_ID=game_id, TT_EXPERIENCE=experience), timeout=10)
     assert guard("", "0", "0").returncode == 2
     assert not log.exists(), "Unselected Studio must not call any bridge"
     assert guard("test-only", "98704929584390").returncode == 2
@@ -108,7 +107,6 @@ print("PASS isolated private Studio preflight guards (no real Studio bridge)")
 # Exercise a partially failed sync in a separate temporary checkout with a
 # fake local bridge. It must remove payload files and refuse to start Play.
 import shutil
-import sys
 with tempfile.TemporaryDirectory() as d:
     temp = Path(d)
     repo = temp / "private_test_copy"
@@ -119,11 +117,9 @@ with tempfile.TemporaryDirectory() as d:
         shutil.copy2(ROOT/"tools"/name, repo/"tools"/name)
     fake = temp/"bin"
     fake.mkdir()
-    (fake/"python").symlink_to(sys.executable)
+    mock_python(fake)
     def executable(name, body):
-        p=fake/name
-        p.write_text("#!/bin/sh\n" + body + "\n",encoding="utf-8")
-        p.chmod(0o755)
+        write_stub(fake/name, body)
     executable("sleep", "exit 0")
     executable("mcp__roblox_studio_execute_luau",
                'printf "%s\\n" "READ_OR_EDIT" >> "$TT_BRIDGE_TEST_LOG"\n'
@@ -136,11 +132,10 @@ with tempfile.TemporaryDirectory() as d:
                'case "$*" in *"_push_000.json"*) echo "Edit failed";exit 1;; *) echo Created;; esac')
     executable("mcp__roblox_studio_list_roblox_studios", "exit 1")
     log = temp/"bridge.log"
-    env=dict(os.environ, PATH=str(fake)+os.pathsep+"/usr/bin:/bin",
-             TT_BRIDGE_TEST_LOG=str(log),TT_EXPERIENCE="SubmarineV12",TT_SUBMARINE_QA="1",
+    env=dict(os.environ,
+             TT_BRIDGE_TEST_LOG=log.as_posix(),TT_EXPERIENCE="SubmarineV12",TT_SUBMARINE_QA="1",
              TT_EXPECT_PLACE_ID="123",TT_EXPECT_GAME_ID="44",STUDIO_ID="mock-test-only",SKIP_SKY="0")
-    result=subprocess.run(["bash",str(repo/"tools/sync_storm_ocean.sh"),"play"],
-                          env=env,capture_output=True,text=True,timeout=60)
+    result=run_wrapper(repo/"tools/sync_storm_ocean.sh", fake, env, ("play",), timeout=60)
     assert result.returncode==1, (result.returncode,result.stdout[-400:],result.stderr[-400:])
     assert "deployment incomplete; Play will not start" in result.stdout, result.stdout[-500:]
     logtext=log.read_text()
@@ -150,5 +145,5 @@ with tempfile.TemporaryDirectory() as d:
     assert not list(repo.glob("_push_*.json")) and not (repo/"_tmp_push_list.txt").exists()
     for line in logtext.splitlines():
         if line.startswith("SCRIPT @"):
-            assert not Path(line.removeprefix("SCRIPT @")).exists(), "temporary payload must be removed"
+            assert not native_log_path(line.removeprefix("SCRIPT @")).exists(), "temporary payload must be removed"
 print("PASS partial deployment blocks Play, cleans temporary payloads (all simulated)")

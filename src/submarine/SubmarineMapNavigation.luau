@@ -14,6 +14,7 @@ local MapRules=if script and script.Parent then require(game:GetService("Replica
 local native=if Vector3==nil then require("@lune/roblox")else nil
 local V=Vector3 or native.Vector3
 local N={}
+local FAILED_ROUTE_REPLAN_SECONDS=.5 -- pure local chart only; never move a vehicle
 local function finite(x)return type(x)=="number"and x==x and math.abs(x)<math.huge end
 local function vector(p)return typeof(p)=="Vector3"and finite(p.X)and finite(p.Y)and finite(p.Z)end
 local function identity(s)
@@ -220,13 +221,20 @@ function N.Resolve(route,s)
  end
  if not cache then
   local fail=route.FailedFrom
-  if fail and (start-fail).Magnitude<2 then return nil,"RouteUnavailable"end
+  if fail then
+   -- Drifting across a two-stud boundary must not restart the full graph
+   -- search every Heartbeat. Keep showing no route until it is certified.
+   local now=os.clock()
+   if (start-fail).Magnitude<2 or (route.FailedAt and now>=route.FailedAt and now-route.FailedAt<FAILED_ROUTE_REPLAN_SECONDS) then
+    return nil,route.FailedReason or "RouteUnavailable"
+   end
+  end
   local why
   cache,why=plan(frame,start,dest,half)
   if not cache or not firstLeg(cache,frame,start,half)then
-   route.Cache=nil;route.FailedFrom=start;return nil,why or "RouteUnavailable"
+   route.Cache=nil;route.FailedFrom=start;route.FailedAt=os.clock();route.FailedReason=why or "RouteUnavailable";return nil,route.FailedReason
   end
-  route.FailedFrom=nil;route.Cache=cache
+  route.FailedFrom=nil;route.FailedAt=nil;route.FailedReason=nil;route.Cache=cache
  end
  local path=table.clone(cache.Path);local viaGate=false
  for _,p in ipairs(path)do if cache.Gates[p]then viaGate=true;break end end

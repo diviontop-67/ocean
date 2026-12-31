@@ -2,11 +2,11 @@
 local M=require("../src/aquarium/OwnerAquariumUsernameBoard")
 local n=0;local function ck(x,m)n+=1;assert(x,m or ("check "..n))end;local function eq(a,b,m)ck(a==b,(m or "").." expected "..tostring(b).." got "..tostring(a))end
 local s=M.SourceContract;local owner={UserId=17,Name="Actual_User17",DisplayName="NOT THE USERNAME"};local lease={PlotId="Plot01",OwnerUserId=17,Generation=4,Ready=true,ActualOwnerLeaseVerified=true,OwnerSourceSHA256=s.OwnerSourceSHA256}
-local board={ActualSourceBindingVerified=true};for _,k in ipairs({"OwnerSourceSHA256","SanitizedStaticSourceSHA256","ModelName","OwnerNamePath","OwnerLabelPath","TitleLabelPath","OwnerLabelClass","OwnerGuiClass","OwnerNameClass","OwnerCanvasWidth","OwnerCanvasHeight","OwnerLabelWidthScale","OwnerLabelHeightScale","OriginalFontToken","OriginalTitleLabel"})do board[k]=s[k]end
-local during=nil
+local board={ActualSourceBindingVerified=true};for _,k in ipairs({"NativeOwnerNamePropertySHA256","NativeOwnerLabelPropertySHA256","NativeTitleLabelPropertySHA256","NativeOwnerGuiPropertySHA256","OwnerSourceSHA256","SanitizedStaticSourceSHA256","ModelName","OwnerNamePath","OwnerLabelPath","TitleLabelPath","OwnerLabelClass","OwnerGuiClass","OwnerNameClass","OwnerCanvasWidth","OwnerCanvasHeight","OwnerLabelWidthScale","OwnerLabelHeightScale","OriginalFontToken","OriginalTitleLabel"})do board[k]=s[k]end
+local during=nil;local boardReadCount=0;local replaceAfterBoard=nil
 local readers={
  ReadVerifiedOwnerLease=function(plot)return if plot==lease.PlotId then lease else nil end,
- ReadVerifiedBoardBinding=function(plot)return if plot==lease.PlotId then board else nil end,
+ ReadVerifiedBoardBinding=function(plot)boardReadCount+=1;if replaceAfterBoard==boardReadCount then lease.Generation+=1 end;return if plot==lease.PlotId then board else nil end,
  GetPlayerByUserId=function(uid)return if uid==owner.UserId then owner else nil end,
  MeasureText=function(text,font,size,w,h)
   eq(font,"Michroma");eq(w,1328);eq(h,131);ck(size>=12 and size<=140)
@@ -33,3 +33,11 @@ lease.OwnerUserId=0;lease.Ready=false;lease.Generation+=1;local neutral=st:Previ
 lease.Ready=true;stale,reason=st:Preview("Plot01");eq(stale,nil);eq(reason,"UnverifiedOwnerLease")
 local bound,r=M.BindNative();eq(bound,nil);eq(r,"NativeOriginalBoardCommissioningRequired")
 print("Exact owner-username board source projector "..n.." checks; actual Name not DisplayName, 100 unchanged events no measurement, stale/no owner/source fail closed, no native writes.")
+
+lease.Ready=true;lease.OwnerUserId=17
+local baseline=assert(st:Preview("Plot01"));replaceAfterBoard=boardReadCount+2
+local v,why=st:Preview("Plot01");eq(v,nil);eq(why,"StaleOwnerLease");replaceAfterBoard=nil
+baseline=assert(st:Preview("Plot01"));owner.Name="Second_Actual";replaceAfterBoard=boardReadCount+2
+v,why=st:Preview("Plot01");eq(v,nil);eq(why,"StaleOwnerLease");replaceAfterBoard=nil
+for _,k in ipairs({"NativeOwnerNamePropertySHA256","NativeOwnerLabelPropertySHA256","NativeTitleLabelPropertySHA256","NativeOwnerGuiPropertySHA256"})do board[k]=string.rep("f",64);v,why=st:Preview("Plot01");eq(v,nil);eq(why,"UnverifiedOriginalBoardBinding");board[k]=s[k]end
+print("Native property hashes and final re-read regression PASS")

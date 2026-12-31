@@ -82,11 +82,28 @@ local function sameValue(a,b)
  for k in pairs(b)do if k~='ZoneId'and k~='DayKey'then return false end end
  return true
 end
+-- A verified generation replacement cannot authorize replay of the old
+-- proof with new ownership. Preserve bounded diagnostic witnesses instead
+-- of pinning the new admission, including a possibly ambiguous old head.
+function R:_rememberRejected(uid,item,reason)
+ table.insert(self.LostProgress,{Owner=uid,Generation=item.Generation,Key=item.Key,Kind=item.Kind,Value=P.Copy(item.Value),At=self.O.Now(),Reason=reason})
+ while #self.LostProgress>MAX_LOST_WITNESSES do table.remove(self.LostProgress,1)end
+end
+function R:_retireStale(uid,a)
+ local q=self.Queues[uid]
+ if not q or not a or q.Generation==a.Generation then return q end
+ eachItem(q,function(item)self:_rememberRejected(uid,item,'StalePlot')end)
+ self.Queues[uid]=nil
+ return nil
+end
+local terminalProofRejection={
+ InvalidMilestone=true,InvalidReceipt=true,InvalidTransaction=true,TransactionConflict=true,
+}
 function R:_enqueueMany(uid,intents)
+ if not self.Live then return false,'ResearchStopped'end
  if #intents==0 then return true end
  local a=self.O.Aquarium:GetAdmission(uid);if not a then return false,'ProfileUnavailable' end
- local q=self.Queues[uid]
- if q and q.Generation~=a.Generation then return false,'ResearchQueueBusy' end
+ local q=self:_retireStale(uid,a)
  if not q then
   local owners=0;for _ in pairs(self.Queues)do owners+=1 end
   if owners>=MAX_OWNERS then return false,'ResearchQueueBusy' end
@@ -138,25 +155,36 @@ function R:_finishItem(uid,q,item)
  if item.Lane then if q.Critical[item.Lane]==item then q.Critical[item.Lane]=nil end
  else local ix=table.find(q.Items,item);if ix then table.remove(q.Items,ix)end end
  q.Keys[item.Key]=nil;q.Current=nil
- if not queued(q)then self.Queues[uid]=nil end
+ if not queued(q)and self.Queues[uid]==q then self.Queues[uid]=nil end
 end
 function R:_drain(uid)
- local q=self.Queues[uid];if not q or q.Busy or not queued(q) or self.O.Now()<q.RetryAt then return end
- local a=self.O.Aquarium:GetAdmission(uid);if not a or a.Generation~=q.Generation then return end
+ local a=self.O.Aquarium:GetAdmission(uid);local q=self:_retireStale(uid,a)
+ if not q or q.Busy or not queued(q) or self.O.Now()<q.RetryAt or not a then return end
  local item=nextItem(q);if not item then return end
  q.Current=item;q.Busy=true;local spawn=self.O.Spawn or task.spawn
  spawn(function()
+  -- Spawn can be deferred until after a new admission has replaced the
+  -- old generation. Do not even invoke the obsolete pending transaction.
+  if self.Queues[uid]~=q or self:_retireStale(uid,self.O.Aquarium:GetAdmission(uid))~=q then q.Busy=false;return end
   local called,ok,result=pcall(self.O.Aquarium.AwardMilestone,self.O.Aquarium,uid,item.Generation,item.Key,item.Kind,P.Copy(item.Value))
   q.Busy=false
+  -- A delayed old ACK must never clear, report or retry the new queue.
+  if self.Queues[uid]~=q or self:_retireStale(uid,self.O.Aquarium:GetAdmission(uid))~=q then return end
   if called and ok then
    -- A durable event receipt belongs to the admitted owner, not the
    -- transient vehicle/survey row (which can be replaced while saving).
    local admission=self.O.Aquarium:GetAdmission(uid)
-   if item.Kind=='Event' and admission and admission.Generation==item.Generation and self.Queues[uid]==q then
+   if self.Live and item.Kind=='Event' and admission and admission.Generation==item.Generation and self.Queues[uid]==q then
     self.ConfirmedEvents[uid]={Key=item.Key,Generation=item.Generation}
    end
    q.RetryAt=0;self:_finishItem(uid,q,item)
-   if self.O.OnChanged then pcall(self.O.OnChanged,uid,result) end
+   if self.Live and self.O.OnChanged then pcall(self.O.OnChanged,uid,result) end
+  elseif called and terminalProofRejection[result]then
+   -- These are explicit deterministic proof denials, not ambiguous saves
+   -- or unavailable leases. Retire the exact head without retrying it
+   -- against a replacement admission; preserve a diagnostic witness.
+   self:_rememberRejected(uid,item,result)
+   q.RetryAt=self.O.Now()+1;self:_finishItem(uid,q,item)
   elseif called and item.Kind=='HabitatScan'and(result=='QuestPeriodExpired'or result=='QuestProofUnavailable'or result=='QuestProofAlreadyRecorded')then
    -- The transaction itself proves that this exact prior UTC quest is no
    -- longer eligible. Never fabricate the next day's reward from old proof.
@@ -168,9 +196,9 @@ function R:_drain(uid)
   end
  end)
 end
-function R:HasPending(uid)return queued(self.Queues[uid]) end
+function R:HasPending(uid)return queued(self:_retireStale(uid,self.O.Aquarium:GetAdmission(uid))) end
 function R:FlushPending(uid)
- local q=self.Queues[uid];if not queued(q)then return true end
+ local q=self:_retireStale(uid,self.O.Aquarium:GetAdmission(uid));if not queued(q)then return true end
  if not q.FlushRequested then q.FlushRequested=true;q.RetryAt=math.min(q.RetryAt,self.O.Now())end
  self:_drain(uid);return not self:HasPending(uid)
 end
@@ -180,10 +208,7 @@ function R:DetachPending(uid,generation)
  -- against a replacement token/lease.
  local q=self.Queues[uid];if not q then return true end
  if q.Generation~=generation or q.Busy then return false end
- eachItem(q,function(item)
-  table.insert(self.LostProgress,{Owner=uid,Generation=item.Generation,Key=item.Key,Kind=item.Kind,Value=P.Copy(item.Value),At=self.O.Now(),Reason='LeaseLost'})
-  while #self.LostProgress>MAX_LOST_WITNESSES do table.remove(self.LostProgress,1)end
- end)
+ eachItem(q,function(item)self:_rememberRejected(uid,item,'LeaseLost')end)
  self.Queues[uid]=nil;return true
 end
 -- A field journal is completed by one existing accepted sonar action
@@ -218,7 +243,7 @@ function R:OnSonar(uid,proof)
  -- Count all retained lanes (including the in-flight head) but separately
  -- remember whether an actual Pebblefin proof is already retained.
  local daily=quest(p,'Daily','Sonar5');local first=quest(p,'Achievements','FirstContact')
- local pending=0;local pendingPebblefin=false;local q=self.Queues[uid]
+ local pending=0;local pendingPebblefin=false;local q=self:_retireStale(uid,a)
  eachItem(q,function(item)if item.Kind=='Sonar'then pending+=1;if item.Value=='PEBBLEFIN'then pendingPebblefin=true end end end)
  local needFirst=proof.HasPebblefin and first and first.Progress<first.Goal and not pendingPebblefin
  local needDaily=daily and daily.Progress+pending<daily.Goal
@@ -303,5 +328,10 @@ function R:Step(ids)
 end
 function R:Snapshot(uid)local row=self.Owners[uid];return if row and row.Snapshot then P.Copy(row.Snapshot)else nil end
 function R:Remove(uid)self.Owners[uid]=nil end
-function R:Destroy()self.Live=false;table.clear(self.Owners);table.clear(self.Queues);table.clear(self.ConfirmedEvents)end
+function R:Destroy()
+ -- Shutdown stops new observations, not accepted durable obligations.
+ -- Existing explicit departure flushes remain possible; HasPending must
+ -- continue blocking release until the transaction settles or is retired.
+ self.Live=false;table.clear(self.Owners);table.clear(self.ConfirmedEvents)
+end
 return R

@@ -240,7 +240,7 @@ function Server:Tick(now)
 end
 
 local Client={};Client.__index=Client
-function M.newClient(io) return setmetatable({IO=io,Highest=0,Active=nil,LastProbe=-math.huge,Worker=nil},Client) end
+function M.newClient(io) return setmetatable({IO=io,Highest=0,Active=nil,LastProbe=-math.huge,Workers={},WorkerCount=0},Client) end
 function Client:StartWarm(token,key,floor,p)
  if not integer(token) or token<=self.Highest or type(key)~="string" or not validFloor(floor) or type(p)~="table" then return false end
  -- The wire lease is a canonical bounded tuple, not arbitrary object data.
@@ -264,14 +264,16 @@ end
 function Client:Tick(now)
  local a=self.Active;if not a or not finite(now) or now<self.LastProbe or now-self.LastProbe<PROBE-.000001 then return end
  self.LastProbe=now
- -- ContentProvider.PreloadAsync itself cannot be cancelled. At most ONE
- -- async worker is outstanding. Old completion cannot change new lease state.
- if not self.Worker and not a.PreloadStarted then
-  a.PreloadStarted=true;local job={Token=a.Token};self.Worker=job
-  local ok,v=call(self.IO,"BeginCriticalPreload",a.Plan.CriticalAssetIds,function()
-   if self.Worker==job then self.Worker=nil end
-  end)
-  if not ok or v~=true then if self.Worker==job then self.Worker=nil end end
+ -- ContentProvider may hang indefinitely. Reserve a second bounded
+ -- worker for a replacement lease; never create unbounded abandoned work.
+ -- No completed/failed preload grants readiness; live proofs below do.
+ if self.WorkerCount<2 and not a.PreloadStarted and now>=(a.RetryPreloadAt or -math.huge) then
+  a.PreloadStarted=true;local job={Token=a.Token};self.Workers[job]=true;self.WorkerCount+=1
+  local function done()
+   if self.Workers[job]then self.Workers[job]=nil;self.WorkerCount-=1 end
+  end
+  local ok,v=call(self.IO,"BeginCriticalPreload",a.Plan.CriticalAssetIds,done)
+  if not ok or v~=true then done();a.PreloadStarted=false;a.RetryPreloadAt=now+1 end
  end
  local ready=truth(self.IO,"LeaseMatches",a.LeaseKey,a.Token,a.Floor,a.Plan.DestinationZoneId)
  if ready then for _,id in ipairs(a.Plan.CriticalMarkerIds) do if not truth(self.IO,"ObserveCriticalMarker",id,a.LeaseKey,a.Floor,a.Plan.DestinationZoneId) then ready=false;break end end end

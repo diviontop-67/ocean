@@ -83,9 +83,13 @@ function Placement.ValidateCanonical(world,geometry,frames)
   end
  end
  local guppy,manta,kraken=frames["GUPPY-01"],frames["MANTA-02"],frames["KRAKEN-04"]
- check("DeepSurvey",view.CanOccupy(guppy,world.DeepSurveyPoint,guppy.BodySize*.5))
- check("SaltSurvey",view.CanOccupy(manta,world.SaltSurveyPoint,manta.BodySize*.5))
- check("GateWholeKraken",view.CanTraverse(kraken,V.new(235,-14,-127),V.new(235,-14,-165),kraken.BodySize*.5))
+ -- This private source proof must cover arbitrary horizontal yaw at
+ -- surveyed stops and the gate as at the other canonical berth/route
+ -- witnesses. This is a conservative acceptance proof only, not a change
+ -- to the live orientation-aware movement or native collision envelope.
+ check("DeepSurvey",view.CanOccupy(guppy,world.DeepSurveyPoint,world.LevelHullExtent(guppy)))
+ check("SaltSurvey",view.CanOccupy(manta,world.SaltSurveyPoint,world.LevelHullExtent(manta)))
+ check("GateWholeKraken",view.CanTraverse(kraken,V.new(235,-14,-127),V.new(235,-14,-165),world.LevelHullExtent(kraken)))
  local arena=world.MiremawArena;geometryClear("BossFullArena",arena.Center,arena.HalfExtents)
  -- Shallow full-size hull protected routes in the artist plan. These are
  -- geometry-only reservation proofs: the true gate route/cert checks above

@@ -336,6 +336,11 @@ end
 -- GetJoinData may be unavailable early or in Studio.
 function MenuBootLoader.detectArrivalMode(): string?
 	local mode: string? = nil
+	if Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12" then
+		local p=Players.LocalPlayer
+		if p and p:GetAttribute("VoyageError")==nil then return normalizeArrivalMode(p:GetAttribute("VoyageMode"))end
+		return nil
+	end
 	pcall(function()
 		local localPlayer = Players.LocalPlayer
 		if localPlayer ~= nil and type(localPlayer.GetJoinData) == "function" then
@@ -415,7 +420,11 @@ function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { 
 end
 
 local function appendTemplateContent(out: { any }, seenMap: { [any]: boolean })
-    for _, templateName in ipairs(MenuBootLoader.TemplateNames) do
+    local names=table.clone(MenuBootLoader.TemplateNames)
+    if Workspace~=nil and Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"then
+        table.insert(names,"MenuShipModel");table.insert(names,"MenuHutModel")
+    end
+    for _, templateName in ipairs(names) do
         local template
         if templateName == "MenuGuppyModel" or templateName == "MenuAquariumModel" then
             if Theme.resolveTitleHero then template = Theme.resolveTitleHero(ReplicatedStorage, templateName) end
@@ -1472,87 +1481,69 @@ local function enterArrivalMode(ctrl: any, mode: any): boolean
 	return true
 end
 
-local function waitQueueSettle(ctrl: any, timeout: number): boolean
+local function titlePreloadCancelled(ctrl: any, titleOnly: boolean?): boolean
+	if not titleOnly then return false end
+	if ctrl._arrivalMode~="Game" and MenuBootLoader.detectArrivalMode()=="Game"then enterArrivalMode(ctrl,"Game")end
+	if ctrl._arrivalMode=="Game"then ctrl._abandonedTitlePreload=true;return true end
+	return false
+end
+
+local function waitQueueSettle(ctrl: any, timeout: number, titleOnly: boolean?): boolean
 	local limit = tonumber(timeout) or MenuBootLoader.QueueSettleTimeout
 	local deadline = os.clock() + math.max(limit, 0)
 	local stable = 0
 	local framesNeeded = math.max(1, math.floor(MenuBootLoader.QueueStableFrames or 1))
 	while not ctrl._destroyed and os.clock() < deadline do
-		local ok, size = pcall(function()
-			return ContentProvider.RequestQueueSize
-		end)
+		if titlePreloadCancelled(ctrl,titleOnly) then return false end
+		local ok, size = pcall(function()return ContentProvider.RequestQueueSize end)
 		if ok and type(size) == "number" and size <= 0 then
 			stable += 1
-			if stable >= framesNeeded then
-				return true
-			end
-		else
-			stable = 0
-		end
+			if stable >= framesNeeded then return true end
+		else stable=0 end
 		task.wait()
 	end
 	return false
 end
 
--- Preloads `items` one by one, honestly counting finished items. Returns
--- (finished, timedOut). Timed-out batches stop the worker between items.
-local function preloadBatch(ctrl: any, items: { any }, timeout: number, label: string?): (boolean, boolean)
-	local count = if type(items) == "table" then #items else 0
-	if count <= 0 then
-		return true, false
-	end
-	ctrl._stats.total += count
-	setTelemetry(ctrl, "LoadingPreloadTotal", ctrl._stats.total)
-	local startClock = os.clock()
-	local limit = tonumber(timeout) or 0
-	if limit <= 0 then
-		return false, true
-	end
-	local cancelled = false
-	local finished = false
+-- Preload bounded chunks. A provider request may be uncancellable, but its
+-- late completion is ignored after the title/game gate switches.
+local function preloadBatch(ctrl: any, items: {any}, timeout: number, label: string?): (boolean, boolean)
+	local count=if type(items)=="table"then #items else 0
+	if count<=0 then return true,false end
+	local titleOnly=label=="essential" or label=="scene-content"
+	if titlePreloadCancelled(ctrl,titleOnly)then return false,false end
+	ctrl._stats.total+=count
+	setTelemetry(ctrl,"LoadingPreloadTotal",ctrl._stats.total)
+	local deadline=os.clock()+math.max(tonumber(timeout)or 0,0)
+	local cancelled=false;local finished=false
+	local chunkSize=math.max(1,math.floor(MenuBootLoader.PreloadChunkSize or 24))
 	task.spawn(function()
-		for _, item in ipairs(items) do
-			if cancelled or ctrl._destroyed then
-				break
-			end
-			if ctrl._skipped then
-				ctrl._preloadAborted = true
-				break
-			end
-			if limit > 0 and os.clock() - startClock >= limit then
-				break
-			end
-			local ok = pcall(function()
-				ContentProvider:PreloadAsync({ item })
+		for first=1,count,chunkSize do
+			if cancelled or ctrl._destroyed or ctrl._skipped or os.clock()>=deadline or titlePreloadCancelled(ctrl,titleOnly)then break end
+			local chunk={}
+			for i=first,math.min(first+chunkSize-1,count)do table.insert(chunk,items[i])end
+			local outcomes={}
+			local ok=pcall(function()
+				ContentProvider:PreloadAsync(chunk,function(_,status)outcomes[#outcomes+1]=status==Enum.AssetFetchStatus.Success end)
 			end)
-			if ctrl._destroyed then
-				break
-			end
-			ctrl._stats.processed += 1
-			if ok then
-				ctrl._stats.succeeded += 1
-			else
-				ctrl._stats.failed += 1
-				warn(string.format("[MenuBootLoader] Preload failed (%s): %s", tostring(label or "content"), tostring(item)))
-			end
-			setTelemetry(ctrl, "LoadingPreloadDone", ctrl._stats.processed)
-			setProgress(ctrl, ctrl._stats.processed / math.max(ctrl._stats.total, 1), true)
+			if cancelled or ctrl._destroyed or os.clock()>=deadline or titlePreloadCancelled(ctrl,titleOnly)then break end
+			-- A content-bearing instance can resolve multiple references. Avoid
+			-- inflating successes: an unsuccessful callback marks its batch failed.
+			local success=ok
+			for _,v in ipairs(outcomes)do if not v then success=false;break end end
+			ctrl._stats.processed+=#chunk
+			if success then ctrl._stats.succeeded+=#chunk else ctrl._stats.failed+=#chunk end
+			setTelemetry(ctrl,"LoadingPreloadDone",ctrl._stats.processed)
+			setProgress(ctrl,ctrl._stats.processed/math.max(ctrl._stats.total,1),true)
 		end
-		finished = true
+		finished=true
 	end)
-	while not finished and not ctrl._destroyed do
-		if limit > 0 and os.clock() - startClock >= limit then
-			break
-		end
-		task.wait(0.03)
-	end
-	local timedOut = not finished
-	if timedOut then
-		cancelled = true
-	end
-	return finished, timedOut
+	while not finished and not ctrl._destroyed and not ctrl._skipped and os.clock()<deadline and not titlePreloadCancelled(ctrl,titleOnly)do task.wait(.03)end
+	cancelled=true
+	if titlePreloadCancelled(ctrl,titleOnly)or ctrl._skipped or ctrl._destroyed then return false,false end
+	local timedOut=not finished or os.clock()>=deadline
+	return not timedOut,timedOut
 end
-
 
 local function fadeOutFallback(ctrl: any, duration: number, onDone: (() -> ())?)
 	for _, obj in ipairs(ctrl.root:GetDescendants()) do
@@ -1765,7 +1756,7 @@ local function v12ArrivalReady(): boolean
 	return Workspace:GetAttribute("TT_SubmarineRuntimeReady") == true
 		and Workspace:GetAttribute("TT_SubmarineRuntimeError") == nil
 		and Workspace:FindFirstChild("TempestTideV12World") ~= nil
-		and p ~= nil and type(p:GetAttribute("TT_SubmarinePhase")) == "string"
+		and p ~= nil and p:GetAttribute("VoyageMode")=="Game" and p:GetAttribute("VoyageError")==nil and type(p:GetAttribute("TT_SubmarinePhase")) == "string"
 		and pg ~= nil and pg:GetAttribute("TT_SubmarineClientReady") == true
 		and Workspace:GetAttribute("StormMenuActive") ~= true
 end
@@ -1814,13 +1805,17 @@ local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boo
 			if not ctrl._v12RecoveryPending then
 				ctrl._v12RecoveryPending=true
 				task.spawn(function()
-					while not ctrl._destroyed and not v12ArrivalReady()do
+					local recoveryDeadline=math.max(os.clock(),ctrl._deadline or os.clock())+30
+					while not ctrl._destroyed and not v12ArrivalReady()and os.clock()<recoveryDeadline do
 						local nextMessage=message()
 						if nextMessage~=lastMessage then lastMessage=nextMessage;setStatus(ctrl,lastMessage,true)end
 						task.wait(.5)
 					end
 					ctrl._v12RecoveryPending=false
-					if not ctrl._destroyed and v12ArrivalReady()then completeGateAndFade(ctrl,"submarine-ready-late",false)end
+					if not ctrl._destroyed then
+						if v12ArrivalReady()then completeGateAndFade(ctrl,"submarine-ready-late",false)
+						else setStatus(ctrl,message().." Loading has stopped. Open the Roblox menu to leave and rejoin.",true)end
+					end
 				end)
 			end
 			return
@@ -1894,6 +1889,9 @@ local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean
 				break
 			end
 			if Workspace:GetAttribute("TT_SubmarineRuntimeError")~=nil then return "submarine-runtime-unavailable",true end
+			local p=Players.LocalPlayer
+			local pg=p and p:FindFirstChildOfClass("PlayerGui")
+			if (p and (p:GetAttribute("VoyageError")~=nil or p:GetAttribute("TT_V12AdmissionError")=="LeaseLost"))or (pg and pg:GetAttribute("TT_SubmarineClientError")=="ClientInitializationFailed")then return "submarine-admission-unavailable",true end
 			task.wait(.1)
 		end
 		if ctrl._destroyed then return "destroyed",true end
@@ -1908,7 +1906,7 @@ local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean
 			local _,timedOut=preloadBatch(ctrl,v12Items,math.min(MenuBootLoader.GameContentTimeout,remaining()),"game-content")
 			if timedOut then noteTimeout("submarine-content")end
 		end
-		if not waitQueueSettle(ctrl,math.min(MenuBootLoader.QueueSettleTimeout,remaining()))then noteTimeout("queue-settle")end
+		if not ctrl._abandonedTitlePreload and not waitQueueSettle(ctrl,math.min(MenuBootLoader.QueueSettleTimeout,remaining()))then noteTimeout("queue-settle")end
 		if ctrl._destroyed then return "destroyed",true end
 		return timedOutStage or "submarine-ready",timedOutStage~=nil
 	end
@@ -2081,7 +2079,7 @@ local function runTitleGate(ctrl: any, deadline: number): (string, boolean)
 
 	setPhase(ctrl, "scene-queue", "waiting-queue")
 	setStatus(ctrl, "Lighting the harbor…", true)
-	local sceneQueueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()))
+	local sceneQueueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()),true)
 	if not sceneQueueOk then
 		noteTimeout("scene-queue")
 	end
@@ -2142,7 +2140,7 @@ local function runTitleGate(ctrl: any, deadline: number): (string, boolean)
 
 	setPhase(ctrl, "queue", "waiting-queue")
 	setStatus(ctrl, "Lighting the harbor…", true)
-	local queueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()))
+	local queueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()),true)
 	if not queueOk then
 		noteTimeout("queue-settle")
 	end
@@ -2192,7 +2190,7 @@ local function runFlow(ctrl: any, opts: any)
 	if ctrl._variantIsBlue then
 		setStatus(ctrl, "Loading textures and meshes…", true)
 	end
-	if #list > 0 and preloadTimeout > 0 then
+	if ctrl._arrivalMode~="Game" and #list > 0 and preloadTimeout > 0 then
 		local _, batchTimedOut = preloadBatch(
 			ctrl,
 			list,
@@ -2204,7 +2202,7 @@ local function runFlow(ctrl: any, opts: any)
 			noteTimeout("preload")
 			warn("[MenuBootLoader] Essential preload timed out; continuing with content gate.")
 		end
-	elseif #list > 0 then
+	elseif ctrl._arrivalMode~="Game" and #list > 0 then
 		ctrl._preloadTimedOut = true
 	end
 	ctrl._preloadDone = true
@@ -2220,7 +2218,7 @@ local function runFlow(ctrl: any, opts: any)
 
 	-- 2. Minimum display time (no 1-frame flash), bounded by deadline --------
 	local minUntil = math.min(startedAt + minDisplay, deadline)
-	while os.clock() < minUntil and not ctrl._destroyed do
+	while os.clock() < minUntil and not ctrl._destroyed and not titlePreloadCancelled(ctrl,true) do
 		task.wait(0.03)
 	end
 	if ctrl._destroyed then
@@ -2229,13 +2227,13 @@ local function runFlow(ctrl: any, opts: any)
 
 	-- 3. Wait for game:IsLoaded() (bounded). Skip only when explicitly
 	-- non-strict (strictPreload == false + showSkip), never the default.
-	if not ctrl._skipped then
+	if not ctrl._skipped and ctrl._arrivalMode~="Game" then
 		setPhase(ctrl, "game-load", "waiting-game-loaded")
 		if ctrl._arrivalMode == "Game" then
 			setStatus(ctrl, "Sailing to your server…", true)
 		end
 		local loaded = game:IsLoaded()
-		while not loaded and not ctrl._destroyed and os.clock() < deadline do
+		while not loaded and not ctrl._destroyed and os.clock() < deadline and not titlePreloadCancelled(ctrl,true) do
 			if ctrl._arrivalMode == nil then
 				local lateMode = MenuBootLoader.detectArrivalMode()
 				if lateMode ~= nil then
@@ -2248,7 +2246,7 @@ local function runFlow(ctrl: any, opts: any)
 		if ctrl._destroyed then
 			return
 		end
-		if not loaded then
+		if not loaded and ctrl._arrivalMode~="Game" then
 			noteTimeout("game-loaded")
 		end
 	end
@@ -2374,7 +2372,7 @@ local function createController(opts: any, overlayOnly: boolean): any
 		_routeText = defaultRouteText,
 		_showPercent = if opts.showPercent ~= nil then opts.showPercent == true else not overlayOnly,
 		_reducedMotion = opts.reducedMotion == true,
-		_preloadList = if overlayOnly then {} else MenuBootLoader.buildPreloadList(assets, opts),
+		_preloadList = if overlayOnly or (arrivalMode=="Game"and Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12") then {} else MenuBootLoader.buildPreloadList(assets, opts),
 	}
 	ctrl.elements = nil
 	ctrl.gui = nil

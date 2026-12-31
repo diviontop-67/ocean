@@ -64,7 +64,7 @@ function M.PlatformOnboarding(opts)
 end
 function M.new(o)
  assert(o and type(o.Now)=='function','Server clock required')
- return setmetatable({Now=o.Now,Sink=o.Sink,Owners={},Seen={},SeenCount=0,Aggregate={},TutorialReach={},TutorialExit={},FirstSessionExits={},FunnelAdapter=if type(o.FunnelAdapter)=='function'then o.FunnelAdapter else nil,Live=true},M)
+ return setmetatable({Now=o.Now,Sink=o.Sink,Owners={},Seen={},SeenOrder={},SeenCursor=1,SeenCount=0,Aggregate={},TutorialReach={},TutorialExit={},FirstSessionExits={},FunnelAdapter=if type(o.FunnelAdapter)=='function'then o.FunnelAdapter else nil,Live=true},M)
 end
 function M:_record(name,value)
  local cap=definitions[name];if not self.Live or not cap or not finite(value)or value<0 or value>cap then return false end
@@ -74,8 +74,15 @@ function M:_record(name,value)
  return true
 end
 function M:_once(key)
- if self.Seen[key]or self.SeenCount>=50000 then return false end
- self.Seen[key]=true;self.SeenCount+=1;return true
+ if self.Seen[key]then return false end
+ -- Aggregate analytics is observational, not the durable receipt authority.
+ -- Keep a fixed-size rolling window of most recent unique events. New
+ -- unique observations continue after saturation; recent retries dedupe.
+ local at=self.SeenCursor
+ local evict=self.SeenOrder[at]
+ if evict then self.Seen[evict]=nil else self.SeenCount+=1 end
+ self.SeenOrder[at]=key;self.SeenCursor=if at==50000 then 1 else at+1
+ self.Seen[key]=true;return true
 end
 -- Strict sequential evidence only. A new user's first real admission is a
 -- single measurement session, regardless of reconnect, retries or frame swaps.
@@ -198,7 +205,11 @@ local actions={Sell='SpecimenSold',Exhibit='SpecimenExhibited',Store='SpecimenSt
 function M:OwnerCommitted(uid,receipt,owner)
  local row=self.Owners[uid];if not row or type(receipt)~='table'or not finite(receipt.Sequence)or receipt.Sequence%1~=0 or receipt.Sequence<1 then return false end
  if not self:_once('owner:'..uid..':'..receipt.Sequence)then return false end
- local name=actions[receipt.Action];if name then self:_record(name,1)end
+ local name=actions[receipt.Action]
+ -- Same-tank Exhibit is an acknowledged no-op; the canonical success
+ -- receipt intentionally has neither specimen nor species. It must not
+ -- count as another exhibit or funnel success.
+ if name and (receipt.Action~='Exhibit'or(id(receipt.SpecimenId)and id(receipt.SpeciesId)))then self:_record(name,1)end
  if receipt.Action=='ClaimQuest'and id(receipt.QuestId)then
   local metric=({Daily='DailyQuestClaimed',Weekly='WeeklyQuestClaimed',Monthly='MonthlyQuestClaimed',Achievements='AchievementQuestClaimed',Archived='ArchivedQuestClaimed'})[receipt.QuestKind]
   if metric then self:_record(metric,1)end
@@ -242,5 +253,5 @@ function M:Snapshot()
  return {Metrics=copy(self.Aggregate),TutorialReach=copy(self.TutorialReach),TutorialExit=copy(self.TutorialExit),
   FirstLoop={Reached=reached,ExitedAt=copy(self.FirstSessionExits)}}
 end
-function M:Destroy()self.Live=false;table.clear(self.Owners);table.clear(self.Seen);self.SeenCount=0;self.FunnelAdapter=nil;self.Sink=nil end
+function M:Destroy()self.Live=false;table.clear(self.Owners);table.clear(self.Seen);table.clear(self.SeenOrder);self.SeenCursor=1;self.SeenCount=0;self.FunnelAdapter=nil;self.Sink=nil end
 return M

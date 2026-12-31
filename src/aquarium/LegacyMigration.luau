@@ -18,7 +18,19 @@ local function cloneLegacy(value)
 		elseif t=='boolean' then return v
 		elseif t=='table' then
 			if seen[v] then error('Cyclic legacy field') end; seen[v]=true
-			local out={}; for k,w in pairs(v) do if type(k)~='string' and type(k)~='number' then error('Unsupported legacy key') end; if type(k)=='string' then chargeText(k) end; out[k]=walk(w,depth+1) end
+			local out={};local numeric=0;local high=0;local strings=0
+			for k,w in pairs(v) do
+				if type(k)=='string'then chargeText(k);strings+=1
+				elseif type(k)=='number'then
+					-- A JSON array needs dense, positive integer positions. Reject
+					-- malformed/mixed keys rather than risk sparse allocation or
+					-- an irreversible reinterpretation of previous entitlements.
+					if k~=k or k<1 or k>20000 or k%1~=0 then error('Unsafe legacy array key')end
+					numeric+=1;high=math.max(high,k);chargeText(tostring(k))
+				else error('Unsupported legacy key')end
+				out[k]=walk(w,depth+1)
+			end
+			if numeric>0 and (strings>0 or high~=numeric)then error('Mixed or sparse legacy array')end
 			seen[v]=nil; return out
 		end
 		error('Unsupported legacy field')

@@ -1,0 +1,655 @@
+{
+  "BaseCommit": "3e00aacafe12c991fef362b512dc3127f0a9b106",
+  "ReviewedRemoteHead": "3e00aacafe12c991fef362b512dc3127f0a9b106",
+  "PreviousLedgerSHA256": "1e6ebd4dfd3ebae5cd8d4a47aa1f5b049ed3d5b300136031b9b770c42589f8b2",
+  "BaseSourceTreeSHA256": "409ee32623f796afd8a00b03694aec2217d46d9b45ffd9a1913691b3887e31b7",
+  "CurrentSourceTreeSHA256": "74ec040424a85251f968f57927a9cbd1d2732091a5b3c2190d408ddc5de046ba",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": ".gitattributes",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1b8c89e166426cecaebe620cd2946a63ce1af6113cb9db9ad37a322d0eef701e",
+      "Bytes": 156
+    },
+    {
+      "Path": "docs/QUALITY_GATES.md",
+      "BaseSHA256": "7deb3814b89bcd674b6015377b6aec466dfb0dc3649d262d554aba9808874541",
+      "BaseBytes": 4323,
+      "SHA256": "26e6decf9e85a9f8b9d969fc50f5a1e251f38efbc253cb99d6aa5770c2d21e85",
+      "Bytes": 5603
+    },
+    {
+      "Path": "docs/V12_NAVIGATION_CHART.md",
+      "BaseSHA256": "59a1dc44643de989f545a32a0e6365b9a9b168b26fdbe8ce58edfc97f59b3794",
+      "BaseBytes": 10542,
+      "SHA256": "b6035b95fa9ff6d5d4055cdde1b4f1cc11ff93fce5a9b958ebddd53254e20e06",
+      "Bytes": 10544
+    },
+    {
+      "Path": "docs/overhaul/HUD_DOCK_RECEIPT_PRESENTATION.md",
+      "BaseSHA256": "825b6442b1cea7b6d8c7651dbafffd15bd87c12f27edb3b3be0d0087431efa82",
+      "BaseBytes": 4389,
+      "SHA256": "e6a68b407db4b5b2f24bb4339d38ac9ba7483ffb1186e57c66bdb1f8ea50c5c9",
+      "Bytes": 4530
+    },
+    {
+      "Path": "docs/overhaul/NATIVE_IMPORT_HANDOFF.md",
+      "BaseSHA256": "4357b45a177bd58710dc4579a49eb73faf9cbb396186ae1f2cebde00282ca30b",
+      "BaseBytes": 9310,
+      "SHA256": "3415d175b78d96464636a640b6199cf67f468af712a7ca391593097545a6fadd",
+      "Bytes": 9735
+    },
+    {
+      "Path": "docs/overhaul/PRIVATE_HUD_RASTER_QA.md",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "9c0e0a9cb61729f2cd49c7051ced126001453429a27be063ae65ac401e135588",
+      "Bytes": 975
+    },
+    {
+      "Path": "src/aquarium/GameplayMetrics.luau",
+      "BaseSHA256": "04547679e3cbb76813ffae11c8a2ad8e09eb6018555f00968d6f5adb872ebca6",
+      "BaseBytes": 17680,
+      "SHA256": "718abe2ae0768e6bba17328f4f3044d2e5f2768151cc3f1f0100322b473c20b0",
+      "Bytes": 18395
+    },
+    {
+      "Path": "src/aquarium/LegacyMigration.luau",
+      "BaseSHA256": "ce2eb217691f81cceff19cfa1a03486e938f11ff8e787c3e9592fec5875cc10c",
+      "BaseBytes": 3066,
+      "SHA256": "af17e50b93a71f1e6977d67cff5643971235e5a2dd3c21207f0f09b11f9ad08a",
+      "Bytes": 3562
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumFloorPresentationPolicy.luau",
+      "BaseSHA256": "1ceec833b273d517f2684d75caa4b1c153c27b3e38a3e63ebb7cd94491801b74",
+      "BaseBytes": 14239,
+      "SHA256": "33daa13bb46cbe8cb25d646c586cdb33c6452878b9aa33b9aacfa7aee14c9770",
+      "Bytes": 15117
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumModularFloorPolicy.luau",
+      "BaseSHA256": "6a866174df56b160338760b488528ba2084e12403a4169f51cf544b37f431584",
+      "BaseBytes": 22881,
+      "SHA256": "2165a6f75fc615714c1dbadc49c9986220efc1c128765ed86f6a7e5bd2de5e0c",
+      "Bytes": 23185
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumSourceIntegration.luau",
+      "BaseSHA256": "ca22dc9f88aadffae449916267e3d4c92a2b8ef31e4078ee8ebb2a0996e73068",
+      "BaseBytes": 22944,
+      "SHA256": "e49df4ac93d484dcf2b60d6ed942ecc22e03a966012d96bf1d66a6b4e6dd3249",
+      "Bytes": 23420
+    },
+    {
+      "Path": "src/aquarium/OwnerAquariumUsernameBoard.luau",
+      "BaseSHA256": "218373bcd03eadb79df57a36fe32d98286818de4199f8552be3fec0a4778c516",
+      "BaseBytes": 7757,
+      "SHA256": "164f4e9ac3c949fc328190b69f9c34a2daed560e22bcb4ce659dd71a7b51906e",
+      "Bytes": 8362
+    },
+    {
+      "Path": "src/aquarium/PassEntitlementService.luau",
+      "BaseSHA256": "e407bb39439d3e360ecfc3b4e3c78619bfcf95a067ec241cc537e663dfb72114",
+      "BaseBytes": 10478,
+      "SHA256": "3c1e7b72f04568339d02a52e5363a6a0ba6b041ab806bd1bb2efb138b51d7f9d",
+      "Bytes": 10547
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseSHA256": "bde420694575ee0b3914011cc2e20f368a9d49267c5c81b5cbf6ff246dca850b",
+      "BaseBytes": 27837,
+      "SHA256": "6a399f10b15ca351b7ef18199f5136b3dfed2cb59c0af4f069e51fdf1ac5d4e1",
+      "Bytes": 36934
+    },
+    {
+      "Path": "src/aquarium/ResearchProgressionService.luau",
+      "BaseSHA256": "09e73d166a2c7cd5ab515a42bbcb194a5c5a86c4d6e4741cf96aa2b60407a88b",
+      "BaseBytes": 20359,
+      "SHA256": "11800161aca5dfc433f6bd205af6fd82abeb9f23096beaceb76103758d15ae26",
+      "Bytes": 22122
+    },
+    {
+      "Path": "src/boot/MenuBoot.client.luau",
+      "BaseSHA256": "c5665d6cb1a01a68b04412374543f785c8d1dde4e2a5357a44bdca3b41648952",
+      "BaseBytes": 3336,
+      "SHA256": "7c44142ef78543263c0aa2b6a33e09a49e7b01980113eba35cdffb2772b84576",
+      "Bytes": 4043
+    },
+    {
+      "Path": "src/menu/MenuBootLoader.luau",
+      "BaseSHA256": "978837500c78e7e3b862e0809361204d5ec495eef0d2a4248860226f4edc40ea",
+      "BaseBytes": 92634,
+      "SHA256": "6bb2e93ab0c967bc8443c1d3c2e0ea3afd0768f7889eb754f5bf966ccb1c3c04",
+      "Bytes": 95032
+    },
+    {
+      "Path": "src/menu/MenuExperience.client.luau",
+      "BaseSHA256": "13b9d4db0ea747cf0c46a32262866bc8c3e8ccf8aaab238e4e0a8bf9f57811a2",
+      "BaseBytes": 31029,
+      "SHA256": "81123543e95fd914be96829556c1b50e153c1aa5c2a3ec52903d4fb28553cd86",
+      "Bytes": 32383
+    },
+    {
+      "Path": "src/menu/MenuStormVfx.luau",
+      "BaseSHA256": "6d64d7b349337d371816739983f31a4e958a764140691f0c325ac2f7b85e8259",
+      "BaseBytes": 41249,
+      "SHA256": "c8739fc55708bc9e99e91f264a9e3e83be87d15887ce256b6ea6f5c2820f9cda",
+      "Bytes": 41732
+    },
+    {
+      "Path": "src/menu/MenuUI.luau",
+      "BaseSHA256": "17ffb84aa9568c2e7573775d517df6332ede606a5c5d04f291babb3b6b5f4525",
+      "BaseBytes": 219894,
+      "SHA256": "c5bd3cf90d4c7058852c0d8cd7d6e40195a6045184257465c318aac14284443e",
+      "Bytes": 222818
+    },
+    {
+      "Path": "src/overhaul_ui/HudRasterPreview.luau",
+      "BaseSHA256": "596407f8ba3c974849ddd2058e2be95455b1518eeb3fd2dbe414ad9bcdc86913",
+      "BaseBytes": 14353,
+      "SHA256": "18cc6a39c96abf5503a55614a78f732c14925769bb6cb6021cf94403dc343b1c",
+      "Bytes": 15418
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulAquariumDesignController.luau",
+      "BaseSHA256": "b89319592a0a03a6201c12dd4adff5caacba1730c58fe79b4396e61a21b4ab87",
+      "BaseBytes": 15834,
+      "SHA256": "3f995f4f1a5fd87ca91ca1dfc857b9d9434e6793f14e62c0ee17ce82572072c8",
+      "Bytes": 16648
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulDockReceiptView.luau",
+      "BaseSHA256": "a9e5800a418cbb3a618354558b192f37347ef7a8926186480a68600ba9728a28",
+      "BaseBytes": 6819,
+      "SHA256": "1b7f7399ce29af68e176c9c76194a52a0c467f9807a0e3876aa53732e4e53e21",
+      "Bytes": 6850
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseSHA256": "09553a5a9b405afb2f4ae4a647788b7c8594308ce707e9322f480b59bae1a837",
+      "BaseBytes": 77690,
+      "SHA256": "e46489c3b739e2f717b486e5a367564b73e1b7a82de191bccad147801d5a1fb5",
+      "Bytes": 77827
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapRules.luau",
+      "BaseSHA256": "44a90076cdcbc6839dee1c66ba1dbb603bfc14fc1627896e057278ad614bde35",
+      "BaseBytes": 30076,
+      "SHA256": "864b6b9274001b96727a76c375754d13a888e3b558586167dab1a3e7c19a6d50",
+      "Bytes": 30341
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "BaseSHA256": "3cb4e498057e47d9738ccb710308d184b7deadb7537e51a83346c1d5decff7e7",
+      "BaseBytes": 53371,
+      "SHA256": "5adad98ad07258b833f6eb085de7a66036c2f3b8e4a1f1081b47bd6eab8ab8fb",
+      "Bytes": 54496
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMiniMapRules.luau",
+      "BaseSHA256": "a4bab99b8cb4ecb7b6dcd1e9fd500c24e15713b35ef02b37684edd2f09c74143",
+      "BaseBytes": 16588,
+      "SHA256": "2b40d88fa8a991605af21215e46d98f1d772acbeb153814f56525bc00d105d94",
+      "Bytes": 17947
+    },
+    {
+      "Path": "src/overhaul_ui/OwnerLiftClientPresentationBridge.luau",
+      "BaseSHA256": "239836e43f13bd13e4ca614580ebaf678d3247c2381a27c1874ecdc9653ee73d",
+      "BaseBytes": 4551,
+      "SHA256": "942615460a63b75c787fe1cb56b0e6473c1494f54dc4aa44fd2fcb4c2e975a6a",
+      "Bytes": 4846
+    },
+    {
+      "Path": "src/overhaul_world/AmbientSchoolPresentation.luau",
+      "BaseSHA256": "491a048507e97ecfa6565eb81eb04d03e47008e4dbf6b095af19b17f552daf02",
+      "BaseBytes": 11261,
+      "SHA256": "98ae8cfac3466b23061f62cd75146f53b5c1210e8323bd45c1ae1cb612c27b82",
+      "Bytes": 12049
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "BaseSHA256": "94c5082630671b0fe94d4d02a563bb24e2d27a7d4d0b00203ef2b3a7977a6b3e",
+      "BaseBytes": 27955,
+      "SHA256": "a9734360409f3c0ae61b43d97801b24bfcce85803608db8d261c3854fcee8f34",
+      "Bytes": 27977
+    },
+    {
+      "Path": "src/overhaul_world/HarborMotion.luau",
+      "BaseSHA256": "5a5d68c247eaae71167b30abd15f6dc4fb3570adaf35558b358f4155d2102d01",
+      "BaseBytes": 8829,
+      "SHA256": "a78986ee3182dafa1ac44d4ffe2baab3fbf1cc63a00f88721b3af47d6510473e",
+      "Bytes": 8895
+    },
+    {
+      "Path": "src/overhaul_world/OceanDecorativePresentation.luau",
+      "BaseSHA256": "8e7a9c928e1a689d14091f5582cf212fb1b08f7ad1d687c5f37a266fb86d0df6",
+      "BaseBytes": 24208,
+      "SHA256": "80463ac099d6c4bb5a5a798324ae21de03735c01187e30692a28dccbdd45870a",
+      "Bytes": 24267
+    },
+    {
+      "Path": "src/overhaul_world/OwnerAquariumSoundPresentation.luau",
+      "BaseSHA256": "e0fd89a74a7852418904a4ad5e76e584312a3d9f3bc86735d95cc85633b861b7",
+      "BaseBytes": 7105,
+      "SHA256": "1e3cc630217314fb11e0f7c2eb0444913900228c03f449ea84cd30c4391f1c91",
+      "Bytes": 7492
+    },
+    {
+      "Path": "src/overhaul_world/OwnerLiftStreamingPolicy.luau",
+      "BaseSHA256": "4c75bb0302c270b10f0f7d8cfa1ee1c8b2741960e025550306863aed47274bea",
+      "BaseBytes": 21450,
+      "SHA256": "701f07a24795b1a48191a5e76dbffb4484d33a8415db1f10931d0d48a32a1a75",
+      "Bytes": 21651
+    },
+    {
+      "Path": "src/overhaul_world/OwnerTidelightVisitorTourPolicy.luau",
+      "BaseSHA256": "e89e9e12580dc727bc49810caa501185d07c1738e50aa2e0d886b99e61622282",
+      "BaseBytes": 18863,
+      "SHA256": "a9fe2e90fb2c181723063f04ff339c3df2e329dddb19b5e7800f6b863b8e3169",
+      "Bytes": 19462
+    },
+    {
+      "Path": "src/overhaul_world/TerrainAdmission.luau",
+      "BaseSHA256": "f78d9e0b5679f1e2e05d76a2320e3c87c75f2d521525f55e9bcab8d63ef20dd5",
+      "BaseBytes": 9710,
+      "SHA256": "f9d46cd5cbd53b950a0054bac8672cbd9c01c90c45b8a386c542c787904b9950",
+      "Bytes": 14588
+    },
+    {
+      "Path": "src/overhaul_world/TerrainPlacementValidator.luau",
+      "BaseSHA256": "10ea05bfffb2e0d584568b02e318075069ab2d02ba0ef432dc8a1a752c74bcdd",
+      "BaseBytes": 7266,
+      "SHA256": "e3decfe757f9566e6829e2a779290b944860b2d9b18dd4338b80ffacb10ee8c0",
+      "Bytes": 7585
+    },
+    {
+      "Path": "src/overhaul_world/VisitorPresentation.luau",
+      "BaseSHA256": "6c884391e1a623d683e752775d2ba290c7b63199da5816ac133c5cb5eec96bae",
+      "BaseBytes": 26388,
+      "SHA256": "1b3f9ba4aa20f475eafe856a7aa098dbb72e1c3ef1bb064de722b5dd43a48fe0",
+      "Bytes": 26951
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "BaseSHA256": "33df88ef3a71d7991e83acd8419525227161bba0eba5c05f42d13601040e6205",
+      "BaseBytes": 82130,
+      "SHA256": "ea62888f7d32fd5683d8aaeaa11bfd338d261f526b9712c11dcb471ae7292b9a",
+      "Bytes": 82427
+    },
+    {
+      "Path": "src/overhaul_world/WorldBuilder.luau",
+      "BaseSHA256": "904318480242a4fdaf81093ca6a63c3d59f7a8c7809df64d08eefdbece7ed714",
+      "BaseBytes": 69390,
+      "SHA256": "2cb48b817cc16e3fc37b8b5aa177f8fbf0030ded02d5e0b7c7fa7248cf69b5f5",
+      "Bytes": 69406
+    },
+    {
+      "Path": "src/overhaul_world/WorldEventVisualRules.luau",
+      "BaseSHA256": "1a9527bde270bb5917cb1558b9384c41c5b89dc79159eb900b5590be2b4f81ac",
+      "BaseBytes": 6241,
+      "SHA256": "8b5c96eab1528f84b1df468e97cb40416a820c9581e79f11cb836928be47f134",
+      "Bytes": 6507
+    },
+    {
+      "Path": "src/overhaul_world/WorldSurfacePresentation.luau",
+      "BaseSHA256": "bedab8c76a53f2403e6add67b1fbb390bfb9fdeeea1d0864da7df77a272f01d5",
+      "BaseBytes": 31634,
+      "SHA256": "14ddefd4ee333c41c09c8ba731051972f6004444b36f73c7c84bb50540ed03e1",
+      "Bytes": 31632
+    },
+    {
+      "Path": "src/overhaul_world/WorldVisualLOD.luau",
+      "BaseSHA256": "82ad553ad452dbabbe07b2cadbb93913b74c3ffe940e458c32b8f1831003d626",
+      "BaseBytes": 12913,
+      "SHA256": "0302633015136acdc21048c66383368392f7338e233081cd65f353317a81f883",
+      "Bytes": 17128
+    },
+    {
+      "Path": "src/subcapture/CreatureArtTemplates.luau",
+      "BaseSHA256": "6469867cbea70ba6e75ca7f4ddd0601925fc8f705bc2a90b3e49ae0994d70147",
+      "BaseBytes": 9652,
+      "SHA256": "e62c3aee67fd3de62502ef7d0b01e91ff71379d27f4a8d5d7809941cf7e72513",
+      "Bytes": 10428
+    },
+    {
+      "Path": "src/submarine/SubmarineInteractionContext.luau",
+      "BaseSHA256": "8c6f69e144f580a4b94d43424b22decfbe3e87db742f5eb07c0e8cbc636d15f5",
+      "BaseBytes": 8521,
+      "SHA256": "c79d2e2fa64fe30c6cc5b5b713b5119570cf4be754cb7370d3000a6a86edb625",
+      "Bytes": 8724
+    },
+    {
+      "Path": "src/submarine/SubmarineMapNavigation.luau",
+      "BaseSHA256": "f5cca612f4c9ffabcf7e07cc289d624c7b48783cd57c2e749ad1d52bfaa31009",
+      "BaseBytes": 12257,
+      "SHA256": "e9c9c36fbb4c19051d9805b115385959d18008cfa99444509cf453b2be10e68e",
+      "Bytes": 12758
+    },
+    {
+      "Path": "src/voyage/VoyageData.luau",
+      "BaseSHA256": "8712211aeab2dde3de671b3b3242532d3ee32f247960dbcf71852b4233cb7d3a",
+      "BaseBytes": 43156,
+      "SHA256": "29044413694e0338994c63f71d485b8461cb230f930ce1d66356af0b6124ac59",
+      "Bytes": 44962
+    },
+    {
+      "Path": "src/voyage/VoyageGameValidator.luau",
+      "BaseSHA256": "0b0354309b7498459ee6dbb302ab054a4df03bbd37efe5fb7e5301302a9247c8",
+      "BaseBytes": 17389,
+      "SHA256": "cc276b13a088101da92f563e4c4a77b5681e75fb0c00ecf1a48843bef205a4c7",
+      "Bytes": 11614
+    },
+    {
+      "Path": "src/voyage/VoyageLobbyServer.luau",
+      "BaseSHA256": "d44652af27573aac71fa8c52220e887d6168872f13469ce1291f9fa4dd3ff202",
+      "BaseBytes": 53328,
+      "SHA256": "74f010616b7320766b359c5f3d3072a2b6e0d9d2b8121970437134de6acb70d0",
+      "Bytes": 56893
+    },
+    {
+      "Path": "src/voyage/VoyageMenuServer.luau",
+      "BaseSHA256": "938484f087f2e6efd5acde283e4981e14b3d087ea0e60d78f90832b249f88427",
+      "BaseBytes": 65728,
+      "SHA256": "2b11b33384fcb259e0205e3ed65f471e96cffd954054017a095afc24550e3f33",
+      "Bytes": 70939
+    },
+    {
+      "Path": "tests/helpers/isolated_bridge_shell.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "1dbebc5b61943f5df222741ddf55f681b677892cb9b3995df5d2a3316338b527",
+      "Bytes": 4020
+    },
+    {
+      "Path": "tests/test_owner_aquarium_modular_exact_world_plan.luau",
+      "BaseSHA256": "7adee6ec0a9ebe8f1976603806142a97836f03f845571f674cd0b9a59b1d48b2",
+      "BaseBytes": 4496,
+      "SHA256": "28fd419f09a1ac40f7a12a12a5741e995d50c08fdbc7e2c812cda6fb0ee2f432",
+      "Bytes": 5011
+    },
+    {
+      "Path": "tests/test_owner_aquarium_source_integration.luau",
+      "BaseSHA256": "e383967f7695befffc07df5af72b576e15ef726153b06e6eac6d1ddc5a04cffc",
+      "BaseBytes": 9049,
+      "SHA256": "1760537a7f69cc6c7e975c5cf35b92505882446ae36f11b7c2ca50e8e9b344ba",
+      "Bytes": 9410
+    },
+    {
+      "Path": "tests/test_owner_lift_streaming_policy.luau",
+      "BaseSHA256": "0ce634251e551ecbedd501c546615daff380b78acd4017f52d5b853d78537492",
+      "BaseBytes": 16071,
+      "SHA256": "ec0d8448822dc78ad670236749489dd3b81d4e01450f8248b43048800dd526cc",
+      "Bytes": 16217
+    },
+    {
+      "Path": "tests/test_owner_tidelight_visitor_tour_policy.luau",
+      "BaseSHA256": "a57df8f405090e352933db409e6b33e0ae03c1055a862d50d742ed03d82a9ec8",
+      "BaseBytes": 9908,
+      "SHA256": "3a05260395d276ab4cd6bddfa7dce33325213a22fb7b4fbfe803b8f7add77f09",
+      "Bytes": 10710
+    },
+    {
+      "Path": "tests/test_submarine_v12_loading_gate.luau",
+      "BaseSHA256": "1a3f54f28fd5ce6bddff2c1077b611f39dc585ff596516d437234ffde3d3a236",
+      "BaseBytes": 5592,
+      "SHA256": "c93132aeb9b8f0b321694c449813ac34bcf5c5948097541a7bae562ae6212133",
+      "Bytes": 6200
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "1f4790c77fa974504f258e007d7f35a6a7fe67ca70c4c6dba82277453556e321",
+      "BaseBytes": 157599,
+      "SHA256": "9118f5952ddc7373e93dbe6b5e13fbe9d06ae290b18fce74985eae1a06c69305",
+      "Bytes": 157595
+    },
+    {
+      "Path": "tests/test_v12_audit_minimap_band_memo.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "fa2c8592cd9d6fa69ff1389936f216a9dde8e6af71f5cb8e16a454268f24b5ca",
+      "Bytes": 2251
+    },
+    {
+      "Path": "tests/test_v12_audit_ui_independent_repairs.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2590ae44859bcd12eb7cee44e75edc175bef2f7e7532b776ae2444c618ede656",
+      "Bytes": 9220
+    },
+    {
+      "Path": "tests/test_v12_creature_art_rigs.luau",
+      "BaseSHA256": "85c69f0cb9b4527daf80dcebc8014912511535a2e123663241edb4a7149e66fb",
+      "BaseBytes": 20014,
+      "SHA256": "26d09c993a570ba80a4e8b92b718942d1ab774f457882e41209b3165e45b3b17",
+      "Bytes": 21536
+    },
+    {
+      "Path": "tests/test_v12_creature_vfx_assets.py",
+      "BaseSHA256": "0e8f35796de9903d18ef7b96ca3c56c67c903a7de3f03dc8844b6fbda999e9e3",
+      "BaseBytes": 2859,
+      "SHA256": "3fb8da30d241f03a80bd329c6ee662cac2bead432755121dd5db8c94c3461360",
+      "Bytes": 4586
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseSHA256": "8e9c65173533c2062a2e1202b19ce80a15e785fd0843927dc3a8446316c4420b",
+      "BaseBytes": 10175,
+      "SHA256": "ee8d14fbcd4a0d10fe44a8c08f6c16a8f0a71b057f4c0bab629953c3b40f2866",
+      "Bytes": 9948
+    },
+    {
+      "Path": "tests/test_v12_enclosed_wall_source_only.py",
+      "BaseSHA256": "d00e5b7055cdcea907894de110bbb81d24297b8cd6591c4e1f483a8dc711d9fb",
+      "BaseBytes": 5029,
+      "SHA256": "1ec21a1f04c63832f825c3ab99654d17d532add19e6296ec7b4f4b3da6f0a721",
+      "Bytes": 5035
+    },
+    {
+      "Path": "tests/test_v12_handoff_provenance.py",
+      "BaseSHA256": "5db7740f518a73bebaedd4e7a98f660d9102896ab7f6e53ce2cfb7fcd85077d3",
+      "BaseBytes": 3862,
+      "SHA256": "21a0d63869d2bad0f0536dadbb6e1816f11697887df4637c2d927160618eef43",
+      "Bytes": 3946
+    },
+    {
+      "Path": "tests/test_v12_hud_raster_provider.luau",
+      "BaseSHA256": "8e1438d5c2f6b4b52ee97df0d5ea2dd08403f97c712ec13c68ef435c31420f20",
+      "BaseBytes": 11799,
+      "SHA256": "61230e6ffb17b3f875f8c705c7a7612aedbabf559cc6caca9e1fa5ae1f214221",
+      "Bytes": 12444
+    },
+    {
+      "Path": "tests/test_v12_luau_diagnostics.py",
+      "BaseSHA256": "c9dc7041a3e124cd2e8931c8738fa7fe929c8ad81c601928b3e5dfcea5689d1e",
+      "BaseBytes": 5356,
+      "SHA256": "1cd98a8aadf078692140155932bd863e4e9999acb65879ee9bad27ba26a8e5cf",
+      "Bytes": 6654
+    },
+    {
+      "Path": "tests/test_v12_menu_boot_cancellation.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "2448afef1f0d559a09c77a17067598bd7782f7c82ea3760a9d69d85de5aad34b",
+      "Bytes": 10662
+    },
+    {
+      "Path": "tests/test_v12_owner_actual_visual_source_integration.luau",
+      "BaseSHA256": "2dbe1b3661f6c6f9e8ecf0351356fb319a883a7b24a7451691f026ed2a059ba0",
+      "BaseBytes": 3945,
+      "SHA256": "8045afcd19686c256796650a364505836c437e9682944b74529a153aff87a1cb",
+      "Bytes": 4613
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_sound_presentation.luau",
+      "BaseSHA256": "1c4d39c7c3b812931682802e420e8defc2ee563a1b37b3c8562af45154e4eadc",
+      "BaseBytes": 11614,
+      "SHA256": "21230fcafe28ad2078d9a668362bb15b5effc19c4f27c5c8cdbdfd9c39c6eee6",
+      "Bytes": 12110
+    },
+    {
+      "Path": "tests/test_v12_owner_aquarium_username_board.luau",
+      "BaseSHA256": "0bff60eee062f3ae998f1f19d661b4e6b4fa3a223fd5d254d96d0daf19cbc838",
+      "BaseBytes": 4113,
+      "SHA256": "39a9c6dce08236bb232e4b36dbfa66e7e48602c7030aea4db33fbc909608f5d6",
+      "Bytes": 5112
+    },
+    {
+      "Path": "tests/test_v12_owner_context_and_chart_failure_bounds.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "0f928a353243cd4823a3aa068ecce6d4c505ae3aca718c61311e97c63f46963f",
+      "Bytes": 2833
+    },
+    {
+      "Path": "tests/test_v12_perf_boot_preload.luau",
+      "BaseSHA256": "2ec250cdd540e3ccee42b8876e10419e72d2a6b55dd77feb1f352e58b1eae8aa",
+      "BaseBytes": 4863,
+      "SHA256": "51f27816aa270a7aa9c305c0216fd6ff916fb0c5a14c860ccb8a924f75203885",
+      "Bytes": 6192
+    },
+    {
+      "Path": "tests/test_v12_persistence_audit_regressions.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "961d54a3a2030706352151cd261dae2be609696096ef9d469ea04dd0cbf09623",
+      "Bytes": 12910
+    },
+    {
+      "Path": "tests/test_v12_persistence_transport_backoff.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "90ddc358d34a96ce64b8e7cfe4b0a0e920b7432e413a6692e5e5f240a70d3797",
+      "Bytes": 7790
+    },
+    {
+      "Path": "tests/test_v12_private_hud_atlas_split.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "347b2633a20f61584cba6d7fd42d58d0d46c18714cd91df2ad8ba07aa8e15fd3",
+      "Bytes": 3521
+    },
+    {
+      "Path": "tests/test_v12_studio_stop.py",
+      "BaseSHA256": "c55c2eabe8ee94aad4e07d7b05ad5ebe0e9300b44d356ed41d5e848a97546abc",
+      "BaseBytes": 3927,
+      "SHA256": "d5b89c7bb3535a610001e8333269da515780fd41f30efd1c750f23c94a31e00f",
+      "Bytes": 3760
+    },
+    {
+      "Path": "tests/test_v12_syntax_inventory.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "94f3eeaa44ea84f479829f2d5f92e0ac78b2b713195afae90683b92f4b8148da",
+      "Bytes": 1990
+    },
+    {
+      "Path": "tests/test_v12_terrain_native_preflight.luau",
+      "BaseSHA256": "bd695d9c38258fc1bbd08b9dd2d0285a8311ae62921a462f85054490fefc15fd",
+      "BaseBytes": 7192,
+      "SHA256": "520cd8b602eefa286b242dac70d1b0b08eb2b8dd31a5a03d4d8b67342548d8eb",
+      "Bytes": 10003
+    },
+    {
+      "Path": "tests/test_v12_terrain_placement_candidate.luau",
+      "BaseSHA256": "55326082746c100454ccdefd6f9c2d11948381715764d7d5d22efe24a0873c28",
+      "BaseBytes": 3128,
+      "SHA256": "48e17c9d67a53e681b1b33d4b9ae1e609e94b18a0d459ac44c96c58c3f6a9736",
+      "Bytes": 3930
+    },
+    {
+      "Path": "tests/test_v12_title_import_preload.luau",
+      "BaseSHA256": "b10d85075ff12829fa795aa6231a6587577a0e1f342e0eea91ccefe695915293",
+      "BaseBytes": 3657,
+      "SHA256": "db72f2cbde1b136c183e11e85f58c595e72c32ed0177245fda5a6e4efa68912d",
+      "Bytes": 4239
+    },
+    {
+      "Path": "tests/test_v12_ui_map_view.luau",
+      "BaseSHA256": "a6926ab2fc30d4be60392363e6a3a3219d908e8ee17485d6069255fbb30d32e6",
+      "BaseBytes": 21227,
+      "SHA256": "b3e8f178dcc164f692138448b401ec6e251366826f6f6a01ca33863c758a4cfa",
+      "Bytes": 22973
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "5eea67bf1f5f347d2291476e9687871c354c0fecea4cf94ecf1b83c1a4a53552",
+      "BaseBytes": 225025,
+      "SHA256": "cf6da092f03aa0a70e71314f8b6c9795a4d9e4110863684a5093f237cb3b93ac",
+      "Bytes": 225021
+    },
+    {
+      "Path": "tests/test_voyage_audit_reliability.luau",
+      "BaseSHA256": "89a4377d2f6cff11c4f7056f63ca3f1e2da37e82b2767cd9171fd8c4942b0e57",
+      "BaseBytes": 26054,
+      "SHA256": "ce1887e4fe58eb2668240ec90d005821c4384fac90aca049d69c0b76738ff1c8",
+      "Bytes": 34293
+    },
+    {
+      "Path": "tests/test_world_presentation_audit_regressions.luau",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "f776656085bd443510273ff0a12cc06fa66ebdef33bc0d90632105094d13d7c2",
+      "Bytes": 9671
+    },
+    {
+      "Path": "tools/audit_v12_vfx_textures.py",
+      "BaseSHA256": "2ef5e4184dee2c3a2fa06a6edccd7ae32c4ae10d5cebe58f3d037231862d6f39",
+      "BaseBytes": 7803,
+      "SHA256": "7d54754064a04966a55f9d6403eebbec36b1201f34642c12360f98ee38d781e3",
+      "Bytes": 7827
+    },
+    {
+      "Path": "tools/check_luau_diagnostics.py",
+      "BaseSHA256": "f115cfd780a78b448521fe806d73713fd9670e3b81271b831e24ff5c11512cc7",
+      "BaseBytes": 12427,
+      "SHA256": "8f759d46c669d2367887671a83797cbf39cc6231e39d92de559feb379eb80bd3",
+      "Bytes": 16040
+    },
+    {
+      "Path": "tools/check_luau_syntax.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "eebc208a244e1af68c7d41f058fd0892202664589a5899b33efa515408ee9d1f",
+      "Bytes": 3142
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseSHA256": "b26777f5a3a6dd49fa0bba07b660ec326cd52e2e5fbb64b6dd0937bf3c117831",
+      "BaseBytes": 11791,
+      "SHA256": "27cc2dc0793bd51d64913d406de825a977caf88b27ded6899451c136df5f80ec",
+      "Bytes": 12404
+    },
+    {
+      "Path": "tools/luau_lsp_baseline_sites.json",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "845aabaa07f805b738efd0cbed772277515943e7f4454d5c6f52d9a88e6f2857",
+      "Bytes": 28654
+    },
+    {
+      "Path": "tools/prepare_private_hud_raster_place.py",
+      "BaseSHA256": null,
+      "BaseBytes": null,
+      "SHA256": "740ee92adb4cfc3f718aee469f50b4be8b125144c432ae8e1f8bc225708bb039",
+      "Bytes": 3282
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseSHA256": "b7cffa6cb3cccf75156db7f35950d723d9133553a629efe470b3a8113d705289",
+      "BaseBytes": 38725,
+      "SHA256": "4833cc772daa8a3a383d25288019dbc687b390947699856cd141952523dfe27f",
+      "Bytes": 38824
+    },
+    {
+      "Path": "tools/validate.sh",
+      "BaseSHA256": "87e2b3dcf806df0b1ed0a1652d92b3e183ca890e8c1078f8acc473961e301803",
+      "BaseBytes": 16120,
+      "SHA256": "69100f9aaaa1e72a99a197d2836aba5cb771ea12ee0a25b8c2fa538e78b199d9",
+      "Bytes": 15570
+    }
+  ]
+}

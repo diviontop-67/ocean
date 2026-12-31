@@ -461,7 +461,7 @@ function Exhibit:Start()
 	self.connection=game:GetService("RunService").Heartbeat:Connect(function(dt) self:Update(dt) end)
 end
 function Exhibit:Stop()
- self:_endArrival()
+ self:_endArrival();self.arrivalStamp=nil
 	self.running=false;if self.connection then self.connection:Disconnect();self.connection=nil end
 	for tank in pairs(self.entries) do self:_destroy(tank) end;self.seenPlots={};self.publicRosterCache={};self.privateProfile=nil;self.privateCache={}
 	if self.root then self.root:Destroy();self.root=nil end

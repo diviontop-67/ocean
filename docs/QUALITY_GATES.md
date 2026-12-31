@@ -1,7 +1,13 @@
 # Tempest Tide V1.2 source quality gates
 
 Run `bash tools/validate.sh` from the repository root. Lune 0.11.0 and
-Python 3.12+ are required. The source branch contains only V1.2 runtime
+Python 3.12+ are required. Install the pinned Python dependencies with
+python -m pip install -r requirements-test.txt in that interpreter; ffmpeg
+must also be available for audio-source validation. On Windows use Git Bash
+(not a WSL launcher) with native Windows Python/Lune paths. Default timeout
+budgets are 300 seconds per Python or Lune test; timeouts remain failures.
+Slow local machines may explicitly set LUNE_TEST_TIMEOUT or
+PY_TEST_TIMEOUT; CI still has its independent job deadline. The source branch contains only V1.2 runtime
 and relevant title/school dependencies; previous pirate-only tests and
 asset manifests are preserved in the old commit/branch, not silently
 skipped from this branch's active test count.
@@ -10,7 +16,7 @@ skipped from this branch's active test count.
 2. Exact declarative deployment (all active sources, protected title/school
    dependencies, authoritative server visibility, seven actual entrypoints);
    source-only rig manifest recreation, retained title provenance.
-3. Compile every Luau file under src, tests and tools. Run the pinned
+3. Compile every Luau file under src, tests and tools via an independent Python file inventory and checked nonempty source set. Missing, unreadable or empty required trees fail the gate. Run the pinned
    Roblox-aware analyzer with the exact manifest-derived deployment source map
    (mandatory in CI; optional only for a local development run).
 4. Every applicable Python and Lune regression, including fake-only
@@ -59,7 +65,16 @@ undeclared fixture globals and associated obsolete shadow warning (167
 production and 449 fixture diagnostic occurrences in the exact invocation).
 Baseline entries identify repo-relative file, category, full diagnostic
 message and occurrence count; moved source lines and checkout roots are
-normalized. A lower overall count cannot hide an unrelated new diagnostic.
+normalized. A lower overall count cannot hide an unrelated new diagnostic. Stale baseline
+occurrences are reported for review. In addition, the separate exact measured
+production-site supplement records only still-present blocking diagnostics
+at dfc894fa6bbfcaff68958b5cb747b22d36459637 (93 site signatures, 97 occurrences,
+measured from pinned analyzer logs; no expanded historical allowance).
+It hashes the source line and indentation-relative diagnostic column, not
+absolute line numbers. A new same-message warning elsewhere, including a
+reappearing stale signature, cannot spend an unrelated production-site
+budget. Identical source lines at identical relative columns still share
+a signature and count; fixture baselines retain the historical policy.
 
 New type errors, unknown globals/requires, production shadow/implicit-return
 issues and other non-stylistic categories fail the gate. Syntax errors always

@@ -144,10 +144,19 @@ check(Art.Readiness(registry,Catalog.TemplateKeys(),false),"production structura
 local canonicalKeys=Catalog.TemplateKeys()
 readinessProfiling=true
 local function legacyReadiness(folder,keys,approvedOnly)
- local unavailable={}
+ local unavailable,exists,requested={},{},{}
  for _,key in ipairs(keys)do
+  requested[key]=true
   local source,capability=Art.Find(folder,key)
-  if not source or(approvedOnly and capability.Mode~="Approved")then unavailable[#unavailable+1]=key end
+  if not source or(approvedOnly and capability.Mode~="Approved")then unavailable[#unavailable+1]=key else exists[key]=true end
+ end
+ if not approvedOnly then
+  local full={}
+  for _,key in ipairs(unavailable)do
+   local base=key:gsub("_LOD[12]$","")
+   if not (requested[base]and requested[base.."_LOD1"]and requested[base.."_LOD2"]and (exists[base]or exists[base.."_LOD1"]or exists[base.."_LOD2"]))then full[#full+1]=key end
+  end
+  unavailable=full
  end
  return #unavailable==0,unavailable
 end
@@ -279,3 +288,16 @@ setSnapshot(fake,now);c:_draw();check(not c.PlateLight.Enabled and c.Anchor.CFra
 setSnapshot(recovery,now);c:_draw();now+=.60;c:_draw();check(not c.PlateLight.Enabled,"old accepted plate never keeps optional light")
 x.Art={Mode="Legacy"};setSnapshot(recovery,now);c:_draw();check(not c.PlateLight.Enabled and c.Anchor.Transparency==.25,"legacy exact server cue without pretending approved material")
 print("V12 actual source creature rig contract: "..n.." assertions / 24 exact templates / 3 native fixture scales each")
+
+-- Missing or invalid optional art cannot block the validated family. Strict
+-- approval and explicit single-key checks still require all requested names.
+local baseKey=canonicalKeys[1];local base=assert(Art.Find(registry,baseKey))
+local optional1=assert(Art.Find(registry,baseKey.."_LOD1"));local optional2=assert(Art.Find(registry,baseKey.."_LOD2"))
+local old1,old2=optional1.Name,optional2.Name;optional1.Name="NotRequestedLOD1";optional2.Name="NotRequestedLOD2"
+check(Art.Readiness(registry,canonicalKeys,false),"validated near covers optional missing LODs")
+check(not Art.Readiness(registry,canonicalKeys,true),"strict approved tier bundle remains fail-closed")
+check(not Art.Readiness(registry,{baseKey.."_LOD1"},false),"explicit requested individual tier remains strict")
+base.Name="NotRequestedNear";check(not Art.Readiness(registry,canonicalKeys,false),"all three family variants absent must block")
+optional1.Name=old1;check(Art.Readiness(registry,canonicalKeys,false),"exact validated LOD1 can cover absent near")
+base.Name=baseKey;optional2.Name=old2
+print("PASS optional creature visual family readiness regression")

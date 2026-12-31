@@ -174,15 +174,19 @@ function Controller:Admit(actor,now)
  if not ok or type(c)~="table"or c.ActorId~=actor then return nil,"untrusted-provider"end
  if t==nil then local why;t,why=V.BuildDefaultTour(c);if not t then return nil,why end end
  local plan,why=V.ValidateTour(c,t);if not plan then return nil,why end
+ if self.Active[actor]then return nil,"busy-or-invalid"end
  local count=self.PlotCounts[plan.PlotId]or 0;if count>=MAX_TOURS then return nil,"tour-budget"end
  self.NextToken+=1;local r={Plan=plan,Token=self.NextToken,Index=1,Phase="Running",Started=now,StepStarted=now};self.Active[actor]=r;self.PlotCounts[plan.PlotId]=count+1
  -- Driver must physically start the typed action and reserve protected return
  -- access before movement. Failure enters safe recovery, never fake completion.
- if not oktrue(self.Driver,"PinReturnAndBeginStep",r,plan.Steps[1])then r.Phase="Recovering";oktrue(self.Driver,"RecoverToVerifiedRefuge",r)end
+ if not oktrue(self.Driver,"PinReturnAndBeginStep",r,plan.Steps[1])then
+  r.Phase="Recovering";r.RecoveryRetryAt=now+1;r.RecoveryRequested=oktrue(self.Driver,"RecoverToVerifiedRefuge",r)
+  return nil,"physical-start-failed-recovering"
+ end
  return r.Token,"admitted"
 end
 local function recover(self,r)
- if r.Phase~="Recovering"then r.Phase="Recovering";oktrue(self.Driver,"RecoverToVerifiedRefuge",r)end
+ if r.Phase~="Recovering"then r.Phase="Recovering";r.RecoveryRetryAt=self.LastTick+1;r.RecoveryRequested=oktrue(self.Driver,"RecoverToVerifiedRefuge",r)end
 end
 function Controller:Cancel(actor)local r=self.Active[actor];if not r then return false end;recover(self,r);return true end
 local function completed(r,s,o)
@@ -198,7 +202,8 @@ function Controller:Tick(now)
  if not finite(now)or now<self.LastTick or now-self.LastTick<.199 then return end;self.LastTick=now
  for actor,r in pairs(self.Active)do
   local ok,o=call(self.Driver,"ReadActualVisitorObservation",r)
-  local valid=ok and type(o)=="table"and o.ActorId==actor and o.Token==r.Token and o.LeaseKey==r.Plan.LeaseKey and o.ReturnPinIntact==true
+  local exact=ok and type(o)=="table"and o.ActorId==actor and o.Token==r.Token and o.LeaseKey==r.Plan.LeaseKey
+  local valid=exact and o.ReturnPinIntact==true
   if r.Phase=="Running"then
    local s=r.Plan.Steps[r.Index]
    if not valid or o.RoutePermissionStillValid~=true or o.Index~=r.Index then recover(self,r)
@@ -208,10 +213,13 @@ function Controller:Tick(now)
     else r.Index+=1;r.StepStarted=now;if not oktrue(self.Driver,"BeginActualTypedStep",r,r.Plan.Steps[r.Index])then recover(self,r)end end
    elseif now-r.StepStarted>=s.Timeout then recover(self,r)end
   end
+  if r.Phase=="Complete"and not valid and not (exact and o.ActualSafeExitOrExactActorRemoval==true and o.ExactActorPhysicalObservation==true)then recover(self,r)end
   -- No synthetic arrival, deletion, cross-floor pose, or pin release on an
   -- observation timeout. Driver actual exit or exact removal/refuge evidence.
-  if valid and (r.Phase=="Recovering"or r.Phase=="Complete")and o.ExactActorPhysicalObservation==true and o.ActualSafeExitOrExactActorRemoval==true and oktrue(self.Driver,"ReleaseVerifiedVisitorPins",r)then
+  if exact and (r.Phase=="Recovering"or r.Phase=="Complete")and o.ExactActorPhysicalObservation==true and o.ActualSafeExitOrExactActorRemoval==true and oktrue(self.Driver,"ReleaseVerifiedVisitorPins",r)then
    self.Active[actor]=nil;self.PlotCounts[r.Plan.PlotId]=math.max(0,(self.PlotCounts[r.Plan.PlotId]or 1)-1)
+  elseif r.Phase=="Recovering"and (not r.RecoveryRequested or not valid)and now>=(r.RecoveryRetryAt or 0)then
+   r.RecoveryRetryAt=now+1;r.RecoveryRequested=oktrue(self.Driver,"RecoverToVerifiedRefuge",r)
   end
  end
 end

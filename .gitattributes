@@ -1,0 +1,3 @@
+# Provenance checks measure committed raw bytes. Do not transform historical
+# LF/CRLF text, PNGs, GLBs or manifests at checkout on a different OS.
+* -text

@@ -3,6 +3,8 @@ from collections import Counter
 import importlib.util
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("diagnostics", ROOT/"tools/check_luau_diagnostics.py")
@@ -72,24 +74,39 @@ assert {key[0] for key in baseline} == {"production", "fixture"}
 assert not any("Unknown global 'near'" in k[3] or "Unknown global 'aquarium'" in k[3]
                for k in baseline), "known fixed fixture defects must not be grandfathered"
 assert all(k[2] != "SyntaxError" for k in baseline)
+measured_sites = d.load_sites(ROOT/"tools/luau_lsp_baseline_sites.json",baseline)
+assert sum(measured_sites.values()) == 97 and len(measured_sites) == 93
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    (root/"src").mkdir()
+    f=root/"src/Foo.luau"
+    first=Counter()
+    f.write_text("local x = original()\n",encoding="utf-8")
+    a,_=d.parse_output("src/Foo.luau(1,11): TypeError: same message",root,first)
+    moved=Counter()
+    f.write_text("-- comment\n\tlocal x = original()\n",encoding="utf-8")
+    b,_=d.parse_output("src/Foo.luau(2,12): TypeError: same message",root,moved)
+    assert a==b and first==moved and not d.compare_sites(moved,first)
+    f.write_text("local y = different()\n",encoding="utf-8")
+    different=Counter()
+    now,_=d.parse_output("src/Foo.luau(1,11): TypeError: same message",root,different)
+    assert now==a and not d.compare(now,a)[0], "illustrate historical equal-count blind spot"
+    assert d.compare_sites(different,first), "different source site must not inherit old approval"
+    assert d.compare_sites(first,Counter()), "missing/stale site cannot fund later reappearance"
+
 with tempfile.TemporaryDirectory() as directory:
     tmp = Path(directory)
-    fake = tmp/"luau-lsp"
-    fake.write_text("#!/bin/sh\necho 1.70.1\n")
-    fake.chmod(0o755)
     wrong = tmp/"wrong.d.luau"
     wrong.write_text("declare anything: any")
-    try:
-        d.verify_tools(str(fake), wrong)
-    except ValueError as error:
-        assert "SHA-256" in str(error)
-    else:
-        raise AssertionError("unverified definition file must fail closed")
-    fake.write_text("#!/bin/sh\necho 2.0.0\n")
-    try:
-        d.verify_tools(str(fake), wrong)
-    except ValueError as error:
-        assert "1.70.1" in str(error)
-    else:
-        raise AssertionError("unverified analyzer version must fail closed")
+    fake = tmp/"fake-analyzer"
+    for version, expected in (("1.70.1", "SHA-256"), ("2.0.0", "1.70.1")):
+        reply = subprocess.CompletedProcess([str(fake), "--version"], 0, stdout=version+"\n", stderr="")
+        with patch.object(d.subprocess, "run", return_value=reply) as runner:
+            try:
+                d.verify_tools(str(fake), wrong)
+            except ValueError as error:
+                assert expected in str(error)
+            else:
+                raise AssertionError("unverified analyzer version/definitions must fail closed")
+            runner.assert_called_once_with([str(fake), "--version"], capture_output=True, text=True, timeout=15)
 print("PASS analyzer signature policy, exact baseline, fixture/production separation, startup/version/definitions guards")

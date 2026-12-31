@@ -37,7 +37,7 @@ def inspect(root,require_geometry=False):
                 check(min_alpha<max_alpha and max_alpha>20,"missing actual alpha contrast "+key)
             check(row["TemplatePath"]=="TempestTide.V12.Templates.VFX."+key,"wrong canonical path "+key)
             check(row["RobloxAssetId"] is None,"source manifest must not claim registration "+key)
-            rows[key]={"File":str(path.relative_to(root)),"Manifest":rel,
+            rows[key]={"File":path.relative_to(root).as_posix(),"Manifest":rel,
                        "SHA256":row["SHA256"],"Size":[w,h],"RawPNGBytes":len(data),
                        "DecodedRGBABytes":w*h*4,"RobloxAssetId":None,"TemplatePath":row["TemplatePath"],
                        "MinAlpha":min_alpha,"MaxAlpha":max_alpha}
@@ -46,7 +46,7 @@ def inspect(root,require_geometry=False):
     for domain in DOMAINS:
         for p in (root/"src"/domain).glob("*.luau"):
             for key in PATTERN.findall(p.read_text()):
-                refs.setdefault(key,set()).add(str(p.relative_to(root)))
+                refs.setdefault(key,set()).add(p.relative_to(root).as_posix())
     runtime=[]
     geometry=[]
     for key,sources in sorted(refs.items()):
@@ -63,7 +63,7 @@ def inspect(root,require_geometry=False):
             bounds=(root/"src/overhaul_world/WorldArtBounds.luau").read_text()
             check(bool(re.search(r"\bBounds\."+re.escape(key)+r"\s*=",bounds)),"runtime VFX key lacks declared authored geometry "+key)
             if require_geometry:check(path.is_file(),"required raw geometry missing "+key)
-            geometry.append({"Key":key,"Source":sorted(sources),"File":str(path.relative_to(root)),"LocalRawGLBPresent":path.is_file()})
+            geometry.append({"Key":key,"Source":sorted(sources),"File":path.relative_to(root).as_posix(),"LocalRawGLBPresent":path.is_file()})
     # Raw geometry requires the original exact six metadata rows, source
     # provenance, both LODs and actual vertex/index bounds; naming alone is
     # not proof. The other world assets remain a distinct native import gate.
@@ -88,7 +88,7 @@ def inspect(root,require_geometry=False):
             expected_bounds=[[lo[0],lo[2],-hi[1]],[hi[0],hi[2],-lo[1]]]
             error=max(abs(a-b)for r,q in zip(result["worldBounds"],expected_bounds)for a,b in zip(r,q))
             check(error<=.0001,"geometry axis/bounds mismatch "+key)
-            geometry_assets[key]={"File":str(path.relative_to(root)),"SHA256":result["sha256"],"Triangles":result["triangles"],
+            geometry_assets[key]={"File":path.relative_to(root).as_posix(),"SHA256":result["sha256"],"Triangles":result["triangles"],
                                   "Meshes":result["meshLeaves"],"BoundsGLTF":result["worldBounds"],"MaxBoundsErrorStuds":error,"RobloxAssetId":None}
         check(set(geometry_assets)==expected,"all existing water FX hero and LOD assets verified")
     elif require_geometry:raise ValueError("Missing exact VFX geometry provenance subset")

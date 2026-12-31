@@ -151,8 +151,12 @@ local duplicate=holder(1,"rbxassetid://123457");now+=1.4;static:Update();ck(not 
 duplicate:Destroy();first:Destroy();local second=holder(1,"rbxassetid://99999");now+=1.4;static:Update();local b1=static.Bindings[target]
 ck(b1 and b1.Label.Image==second.Image and not b1.Ready and old.Visible,"replacement source independent pending")
 b1.Label.IsLoaded=true;static:Update();ck(b1.Ready and not old.Visible)
-b1.Label.IsLoaded=false;static:Update();ck(not static.Bindings[target]and old.Visible,"lost native image immediately restores fallback")
-made=calls.Label;now+=1.4;static:Update();ck(calls.Label==made,"same timed-out/withdrawn page cannot thrash labels")
+b1.Label.IsLoaded=false;static:Update();ck(static.Bindings[target]==b1 and not b1.Ready and old.Visible and not hidden.Visible and newChild.Visible and b1.Label.ImageTransparency==1,"lost native image immediately restores exact fallback")
+made=calls.Label;now+=1.4;static:Update();ck(calls.Label==made and static.Bindings[target]==b1,"transient loss never thrashes labels")
+b1.Label.IsLoaded=true;static:Update();ck(b1.Ready and not old.Visible and not newChild.Visible and calls.Label==made,"same verified label recovers before deadline")
+b1.Label.IsLoaded=false;static:Update();ck(old.Visible and not hidden.Visible and newChild.Visible)
+now+=4.1;static:Update();ck(not static.Bindings[target] and old.Visible and b1.Label.Destroyed,"persistent loss is bounded by normal load deadline")
+now+=1.4;static:Update();ck(calls.Label==made,"same timed-out page remains blocked without thrashing labels")
 second.Image="rbxassetid://123457";now+=1.4;static:Update();ck(static.Bindings[target]~=nil,"new exact verified image may retry")
 static:Release(target);ck(old.Visible and not hidden.Visible and newChild.Visible and static.DesiredCount==0)
 -- A bounded pending desired registry never allocates on missing page.

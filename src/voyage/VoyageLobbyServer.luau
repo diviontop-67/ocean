@@ -64,12 +64,7 @@ local Remotes = VoyageData.ensureRemotes()
 -- Runtime mode detection
 -- ---------------------------------------------------------------------------
 
-local runtimeMode: string? = VoyageData.defaultModeForPlace(game.PlaceId)
-local modeLocked = runtimeMode ~= nil
-if runtimeMode == "Lobby" then
-	Workspace:SetAttribute("VoyageRuntimeMode", "Lobby")
-end
-
+local runtimeMode: string? = nil
 local function setLastError(message: any): ()
 	Workspace:SetAttribute("VoyageLastError", VoyageData.truncateMessage(message, Config.MaxMessageLength))
 end
@@ -92,6 +87,16 @@ local departing: { [any]: boolean } = {}
 local arriving: { [number]: any } = {}
 local returner=VoyageData.newReturnController({Scope="lobby",Now=function()return Workspace:GetServerTimeNow()end,Delay=task.delay,
  NewOptions=function()return Instance.new("TeleportOptions")end,Teleport=TeleportService,Remote=Remotes.ReturnState,OnError=setLastError})
+
+local ingress={}
+local function allowLobbyRequest(player)
+	if player.Parent~=Players then return false end
+	local now=os.clock();local row=ingress[player]
+	if not row then row={Tokens=8,At=now};ingress[player]=row end
+	row.Tokens=math.min(8,row.Tokens+math.max(0,now-row.At)*4);row.At=now
+	if row.Tokens<1 then return false end
+	row.Tokens-=1;return true
+end
 
 local lobby = {
 	active = false,
@@ -123,6 +128,7 @@ local lobby = {
 	launchFailed = false,
 	heartbeatRunning = false,
 	directoryTransition = nil :: string?,
+	rosterDirty=false,
 }
 
 local directoryMap: any = nil
@@ -362,6 +368,16 @@ local function heartbeatOnce(): ()
 	elseif adoptHost(updated)then publishLobbyState()end
 end
 
+local function flushRosterAfterTransition()
+	if lobby.rosterDirty then
+		lobby.rosterDirty=false
+		task.defer(function()
+			if lobby.directoryTransition then lobby.rosterDirty=true
+			elseif lobby.active and not lobby.closing then heartbeatOnce()end
+		end)
+	end
+end
+
 local function ensureHeartbeatLoop(): ()
 	if lobby.heartbeatRunning then
 		return
@@ -547,6 +563,7 @@ lockAndStartCountdown = function(hostPlayer: any): ()
 	)
 	if lobby.directoryTransition~=transitionId then return end
 	lobby.directoryTransition=nil
+	flushRosterAfterTransition()
 	if not lobby.active or lobby.state~=States.Open then return end
 	if not ok or updated == nil then
 		setLastError("StartCountdown failed: " .. tostring(err or rejectionReason or "record unavailable"))
@@ -632,6 +649,7 @@ revertToOpen = function(hostPlayer: any): boolean
 	)
 	if lobby.directoryTransition~=transitionId then return false end
 	lobby.directoryTransition=nil
+	flushRosterAfterTransition()
 	if not lobby.active or lobby.state~=previousState then return false end
 	if not ok or updated == nil then
 		warn("[VoyageLobbyServer] cancel countdown failed: " .. tostring(err or "record missing"))
@@ -840,6 +858,14 @@ beginLaunch = function(generation: number, isRetry: boolean?): ()
 	if not lobby.active or lobby.generation~=generation or lobby.state~=States.Launching then return end
 	-- Heartbeat can yield; don't launch a player who left while it was
 	-- writing. The frozen roster in the session remains unchanged.
+	local liveOk,liveSession=VoyageData.getAsync(sessions,lobby.sessionId,Config.MemoryStoreMaxAttempts,Config.MemoryStoreBackoffBaseSeconds)
+	if not lobby.active or lobby.generation~=generation or lobby.state~=States.Launching then return end
+	if not liveOk or type(liveSession)~="table"or liveSession.SessionId~=lobby.sessionId or liveSession.GameServerId~=lobby.gameServerId
+		or liveSession.PlaceId~=Config.GamePlaceId or liveSession.LobbyId~=lobby.lobbyId or liveSession.Mode~="Multiplayer"or (liveSession.State~="Launching"and liveSession.State~="Active")
+		or not VoyageData.isFresh(liveSession,Workspace:GetServerTimeNow(),Config.VoyageSessionTTLSeconds) then
+		lobby.launchAttemptToken+=1;handleLaunchFailure(lobby.launchAttemptToken,"Could not reverify the voyage after updating the harbor.");return
+	end
+	arrived=VoyageData.copyNumberList(liveSession.ArrivedUserIds)
 	crew={};for _,entry in ipairs(getRoster())do
 		if table.find(lobby.sessionExpectedUserIds,entry.userId)and not table.find(arrived,entry.userId)then crew[#crew+1]=entry.player end
 	end
@@ -935,7 +961,7 @@ local function bootstrapLobby(record: any): boolean
 end
 
 local function handleLobbyArrival(player: any, joinData: any, parsed: any): ()
-	if parsed == nil or parsed.mode ~= "MultiplayerLobby" then
+	if not VoyageData.isReservedServer()or game.PlaceId~=Config.LobbyPlaceId or parsed == nil or parsed.mode ~= "MultiplayerLobby" then
 		rejectArrival(player, "This crew lobby is no longer available.")
 		return
 	end
@@ -949,6 +975,7 @@ local function handleLobbyArrival(player: any, joinData: any, parsed: any): ()
 	if accepted[player] ~= nil then
 		return
 	end
+	if lobby.closing then rejectArrival(player,"That crew is no longer available.");return end
 	if lobby.active then
 		if lobby.directoryTransition then rejectArrival(player,"The crew is changing its voyage.");return end
 		if lobby.lobbyId ~= lobbyId then
@@ -992,9 +1019,9 @@ local function handleLobbyArrival(player: any, joinData: any, parsed: any): ()
 			rejectionReason = "That crew is no longer available."
 			return nil
 		end
-		if type(game.PrivateServerId)=="string"and game.PrivateServerId~=""and game.PrivateServerId~=reservedServerId then rejectionReason="This crew does not match your destination.";return nil end
-		if player.Parent==nil or arriving[userId]~=player then return nil end
-		if not VoyageData.isFresh(oldValue, now, Config.LobbyDirectoryTTLSeconds) then
+		if game.PrivateServerId~=reservedServerId or oldValue.PlaceId~=game.PlaceId then rejectionReason="This crew does not match your destination.";return nil end
+		if player.Parent==nil or arriving[userId]~=player or lobby.closing or (Workspace:GetAttribute("VoyageRuntimeMode")~=nil and Workspace:GetAttribute("VoyageRuntimeMode")~="Lobby") then return nil end
+		if not VoyageData.isFresh(oldValue, Workspace:GetServerTimeNow(), Config.LobbyDirectoryTTLSeconds) then
 			rejectionReason = "That crew is no longer available."
 			return nil
 		end
@@ -1057,7 +1084,24 @@ local function handleLobbyArrival(player: any, joinData: any, parsed: any): ()
 		Config.MemoryStoreBackoffBaseSeconds
 	)
 	if arriving[userId]==player then arriving[userId]=nil end
-	if player.Parent==nil then return end
+	if player.Parent==nil then
+		-- A successful write may have consumed the reservation before the
+		-- disconnect arrived. Remove only that exact booking, never its replacement.
+		if ok and type(updated)=="table" then
+			VoyageData.updateAsync(map,lobbyId,function(old,key)
+				if type(old)~="table" or old.LobbyId~=lobbyId or old.ReservedLobbyServerId~=game.PrivateServerId or arriving[userId]~=nil
+					or not VoyageData.memberBookingMatches(old,userId,parsed.bookingId)then return nil end
+				for p,row in pairs(accepted)do if row.userId==userId and p.Parent~=nil then return nil end end
+				local now=Workspace:GetServerTimeNow();local nextRecord=VoyageData.pruneReservations(old,now)
+				local ids=nextRecord.MemberUserIds;local idx=table.find(ids,userId);if not idx then return nil end
+				table.remove(ids,idx);nextRecord.MemberCount=#ids;VoyageData.pruneMemberBookings(nextRecord)
+				if #ids==0 and not lobby.active then nextRecord.State=States.Closed;VoyageData.setReservations(nextRecord,{})
+				else VoyageData.promoteMissingHost(nextRecord,now,nameFor)end
+				return nextRecord,key or old.CreatedAt or now
+			end,Config.LobbyDirectoryTTLSeconds,Config.MemoryStoreMaxAttempts,Config.MemoryStoreBackoffBaseSeconds)
+		end
+		return
+	end
 	if not ok then
 		warn("[VoyageLobbyServer] arrival update failed: " .. tostring(err))
 		setLastError("Lobby arrival update failed: " .. tostring(err))
@@ -1073,6 +1117,7 @@ local function handleLobbyArrival(player: any, joinData: any, parsed: any): ()
 		return
 	end
 
+	if lobby.closing or (Workspace:GetAttribute("VoyageRuntimeMode")~=nil and Workspace:GetAttribute("VoyageRuntimeMode")~="Lobby") or (lobby.active and lobby.lobbyId~=lobbyId) then rejectArrival(player,"That crew is no longer available.");return end
 	if not lobby.active then
 		if not bootstrapLobby(updated) then
 			rejectArrival(player, "That crew is no longer available.")
@@ -1091,6 +1136,7 @@ local function handleLobbyArrival(player: any, joinData: any, parsed: any): ()
 		lobby.hostDisplayName = VoyageData.sanitizeDisplayName(player.DisplayName)
 	end
 
+	runtimeMode="Lobby"
 	player:SetAttribute("VoyageMode", "Lobby")
 	player:SetAttribute("VoyageLobbyId", lobby.lobbyId)
 	player:SetAttribute("VoyageError", nil)
@@ -1118,6 +1164,7 @@ end
 --- Rewrite MemberUserIds/PendingUserIds in the directory after a roster change
 --- (leave or kick). accepted[] must already reflect the remaining members.
 local function syncDirectoryAfterRosterChange(_removedUserId: number?): ()
+	if lobby.directoryTransition then lobby.rosterDirty=true;return end
 	local lobbyId = lobby.lobbyId
 	if lobbyId == nil then
 		return
@@ -1158,6 +1205,7 @@ local function syncDirectoryAfterRosterChange(_removedUserId: number?): ()
 end
 
 local function onPlayerRemoving(player: any): ()
+	ingress[player]=nil
 	returner:Remove(player);departing[player]=nil
 	if arriving[player.UserId]==player then arriving[player.UserId]=nil end
 	local info = accepted[player]
@@ -1193,10 +1241,7 @@ end
 -- ---------------------------------------------------------------------------
 
 TeleportService.TeleportInitFailed:Connect(function(player: any, teleportResult: any, errorMessage: any, placeId: any, teleportOptions: any)
-	if runtimeMode ~= "Lobby" then
-		return
-	end
-	if returner:Failure(player,placeId,teleportOptions,tostring(errorMessage))then return end
+	if returner:Has(player)and returner:Failure(player,placeId,teleportOptions,tostring(errorMessage))then return end
 	if not lobby.active or lobby.state ~= States.Launching or lobby.launchFailed then
 		return
 	end
@@ -1216,7 +1261,7 @@ TeleportService.TeleportInitFailed:Connect(function(player: any, teleportResult:
 end)
 
 Remotes.RetryReturn.OnServerEvent:Connect(function(player: any)
-	if runtimeMode=="Lobby"then returner:Retry(player)end
+	if returner:Has(player)then returner:Retry(player)end
 end)
 
 -- ---------------------------------------------------------------------------
@@ -1224,7 +1269,7 @@ end)
 -- ---------------------------------------------------------------------------
 
 Remotes.StartCountdown.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	if not lobby.active or accepted[player] == nil or departing[player] then
@@ -1258,7 +1303,7 @@ Remotes.StartCountdown.OnServerEvent:Connect(function(player: any)
 end)
 
 Remotes.CancelCountdown.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	if not lobby.active or accepted[player] == nil or departing[player] then
@@ -1279,7 +1324,7 @@ Remotes.CancelCountdown.OnServerEvent:Connect(function(player: any)
 end)
 
 Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, rawVisibility: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	if not lobby.active or accepted[player] == nil or departing[player] then
@@ -1309,6 +1354,9 @@ Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, rawVisibi
 		sendError(player, "The harbor ledger is unavailable — try again.")
 		return
 	end
+	local transitionId=VoyageData.generateGuid(HttpService)
+	if not transitionId then return end
+	lobby.directoryTransition=transitionId
 	local rejectionReason: string? = nil
 	local transform = function(oldValue: any, oldSortKey: any): (any, any?)
 		rejectionReason = nil
@@ -1316,7 +1364,7 @@ Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, rawVisibi
 			rejectionReason = "This crew lobby has expired."
 			return nil
 		end
-		if oldValue.State ~= States.Open or lobby.directoryTransition or departing[player] or accepted[player]==nil or oldValue.HostUserId~=player.UserId then
+		if oldValue.State ~= States.Open or lobby.directoryTransition~=transitionId or not lobby.active or lobby.closing or departing[player] or accepted[player]==nil or oldValue.HostUserId~=player.UserId then
 			rejectionReason = "Visibility can only be changed before the countdown starts."
 			return nil
 		end
@@ -1335,6 +1383,9 @@ Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, rawVisibi
 		Config.MemoryStoreMaxAttempts,
 		Config.MemoryStoreBackoffBaseSeconds
 	)
+	if lobby.directoryTransition~=transitionId then return end
+	lobby.directoryTransition=nil;flushRosterAfterTransition()
+	if not lobby.active or lobby.closing then return end
 	if not ok or updated == nil then
 		setLastError("SetLobbyVisibility failed: " .. tostring(err or rejectionReason or "record unavailable"))
 		sendError(player, rejectionReason or "Could not change visibility — try again.")
@@ -1345,7 +1396,7 @@ Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, rawVisibi
 end)
 
 Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	-- Legacy Leave retry is harmless for a detached return record; it
@@ -1375,7 +1426,7 @@ Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
 end)
 
 Remotes.KickPlayer.OnServerEvent:Connect(function(player: any, rawTargetUserId: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	if not lobby.active or accepted[player] == nil or departing[player] then
@@ -1425,21 +1476,21 @@ end)
 -- Reserved lobby mode has no menu-side player pool to invite from: the invite
 -- list is empty and invite actions return a clear error (kicking still works).
 Remotes.RequestInviteList.OnServerEvent:Connect(function(player: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	VoyageData.safeFire(Remotes.InvitePlayerList, player, {})
 end)
 
 Remotes.InvitePlayer.OnServerEvent:Connect(function(player: any, _targetUserId: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	sendError(player, "Crew invites can only be sent from the harbor menu.")
 end)
 
 Remotes.RespondInvite.OnServerEvent:Connect(function(player: any, _inviteId: any, _accept: any)
-	if runtimeMode ~= "Lobby" then
+	if runtimeMode ~= "Lobby" or not allowLobbyRequest(player) then
 		return
 	end
 	sendError(player, "That crew invite is no longer available.")
@@ -1453,26 +1504,10 @@ end)
 -- ---------------------------------------------------------------------------
 
 local function onPlayerAdded(player: any): ()
-	local joinData = VoyageData.getJoinData(player)
-	local teleportData = if joinData ~= nil then joinData.TeleportData else nil
-	local parsed = VoyageData.parseTeleportData(teleportData)
-	local arrivalMode: string? = nil
-	if parsed ~= nil then
-		if parsed.mode == "MultiplayerLobby" then
-			arrivalMode = "Lobby"
-		elseif parsed.mode == "Solo" or parsed.mode == "Multiplayer" then
-			arrivalMode = "Game"
-		end
-	end
-	if not modeLocked then
-		modeLocked = true
-		runtimeMode = arrivalMode or "Menu"
-	end
-	if runtimeMode ~= "Lobby" then
-		return
-	end
-	Workspace:SetAttribute("VoyageRuntimeMode", "Lobby")
-	handleLobbyArrival(player, joinData, parsed)
+	if not VoyageData.isReservedServer()or game.PlaceId~=Config.LobbyPlaceId or returner:Has(player)then return end
+	local joinData=VoyageData.getJoinData(player)
+	local parsed=VoyageData.parseTeleportData(if joinData then joinData.TeleportData else nil)
+	if parsed and parsed.mode=="MultiplayerLobby"then handleLobbyArrival(player,joinData,parsed)end
 end
 
 Players.PlayerAdded:Connect(onPlayerAdded)

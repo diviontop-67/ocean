@@ -214,6 +214,16 @@ function A:_restoreLocalGrade()
   write(self.grade,"Saturation",0);write(self.grade,"Contrast",0)
  end
 end
+local function readDepthLight(light,key)return light[key]end
+local function blendDepthLight(light,key,old,target,alpha,restoring)
+ if typeof(old)=="Color3"and typeof(target)=="Color3"then
+  local difference=math.max(math.abs(old.R-target.R),math.abs(old.G-target.G),math.abs(old.B-target.B))
+  if difference>.0005 then light[key]=old:Lerp(target,alpha);return false elseif restoring and old~=target then light[key]=target end
+ elseif finite(old)and finite(target)then
+  if math.abs(old-target)>.001 then light[key]=old+(target-old)*alpha;return false elseif restoring and old~=target then light[key]=target end
+ end
+ return true
+end
 function A:_applyDepthLights(profile,p,alpha)
  local light=self.lighting;local saved=self.saved and self.saved.DepthLight
  if not light or not saved then return end
@@ -221,30 +231,23 @@ function A:_applyDepthLights(profile,p,alpha)
  if profile then
   self.depthLightingActive=true
   local dark=profile.Darkness
-  targets={
-   Ambient=p.Ambient:Lerp(rgb(4,11,14),dark),
-   OutdoorAmbient=p.Outdoor:Lerp(rgb(7,16,20),dark),
-   Brightness=saved.Brightness and math.max(0,saved.Brightness*profile.Sunlight),
-   EnvironmentDiffuseScale=saved.EnvironmentDiffuseScale and saved.EnvironmentDiffuseScale*profile.DiffuseFactor,
-   EnvironmentSpecularScale=saved.EnvironmentSpecularScale and saved.EnvironmentSpecularScale*profile.SpecularFactor,
-  }
+  targets=self.depthLightTargets or {};self.depthLightTargets=targets
+  targets.Ambient=p.Ambient:Lerp(rgb(4,11,14),dark)
+  targets.OutdoorAmbient=p.Outdoor:Lerp(rgb(7,16,20),dark)
+  targets.Brightness=saved.Brightness and math.max(0,saved.Brightness*profile.Sunlight)
+  targets.EnvironmentDiffuseScale=saved.EnvironmentDiffuseScale and saved.EnvironmentDiffuseScale*profile.DiffuseFactor
+  targets.EnvironmentSpecularScale=saved.EnvironmentSpecularScale and saved.EnvironmentSpecularScale*profile.SpecularFactor
  end
  if profile or self.depthLightingActive then
   local settled=true
   for _,key in ipairs(DEPTH_LIGHT_KEYS)do
    local target=targets[key]
    if saved[key]~=nil and target~=nil then
-    local ok,old=pcall(function()return light[key]end)
-    if ok then pcall(function()
-     if typeof(old)=="Color3" and typeof(target)=="Color3"then
-      local difference=math.max(math.abs(old.R-target.R),math.abs(old.G-target.G),math.abs(old.B-target.B))
-      if difference>.0005 then settled=false;light[key]=old:Lerp(target,alpha)
-      elseif not profile and old~=target then light[key]=target end
-     elseif finite(old) and finite(target)then
-      if math.abs(old-target)>.001 then settled=false;light[key]=old+(target-old)*alpha
-      elseif not profile and old~=target then light[key]=target end
-     end
-    end)end
+    local ok,old=pcall(readDepthLight,light,key)
+    if ok then
+     local mixed,done=pcall(blendDepthLight,light,key,old,target,alpha,not profile)
+     if not mixed or not done then settled=false end
+    end
    end
   end
   if not profile and settled then self.depthLightingActive=false end

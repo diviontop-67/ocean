@@ -16,7 +16,10 @@ function M.new(o)
  end
  local deps={Schedule=engine.Schedule,ContentProvider=engine.ContentProvider,AssetFetchSuccess=engine.AssetFetchSuccess,LeaseMatches=lease,ObserveCriticalMarker=observe,SendReadiness=engine.SendReadiness,SetLiftLoadingVisible=o.View.SetLiftLoadingVisible,RetireLiftLoading=retire}
  local ok,io=pcall(o.Runtime.NewClientIO,deps);if not ok then return nil,"client-io-unavailable"end
- local made,client=pcall(o.Policy.newClient,io);if not made then return nil,"streaming-client-unavailable"end
+ local made,client=pcall(o.Policy.newClient,io)
+ if not made or type(client)~="table"then return nil,"streaming-client-unavailable"end
+ local checked,valid=pcall(function()return type(client.StartWarm)=="function"and type(client.ShowLoading)=="function"and type(client.Cancel)=="function"and type(client.Tick)=="function"end)
+ if not checked or not valid then return nil,"streaming-client-unavailable"end
  return setmetatable({Client=client,View=o.View,OwnView=o.OwnView==true,MarkerReader=markers,SoundPresentation=sound,OwnSound=o.OwnSoundPresentation==true,Destroyed=false},Bridge)
 end
 function Bridge:HandleTrustedMessage(event,...)

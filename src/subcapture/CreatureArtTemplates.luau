@@ -157,12 +157,14 @@ function A.Resolve(folder,key,lod)
 end
 function A.Readiness(folder,keys,approvedOnly)
  local missing={}
+ local requested,available={},{ }
  -- Index direct children once for this synchronous readiness check only.
  -- A duplicate exact name is ambiguous even if one copy has valid metadata.
  -- Do not retain either the index or native inspection results: the next
  -- call must observe renamed/replaced imports and changed rig evidence.
  local byName
  for _,key in ipairs(keys)do
+  requested[key]=true
   local capability
   if folder and Manifest[key]then
    if not byName then
@@ -177,7 +179,21 @@ function A.Readiness(folder,keys,approvedOnly)
    local source=byName[key]
    if source then capability=A.Validate(source,key)end
   end
-  if not capability or (approvedOnly and capability.Mode~="Approved")then table.insert(missing,key)end
+  if not capability or (approvedOnly and capability.Mode~="Approved")then table.insert(missing,key)else available[key]=true end
+ end
+ -- The canonical production family bundle asks for Near and both optional
+ -- distance tiers. Resolve already chooses a structurally validated tier
+ -- among these same exact names. Keep the explicit approved-source QA
+ -- readiness and single-key checks strict; no fabricated template fallback.
+ if not approvedOnly then
+  local required={}
+  for _,key in ipairs(missing)do
+   local base=key:gsub("_LOD[12]$","")
+   local bundle=requested[base]and requested[base.."_LOD1"]and requested[base.."_LOD2"]
+   local familyReady=available[base]or available[base.."_LOD1"]or available[base.."_LOD2"]
+   if not bundle or not familyReady then required[#required+1]=key end
+  end
+  missing=required
  end
  return #missing==0,missing
 end

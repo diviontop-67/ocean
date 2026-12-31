@@ -28,6 +28,7 @@ local function id(v)return type(v)=="string"and #v>=1 and #v<=100 and v:match("^
 local function call(fn,...)if type(fn)~="function"then return false,nil end;return pcall(fn,...)end
 local function bindingMatch(x)
  return plain(x)and x.ActualSourceBindingVerified==true and x.OwnerSourceSHA256==source.OwnerSourceSHA256 and x.SanitizedStaticSourceSHA256==source.SanitizedStaticSourceSHA256 and x.ModelName==source.ModelName
+  and x.NativeOwnerNamePropertySHA256==source.NativeOwnerNamePropertySHA256 and x.NativeOwnerLabelPropertySHA256==source.NativeOwnerLabelPropertySHA256 and x.NativeTitleLabelPropertySHA256==source.NativeTitleLabelPropertySHA256 and x.NativeOwnerGuiPropertySHA256==source.NativeOwnerGuiPropertySHA256
   and x.OwnerNamePath==source.OwnerNamePath and x.OwnerLabelPath==source.OwnerLabelPath and x.TitleLabelPath==source.TitleLabelPath and x.OwnerLabelClass==source.OwnerLabelClass and x.OwnerGuiClass==source.OwnerGuiClass and x.OwnerNameClass==source.OwnerNameClass
   and x.OwnerCanvasWidth==source.OwnerCanvasWidth and x.OwnerCanvasHeight==source.OwnerCanvasHeight and x.OwnerLabelWidthScale==source.OwnerLabelWidthScale and x.OwnerLabelHeightScale==source.OwnerLabelHeightScale
   and x.OriginalFontToken==source.OriginalFontToken and x.OriginalTitleLabel==source.OriginalTitleLabel
@@ -84,6 +85,8 @@ function S:Preview(plotId)
   if p2~=player or n2~=name then self:Retire();return nil,"StaleOwnerPlayer"end
   local b2,bound=call(self.Readers.ReadVerifiedBoardBinding,plotId)
   if not b2 or not bindingMatch(bound)then self:Retire();return nil,"UnverifiedOriginalBoardBinding"end
+  if not sameLease(lease,readLease(self.Readers,plotId))then self:Retire();return nil,"StaleOwnerLease"end
+  if self.LastKey~=key or self.LastPlayer~=player then return nil,"StaleBoardProjection"end
   return self.LastResult,nil
  end
  self:Retire()
@@ -96,6 +99,7 @@ function S:Preview(plotId)
  if p2~=player or n2~=name then return nil,"StaleOwnerPlayer"end
  local b2,bound=call(self.Readers.ReadVerifiedBoardBinding,plotId)
  if not b2 or not bindingMatch(bound)then return nil,"UnverifiedOriginalBoardBinding"end
+ if not sameLease(lease,readLease(self.Readers,plotId))then self:Retire();return nil,"StaleOwnerLease"end
  local result=table.freeze({SourceOnly=true,NativeActivationAllowed=false,OwnerNameValue=name,OwnerLabelText=text,OwnerTextSize=size,TextScaled=false,TextWrapped=false,RichText=false,LeaveOriginalTitleUnchanged=true,PlotId=plotId,Generation=lease.Generation})
  self.Work.ProjectionBuilds+=1;self.LastKey=key;self.LastPlayer=player;self.LastResult=result;return result,nil
 end

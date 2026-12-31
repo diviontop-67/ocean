@@ -338,6 +338,8 @@ function P:_scanGlow(cp,world)
   self:_setLight(i,item and item.Mesh,item and item.Kind)
  end
 end
+local function readParent(x)return x and x.Parent end
+local function verifiedSource(x)return x and x.Parent and x:GetAttribute("TT_AmbientJellyfishVerified")==true end
 function P:Update(dt)
  dt=if finite(dt)then math.clamp(dt,0,.3)else 0
  self.clock+=dt;self.scan+=dt;self.tick+=dt
@@ -346,7 +348,7 @@ function P:Update(dt)
  if not vec(cp)then cp=nil end;if not vec(actor)then actor=nil end
  local room=self:_room()
  local world=self.worldProvider()
- local worldOK,worldParent=pcall(function()return world and world.Parent end)
+ local worldOK,worldParent=pcall(readParent,world)
  if not worldOK or not worldParent then world=nil end
  if world~=self.worldRef then
   self:_clearSlots();self.worldRef=world;self.scan=.8
@@ -364,7 +366,7 @@ function P:Update(dt)
  local cameraRegion=if world and cp and #self.slots>0 then Config.RegionAt(cp)else nil
  local actorRegion=if actor and #self.slots>0 then Config.RegionAt(actor)else nil
  local validWater=cameraRegion and actorRegion and cameraRegion.WaterType=="Saltwater"and actorRegion.WaterType=="Saltwater"
- local sourceOK,sourceValid=pcall(function()return #self.slots>0 and self.source and self.source.Parent and self.source:GetAttribute("TT_AmbientJellyfishVerified")==true end)
+ local sourceOK,sourceValid=pcall(verifiedSource,if #self.slots>0 then self.source else nil)
  sourceValid=sourceOK and sourceValid
  local failed={}
  for _,s in ipairs(self.slots)do if s.Site then

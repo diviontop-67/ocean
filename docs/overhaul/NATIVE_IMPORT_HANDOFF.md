@@ -38,6 +38,12 @@ invented and no upload/publish is implied.
   server entrypoints. Do not use them as deployment targets.
 - Run the exact private command in the [README](../../README.md). It only
   edits the selected private local project when authorized, never publishes.
+  A successful Edit sync is not persistence: in the selected private place,
+  manually save a local copy, reopen that copy, and read back the exact
+  place/universe identity and Workspace TT_GameplayExperience value
+  (SubmarineV12) before starting the private test. A missing attribute
+  means this deployment is not ready; do not silently assume Play will
+  start the V1.2 experience. Do not publish as part of this check.
   Review explicit default Baseplate deletion separately: the sync does not
   delete user terrain or unknown geometry. Gravity 196.2, streaming off for
   baseline, native R15 and six player capacity. QA fixture is memory-only

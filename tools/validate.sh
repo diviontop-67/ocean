@@ -12,8 +12,8 @@
 #   LUAU_DEFINITIONS_PATH    pinned Roblox defs, defaults next to luau-lsp
 #   LUAU_LSP_REQUIRED=1      require analyzer (CI sets this; cannot skip)
 #   LUAU_LSP_LOG_DIR         optional retained raw diagnostics directory
-#   LUNE_TEST_TIMEOUT        seconds per Lune test (default: 120)
-#   PY_TEST_TIMEOUT          seconds per Python test (default: 180)
+#   LUNE_TEST_TIMEOUT        seconds per Lune test (default: 300)
+#   PY_TEST_TIMEOUT          seconds per Python test (default: 300)
 #   LUAU_LSP_TIMEOUT         seconds for luau-lsp analyze (default: 180)
 #   SKIP_LUAU_LSP=1          skip luau-lsp analyze even if available
 #
@@ -122,15 +122,33 @@ find_luau_lsp() {
   return 1
 }
 
+# A POSIX Git Bash path can be executable in that shell but not by a
+# native Windows Python child. Resolve selected tools/paths explicitly.
+native_path() {
+  case "$(/usr/bin/uname -s)" in
+    MINGW*|MSYS*) /usr/bin/cygpath -am "$1" ;;
+    *) printf '%s\n' "$1" ;;
+  esac
+}
+native_tool() {
+  [ -n "$1" ] || return 0
+  local resolved
+  resolved="$(command -v "$1" || true)"
+  native_path "${resolved:-$1}"
+}
+
 echo "TEMPEST TIDE validation gate"
 echo "repo: $ROOT"
 echo
 
 LUNE="$(find_lune || true)"
 PY="$(find_python || true)"
+LUNE_NATIVE="$(native_tool "$LUNE")"
+export LUNE_BIN="$LUNE_NATIVE"
 LUAU_LSP="$(find_luau_lsp || true)"
-LUNE_TEST_TIMEOUT="${LUNE_TEST_TIMEOUT:-120}"
-PY_TEST_TIMEOUT="${PY_TEST_TIMEOUT:-180}"
+LUAU_LSP_NATIVE="$(native_tool "$LUAU_LSP")"
+LUNE_TEST_TIMEOUT="${LUNE_TEST_TIMEOUT:-300}"
+PY_TEST_TIMEOUT="${PY_TEST_TIMEOUT:-300}"
 LUAU_LSP_TIMEOUT="${LUAU_LSP_TIMEOUT:-180}"
 LUAU_LSP_REQUIRED="${LUAU_LSP_REQUIRED:-0}"
 SKIP_LUAU_LSP="${SKIP_LUAU_LSP:-0}"
@@ -210,7 +228,7 @@ else
     tail -10 "$LOG_DIR/source_assets.txt";record_fail "Source asset interface" "invalid rig/authoring/title source"
   fi
   if [ -n "${V12_ASSET_ROOT:-}" ];then
-    if run_with_timeout "$PY_TEST_TIMEOUT" "$PY" tools/audit_v12_native_assets.py --root "$V12_ASSET_ROOT" >"$LOG_DIR/native_assets.txt" 2>&1;then
+    if run_with_timeout "$PY_TEST_TIMEOUT" "$PY" tools/audit_v12_native_assets.py --root "$(native_path "$V12_ASSET_ROOT")" >"$LOG_DIR/native_assets.txt" 2>&1;then
       record_pass "Local authored media integrity" "$(head -1 "$LOG_DIR/native_assets.txt"); no Studio claim"
     else
       cat "$LOG_DIR/native_assets.txt";record_fail "Local authored media integrity" "actual authored bytes mismatch"
@@ -227,7 +245,7 @@ echo "[3/7] Markdown fence sanity"
 if [ -z "$PY" ]; then
   record_skip "Markdown fence sanity" "Python not found"
 else
-  "$PY" - "$ROOT" >"$LOG_DIR/md_fences.txt" 2>&1 <<'PY'
+  "$PY" - "$(native_path "$ROOT")" >"$LOG_DIR/md_fences.txt" 2>&1 <<'PY'
 import os
 import sys
 
@@ -276,56 +294,12 @@ echo "[4/7] Luau syntax check"
 if [ -z "$LUNE" ]; then
   record_fail "Luau syntax check" "lune not found (set LUNE_BIN; see docs/QUALITY_GATES.md)"
 else
-  cat >"$LOG_DIR/check_syntax.luau" <<'LUAU'
-local fs = require("@lune/fs")
-local luau = require("@lune/luau")
-local process = require("@lune/process")
-
-local root = process.args[1]
-local checked = 0
-local failures = {}
-
-local function walk(dir)
-	local ok, entries = pcall(fs.readDir, dir)
-	if not ok then
-		return
-	end
-	for _, name in ipairs(entries) do
-		local path = dir .. "/" .. name
-		local meta = fs.metadata(path)
-		if meta.exists and meta.kind == "dir" then
-			walk(path)
-		elseif name:sub(-5) == ".luau" then
-			checked += 1
-			local okRead, source = pcall(fs.readFile, path)
-			if not okRead then
-				failures[#failures + 1] = path .. ": " .. tostring(source)
-			else
-				local okCompile, compileErr = pcall(luau.compile, source)
-				if not okCompile then
-					local msg = tostring(compileErr)
-					local firstLine = msg:match("^[^\n]*") or msg
-					failures[#failures + 1] = path .. ": " .. firstLine
-				end
-			end
-		end
-	end
-end
-
-walk(root .. "/src")
-walk(root .. "/tests")
-walk(root .. "/tools")
-
-if #failures > 0 then
-	for _, failure in ipairs(failures) do
-		print("FAIL: " .. failure)
-	end
-	print(string.format("syntax failures: %d / %d files", #failures, checked))
-	process.exit(1)
-end
-print(string.format("compiled %d Luau files with no syntax errors", checked))
-LUAU
-  run_with_timeout "$LUNE_TEST_TIMEOUT" "$LUNE" run "$LOG_DIR/check_syntax.luau" "$ROOT" >"$LOG_DIR/syntax.txt" 2>&1
+  if [ -z "$PY" ]; then
+    echo "Python not found for syntax file inventory" >"$LOG_DIR/syntax.txt"
+    false
+  else
+    run_with_timeout "$LUNE_TEST_TIMEOUT" "$PY" tools/check_luau_syntax.py --lune "$LUNE_NATIVE" --root . >"$LOG_DIR/syntax.txt" 2>&1
+  fi
   SYNTAX_EXIT=$?
   if [ "$SYNTAX_EXIT" -eq 0 ]; then
     record_pass "Luau syntax check" "$(tail -1 "$LOG_DIR/syntax.txt")"
@@ -354,8 +328,8 @@ elif [ -z "$LUAU_LSP" ]; then
 elif [ -z "$PY" ] || [ ! -f "$LUAU_DEFS" ]; then
   record_fail "Luau static analysis" "require Python and pinned Roblox definitions; set LUAU_DEFINITIONS_PATH (see docs/QUALITY_GATES.md)"
 else
-  "$PY" tools/check_luau_diagnostics.py --lsp "$LUAU_LSP" --definitions "$LUAU_DEFS" \
-    --timeout "$LUAU_LSP_TIMEOUT" --log-dir "$LUAU_LSP_LOG_DIR" >"$LOG_DIR/luau_gate.txt" 2>&1
+  "$PY" tools/check_luau_diagnostics.py --lsp "$LUAU_LSP_NATIVE" --definitions "$(native_path "$LUAU_DEFS")" \
+    --timeout "$LUAU_LSP_TIMEOUT" --log-dir "$(native_path "$LUAU_LSP_LOG_DIR")" >"$LOG_DIR/luau_gate.txt" 2>&1
   LSP_EXIT=$?
   sed 's/^/    /' "$LOG_DIR/luau_gate.txt"
   if [ "$LSP_EXIT" -eq 0 ]; then

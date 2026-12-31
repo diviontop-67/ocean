@@ -10,7 +10,7 @@ local checks=0
 local function check(v,m)checks+=1;assert(v,m)end
 local mode="SubmarineV12"
 local attrs={TT_GameplayExperience=mode,TT_SubmarineRuntimeReady=false,TT_SubmarineRuntimeError="Missing verified art",StormMenuActive=false}
-local playerAttrs={}
+local playerAttrs={VoyageMode="Game"}
 local guiAttrs={}
 local world={GetAttribute=function(_,k)return attrs[k]end,FindFirstChild=function(_,k)return if k=="TempestTideV12World"and attrs.TT_SubmarineRuntimeReady then {Name=k}else nil end}
 local pg={GetAttribute=function(_,k)return guiAttrs[k]end}
@@ -69,3 +69,10 @@ check(c.Phase=="error" and fade==previousFades+1,"lost world before fade remains
 attrs.TT_SubmarineRuntimeReady=true;spawned[#spawned]()
 check(c.Phase=="ready" and fade==previousFades+2,"restored world permits one completion")
 print("V1.2 ACTUAL LOADING GATE",checks,"checks")
+
+-- Recovery no longer polls forever and remains an honest halted error.
+attrs.TT_GameplayExperience=mode;attrs.TT_SubmarineRuntimeReady=false;attrs.TT_SubmarineRuntimeError="terminal fixture"
+c=ctrl();c._deadline=now+1;local pre=now;local oldFades=fade
+functions.Complete(c,"submarine-runtime-unavailable",true);spawned[#spawned]()
+check(now-pre<32 and now-pre>=30 and status:find("Loading has stopped",1,true)~=nil and c.Phase=="error" and fade==oldFades and not c._v12RecoveryPending,"bounded terminal recovery without false Ready")
+print("Additional terminal recovery assertion passed")

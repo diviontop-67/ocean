@@ -133,6 +133,8 @@ function Context.Authorize(ctx,action,payload,owner)
 		-- Stored specimens cannot be treated/featured as though displayed.
 		return specimen~=nil and ctx.NearTankId~=nil and specimen.TankId==ctx.NearTankId
 	end
-	return true -- remaining own-plot non-spatial inventory/quest operations
+	-- Current owner-only, non-spatial actions are the only fallback. A new
+	-- catalog action must declare its own spatial/vendor requirement first.
+	return action=="Sell" or action=="FavouriteSpecimen" or action=="BuyTreat" or action=="RenameAquarium" or action=="ResolveCrash"
 end
 return Context

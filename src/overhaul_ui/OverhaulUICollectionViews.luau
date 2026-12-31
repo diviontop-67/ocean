@@ -1023,12 +1023,16 @@ function V.inventory(s,body)
   for _,item in ipairs(entries)do
    local destination=item.TankId and pretty(item.TankId)
    if not destination then
-    local options={}
-    for id,tank in pairs(p.Aquarium.Tanks)do
-     if s.Catalog.Occupancy.CanAccept(id,tank,p.Specimens,p.Specimens[item.Id],s.Catalog)then table.insert(options,id)end
+    local tanks=dict(p.Aquarium).Tanks
+    if type(tanks)~='table' then destination='Stored · tank information unavailable'
+    else
+     local options={}
+     for id,tank in pairs(tanks)do
+      if s.Catalog.Occupancy.CanAccept(id,tank,p.Specimens,p.Specimens[item.Id],s.Catalog)then table.insert(options,id)end
+     end
+     table.sort(options)
+     destination=if options[1] then 'Fits '..pretty(options[1]) else 'Stored · no matching space'
     end
-    table.sort(options)
-    destination=if options[1] then 'Fits '..pretty(options[1]) else 'Stored · no matching space'
    end
    note(body,'Trip_'..item.Id,item.Name..' × '..item.Count,item.BestSize..' · '..destination)
   end
